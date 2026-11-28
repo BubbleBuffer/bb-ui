@@ -1,9 +1,12 @@
 // dart run bb_lints:migrate <directory> [--type-scale <expr>] [--import <uri>]
 //                                      [--no-import] [--no-format] [--dry-run]
+//                                      [--only tokens|intents]
 //
-// Applies the mechanical part of the bb_ui 0.8 migration to every library
-// under <directory>, then formats the changed files. Run `dart analyze`
-// afterwards: the bb_lints rules list what is left to do by hand.
+// Applies the mechanical part of the bb_ui 0.8 migration (tokens) to every
+// library under <directory>, and marks the calls the 0.12 migration (intents)
+// leaves to you with a TODO comment; --only runs one of the two. Then formats
+// the changed files. Run `dart analyze` afterwards: the bb_lints rules list
+// what is left to do by hand.
 
 import 'dart:io';
 
@@ -13,7 +16,7 @@ Future<void> main(List<String> args) async {
   if (args.isEmpty || args.contains('-h') || args.contains('--help')) {
     stdout.writeln(
       'usage: dart run bb_lints:migrate <dir> [--type-scale <expr>] '
-      '[--import <uri>] [--no-import] [--no-format] [--dry-run]',
+      '[--import <uri>] [--no-import] [--no-format] [--dry-run] [--only tokens|intents]',
     );
     exit(args.isEmpty ? 64 : 0);
   }
@@ -28,6 +31,8 @@ Future<void> main(List<String> args) async {
         ? null
         : value('--import') ?? 'package:bb_ui/bb_ui.dart',
     dryRun: args.contains('--dry-run'),
+    tokens: value('--only') != 'intents',
+    intents: value('--only') != 'tokens',
   );
   final changed = await migrate(args.first, options);
   for (final path in changed) {
