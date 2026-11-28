@@ -111,8 +111,10 @@ another. Without `==`, only the same const instance matches. The report names
 a type's actions `Type` when all its Intents are equal, otherwise `Type[n]`.
 
 `allowlist` names a text file with one `<rule> <action key or label>` entry per
-line. Blank lines and `#` comments are ignored. An entry covers a finding of
-that rule that involves the action key, or for `look-alike` the shared text or
+line. Blank lines and comments (a `#` that starts a line or follows a space, and is
+followed by a space) are ignored, so a label such as `#DE945F` still works. An
+entry covers a finding of that rule that involves the action key, an Intent
+type name (all actions of that type), or for `look-alike` the shared text or
 icon name. Prefix an entry with `[view]` when one file serves several views:
 it then applies to that view only. An entry that matches no finding is stale
 and fails the test; delete it when the finding goes away.

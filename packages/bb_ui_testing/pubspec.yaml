@@ -7,9 +7,6 @@ environment:
   sdk: ^3.13.4
 
 dependencies:
-  # The app's own bb_ui (the workspace one here): the inventory reads its
-  # ControlMark.
-  bb_ui: any
   flutter:
     sdk: flutter
   flutter_test:

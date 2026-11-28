@@ -1,3 +1,8 @@
+// The inventory reads bb_ui's ControlMark from the app's own bb_ui. A package
+// dependency would add a second source for bb_ui to an app that pins it from
+// Git, so the package is imported without being declared.
+// ignore_for_file: depend_on_referenced_packages
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -153,7 +158,7 @@ class ControlInventory {
         ControlFinding(
           duplicateActionRule,
           'the action ${group.first.action} is on ${group.length} controls',
-          [group.first.action],
+          _keys([group.first.action], group),
           group,
         ),
       );
@@ -178,7 +183,7 @@ class ControlInventory {
             lookAlikeRule,
             'the $kind "$shared" is on controls with ${actions.length} '
             'different actions',
-            [shared, ...actions.values],
+            _keys([shared, ...actions.values], group),
             group,
           ),
         );
@@ -195,7 +200,7 @@ class ControlInventory {
           ControlFinding(
             toggleShadowRule,
             'a value control and a command control both send $type',
-            ['$type'],
+            _keys(['$type'], group),
             group,
           ),
         );
@@ -292,6 +297,11 @@ class ControlCheck {
   }
 }
 
+/// [first] plus the Intent type names of [group], so an allowlist entry can
+/// name a type to cover all of its actions.
+List<String> _keys(List<String> first, List<ControlEntry> group) =>
+    {...first, for (final c in group) '${c.intent.runtimeType}'}.toList();
+
 String _cell(String value) => value.replaceAll('|', r'\|');
 
 class _Allow {
@@ -303,7 +313,7 @@ class _Allow {
 List<_Allow> _readAllowlist(String path) {
   final entries = <_Allow>[];
   for (final raw in File(path).readAsLinesSync()) {
-    var line = raw.split('#').first.trim();
+    var line = raw.replaceFirst(RegExp(r'(^|\s)#(\s|$).*'), '').trim();
     if (line.isEmpty) continue;
     String? view;
     if (line.startsWith('[')) {
