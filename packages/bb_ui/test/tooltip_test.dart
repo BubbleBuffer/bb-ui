@@ -9,6 +9,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bb_ui/bb_ui.dart';
 
+import 'ping_support.dart';
+
 const _command = 'test.tooltip';
 
 Finder get _tip => find.byKey(const ValueKey('app-tooltip'));
@@ -33,12 +35,15 @@ Future<void> _pump(
             OverlayEntry(
               builder: (_) => Align(
                 alignment: Alignment.topRight,
-                child: IconBtn(
-                  Ico.sidebar,
-                  key: const ValueKey('btn'),
-                  semanticLabel: 'Open sidebar',
-                  command: _command,
-                  onTap: onTap,
+                child: Answer(
+                  onPing: (_) => onTap(),
+                  child: const IconBtn(
+                    Ico.sidebar,
+                    key: ValueKey('btn'),
+                    semanticLabel: 'Open sidebar',
+                    command: _command,
+                    intent: Ping(),
+                  ),
                 ),
               ),
             ),

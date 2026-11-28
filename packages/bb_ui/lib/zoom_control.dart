@@ -2,6 +2,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'lines.dart';
@@ -16,17 +17,19 @@ const _zoomEpsilon = 1e-6;
 /// A zoom control strip with zoom-out, percentage button, zoom-in, and an
 /// optional zoom-to-fit button.
 ///
-/// Zoom-out and zoom-in automatically disable at [min] and [max].
+/// Zoom-out and zoom-in automatically disable at [min] and [max]. Each button
+/// runs an Intent; the defaults are [ZoomOutIntent], [ZoomInIntent] and
+/// [ZoomResetIntent], which a `ZoomActions` above the control answers.
 class ZoomControl extends StatelessWidget {
   const ZoomControl({
     super.key,
     required this.zoom,
     this.min = _defaultMinZoom,
     this.max = _defaultMaxZoom,
-    this.onZoomOut,
-    this.onZoomIn,
-    this.onLabelPressed,
-    this.onFit,
+    this.zoomOut = const ZoomOutIntent(),
+    this.zoomIn = const ZoomInIntent(),
+    this.label = const ZoomResetIntent(),
+    this.fit,
   }) : assert(min < max);
 
   /// Current zoom factor where `1.0` represents `100%`.
@@ -38,25 +41,27 @@ class ZoomControl extends StatelessWidget {
   /// Maximum allowed zoom factor.
   final double max;
 
-  /// Called when zoom-out is pressed; disabled automatically when `zoom <= min`.
-  final VoidCallback? onZoomOut;
+  /// Run when zoom-out is pressed; disabled automatically when `zoom <= min`.
+  final Intent zoomOut;
 
-  /// Called when zoom-in is pressed; disabled automatically when `zoom >= max`.
-  final VoidCallback? onZoomIn;
+  /// Run when zoom-in is pressed; disabled automatically when `zoom >= max`.
+  final Intent zoomIn;
 
-  /// Called when the percentage readout is pressed (e.g. to reset or open
+  /// Run when the percentage readout is pressed (to reset, say, or to open
   /// presets).
-  final VoidCallback? onLabelPressed;
+  final Intent label;
 
-  /// Optional callback for a trailing "fit to view" icon button.
-  final VoidCallback? onFit;
+  /// Run by the trailing "fit to view" icon button; null draws no button.
+  /// `ZoomFitIntent` is answered by a `ZoomActions` with `fit` set.
+  final Intent? fit;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final btnSize = context.touch ? ControlSize.xl : ControlSize.xs;
-    final canZoomOut = onZoomOut != null && zoom > min + _zoomEpsilon;
-    final canZoomIn = onZoomIn != null && zoom < max - _zoomEpsilon;
+    final onLabelPressed = intentHandler(context, label);
+    final canZoomOut = zoom > min + _zoomEpsilon;
+    final canZoomIn = zoom < max - _zoomEpsilon;
     final percentText = '${(zoom * _percentScale).round()}%';
 
     return Container(
@@ -74,7 +79,7 @@ class ZoomControl extends StatelessWidget {
             icon: Ico.minus,
             label: 'Zoom out',
             size: btnSize,
-            onTap: canZoomOut ? onZoomOut : null,
+            intent: canZoomOut ? zoomOut : null,
           ),
           AppTooltip(
             label: 'Zoom level',
@@ -115,15 +120,15 @@ class ZoomControl extends StatelessWidget {
             icon: Ico.plus,
             label: 'Zoom in',
             size: btnSize,
-            onTap: canZoomIn ? onZoomIn : null,
+            intent: canZoomIn ? zoomIn : null,
           ),
-          if (onFit != null) ...[
+          if (fit != null) ...[
             const VLine(height: Space.lg),
             _ZoomIconBtn(
               icon: Ico.maximize,
               label: 'Zoom to fit',
               size: btnSize,
-              onTap: onFit,
+              intent: fit,
             ),
           ],
         ],
@@ -137,17 +142,18 @@ class _ZoomIconBtn extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.size,
-    required this.onTap,
+    required this.intent,
   });
 
   final Ico icon;
   final String label;
   final ControlSize size;
-  final VoidCallback? onTap;
+  final Intent? intent;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
     return AppTooltip(
       label: label,

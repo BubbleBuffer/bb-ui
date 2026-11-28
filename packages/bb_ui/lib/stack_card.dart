@@ -4,6 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'tokens.dart';
@@ -253,23 +254,23 @@ class _PaperSheet extends StatelessWidget {
 }
 
 /// A quiet text action for a card's foot: a hairline frame, filled with the
-/// accent when [main]. A null [onTap] shows it inert.
+/// accent when [main]. With no enabled Action for [intent] it is inert.
 class FooterAction extends StatelessWidget {
   const FooterAction({
     super.key,
     required this.label,
-    required this.onTap,
+    required this.intent,
     this.main = false,
   });
   final String label;
-  final VoidCallback? onTap;
+  final Intent intent;
   final bool main;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return Hover(
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       radius: Radii.md,
       border: Border.all(color: main ? c.accent : c.borderSubtle),
       background: main ? c.accent : null,

@@ -4,10 +4,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'fields.dart';
 import 'hover.dart';
 import 'lines.dart';
 import 'menu.dart';
+import 'src/local_intent.dart';
 import 'tokens.dart';
 import 'tooltip.dart';
 
@@ -96,7 +98,7 @@ class SwatchButton extends StatelessWidget {
   const SwatchButton({
     super.key,
     required this.color,
-    this.onPressed,
+    this.intent,
     this.selected = false,
     this.size,
     this.semanticLabel,
@@ -106,8 +108,9 @@ class SwatchButton extends StatelessWidget {
   /// The colour displayed by this swatch, or `null` for the "none" state.
   final Color? color;
 
-  /// Called when tapped or activated; null disables interaction.
-  final VoidCallback? onPressed;
+  /// What a tap or activation does; null, or no enabled Action for it,
+  /// disables interaction.
+  final Intent? intent;
 
   /// Draws an accent selection ring around the swatch.
   final bool selected;
@@ -125,6 +128,7 @@ class SwatchButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final onPressed = intentHandler(context, intent);
     final enabled = onPressed != null;
     final dim =
         (size ?? (context.touch ? ControlSize.md : ControlSize.xs)).height;
@@ -249,7 +253,7 @@ class SwatchGrid extends StatelessWidget {
     super.key,
     required this.colors,
     this.selected,
-    required this.onSelected,
+    required this.intent,
     this.allowNone = false,
     this.swatchSize,
     this.spacing = Space.xs,
@@ -261,8 +265,10 @@ class SwatchGrid extends StatelessWidget {
   /// Currently selected colour (or `null` when "none" is selected).
   final Color? selected;
 
-  /// Called when a swatch is tapped; passes `null` for the "none" swatch.
-  final ValueChanged<Color?>? onSelected;
+  /// The Intent for a tapped swatch, built from its colour (`null` for the
+  /// "none" swatch). A null function makes every swatch inert; each swatch
+  /// is also disabled when no enabled Action answers its Intent.
+  final Intent Function(Color? color)? intent;
 
   /// Whether to prepend a "none" swatch.
   final bool allowNone;
@@ -275,7 +281,7 @@ class SwatchGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onSelected != null;
+    final intentFor = intent;
     return Wrap(
       spacing: spacing,
       runSpacing: spacing,
@@ -286,7 +292,7 @@ class SwatchGrid extends StatelessWidget {
             selected: selected == null,
             size: swatchSize,
             tooltip: 'None',
-            onPressed: enabled ? () => onSelected!(null) : null,
+            intent: intentFor?.call(null),
           ),
         for (final c in colors)
           SwatchButton(
@@ -294,7 +300,7 @@ class SwatchGrid extends StatelessWidget {
             selected: selected != null && selected!.toARGB32() == c.toARGB32(),
             size: swatchSize,
             tooltip: formatHexColor(c),
-            onPressed: enabled ? () => onSelected!(c) : null,
+            intent: intentFor?.call(c),
           ),
       ],
     );
@@ -559,153 +565,159 @@ class _ColorPickerPanelState extends State<ColorPickerPanel> {
       _val,
     ).toColor();
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: widget.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.sm,
-        children: [
-          _SvArea(
-            key: const ValueKey('color-picker-sv-area'),
-            hueColor: pureHue,
-            saturation: _sat,
-            value: _val,
-            thumbColor: opaqueColor,
-            enabled: _enabled,
-            onDragStart: (s, v) {
-              _beginDrag();
-              _sat = s;
-              _val = v;
-              _emitDragUpdate();
-            },
-            onDragUpdate: (s, v) {
-              _sat = s;
-              _val = v;
-              _emitDragUpdate();
-            },
-            onDragEnd: _endDrag,
-            onDragCancel: _cancelDrag,
-            onDiscrete: (s, v) {
-              _isNone = false;
-              _sat = s;
-              _val = v;
-              _commitColor(_currentColor);
-            },
-          ),
-          _HueBar(
-            key: const ValueKey('color-picker-hue-slider'),
-            hue: _hue,
-            enabled: _enabled,
-            onDragStart: (h) {
-              _beginDrag();
-              _hue = h;
-              _emitDragUpdate();
-            },
-            onDragUpdate: (h) {
-              _hue = h;
-              _emitDragUpdate();
-            },
-            onDragEnd: _endDrag,
-            onDragCancel: _cancelDrag,
-            onDiscrete: (h) {
-              _isNone = false;
-              _hue = h;
-              _commitColor(_currentColor);
-            },
-          ),
-          if (widget.showAlpha)
-            _AlphaBar(
-              key: const ValueKey('color-picker-alpha-slider'),
-              alpha: _alpha,
-              opaqueColor: opaqueColor,
+    return LocalActions(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: widget.width),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.sm,
+          children: [
+            _SvArea(
+              key: const ValueKey('color-picker-sv-area'),
+              hueColor: pureHue,
+              saturation: _sat,
+              value: _val,
+              thumbColor: opaqueColor,
               enabled: _enabled,
-              onDragStart: (a) {
+              onDragStart: (s, v) {
                 _beginDrag();
-                _alpha = a;
+                _sat = s;
+                _val = v;
                 _emitDragUpdate();
               },
-              onDragUpdate: (a) {
-                _alpha = a;
+              onDragUpdate: (s, v) {
+                _sat = s;
+                _val = v;
                 _emitDragUpdate();
               },
               onDragEnd: _endDrag,
               onDragCancel: _cancelDrag,
-              onDiscrete: (a) {
+              onDiscrete: (s, v) {
                 _isNone = false;
-                _alpha = a;
+                _sat = s;
+                _val = v;
                 _commitColor(_currentColor);
               },
             ),
-          Row(
-            spacing: Space.xs,
-            children: [
-              SwatchButton(
-                color: current,
-                size: ControlSize.sm,
-                semanticLabel: current == null
-                    ? 'Current colour: none'
-                    : 'Current colour ${formatHexColor(current)}',
+            _HueBar(
+              key: const ValueKey('color-picker-hue-slider'),
+              hue: _hue,
+              enabled: _enabled,
+              onDragStart: (h) {
+                _beginDrag();
+                _hue = h;
+                _emitDragUpdate();
+              },
+              onDragUpdate: (h) {
+                _hue = h;
+                _emitDragUpdate();
+              },
+              onDragEnd: _endDrag,
+              onDragCancel: _cancelDrag,
+              onDiscrete: (h) {
+                _isNone = false;
+                _hue = h;
+                _commitColor(_currentColor);
+              },
+            ),
+            if (widget.showAlpha)
+              _AlphaBar(
+                key: const ValueKey('color-picker-alpha-slider'),
+                alpha: _alpha,
+                opaqueColor: opaqueColor,
+                enabled: _enabled,
+                onDragStart: (a) {
+                  _beginDrag();
+                  _alpha = a;
+                  _emitDragUpdate();
+                },
+                onDragUpdate: (a) {
+                  _alpha = a;
+                  _emitDragUpdate();
+                },
+                onDragEnd: _endDrag,
+                onDragCancel: _cancelDrag,
+                onDiscrete: (a) {
+                  _isNone = false;
+                  _alpha = a;
+                  _commitColor(_currentColor);
+                },
               ),
-              Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _enabled ? _hexFocus.requestFocus : null,
-                  child: Container(
-                    constraints: BoxConstraints(
-                      minHeight: context.metrics.field.height,
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-                    alignment: Alignment.centerLeft,
-                    decoration: BoxDecoration(
-                      color: _enabled ? c.bgSecondary : c.bgTertiary,
-                      borderRadius: context.shape.field,
-                      border: Border.all(
-                        color: _hexFocused ? c.focus : c.border,
-                        width: _hexFocused ? Stroke.bold : Stroke.hair,
+            Row(
+              spacing: Space.xs,
+              children: [
+                SwatchButton(
+                  color: current,
+                  size: ControlSize.sm,
+                  semanticLabel: current == null
+                      ? 'Current colour: none'
+                      : 'Current colour ${formatHexColor(current)}',
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _enabled ? _hexFocus.requestFocus : null,
+                    child: Container(
+                      constraints: BoxConstraints(
+                        minHeight: context.metrics.field.height,
                       ),
-                    ),
-                    child: PlainField(
-                      key: const ValueKey('color-picker-hex-field'),
-                      controller: _hexController,
-                      focusNode: _hexFocus,
-                      style: ts(
-                        ty.codeSmall,
-                        _enabled ? c.textPrimary : c.textDisabled,
-                        mono: true,
+                      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: _enabled ? c.bgSecondary : c.bgTertiary,
+                        borderRadius: context.shape.field,
+                        border: Border.all(
+                          color: _hexFocused ? c.focus : c.border,
+                          width: _hexFocused ? Stroke.bold : Stroke.hair,
+                        ),
                       ),
-                      placeholder: _isNone ? 'None' : '#RRGGBB',
-                      semanticLabel: 'Hex colour',
-                      autocorrect: false,
-                      textInputAction: TextInputAction.done,
-                      onSubmitted: (_) {
-                        _hexCommitted = true;
-                        _commitHexText();
-                        _hexFocus.unfocus();
-                      },
+                      child: PlainField(
+                        key: const ValueKey('color-picker-hex-field'),
+                        controller: _hexController,
+                        focusNode: _hexFocus,
+                        style: ts(
+                          ty.codeSmall,
+                          _enabled ? c.textPrimary : c.textDisabled,
+                          mono: true,
+                        ),
+                        placeholder: _isNone ? 'None' : '#RRGGBB',
+                        semanticLabel: 'Hex colour',
+                        autocorrect: false,
+                        textInputAction: TextInputAction.done,
+                        onSubmitted: (_) {
+                          _hexCommitted = true;
+                          _commitHexText();
+                          _hexFocus.unfocus();
+                        },
+                      ),
                     ),
                   ),
                 ),
-              ),
-              if (widget.allowNone)
-                SwatchButton(
-                  color: null,
-                  selected: _isNone,
-                  size: ControlSize.sm,
-                  tooltip: 'None',
-                  onPressed: _enabled ? () => _commitColor(null) : null,
-                ),
-            ],
-          ),
-          if (widget.swatches != null && widget.swatches!.isNotEmpty) ...[
-            const HLine(),
-            SwatchGrid(
-              colors: widget.swatches!,
-              selected: current,
-              onSelected: _enabled ? _commitColor : null,
+                if (widget.allowNone)
+                  SwatchButton(
+                    color: null,
+                    selected: _isNone,
+                    size: ControlSize.sm,
+                    tooltip: 'None',
+                    intent: _enabled
+                        ? LocalIntent(() => _commitColor(null))
+                        : null,
+                  ),
+              ],
             ),
+            if (widget.swatches != null && widget.swatches!.isNotEmpty) ...[
+              const HLine(),
+              SwatchGrid(
+                colors: widget.swatches!,
+                selected: current,
+                intent: _enabled
+                    ? (color) => LocalIntent(() => _commitColor(color))
+                    : null,
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

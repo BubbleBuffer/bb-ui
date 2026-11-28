@@ -21,15 +21,16 @@ class NoticeBanner extends StatelessWidget {
     this.title,
     this.kind = NoticeKind.info,
     this.actions = const [],
-    this.onDismiss,
+    this.intent,
   });
   final String message;
   final String? title;
   final NoticeKind kind;
   final List<Widget> actions;
 
-  /// When set, a close button is drawn at the end.
-  final VoidCallback? onDismiss;
+  /// What the close button does; null draws no close button. `DismissIntent`
+  /// inside a `DismissScope` hides the banner.
+  final Intent? intent;
 
   @override
   Widget build(BuildContext context) {
@@ -110,14 +111,14 @@ class NoticeBanner extends StatelessWidget {
                 ],
               ),
             ),
-            if (onDismiss != null)
+            if (intent != null)
               Padding(
                 padding: const EdgeInsets.only(left: Space.xxs),
                 child: IconBtn(
                   Ico.close,
                   glyph: IconSize.sm,
                   semanticLabel: 'Dismiss',
-                  onTap: onDismiss,
+                  intent: intent!,
                 ),
               ),
           ],

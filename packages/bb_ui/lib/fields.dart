@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'buttons.dart';
 import 'icons.dart';
 import 'selection.dart';
+import 'src/local_intent.dart';
 import 'tokens.dart';
 import 'layout.dart';
 
@@ -173,16 +174,18 @@ class SearchField extends StatelessWidget {
             listenable: controller,
             builder: (context, _) => controller.text.isEmpty
                 ? const SizedBox.shrink()
-                : IconBtn(
-                    Ico.close,
-                    onTap: () {
-                      controller.clear();
-                      onChanged('');
-                    },
-                    size: ControlSize.xs,
-                    glyph: IconSize.xs,
-                    color: c.iconTertiary,
-                    semanticLabel: 'Clear search',
+                : LocalActions(
+                    child: IconBtn(
+                      Ico.close,
+                      intent: LocalIntent(() {
+                        controller.clear();
+                        onChanged('');
+                      }),
+                      size: ControlSize.xs,
+                      glyph: IconSize.xs,
+                      color: c.iconTertiary,
+                      semanticLabel: 'Clear search',
+                    ),
                   ),
           ),
         ],

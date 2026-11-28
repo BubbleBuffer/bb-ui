@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 Future<void> _pump(WidgetTester tester, Widget child) async {
   tester.view.physicalSize = const Size(600, 400);
   tester.view.devicePixelRatio = 1;
@@ -34,14 +36,18 @@ void main() {
     await _pump(
       t,
       StatefulBuilder(
-        builder: (context, setState) => BbSlider(
-          value: value,
-          semanticLabel: 'Opacity',
-          onChanged: (v) {
+        builder: (context, setState) => Answer(
+          onPing: (ping) {
+            final v = ping.tag! as double;
             changed.add(v);
             setState(() => value = v);
           },
-          onChangeEnd: (v) => ended.add(v),
+          child: BbSlider(
+            value: value,
+            semanticLabel: 'Opacity',
+            intent: (v) => Ping(v),
+            onChangeEnd: (v) => ended.add(v),
+          ),
         ),
       ),
     );
@@ -64,15 +70,18 @@ void main() {
     await _pump(
       t,
       StatefulBuilder(
-        builder: (context, setState) => BbSlider(
-          value: value,
-          semanticLabel: 'Opacity',
-          onChanged: (v) => setState(() => value = v),
-          onChangeEnd: (v) => ended.add(v),
-          onChangeCancel: (v) {
-            cancelled.add(v);
-            setState(() => value = v);
-          },
+        builder: (context, setState) => Answer(
+          onPing: (ping) => setState(() => value = ping.tag! as double),
+          child: BbSlider(
+            value: value,
+            semanticLabel: 'Opacity',
+            intent: (v) => Ping(v),
+            onChangeEnd: (v) => ended.add(v),
+            onChangeCancel: (v) {
+              cancelled.add(v);
+              setState(() => value = v);
+            },
+          ),
         ),
       ),
     );
@@ -99,14 +108,18 @@ void main() {
     await _pump(
       t,
       StatefulBuilder(
-        builder: (context, setState) => BbSlider(
-          value: value,
-          semanticLabel: 'Opacity',
-          onChanged: (v) {
+        builder: (context, setState) => Answer(
+          onPing: (ping) {
+            final v = ping.tag! as double;
             changed.add(v);
             setState(() => value = v);
           },
-          onChangeEnd: (v) => ended.add(v),
+          child: BbSlider(
+            value: value,
+            semanticLabel: 'Opacity',
+            intent: (v) => Ping(v),
+            onChangeEnd: (v) => ended.add(v),
+          ),
         ),
       ),
     );

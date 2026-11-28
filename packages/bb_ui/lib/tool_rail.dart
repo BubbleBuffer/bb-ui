@@ -2,6 +2,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'tokens.dart';
@@ -107,7 +108,8 @@ class ToolRailSeparator extends StatelessWidget {
 }
 
 /// An icon toggle button for a [ToolRail] with tooltip, optional [shortcut]
-/// hint, [selected] state, and disabled state when [onPressed] is null.
+/// hint, [selected] state, and disabled state when no enabled Action answers
+/// [intent].
 class ToolButton extends StatelessWidget {
   const ToolButton({
     super.key,
@@ -115,7 +117,7 @@ class ToolButton extends StatelessWidget {
     required this.tooltip,
     this.shortcut,
     this.selected = false,
-    this.onPressed,
+    required this.intent,
     this.size,
     this.glyph,
     this.semanticLabel,
@@ -133,8 +135,9 @@ class ToolButton extends StatelessWidget {
   /// Whether this tool is currently active.
   final bool selected;
 
-  /// Called when tapped or activated; null disables the button.
-  final VoidCallback? onPressed;
+  /// What a tap or activation does; with no enabled Action for it the button
+  /// is disabled.
+  final Intent intent;
 
   /// Hit area size; defaults to `ControlSize.md` (pointer) or `ControlSize.xl`
   /// (touch).
@@ -149,6 +152,7 @@ class ToolButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final onPressed = intentHandler(context, intent);
     final enabled = onPressed != null;
     final dim =
         (size ?? (context.touch ? ControlSize.xl : ControlSize.md)).height;

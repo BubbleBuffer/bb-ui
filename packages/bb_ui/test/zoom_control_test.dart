@@ -4,6 +4,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     AppTheme(
@@ -26,11 +28,14 @@ void main() {
     var labelTapped = 0;
     await _pump(
       t,
-      ZoomControl(
-        zoom: 0.5,
-        onZoomIn: () {},
-        onZoomOut: () {},
-        onLabelPressed: () => labelTapped++,
+      Answer(
+        onPing: (_) => labelTapped++,
+        child: const ZoomControl(
+          zoom: 0.5,
+          zoomIn: Ping('in'),
+          zoomOut: Ping('out'),
+          label: Ping('label'),
+        ),
       ),
     );
 
@@ -44,15 +49,19 @@ void main() {
     final handle = t.ensureSemantics();
     var zoomOutCalls = 0;
     var zoomInCalls = 0;
+    void answer(Ping ping) => ping.tag == 'in' ? zoomInCalls++ : zoomOutCalls++;
 
     await _pump(
       t,
-      ZoomControl(
-        zoom: 0.25,
-        min: 0.25,
-        max: 4.0,
-        onZoomOut: () => zoomOutCalls++,
-        onZoomIn: () => zoomInCalls++,
+      Answer(
+        onPing: answer,
+        child: const ZoomControl(
+          zoom: 0.25,
+          min: 0.25,
+          max: 4.0,
+          zoomOut: Ping('out'),
+          zoomIn: Ping('in'),
+        ),
       ),
     );
 
@@ -81,12 +90,15 @@ void main() {
 
     await _pump(
       t,
-      ZoomControl(
-        zoom: 4.0,
-        min: 0.25,
-        max: 4.0,
-        onZoomOut: () => zoomOutCalls++,
-        onZoomIn: () => zoomInCalls++,
+      Answer(
+        onPing: answer,
+        child: const ZoomControl(
+          zoom: 4.0,
+          min: 0.25,
+          max: 4.0,
+          zoomOut: Ping('out'),
+          zoomIn: Ping('in'),
+        ),
       ),
     );
 

@@ -102,14 +102,14 @@ class SearchResultSection {
 }
 
 /// One filter chip. A selected chip is filled; a removable one ends with a
-/// close mark, and its tap is the host's to read as "remove".
+/// close mark, and its [intent] is the host's to read as "remove".
 @immutable
 class SearchTypeChip {
   const SearchTypeChip({
     required this.id,
     required this.label,
     required this.selected,
-    required this.onTap,
+    required this.intent,
     this.removable = false,
   });
 
@@ -118,5 +118,7 @@ class SearchTypeChip {
   final String label;
   final bool selected;
   final bool removable;
-  final VoidCallback onTap;
+
+  /// What a tap on the chip does.
+  final Intent intent;
 }

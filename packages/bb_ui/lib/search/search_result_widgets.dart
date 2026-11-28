@@ -4,8 +4,10 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../hover.dart';
 import '../icons.dart';
+import '../src/local_intent.dart';
 import '../tokens.dart';
 import 'search_result.dart';
 import '../layout.dart';
@@ -65,11 +67,13 @@ class SearchResultRow extends StatelessWidget {
   const SearchResultRow({
     super.key,
     required this.result,
-    required this.onTap,
+    required this.intent,
     this.showTypeLabel = false,
   });
   final SearchResult result;
-  final VoidCallback onTap;
+
+  /// What a tap on the row does.
+  final Intent intent;
 
   /// Whether to draw [SearchResult.typeLabel] at the end of the row.
   final bool showTypeLabel;
@@ -96,7 +100,7 @@ class SearchResultRow extends StatelessWidget {
     final typeLabel = result.typeLabel;
     return Hover(
       key: result.rowKey,
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       // By touch, rows run edge to edge.
       radius: touch ? 0 : Radii.md,
       padding: EdgeInsets.symmetric(horizontal: m.insetX),
@@ -229,34 +233,39 @@ class SearchResultsList extends StatelessWidget {
         items.add((header: null, result: result, index: index++));
       }
     }
-    return ListView.builder(
-      padding: padding,
-      itemCount: items.length,
-      itemBuilder: (context, i) {
-        final item = items[i];
-        final result = item.result;
-        if (result == null) {
-          final header = item.header!;
-          return SearchGroupHeader(
-            header,
-            key: ValueKey('search-group-${header.id}'),
+    return LocalActions(
+      child: ListView.builder(
+        padding: padding,
+        itemCount: items.length,
+        itemBuilder: (context, i) {
+          final item = items[i];
+          final result = item.result;
+          if (result == null) {
+            final header = item.header!;
+            return SearchGroupHeader(
+              header,
+              key: ValueKey('search-group-${header.id}'),
+            );
+          }
+          final row = ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: SearchResultRow.extent(context.metrics),
+            ),
+            child: SearchResultRow(
+              result: result,
+              intent: LocalIntent(() => onPick(result)),
+            ),
           );
-        }
-        final row = ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight: SearchResultRow.extent(context.metrics),
-          ),
-          child: SearchResultRow(result: result, onTap: () => onPick(result)),
-        );
-        if (!mark) return row;
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            color: item.index == active ? c.bgHover : null,
-            borderRadius: context.shape.ctl,
-          ),
-          child: row,
-        );
-      },
+          if (!mark) return row;
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              color: item.index == active ? c.bgHover : null,
+              borderRadius: context.shape.ctl,
+            ),
+            child: row,
+          );
+        },
+      ),
     );
   }
 }

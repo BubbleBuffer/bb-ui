@@ -1,8 +1,9 @@
 // Rows that start with a colour mark: a short bar (a section) or a dot (a
-// chapter). A row with [onTap] is a tappable row; a list can rule its rows.
+// chapter). A row with [intent] is a tappable row; a list can rule its rows.
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'tokens.dart';
 import 'layout.dart';
@@ -15,7 +16,7 @@ class MarkedRow extends StatelessWidget {
     super.key,
     required this.label,
     required this.colour,
-    this.onTap,
+    this.intent,
     this.dot = false,
     this.small = false,
     this.oneLine = false,
@@ -26,7 +27,9 @@ class MarkedRow extends StatelessWidget {
   });
   final String label;
   final Color colour;
-  final VoidCallback? onTap;
+
+  /// What a tap does; null draws a plain row.
+  final Intent? intent;
 
   /// A round mark instead of a bar.
   final bool dot;
@@ -95,11 +98,11 @@ class MarkedRow extends StatelessWidget {
         ),
       ],
     );
-    if (onTap == null) {
+    if (intent == null) {
       return Padding(padding: padding, child: content);
     }
     return Hover(
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       radius: Radii.md,
       padding: padding,
       child: content,

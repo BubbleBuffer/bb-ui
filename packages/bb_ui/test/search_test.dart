@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 /// The widget the current test shows. A second [_pump] in the same test swaps
 /// it in place, so state (a panel's selection) survives, as in a rebuild.
 ValueNotifier<Widget>? _shown;
@@ -16,7 +18,10 @@ Future<void> _pump(
   Widget child, {
   Density density = Density.pointer,
   bool dark = false,
+  void Function(Ping ping)? onPing,
 }) async {
+  // The search rows and chips run an Intent; this answers every [Ping].
+  child = Answer(onPing: onPing ?? (_) {}, child: child);
   final shown = _shown;
   if (shown != null) {
     shown.value = child;
@@ -169,9 +174,10 @@ void main() {
               icon: Ico.page,
               rowKey: ValueKey('row'),
             ),
-            onTap: () => taps++,
+            intent: const Ping(),
           ),
         ),
+        onPing: (_) => taps++,
       );
       expect(find.text('Garden plan'), findsOneWidget);
       expect(find.byKey(const ValueKey('path')), findsOneWidget);
@@ -194,7 +200,7 @@ void main() {
               secondaryKey: ValueKey('path'),
               snippetKey: ValueKey('snippet'),
             ),
-            onTap: () {},
+            intent: const Ping(),
           ),
         ),
       );
@@ -211,7 +217,7 @@ void main() {
             height: 64,
             child: SearchResultRow(
               result: SearchResult(id: 'r', title: 'Name', titleTone: tone),
-              onTap: () {},
+              intent: const Ping(),
             ),
           ),
         );
@@ -237,7 +243,7 @@ void main() {
           child: SearchResultRow(
             result: _result('r', type: 'Document'),
             showTypeLabel: show,
-            onTap: () {},
+            intent: const Ping(),
           ),
         ),
       );
@@ -258,7 +264,7 @@ void main() {
               title: 'Name',
               leading: SizedBox(key: ValueKey('lead'), width: 20, height: 20),
             ),
-            onTap: () {},
+            intent: const Ping(),
           ),
         ),
       );
@@ -315,17 +321,18 @@ void main() {
               id: 'all',
               label: 'All',
               selected: true,
-              onTap: () => taps.add('all'),
+              intent: const Ping('all'),
             ),
             SearchTypeChip(
               id: 'value-x',
               label: 'X',
               selected: true,
               removable: true,
-              onTap: () => taps.add('x'),
+              intent: const Ping('x'),
             ),
           ],
         ),
+        onPing: (ping) => taps.add(ping.tag! as String),
       );
       expect(find.byKey(const ValueKey('search-type-all')), findsOneWidget);
       expect(find.byKey(const ValueKey('search-type-value-x')), findsOneWidget);
@@ -341,12 +348,17 @@ void main() {
         tester,
         SearchTypeChips(
           chips: [
-            SearchTypeChip(id: 'on', label: 'On', selected: true, onTap: () {}),
+            SearchTypeChip(
+              id: 'on',
+              label: 'On',
+              selected: true,
+              intent: const Ping(),
+            ),
             SearchTypeChip(
               id: 'off',
               label: 'Off',
               selected: false,
-              onTap: () {},
+              intent: const Ping(),
             ),
           ],
         ),

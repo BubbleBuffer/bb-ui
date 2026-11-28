@@ -6,6 +6,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
+/// An Intent nobody answers, so a control that runs it draws disabled.
+class _Unanswered extends Intent {
+  const _Unanswered();
+}
+
 Future<void> _pump(
   WidgetTester tester,
   Widget child, {
@@ -43,20 +50,23 @@ void main() {
     var row = 0, action = 0;
     await _pump(
       tester,
-      SizedBox(
-        width: 640,
-        child: DeviceRow(
-          icon: Ico.monitor,
-          title: 'Studio PC',
-          status: const StatusPill('Online', kind: StatusKind.online),
-          id: 'H4PD-R8TN-B7QK-2M9X',
-          meta: const ['Last mode Game'],
-          selected: true,
-          onTap: () => row++,
-          trailing: PrimaryButton(
-            label: 'Connect',
-            size: ControlSize.lg,
-            onTap: () => action++,
+      Answer(
+        onPing: (ping) => ping.tag == 'row' ? row++ : action++,
+        child: SizedBox(
+          width: 640,
+          child: DeviceRow(
+            icon: Ico.monitor,
+            title: 'Studio PC',
+            status: const StatusPill('Online', kind: StatusKind.online),
+            id: 'H4PD-R8TN-B7QK-2M9X',
+            meta: const ['Last mode Game'],
+            selected: true,
+            intent: const Ping('row'),
+            trailing: PrimaryButton(
+              label: 'Connect',
+              size: ControlSize.lg,
+              intent: const Ping('action'),
+            ),
           ),
         ),
       ),
@@ -80,13 +90,20 @@ void main() {
     var taps = 0;
     await _pump(
       tester,
-      Column(
-        children: [
-          const PrimaryButton(label: 'Primary', onTap: null),
-          const SecondaryButton(label: 'Secondary', icon: Ico.refresh),
-          SecondaryButton(label: 'Remove', danger: true, onTap: () => taps++),
-          TextBtn('Rename', icon: Ico.pencil, onTap: () => taps++),
-        ],
+      Answer(
+        onPing: (_) => taps++,
+        child: const Column(
+          children: [
+            PrimaryButton(label: 'Primary', intent: _Unanswered()),
+            SecondaryButton(
+              label: 'Secondary',
+              icon: Ico.refresh,
+              intent: _Unanswered(),
+            ),
+            SecondaryButton(label: 'Remove', danger: true, intent: Ping()),
+            TextBtn('Rename', icon: Ico.pencil, intent: Ping()),
+          ],
+        ),
       ),
     );
     await tester.tap(find.text('Primary'));
@@ -105,16 +122,19 @@ void main() {
     var dismissed = 0, retried = 0;
     await _pump(
       tester,
-      SizedBox(
-        width: 560,
-        child: NoticeBanner(
-          kind: NoticeKind.danger,
-          title: 'The stream did not start',
-          message: 'The PC accepted this device, but no video arrived.',
-          actions: [
-            SecondaryButton(label: 'Try again', onTap: () => retried++),
-          ],
-          onDismiss: () => dismissed++,
+      Answer(
+        onPing: (ping) => ping.tag == 'retry' ? retried++ : dismissed++,
+        child: SizedBox(
+          width: 560,
+          child: NoticeBanner(
+            kind: NoticeKind.danger,
+            title: 'The stream did not start',
+            message: 'The PC accepted this device, but no video arrived.',
+            actions: [
+              const SecondaryButton(label: 'Try again', intent: Ping('retry')),
+            ],
+            intent: const Ping('dismiss'),
+          ),
         ),
       ),
     );
@@ -278,12 +298,15 @@ void main() {
     final picked = <String>[];
     await _pump(
       tester,
-      DisplayPicker(
-        displays: displays,
-        selectedId: 'a',
-        subtitle: '3 on Studio PC',
-        autofocus: true,
-        onSelect: (d) => picked.add(d.id),
+      Answer(
+        onPing: (ping) => picked.add(ping.tag! as String),
+        child: DisplayPicker(
+          displays: displays,
+          selectedId: 'a',
+          subtitle: '3 on Studio PC',
+          autofocus: true,
+          intent: (d) => Ping(d.id),
+        ),
       ),
     );
     await tester.pump();
@@ -300,23 +323,27 @@ void main() {
     var tab = 0, stats = 0;
     await _pump(
       tester,
-      Column(
-        children: [
-          EdgeTab(label: 'Studio PC', value: '12 ms', onTap: () => tab++),
-          EdgeStrip(
-            groups: [
-              EdgeStripButton(
-                icon: Ico.activity,
-                label: 'Stats',
-                onTap: () => stats++,
-              ),
-              const EdgeStripButton(
-                icon: Ico.settings,
-                semanticLabel: 'Settings',
-              ),
-            ],
-          ),
-        ],
+      Answer(
+        onPing: (ping) => ping.tag == 'tab' ? tab++ : stats++,
+        child: const Column(
+          children: [
+            EdgeTab(label: 'Studio PC', value: '12 ms', intent: Ping('tab')),
+            EdgeStrip(
+              groups: [
+                EdgeStripButton(
+                  icon: Ico.activity,
+                  label: 'Stats',
+                  intent: Ping('stats'),
+                ),
+                EdgeStripButton(
+                  icon: Ico.settings,
+                  semanticLabel: 'Settings',
+                  intent: _Unanswered(),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
     await tester.tap(find.text('Studio PC'));

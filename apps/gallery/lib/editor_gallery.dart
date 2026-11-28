@@ -5,6 +5,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import 'gallery_actions.dart';
 import 'gallery_tokens.dart';
 
 const _initialX = 120.0;
@@ -49,11 +50,85 @@ const _treeNodes = [
 ];
 const _nodeIds = ['group', 'rect', 'circle', 'text'];
 
-/// Specimen page for editor controls. [onThemeChanged] flips light and dark.
-class EditorGallery extends StatefulWidget {
-  const EditorGallery({super.key, required this.onThemeChanged});
+/// Chooses the active tool.
+class SetToolIntent extends Intent {
+  const SetToolIntent(this.tool);
+  final String tool;
+}
 
-  final VoidCallback onThemeChanged;
+/// Shows or hides the item the outline row stands for.
+class ToggleItemVisibleIntent extends Intent {
+  const ToggleItemVisibleIntent();
+}
+
+/// Selects an outline row; [press] says whether Shift or Ctrl/Cmd was down.
+class PressNodeIntent extends Intent {
+  const PressNodeIntent(this.id, this.press);
+  final String id;
+  final TreeRowPress press;
+}
+
+/// A command picked in an outline row's context menu ('rename' or
+/// 'visibility').
+class NodeMenuCommandIntent extends Intent {
+  const NodeMenuCommandIntent(this.command);
+  final String command;
+}
+
+/// Sets the opacity.
+class SetOpacityIntent extends Intent {
+  const SetOpacityIntent(this.opacity);
+  final double opacity;
+}
+
+/// Sets the number of steps.
+class SetStepsIntent extends Intent {
+  const SetStepsIntent(this.steps);
+  final double steps;
+}
+
+/// Sets the editing mode.
+class SetModeIntent extends Intent {
+  const SetModeIntent(this.mode);
+  final String mode;
+}
+
+/// Sets the text alignment.
+class SetAlignIntent extends Intent {
+  const SetAlignIntent(this.align);
+  final String align;
+}
+
+/// Which colour a picker popover edits.
+enum PickerTarget { fill, stroke, sample }
+
+/// Opens the colour picker popover for [target], anchored at the control that
+/// asked.
+class OpenPickerIntent extends Intent {
+  const OpenPickerIntent(this.target);
+  final PickerTarget target;
+}
+
+/// Sets the sample colour from a swatch in the grid (`null` for none).
+class SetSampleColorIntent extends Intent {
+  const SetSampleColorIntent(this.color);
+  final Color? color;
+}
+
+/// A swatch in the static row; it does nothing in the specimen.
+class ChooseSwatchIntent extends Intent {
+  const ChooseSwatchIntent();
+}
+
+/// A zoom button that is enabled but does nothing, to show the control with
+/// its end stops.
+class HoldZoomIntent extends Intent {
+  const HoldZoomIntent();
+}
+
+/// Specimen page for editor controls.
+class EditorGallery extends StatefulWidget {
+  const EditorGallery({super.key});
 
   @override
   State<EditorGallery> createState() => _EditorGalleryState();
@@ -128,21 +203,30 @@ class _EditorGalleryState extends State<EditorGallery> {
     final action = await showPopover<String>(
       context,
       at & Size.zero,
-      (_) => MenuList(
-        width: Widths.menu,
-        children: [
-          MenuItem(
-            label: 'Rename',
-            icon: Ico.pencil,
-            onTap: () => Navigator.of(context).pop('rename'),
+      // The popover's route is below the page's Actions, so it answers its
+      // own Intent.
+      (menuContext) => Actions(
+        actions: {
+          NodeMenuCommandIntent: CallbackAction<NodeMenuCommandIntent>(
+            onInvoke: (intent) => Navigator.of(menuContext).pop(intent.command),
           ),
-          const MenuSeparator(),
-          MenuItem(
-            label: _itemVisible ? 'Hide' : 'Show',
-            icon: _itemVisible ? Ico.eyeOff : Ico.eye,
-            onTap: () => Navigator.of(context).pop('visibility'),
-          ),
-        ],
+        },
+        child: MenuList(
+          width: Widths.menu,
+          children: [
+            const MenuItem(
+              label: 'Rename',
+              icon: Ico.pencil,
+              intent: NodeMenuCommandIntent('rename'),
+            ),
+            const MenuSeparator(),
+            MenuItem(
+              label: _itemVisible ? 'Hide' : 'Show',
+              icon: _itemVisible ? Ico.eyeOff : Ico.eye,
+              intent: const NodeMenuCommandIntent('visibility'),
+            ),
+          ],
+        ),
       ),
     );
     if (!mounted) return;
@@ -167,7 +251,7 @@ class _EditorGalleryState extends State<EditorGallery> {
       onToggleExpanded: isGroup
           ? () => setState(() => _groupExpanded = !_groupExpanded)
           : null,
-      onPressed: (press) => _pressNode(id, press),
+      intent: (press) => PressNodeIntent(id, press),
       onSecondaryTap: (at) => _openNodeMenu(id, at),
       onRename: (name) => setState(() => _nodeLabels[id] = name),
       trailing: id == 'text'
@@ -178,13 +262,94 @@ class _EditorGalleryState extends State<EditorGallery> {
                 size: ControlSize.xs,
                 glyph: IconSize.xs,
                 semanticLabel: 'Toggle visibility',
-                onTap: () => setState(() => _itemVisible = !_itemVisible),
+                intent: const ToggleItemVisibleIntent(),
               ),
             ],
     );
   }
 
-  double _zoom = _initialZoom;
+  final ValueNotifier<double> _zoom = ValueNotifier(_initialZoom);
+
+  late final Map<Type, Action<Intent>> _actions = {
+    SetToolIntent: CallbackAction<SetToolIntent>(
+      onInvoke: (intent) {
+        setState(() => _tool = intent.tool);
+        return null;
+      },
+    ),
+    ToggleItemVisibleIntent: CallbackAction<ToggleItemVisibleIntent>(
+      onInvoke: (_) {
+        setState(() => _itemVisible = !_itemVisible);
+        return null;
+      },
+    ),
+    PressNodeIntent: CallbackAction<PressNodeIntent>(
+      onInvoke: (intent) {
+        _pressNode(intent.id, intent.press);
+        return null;
+      },
+    ),
+    SetOpacityIntent: CallbackAction<SetOpacityIntent>(
+      onInvoke: (intent) {
+        setState(() => _opacity = intent.opacity);
+        return null;
+      },
+    ),
+    SetStepsIntent: CallbackAction<SetStepsIntent>(
+      onInvoke: (intent) {
+        setState(() => _steps = intent.steps);
+        return null;
+      },
+    ),
+    SetModeIntent: CallbackAction<SetModeIntent>(
+      onInvoke: (intent) {
+        setState(() => _mode = intent.mode);
+        return null;
+      },
+    ),
+    SetAlignIntent: CallbackAction<SetAlignIntent>(
+      onInvoke: (intent) {
+        setState(() => _align = intent.align);
+        return null;
+      },
+    ),
+    OpenPickerIntent: _OpenPickerAction(_openPickerFor),
+    SetSampleColorIntent: CallbackAction<SetSampleColorIntent>(
+      onInvoke: (intent) {
+        setState(() => _pickerColor = intent.color);
+        return null;
+      },
+    ),
+    ChooseSwatchIntent: CallbackAction<ChooseSwatchIntent>(
+      onInvoke: (_) => null,
+    ),
+    HoldZoomIntent: CallbackAction<HoldZoomIntent>(onInvoke: (_) => null),
+  };
+
+  @override
+  void dispose() {
+    _zoom.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openPickerFor(PickerTarget target, BuildContext trigger) =>
+      switch (target) {
+        PickerTarget.fill => _openPicker(
+          trigger,
+          current: _fillColor,
+          onUpdate: (next) => setState(() => _fillColor = next),
+        ),
+        PickerTarget.stroke => _openPicker(
+          trigger,
+          current: _strokeColor,
+          onUpdate: (next) => setState(() => _strokeColor = next),
+        ),
+        PickerTarget.sample => _openPicker(
+          trigger,
+          current: _pickerColor,
+          onUpdate: (next) => setState(() => _pickerColor = next),
+        ),
+      };
 
   List<Color> _swatches(AppColors c) => [
     c.accent,
@@ -223,14 +388,14 @@ class _EditorGalleryState extends State<EditorGallery> {
         tooltip: 'Select',
         shortcut: 'V',
         selected: _tool == 'pointer',
-        onPressed: () => setState(() => _tool = 'pointer'),
+        intent: const SetToolIntent('pointer'),
       ),
       ToolButton(
         icon: Ico.hand,
         tooltip: 'Pan',
         shortcut: 'H',
         selected: _tool == 'hand',
-        onPressed: () => setState(() => _tool = 'hand'),
+        intent: const SetToolIntent('hand'),
       ),
       const ToolRailSeparator(),
       ToolButton(
@@ -238,23 +403,27 @@ class _EditorGalleryState extends State<EditorGallery> {
         tooltip: 'Rectangle',
         shortcut: 'R',
         selected: _tool == 'rect',
-        onPressed: () => setState(() => _tool = 'rect'),
+        intent: const SetToolIntent('rect'),
       ),
       ToolButton(
         icon: Ico.circle,
         tooltip: 'Ellipse',
         shortcut: 'O',
         selected: _tool == 'ellipse',
-        onPressed: () => setState(() => _tool = 'ellipse'),
+        intent: const SetToolIntent('ellipse'),
       ),
       ToolButton(
         icon: Ico.text,
         tooltip: 'Text',
         shortcut: 'T',
         selected: _tool == 'text',
-        onPressed: () => setState(() => _tool = 'text'),
+        intent: const SetToolIntent('text'),
       ),
-      const ToolButton(icon: Ico.lock, tooltip: 'Locked tool', onPressed: null),
+      const ToolButton(
+        icon: Ico.lock,
+        tooltip: 'Locked tool',
+        intent: UnavailableIntent(),
+      ),
     ];
 
     final treePanel = Container(
@@ -354,7 +523,7 @@ class _EditorGalleryState extends State<EditorGallery> {
                     SegmentOption(value: 'center', label: 'C'),
                     SegmentOption(value: 'right', label: 'R'),
                   ],
-                  onChanged: (v) => setState(() => _align = v),
+                  intent: SetAlignIntent.new,
                 ),
               ),
             ],
@@ -367,17 +536,11 @@ class _EditorGalleryState extends State<EditorGallery> {
                 child: Row(
                   spacing: Space.sm,
                   children: [
-                    Builder(
-                      builder: (b) => SwatchButton(
-                        key: const ValueKey('inspector-fill-swatch'),
-                        color: _fillColor,
-                        tooltip: 'Pick fill colour',
-                        onPressed: () => _openPicker(
-                          b,
-                          current: _fillColor,
-                          onUpdate: (next) => setState(() => _fillColor = next),
-                        ),
-                      ),
+                    SwatchButton(
+                      key: const ValueKey('inspector-fill-swatch'),
+                      color: _fillColor,
+                      tooltip: 'Pick fill colour',
+                      intent: const OpenPickerIntent(PickerTarget.fill),
                     ),
                     Expanded(
                       child: Text(
@@ -401,18 +564,11 @@ class _EditorGalleryState extends State<EditorGallery> {
                 child: Row(
                   spacing: Space.sm,
                   children: [
-                    Builder(
-                      builder: (b) => SwatchButton(
-                        key: const ValueKey('inspector-stroke-swatch'),
-                        color: _strokeColor,
-                        tooltip: 'Pick stroke colour',
-                        onPressed: () => _openPicker(
-                          b,
-                          current: _strokeColor,
-                          onUpdate: (next) =>
-                              setState(() => _strokeColor = next),
-                        ),
-                      ),
+                    SwatchButton(
+                      key: const ValueKey('inspector-stroke-swatch'),
+                      color: _strokeColor,
+                      tooltip: 'Pick stroke colour',
+                      intent: const OpenPickerIntent(PickerTarget.stroke),
                     ),
                     Expanded(
                       child: Text(
@@ -436,8 +592,7 @@ class _EditorGalleryState extends State<EditorGallery> {
                 child: BbSlider(
                   value: _opacity,
                   semanticLabel: 'Opacity',
-                  onChanged: (v) => setState(() => _opacity = v),
-                  onChangeEnd: (v) => setState(() => _opacity = v),
+                  intent: SetOpacityIntent.new,
                 ),
               ),
             ],
@@ -446,362 +601,352 @@ class _EditorGalleryState extends State<EditorGallery> {
       ),
     );
 
-    return ColoredBox(
-      color: c.bgPrimary,
-      child: SafeArea(
-        child: SingleChildScrollView(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: PageWidths.wide),
-              child: Padding(
-                padding: EdgeInsets.all(compact ? Space.xl : Space.xxxl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          'Editor controls',
-                          style: tsDisplay(context.type.h1, c.textPrimary),
-                        ),
-                        TextBtn(
-                          c.dark ? 'Use light theme' : 'Use dark theme',
-                          key: const ValueKey('theme-toggle'),
-                          onTap: widget.onThemeChanged,
-                          size: ControlSize.xl,
-                        ),
-                      ],
-                    ),
-                    const Gap(Space.md),
-                    Text(
-                      'Tool rails, scrubbable number fields, sliders, segmented '
-                      'switches, colour pickers, tree rows, zoom controls and '
-                      'property sections.',
-                      style: ts(context.type.body, c.textSecondary),
-                    ),
-                    const _Section('Tool rail'),
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.lg,
-                      crossAxisAlignment: WrapCrossAlignment.start,
-                      children: [
-                        ToolRail(
-                          semanticLabel: 'Vertical tools',
-                          children: toolButtons,
-                        ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ToolRail(
-                            direction: Axis.horizontal,
-                            semanticLabel: 'Horizontal tools',
+    return Actions(
+      actions: _actions,
+      child: ColoredBox(
+        color: c.bgPrimary,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: PageWidths.wide),
+                child: Padding(
+                  padding: EdgeInsets.all(compact ? Space.xl : Space.xxxl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            'Editor controls',
+                            style: tsDisplay(context.type.h1, c.textPrimary),
+                          ),
+                          TextBtn(
+                            c.dark ? 'Use light theme' : 'Use dark theme',
+                            key: const ValueKey('theme-toggle'),
+                            intent: const ToggleThemeIntent(),
+                            size: ControlSize.xl,
+                          ),
+                        ],
+                      ),
+                      const Gap(Space.md),
+                      Text(
+                        'Tool rails, scrubbable number fields, sliders, segmented '
+                        'switches, colour pickers, tree rows, zoom controls and '
+                        'property sections.',
+                        style: ts(context.type.body, c.textSecondary),
+                      ),
+                      const _Section('Tool rail'),
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.lg,
+                        crossAxisAlignment: WrapCrossAlignment.start,
+                        children: [
+                          ToolRail(
+                            semanticLabel: 'Vertical tools',
                             children: toolButtons,
                           ),
-                        ),
-                      ],
-                    ),
-                    const _Section('Number fields and sliders'),
-                    Wrap(
-                      spacing: Space.lg,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: Specimen.numberField,
-                          child: NumberField(
-                            label: 'Angle',
-                            unit: '°',
-                            value: _angle,
-                            min: _minAngle,
-                            max: _maxAngle,
-                            step: _stepFine,
-                            precision: _precisionOne,
-                            onChanged: (v) => setState(() => _angle = v),
-                            onChangeEnd: (v) => setState(() => _angle = v),
-                          ),
-                        ),
-                        SizedBox(
-                          width: Specimen.numberField,
-                          child: const NumberField(
-                            label: 'Z',
-                            unit: 'px',
-                            value: 0,
-                            enabled: false,
-                          ),
-                        ),
-                        SizedBox(
-                          width: Specimen.sliderWidth,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              BbSlider(
-                                value: _opacity,
-                                semanticLabel: 'Continuous opacity',
-                                onChanged: (v) => setState(() => _opacity = v),
-                                onChangeEnd: (v) =>
-                                    setState(() => _opacity = v),
-                              ),
-                              Text(
-                                'Opacity: ${(_opacity * _percentScale).round()}%',
-                                style: ts(
-                                  context.type.uiSmall,
-                                  c.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          width: Specimen.sliderWidth,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              BbSlider(
-                                value: _steps,
-                                min: _minSteps,
-                                max: _maxSteps,
-                                divisions: _stepDivisions,
-                                semanticLabel: 'Discrete steps',
-                                onChanged: (v) => setState(() => _steps = v),
-                                onChangeEnd: (v) => setState(() => _steps = v),
-                              ),
-                              Text(
-                                'Steps: ${_steps.round()}',
-                                style: ts(
-                                  context.type.uiSmall,
-                                  c.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          width: Specimen.sliderWidth,
-                          child: const BbSlider(
-                            value: _initialOpacity,
-                            semanticLabel: 'Disabled slider',
-                          ),
-                        ),
-                      ],
-                    ),
-                    const _Section('Segmented controls'),
-                    Wrap(
-                      spacing: Space.lg,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Segmented<String>(
-                            value: _mode,
-                            options: const [
-                              SegmentOption(value: 'design', label: 'Design'),
-                              SegmentOption(value: 'animate', label: 'Animate'),
-                              SegmentOption(value: 'preview', label: 'Preview'),
-                            ],
-                            onChanged: (v) => setState(() => _mode = v),
-                          ),
-                        ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Segmented<String>(
-                            value: _align,
-                            options: const [
-                              SegmentOption(
-                                value: 'left',
-                                icon: Ico.indent,
-                                tooltip: 'Align left',
-                              ),
-                              SegmentOption(
-                                value: 'center',
-                                icon: Ico.divider,
-                                tooltip: 'Align center',
-                              ),
-                              SegmentOption(
-                                value: 'right',
-                                icon: Ico.outdent,
-                                tooltip: 'Align right',
-                              ),
-                            ],
-                            onChanged: (v) => setState(() => _align = v),
-                          ),
-                        ),
-                        const SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Segmented<String>(
-                            value: 'design',
-                            options: [
-                              SegmentOption(value: 'design', label: 'Locked'),
-                              SegmentOption(value: 'other', label: 'Other'),
-                            ],
-                            onChanged: null,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const _Section('Colour swatches and picker'),
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.lg,
-                      crossAxisAlignment: WrapCrossAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: compact ? double.infinity : Specimen.column,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: Space.md,
-                            children: [
-                              Wrap(
-                                spacing: Space.sm,
-                                runSpacing: Space.sm,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  SwatchButton(
-                                    color: c.accent,
-                                    selected: true,
-                                    tooltip: 'Selected swatch',
-                                    onPressed: () {},
-                                  ),
-                                  SwatchButton(
-                                    color: c.accent.withValues(
-                                      alpha: Alpha.muted,
-                                    ),
-                                    tooltip: 'Translucent swatch',
-                                    onPressed: () {},
-                                  ),
-                                  SwatchButton(
-                                    color: null,
-                                    tooltip: 'None',
-                                    onPressed: () {},
-                                  ),
-                                  SwatchButton(color: c.infoBg),
-                                ],
-                              ),
-                              SwatchGrid(
-                                colors: swatches,
-                                selected: _pickerColor,
-                                allowNone: true,
-                                onSelected: (next) =>
-                                    setState(() => _pickerColor = next),
-                              ),
-                              Builder(
-                                builder: (b) => SecondaryButton(
-                                  label: 'Open picker popover',
-                                  onTap: () => _openPicker(
-                                    b,
-                                    current: _pickerColor,
-                                    onUpdate: (next) =>
-                                        setState(() => _pickerColor = next),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.all(Space.md),
-                          decoration: BoxDecoration(
-                            color: c.bgElevated,
-                            borderRadius: Radii.panel,
-                            border: Border.all(color: c.border),
-                          ),
-                          child: ColorPickerPanel(
-                            color: _pickerColor,
-                            swatches: swatches,
-                            onChanged: (next) =>
-                                setState(() => _pickerColor = next),
-                            onChangeEnd: (next) =>
-                                setState(() => _pickerColor = next),
-                            onChangeCancel: (prev) =>
-                                setState(() => _pickerColor = prev),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const _Section('Zoom control'),
-                    Wrap(
-                      spacing: Space.lg,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ZoomControl(
-                            zoom: _zoom,
-                            min: _minZoom,
-                            max: _maxZoom,
-                            onZoomOut: () => setState(
-                              () => _zoom = (_zoom / _zoomFactor).clamp(
-                                _minZoom,
-                                _maxZoom,
-                              ),
-                            ),
-                            onZoomIn: () => setState(
-                              () => _zoom = (_zoom * _zoomFactor).clamp(
-                                _minZoom,
-                                _maxZoom,
-                              ),
-                            ),
-                            onLabelPressed: () =>
-                                setState(() => _zoom = _initialZoom),
-                            onFit: () => setState(() => _zoom = _initialZoom),
-                          ),
-                        ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ZoomControl(
-                            zoom: _minZoom,
-                            min: _minZoom,
-                            max: _maxZoom,
-                            onZoomOut: () {},
-                            onZoomIn: () {},
-                          ),
-                        ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ZoomControl(
-                            zoom: _maxZoom,
-                            min: _minZoom,
-                            max: _maxZoom,
-                            onZoomOut: () {},
-                            onZoomIn: () {},
-                          ),
-                        ),
-                      ],
-                    ),
-                    const _Section('Composed workspace'),
-                    if (compact)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: Space.md,
-                        children: [
                           SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: ToolRail(
                               direction: Axis.horizontal,
+                              semanticLabel: 'Horizontal tools',
                               children: toolButtons,
                             ),
                           ),
-                          treePanel,
-                          inspectorPanel,
-                        ],
-                      )
-                    else
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: Space.lg,
-                        children: [
-                          ToolRail(children: toolButtons),
-                          Expanded(flex: _treeFlex, child: treePanel),
-                          Expanded(flex: _inspectorFlex, child: inspectorPanel),
                         ],
                       ),
-                  ],
+                      const _Section('Number fields and sliders'),
+                      Wrap(
+                        spacing: Space.lg,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: Specimen.numberField,
+                            child: NumberField(
+                              label: 'Angle',
+                              unit: '°',
+                              value: _angle,
+                              min: _minAngle,
+                              max: _maxAngle,
+                              step: _stepFine,
+                              precision: _precisionOne,
+                              onChanged: (v) => setState(() => _angle = v),
+                              onChangeEnd: (v) => setState(() => _angle = v),
+                            ),
+                          ),
+                          SizedBox(
+                            width: Specimen.numberField,
+                            child: const NumberField(
+                              label: 'Z',
+                              unit: 'px',
+                              value: 0,
+                              enabled: false,
+                            ),
+                          ),
+                          SizedBox(
+                            width: Specimen.sliderWidth,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                BbSlider(
+                                  value: _opacity,
+                                  semanticLabel: 'Continuous opacity',
+                                  intent: SetOpacityIntent.new,
+                                ),
+                                Text(
+                                  'Opacity: ${(_opacity * _percentScale).round()}%',
+                                  style: ts(
+                                    context.type.uiSmall,
+                                    c.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            width: Specimen.sliderWidth,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                BbSlider(
+                                  value: _steps,
+                                  min: _minSteps,
+                                  max: _maxSteps,
+                                  divisions: _stepDivisions,
+                                  semanticLabel: 'Discrete steps',
+                                  intent: SetStepsIntent.new,
+                                ),
+                                Text(
+                                  'Steps: ${_steps.round()}',
+                                  style: ts(
+                                    context.type.uiSmall,
+                                    c.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            width: Specimen.sliderWidth,
+                            child: const BbSlider(
+                              value: _initialOpacity,
+                              semanticLabel: 'Disabled slider',
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _Section('Segmented controls'),
+                      Wrap(
+                        spacing: Space.lg,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Segmented<String>(
+                              value: _mode,
+                              options: const [
+                                SegmentOption(value: 'design', label: 'Design'),
+                                SegmentOption(
+                                  value: 'animate',
+                                  label: 'Animate',
+                                ),
+                                SegmentOption(
+                                  value: 'preview',
+                                  label: 'Preview',
+                                ),
+                              ],
+                              intent: SetModeIntent.new,
+                            ),
+                          ),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Segmented<String>(
+                              value: _align,
+                              options: const [
+                                SegmentOption(
+                                  value: 'left',
+                                  icon: Ico.indent,
+                                  tooltip: 'Align left',
+                                ),
+                                SegmentOption(
+                                  value: 'center',
+                                  icon: Ico.divider,
+                                  tooltip: 'Align center',
+                                ),
+                                SegmentOption(
+                                  value: 'right',
+                                  icon: Ico.outdent,
+                                  tooltip: 'Align right',
+                                ),
+                              ],
+                              intent: SetAlignIntent.new,
+                            ),
+                          ),
+                          const SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Segmented<String>(
+                              value: 'design',
+                              options: [
+                                SegmentOption(value: 'design', label: 'Locked'),
+                                SegmentOption(value: 'other', label: 'Other'),
+                              ],
+                              intent: _lockedSegment,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _Section('Colour swatches and picker'),
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.lg,
+                        crossAxisAlignment: WrapCrossAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: compact ? double.infinity : Specimen.column,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: Space.md,
+                              children: [
+                                Wrap(
+                                  spacing: Space.sm,
+                                  runSpacing: Space.sm,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    SwatchButton(
+                                      color: c.accent,
+                                      selected: true,
+                                      tooltip: 'Selected swatch',
+                                      intent: const ChooseSwatchIntent(),
+                                    ),
+                                    SwatchButton(
+                                      color: c.accent.withValues(
+                                        alpha: Alpha.muted,
+                                      ),
+                                      tooltip: 'Translucent swatch',
+                                      intent: const ChooseSwatchIntent(),
+                                    ),
+                                    SwatchButton(
+                                      color: null,
+                                      tooltip: 'None',
+                                      intent: const ChooseSwatchIntent(),
+                                    ),
+                                    SwatchButton(color: c.infoBg),
+                                  ],
+                                ),
+                                SwatchGrid(
+                                  colors: swatches,
+                                  selected: _pickerColor,
+                                  allowNone: true,
+                                  intent: SetSampleColorIntent.new,
+                                ),
+                                const SecondaryButton(
+                                  label: 'Open picker popover',
+                                  intent: OpenPickerIntent(PickerTarget.sample),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.all(Space.md),
+                            decoration: BoxDecoration(
+                              color: c.bgElevated,
+                              borderRadius: Radii.panel,
+                              border: Border.all(color: c.border),
+                            ),
+                            child: ColorPickerPanel(
+                              color: _pickerColor,
+                              swatches: swatches,
+                              onChanged: (next) =>
+                                  setState(() => _pickerColor = next),
+                              onChangeEnd: (next) =>
+                                  setState(() => _pickerColor = next),
+                              onChangeCancel: (prev) =>
+                                  setState(() => _pickerColor = prev),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _Section('Zoom control'),
+                      Wrap(
+                        spacing: Space.lg,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          ZoomActions(
+                            zoom: _zoom,
+                            min: _minZoom,
+                            max: _maxZoom,
+                            step: _zoomFactor,
+                            reset: _initialZoom,
+                            fit: () => _initialZoom,
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: ValueListenableBuilder<double>(
+                                valueListenable: _zoom,
+                                builder: (context, zoom, _) => ZoomControl(
+                                  zoom: zoom,
+                                  min: _minZoom,
+                                  max: _maxZoom,
+                                  fit: const ZoomFitIntent(),
+                                ),
+                              ),
+                            ),
+                          ),
+                          for (final zoom in [_minZoom, _maxZoom])
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: ZoomControl(
+                                zoom: zoom,
+                                min: _minZoom,
+                                max: _maxZoom,
+                                zoomOut: const HoldZoomIntent(),
+                                zoomIn: const HoldZoomIntent(),
+                                label: const UnavailableIntent(),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const _Section('Composed workspace'),
+                      if (compact)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: Space.md,
+                          children: [
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: ToolRail(
+                                direction: Axis.horizontal,
+                                children: toolButtons,
+                              ),
+                            ),
+                            treePanel,
+                            inspectorPanel,
+                          ],
+                        )
+                      else
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: Space.lg,
+                          children: [
+                            ToolRail(children: toolButtons),
+                            Expanded(flex: _treeFlex, child: treePanel),
+                            Expanded(
+                              flex: _inspectorFlex,
+                              child: inspectorPanel,
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -810,6 +955,19 @@ class _EditorGalleryState extends State<EditorGallery> {
       ),
     );
   }
+}
+
+/// For the locked segmented control: nothing answers it, so it is disabled.
+Intent _lockedSegment(String value) => const UnavailableIntent();
+
+/// Opens a colour picker popover anchored at the control that invoked it.
+class _OpenPickerAction extends ContextAction<OpenPickerIntent> {
+  _OpenPickerAction(this.open);
+  final Future<void> Function(PickerTarget target, BuildContext trigger) open;
+
+  @override
+  Object? invoke(OpenPickerIntent intent, [BuildContext? context]) =>
+      open(intent.target, context!);
 }
 
 class _Section extends StatelessWidget {

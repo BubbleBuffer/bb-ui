@@ -18,7 +18,7 @@ LayoutBuilder(
     child: AppTheme(
       colors: AppColors.light,
       density: Density.forPlatform(defaultTargetPlatform),
-      child: PrimaryButton(label: 'Save', onTap: save),
+      child: PrimaryButton(label: 'Save', intent: const SaveIntent()),
     ),
   ),
 )
@@ -31,6 +31,43 @@ presentation. Context accessors are `context.colors`, `context.type`,
 `context.metrics` (sizes that follow density), `context.density`,
 `context.touch`, `context.sizeClass` and `context.adaptive(compact: ...,
 medium: ..., expanded: ...)`.
+
+## Intents and built-in behaviours
+
+Interactive controls do not take callbacks. A command control (`IconBtn`,
+`PrimaryButton`, `MenuItem`, `ToolButton`, rows, chips) takes an `intent`; a
+value control (`Toggle`, `Segmented`, `SelectButton`, `SwatchGrid`,
+`DisplayPicker`, `BbSlider`, `StacksCheckbox`) takes `intent: (value) =>
+Intent`. The control looks the Intent up through `Actions`: with an enabled
+Action it runs it on a tap, and with none it draws itself disabled. Text
+inputs, `ColorPickerPanel` and view-state callbacks (`onExpandedChanged`,
+`onToggleExpanded`) keep their callbacks.
+
+```dart
+class SaveIntent extends Intent { const SaveIntent(); }
+
+Actions(
+  actions: {SaveIntent: CallbackAction<SaveIntent>(onInvoke: (_) => save())},
+  child: PrimaryButton(label: 'Save', intent: const SaveIntent()),
+)
+```
+
+`intentHandler` and `valueHandler` (in `actions.dart`) are the lookup the
+controls use, for an app's own controls. A `PaletteCommand` carries an
+`intent`, and `command.invoke(context)` runs it.
+
+Behaviour a component can carry itself is on once the app places one wrapper:
+
+- `ZoomActions(zoom: notifier, fit: ...)` answers `ZoomInIntent`,
+  `ZoomOutIntent`, `ZoomResetIntent` and `ZoomFitIntent` against a
+  `ValueNotifier<double>`; `ZoomControl` uses them by default.
+- `CommandPaletteActions(commands: ...)` answers `OpenCommandPaletteIntent`:
+  it shows the palette and invokes the picked command's intent where the
+  open was asked for. Bind a key with `Shortcuts`.
+- `DismissScope` hides its child on Flutter's `DismissIntent`, for a
+  `NoticeBanner(intent: const DismissIntent())`. bb_ui's modal, sheet,
+  popover and palette routes and `ScreenScaffold`'s back button answer
+  `DismissIntent` by closing the route.
 
 ## Layout and adapting
 
@@ -135,7 +172,7 @@ everything else, so the dark theme is the whole of a dark-first product.
   `DetailPanel` and `KeyValueRow` describe the selected item.
   `SectionHeader` and `SectionLabel` head a section.
 - Buttons: `PrimaryButton`, `SecondaryButton` (also `danger`) and `TextBtn`
-  take an `icon` from `Ico`; a null `onTap` draws the first two disabled and
+  take an `icon` from `Ico`; an `intent` with no enabled Action draws the first two disabled and
   `PrimaryButton(expand: true)` fills the width. `CopyableText(inline: true)` and `CopyButton` copy
   an identifier. `Keycap` and `KeyChord` draw shortcuts.
 - Code entry: `CodeField` takes upper-case letters and digits in `groups`
@@ -163,7 +200,7 @@ Icons come from `Ico`, which maps to Lucide. This version adds `monitor`,
 ## Editor controls (0.10.0)
 
 Neutral editor chrome primitives built from `bb_tokens` with full semantics,
-keyboard navigation, and two-phase continuous gestures (`onChanged` during a
+keyboard navigation, and two-phase continuous gestures (the `intent` during a
 gesture, `onChangeEnd` on commit, `onChangeCancel` on Escape):
 
 - `ToolRail`, `ToolButton`, `ToolRailSeparator`: vertical or horizontal tool
@@ -172,7 +209,7 @@ gesture, `onChangeEnd` on commit, `onChangeCancel` on Escape):
   with horizontal label scrubbing (Shift x10, Alt x0.1), arrow stepping,
   `.`/`,` decimal parsing, min/max clamping, and Escape cancel.
 - `BbSlider`: horizontal continuous or discrete slider with keyboard stepping,
-  slider semantics, and `onChanged`/`onChangeEnd`/`onChangeCancel`.
+  slider semantics, an `intent` per value and `onChangeEnd`/`onChangeCancel`.
 - `Segmented` and `SegmentOption`: mutually exclusive segment strip with
   text and/or icon options.
 - `SwatchButton`, `SwatchGrid`, `ColorPickerPanel`, `showColorPicker`
@@ -180,7 +217,7 @@ gesture, `onChangeEnd` on commit, `onChangeCancel` on Escape):
   checkerboard alpha, "none" state, and popover helper.
 - `TreeRow`, `TreeRowPress`, `TreeRowState`: indented tree item with
   expand/collapse chevron, selection seam, hover-revealed trailing actions,
-  Shift/Ctrl-aware `onPressed`, `onSecondaryTap(Offset)` for context menus
+  Shift/Ctrl-aware `intent(TreeRowPress)`, `onSecondaryTap(Offset)` for context menus
   and inline rename (`onRename`; double-click, F2 or `startRename()`).
 - `ZoomControl`: zoom-out, percentage label button, zoom-in, and optional fit
   button with limit disabling.

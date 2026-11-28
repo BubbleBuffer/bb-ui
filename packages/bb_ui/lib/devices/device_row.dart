@@ -3,6 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../hover.dart';
 import '../icons.dart';
 import '../tokens.dart';
@@ -13,7 +14,7 @@ import '../layout.dart';
 /// [title] is the name, [status] sits after it (a `StatusPill`), [id] is an
 /// identifier in monospace, [meta] are short facts on the line below, and
 /// [trailing] is the row's action (a button or an overflow menu). The whole
-/// row taps when [onTap] is set; the trailing widget takes its own taps.
+/// row taps when [intent] is set; the trailing widget takes its own taps.
 /// A [selected] row has the accent seam on its left edge and a raised tile.
 class DeviceRow extends StatelessWidget {
   const DeviceRow({
@@ -25,7 +26,7 @@ class DeviceRow extends StatelessWidget {
     this.meta = const [],
     this.trailing,
     this.selected = false,
-    this.onTap,
+    this.intent,
   });
   final Ico icon;
   final String title;
@@ -34,7 +35,7 @@ class DeviceRow extends StatelessWidget {
   final List<String> meta;
   final Widget? trailing;
   final bool selected;
-  final VoidCallback? onTap;
+  final Intent? intent;
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +99,7 @@ class DeviceRow extends StatelessWidget {
     return Stack(
       children: [
         Hover(
-          onTap: onTap,
+          onTap: intentHandler(context, intent),
           selected: selected,
           selectedColor: c.bgHover,
           borderRadius: context.shape.ctl,

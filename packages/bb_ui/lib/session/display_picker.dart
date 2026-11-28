@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../hover.dart';
 import '../icons.dart';
 import '../palette.dart' show Keycap;
@@ -54,7 +55,7 @@ class DisplayPicker extends StatelessWidget {
     super.key,
     required this.displays,
     required this.selectedId,
-    required this.onSelect,
+    required this.intent,
     this.title = 'Show display',
     this.subtitle,
     this.shownLabel = 'Showing',
@@ -64,7 +65,10 @@ class DisplayPicker extends StatelessWidget {
   });
   final List<DisplayInfo> displays;
   final String selectedId;
-  final ValueChanged<DisplayInfo> onSelect;
+
+  /// The Intent for a display being picked, by tap or number key. With no
+  /// enabled Action for it the picker does not respond.
+  final Intent Function(DisplayInfo display) intent;
   final String title;
 
   /// The summary at the end of the title ("3 on Studio PC").
@@ -82,12 +86,16 @@ class DisplayPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ty = context.type;
+    final onSelect = displays.isEmpty
+        ? null
+        : valueHandler<DisplayInfo>(context, intent, displays.first);
     return Focus(
       autofocus: autofocus,
       onKeyEvent: (node, event) {
         if (event is! KeyDownEvent) return KeyEventResult.ignored;
         final at = _digitKeys.indexOf(event.logicalKey);
         if (at < 0 || at >= displays.length) return KeyEventResult.ignored;
+        if (onSelect == null) return KeyEventResult.ignored;
         onSelect(displays[at]);
         return KeyEventResult.handled;
       },
@@ -136,7 +144,7 @@ class DisplayPicker extends StatelessWidget {
                 number: i + 1,
                 display: displays[i],
                 selected: displays[i].id == selectedId,
-                onTap: () => onSelect(displays[i]),
+                onTap: onSelect == null ? null : () => onSelect(displays[i]),
               ),
             if (footer != null) ...[
               const Gap(Space.xs),
@@ -161,7 +169,7 @@ class _Map extends StatelessWidget {
   final List<DisplayInfo> displays;
   final String selectedId;
   final String shownLabel;
-  final ValueChanged<DisplayInfo> onSelect;
+  final ValueChanged<DisplayInfo>? onSelect;
 
   static const _height = Sizes.displayMap;
   static const _pad = Space.md;
@@ -210,7 +218,9 @@ class _Map extends StatelessWidget {
                     selected: displays[i].id == selectedId,
                     shownLabel: shownLabel,
                     label: displays[i].label,
-                    onTap: () => onSelect(displays[i]),
+                    onTap: onSelect == null
+                        ? null
+                        : () => onSelect!(displays[i]),
                   ),
                 ),
             ],
@@ -232,7 +242,7 @@ class _Tile extends StatelessWidget {
   final int number;
   final bool selected;
   final String shownLabel, label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -290,7 +300,7 @@ class _Row extends StatelessWidget {
   final int number;
   final DisplayInfo display;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {

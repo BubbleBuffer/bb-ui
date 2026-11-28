@@ -4,6 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../icons.dart';
 
 @immutable
@@ -11,6 +12,7 @@ class PaletteCommand {
   const PaletteCommand({
     required this.id,
     required this.title,
+    required this.intent,
     this.subtitle = '',
     this.group,
     this.shortcutLabel,
@@ -23,6 +25,9 @@ class PaletteCommand {
   /// Unique among the commands shown; the palette reports the picked one.
   final String id;
   final String title;
+
+  /// What running the command does; [invoke] sends it through `Actions`.
+  final Intent intent;
 
   /// Muted text after the title (a path, a hint). Filtering reads it too.
   final String subtitle;
@@ -47,4 +52,14 @@ class PaletteCommand {
 
   /// The key of the row, so a host's tests and tools can find it.
   final Key? rowKey;
+
+  /// Runs [intent] through the nearest enabled Action above [context], unless
+  /// the command is disabled. Returns whether an Action ran. Pass the context
+  /// of the screen that asked for the palette, not the palette's own.
+  bool invoke(BuildContext context) {
+    if (!enabled) return false;
+    final run = intentHandler(context, intent);
+    run?.call();
+    return run != null;
+  }
 }

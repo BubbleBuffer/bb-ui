@@ -1,6 +1,7 @@
 /// BubbleBuffer UI primitives, without Material.
 library;
 
+export 'actions.dart';
 export 'buttons.dart';
 export 'color_picker.dart';
 export 'devices.dart';

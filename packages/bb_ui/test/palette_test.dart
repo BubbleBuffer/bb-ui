@@ -9,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 Future<void> _pump(
   WidgetTester tester,
   Widget home, {
@@ -40,10 +42,11 @@ Future<void> _pump(
 }
 
 const _commands = [
-  PaletteCommand(id: 'home', title: 'Go home', icon: Ico.home),
+  PaletteCommand(id: 'home', title: 'Go home', intent: Ping(), icon: Ico.home),
   PaletteCommand(
     id: 'new',
     title: 'New page',
+    intent: Ping(),
     group: 'Pages',
     icon: Ico.compose,
     shortcutLabel: 'Ctrl+N',
@@ -51,12 +54,14 @@ const _commands = [
   PaletteCommand(
     id: 'open',
     title: 'Open page',
+    intent: Ping(),
     subtitle: 'by title',
     group: 'Pages',
   ),
   PaletteCommand(
     id: 'trash',
     title: 'Move to trash',
+    intent: Ping(),
     group: 'Pages',
     enabled: false,
     disabledReason: 'No page open',
@@ -64,10 +69,16 @@ const _commands = [
   PaletteCommand(
     id: 'sidebar',
     title: 'Toggle sidebar',
+    intent: Ping(),
     group: 'View',
     shortcutLabel: 'Ctrl+B',
   ),
-  PaletteCommand(id: 'terminal', title: 'Show terminal', group: 'View'),
+  PaletteCommand(
+    id: 'terminal',
+    title: 'Show terminal',
+    intent: Ping(),
+    group: 'View',
+  ),
 ];
 
 Finder _row(String id) => find.byKey(ValueKey('palette-row-$id'));
@@ -198,8 +209,18 @@ void main() {
 
     testWidgets('the better match comes first within a group', (tester) async {
       const commands = [
-        PaletteCommand(id: 'late', title: 'Open recent', group: 'G'),
-        PaletteCommand(id: 'early', title: 'Recent files', group: 'G'),
+        PaletteCommand(
+          id: 'late',
+          title: 'Open recent',
+          intent: Ping(),
+          group: 'G',
+        ),
+        PaletteCommand(
+          id: 'early',
+          title: 'Recent files',
+          intent: Ping(),
+          group: 'G',
+        ),
       ];
       await _pump(tester, _Probe().palette(commands: commands));
       expect(_ids(tester, commands), ['late', 'early']);
@@ -209,8 +230,13 @@ void main() {
 
     testWidgets('a subtitle matches, below any title match', (tester) async {
       const commands = [
-        PaletteCommand(id: 'a', title: 'Alpha', subtitle: 'about beta'),
-        PaletteCommand(id: 'b', title: 'Beta'),
+        PaletteCommand(
+          id: 'a',
+          title: 'Alpha',
+          intent: Ping(),
+          subtitle: 'about beta',
+        ),
+        PaletteCommand(id: 'b', title: 'Beta', intent: Ping()),
       ];
       await _pump(tester, _Probe().palette(commands: commands));
       await _type(tester, 'beta');
@@ -236,7 +262,7 @@ void main() {
     ) async {
       final commands = [
         for (var i = 0; i < 40; i++)
-          PaletteCommand(id: 'c$i', title: 'Command $i'),
+          PaletteCommand(id: 'c$i', title: 'Command $i', intent: const Ping()),
       ];
       await _pump(
         tester,
