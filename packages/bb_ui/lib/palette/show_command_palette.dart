@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../tokens.dart';
 import 'command_palette.dart';
 import 'palette_command.dart';
@@ -103,22 +104,26 @@ class CommandPaletteRoute extends PopupRoute<PaletteCommand> {
       onRun: (command) => Navigator.of(context).pop(command),
       onClose: () => Navigator.of(context).maybePop(),
     );
-    if (context.windowSizeClass.isCompact) return palette;
-    return Align(
-      alignment: Alignment.topCenter,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          Space.lg,
-          size.height * Layout.paletteTop,
-          Space.lg,
-          Space.lg,
-        ),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: Widths.palette,
-            maxHeight: size.height * Layout.paletteHeight,
+    if (context.windowSizeClass.isCompact) {
+      return RouteDismissActions(child: palette);
+    }
+    return RouteDismissActions(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            Space.lg,
+            size.height * Layout.paletteTop,
+            Space.lg,
+            Space.lg,
           ),
-          child: palette,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: Widths.palette,
+              maxHeight: size.height * Layout.paletteHeight,
+            ),
+            child: palette,
+          ),
         ),
       ),
     );

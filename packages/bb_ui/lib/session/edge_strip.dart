@@ -3,6 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../hover.dart';
 import '../icons.dart';
 import '../lines.dart';
@@ -32,7 +33,7 @@ class EdgeTab extends StatelessWidget {
     this.value,
     this.mark,
     this.opened = false,
-    this.onTap,
+    required this.intent,
   });
   final String label;
   final String? value;
@@ -42,7 +43,9 @@ class EdgeTab extends StatelessWidget {
 
   /// Whether the strip is open; turns the chevron.
   final bool opened;
-  final VoidCallback? onTap;
+
+  /// What a tap does (open or close the strip).
+  final Intent intent;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +58,7 @@ class EdgeTab extends StatelessWidget {
       child: DecoratedBox(
         decoration: _surface(c),
         child: Hover(
-          onTap: onTap,
+          onTap: intentHandler(context, intent),
           borderRadius: _hanging,
           lift: 0,
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
@@ -151,7 +154,7 @@ class EdgeStripButton extends StatelessWidget {
     this.selected = false,
     this.signal = false,
     this.menu = false,
-    this.onTap,
+    required this.intent,
   });
   final Ico icon;
   final String? label;
@@ -161,7 +164,9 @@ class EdgeStripButton extends StatelessWidget {
   final bool selected;
   final bool signal;
   final bool menu;
-  final VoidCallback? onTap;
+
+  /// What a tap does. With no enabled Action for it the button is inert.
+  final Intent intent;
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +178,7 @@ class EdgeStripButton extends StatelessWidget {
       label: label ?? semanticLabel,
       excludeSemantics: true,
       child: Hover(
-        onTap: onTap,
+        onTap: intentHandler(context, intent),
         selected: selected,
         selectedColor: c.bgPressed,
         radius: Radii.md,

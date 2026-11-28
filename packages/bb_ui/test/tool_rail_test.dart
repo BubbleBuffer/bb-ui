@@ -4,6 +4,13 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
+/// An Intent nobody answers, so the button draws disabled.
+class _Unanswered extends Intent {
+  const _Unanswered();
+}
+
 Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     AppTheme(
@@ -29,25 +36,32 @@ void main() {
     String? pressed;
     await _pump(
       t,
-      ToolRail(
-        children: [
-          ToolButton(
-            icon: Ico.pointer,
-            tooltip: 'Select',
-            shortcut: 'V',
-            selected: true,
-            onPressed: () => pressed = 'select',
-          ),
-          ToolButton(
-            icon: Ico.square,
-            tooltip: 'Rectangle',
-            shortcut: 'R',
-            selected: false,
-            onPressed: () => pressed = 'rect',
-          ),
-          const ToolRailSeparator(),
-          const ToolButton(icon: Ico.lock, tooltip: 'Locked', onPressed: null),
-        ],
+      Answer(
+        onPing: (ping) => pressed = ping.tag as String,
+        child: ToolRail(
+          children: [
+            ToolButton(
+              icon: Ico.pointer,
+              tooltip: 'Select',
+              shortcut: 'V',
+              selected: true,
+              intent: const Ping('select'),
+            ),
+            ToolButton(
+              icon: Ico.square,
+              tooltip: 'Rectangle',
+              shortcut: 'R',
+              selected: false,
+              intent: const Ping('rect'),
+            ),
+            const ToolRailSeparator(),
+            const ToolButton(
+              icon: Ico.lock,
+              tooltip: 'Locked',
+              intent: _Unanswered(),
+            ),
+          ],
+        ),
       ),
     );
 

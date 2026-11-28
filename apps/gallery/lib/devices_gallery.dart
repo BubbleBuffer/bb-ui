@@ -5,12 +5,60 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import 'gallery_actions.dart';
 import 'gallery_tokens.dart';
 
-class DevicesGallery extends StatefulWidget {
-  const DevicesGallery({super.key, required this.onThemeChanged});
+/// Chooses the device whose detail the panel shows.
+class SelectDeviceIntent extends Intent {
+  const SelectDeviceIntent(this.id);
+  final String id;
+}
 
-  final VoidCallback onThemeChanged;
+/// Asks to forget the selected device; a dialog confirms.
+class ForgetDeviceIntent extends Intent {
+  const ForgetDeviceIntent();
+}
+
+// The buttons below do nothing in the specimen; each still names what it is
+// for, and the page answers it with an Action that has no effect.
+
+/// Opens this PC's settings.
+class ManageHostIntent extends Intent {
+  const ManageHostIntent();
+}
+
+/// Starts pairing a new PC.
+class PairPcIntent extends Intent {
+  const PairPcIntent();
+}
+
+/// Connects to a PC.
+class ConnectIntent extends Intent {
+  const ConnectIntent();
+}
+
+/// Renames a device.
+class RenameDeviceIntent extends Intent {
+  const RenameDeviceIntent();
+}
+
+/// Removes a PC from the list.
+class RemoveDeviceIntent extends Intent {
+  const RemoveDeviceIntent();
+}
+
+/// Tries the connection again.
+class TryAgainIntent extends Intent {
+  const TryAgainIntent();
+}
+
+/// Returns to the list of PCs.
+class BackToPcsIntent extends Intent {
+  const BackToPcsIntent();
+}
+
+class DevicesGallery extends StatefulWidget {
+  const DevicesGallery({super.key});
 
   @override
   State<DevicesGallery> createState() => _DevicesGalleryState();
@@ -24,7 +72,28 @@ class _DevicesGalleryState extends State<DevicesGallery> {
   final _code = TextEditingController();
   String _selected = 'studio';
   String _answer = 'No answer yet';
-  bool _dismissed = false;
+
+  late final Map<Type, Action<Intent>> _actions = {
+    SelectDeviceIntent: CallbackAction<SelectDeviceIntent>(
+      onInvoke: (intent) {
+        setState(() => _selected = intent.id);
+        return null;
+      },
+    ),
+    ForgetDeviceIntent: CallbackAction<ForgetDeviceIntent>(
+      onInvoke: (_) => _confirm(),
+    ),
+    ManageHostIntent: _noop<ManageHostIntent>(),
+    PairPcIntent: _noop<PairPcIntent>(),
+    ConnectIntent: _noop<ConnectIntent>(),
+    RenameDeviceIntent: _noop<RenameDeviceIntent>(),
+    RemoveDeviceIntent: _noop<RemoveDeviceIntent>(),
+    TryAgainIntent: _noop<TryAgainIntent>(),
+    BackToPcsIntent: _noop<BackToPcsIntent>(),
+  };
+
+  static Action<Intent> _noop<T extends Intent>() =>
+      CallbackAction<T>(onInvoke: (_) => null);
 
   @override
   void dispose() {
@@ -59,7 +128,11 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           title: 'DESKTOP-K9TR',
           status: const StatusPill('Hosting', kind: StatusKind.active),
           meta: const ['Pixel 8 connected', 'Admin mode off'],
-          trailing: TextBtn('Manage', icon: Ico.settings, onTap: () {}),
+          trailing: TextBtn(
+            'Manage',
+            icon: Ico.settings,
+            intent: const ManageHostIntent(),
+          ),
         ),
         const Gap(Space.xl),
         SectionHeader(
@@ -69,7 +142,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
             label: 'Pair a new PC',
             icon: Ico.plus,
             size: ControlSize.xl,
-            onTap: () {},
+            intent: const PairPcIntent(),
           ),
         ),
         const Gap(Space.md),
@@ -81,12 +154,12 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           id: 'H4PD-R8TN-B7QK-2M9X',
           meta: const ['Last mode Game'],
           selected: _selected == 'studio',
-          onTap: () => setState(() => _selected = 'studio'),
+          intent: const SelectDeviceIntent('studio'),
           trailing: PrimaryButton(
             label: 'Connect',
             icon: Ico.monitorPlay,
             size: ControlSize.lg,
-            onTap: () {},
+            intent: const ConnectIntent(),
           ),
         ),
         DeviceRow(
@@ -97,11 +170,11 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           id: 'Q2WF-7KXM-JD3R-5PNA',
           meta: const ['Last mode Work'],
           selected: _selected == 'living',
-          onTap: () => setState(() => _selected = 'living'),
+          intent: const SelectDeviceIntent('living'),
           trailing: SecondaryButton(
             label: 'Connect',
             size: ControlSize.lg,
-            onTap: () {},
+            intent: const ConnectIntent(),
           ),
         ),
         DeviceRow(
@@ -112,10 +185,11 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           id: 'Z8TC-1VEH-QBWD-4LSK',
           meta: const ['Last seen 2 Oct'],
           selected: _selected == 'office',
-          onTap: () => setState(() => _selected = 'office'),
+          intent: const SelectDeviceIntent('office'),
           trailing: const SecondaryButton(
             label: 'Connect',
             size: ControlSize.lg,
+            intent: UnavailableIntent(),
           ),
         ),
       ],
@@ -143,7 +217,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           icon: Ico.monitorPlay,
           size: ControlSize.xxl,
           expand: true,
-          onTap: () {},
+          intent: const ConnectIntent(),
         ),
         // Both ends of the row when they fit, stacked when the text is large.
         Wrap(
@@ -153,280 +227,294 @@ class _DevicesGalleryState extends State<DevicesGallery> {
               'Rename',
               icon: Ico.pencil,
               size: ControlSize.lg,
-              onTap: () {},
+              intent: const RenameDeviceIntent(),
             ),
             TextBtn(
               'Forget',
               icon: Ico.trash,
               size: ControlSize.lg,
               color: c.inlineCodeText,
-              onTap: _confirm,
+              intent: const ForgetDeviceIntent(),
             ),
           ],
         ),
       ],
     );
-    return ColoredBox(
-      color: c.bgPrimary,
-      child: SafeArea(
-        child: SingleChildScrollView(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: PageWidths.wide),
-              child: Padding(
-                padding: EdgeInsets.all(compact ? Space.xl : Space.xxxl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          'Devices and pairing',
-                          style: tsDisplay(context.type.h1, c.textPrimary),
-                        ),
-                        TextBtn(
-                          c.dark ? 'Use light theme' : 'Use dark theme',
-                          key: const ValueKey('theme-toggle'),
-                          onTap: widget.onThemeChanged,
-                          size: ControlSize.xl,
-                        ),
-                      ],
-                    ),
-                    const _Section('Device list and detail'),
-                    if (compact)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [list, const Gap(Space.xl), detail],
-                      )
-                    else
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+    return Actions(
+      actions: _actions,
+      child: ColoredBox(
+        color: c.bgPrimary,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: PageWidths.wide),
+                child: Padding(
+                  padding: EdgeInsets.all(compact ? Space.xl : Space.xxxl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Expanded(flex: Specimen.listFlex, child: list),
-                          const Gap(Space.xxl),
-                          Expanded(flex: Specimen.detailFlex, child: detail),
+                          Text(
+                            'Devices and pairing',
+                            style: tsDisplay(context.type.h1, c.textPrimary),
+                          ),
+                          TextBtn(
+                            c.dark ? 'Use light theme' : 'Use dark theme',
+                            key: const ValueKey('theme-toggle'),
+                            intent: const ToggleThemeIntent(),
+                            size: ControlSize.xl,
+                          ),
                         ],
                       ),
-                    const Gap(Space.md),
-                    Text(
-                      'Confirm answer: $_answer',
-                      style: ts(context.type.uiSmall, c.textSecondary),
-                    ),
-                    const _Section('Status'),
-                    const Wrap(
-                      spacing: Space.sm,
-                      runSpacing: Space.sm,
-                      children: [
-                        StatusPill('Online', kind: StatusKind.online),
-                        StatusPill('Offline', kind: StatusKind.offline),
-                        StatusPill('Hosting', kind: StatusKind.active),
-                        StatusPill('1 request', kind: StatusKind.attention),
-                        StatusPill('Refused', kind: StatusKind.danger),
-                        StatusPill('Draft'),
-                      ],
-                    ),
-                    const _Section('Buttons'),
-                    Wrap(
-                      spacing: Space.md,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        PrimaryButton(
-                          label: 'Connect',
-                          icon: Ico.monitorPlay,
-                          onTap: () {},
+                      const _Section('Device list and detail'),
+                      if (compact)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [list, const Gap(Space.xl), detail],
+                        )
+                      else
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: Specimen.listFlex, child: list),
+                            const Gap(Space.xxl),
+                            Expanded(flex: Specimen.detailFlex, child: detail),
+                          ],
                         ),
-                        const PrimaryButton(label: 'Connect', onTap: null),
-                        SecondaryButton(
-                          label: 'Try again',
-                          icon: Ico.refresh,
-                          onTap: () {},
-                        ),
-                        SecondaryButton(
-                          label: 'Remove',
-                          icon: Ico.trash,
-                          danger: true,
-                          onTap: () {},
-                        ),
-                        const SecondaryButton(label: 'Unavailable'),
-                        TextBtn('Back to your PCs', onTap: () {}),
-                      ],
-                    ),
-                    const _Section('Code entry and display'),
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.xl,
-                      children: [
-                        SizedBox(
-                          width: compact ? double.infinity : Specimen.column,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(
-                                'PC ID',
-                                style: ts(context.type.ui, c.textPrimary),
-                              ),
-                              const Gap(Space.sm),
-                              CodeField(
-                                fieldKey: const ValueKey('id-field'),
-                                controller: _id,
-                                groups: _idGroups,
-                                placeholder: 'XXXX-XXXX-XXXX-XXXX',
-                                semanticLabel: 'PC ID',
-                                onChanged: (_) => setState(() {}),
-                              ),
-                              const Gap(Space.lg),
-                              Text(
-                                'One-time code',
-                                style: ts(context.type.ui, c.textPrimary),
-                              ),
-                              const Gap(Space.sm),
-                              CodeField(
-                                fieldKey: const ValueKey('code-field'),
-                                controller: _code,
-                                groups: _codeGroups,
-                                placeholder: 'XXXX-XXXX',
-                                semanticLabel: 'One-time code',
-                                onChanged: (_) => setState(() {}),
-                              ),
-                              const Gap(Space.sm),
-                              Text(
-                                'Typed: ${codeCharacters(_id.text, _idGroups).length} '
-                                'of 16 and '
-                                '${codeCharacters(_code.text, _codeGroups).length} of 8',
-                                style: ts(
-                                  context.type.uiSmall,
-                                  c.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          width: compact ? double.infinity : Specimen.column,
-                          child: const Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              OneTimeCode(
-                                '7KQ2M9XP',
-                                groups: Specimen.codeGroups,
-                                label: 'One-time code',
-                                caption: 'Works once and expires in 5 minutes.',
-                              ),
-                              Gap(Space.lg),
-                              ComparisonNumber(
-                                '482913',
-                                label: 'Number on this device',
-                                caption: 'Studio PC',
-                              ),
-                            ],
-                          ),
-                        ),
-                        QrFrame(
-                          size: Specimen.qr,
-                          caption: 'Scan with the phone camera',
-                          // A stand-in for a real code: the glyph scaled up to
-                          // fill the frame, with its light stroke.
-                          child: FittedBox(
-                            child: Icon20(
-                              Ico.qrCode,
-                              size: IconSize.xxl,
-                              stroke: Stroke.hair,
-                              color: QrFrame.ink,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const _Section('Notices'),
-                    const NoticeBanner(
-                      message:
-                          'If the PC is asleep or its display is off, it may '
-                          'not send video. Wake it, then try again.',
-                    ),
-                    const Gap(Space.md),
-                    const NoticeBanner(
-                      kind: NoticeKind.success,
-                      title: 'Paired',
-                      message: 'Studio PC is in your list.',
-                    ),
-                    const Gap(Space.md),
-                    const NoticeBanner(
-                      kind: NoticeKind.attention,
-                      title: 'Input to the elevated window is blocked',
-                      message:
-                          'Video keeps playing. Run the host as administrator '
-                          'to send input there.',
-                    ),
-                    const Gap(Space.md),
-                    if (!_dismissed)
-                      NoticeBanner(
-                        kind: NoticeKind.danger,
-                        title: "The stream didn't start",
-                        message:
-                            'Studio PC accepted this device, but no video '
-                            'arrived within 8 seconds.',
-                        actions: [
+                      const Gap(Space.md),
+                      Text(
+                        'Confirm answer: $_answer',
+                        style: ts(context.type.uiSmall, c.textSecondary),
+                      ),
+                      const _Section('Status'),
+                      const Wrap(
+                        spacing: Space.sm,
+                        runSpacing: Space.sm,
+                        children: [
+                          StatusPill('Online', kind: StatusKind.online),
+                          StatusPill('Offline', kind: StatusKind.offline),
+                          StatusPill('Hosting', kind: StatusKind.active),
+                          StatusPill('1 request', kind: StatusKind.attention),
+                          StatusPill('Refused', kind: StatusKind.danger),
+                          StatusPill('Draft'),
+                        ],
+                      ),
+                      const _Section('Buttons'),
+                      Wrap(
+                        spacing: Space.md,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
                           PrimaryButton(
-                            label: 'Try again',
-                            icon: Ico.refresh,
-                            size: ControlSize.lg,
-                            onTap: () {},
+                            label: 'Connect',
+                            icon: Ico.monitorPlay,
+                            intent: const ConnectIntent(),
+                          ),
+                          const PrimaryButton(
+                            label: 'Connect',
+                            intent: UnavailableIntent(),
                           ),
                           SecondaryButton(
-                            label: 'Back to your PCs',
-                            size: ControlSize.lg,
-                            onTap: () {},
+                            label: 'Try again',
+                            icon: Ico.refresh,
+                            intent: const TryAgainIntent(),
+                          ),
+                          SecondaryButton(
+                            label: 'Remove',
+                            icon: Ico.trash,
+                            danger: true,
+                            intent: const RemoveDeviceIntent(),
+                          ),
+                          const SecondaryButton(
+                            label: 'Unavailable',
+                            intent: UnavailableIntent(),
+                          ),
+                          TextBtn(
+                            'Back to your PCs',
+                            intent: const BackToPcsIntent(),
                           ),
                         ],
-                        onDismiss: () => setState(() => _dismissed = true),
                       ),
-                    const _Section('Empty state and confirm'),
-                    Wrap(
-                      spacing: Space.xxl,
-                      runSpacing: Space.xl,
-                      children: [
-                        SizedBox(
-                          width: compact ? double.infinity : Widths.form,
-                          child: EmptyState(
-                            icon: Ico.monitor,
-                            title: 'No PCs yet',
-                            message:
-                                'Open the pairing screen on the PC, then '
-                                'enter its ID and code here.',
-                            action: PrimaryButton(
-                              label: 'Pair a PC',
-                              icon: Ico.plus,
-                              onTap: () {},
+                      const _Section('Code entry and display'),
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.xl,
+                        children: [
+                          SizedBox(
+                            width: compact ? double.infinity : Specimen.column,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(
+                                  'PC ID',
+                                  style: ts(context.type.ui, c.textPrimary),
+                                ),
+                                const Gap(Space.sm),
+                                CodeField(
+                                  fieldKey: const ValueKey('id-field'),
+                                  controller: _id,
+                                  groups: _idGroups,
+                                  placeholder: 'XXXX-XXXX-XXXX-XXXX',
+                                  semanticLabel: 'PC ID',
+                                  onChanged: (_) => setState(() {}),
+                                ),
+                                const Gap(Space.lg),
+                                Text(
+                                  'One-time code',
+                                  style: ts(context.type.ui, c.textPrimary),
+                                ),
+                                const Gap(Space.sm),
+                                CodeField(
+                                  fieldKey: const ValueKey('code-field'),
+                                  controller: _code,
+                                  groups: _codeGroups,
+                                  placeholder: 'XXXX-XXXX',
+                                  semanticLabel: 'One-time code',
+                                  onChanged: (_) => setState(() {}),
+                                ),
+                                const Gap(Space.sm),
+                                Text(
+                                  'Typed: ${codeCharacters(_id.text, _idGroups).length} '
+                                  'of 16 and '
+                                  '${codeCharacters(_code.text, _codeGroups).length} of 8',
+                                  style: ts(
+                                    context.type.uiSmall,
+                                    c.textSecondary,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        SizedBox(
-                          width: Widths.dialog,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: c.bgElevated,
-                              borderRadius: Radii.panel,
-                              border: Border.all(color: c.border),
+                          SizedBox(
+                            width: compact ? double.infinity : Specimen.column,
+                            child: const Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                OneTimeCode(
+                                  '7KQ2M9XP',
+                                  groups: Specimen.codeGroups,
+                                  label: 'One-time code',
+                                  caption:
+                                      'Works once and expires in 5 minutes.',
+                                ),
+                                Gap(Space.lg),
+                                ComparisonNumber(
+                                  '482913',
+                                  label: 'Number on this device',
+                                  caption: 'Studio PC',
+                                ),
+                              ],
                             ),
-                            child: ConfirmBox(
-                              title: 'Remove this PC?',
+                          ),
+                          QrFrame(
+                            size: Specimen.qr,
+                            caption: 'Scan with the phone camera',
+                            // A stand-in for a real code: the glyph scaled up to
+                            // fill the frame, with its light stroke.
+                            child: FittedBox(
+                              child: Icon20(
+                                Ico.qrCode,
+                                size: IconSize.xxl,
+                                stroke: Stroke.hair,
+                                color: QrFrame.ink,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _Section('Notices'),
+                      const NoticeBanner(
+                        message:
+                            'If the PC is asleep or its display is off, it may '
+                            'not send video. Wake it, then try again.',
+                      ),
+                      const Gap(Space.md),
+                      const NoticeBanner(
+                        kind: NoticeKind.success,
+                        title: 'Paired',
+                        message: 'Studio PC is in your list.',
+                      ),
+                      const Gap(Space.md),
+                      const NoticeBanner(
+                        kind: NoticeKind.attention,
+                        title: 'Input to the elevated window is blocked',
+                        message:
+                            'Video keeps playing. Run the host as administrator '
+                            'to send input there.',
+                      ),
+                      const Gap(Space.md),
+                      DismissScope(
+                        child: NoticeBanner(
+                          kind: NoticeKind.danger,
+                          title: "The stream didn't start",
+                          message:
+                              'Studio PC accepted this device, but no video '
+                              'arrived within 8 seconds.',
+                          actions: [
+                            PrimaryButton(
+                              label: 'Try again',
+                              icon: Ico.refresh,
+                              size: ControlSize.lg,
+                              intent: const TryAgainIntent(),
+                            ),
+                            SecondaryButton(
+                              label: 'Back to your PCs',
+                              size: ControlSize.lg,
+                              intent: const BackToPcsIntent(),
+                            ),
+                          ],
+                          intent: const DismissIntent(),
+                        ),
+                      ),
+                      const _Section('Empty state and confirm'),
+                      Wrap(
+                        spacing: Space.xxl,
+                        runSpacing: Space.xl,
+                        children: [
+                          SizedBox(
+                            width: compact ? double.infinity : Widths.form,
+                            child: EmptyState(
+                              icon: Ico.monitor,
+                              title: 'No PCs yet',
                               message:
-                                  'This device forgets Office PC and its key. '
-                                  'To use it again, pair at the PC.',
-                              confirmLabel: 'Remove',
-                              danger: true,
-                              onDone: (_) {},
+                                  'Open the pairing screen on the PC, then '
+                                  'enter its ID and code here.',
+                              action: PrimaryButton(
+                                label: 'Pair a PC',
+                                icon: Ico.plus,
+                                intent: const PairPcIntent(),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          SizedBox(
+                            width: Widths.dialog,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: c.bgElevated,
+                                borderRadius: Radii.panel,
+                                border: Border.all(color: c.border),
+                              ),
+                              child: ConfirmBox(
+                                title: 'Remove this PC?',
+                                message:
+                                    'This device forgets Office PC and its key. '
+                                    'To use it again, pair at the PC.',
+                                confirmLabel: 'Remove',
+                                danger: true,
+                                onDone: (_) {},
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

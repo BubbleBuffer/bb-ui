@@ -4,6 +4,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     AppTheme(
@@ -31,14 +33,17 @@ void main() {
     await _pump(
       t,
       StatefulBuilder(
-        builder: (context, setState) => Segmented<String>(
-          value: value,
-          options: const [
-            SegmentOption(value: 'design', label: 'Design'),
-            SegmentOption(value: 'animate', label: 'Animate'),
-            SegmentOption(value: 'preview', label: 'Preview'),
-          ],
-          onChanged: (next) => setState(() => value = next),
+        builder: (context, setState) => Answer(
+          onPing: (ping) => setState(() => value = ping.tag! as String),
+          child: Segmented<String>(
+            value: value,
+            options: const [
+              SegmentOption(value: 'design', label: 'Design'),
+              SegmentOption(value: 'animate', label: 'Animate'),
+              SegmentOption(value: 'preview', label: 'Preview'),
+            ],
+            intent: (next) => Ping(next),
+          ),
         ),
       ),
     );

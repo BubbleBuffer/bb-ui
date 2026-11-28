@@ -3,6 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../icons.dart';
 import '../tokens.dart';
 import 'search_result.dart';
@@ -24,7 +25,7 @@ class SearchTypeChips extends StatelessWidget {
           label: chip.label,
           selected: chip.selected,
           removable: chip.removable,
-          onTap: chip.onTap,
+          intent: chip.intent,
         ),
     ],
   );
@@ -35,12 +36,12 @@ class _TypeChip extends StatelessWidget {
     super.key,
     required this.label,
     required this.selected,
-    required this.onTap,
+    required this.intent,
     required this.removable,
   });
   final String label;
   final bool selected;
-  final VoidCallback onTap;
+  final Intent intent;
 
   /// Whether the chip ends with a close mark (its tap removes the value).
   final bool removable;
@@ -56,7 +57,7 @@ class _TypeChip extends StatelessWidget {
       selected: selected,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+        onTap: intentHandler(context, intent),
         // No alignment here: an aligned Container fills the Wrap's width, and
         // each chip would then take its own row.
         child: Container(

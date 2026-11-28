@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'lines.dart';
@@ -70,7 +71,7 @@ class MenuItem extends StatelessWidget {
   const MenuItem({
     super.key,
     required this.label,
-    required this.onTap,
+    required this.intent,
     this.icon,
     this.leading,
     this.trailing,
@@ -84,7 +85,9 @@ class MenuItem extends StatelessWidget {
   /// [label] stands in for a missing page title (the page's first line):
   /// tertiary italics.
   final bool firstLine;
-  final VoidCallback? onTap;
+
+  /// What a tap does. With no enabled Action for it the row is inert.
+  final Intent intent;
   final Ico? icon;
   final Widget? leading;
   final Widget? trailing;
@@ -104,7 +107,7 @@ class MenuItem extends StatelessWidget {
             ? null
             : Icon20(icon!, size: m.icon, color: color ?? c.iconPrimary));
     Widget row = Hover(
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       selected: selected,
       radius: Radii.md,
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
@@ -202,9 +205,11 @@ class PopoverRoute<T> extends PopupRoute<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => CustomSingleChildLayout(
-    delegate: _PopoverLayout(anchor),
-    child: builder(context),
+  ) => RouteDismissActions(
+    child: CustomSingleChildLayout(
+      delegate: _PopoverLayout(anchor),
+      child: builder(context),
+    ),
   );
 
   @override

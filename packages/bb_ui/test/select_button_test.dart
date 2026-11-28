@@ -5,6 +5,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 Future<void> _pump(WidgetTester tester, Size window) async {
   tester.view.physicalSize = window;
   tester.view.devicePixelRatio = 1;
@@ -20,18 +22,21 @@ Future<void> _pump(WidgetTester tester, Size window) async {
           settings: settings,
           pageBuilder: (context, _, _) => builder(context),
         ),
-        home: Center(
-          // A narrow pane, such as a dialog, with its own size class.
-          child: SizedBox(
-            width: Widths.form,
-            child: SizeClassScope(
-              sizeClass: SizeClass.compact,
-              child: SelectButton<String>(
-                key: const ValueKey('select'),
-                value: 'One',
-                options: const ['One', 'Two'],
-                labelOf: (o) => o,
-                onChanged: (_) {},
+        home: Answer(
+          onPing: (_) {},
+          child: Center(
+            // A narrow pane, such as a dialog, with its own size class.
+            child: SizedBox(
+              width: Widths.form,
+              child: SizeClassScope(
+                sizeClass: SizeClass.compact,
+                child: SelectButton<String>(
+                  key: const ValueKey('select'),
+                  value: 'One',
+                  options: const ['One', 'Two'],
+                  labelOf: (o) => o,
+                  intent: (v) => Ping(v),
+                ),
               ),
             ),
           ),

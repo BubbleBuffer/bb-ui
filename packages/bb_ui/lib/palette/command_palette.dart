@@ -14,6 +14,7 @@ import '../icons.dart';
 import '../lines.dart';
 import '../search/search_result.dart';
 import '../search/search_result_widgets.dart';
+import '../src/local_intent.dart';
 import '../tokens.dart';
 import 'fuzzy.dart';
 import 'palette_command.dart';
@@ -340,11 +341,13 @@ class _CommandPaletteState extends State<CommandPalette> {
                           ),
                         ),
                         if (full)
-                          TextBtn(
-                            'Cancel',
-                            key: const ValueKey('palette-cancel'),
-                            size: ControlSize.xl,
-                            onTap: widget.onClose,
+                          LocalActions(
+                            child: TextBtn(
+                              'Cancel',
+                              key: const ValueKey('palette-cancel'),
+                              size: ControlSize.xl,
+                              intent: LocalIntent(widget.onClose),
+                            ),
                           )
                         else
                           const Keycap('Esc'),

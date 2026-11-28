@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'bb_ui.dart';
+import 'src/local_intent.dart';
 
 /// A section title ("Sync") with a hairline below. A [primary] heading
 /// names the whole section; on a compact screen the top bar shows that
@@ -114,23 +115,25 @@ class SettingsRow extends StatelessWidget {
 
 /// Switch: a 30x18 pill, accent when on.
 class Toggle extends StatelessWidget {
-  const Toggle({super.key, required this.value, required this.onChanged});
+  const Toggle({super.key, required this.value, required this.intent});
   final bool value;
-  final ValueChanged<bool>? onChanged;
+
+  /// The Intent for the new state; with no enabled Action for it the switch
+  /// is inert.
+  final Intent Function(bool value) intent;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final change = valueHandler<bool>(context, intent, !value);
     final off = c.palette.switchOff;
     return Semantics(
       toggled: value,
       button: true,
       child: MouseRegion(
-        cursor: onChanged == null
-            ? MouseCursor.defer
-            : SystemMouseCursors.click,
+        cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
         child: GestureDetector(
-          onTap: onChanged == null ? null : () => onChanged!(!value),
+          onTap: change == null ? null : () => change(!value),
           child: AnimatedContainer(
             duration: Motion.of(context).fast,
             width: Sizes.switchWidth,
@@ -168,72 +171,80 @@ class SelectButton<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.labelOf,
-    required this.onChanged,
+    required this.intent,
     this.title,
   });
   final T value;
   final List<T> options;
   final String Function(T) labelOf;
-  final ValueChanged<T>? onChanged;
+
+  /// The Intent for a picked option; with no enabled Action for it the
+  /// button is disabled.
+  final Intent Function(T value) intent;
   final String? title;
 
-  Future<void> _open(BuildContext context) async {
+  Future<void> _open(BuildContext context, ValueChanged<T> change) async {
     T? picked;
     // A sheet on a phone-sized window, even from inside a narrow pane or
     // dialog; a popover elsewhere.
     if (context.windowSizeClass.isCompact) {
       picked = await showSheet<T>(
         context,
-        (ctx) => SheetSurface(
-          children: [
-            if (title != null) SheetHeader(title!),
-            for (final o in options)
-              SheetItem(
-                key: ValueKey('option-${labelOf(o)}'),
-                label: labelOf(o),
-                selected: o == value,
-                onTap: () => Navigator.of(ctx).pop(o),
-              ),
-          ],
+        (ctx) => LocalActions(
+          child: SheetSurface(
+            children: [
+              if (title != null) SheetHeader(title!),
+              for (final o in options)
+                SheetItem(
+                  key: ValueKey('option-${labelOf(o)}'),
+                  label: labelOf(o),
+                  selected: o == value,
+                  intent: LocalIntent(() => Navigator.of(ctx).pop(o)),
+                ),
+            ],
+          ),
         ),
       );
     } else {
       picked = await showPopover<T>(
         context,
         globalRectOf(context),
-        (ctx) => MenuList(
-          width: Widths.popover,
-          children: [
-            for (final o in options)
-              MenuItem(
-                key: ValueKey('option-${labelOf(o)}'),
-                label: labelOf(o),
-                onTap: () => Navigator.of(ctx).pop(o),
-                trailing: o == value
-                    ? Icon20(
-                        Ico.check,
-                        size: IconSize.sm,
-                        color: ctx.colors.iconPrimary,
-                      )
-                    : null,
-              ),
-          ],
+        (ctx) => LocalActions(
+          child: MenuList(
+            width: Widths.popover,
+            children: [
+              for (final o in options)
+                MenuItem(
+                  key: ValueKey('option-${labelOf(o)}'),
+                  label: labelOf(o),
+                  intent: LocalIntent(() => Navigator.of(ctx).pop(o)),
+                  trailing: o == value
+                      ? Icon20(
+                          Ico.check,
+                          size: IconSize.sm,
+                          color: ctx.colors.iconPrimary,
+                        )
+                      : null,
+                ),
+            ],
+          ),
         ),
       );
     }
-    if (picked != null && picked != value) onChanged?.call(picked);
+    if (picked != null && picked != value && context.mounted) change(picked);
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final change = valueHandler<T>(context, intent, value);
     return Semantics(
       button: true,
-      enabled: onChanged != null,
+      enabled: change != null,
       child: Builder(
         builder: (b) => Hover(
-          onTap: onChanged == null ? null : () => _open(b),
-          hoverColor: onChanged == null ? kTransparent : null,
+          onTap: change == null ? null : () => _open(b, change),
+          hoverColor: change == null ? kTransparent : null,
           radius: Radii.md,
           padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xxs, 0),
           child: ConstrainedBox(
@@ -248,7 +259,7 @@ class SelectButton<T> extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: ts(
                       context.type.ui,
-                      onChanged == null ? c.textDisabled : c.textSecondary,
+                      change == null ? c.textDisabled : c.textSecondary,
                       weight: Weight.regular,
                     ),
                   ),
@@ -257,7 +268,7 @@ class SelectButton<T> extends StatelessWidget {
                 Icon20(
                   Ico.chevronDown,
                   size: IconSize.xs,
-                  color: onChanged == null ? c.textDisabled : c.iconTertiary,
+                  color: change == null ? c.textDisabled : c.iconTertiary,
                 ),
               ],
             ),
@@ -307,7 +318,7 @@ class Segmented<T> extends StatelessWidget {
     super.key,
     required this.value,
     required this.options,
-    required this.onChanged,
+    required this.intent,
     this.expand = false,
   });
 
@@ -317,15 +328,15 @@ class Segmented<T> extends StatelessWidget {
   /// Ordered options rendered left to right.
   final List<SegmentOption<T>> options;
 
-  /// Called when an unselected segment is activated; null disables all
-  /// segments.
-  final ValueChanged<T>? onChanged;
+  /// The Intent for an unselected segment that is activated; with no
+  /// enabled Action for it every segment is disabled.
+  final Intent Function(T value) intent;
 
   /// When true, segments share the available width equally.
   final bool expand;
 
-  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
-    if (onChanged == null || options.length < 2) {
+  KeyEventResult _handleKey(ValueChanged<T>? change, KeyEvent event) {
+    if (change == null || options.length < 2) {
       return KeyEventResult.ignored;
     }
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
@@ -341,14 +352,15 @@ class Segmented<T> extends StatelessWidget {
     final next = key == LogicalKeyboardKey.arrowRight
         ? (index + 1) % options.length
         : (index - 1 + options.length) % options.length;
-    onChanged!(options[next].value);
+    change(options[next].value);
     return KeyEventResult.handled;
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final enabled = onChanged != null;
+    final change = valueHandler<T>(context, intent, value);
+    final enabled = change != null;
     final iconSize = context.touch ? IconSize.md : IconSize.sm;
     final padY = context.touch ? Space.sm : Space.xs;
 
@@ -381,10 +393,10 @@ class Segmented<T> extends StatelessWidget {
         enabled: enabled,
         label: label,
         excludeSemantics: true,
-        onTap: enabled && !selected ? () => onChanged!(option.value) : null,
+        onTap: enabled && !selected ? () => change(option.value) : null,
         child: Hover(
           key: option.key,
-          onTap: enabled && !selected ? () => onChanged!(option.value) : null,
+          onTap: enabled && !selected ? () => change(option.value) : null,
           borderRadius: context.shape.ctl,
           lift: 0,
           background: selected ? c.bgPrimary : null,
@@ -423,7 +435,7 @@ class Segmented<T> extends StatelessWidget {
 
     return Focus(
       skipTraversal: true,
-      onKeyEvent: _handleKey,
+      onKeyEvent: (node, event) => _handleKey(change, event),
       child: Container(
         padding: const EdgeInsets.all(Space.hair),
         decoration: BoxDecoration(
@@ -513,18 +525,19 @@ class OutlineButton extends StatelessWidget {
   const OutlineButton({
     super.key,
     required this.label,
-    required this.onTap,
+    required this.intent,
     this.danger = false,
     this.icon,
   });
   final String label;
-  final VoidCallback? onTap;
+  final Intent intent;
   final bool danger;
   final Widget? icon;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final onTap = intentHandler(context, intent);
     final color = onTap == null
         ? c.textDisabled
         : (danger ? c.inlineCodeText : c.textPrimary);
@@ -628,10 +641,12 @@ class _CopyableTextState extends State<CopyableText> {
             child: Text(widget.text, key: widget.textKey, style: style),
           ),
           const Gap(Space.sm),
-          TextBtn(
-            _copied ? 'Copied' : 'Copy',
-            onTap: _copy,
-            color: c.textSecondary,
+          LocalActions(
+            child: TextBtn(
+              _copied ? 'Copied' : 'Copy',
+              intent: LocalIntent(_copy),
+              color: c.textSecondary,
+            ),
           ),
         ],
       ),
@@ -668,11 +683,13 @@ class _CopyButtonState extends State<CopyButton> {
   }
 
   @override
-  Widget build(BuildContext context) => IconBtn(
-    _copied ? Ico.check : Ico.copy,
-    size: widget.size,
-    glyph: widget.glyph,
-    semanticLabel: _copied ? 'Copied' : 'Copy',
-    onTap: _copy,
+  Widget build(BuildContext context) => LocalActions(
+    child: IconBtn(
+      _copied ? Ico.check : Ico.copy,
+      size: widget.size,
+      glyph: widget.glyph,
+      semanticLabel: _copied ? 'Copied' : 'Copy',
+      intent: LocalIntent(_copy),
+    ),
   );
 }

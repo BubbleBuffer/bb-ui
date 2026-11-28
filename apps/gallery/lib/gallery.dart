@@ -3,6 +3,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import 'gallery_actions.dart';
 import 'gallery_tokens.dart';
 import 'devices_gallery.dart';
 import 'editor_gallery.dart';
@@ -37,6 +38,16 @@ class GalleryApp extends StatefulWidget {
 class _GalleryAppState extends State<GalleryApp> {
   late Brightness _brightness = widget.initialBrightness;
 
+  // Above the Navigator, so pages and the routes they open all see it.
+  late final Map<Type, Action<Intent>> _actions = {
+    ToggleThemeIntent: CallbackAction<ToggleThemeIntent>(
+      onInvoke: (_) {
+        _toggleTheme();
+        return null;
+      },
+    ),
+  };
+
   @override
   Widget build(BuildContext context) => WidgetsApp(
     title: 'UI primitives',
@@ -60,19 +71,19 @@ class _GalleryAppState extends State<GalleryApp> {
               profile: widget.profile ?? ThemeProfile.standard,
               dark: _brightness == Brightness.dark,
               density: sizeClass.isCompact ? Density.touch : Density.pointer,
-              child: child!,
+              child: Actions(actions: _actions, child: child!),
             ),
           ),
         );
       },
     ),
     home: switch (widget.scene) {
-      GalleryScene.primitives => PrimitiveGallery(onThemeChanged: _toggleTheme),
-      GalleryScene.search => SearchGallery(onThemeChanged: _toggleTheme),
-      GalleryScene.palette => PaletteGallery(onThemeChanged: _toggleTheme),
-      GalleryScene.devices => DevicesGallery(onThemeChanged: _toggleTheme),
-      GalleryScene.session => SessionGallery(onThemeChanged: _toggleTheme),
-      GalleryScene.editor => EditorGallery(onThemeChanged: _toggleTheme),
+      GalleryScene.primitives => const PrimitiveGallery(),
+      GalleryScene.search => const SearchGallery(),
+      GalleryScene.palette => const PaletteGallery(),
+      GalleryScene.devices => const DevicesGallery(),
+      GalleryScene.session => const SessionGallery(),
+      GalleryScene.editor => const EditorGallery(),
     },
   );
 
@@ -83,10 +94,24 @@ class _GalleryAppState extends State<GalleryApp> {
   });
 }
 
-class PrimitiveGallery extends StatefulWidget {
-  const PrimitiveGallery({super.key, required this.onThemeChanged});
+/// Adds a sample to the count.
+class AddSampleIntent extends Intent {
+  const AddSampleIntent();
+}
 
-  final VoidCallback onThemeChanged;
+/// Sets the count back to zero.
+class ResetSamplesIntent extends Intent {
+  const ResetSamplesIntent();
+}
+
+/// Sets whether the sample is selected.
+class SetCheckedIntent extends Intent {
+  const SetCheckedIntent(this.checked);
+  final bool checked;
+}
+
+class PrimitiveGallery extends StatefulWidget {
+  const PrimitiveGallery({super.key});
 
   @override
   State<PrimitiveGallery> createState() => _PrimitiveGalleryState();
@@ -97,6 +122,27 @@ class _PrimitiveGalleryState extends State<PrimitiveGallery> {
   int _count = 0;
   bool _checked = true;
 
+  late final Map<Type, Action<Intent>> _actions = {
+    AddSampleIntent: CallbackAction<AddSampleIntent>(
+      onInvoke: (_) {
+        setState(() => _count++);
+        return null;
+      },
+    ),
+    ResetSamplesIntent: CallbackAction<ResetSamplesIntent>(
+      onInvoke: (_) {
+        setState(() => _count = 0);
+        return null;
+      },
+    ),
+    SetCheckedIntent: CallbackAction<SetCheckedIntent>(
+      onInvoke: (intent) {
+        setState(() => _checked = intent.checked);
+        return null;
+      },
+    ),
+  };
+
   @override
   void dispose() {
     _name.dispose();
@@ -106,183 +152,190 @@ class _PrimitiveGalleryState extends State<PrimitiveGallery> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return ColoredBox(
-      color: c.bgPrimary,
-      child: SafeArea(
-        child: SingleChildScrollView(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: PageWidths.standard),
-              child: Padding(
-                padding: EdgeInsets.all(
-                  context.adaptive(compact: Space.xl, medium: Space.xxxl),
+    return Actions(
+      actions: _actions,
+      child: ColoredBox(
+        color: c.bgPrimary,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: PageWidths.standard,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          'UI primitives',
-                          style: tsDisplay(context.type.h1, c.textPrimary),
-                        ),
-                        TextBtn(
-                          c.dark ? 'Use light theme' : 'Use dark theme',
-                          key: const ValueKey('theme-toggle'),
-                          onTap: widget.onThemeChanged,
-                          size: ControlSize.xl,
-                        ),
-                      ],
-                    ),
-                    const Gap(Space.md),
-                    Text(
-                      'Try the controls, edit a field, and open a stack. '
-                      'Every specimen uses the same light and dark tokens.',
-                      style: ts(context.type.body, c.textSecondary),
-                    ),
-                    const _Section('Buttons'),
-                    Wrap(
-                      spacing: Space.md,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        PrimaryButton(
-                          label: 'Add sample',
-                          size: ControlSize.xxl,
-                          onTap: () => setState(() => _count++),
-                        ),
-                        SizedBox(
-                          width: Specimen.buttonWidth,
-                          child: SecondaryButton(
-                            label: 'Reset',
+                child: Padding(
+                  padding: EdgeInsets.all(
+                    context.adaptive(compact: Space.xl, medium: Space.xxxl),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            'UI primitives',
+                            style: tsDisplay(context.type.h1, c.textPrimary),
+                          ),
+                          TextBtn(
+                            c.dark ? 'Use light theme' : 'Use dark theme',
+                            key: const ValueKey('theme-toggle'),
+                            intent: const ToggleThemeIntent(),
+                            size: ControlSize.xl,
+                          ),
+                        ],
+                      ),
+                      const Gap(Space.md),
+                      Text(
+                        'Try the controls, edit a field, and open a stack. '
+                        'Every specimen uses the same light and dark tokens.',
+                        style: ts(context.type.body, c.textSecondary),
+                      ),
+                      const _Section('Buttons'),
+                      Wrap(
+                        spacing: Space.md,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          PrimaryButton(
+                            label: 'Add sample',
                             size: ControlSize.xxl,
-                            onTap: () => setState(() => _count = 0),
+                            intent: const AddSampleIntent(),
                           ),
-                        ),
-                        const OutlineButton(label: 'Unavailable', onTap: null),
-                        IconBtn(
-                          Ico.check,
-                          size: ControlSize.xxl,
-                          semanticLabel: 'Add with icon',
-                          onTap: () => setState(() => _count++),
-                        ),
-                      ],
-                    ),
-                    const Gap(Space.md),
-                    Text(
-                      'Samples added: $_count',
-                      style: ts(context.type.ui, c.textSecondary),
-                    ),
-                    const _Section('Fields and selection'),
-                    Text(
-                      'Collection name',
-                      style: ts(context.type.ui, c.textPrimary),
-                    ),
-                    const Gap(Space.sm),
-                    Semantics(
-                      label: 'Collection name',
-                      textField: true,
-                      child: SettingsField(
-                        controller: _name,
-                        placeholder: 'Name a collection',
-                        onChanged: (_) => setState(() {}),
-                      ),
-                    ),
-                    const Gap(Space.sm),
-                    Text(
-                      'Preview: ${_name.text}',
-                      style: ts(context.type.uiSmall, c.textSecondary),
-                    ),
-                    const Gap(Space.lg),
-                    Row(
-                      children: [
-                        StacksCheckbox(
-                          key: const ValueKey('selection-checkbox'),
-                          checked: _checked,
-                          size: Specimen.checkbox,
-                          onChanged: (value) =>
-                              setState(() => _checked = value),
-                        ),
-                        const Gap(Space.md),
-                        Expanded(
-                          child: Text(
-                            _checked
-                                ? 'Sample selected'
-                                : 'Sample not selected',
-                            style: ts(context.type.ui, c.textPrimary),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const _Section('References and stacks'),
-                    Wrap(
-                      spacing: Space.sm,
-                      runSpacing: Space.sm,
-                      children: [
-                        ReferenceChip(label: 'Reference', colour: c.accent),
-                        ReferenceChip(label: 'Collection', colour: c.pawBg),
-                      ],
-                    ),
-                    const Gap(Space.lg),
-                    FoldableStackCard(
-                      edge: c.accent,
-                      label: 'Three items',
-                      title: 'Sample stack',
-                      stacked: true,
-                      faceKey: const ValueKey('stack-toggle'),
-                      peek: Text(
-                        'Open to see the contents.',
-                        style: ts(context.type.uiSmall, c.textSecondary),
-                      ),
-                      body: Text(
-                        'A stack keeps related items together.',
-                        style: ts(context.type.body, c.textPrimary),
-                      ),
-                    ),
-                    const _Section('Semantic colours'),
-                    Wrap(
-                      spacing: Space.md,
-                      runSpacing: Space.md,
-                      children: [
-                        for (final (label, colour) in [
-                          ('Surface', c.bgSecondary),
-                          ('Accent', c.accent),
-                          ('Constructive', c.okBg),
-                          ('Information', c.infoBg),
-                          ('Attention', c.attnBg),
-                          ('Danger', c.dangerBg),
-                        ])
                           SizedBox(
-                            width: Specimen.swatchWidth,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Container(
-                                  height: ControlSize.xxl.height,
-                                  decoration: BoxDecoration(
-                                    color: colour,
-                                    border: Border.all(color: c.borderStrong),
-                                    borderRadius: Radii.field,
-                                  ),
-                                ),
-                                const Gap(Space.xs),
-                                Text(
-                                  label,
-                                  style: ts(
-                                    context.type.uiSmall,
-                                    c.textSecondary,
-                                  ),
-                                ),
-                              ],
+                            width: Specimen.buttonWidth,
+                            child: SecondaryButton(
+                              label: 'Reset',
+                              size: ControlSize.xxl,
+                              intent: const ResetSamplesIntent(),
                             ),
                           ),
-                      ],
-                    ),
-                  ],
+                          const OutlineButton(
+                            label: 'Unavailable',
+                            intent: UnavailableIntent(),
+                          ),
+                          IconBtn(
+                            Ico.check,
+                            size: ControlSize.xxl,
+                            semanticLabel: 'Add with icon',
+                            intent: const AddSampleIntent(),
+                          ),
+                        ],
+                      ),
+                      const Gap(Space.md),
+                      Text(
+                        'Samples added: $_count',
+                        style: ts(context.type.ui, c.textSecondary),
+                      ),
+                      const _Section('Fields and selection'),
+                      Text(
+                        'Collection name',
+                        style: ts(context.type.ui, c.textPrimary),
+                      ),
+                      const Gap(Space.sm),
+                      Semantics(
+                        label: 'Collection name',
+                        textField: true,
+                        child: SettingsField(
+                          controller: _name,
+                          placeholder: 'Name a collection',
+                          onChanged: (_) => setState(() {}),
+                        ),
+                      ),
+                      const Gap(Space.sm),
+                      Text(
+                        'Preview: ${_name.text}',
+                        style: ts(context.type.uiSmall, c.textSecondary),
+                      ),
+                      const Gap(Space.lg),
+                      Row(
+                        children: [
+                          StacksCheckbox(
+                            key: const ValueKey('selection-checkbox'),
+                            checked: _checked,
+                            size: Specimen.checkbox,
+                            intent: SetCheckedIntent.new,
+                          ),
+                          const Gap(Space.md),
+                          Expanded(
+                            child: Text(
+                              _checked
+                                  ? 'Sample selected'
+                                  : 'Sample not selected',
+                              style: ts(context.type.ui, c.textPrimary),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _Section('References and stacks'),
+                      Wrap(
+                        spacing: Space.sm,
+                        runSpacing: Space.sm,
+                        children: [
+                          ReferenceChip(label: 'Reference', colour: c.accent),
+                          ReferenceChip(label: 'Collection', colour: c.pawBg),
+                        ],
+                      ),
+                      const Gap(Space.lg),
+                      FoldableStackCard(
+                        edge: c.accent,
+                        label: 'Three items',
+                        title: 'Sample stack',
+                        stacked: true,
+                        faceKey: const ValueKey('stack-toggle'),
+                        peek: Text(
+                          'Open to see the contents.',
+                          style: ts(context.type.uiSmall, c.textSecondary),
+                        ),
+                        body: Text(
+                          'A stack keeps related items together.',
+                          style: ts(context.type.body, c.textPrimary),
+                        ),
+                      ),
+                      const _Section('Semantic colours'),
+                      Wrap(
+                        spacing: Space.md,
+                        runSpacing: Space.md,
+                        children: [
+                          for (final (label, colour) in [
+                            ('Surface', c.bgSecondary),
+                            ('Accent', c.accent),
+                            ('Constructive', c.okBg),
+                            ('Information', c.infoBg),
+                            ('Attention', c.attnBg),
+                            ('Danger', c.dangerBg),
+                          ])
+                            SizedBox(
+                              width: Specimen.swatchWidth,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Container(
+                                    height: ControlSize.xxl.height,
+                                    decoration: BoxDecoration(
+                                      color: colour,
+                                      border: Border.all(color: c.borderStrong),
+                                      borderRadius: Radii.field,
+                                    ),
+                                  ),
+                                  const Gap(Space.xs),
+                                  Text(
+                                    label,
+                                    style: ts(
+                                      context.type.uiSmall,
+                                      c.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

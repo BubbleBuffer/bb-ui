@@ -5,6 +5,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import 'gallery_actions.dart';
 import 'gallery_tokens.dart';
 
 enum _Kind { document, conversation }
@@ -56,11 +57,22 @@ const _samples = [
   ),
 ];
 
-/// The search specimen. [onThemeChanged] flips light and dark.
-class SearchGallery extends StatefulWidget {
-  const SearchGallery({super.key, required this.onThemeChanged});
+/// Narrows the results to one kind, or clears the narrowing when it is
+/// already chosen.
+class _ToggleKindIntent extends Intent {
+  const _ToggleKindIntent(this.kind);
+  final _Kind? kind;
+}
 
-  final VoidCallback onThemeChanged;
+/// Opens a flat-list sample.
+class _OpenSampleIntent extends Intent {
+  const _OpenSampleIntent(this.id);
+  final String id;
+}
+
+/// The search specimen.
+class SearchGallery extends StatefulWidget {
+  const SearchGallery({super.key});
 
   @override
   State<SearchGallery> createState() => _SearchGalleryState();
@@ -70,6 +82,23 @@ class _SearchGalleryState extends State<SearchGallery> {
   final _query = TextEditingController(text: 'garden');
   _Kind? _kind;
   String _picked = 'Nothing opened yet';
+
+  late final Map<Type, Action<Intent>> _actions = {
+    _ToggleKindIntent: CallbackAction<_ToggleKindIntent>(
+      onInvoke: (intent) {
+        final kind = intent.kind;
+        setState(() => _kind = _kind == kind ? null : kind);
+        return null;
+      },
+    ),
+    _OpenSampleIntent: CallbackAction<_OpenSampleIntent>(
+      onInvoke: (intent) {
+        final sample = _samples.firstWhere((s) => s.id == intent.id);
+        _pick(_result(sample));
+        return null;
+      },
+    ),
+  };
 
   @override
   void dispose() {
@@ -142,7 +171,7 @@ class _SearchGalleryState extends State<SearchGallery> {
       id: id,
       label: label,
       selected: _kind == kind,
-      onTap: () => setState(() => _kind = _kind == kind ? null : kind),
+      intent: _ToggleKindIntent(kind),
     );
     return SearchTypeChips(
       chips: [
@@ -159,124 +188,129 @@ class _SearchGalleryState extends State<SearchGallery> {
     final narrow = context.sizeClass.isCompact;
     final sections = _sections();
     final compact = _sections(compact: true);
-    return ColoredBox(
-      color: c.bgPrimary,
-      child: SafeArea(
-        child: SingleChildScrollView(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: PageWidths.standard),
-              child: Padding(
-                padding: EdgeInsets.all(narrow ? Space.xl : Space.xxxl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: Space.xl,
-                      runSpacing: Space.md,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          'Search',
-                          style: tsDisplay(context.type.h1, c.textPrimary),
-                        ),
-                        TextBtn(
-                          c.dark ? 'Use light theme' : 'Use dark theme',
-                          key: const ValueKey('theme-toggle'),
-                          onTap: widget.onThemeChanged,
-                          size: ControlSize.xl,
-                        ),
-                      ],
-                    ),
-                    const Gap(Space.md),
-                    Text(
-                      'Type to filter the samples, choose a kind, move with '
-                      'the arrow keys and press Enter to open one.',
-                      style: ts(context.type.body, c.textSecondary),
-                    ),
-                    const _Heading('Panel'),
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: PageWidths.narrow,
-                        ),
-                        child: SizedBox(
-                          height: Specimen.search,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: c.bgPrimary,
-                              border: Border.all(color: c.border),
-                              borderRadius: Radii.panel,
-                            ),
-                            child: ClipRRect(
-                              borderRadius: Radii.panel,
-                              child: SearchPanel(
-                                key: const ValueKey('sample-panel'),
-                                controller: _query,
-                                fieldKey: const ValueKey('sample-field'),
-                                placeholder: 'Search the samples…',
-                                onQueryChanged: (_) => setState(() {}),
-                                onPick: _pick,
-                                sections: sections,
-                                filters: _chips(),
-                                idleNote: 'Search sample titles and text.',
-                                narrowedNote: _kind == null
-                                    ? null
-                                    : 'Showing only one kind of result',
-                                selectionResetKey: Object.hash(
-                                  _query.text,
-                                  _kind,
+    return Actions(
+      actions: _actions,
+      child: ColoredBox(
+        color: c.bgPrimary,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: PageWidths.standard,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(narrow ? Space.xl : Space.xxxl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: Space.xl,
+                        runSpacing: Space.md,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            'Search',
+                            style: tsDisplay(context.type.h1, c.textPrimary),
+                          ),
+                          TextBtn(
+                            c.dark ? 'Use light theme' : 'Use dark theme',
+                            key: const ValueKey('theme-toggle'),
+                            intent: const ToggleThemeIntent(),
+                            size: ControlSize.xl,
+                          ),
+                        ],
+                      ),
+                      const Gap(Space.md),
+                      Text(
+                        'Type to filter the samples, choose a kind, move with '
+                        'the arrow keys and press Enter to open one.',
+                        style: ts(context.type.body, c.textSecondary),
+                      ),
+                      const _Heading('Panel'),
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: PageWidths.narrow,
+                          ),
+                          child: SizedBox(
+                            height: Specimen.search,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: c.bgPrimary,
+                                border: Border.all(color: c.border),
+                                borderRadius: Radii.panel,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: Radii.panel,
+                                child: SearchPanel(
+                                  key: const ValueKey('sample-panel'),
+                                  controller: _query,
+                                  fieldKey: const ValueKey('sample-field'),
+                                  placeholder: 'Search the samples…',
+                                  onQueryChanged: (_) => setState(() {}),
+                                  onPick: _pick,
+                                  sections: sections,
+                                  filters: _chips(),
+                                  idleNote: 'Search sample titles and text.',
+                                  narrowedNote: _kind == null
+                                      ? null
+                                      : 'Showing only one kind of result',
+                                  selectionResetKey: Object.hash(
+                                    _query.text,
+                                    _kind,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const Gap(Space.md),
-                    Text(
-                      _picked,
-                      key: const ValueKey('sample-picked'),
-                      style: ts(context.type.ui, c.textSecondary),
-                    ),
-                    const _Heading('Phone list'),
-                    if (compact == null || compact.isEmpty)
+                      const Gap(Space.md),
                       Text(
-                        'No results',
-                        style: ts(context.type.ui, c.textTertiary),
-                      )
-                    else
-                      // The phone layout, shown by touch whatever the window.
-                      AppTheme(
-                        colors: c,
-                        density: Density.touch,
-                        child: SizedBox(
-                          height: Heights.list,
-                          child: SearchResultsList(
-                            sections: compact,
-                            onPick: _pick,
+                        _picked,
+                        key: const ValueKey('sample-picked'),
+                        style: ts(context.type.ui, c.textSecondary),
+                      ),
+                      const _Heading('Phone list'),
+                      if (compact == null || compact.isEmpty)
+                        Text(
+                          'No results',
+                          style: ts(context.type.ui, c.textTertiary),
+                        )
+                      else
+                        // The phone layout, shown by touch whatever the window.
+                        AppTheme(
+                          colors: c,
+                          density: Density.touch,
+                          child: SizedBox(
+                            height: Heights.list,
+                            child: SearchResultsList(
+                              sections: compact,
+                              onPick: _pick,
+                            ),
                           ),
                         ),
-                      ),
-                    const _Heading('Flat list with type labels'),
-                    for (final sample in _samples.take(Specimen.flatSamples))
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: SearchResultRow.extent(context.metrics),
-                        ),
-                        child: SearchResultRow(
-                          result: _result(
-                            sample,
-                            compact: narrow,
-                            keyPrefix: 'flat',
+                      const _Heading('Flat list with type labels'),
+                      for (final sample in _samples.take(Specimen.flatSamples))
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: SearchResultRow.extent(context.metrics),
                           ),
-                          showTypeLabel: true,
-                          onTap: () => _pick(_result(sample)),
+                          child: SearchResultRow(
+                            result: _result(
+                              sample,
+                              compact: narrow,
+                              keyPrefix: 'flat',
+                            ),
+                            showTypeLabel: true,
+                            intent: _OpenSampleIntent(sample.id),
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

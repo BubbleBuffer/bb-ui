@@ -2,6 +2,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'tokens.dart';
@@ -13,7 +14,7 @@ class IconBtn extends StatelessWidget {
   const IconBtn(
     this.icon, {
     super.key,
-    this.onTap,
+    required this.intent,
     this.size = ControlSize.sm,
     this.glyph = IconSize.lg,
     this.color,
@@ -25,7 +26,9 @@ class IconBtn extends StatelessWidget {
     this.command,
   });
   final Ico icon;
-  final VoidCallback? onTap;
+
+  /// What a tap does. With no enabled Action for it the button is disabled.
+  final Intent intent;
   final ControlSize size;
   final IconSize glyph;
   final double radius;
@@ -51,7 +54,7 @@ class IconBtn extends StatelessWidget {
       button: true,
       label: semanticLabel ?? tooltip ?? icon.name,
       child: Hover(
-        onTap: onTap,
+        onTap: intentHandler(context, intent),
         radius: radius,
         selected: selected,
         selectedColor: c.bgPressed,
@@ -70,25 +73,27 @@ class IconBtn extends StatelessWidget {
   }
 }
 
-/// The accent-coloured button (for example "New page" on desktop home). A
-/// null [onTap] draws it disabled. [expand] fills the available width.
+/// The accent-coloured button (for example "New page" on desktop home). With
+/// no enabled Action for [intent] it is drawn disabled. [expand] fills the
+/// available width.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.label,
-    required this.onTap,
+    required this.intent,
     this.size = ControlSize.xl,
     this.icon,
     this.expand = false,
   });
   final String label;
-  final VoidCallback? onTap;
+  final Intent intent;
   final ControlSize size;
   final Ico? icon;
   final bool expand;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
     final ink = enabled ? c.accentInk : c.textDisabled;
     return Semantics(
@@ -127,25 +132,26 @@ class PrimaryButton extends StatelessWidget {
   }
 }
 
-/// A sheet-coloured, thread-bordered secondary action. A null [onTap] draws
-/// it disabled; [danger] colours the label and border for a destructive step.
+/// A sheet-coloured, thread-bordered secondary action. With no enabled Action
+/// for [intent] it is drawn disabled; [danger] colours the label and border for a destructive step.
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     super.key,
     required this.label,
-    this.onTap,
+    required this.intent,
     this.size = ControlSize.xl,
     this.icon,
     this.danger = false,
   });
   final String label;
-  final VoidCallback? onTap;
+  final Intent intent;
   final ControlSize size;
   final Ico? icon;
   final bool danger;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
     final ink = !enabled
         ? c.textDisabled
@@ -198,21 +204,24 @@ class StacksCheckbox extends StatelessWidget {
     super.key,
     required this.checked,
     this.size = Sizes.checkbox,
-    this.onChanged,
+    this.intent,
     this.fill,
     this.ink,
   });
   final bool checked;
   final double size;
-  final ValueChanged<bool>? onChanged;
+
+  /// The Intent for the new checked state; null draws a read-only box.
+  final Intent Function(bool checked)? intent;
   final Color? fill, ink;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final change = valueHandler<bool>(context, intent, !checked);
     return Semantics(
       checked: checked,
       child: Hover(
-        onTap: onChanged == null ? null : () => onChanged!(!checked),
+        onTap: change == null ? null : () => change(!checked),
         borderRadius: context.shape.ctl,
         child: AnimatedContainer(
           duration: Motion.of(context).fast,
@@ -241,13 +250,13 @@ class TextBtn extends StatelessWidget {
   const TextBtn(
     this.label, {
     super.key,
-    this.onTap,
+    required this.intent,
     this.size = ControlSize.sm,
     this.color,
     this.icon,
   });
   final String label;
-  final VoidCallback? onTap;
+  final Intent intent;
   final ControlSize size;
   final Color? color;
 
@@ -260,7 +269,7 @@ class TextBtn extends StatelessWidget {
     final ink = color == c.accent ? c.accentText : (color ?? c.textPrimary);
     return Hover(
       radius: Radii.md,
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: size.height),

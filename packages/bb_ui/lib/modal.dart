@@ -8,12 +8,14 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'buttons.dart';
 import 'hover.dart';
 import 'fields.dart';
 import 'icons.dart';
 import 'menu.dart';
 import 'routes.dart';
+import 'src/local_intent.dart';
 import 'tokens.dart';
 import 'layout.dart';
 
@@ -73,18 +75,19 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     final w = (size.width - 2 * Space.xxxl).clamp(Widths.panel, width);
     final h = (size.height - 2 * Space.xxxl).clamp(Heights.dialogMin, height);
     return Center(
-      child: CallbackShortcuts(
-        bindings: {
-          const SingleActivator(LogicalKeyboardKey.escape): () =>
-              Navigator.of(context).maybePop(),
+      child: Shortcuts(
+        shortcuts: const {
+          SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
         },
-        child: Focus(
-          autofocus: true,
-          child: ConstrainedBox(
-            constraints: shrink
-                ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
-                : BoxConstraints.tight(Size(w, h)),
-            child: MenuSurface(child: builder(context)),
+        child: RouteDismissActions(
+          child: Focus(
+            autofocus: true,
+            child: ConstrainedBox(
+              constraints: shrink
+                  ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
+                  : BoxConstraints.tight(Size(w, h)),
+              child: MenuSurface(child: builder(context)),
+            ),
           ),
         ),
       ),
@@ -146,49 +149,51 @@ class ConfirmBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ty = context.type;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.xl,
-        Space.xl,
-        Space.xl,
-        Space.lg,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: tsDisplay(
-              context.type.h3,
-              c.textPrimary,
-              weight: Weight.display,
-            ),
-          ),
-          if (message != null) ...[
-            const Gap(Space.xs),
+    return LocalActions(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.xl,
+          Space.xl,
+          Space.xl,
+          Space.lg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             Text(
-              message!,
+              title,
               textAlign: TextAlign.center,
-              style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
+              style: tsDisplay(
+                context.type.h3,
+                c.textPrimary,
+                weight: Weight.display,
+              ),
+            ),
+            if (message != null) ...[
+              const Gap(Space.xs),
+              Text(
+                message!,
+                textAlign: TextAlign.center,
+                style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
+              ),
+            ],
+            const Gap(Space.lg),
+            DialogButton(
+              key: const ValueKey('confirm-ok'),
+              label: confirmLabel,
+              color: danger ? c.inlineCodeText : c.accent,
+              filled: true,
+              intent: LocalIntent(() => onDone(true)),
+            ),
+            const Gap(Space.sm),
+            DialogButton(
+              key: const ValueKey('confirm-cancel'),
+              label: cancelLabel,
+              intent: LocalIntent(() => onDone(false)),
             ),
           ],
-          const Gap(Space.lg),
-          DialogButton(
-            key: const ValueKey('confirm-ok'),
-            label: confirmLabel,
-            color: danger ? c.inlineCodeText : c.accent,
-            filled: true,
-            onTap: () => onDone(true),
-          ),
-          const Gap(Space.sm),
-          DialogButton(
-            key: const ValueKey('confirm-cancel'),
-            label: cancelLabel,
-            onTap: () => onDone(false),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -199,13 +204,13 @@ class DialogButton extends StatelessWidget {
   const DialogButton({
     super.key,
     required this.label,
-    required this.onTap,
+    required this.intent,
     this.color,
     this.filled = false,
     this.height,
   });
   final String label;
-  final VoidCallback? onTap;
+  final Intent intent;
   final Color? color;
   final bool filled;
   final double? height;
@@ -213,6 +218,7 @@ class DialogButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final base = color ?? c.accent;
+    final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
     return Hover(
       onTap: onTap,
@@ -295,14 +301,16 @@ class ScreenScaffold extends StatelessWidget {
               child: Row(
                 children: [
                   const Gap(Space.xxs),
-                  IconBtn(
-                    Ico.chevronLeft,
-                    key: const ValueKey('screen-back'),
-                    onTap: () => Navigator.of(context).maybePop(),
-                    size: ControlSize.xl,
-                    glyph: IconSize.xl,
-                    color: c.iconPrimary,
-                    semanticLabel: 'Back',
+                  RouteDismissActions(
+                    child: IconBtn(
+                      Ico.chevronLeft,
+                      key: const ValueKey('screen-back'),
+                      intent: const DismissIntent(),
+                      size: ControlSize.xl,
+                      glyph: IconSize.xl,
+                      color: c.iconPrimary,
+                      semanticLabel: 'Back',
+                    ),
                   ),
                   Expanded(
                     child: Text(
@@ -409,18 +417,20 @@ class PanelRow extends StatelessWidget {
   const PanelRow({
     super.key,
     required this.child,
-    this.onTap,
+    this.intent,
     this.selected = false,
     this.padding,
   });
   final Widget child;
-  final VoidCallback? onTap;
+
+  /// What a tap does; null draws a plain, non-tappable row.
+  final Intent? intent;
   final bool selected;
   final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) => Hover(
-    onTap: onTap,
+    onTap: intentHandler(context, intent),
     selected: selected,
     selectedColor: context.colors.bgPressed,
     borderRadius: context.shape.ctl,

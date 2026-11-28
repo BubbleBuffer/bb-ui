@@ -2,6 +2,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ping_support.dart';
+
 Future<void> _pump(WidgetTester tester, Widget child) async {
   tester.view.physicalSize = const Size(800, 600);
   tester.view.devicePixelRatio = 1;
@@ -92,14 +94,17 @@ void main() {
     await _pump(
       t,
       Builder(
-        builder: (context) => SwatchButton(
-          key: const ValueKey('trigger'),
-          color: picked,
-          onPressed: () => showColorPicker(
+        builder: (context) => Answer(
+          onPing: (_) => showColorPicker(
             context,
             color: picked,
             onChanged: (c) => picked = c,
             onChangeEnd: (c) => picked = c,
+          ),
+          child: SwatchButton(
+            key: const ValueKey('trigger'),
+            color: picked,
+            intent: const Ping(),
           ),
         ),
       ),

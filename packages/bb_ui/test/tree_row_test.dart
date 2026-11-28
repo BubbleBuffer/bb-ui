@@ -4,7 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
+import 'ping_support.dart';
+
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  void Function(Ping ping)? onPing,
+}) async {
   tester.view.physicalSize = const Size(600, 400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -19,7 +25,10 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
           settings: settings,
           pageBuilder: (context, _, _) => builder(context),
         ),
-        home: Center(child: SizedBox(width: 280, child: child)),
+        home: Answer(
+          onPing: onPing ?? (_) {},
+          child: Center(child: SizedBox(width: 280, child: child)),
+        ),
       ),
     ),
   );
@@ -38,9 +47,10 @@ void main() {
           expanded: expanded,
           chevronKey: const ValueKey('chevron'),
           onToggleExpanded: () => setState(() => expanded = !expanded),
-          onPressed: (_) => selected++,
+          intent: (press) => Ping(press),
         ),
       ),
+      onPing: (_) => selected++,
     );
 
     await t.tap(find.byKey(const ValueKey('chevron')));
@@ -58,7 +68,7 @@ void main() {
       t,
       TreeRow(
         label: 'Backdrop',
-        onPressed: (_) {},
+        intent: (press) => Ping(press),
         trailing: const [Text('Hide', key: ValueKey('trailing-action'))],
       ),
     );
@@ -83,9 +93,10 @@ void main() {
       t,
       TreeRow(
         label: 'Layer',
-        onPressed: (_) => pressed++,
+        intent: (press) => Ping(press),
         onSecondaryTap: (p) => at = p,
       ),
+      onPing: (_) => pressed++,
     );
 
     final target = t.getCenter(find.text('Layer'));
@@ -98,7 +109,11 @@ void main() {
 
   testWidgets('press reports Shift and Ctrl/Cmd', (t) async {
     final presses = <TreeRowPress>[];
-    await _pump(t, TreeRow(label: 'Layer', onPressed: presses.add));
+    await _pump(
+      t,
+      TreeRow(label: 'Layer', intent: (press) => Ping(press)),
+      onPing: (ping) => presses.add(ping.tag! as TreeRowPress),
+    );
 
     await t.tap(find.text('Layer'));
     await t.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
@@ -120,7 +135,11 @@ void main() {
       final renamed = <String>[];
       await _pump(
         t,
-        TreeRow(label: 'Layer', onPressed: (_) {}, onRename: renamed.add),
+        TreeRow(
+          label: 'Layer',
+          intent: (press) => Ping(press),
+          onRename: renamed.add,
+        ),
       );
       await t.tap(find.text('Layer'));
       await t.tap(find.text('Layer'));
@@ -178,7 +197,11 @@ void main() {
       final renamed = <String>[];
       await _pump(
         t,
-        TreeRow(label: 'Layer', onPressed: (_) {}, onRename: renamed.add),
+        TreeRow(
+          label: 'Layer',
+          intent: (press) => Ping(press),
+          onRename: renamed.add,
+        ),
       );
       await t.sendKeyEvent(LogicalKeyboardKey.tab);
       await t.sendKeyEvent(LogicalKeyboardKey.f2);

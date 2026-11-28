@@ -3,6 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'tokens.dart';
@@ -36,7 +37,9 @@ class SheetRoute<T> extends PopupRoute<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => Align(alignment: Alignment.bottomCenter, child: builder(context));
+  ) => RouteDismissActions(
+    child: Align(alignment: Alignment.bottomCenter, child: builder(context)),
+  );
 
   @override
   Widget buildTransitions(
@@ -168,14 +171,16 @@ class SheetItem extends StatelessWidget {
   const SheetItem({
     super.key,
     required this.label,
-    required this.onTap,
+    required this.intent,
     this.icon,
     this.leading,
     this.selected = false,
     this.danger = false,
   });
   final String label;
-  final VoidCallback onTap;
+
+  /// What a tap does. With no enabled Action for it the row is inert.
+  final Intent intent;
   final Ico? icon;
   final Widget? leading;
   final bool selected;
@@ -186,7 +191,7 @@ class SheetItem extends StatelessWidget {
     final c = context.colors;
     final color = danger ? c.inlineCodeText : null;
     return Hover(
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       borderRadius: context.shape.ctl,
       selected: selected,
       padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),

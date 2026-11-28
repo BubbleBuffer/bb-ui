@@ -4,6 +4,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'tokens.dart';
 
 const _keyboardStepFraction = 0.05;
@@ -14,9 +15,9 @@ const _percentScale = 100;
 
 /// A horizontal slider built on `bb_tokens`.
 ///
-/// Dragging emits [onChanged] during the gesture and [onChangeEnd] once on
-/// release. Pressing Escape during a drag restores the starting value and
-/// fires [onChangeCancel]. Tap and keyboard steps fire [onChanged] followed by
+/// Dragging runs [intent] for each new value during the gesture and
+/// [onChangeEnd] once on release. Pressing Escape during a drag restores the starting value and
+/// fires [onChangeCancel]. Tap and keyboard steps run [intent] followed by
 /// [onChangeEnd].
 class BbSlider extends StatefulWidget {
   const BbSlider({
@@ -27,7 +28,7 @@ class BbSlider extends StatefulWidget {
     this.divisions,
     this.semanticLabel,
     this.semanticFormatter,
-    this.onChanged,
+    this.intent,
     this.onChangeEnd,
     this.onChangeCancel,
   }) : assert(min < max),
@@ -52,8 +53,10 @@ class BbSlider extends StatefulWidget {
   /// percentage of `[min, max]` when `min == 0 && max == 1`, or rounded text.
   final String Function(double value)? semanticFormatter;
 
-  /// Called continuously while dragging, or before [onChangeEnd] on tap/key.
-  final ValueChanged<double>? onChanged;
+  /// The Intent for a new value, run continuously while dragging, or before
+  /// [onChangeEnd] on tap/key. With no enabled Action for it (and no
+  /// [onChangeEnd]) the slider is disabled.
+  final Intent Function(double value)? intent;
 
   /// Called once when a drag finishes or a discrete change commits.
   final ValueChanged<double>? onChangeEnd;
@@ -75,7 +78,16 @@ class _BbSliderState extends State<BbSlider> {
   double _dragStartValue = 0;
   double _lastEmitted = 0;
 
-  bool get _enabled => widget.onChanged != null || widget.onChangeEnd != null;
+  // Whether an enabled Action answers the Intent for the current value, as of
+  // the last build.
+  bool _actionable = false;
+
+  bool get _enabled => _actionable || widget.onChangeEnd != null;
+
+  void _emit(double value) {
+    final intent = widget.intent;
+    if (intent != null) Actions.maybeInvoke<Intent>(context, intent(value));
+  }
 
   @override
   void dispose() {
@@ -137,7 +149,7 @@ class _BbSliderState extends State<BbSlider> {
 
   void _commitValue(double next) {
     final snapped = _snap(next);
-    widget.onChanged?.call(snapped);
+    _emit(snapped);
     widget.onChangeEnd?.call(snapped);
   }
 
@@ -149,7 +161,7 @@ class _BbSliderState extends State<BbSlider> {
     _lastEmitted = next;
     _attachKeyHandler();
     setState(() {});
-    widget.onChanged?.call(next);
+    _emit(next);
   }
 
   void _updateDrag(double localDx, double width, double thumbRadius) {
@@ -157,7 +169,7 @@ class _BbSliderState extends State<BbSlider> {
     final next = _valueFromDx(localDx, width, thumbRadius);
     if (next != _lastEmitted) {
       _lastEmitted = next;
-      widget.onChanged?.call(next);
+      _emit(next);
     }
   }
 
@@ -216,6 +228,9 @@ class _BbSliderState extends State<BbSlider> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final intent = widget.intent;
+    _actionable =
+        intent != null && intentHandler(context, intent(widget.value)) != null;
     final enabled = _enabled;
     final thumbDiameter = context.touch ? IconSize.md.px : Sizes.switchThumb;
     final thumbRadius = thumbDiameter / 2;

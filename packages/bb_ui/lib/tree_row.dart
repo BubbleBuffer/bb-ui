@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'layout.dart';
@@ -44,7 +45,7 @@ class TreeRow extends StatefulWidget {
     this.icon,
     this.leading,
     this.selected = false,
-    this.onPressed,
+    this.intent,
     this.onSecondaryTap,
     this.onRename,
     this.trailing = const [],
@@ -64,7 +65,7 @@ class TreeRow extends StatefulWidget {
   final bool? expanded;
 
   /// Called when the expand/collapse chevron is tapped or toggled via Left/Right
-  /// arrow keys; does not trigger [onPressed].
+  /// arrow keys; does not run [intent].
   final VoidCallback? onToggleExpanded;
 
   /// Optional leading [Ico] glyph (ignored when [leading] is supplied).
@@ -76,13 +77,14 @@ class TreeRow extends StatefulWidget {
   /// Whether the row is currently selected.
   final bool selected;
 
-  /// Called when the row body is tapped or activated, with the Shift and
-  /// Ctrl/Cmd state at that moment.
-  final ValueChanged<TreeRowPress>? onPressed;
+  /// The Intent for the row body being tapped or activated, built from the
+  /// Shift and Ctrl/Cmd state at that moment. Null, or no enabled Action for
+  /// it, makes the row inert.
+  final Intent Function(TreeRowPress press)? intent;
 
   /// Called with the global pointer position on a right-click, or a
   /// long-press on touch, so the app can open a context menu there. The row
-  /// opens no menu itself and does not fire [onPressed].
+  /// opens no menu itself and does not run [intent].
   final ValueChanged<Offset>? onSecondaryTap;
 
   /// Called with the new label when an inline rename commits (Enter or focus
@@ -174,13 +176,14 @@ class TreeRowState extends State<TreeRow> {
       _swallowTap = false;
       return;
     }
+    final intent = widget.intent;
+    if (intent == null) return;
     final kb = HardwareKeyboard.instance;
-    widget.onPressed?.call(
-      TreeRowPress(
-        shift: kb.isShiftPressed,
-        toggle: kb.isControlPressed || kb.isMetaPressed,
-      ),
+    final press = TreeRowPress(
+      shift: kb.isShiftPressed,
+      toggle: kb.isControlPressed || kb.isMetaPressed,
     );
+    Actions.maybeInvoke<Intent>(context, intent(press));
   }
 
   // A second press on the label inside the double-tap window starts the
@@ -196,7 +199,7 @@ class TreeRowState extends State<TreeRow> {
         e.timeStamp - last <= kDoubleTapTimeout &&
         (e.position - lastPos).distance <= kDoubleTapSlop) {
       _lastDownAt = null;
-      _swallowTap = widget.onPressed != null;
+      _swallowTap = widget.intent != null;
       startRename();
     }
   }
@@ -305,10 +308,14 @@ class TreeRowState extends State<TreeRow> {
           );
 
     final secondary = widget.onSecondaryTap;
+    final intent = widget.intent;
+    final pressable =
+        intent != null &&
+        intentHandler(context, intent(const TreeRowPress())) != null;
     return Semantics(
       selected: widget.selected,
       expanded: widget.expanded,
-      enabled: widget.onPressed != null,
+      enabled: pressable,
       label: widget.semanticLabel ?? widget.label,
       child: Focus(
         skipTraversal: true,
@@ -327,7 +334,7 @@ class TreeRowState extends State<TreeRow> {
             child: Stack(
               children: [
                 Hover(
-                  onTap: widget.onPressed == null ? null : _press,
+                  onTap: pressable ? _press : null,
                   selected: widget.selected,
                   selectedColor: c.bgSelectedBlock,
                   lift: 0,

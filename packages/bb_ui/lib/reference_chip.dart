@@ -2,31 +2,32 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'tokens.dart';
 import 'layout.dart';
 
 /// A small label with a colour dot, for a place in running text. Tapping it
-/// (when [onTap] is set) is up to the caller.
+/// (when [intent] is set) runs it.
 class ReferenceChip extends StatelessWidget {
   const ReferenceChip({
     super.key,
     this.label,
     this.segments = const [],
     required this.colour,
-    this.onTap,
+    this.intent,
   });
   final String? label;
   final List<String> segments;
   final Color colour;
-  final VoidCallback? onTap;
+  final Intent? intent;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return Hover(
       radius: Radii.sm,
-      onTap: onTap,
+      onTap: intentHandler(context, intent),
       padding: const EdgeInsets.symmetric(
         horizontal: Space.xs,
         vertical: Space.hair,
