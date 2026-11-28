@@ -246,66 +246,76 @@ class _BbSliderState extends State<BbSlider> {
     final increased = _snap(current + step);
     final decreased = _snap(current - step);
 
-    return Semantics(
-      slider: true,
+    return ControlMark(
+      intent: widget.intent?.call(widget.value),
+      control: widget.runtimeType,
+      controlKey: widget.key,
+      isValue: true,
       enabled: enabled,
-      label: widget.semanticLabel,
-      value: _formatSemantic(current),
-      increasedValue: _formatSemantic(increased),
-      decreasedValue: _formatSemantic(decreased),
-      onIncrease: enabled ? () => _commitValue(increased) : null,
-      onDecrease: enabled ? () => _commitValue(decreased) : null,
-      child: Focus(
-        canRequestFocus: enabled,
-        onFocusChange: (value) => setState(() => _focused = value),
-        onKeyEvent: _handleKey,
-        child: MouseRegion(
-          cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
-          onEnter: (_) => setState(() => _hover = true),
-          onExit: (_) => setState(() => _hover = false),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final width = constraints.maxWidth.isFinite
-                  ? constraints.maxWidth
-                  : Widths.panel;
-              return GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: enabled
-                    ? (d) => _commitValue(
-                        _valueFromDx(d.localPosition.dx, width, thumbRadius),
-                      )
-                    : null,
-                onHorizontalDragStart: enabled
-                    ? (d) => _startDrag(d.localPosition.dx, width, thumbRadius)
-                    : null,
-                onHorizontalDragUpdate: enabled
-                    ? (d) => _updateDrag(d.localPosition.dx, width, thumbRadius)
-                    : null,
-                onHorizontalDragEnd: enabled ? (_) => _endDrag() : null,
-                onHorizontalDragCancel: enabled ? _cancelDrag : null,
-                child: SizedBox(
-                  height: hitHeight,
-                  width: width,
-                  child: CustomPaint(
-                    painter: _SliderPainter(
-                      fraction: t,
-                      thumbRadius: thumbRadius,
-                      divisions: widget.divisions,
-                      trackColor: enabled ? c.border : c.borderSubtle,
-                      activeColor: enabled ? c.accent : c.textDisabled,
-                      thumbFill: c.palette.knob,
-                      thumbStroke: !enabled
-                          ? c.borderStrong
-                          : (_hover || _dragging)
-                          ? c.accentHover
-                          : c.accent,
-                      focusColor: _focused ? c.focus : null,
-                      shadowColor: c.palette.lift,
+      semanticLabel: widget.semanticLabel,
+      child: Semantics(
+        slider: true,
+        enabled: enabled,
+        label: widget.semanticLabel,
+        value: _formatSemantic(current),
+        increasedValue: _formatSemantic(increased),
+        decreasedValue: _formatSemantic(decreased),
+        onIncrease: enabled ? () => _commitValue(increased) : null,
+        onDecrease: enabled ? () => _commitValue(decreased) : null,
+        child: Focus(
+          canRequestFocus: enabled,
+          onFocusChange: (value) => setState(() => _focused = value),
+          onKeyEvent: _handleKey,
+          child: MouseRegion(
+            cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
+            onEnter: (_) => setState(() => _hover = true),
+            onExit: (_) => setState(() => _hover = false),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final width = constraints.maxWidth.isFinite
+                    ? constraints.maxWidth
+                    : Widths.panel;
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: enabled
+                      ? (d) => _commitValue(
+                          _valueFromDx(d.localPosition.dx, width, thumbRadius),
+                        )
+                      : null,
+                  onHorizontalDragStart: enabled
+                      ? (d) =>
+                            _startDrag(d.localPosition.dx, width, thumbRadius)
+                      : null,
+                  onHorizontalDragUpdate: enabled
+                      ? (d) =>
+                            _updateDrag(d.localPosition.dx, width, thumbRadius)
+                      : null,
+                  onHorizontalDragEnd: enabled ? (_) => _endDrag() : null,
+                  onHorizontalDragCancel: enabled ? _cancelDrag : null,
+                  child: SizedBox(
+                    height: hitHeight,
+                    width: width,
+                    child: CustomPaint(
+                      painter: _SliderPainter(
+                        fraction: t,
+                        thumbRadius: thumbRadius,
+                        divisions: widget.divisions,
+                        trackColor: enabled ? c.border : c.borderSubtle,
+                        activeColor: enabled ? c.accent : c.textDisabled,
+                        thumbFill: c.palette.knob,
+                        thumbStroke: !enabled
+                            ? c.borderStrong
+                            : (_hover || _dragging)
+                            ? c.accentHover
+                            : c.accent,
+                        focusColor: _focused ? c.focus : null,
+                        shadowColor: c.palette.lift,
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),

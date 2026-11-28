@@ -50,56 +50,67 @@ class EdgeTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Semantics(
-      button: true,
-      label: value == null ? label : '$label, $value',
-      expanded: opened,
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: _surface(c),
-        child: Hover(
-          onTap: intentHandler(context, intent),
-          borderRadius: _hanging,
-          lift: 0,
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          child: SizedBox(
-            height: ControlSize.sm.height,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (mark != null) ...[
-                  Container(
-                    width: Sizes.dot,
-                    height: Sizes.dot,
-                    decoration: BoxDecoration(
-                      color: mark,
-                      shape: BoxShape.circle,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      child: Semantics(
+        button: true,
+        label: value == null ? label : '$label, $value',
+        expanded: opened,
+        excludeSemantics: true,
+        child: DecoratedBox(
+          decoration: _surface(c),
+          child: Hover(
+            onTap: intentHandler(context, intent),
+            borderRadius: _hanging,
+            lift: 0,
+            padding: const EdgeInsets.symmetric(horizontal: Space.md),
+            child: SizedBox(
+              height: ControlSize.sm.height,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (mark != null) ...[
+                    Container(
+                      width: Sizes.dot,
+                      height: Sizes.dot,
+                      decoration: BoxDecoration(
+                        color: mark,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const Gap(Space.sm),
+                  ],
+                  Text(
+                    label,
+                    style: ts(
+                      context.type.uiSmall,
+                      c.textSecondary,
+                      weight: Weight.strong,
                     ),
                   ),
+                  if (value != null) ...[
+                    const Gap(Space.sm),
+                    Text(
+                      value!,
+                      style: ts(
+                        context.type.caption,
+                        c.textPrimary,
+                        mono: true,
+                      ),
+                    ),
+                  ],
                   const Gap(Space.sm),
-                ],
-                Text(
-                  label,
-                  style: ts(
-                    context.type.uiSmall,
-                    c.textSecondary,
-                    weight: Weight.strong,
-                  ),
-                ),
-                if (value != null) ...[
-                  const Gap(Space.sm),
-                  Text(
-                    value!,
-                    style: ts(context.type.caption, c.textPrimary, mono: true),
+                  Icon20(
+                    opened ? Ico.chevronUp : Ico.chevronDown,
+                    size: IconSize.sm,
+                    color: c.iconSecondary,
                   ),
                 ],
-                const Gap(Space.sm),
-                Icon20(
-                  opened ? Ico.chevronUp : Ico.chevronDown,
-                  size: IconSize.sm,
-                  color: c.iconSecondary,
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -172,45 +183,54 @@ class EdgeStripButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ink = signal ? c.accentText : c.textPrimary;
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label ?? semanticLabel,
-      excludeSemantics: true,
-      child: Hover(
-        onTap: intentHandler(context, intent),
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      semanticLabel: semanticLabel,
+      icon: icon,
+      child: Semantics(
+        button: true,
         selected: selected,
-        selectedColor: c.bgPressed,
-        radius: Radii.md,
-        padding: EdgeInsets.symmetric(
-          horizontal: label == null ? Space.xs : Space.md,
-        ),
-        child: SizedBox(
-          height: ControlSize.md.height,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon20(
-                icon,
-                size: IconSize.md,
-                color: signal ? c.accentText : c.iconSecondary,
-              ),
-              if (label != null) ...[
-                const Gap(Space.xs),
-                Text(
-                  label!,
-                  style: ts(context.type.uiSmall, ink, weight: Weight.strong),
-                ),
-              ],
-              if (menu) ...[
-                const Gap(Space.xxs),
+        label: label ?? semanticLabel,
+        excludeSemantics: true,
+        child: Hover(
+          onTap: intentHandler(context, intent),
+          selected: selected,
+          selectedColor: c.bgPressed,
+          radius: Radii.md,
+          padding: EdgeInsets.symmetric(
+            horizontal: label == null ? Space.xs : Space.md,
+          ),
+          child: SizedBox(
+            height: ControlSize.md.height,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 Icon20(
-                  selected ? Ico.chevronUp : Ico.chevronDown,
-                  size: IconSize.xs,
-                  color: c.iconTertiary,
+                  icon,
+                  size: IconSize.md,
+                  color: signal ? c.accentText : c.iconSecondary,
                 ),
+                if (label != null) ...[
+                  const Gap(Space.xs),
+                  Text(
+                    label!,
+                    style: ts(context.type.uiSmall, ink, weight: Weight.strong),
+                  ),
+                ],
+                if (menu) ...[
+                  const Gap(Space.xxs),
+                  Icon20(
+                    selected ? Ico.chevronUp : Ico.chevronDown,
+                    size: IconSize.xs,
+                    color: c.iconTertiary,
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

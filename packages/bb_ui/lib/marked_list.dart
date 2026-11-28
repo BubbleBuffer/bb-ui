@@ -101,11 +101,18 @@ class MarkedRow extends StatelessWidget {
     if (intent == null) {
       return Padding(padding: padding, child: content);
     }
-    return Hover(
-      onTap: intentHandler(context, intent),
-      radius: Radii.md,
-      padding: padding,
-      child: content,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      child: Hover(
+        onTap: intentHandler(context, intent),
+        radius: Radii.md,
+        padding: padding,
+        child: content,
+      ),
     );
   }
 }

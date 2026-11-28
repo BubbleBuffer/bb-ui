@@ -8,6 +8,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../buttons.dart';
 import '../fields.dart';
 import '../icons.dart';
@@ -457,97 +458,105 @@ class _PaletteRow extends StatelessWidget {
                   style: ts(ty.uiSmall, c.textTertiary, weight: Weight.regular),
                 ))
         : (shortcut == null || shortcut.isEmpty ? null : Keycap(shortcut));
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      selected: active,
+    return ControlMark(
+      intent: command.intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: command.enabled,
       label: command.title,
-      excludeSemantics: true,
-      onTap: enabled ? onTap : null,
-      child: MouseRegion(
-        cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
-        onHover: (_) => onHover(),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: SizedBox(
-            height: PaletteMetrics.row(m),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: active ? c.bgHover : null,
-                borderRadius: context.shape.ctl,
-              ),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  if (active)
-                    Positioned(
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: Stroke.bold,
-                      child: ColoredBox(
-                        key: const ValueKey('palette-active-bar'),
-                        color: c.threadStrong,
-                      ),
-                    ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: m.padX),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: m.iconSmall.px,
-                          child: icon == null
-                              ? null
-                              : Icon20(
-                                  icon,
-                                  size: m.iconSmall,
-                                  color: enabled
-                                      ? c.iconSecondary
-                                      : c.iconTertiary,
-                                ),
+      icon: command.icon,
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        selected: active,
+        label: command.title,
+        excludeSemantics: true,
+        onTap: enabled ? onTap : null,
+        child: MouseRegion(
+          cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+          onHover: (_) => onHover(),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: SizedBox(
+              height: PaletteMetrics.row(m),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: active ? c.bgHover : null,
+                  borderRadius: context.shape.ctl,
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (active)
+                      Positioned(
+                        left: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: Stroke.bold,
+                        child: ColoredBox(
+                          key: const ValueKey('palette-active-bar'),
+                          color: c.threadStrong,
                         ),
-                        Gap(m.iconGap),
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Flexible(
-                                child: HighlightedText(
-                                  command.title,
-                                  highlights: marks,
-                                  style: ts(
-                                    ty.item,
-                                    enabled ? c.textPrimary : c.textDisabled,
-                                    weight: Weight.regular,
+                      ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: m.padX),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: m.iconSmall.px,
+                            child: icon == null
+                                ? null
+                                : Icon20(
+                                    icon,
+                                    size: m.iconSmall,
+                                    color: enabled
+                                        ? c.iconSecondary
+                                        : c.iconTertiary,
                                   ),
-                                ),
-                              ),
-                              if (command.subtitle.isNotEmpty) ...[
-                                const Gap(Space.md),
+                          ),
+                          Gap(m.iconGap),
+                          Expanded(
+                            child: Row(
+                              children: [
                                 Flexible(
-                                  child: Text(
-                                    command.subtitle,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                  child: HighlightedText(
+                                    command.title,
+                                    highlights: marks,
                                     style: ts(
-                                      ty.uiSmall,
-                                      c.textTertiary,
+                                      ty.item,
+                                      enabled ? c.textPrimary : c.textDisabled,
                                       weight: Weight.regular,
                                     ),
                                   ),
                                 ),
+                                if (command.subtitle.isNotEmpty) ...[
+                                  const Gap(Space.md),
+                                  Flexible(
+                                    child: Text(
+                                      command.subtitle,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: ts(
+                                        ty.uiSmall,
+                                        c.textTertiary,
+                                        weight: Weight.regular,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
-                        ),
-                        if (trailing != null) ...[
-                          const Gap(Space.md),
-                          Flexible(flex: 0, child: trailing),
+                          if (trailing != null) ...[
+                            const Gap(Space.md),
+                            Flexible(flex: 0, child: trailing),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

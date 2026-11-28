@@ -1,0 +1,32 @@
+# Findings of the control inventory that the gallery scenes keep on purpose.
+# One entry per line: [view] <rule> <action key, Intent type or label>. An entry
+# that matches no finding fails the test; delete it when the finding goes away.
+
+# Specimens: an Intent no Action answers stands in for a real action, so the
+# controls that carry it show the inert state.
+[editor] duplicate-action UnavailableIntent
+[editor] toggle-shadow UnavailableIntent
+[session] duplicate-action UnavailableIntent
+
+# The tool rail is shown three times: vertical, horizontal and in the editor
+# layout.
+[editor] duplicate-action SetToolIntent
+
+# A static row of swatches that do nothing in the specimen.
+[editor] duplicate-action ChooseSwatchIntent
+
+# A zoom control whose buttons are enabled but do nothing, beside the live one.
+[editor] duplicate-action HoldZoomIntent
+[editor] look-alike Zoom in
+[editor] look-alike Zoom out
+[editor] look-alike plus
+[editor] look-alike minus
+
+# The inspector swatch grid and the colour picker panel show the same colours.
+[editor] look-alike None
+[editor] look-alike #DE945F
+[editor] look-alike #DDA39D
+[editor] look-alike #697A6B
+[editor] look-alike #F0D29C
+[editor] look-alike #CBD5DF
+[editor] look-alike #2F3138

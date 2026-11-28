@@ -67,9 +67,18 @@ class IconBtn extends StatelessWidget {
         ),
       ),
     );
-    return tip == null
-        ? button
-        : AppTooltip(label: tip, command: command, child: button);
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      tooltip: tip,
+      semanticLabel: semanticLabel,
+      icon: icon,
+      child: tip == null
+          ? button
+          : AppTooltip(label: tip, command: command, child: button),
+    );
   }
 }
 
@@ -96,35 +105,43 @@ class PrimaryButton extends StatelessWidget {
     final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
     final ink = enabled ? c.accentInk : c.textDisabled;
-    return Semantics(
-      button: true,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
       enabled: enabled,
-      child: Hover(
-        onTap: onTap,
-        borderRadius: context.shape.ctl,
-        background: enabled ? c.accent : c.bgTertiary,
-        hoverBackground: c.accentHover,
-        pressedBackground: c.accentHover,
-        padding: const EdgeInsets.symmetric(horizontal: Space.md),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: size.height),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon20(icon!, size: IconSize.md, color: ink),
-                const Gap(Space.xs),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: ts(context.type.ui, ink, weight: Weight.strong),
+      label: label,
+      icon: icon,
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        child: Hover(
+          onTap: onTap,
+          borderRadius: context.shape.ctl,
+          background: enabled ? c.accent : c.bgTertiary,
+          hoverBackground: c.accentHover,
+          pressedBackground: c.accentHover,
+          padding: const EdgeInsets.symmetric(horizontal: Space.md),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: size.height),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon20(icon!, size: IconSize.md, color: ink),
+                  const Gap(Space.xs),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: ts(context.type.ui, ink, weight: Weight.strong),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -158,38 +175,46 @@ class SecondaryButton extends StatelessWidget {
         : danger
         ? c.inlineCodeText
         : c.textPrimary;
-    return Semantics(
-      button: true,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
       enabled: enabled,
-      child: Hover(
-        onTap: onTap,
-        background: c.bgPrimary,
-        border: Border.all(
-          color: danger && enabled
-              ? c.inlineCodeText.withValues(alpha: Alpha.muted)
-              : c.thread,
-        ),
-        borderRadius: context.shape.ctl,
-        padding: const EdgeInsets.symmetric(horizontal: Space.md),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: size.height),
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[
-                  Icon20(icon!, size: IconSize.md, color: ink),
-                  const Gap(Space.xs),
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ts(context.type.ui, ink, weight: Weight.strong),
+      label: label,
+      icon: icon,
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        child: Hover(
+          onTap: onTap,
+          background: c.bgPrimary,
+          border: Border.all(
+            color: danger && enabled
+                ? c.inlineCodeText.withValues(alpha: Alpha.muted)
+                : c.thread,
+          ),
+          borderRadius: context.shape.ctl,
+          padding: const EdgeInsets.symmetric(horizontal: Space.md),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: size.height),
+            child: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon20(icon!, size: IconSize.md, color: ink),
+                    const Gap(Space.xs),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: ts(context.type.ui, ink, weight: Weight.strong),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -218,27 +243,38 @@ class StacksCheckbox extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final change = valueHandler<bool>(context, intent, !checked);
-    return Semantics(
-      checked: checked,
-      child: Hover(
-        onTap: change == null ? null : () => change(!checked),
-        borderRadius: context.shape.ctl,
-        child: AnimatedContainer(
-          duration: Motion.of(context).fast,
-          curve: Motion.settle,
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: checked ? (fill ?? c.accent) : null,
-            borderRadius: context.shape.ctl,
-            border: Border.all(
-              color: checked ? (fill ?? c.accent) : c.threadStrong,
-              width: Stroke.regular,
+    return ControlMark(
+      intent: intent?.call(!checked),
+      control: runtimeType,
+      controlKey: key,
+      isValue: true,
+      enabled: change != null,
+      child: Semantics(
+        checked: checked,
+        child: Hover(
+          onTap: change == null ? null : () => change(!checked),
+          borderRadius: context.shape.ctl,
+          child: AnimatedContainer(
+            duration: Motion.of(context).fast,
+            curve: Motion.settle,
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: checked ? (fill ?? c.accent) : null,
+              borderRadius: context.shape.ctl,
+              border: Border.all(
+                color: checked ? (fill ?? c.accent) : c.threadStrong,
+                width: Stroke.regular,
+              ),
             ),
+            child: checked
+                ? Icon20(
+                    Ico.check,
+                    size: IconSize.sm,
+                    color: ink ?? c.accentInk,
+                  )
+                : null,
           ),
-          child: checked
-              ? Icon20(Ico.check, size: IconSize.sm, color: ink ?? c.accentInk)
-              : null,
         ),
       ),
     );
@@ -267,23 +303,31 @@ class TextBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ink = color == c.accent ? c.accentText : (color ?? c.textPrimary);
-    return Hover(
-      radius: Radii.md,
-      onTap: intentHandler(context, intent),
-      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: size.height),
-        child: Center(
-          child: icon == null
-              ? Text(label, style: ts(context.type.ui, ink))
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon20(icon!, size: IconSize.md, color: ink),
-                    const Gap(Space.xs),
-                    Text(label, style: ts(context.type.ui, ink)),
-                  ],
-                ),
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      icon: icon,
+      child: Hover(
+        radius: Radii.md,
+        onTap: intentHandler(context, intent),
+        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: size.height),
+          child: Center(
+            child: icon == null
+                ? Text(label, style: ts(context.type.ui, ink))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon20(icon!, size: IconSize.md, color: ink),
+                      const Gap(Space.xs),
+                      Text(label, style: ts(context.type.ui, ink)),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

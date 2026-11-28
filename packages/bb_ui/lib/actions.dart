@@ -9,6 +9,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'icons.dart';
 import 'palette/palette_command.dart';
 import 'palette/show_command_palette.dart';
 
@@ -37,6 +38,40 @@ ValueChanged<T>? valueHandler<T>(
     return null;
   }
   return (value) => intentHandler(context, intent(value))?.call();
+}
+
+/// How a control tells tools what it does: a pass-through widget a control
+/// that takes an `intent` places around what it builds. It adds nothing to
+/// layout, painting or semantics; `bb_ui_testing`'s control inventory reads it.
+///
+/// [intent] is the Intent a tap runs (null for a read-only control, which the
+/// inventory skips). A value control ([isValue]) passes the Intent built from
+/// the value it shows or would produce next. [control] and
+/// [controlKey] name the widget that placed the mark.
+class ControlMark extends InheritedWidget {
+  const ControlMark({
+    super.key,
+    required this.intent,
+    required this.control,
+    this.controlKey,
+    this.isValue = false,
+    this.enabled = true,
+    this.label,
+    this.tooltip,
+    this.semanticLabel,
+    this.icon,
+    required super.child,
+  });
+
+  final Intent? intent;
+  final Type control;
+  final Key? controlKey;
+  final bool isValue, enabled;
+  final String? label, tooltip, semanticLabel;
+  final Ico? icon;
+
+  @override
+  bool updateShouldNotify(ControlMark oldWidget) => false;
 }
 
 /// Makes Flutter's [DismissIntent] close the route [child] is in. bb_ui's

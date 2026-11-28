@@ -1,5 +1,5 @@
 name: bb_ui_testing
-description: Widget coverage checks and step-driven journeys for Flutter tests.
+description: Widget coverage checks, control inventory and step-driven journeys for Flutter tests.
 publish_to: none
 resolution: workspace
 

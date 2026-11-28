@@ -81,35 +81,44 @@ class ZoomControl extends StatelessWidget {
             size: btnSize,
             intent: canZoomOut ? zoomOut : null,
           ),
-          AppTooltip(
-            label: 'Zoom level',
-            child: Semantics(
-              button: true,
-              enabled: onLabelPressed != null,
-              label: 'Zoom $percentText',
-              excludeSemantics: true,
-              onTap: onLabelPressed,
-              child: Hover(
+          ControlMark(
+            intent: label,
+            control: runtimeType,
+            controlKey: key,
+            enabled: onLabelPressed != null,
+            label: percentText,
+            child: AppTooltip(
+              label: 'Zoom level',
+              child: Semantics(
+                button: true,
+                enabled: onLabelPressed != null,
+                label: 'Zoom $percentText',
+                excludeSemantics: true,
                 onTap: onLabelPressed,
-                lift: 0,
-                borderRadius: context.shape.ctl,
-                padding: const EdgeInsets.symmetric(horizontal: Space.xs),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: btnSize.height,
-                    minWidth: ControlSize.xxl.height,
-                  ),
-                  child: Center(
-                    child: Text(
-                      percentText,
-                      style:
-                          ts(
-                            context.type.uiSmall,
-                            c.textPrimary,
-                            weight: Weight.strong,
-                          ).copyWith(
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
+                child: Hover(
+                  onTap: onLabelPressed,
+                  lift: 0,
+                  borderRadius: context.shape.ctl,
+                  padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: btnSize.height,
+                      minWidth: ControlSize.xxl.height,
+                    ),
+                    child: Center(
+                      child: Text(
+                        percentText,
+                        style:
+                            ts(
+                              context.type.uiSmall,
+                              c.textPrimary,
+                              weight: Weight.strong,
+                            ).copyWith(
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                      ),
                     ),
                   ),
                 ),
@@ -155,26 +164,34 @@ class _ZoomIconBtn extends StatelessWidget {
     final c = context.colors;
     final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
-    return AppTooltip(
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: enabled,
       label: label,
-      child: Semantics(
-        button: true,
-        enabled: enabled,
+      icon: icon,
+      child: AppTooltip(
         label: label,
-        excludeSemantics: true,
-        onTap: onTap,
-        child: Hover(
+        child: Semantics(
+          button: true,
+          enabled: enabled,
+          label: label,
+          excludeSemantics: true,
           onTap: onTap,
-          lift: 0,
-          borderRadius: context.shape.ctl,
-          child: SizedBox(
-            width: size.height,
-            height: size.height,
-            child: Center(
-              child: Icon20(
-                icon,
-                size: IconSize.sm,
-                color: enabled ? c.iconSecondary : c.textDisabled,
+          child: Hover(
+            onTap: onTap,
+            lift: 0,
+            borderRadius: context.shape.ctl,
+            child: SizedBox(
+              width: size.height,
+              height: size.height,
+              child: Center(
+                child: Icon20(
+                  icon,
+                  size: IconSize.sm,
+                  color: enabled ? c.iconSecondary : c.textDisabled,
+                ),
               ),
             ),
           ),

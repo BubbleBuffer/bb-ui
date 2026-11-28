@@ -98,72 +98,80 @@ class SearchResultRow extends StatelessWidget {
         ? base.copyWith(color: c.textTertiary, fontStyle: FontStyle.italic)
         : base;
     final typeLabel = result.typeLabel;
-    return Hover(
-      key: result.rowKey,
-      onTap: intentHandler(context, intent),
-      // By touch, rows run edge to edge.
-      radius: touch ? 0 : Radii.md,
-      padding: EdgeInsets.symmetric(horizontal: m.insetX),
-      child: Row(
-        children: [
-          result.leading ??
-              Icon20(
-                result.icon ?? Ico.page,
-                size: m.icon,
-                color: c.iconSecondary,
-              ),
-          Gap(m.iconGap),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                HighlightedText(
-                  result.title,
-                  maxLines: result.titleMaxLines,
-                  style: titleStyle,
-                  highlights: result.titleHighlights,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: result.rowKey,
+      enabled: intentHandler(context, intent) != null,
+      label: result.title,
+      icon: result.icon,
+      child: Hover(
+        key: result.rowKey,
+        onTap: intentHandler(context, intent),
+        // By touch, rows run edge to edge.
+        radius: touch ? 0 : Radii.md,
+        padding: EdgeInsets.symmetric(horizontal: m.insetX),
+        child: Row(
+          children: [
+            result.leading ??
+                Icon20(
+                  result.icon ?? Ico.page,
+                  size: m.icon,
+                  color: c.iconSecondary,
                 ),
-                if (result.secondary.isNotEmpty)
-                  Text(
-                    result.secondary,
-                    key: result.secondaryKey,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ts(
-                      ty.uiSmall,
-                      c.textTertiary,
-                      weight: Weight.regular,
-                    ),
-                  ),
-                if (result.snippet.isNotEmpty)
-                  HighlightedText(
-                    result.snippet,
-                    key: result.snippetKey,
-                    style: ts(
-                      ty.uiSmall,
-                      c.textSecondary,
-                      weight: Weight.regular,
-                    ),
-                    highlights: result.snippetHighlights,
-                  ),
-              ],
-            ),
-          ),
-          if (showTypeLabel && typeLabel != null) ...[
             Gap(m.iconGap),
-            Text(
-              typeLabel.toUpperCase(),
-              maxLines: 1,
-              style: ts(
-                ty.uiSmall,
-                c.textTertiary,
-                weight: Weight.strong,
-                mono: true,
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  HighlightedText(
+                    result.title,
+                    maxLines: result.titleMaxLines,
+                    style: titleStyle,
+                    highlights: result.titleHighlights,
+                  ),
+                  if (result.secondary.isNotEmpty)
+                    Text(
+                      result.secondary,
+                      key: result.secondaryKey,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: ts(
+                        ty.uiSmall,
+                        c.textTertiary,
+                        weight: Weight.regular,
+                      ),
+                    ),
+                  if (result.snippet.isNotEmpty)
+                    HighlightedText(
+                      result.snippet,
+                      key: result.snippetKey,
+                      style: ts(
+                        ty.uiSmall,
+                        c.textSecondary,
+                        weight: Weight.regular,
+                      ),
+                      highlights: result.snippetHighlights,
+                    ),
+                ],
               ),
             ),
+            if (showTypeLabel && typeLabel != null) ...[
+              Gap(m.iconGap),
+              Text(
+                typeLabel.toUpperCase(),
+                maxLines: 1,
+                style: ts(
+                  ty.uiSmall,
+                  c.textTertiary,
+                  weight: Weight.strong,
+                  mono: true,
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

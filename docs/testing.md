@@ -1,4 +1,4 @@
-# Widget coverage and test journeys
+# Widget coverage, control inventory and test journeys
 
 Add `bb_ui_testing` to a Flutter app with a Git dev dependency. Pin it to a
 reviewed commit that contains the package. It uses the Flutter SDK and
@@ -70,6 +70,57 @@ Exit code 1 means an uncovered widget needs a test or the allowlist has a stale
 entry. Delete an entry when its widget gains coverage or leaves the scan. The
 bb-ui test job collects LCOV for `packages/bb_ui`, checks its allowlist, and
 publishes the LCOV file and both reports with the CI run.
+
+## Control inventory
+
+A view that shows one action on several controls, or look-alike controls for
+different actions, is hard to read. `takeControlInventory` lists the
+interactive bb_ui controls on stage in a pumped view, and
+`expectDistinctControls` fails the test when they break one of three rules:
+
+| Rule | Finding |
+| --- | --- |
+| `duplicate-action` | The same action is on two or more primary controls. |
+| `look-alike` | Controls with different actions share a label, a tooltip or an icon. |
+| `toggle-shadow` | A value control and a command control send the same Intent type (a toggle and a button for one state). |
+
+```dart
+testWidgets('the settings view has no redundant controls', (tester) async {
+  await tester.pumpWidget(const App());
+  expectDistinctControls(
+    takeControlInventory(tester, view: 'settings'),
+    allowlist: 'test/control-allowlist.txt',
+  );
+});
+```
+
+Each bb_ui control that takes an `intent` reports it through a `ControlMark`
+around what it builds, so the inventory needs no table of widgets. The
+inventory records, per control, the action, whether it is a value control,
+widget type, label, tooltip, icon, key, enabled state and region. The region
+is the nearest tool rail, edge strip, sheet, menu, modal or command palette
+above the control, and `body` otherwise. The command palette and menus
+(context menus included) are secondary: they may repeat a primary control
+without a finding. A control with no `intent`, or one hidden offstage, is not
+listed.
+
+Two Intents are the same action when they have the same runtime type and are
+`==`. A payload Intent should implement `==` (and `hashCode`), so that
+`PickIntent(1)` on two controls counts as one action and `PickIntent(2)` as
+another. Without `==`, only the same const instance matches. The report names
+a type's actions `Type` when all its Intents are equal, otherwise `Type[n]`.
+
+`allowlist` names a text file with one `<rule> <action key or label>` entry per
+line. Blank lines and comments (a `#` that starts a line or follows a space, and is
+followed by a space) are ignored, so a label such as `#DE945F` still works. An
+entry covers a finding of that rule that involves the action key, an Intent
+type name (all actions of that type), or for `look-alike` the shared text or
+icon name. Prefix an entry with `[view]` when one file serves several views:
+it then applies to that view only. An entry that matches no finding is stale
+and fails the test; delete it when the finding goes away.
+
+The helper writes `<view>.json` and `<view>.md` to `build/control-inventory`
+(set `reportDirectory`, or pass null to skip the files) before it fails.
 
 ## Test journeys
 

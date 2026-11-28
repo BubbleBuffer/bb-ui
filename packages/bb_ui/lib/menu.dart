@@ -142,7 +142,15 @@ class MenuItem extends StatelessWidget {
     if (onHover != null) {
       row = MouseRegion(onEnter: (_) => onHover!(), child: row);
     }
-    return row;
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      icon: icon,
+      child: row,
+    );
   }
 }
 

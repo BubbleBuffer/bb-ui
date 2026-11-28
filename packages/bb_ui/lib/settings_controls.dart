@@ -127,32 +127,39 @@ class Toggle extends StatelessWidget {
     final c = context.colors;
     final change = valueHandler<bool>(context, intent, !value);
     final off = c.palette.switchOff;
-    return Semantics(
-      toggled: value,
-      button: true,
-      child: MouseRegion(
-        cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: change == null ? null : () => change(!value),
-          child: AnimatedContainer(
-            duration: Motion.of(context).fast,
-            width: Sizes.switchWidth,
-            height: Sizes.switchHeight,
-            padding: const EdgeInsets.all(Space.hair),
-            decoration: BoxDecoration(
-              color: value ? c.accent : off,
-              borderRadius: BorderRadius.circular(Radii.lg),
-            ),
-            child: AnimatedAlign(
+    return ControlMark(
+      intent: intent(!value),
+      control: runtimeType,
+      controlKey: key,
+      isValue: true,
+      enabled: change != null,
+      child: Semantics(
+        toggled: value,
+        button: true,
+        child: MouseRegion(
+          cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: change == null ? null : () => change(!value),
+            child: AnimatedContainer(
               duration: Motion.of(context).fast,
-              curve: Motion.easing,
-              alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-              child: Container(
-                width: Sizes.switchThumb,
-                height: Sizes.switchThumb,
-                decoration: BoxDecoration(
-                  color: c.palette.knob,
-                  shape: BoxShape.circle,
+              width: Sizes.switchWidth,
+              height: Sizes.switchHeight,
+              padding: const EdgeInsets.all(Space.hair),
+              decoration: BoxDecoration(
+                color: value ? c.accent : off,
+                borderRadius: BorderRadius.circular(Radii.lg),
+              ),
+              child: AnimatedAlign(
+                duration: Motion.of(context).fast,
+                curve: Motion.easing,
+                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+                child: Container(
+                  width: Sizes.switchThumb,
+                  height: Sizes.switchThumb,
+                  decoration: BoxDecoration(
+                    color: c.palette.knob,
+                    shape: BoxShape.circle,
+                  ),
                 ),
               ),
             ),
@@ -238,39 +245,47 @@ class SelectButton<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final change = valueHandler<T>(context, intent, value);
-    return Semantics(
-      button: true,
+    return ControlMark(
+      intent: intent(value),
+      control: runtimeType,
+      controlKey: key,
+      isValue: true,
       enabled: change != null,
-      child: Builder(
-        builder: (b) => Hover(
-          onTap: change == null ? null : () => _open(b, change),
-          hoverColor: change == null ? kTransparent : null,
-          radius: Radii.md,
-          padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xxs, 0),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: ControlSize.sm.height),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    labelOf(value),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ts(
-                      context.type.ui,
-                      change == null ? c.textDisabled : c.textSecondary,
-                      weight: Weight.regular,
+      label: labelOf(value),
+      child: Semantics(
+        button: true,
+        enabled: change != null,
+        child: Builder(
+          builder: (b) => Hover(
+            onTap: change == null ? null : () => _open(b, change),
+            hoverColor: change == null ? kTransparent : null,
+            radius: Radii.md,
+            padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xxs, 0),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: ControlSize.sm.height),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      labelOf(value),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: ts(
+                        context.type.ui,
+                        change == null ? c.textDisabled : c.textSecondary,
+                        weight: Weight.regular,
+                      ),
                     ),
                   ),
-                ),
-                const Gap(Space.hair),
-                Icon20(
-                  Ico.chevronDown,
-                  size: IconSize.xs,
-                  color: change == null ? c.textDisabled : c.iconTertiary,
-                ),
-              ],
+                  const Gap(Space.hair),
+                  Icon20(
+                    Ico.chevronDown,
+                    size: IconSize.xs,
+                    color: change == null ? c.textDisabled : c.iconTertiary,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -430,6 +445,18 @@ class Segmented<T> extends StatelessWidget {
       if (tip != null) {
         segment = AppTooltip(label: tip, child: segment);
       }
+      segment = ControlMark(
+        intent: intent(option.value),
+        control: runtimeType,
+        controlKey: option.key,
+        isValue: true,
+        enabled: enabled && !selected,
+        label: option.label,
+        tooltip: tip,
+        semanticLabel: option.semanticLabel,
+        icon: option.icon,
+        child: segment,
+      );
       return expand ? Expanded(child: segment) : segment;
     }
 
@@ -541,27 +568,34 @@ class OutlineButton extends StatelessWidget {
     final color = onTap == null
         ? c.textDisabled
         : (danger ? c.inlineCodeText : c.textPrimary);
-    return Hover(
-      onTap: onTap,
-      radius: Radii.md,
-      child: Container(
-        height: ControlSize.md.height,
-        padding: const EdgeInsets.symmetric(horizontal: Space.md),
-        decoration: BoxDecoration(
-          color: c.bgPrimary,
-          borderRadius: context.shape.ctl,
-          border: Border.all(
-            color: danger
-                ? c.inlineCodeText.withValues(alpha: Alpha.muted)
-                : c.thread,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: onTap != null,
+      label: label,
+      child: Hover(
+        onTap: onTap,
+        radius: Radii.md,
+        child: Container(
+          height: ControlSize.md.height,
+          padding: const EdgeInsets.symmetric(horizontal: Space.md),
+          decoration: BoxDecoration(
+            color: c.bgPrimary,
+            borderRadius: context.shape.ctl,
+            border: Border.all(
+              color: danger
+                  ? c.inlineCodeText.withValues(alpha: Alpha.muted)
+                  : c.thread,
+            ),
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[icon!, const Gap(Space.xs)],
-            Text(label, style: ts(context.type.ui, color)),
-          ],
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[icon!, const Gap(Space.xs)],
+              Text(label, style: ts(context.type.ui, color)),
+            ],
+          ),
         ),
       ),
     );

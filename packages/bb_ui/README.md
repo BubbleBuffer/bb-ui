@@ -57,6 +57,12 @@ Actions(
 controls use, for an app's own controls. A `PaletteCommand` carries an
 `intent`, and `command.invoke(context)` runs it.
 
+Each control that takes an `intent` also places a `ControlMark` (in `actions.dart`)
+around what it builds, a pass-through widget that adds nothing to layout,
+painting or semantics. `bb_ui_testing` reads it to list a view's controls and
+check them for repeated actions. `DisplayPicker` is the exception: its map and
+list show one choice twice, so it places none.
+
 Behaviour a component can carry itself is on once the app places one wrapper:
 
 - `ZoomActions(zoom: notifier, fit: ...)` answers `ZoomInIntent`,

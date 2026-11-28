@@ -190,33 +190,41 @@ class SheetItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final color = danger ? c.inlineCodeText : null;
-    return Hover(
-      onTap: intentHandler(context, intent),
-      borderRadius: context.shape.ctl,
-      selected: selected,
-      padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: ControlSize.xxl.height),
-        child: Row(
-          children: [
-            leading ??
-                (icon == null
-                    ? SizedBox(width: IconSize.xl.px)
-                    : Icon20(
-                        icon!,
-                        size: IconSize.xl,
-                        color: color ?? c.iconPrimary,
-                      )),
-            const Gap(Space.lg),
-            Expanded(
-              child: Text(
-                label,
-                style: ts(context.type.body, color ?? c.textPrimary),
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      icon: icon,
+      child: Hover(
+        onTap: intentHandler(context, intent),
+        borderRadius: context.shape.ctl,
+        selected: selected,
+        padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: ControlSize.xxl.height),
+          child: Row(
+            children: [
+              leading ??
+                  (icon == null
+                      ? SizedBox(width: IconSize.xl.px)
+                      : Icon20(
+                          icon!,
+                          size: IconSize.xl,
+                          color: color ?? c.iconPrimary,
+                        )),
+              const Gap(Space.lg),
+              Expanded(
+                child: Text(
+                  label,
+                  style: ts(context.type.body, color ?? c.textPrimary),
+                ),
               ),
-            ),
-            if (selected)
-              Icon20(Ico.check, size: IconSize.md, color: c.accentText),
-          ],
+              if (selected)
+                Icon20(Ico.check, size: IconSize.md, color: c.accentText),
+            ],
+          ),
         ),
       ),
     );

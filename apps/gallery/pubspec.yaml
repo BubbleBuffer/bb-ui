@@ -14,6 +14,8 @@ dependencies:
     path: ../../packages/bb_ui
 
 dev_dependencies:
+  bb_ui_testing:
+    path: ../../packages/bb_ui_testing
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0

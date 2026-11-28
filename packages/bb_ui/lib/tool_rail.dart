@@ -188,6 +188,15 @@ class ToolButton extends StatelessWidget {
         ),
       ),
     );
-    return AppTooltip(label: tooltip, shortcut: shortcut, child: button);
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: enabled,
+      tooltip: tooltip,
+      semanticLabel: semanticLabel,
+      icon: icon,
+      child: AppTooltip(label: tooltip, shortcut: shortcut, child: button),
+    );
   }
 }
