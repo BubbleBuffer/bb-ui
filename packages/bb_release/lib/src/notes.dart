@@ -27,6 +27,93 @@ class NoteEntry {
   };
 }
 
+/// One entry of one release, as the doc and consumer checks read it.
+class Change {
+  Change({
+    required this.package,
+    required this.version,
+    required this.kind,
+    required this.text,
+    required this.symbols,
+  });
+
+  final String package;
+
+  /// null for the unreleased entry.
+  final String? version;
+  final String kind;
+  final String text;
+  final List<String> symbols;
+
+  Change withSymbols(List<String> s) => Change(
+    package: package,
+    version: version,
+    kind: kind,
+    text: text,
+    symbols: s,
+  );
+
+  Map<String, Object?> toJson() => {
+    'package': package,
+    'version': version,
+    'kind': kind,
+    'text': text,
+    'symbols': symbols,
+  };
+}
+
+/// The releases of `notes.json` with their entries.
+class SavedNotes {
+  SavedNotes({
+    required this.package,
+    required this.version,
+    required this.entries,
+    this.error,
+  });
+
+  final String package;
+  final String? version;
+  final List<NoteEntry> entries;
+  final String? error;
+
+  List<Change> get changes => [
+    for (final e in entries)
+      Change(
+        package: package,
+        version: version,
+        kind: e.kind,
+        text: e.text,
+        symbols: e.symbols,
+      ),
+  ];
+}
+
+/// Reads the `notes.json` that `notes` wrote. Throws [StateError] when the
+/// file is missing.
+List<SavedNotes> readNotes(String path) {
+  final file = File(path);
+  if (!file.existsSync()) {
+    throw StateError('$path not found: run notes first');
+  }
+  final json = jsonDecode(file.readAsStringSync()) as Map;
+  return [
+    for (final n in (json['notes'] as List? ?? const []).cast<Map>())
+      SavedNotes(
+        package: n['package'] as String,
+        version: n['version'] as String?,
+        error: n['error'] as String?,
+        entries: [
+          for (final e in (n['entries'] as List? ?? const []).cast<Map>())
+            NoteEntry(
+              kind: e['kind'] as String,
+              text: e['text'] as String,
+              symbols: [...(e['symbols'] as List? ?? const []).cast<String>()],
+            ),
+        ],
+      ),
+  ];
+}
+
 class Notes {
   Notes({
     required this.release,
@@ -136,6 +223,9 @@ Rules:
 - "breaking" means code that compiled against the previous version can stop
   compiling or behave differently: removed or renamed public names, new
   required parameters, changed defaults or visuals a test could catch.
+- Adding values to an existing enum is "feature", not "breaking". When the
+  enum is plausibly switched over exhaustively, say in the entry text that
+  exhaustive switches need the new cases.
 - Merge commits that describe one change into one entry.
 - "symbols" lists only public names that appear in the diff or the commit
   messages; leave it empty when none do.
@@ -154,7 +244,7 @@ $stat
 $diff''';
 }
 
-String _hash(String s) {
+String hashText(String s) {
   // Two 32-bit FNV-1a passes with different offsets: stable across runs and
   // platforms, enough to key a cache.
   String fnv(int h) {
@@ -189,7 +279,7 @@ Future<List<Notes>> writeNotes(
           File('$promptDir/$label.txt').writeAsStringSync(prompt);
         }
         final cache = File(
-          '$cacheDir/$label-${_hash('${harness.id}\n$prompt')}.txt',
+          '$cacheDir/$label-${hashText('${harness.id}\n$prompt')}.txt',
         );
         final cached = cache.existsSync();
         try {

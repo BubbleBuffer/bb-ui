@@ -2,8 +2,9 @@
 
 `packages/bb_release` is a command-line tool for any git repository of Dart
 packages. It reads each package's version history from git, checks which
-repositories pin the packages and how far behind they are, and drafts
-release notes through a coding agent. It writes reports and drafts. It does
+repositories pin the packages and how far behind they are, drafts release
+notes through a coding agent, and uses those notes to find stale docs and the
+code a consumer must change. It writes reports and drafts. It does
 not edit CHANGELOGs, create tags or push.
 
 Run it from the repository it should read. Use `--repo` for another
@@ -39,7 +40,8 @@ assigned the commits that touch the package directory after the previous bump
 and up to the bump. Commits after the last bump appear as **unreleased**. A
 release is tagged when a tag matches `v1.2.3`, `1.2.3`, `name-v1.2.3` or
 `name/v1.2.3`. The tool lists untagged releases, which consumers cannot pin by
-tag. `--remote-tags` also reads tags on origin.
+tag. `--remote-tags` also reads tags on origin. The report flags a tag that points
+at a commit other than the release's bump commit.
 
 The tool writes `versions.json` and `versions.md`. A `(#12)` or `Merge pull
 request #12` in a commit subject records its pull request number. Imported
@@ -88,8 +90,10 @@ commit messages, changed-file summary and the diff of the package's `lib/`,
 `bin/` and README. The tool cuts diffs at `--max-diff` characters (default
 60000). The model replies with one JSON object containing a summary and
 entries. Each entry has `breaking`, `feature`, `fix`, `docs` or `internal` as
-its kind, one line of text and the public symbols it concerns. Later stages
-use the symbols to find affected docs and consumer call sites.
+its kind, one line of text and the public symbols it concerns. `docs` and
+`impact` use the symbols to find affected docs and consumer call sites. Adding
+values to an existing enum is a `feature`; the entry says when exhaustive
+switches need the new cases.
 
 The tool runs `--jobs` requests at a time (default 4). It caches each reply
 under `<out>/cache`, keyed by harness, model and the exact prompt. A rerun
@@ -97,6 +101,51 @@ sends prompts only for releases whose material changed. The tool writes
 `notes.json` and a `<package>/CHANGELOG.md` draft for review. Pass
 `--internal` to keep internal entries in the draft. `--prompts` saves every
 prompt.
+
+## Docs
+
+```sh
+bb_release docs --since 0.11.3 --dir ../app
+```
+
+`docs` reads `notes.json`, so run `notes` first. It takes the `breaking`,
+`feature` and `fix` entries of the releases newer than `--since` (and the
+unreleased ones with `--unreleased`). It reads the Markdown pages of this
+repository (`docs/`, `wiki/` and every `README.md`) and of each `--dir`, a
+local checkout of a consumer.
+
+A page whose text contains a whole-identifier match of an entry's symbol, such
+as `ToolButton` or `Ico.link2`, goes to the model with those entries. The model
+replies with the statements the entries make untrue, each with a quote and a
+reason. Pages that mention no symbol cost no request. `--harness`, `--model`,
+`--jobs` and the other model options work as for `notes`, and replies are
+cached the same way.
+
+Without a model, the report also lists the symbols of `feature` and
+`breaking` entries that no page of this repository mentions. The tool writes
+`docs.json` and `docs.md`, with the stale statements per repository and page
+followed by that list.
+
+## Impact
+
+```sh
+bb_release impact --dir ../app --dir ../tool --to 0.12.0
+```
+
+`impact` takes no model. It reads `notes.json`, so run `notes` first. For
+each `--dir`, a local checkout of a consumer, it finds the pubspecs that
+depend on this repository by git, resolves each pin to a package version as
+`consumers` does, and takes the entries of the releases after the pin up to
+`--to` (default: the latest release in `notes.json`). It searches the `.dart`
+files under each pubspec's directory for whole-identifier matches of each
+entry's symbols.
+
+The tool writes `impact/<dir name>.md`, an upgrade checklist from the pin to
+the target. Entries with uses come first as `- [ ]` items with their
+`file:line` sites, breaking ones at the top. Entries without uses follow in a
+compact list. When `notes.json` lacks a release between the pin and the
+target, the report names it instead of failing. It prints one summary line per
+directory.
 
 ### Harnesses
 
