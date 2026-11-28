@@ -25,7 +25,7 @@ plugins:
   bb_lints:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.9.1
+      ref: v0.12.0
       path: packages/bb_lints
     diagnostics:
       # Opt-in rules; the others are on by default.
