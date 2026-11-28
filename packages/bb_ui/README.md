@@ -193,8 +193,8 @@ gesture, `onChangeEnd` on commit, `onChangeCancel` on Escape):
   `rotateCcw`, `flipHorizontal`, `flipVertical`, `grid`, `group`, `ungroup`,
   `magnet`, `crop`, `zoomIn`, `zoomOut`, `layers`, `panelRight`, `spline`,
   `shapes`, `library`, `smartphone`, `timerReset`, `rectangleHorizontal` and
-  `gitCommit`; 0.11.3 adds `link2`, `unlink2`, `scissors` and `squareDashed`;
-  0.11.4 adds `arrowLeftRight`, `pipette`, `slidersHorizontal`, `palette`,
+  `gitCommit`; 0.11.2 adds `link2`, `unlink2`, `scissors` and `squareDashed`;
+  0.11.3 adds `play` and `pause`; 0.11.4 adds `arrowLeftRight`, `pipette`, `slidersHorizontal`, `palette`,
   `folderPlus` and `sparkles`.
 
 ## Product profiles
