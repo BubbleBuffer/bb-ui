@@ -182,7 +182,15 @@ class SwatchButton extends StatelessWidget {
         ),
       ),
     );
-    return tooltip == null ? box : AppTooltip(label: tooltip!, child: box);
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: enabled,
+      tooltip: tooltip,
+      semanticLabel: label,
+      child: tooltip == null ? box : AppTooltip(label: tooltip!, child: box),
+    );
   }
 }
 

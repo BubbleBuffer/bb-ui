@@ -220,33 +220,40 @@ class DialogButton extends StatelessWidget {
     final base = color ?? c.accent;
     final onTap = intentHandler(context, intent);
     final enabled = onTap != null;
-    return Hover(
-      onTap: onTap,
-      borderRadius: context.shape.ctl,
-      background: filled ? (enabled ? base : c.bgTertiary) : c.bgPrimary,
-      hoverBackground: filled
-          ? (base == c.accent
-                ? c.accentHover
-                : base.withValues(alpha: Alpha.strong))
-          : c.bgHover,
-      pressedBackground: filled ? base : c.bgPressed,
-      border: filled ? null : Border.all(color: c.thread),
-      padding: const EdgeInsets.symmetric(horizontal: Space.md),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          minHeight: height ?? context.metrics.control.height,
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: ts(
-              context.type.ui,
-              !enabled
-                  ? c.textDisabled
-                  : filled
-                  ? (base == c.accent || c.dark ? c.accentInk : c.bgPrimary)
-                  : c.textPrimary,
-              weight: filled ? Weight.strong : Weight.strong,
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: enabled,
+      label: label,
+      child: Hover(
+        onTap: onTap,
+        borderRadius: context.shape.ctl,
+        background: filled ? (enabled ? base : c.bgTertiary) : c.bgPrimary,
+        hoverBackground: filled
+            ? (base == c.accent
+                  ? c.accentHover
+                  : base.withValues(alpha: Alpha.strong))
+            : c.bgHover,
+        pressedBackground: filled ? base : c.bgPressed,
+        border: filled ? null : Border.all(color: c.thread),
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: height ?? context.metrics.control.height,
+          ),
+          child: Center(
+            child: Text(
+              label,
+              style: ts(
+                context.type.ui,
+                !enabled
+                    ? c.textDisabled
+                    : filled
+                    ? (base == c.accent || c.dark ? c.accentInk : c.bgPrimary)
+                    : c.textPrimary,
+                weight: filled ? Weight.strong : Weight.strong,
+              ),
             ),
           ),
         ),
@@ -429,13 +436,19 @@ class PanelRow extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
 
   @override
-  Widget build(BuildContext context) => Hover(
-    onTap: intentHandler(context, intent),
-    selected: selected,
-    selectedColor: context.colors.bgPressed,
-    borderRadius: context.shape.ctl,
-    padding:
-        padding ?? EdgeInsets.symmetric(horizontal: context.metrics.insetX),
-    child: child,
+  Widget build(BuildContext context) => ControlMark(
+    intent: intent,
+    control: runtimeType,
+    controlKey: key,
+    enabled: intentHandler(context, intent) != null,
+    child: Hover(
+      onTap: intentHandler(context, intent),
+      selected: selected,
+      selectedColor: context.colors.bgPressed,
+      borderRadius: context.shape.ctl,
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: context.metrics.insetX),
+      child: child,
+    ),
   );
 }

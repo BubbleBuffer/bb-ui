@@ -312,73 +312,82 @@ class TreeRowState extends State<TreeRow> {
     final pressable =
         intent != null &&
         intentHandler(context, intent(const TreeRowPress())) != null;
-    return Semantics(
-      selected: widget.selected,
-      expanded: widget.expanded,
+    return ControlMark(
+      intent: widget.intent?.call(const TreeRowPress()),
+      control: widget.runtimeType,
+      controlKey: widget.key,
+      isValue: true,
       enabled: pressable,
-      label: widget.semanticLabel ?? widget.label,
-      child: Focus(
-        skipTraversal: true,
-        onFocusChange: (value) => setState(() => _focused = value),
-        onKeyEvent: _handleKey,
-        child: MouseRegion(
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
-          child: GestureDetector(
-            onSecondaryTapUp: secondary == null
-                ? null
-                : (d) => secondary(d.globalPosition),
-            onLongPressStart: secondary == null
-                ? null
-                : (d) => secondary(d.globalPosition),
-            child: Stack(
-              children: [
-                Hover(
-                  onTap: pressable ? _press : null,
-                  selected: widget.selected,
-                  selectedColor: c.bgSelectedBlock,
-                  lift: 0,
-                  borderRadius: context.shape.ctl,
-                  padding: EdgeInsets.only(
-                    left: Space.xs + widget.depth * Space.lg,
-                    right: Space.xs,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: m.row.height),
-                    child: Row(
-                      children: [
-                        chevronSlot,
-                        if (lead != null) ...[const Gap(Space.hair), lead],
-                        const Gap(Space.xs),
-                        Expanded(child: labelWidget),
-                        if (showTrailing) ...[
-                          const Gap(Space.xs),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            spacing: Space.hair,
-                            children: widget.trailing,
-                          ),
-                        ],
-                      ],
+      label: widget.label,
+      semanticLabel: widget.semanticLabel,
+      child: Semantics(
+        selected: widget.selected,
+        expanded: widget.expanded,
+        enabled: pressable,
+        label: widget.semanticLabel ?? widget.label,
+        child: Focus(
+          skipTraversal: true,
+          onFocusChange: (value) => setState(() => _focused = value),
+          onKeyEvent: _handleKey,
+          child: MouseRegion(
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: GestureDetector(
+              onSecondaryTapUp: secondary == null
+                  ? null
+                  : (d) => secondary(d.globalPosition),
+              onLongPressStart: secondary == null
+                  ? null
+                  : (d) => secondary(d.globalPosition),
+              child: Stack(
+                children: [
+                  Hover(
+                    onTap: pressable ? _press : null,
+                    selected: widget.selected,
+                    selectedColor: c.bgSelectedBlock,
+                    lift: 0,
+                    borderRadius: context.shape.ctl,
+                    padding: EdgeInsets.only(
+                      left: Space.xs + widget.depth * Space.lg,
+                      right: Space.xs,
                     ),
-                  ),
-                ),
-                if (widget.selected)
-                  Positioned(
-                    left: 0,
-                    top: Space.xxs,
-                    bottom: Space.xxs,
-                    child: IgnorePointer(
-                      child: Container(
-                        width: Stroke.seam,
-                        decoration: BoxDecoration(
-                          color: c.accent,
-                          borderRadius: Radii.pill,
-                        ),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: m.row.height),
+                      child: Row(
+                        children: [
+                          chevronSlot,
+                          if (lead != null) ...[const Gap(Space.hair), lead],
+                          const Gap(Space.xs),
+                          Expanded(child: labelWidget),
+                          if (showTrailing) ...[
+                            const Gap(Space.xs),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: Space.hair,
+                              children: widget.trailing,
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                   ),
-              ],
+                  if (widget.selected)
+                    Positioned(
+                      left: 0,
+                      top: Space.xxs,
+                      bottom: Space.xxs,
+                      child: IgnorePointer(
+                        child: Container(
+                          width: Stroke.seam,
+                          decoration: BoxDecoration(
+                            color: c.accent,
+                            borderRadius: Radii.pill,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

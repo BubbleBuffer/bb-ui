@@ -10,7 +10,7 @@ the [migration guide](docs/migration-0.8.md).
 | `packages/bb_tokens` | Colours, typography, spacing, radii, motion and themes |
 | `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, and editor controls |
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, and the 0.8 migrate tool |
-| `packages/bb_ui_testing` | Widget coverage checks and step-driven Flutter test journeys |
+| `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
 | `apps/gallery` | Interactive neutral specimens and Linux golden tests |
 
@@ -40,7 +40,8 @@ and [bb_tokens](packages/bb_tokens/README.md) for the scales and colour
 generation.
 
 Add [bb_ui_testing](docs/testing.md) as a dev dependency to check widget
-coverage and track the actions users take to complete a journey.
+coverage, find repeated or look-alike controls and track the actions users take
+to complete a journey.
 
 ### Style rules
 

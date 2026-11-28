@@ -1,0 +1,3 @@
+# Findings of the control inventory that the gallery scenes keep on purpose.
+# One entry per line: [view] <rule> <action key or label>. An entry that
+# matches no finding fails the test; delete it when the finding goes away.

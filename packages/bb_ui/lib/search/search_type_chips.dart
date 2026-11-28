@@ -52,38 +52,51 @@ class _TypeChip extends StatelessWidget {
     final ty = context.type;
     final m = context.touch;
     final ink = selected ? c.bgPrimary : c.textSecondary;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: intentHandler(context, intent),
-        // No alignment here: an aligned Container fills the Wrap's width, and
-        // each chip would then take its own row.
-        child: Container(
-          constraints: BoxConstraints(minHeight: context.metrics.target.height),
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          decoration: BoxDecoration(
-            color: selected ? c.textPrimary : null,
-            border: Border.all(color: selected ? c.textPrimary : c.border),
-            borderRadius: Radii.pill,
-          ),
-          // Centred at the content's own width, so the pill keeps its minimum
-          // height without stretching across the Wrap.
-          child: Center(
-            widthFactor: 1,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: ts(m ? ty.ui : ty.uiSmall, ink, weight: Weight.strong),
-                ),
-                if (removable) ...[
-                  const Gap(Space.xxs),
-                  Icon20(Ico.close, size: IconSize.xs, color: ink),
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: intentHandler(context, intent),
+          // No alignment here: an aligned Container fills the Wrap's width, and
+          // each chip would then take its own row.
+          child: Container(
+            constraints: BoxConstraints(
+              minHeight: context.metrics.target.height,
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: Space.md),
+            decoration: BoxDecoration(
+              color: selected ? c.textPrimary : null,
+              border: Border.all(color: selected ? c.textPrimary : c.border),
+              borderRadius: Radii.pill,
+            ),
+            // Centred at the content's own width, so the pill keeps its minimum
+            // height without stretching across the Wrap.
+            child: Center(
+              widthFactor: 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    label,
+                    style: ts(
+                      m ? ty.ui : ty.uiSmall,
+                      ink,
+                      weight: Weight.strong,
+                    ),
+                  ),
+                  if (removable) ...[
+                    const Gap(Space.xxs),
+                    Icon20(Ico.close, size: IconSize.xs, color: ink),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

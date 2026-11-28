@@ -269,18 +269,25 @@ class FooterAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Hover(
-      onTap: intentHandler(context, intent),
-      radius: Radii.md,
-      border: Border.all(color: main ? c.accent : c.borderSubtle),
-      background: main ? c.accent : null,
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.md,
-        vertical: Space.xxs,
-      ),
-      child: Text(
-        label,
-        style: ts(context.type.uiSmall, main ? c.accentInk : c.textPrimary),
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: intentHandler(context, intent) != null,
+      label: label,
+      child: Hover(
+        onTap: intentHandler(context, intent),
+        radius: Radii.md,
+        border: Border.all(color: main ? c.accent : c.borderSubtle),
+        background: main ? c.accent : null,
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: Space.xxs,
+        ),
+        child: Text(
+          label,
+          style: ts(context.type.uiSmall, main ? c.accentInk : c.textPrimary),
+        ),
       ),
     );
   }

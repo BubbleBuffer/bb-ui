@@ -1,5 +1,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui_gallery/gallery.dart';
+import 'package:bb_ui_testing/bb_ui_testing.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,5 +43,15 @@ void main() {
     expect(find.byType(EdgeStrip), findsOneWidget);
     expect(find.byType(EdgeTab), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the session scene repeats no action on its controls', (
+    tester,
+  ) async {
+    await _pump(tester);
+    expectDistinctControls(
+      takeControlInventory(tester, view: 'session'),
+      allowlist: 'test/control-allowlist.txt',
+    );
   });
 }
