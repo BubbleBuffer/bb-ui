@@ -56,6 +56,7 @@ class Release {
     required this.previous,
     required this.commits,
     required this.tags,
+    this.misplacedTags = const {},
   });
 
   final String package;
@@ -77,6 +78,10 @@ class Release {
   /// Tags naming this version (v1.2.3 or name-v1.2.3), wherever they point.
   final List<String> tags;
 
+  /// Tags naming this version that point at another commit than [commit],
+  /// with the commit each points at.
+  final Map<String, String> misplacedTags;
+
   bool get unreleased => version == null;
 
   Map<String, Object?> toJson() => {
@@ -86,6 +91,7 @@ class Release {
     'date': date,
     'previous': previous,
     'tags': tags,
+    'misplacedTags': misplacedTags,
     'commits': [for (final c in commits) c.toJson()],
   };
 }
@@ -157,7 +163,7 @@ List<Release> releases(
   Git git,
   Package package, {
   String rev = 'HEAD',
-  Set<String> tags = const {},
+  Map<String, String> tags = const {},
 }) {
   final touching = git
       .run([
@@ -187,6 +193,7 @@ List<Release> releases(
   String? previous;
   for (final (sha, date, version) in bumps) {
     final range = previous == null ? [sha] : ['$previous..$sha'];
+    final named = tagsFor(package.name, version, tags.keys.toSet());
     result.add(
       Release(
         package: package.name,
@@ -195,7 +202,11 @@ List<Release> releases(
         date: date,
         previous: previous,
         commits: _log(git, range, package.dir),
-        tags: tagsFor(package.name, version, tags),
+        tags: named,
+        misplacedTags: {
+          for (final t in named)
+            if (tags[t] != sha) t: tags[t]!,
+        },
       ),
     );
     previous = sha;
@@ -233,21 +244,31 @@ List<String> tagsFor(String package, String version, Set<String> tags) => [
     if (tags.contains(t)) t,
 ];
 
-/// Tag names from the local clone, plus origin's when [remote] is set.
-Set<String> tagNames(Git git, {bool remote = false}) {
-  final names = git
-      .run(['tag', '--list'])
-      .split('\n')
-      .where((t) => t.isNotEmpty)
-      .toSet();
-  if (remote) {
-    final out = git.tryRun(['ls-remote', '--tags', '--refs', 'origin']) ?? '';
-    for (final line in out.split('\n')) {
-      final i = line.indexOf('refs/tags/');
-      if (i >= 0) names.add(line.substring(i + 'refs/tags/'.length).trim());
-    }
+/// Tag name to the commit it points at (annotated tags peeled), from the
+/// local clone, with origin's tags taking over when [remote] is set.
+Map<String, String> tagTargets(Git git, {bool remote = false}) {
+  final targets = <String, String>{};
+  final local = git.run([
+    'for-each-ref',
+    '--format=%(refname:strip=2) %(objectname) %(*objectname)',
+    'refs/tags',
+  ]);
+  for (final line in local.split('\n')) {
+    final f = line.trim().split(' ');
+    if (f.length >= 2) targets[f[0]] = f.length > 2 ? f[2] : f[1];
   }
-  return names;
+  if (remote) {
+    final out = git.tryRun(['ls-remote', '--tags', 'origin']) ?? '';
+    final peeled = <String, String>{};
+    final plain = <String, String>{};
+    for (final line in out.split('\n')) {
+      final m = RegExp(r'^(\S+)\s+refs/tags/(\S+?)(\^\{\})?$').firstMatch(line);
+      if (m == null) continue;
+      (m[3] == null ? plain : peeled)[m[2]!] = m[1]!;
+    }
+    targets.addAll({...plain, ...peeled});
+  }
+  return targets;
 }
 
 /// Compares dotted versions numerically, ignoring pre-release and build

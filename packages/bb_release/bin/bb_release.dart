@@ -11,6 +11,8 @@ Commands:
   consumers   Repositories that pin a package from this one, and how far
               behind they are.
   notes       Release notes per version, written by a coding agent harness.
+  docs        Pages that notes.json makes stale, and symbols no page covers.
+  impact      Upgrade checklist for a consumer checkout, from notes.json.
 
 Common options:
   --repo <dir>        Repository to read (default: the current directory).
@@ -18,7 +20,8 @@ Common options:
   --package <name>    Only this package; repeatable.
 
 versions:
-  --remote-tags       Also read origin's tags (git ls-remote).
+  --remote-tags       Also read origin's tags (git ls-remote). A tag that
+                      points past the bump commit is flagged in the report.
 
 consumers:
   --owner <owner>     GitHub owner to search (default: origin's owner).
@@ -42,6 +45,17 @@ notes:
   --timeout <s>       Seconds per request (default 300).
   --prompts           Also save each prompt under <out>/prompts.
   --internal          Keep internal entries in the CHANGELOG draft.
+
+docs (reads <out>/notes.json; takes the notes harness options):
+  --since <version>   Only releases newer than this one.
+  --unreleased        Also read the unreleased entries.
+  --dir <path>        Another checkout whose Markdown pages to check, such as
+                      a consumer; repeatable.
+
+impact (reads <out>/notes.json; no model; --no-git-fetch applies):
+  --dir <path>        Checkout of a consumer; repeatable, at least one.
+                      Writes <out>/impact/<dir name>.md.
+  --to <version>      Target version (default: latest in notes.json).
 ''';
 
 class Args {
@@ -106,7 +120,26 @@ List<String> splitCommand(String s) {
   return out;
 }
 
-Future<int> main(List<String> argv) async {
+Harness? _harness(Args args) {
+  try {
+    return Harness.create(
+      args.one('harness') ?? 'claude',
+      model: args.one('model'),
+      command: splitCommand(args.one('command') ?? ''),
+      extra: args.all('harness-arg'),
+      timeout: Duration(seconds: int.parse(args.one('timeout') ?? '300')),
+    );
+  } on HarnessException catch (e) {
+    stderr.writeln(e.message);
+    return null;
+  }
+}
+
+Future<void> main(List<String> argv) async {
+  exitCode = await run(argv);
+}
+
+Future<int> run(List<String> argv) async {
   final Args args;
   try {
     args = Args(argv);
@@ -145,7 +178,7 @@ Future<int> main(List<String> argv) async {
       ? packages
       : packages.where((p) => only.contains(p.name)).toList();
 
-  final tags = tagNames(git, remote: args.flag('remote-tags'));
+  final tags = tagTargets(git, remote: args.flag('remote-tags'));
   Map<String, List<Release>> historyOf(List<Package> list) => {
     for (final p in list) p.name: releases(git, p, tags: tags),
   };
@@ -228,19 +261,8 @@ Future<int> main(List<String> argv) async {
       return args.flag('strict') && bad.isNotEmpty ? 1 : 0;
 
     case 'notes':
-      final Harness harness;
-      try {
-        harness = Harness.create(
-          args.one('harness') ?? 'claude',
-          model: args.one('model'),
-          command: splitCommand(args.one('command') ?? ''),
-          extra: args.all('harness-arg'),
-          timeout: Duration(seconds: int.parse(args.one('timeout') ?? '300')),
-        );
-      } on HarnessException catch (e) {
-        stderr.writeln(e.message);
-        return 2;
-      }
+      final harness = _harness(args);
+      if (harness == null) return 2;
       final since = args.one('since');
       final all = <Notes>[];
       for (final p in selected) {
@@ -285,6 +307,108 @@ Future<int> main(List<String> argv) async {
         }),
       );
       return all.any((n) => n.error != null) ? 1 : 0;
+
+    case 'docs':
+      final harness = _harness(args);
+      if (harness == null) return 2;
+      final List<SavedNotes> saved;
+      try {
+        saved = readNotes('$out/notes.json');
+      } on StateError catch (e) {
+        stderr.writeln(e.message);
+        return 1;
+      }
+      final changes = docChanges(
+        [
+          for (final n in saved)
+            if (only.isEmpty || only.contains(n.package)) n,
+        ],
+        since: args.one('since'),
+        unreleased: args.flag('unreleased'),
+      );
+      final own = markdownPages(Directory(root));
+      final repos = {
+        slug: own,
+        for (final d in args.all('dir'))
+          dirName(Directory(d).resolveSymbolicLinksSync()): markdownPages(
+            Directory(d),
+          ),
+      };
+      final jobs = [
+        for (final MapEntry(key: repo, value: pages) in repos.entries)
+          for (final MapEntry(key: path, value: hits) in matchPages(
+            pages,
+            changes,
+          ).entries)
+            PageJob(repo, path, pages[path]!, hits),
+      ];
+      stdout.writeln(
+        '${changes.length} changes, ${jobs.length} pages through ${harness.id}',
+      );
+      final checks = await checkPages(
+        jobs,
+        harness,
+        cacheDir: '$out/cache',
+        pool: int.parse(args.one('jobs') ?? '4'),
+      );
+      final missing = missingCoverage(own, changes);
+      _write(
+        '$out/docs.json',
+        _json({
+          'repo': slug,
+          'harness': harness.id,
+          'since': args.one('since'),
+          'changes': changes.length,
+          'pages': [for (final c in checks) c.toJson()],
+          'missingCoverage': [for (final c in missing) c.toJson()],
+        }),
+      );
+      _write(
+        '$out/docs.md',
+        docsMarkdown(slug, checks, missing, changes.length),
+      );
+      final stale = checks.fold(0, (n, c) => n + c.stale.length);
+      stdout.writeln(
+        '$stale stale statements, ${missing.length} changes with symbols '
+        'no page mentions',
+      );
+      return checks.any((c) => c.error != null) ? 1 : 0;
+
+    case 'impact':
+      final dirs = args.all('dir');
+      if (dirs.isEmpty) {
+        stderr.writeln('impact needs at least one --dir <consumer checkout>');
+        return 2;
+      }
+      final List<SavedNotes> saved;
+      try {
+        saved = readNotes('$out/notes.json');
+      } on StateError catch (e) {
+        stderr.writeln(e.message);
+        return 1;
+      }
+      final history = historyOf(packages);
+      for (final d in dirs) {
+        final dir = Directory(d);
+        if (!dir.existsSync()) {
+          stderr.writeln('no such directory: $d');
+          return 2;
+        }
+        final name = dirName(dir.resolveSymbolicLinksSync());
+        final upgrades = planUpgrades(
+          git,
+          slug,
+          packages,
+          history,
+          saved,
+          dir,
+          to: args.one('to'),
+          fetch: !args.flag('no-git-fetch'),
+        );
+        _write('$out/impact/$name.md', upgradeMarkdown(name, upgrades));
+        stdout.writeln(upgradeSummary(name, upgrades));
+      }
+      return 0;
   }
   stderr.writeln('unknown command ${args.positional.first}\n\n$usage');
   return 2;

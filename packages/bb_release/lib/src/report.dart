@@ -25,7 +25,8 @@ String versionsMarkdown(String slug, Map<String, List<Release>> history) {
     for (final r in list.reversed) {
       b.writeln(
         '| ${r.version ?? '_unreleased_'} | ${r.date} | `${_short(r.commit)}` '
-        '| ${r.tags.isEmpty ? '—' : r.tags.join(', ')} | ${r.commits.length} |',
+        '| ${r.tags.isEmpty ? '—' : [for (final t in r.tags) r.misplacedTags.containsKey(t) ? '$t (**points at `${_short(r.misplacedTags[t]!)}`, not the bump commit**)' : t].join(', ')} '
+        '| ${r.commits.length} |',
       );
     }
     for (final r in list.reversed) {
