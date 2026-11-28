@@ -3,7 +3,8 @@
 Flutter primitives without Material, using `bb_tokens`. Version 0.11.4 builds
 every component from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
-[migration guide](../../docs/migration-0.8.md).
+[0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of
+0.12 is in the [0.12 guide](../../docs/migration-0.12.md).
 
 Import `package:bb_ui/bb_ui.dart` for the primitives and re-exported tokens.
 `package:bb_ui/tokens.dart` remains a compatibility entry point. A host provides

@@ -120,6 +120,18 @@ width (use `context.sizeClass.isCompact`), widths and heights to name, and
 colours to move into the palette. See
 [the migration guide](../../docs/migration-0.8.md).
 
+## Migrate a package to bb_ui 0.12
+
+```sh
+dart run bb_lints:migrate /path/to/app --only intents
+```
+
+Controls take an `Intent` instead of a callback in 0.12. The step rewrites
+nothing; it puts a `// TODO(bb_ui 0.12)` above each call under `lib/` and
+`test/` that still passes a removed callback (and each `PaletteCommand`
+without `intent`), once. See [the 0.12 guide](../../docs/migration-0.12.md).
+`--only tokens` runs just the 0.8 rewrites above; without `--only` both run.
+
 ## Develop
 
 ```sh

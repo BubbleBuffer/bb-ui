@@ -12,6 +12,7 @@ import 'package:analyzer/dart/element/type.dart';
 
 import 'fixes.dart' show gapSource;
 import 'mapping.dart';
+import 'migrate_intents.dart';
 import 'rules.dart' show isSpacerBox;
 import 'style.dart';
 
@@ -29,6 +30,8 @@ class MigrateOptions {
     this.typeScale = 'TypeScale.pointer',
     this.import = 'package:bb_ui/bb_ui.dart',
     this.dryRun = false,
+    this.tokens = true,
+    this.intents = true,
   });
 
   /// The expression type roles are read from, for example `context.type`.
@@ -37,6 +40,13 @@ class MigrateOptions {
   /// The import added to a library that needs a token it cannot see.
   final String? import;
   final bool dryRun;
+
+  /// Run the 0.8 rewrites (design tokens). Only under `lib/`.
+  final bool tokens;
+
+  /// Run the 0.12 step: TODOs above calls that pass removed callbacks. Under
+  /// `lib/` and `test/`.
+  final bool intents;
 }
 
 /// Rewrites every library under [root]; returns the changed paths.
@@ -46,19 +56,25 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
       Directory(root).absolute.uri
           .normalizePath()
           .toFilePath()
-          .replaceFirst(RegExp(r'/$'), ''),
+          .replaceFirst(RegExp(r'[/\\]$'), ''),
     ],
   );
   final changed = <String>[];
   for (final context in collection.contexts) {
     for (final path in context.contextRoot.analyzedFiles()) {
-      if (!path.endsWith('.dart') || !path.contains('/lib/')) continue;
+      final slashed = path.replaceAll(r'\', '/');
+      final inLib = slashed.contains('/lib/');
+      final inTest = slashed.contains('/test/');
+      if (!path.endsWith('.dart') || !(inLib || inTest)) continue;
       if (isGenerated(path)) continue;
       final result = await context.currentSession.getResolvedUnit(path);
       if (result is! ResolvedUnitResult) continue;
       final uri = result.unit.declaredFragment?.source.uri;
       if (uri != null && isTokenSource(uri)) continue;
-      final edits = collectEdits(result.unit, options);
+      final edits = resolveOverlaps([
+        if (options.tokens && inLib) ...collectEdits(result.unit, options),
+        if (options.intents) ...collectIntentEdits(result.unit, result.content),
+      ]);
       if (edits.isEmpty) continue;
       var source = applyEdits(result.content, edits);
       source = _ensureImport(source, result.unit, options);
@@ -73,7 +89,12 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
 List<Edit> collectEdits(CompilationUnit unit, MigrateOptions options) {
   final v = _Collector(options);
   unit.accept(v);
-  final edits = v.edits..sort((a, b) => a.offset.compareTo(b.offset));
+  return resolveOverlaps(v.edits);
+}
+
+/// [all] sorted by offset, with an edit nested in a larger one dropped.
+List<Edit> resolveOverlaps(List<Edit> all) {
+  final edits = [...all]..sort((a, b) => a.offset.compareTo(b.offset));
   final kept = <Edit>[];
   for (final e in edits) {
     if (kept.isNotEmpty && e.offset < kept.last.end) {
