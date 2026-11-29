@@ -98,7 +98,7 @@ void main() {
     });
   }
 
-  testWidgets('without onBack, Back closes the route around the scope', (
+  testWidgets('without onBack, Escape closes the route around the scope', (
     tester,
   ) async {
     FocusManager.instance.highlightStrategy =
@@ -135,7 +135,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(navKey.currentState!.canPop(), isTrue);
 
-    await tester.sendKeyEvent(LogicalKeyboardKey.goBack);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     expect(navKey.currentState!.canPop(), isFalse);
   });

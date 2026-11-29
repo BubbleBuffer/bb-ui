@@ -7,10 +7,10 @@ import 'package:flutter/widgets.dart';
 import 'tokens.dart';
 
 /// Stroke width of the [DpadFocus] ring, in logical pixels.
-const double kDpadRingWidth = 4;
+const double kDpadRingWidth = Stroke.seam + Stroke.hair;
 
 /// Gap between a [DpadFocus] child and its ring, in logical pixels.
-const double kDpadRingGap = 3;
+const double kDpadRingGap = Stroke.seam;
 
 /// Wraps [child] as a focus target and draws a thick, high-contrast ring with
 /// a gap around it while it has primary focus through keyboard or D-pad
@@ -97,7 +97,7 @@ class _DpadRing extends CustomPainter {
       Paint()
         ..color = halo
         ..style = PaintingStyle.stroke
-        ..strokeWidth = kDpadRingWidth + 4,
+        ..strokeWidth = kDpadRingWidth + 2 * Stroke.bold,
     );
     canvas.drawRRect(
       rrect,
