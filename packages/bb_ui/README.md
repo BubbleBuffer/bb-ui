@@ -1,6 +1,6 @@
 # bb_ui
 
-Flutter primitives without Material, using `bb_tokens`. Version 0.12.0 builds
+Flutter primitives without Material, using `bb_tokens`. Version 0.12.1 builds
 every component from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
 [0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of
@@ -254,3 +254,24 @@ same widget follows the profile; `Radii.ctl`, `Radii.field` and `Radii.panel`
 remain the standard values. `AppColors.stage` is the area behind a drawing
 (profiles without one use `desk`). Run the gallery with
 `--dart-define=PROFILE=pawth` to see every specimen in the `pawth` profile.
+
+## D-pad focus
+
+For apps driven by a TV remote. Wrap a screen in `DpadScope` and each control
+in `DpadFocus`: arrow keys move focus directionally, Enter, numpad Enter and
+Select activate, and Escape or Back sends a `DismissIntent`. With `onBack` the
+scope answers that intent; without it the intent goes to the nearest enclosing
+`Actions` (a bb_ui route, or your own `RouteDismissActions`, closes the route).
+A `DpadFocus` with primary focus from keyboard or D-pad traversal draws a thick
+ink ring (over a focus-coloured halo) with a gap, in the theme's control
+corners; pointer focus draws nothing. `autofocus` picks the start.
+
+```dart
+DpadScope(
+  onBack: close,
+  child: Row(children: [
+    DpadFocus(autofocus: true, onActivate: play, child: PlayButton()),
+    DpadFocus(onActivate: more, child: MoreButton()),
+  ]),
+)
+```
