@@ -114,6 +114,7 @@ of your own is needed.
 | Zoom | `ZoomActions(zoom: notifier, fit: ...)` above the `ZoomControl` | The default `ZoomControl` works. `ZoomActions` answers `ZoomInIntent`, `ZoomOutIntent`, `ZoomResetIntent` and, with `fit`, `ZoomFitIntent`, and disables zoom in and out at its `min` and `max`. Pass `fit: const ZoomFitIntent()` to the control to draw the fit button. |
 | Close a route | Nothing for bb_ui's modal, sheet, popover and palette routes: they place `RouteDismissActions` | `IconBtn(intent: const DismissIntent())` inside them pops the route. Wrap your own routes in `RouteDismissActions` for the same. |
 | Hide a message | `DismissScope(onDismissed: ...)` around a `NoticeBanner` | `NoticeBanner(intent: const DismissIntent())` hides it. |
+| Back on a TV remote | `DpadScope(onBack: ...)` (new in 0.12.1) | Escape and Back send `DismissIntent`; with `onBack` the scope answers it, without it the enclosing route's `RouteDismissActions` does. |
 | Command palette | `CommandPaletteActions(commands: ...)` | `OpenCommandPaletteIntent` shows the palette and runs the picked command's Intent. Bind a key to it with `Shortcuts`. |
 
 ## PaletteCommand
