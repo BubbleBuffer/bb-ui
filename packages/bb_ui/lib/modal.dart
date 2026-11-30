@@ -106,6 +106,10 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
 }
 
 /// Asks to confirm an action. Completes with true when confirmed.
+///
+/// [danger] colours the confirm button as a destructive step. With
+/// [sideBySide] the two buttons share one row (cancel, then confirm) when the
+/// dialog is wide enough for both, and stack otherwise.
 Future<bool> showConfirm(
   BuildContext context, {
   required String title,
@@ -113,6 +117,7 @@ Future<bool> showConfirm(
   required String confirmLabel,
   String cancelLabel = 'Cancel',
   bool danger = false,
+  bool sideBySide = false,
 }) async {
   final r = await showModalPanel<bool>(
     context,
@@ -122,6 +127,7 @@ Future<bool> showConfirm(
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
       danger: danger,
+      sideBySide: sideBySide,
       onDone: (v) => Navigator.of(ctx).pop(v),
     ),
     width: Widths.dialog,
@@ -139,16 +145,35 @@ class ConfirmBox extends StatelessWidget {
     required this.onDone,
     this.cancelLabel = 'Cancel',
     this.danger = false,
+    this.sideBySide = false,
   });
   final String title, confirmLabel, cancelLabel;
   final String? message;
   final bool danger;
+
+  /// Put the buttons in one row when the box is wide enough for both.
+  final bool sideBySide;
   final ValueChanged<bool> onDone;
+
+  /// The narrowest a button gets before the pair stacks instead.
+  static const _minButtonWidth = 120.0;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final ty = context.type;
+    final ok = DialogButton(
+      key: const ValueKey('confirm-ok'),
+      label: confirmLabel,
+      color: danger ? c.inlineCodeText : c.accent,
+      filled: true,
+      intent: LocalIntent(() => onDone(true)),
+    );
+    final cancel = DialogButton(
+      key: const ValueKey('confirm-cancel'),
+      label: cancelLabel,
+      intent: LocalIntent(() => onDone(false)),
+    );
     return LocalActions(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -179,19 +204,29 @@ class ConfirmBox extends StatelessWidget {
               ),
             ],
             const Gap(Space.lg),
-            DialogButton(
-              key: const ValueKey('confirm-ok'),
-              label: confirmLabel,
-              color: danger ? c.inlineCodeText : c.accent,
-              filled: true,
-              intent: LocalIntent(() => onDone(true)),
-            ),
-            const Gap(Space.sm),
-            DialogButton(
-              key: const ValueKey('confirm-cancel'),
-              label: cancelLabel,
-              intent: LocalIntent(() => onDone(false)),
-            ),
+            if (sideBySide)
+              LayoutBuilder(
+                builder: (context, box) {
+                  if (box.maxWidth < 2 * _minButtonWidth + Space.sm) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [ok, const Gap(Space.sm), cancel],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(child: cancel),
+                      const Gap(Space.sm),
+                      Expanded(child: ok),
+                    ],
+                  );
+                },
+              )
+            else ...[
+              ok,
+              const Gap(Space.sm),
+              cancel,
+            ],
           ],
         ),
       ),

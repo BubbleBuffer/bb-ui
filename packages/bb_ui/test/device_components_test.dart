@@ -169,6 +169,43 @@ void main() {
     expect(answer, isTrue);
   });
 
+  testWidgets('ConfirmBox puts its buttons side by side when they fit', (
+    tester,
+  ) async {
+    Future<(Offset, Offset)> corners({
+      required double width,
+      required bool sideBySide,
+    }) async {
+      await _pump(
+        tester,
+        SizedBox(
+          width: width,
+          child: ConfirmBox(
+            title: 'Delete page?',
+            confirmLabel: 'Delete',
+            danger: true,
+            sideBySide: sideBySide,
+            onDone: (_) {},
+          ),
+        ),
+      );
+      return (
+        tester.getTopLeft(find.byKey(const ValueKey('confirm-cancel'))),
+        tester.getTopLeft(find.byKey(const ValueKey('confirm-ok'))),
+      );
+    }
+
+    var (cancel, ok) = await corners(width: 320, sideBySide: true);
+    expect(cancel.dy, ok.dy);
+    expect(cancel.dx, lessThan(ok.dx));
+
+    (cancel, ok) = await corners(width: 240, sideBySide: true);
+    expect(ok.dy, lessThan(cancel.dy));
+
+    (cancel, ok) = await corners(width: 320, sideBySide: false);
+    expect(ok.dy, lessThan(cancel.dy));
+  });
+
   testWidgets('showToast shows a card, counts down and removes itself', (
     tester,
   ) async {
