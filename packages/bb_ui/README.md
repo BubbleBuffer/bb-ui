@@ -1,6 +1,6 @@
 # bb_ui
 
-Flutter primitives without Material, using `bb_tokens`. Version 0.12.1 builds
+Flutter primitives without Material, using `bb_tokens`. Version 0.13.0 builds
 every component from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
 [0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of
@@ -174,13 +174,16 @@ everything else, so the dark theme is the whole of a dark-first product.
 
 - `StatusPill` (`StatusKind`: online, offline, active, attention, danger,
   neutral). The word always says the status; the dot or ring only repeats it.
+  `icon:` leads with a glyph instead of the dot, and the quiet kinds keep a
+  visible fill on dark bars.
 - `DeviceRow`: an icon tile, a name with a status, a monospace identifier, meta
   facts and a trailing action. A `selected` row has the accent seam.
   `DetailPanel` and `KeyValueRow` describe the selected item.
   `SectionHeader` and `SectionLabel` head a section.
 - Buttons: `PrimaryButton`, `SecondaryButton` (also `danger`) and `TextBtn`
   take an `icon` from `Ico`; an `intent` with no enabled Action draws the first two disabled and
-  `PrimaryButton(expand: true)` fills the width. `CopyableText(inline: true)` and `CopyButton` copy
+  `PrimaryButton(expand: true)` and `SecondaryButton(expand: true)` fill the
+  width; both are as wide as their label otherwise. `CopyableText(inline: true)` and `CopyButton` copy
   an identifier. `Keycap` and `KeyChord` draw shortcuts.
 - Code entry: `CodeField` takes upper-case letters and digits in `groups`
   (`[4, 4, 4, 4]`) and inserts the separators as the person types or pastes.
@@ -190,7 +193,8 @@ everything else, so the dark theme is the whole of a dark-first product.
   (the host draws the code in `QrFrame.ink`).
 - Messages: `NoticeBanner` (`NoticeKind`: info, success, attention, danger,
   with a title, actions and dismiss), `EmptyState`, `ConfirmBox` and
-  `showConfirm` (now with `cancelLabel`) and `ToastCard` with `showToast`,
+  `showConfirm` (now with `cancelLabel`, `danger` and `sideBySide`, which puts
+  the buttons in one row when the dialog is wide enough) and `ToastCard` with `showToast`,
   which places a card on the root overlay, counts down with a line along its
   edge (none with reduced motion) and removes itself.
 - Session chrome: `EdgeTab` (the resting tab) and `EdgeStrip` with
