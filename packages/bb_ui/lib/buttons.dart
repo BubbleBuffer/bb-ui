@@ -151,6 +151,8 @@ class PrimaryButton extends StatelessWidget {
 
 /// A sheet-coloured, thread-bordered secondary action. With no enabled Action
 /// for [intent] it is drawn disabled; [danger] colours the label and border for a destructive step.
+/// It is as wide as its content unless the parent forces a width; [expand]
+/// fills the available width.
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     super.key,
@@ -159,12 +161,14 @@ class SecondaryButton extends StatelessWidget {
     this.size = ControlSize.xl,
     this.icon,
     this.danger = false,
+    this.expand = false,
   });
   final String label;
   final Intent intent;
   final ControlSize size;
   final Ico? icon;
   final bool danger;
+  final bool expand;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -197,24 +201,23 @@ class SecondaryButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: size.height),
-            child: Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    Icon20(icon!, size: IconSize.md, color: ink),
-                    const Gap(Space.xs),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: ts(context.type.ui, ink, weight: Weight.strong),
-                    ),
-                  ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon20(icon!, size: IconSize.md, color: ink),
+                  const Gap(Space.xs),
                 ],
-              ),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: ts(context.type.ui, ink, weight: Weight.strong),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
