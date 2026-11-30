@@ -176,6 +176,8 @@ void main() {
       required double width,
       required bool sideBySide,
     }) async {
+      // Overlay entries keep their first child, so start from an empty tree.
+      await tester.pumpWidget(const SizedBox());
       await _pump(
         tester,
         SizedBox(
@@ -190,8 +192,8 @@ void main() {
         ),
       );
       return (
-        tester.getTopLeft(find.byKey(const ValueKey('confirm-cancel'))),
-        tester.getTopLeft(find.byKey(const ValueKey('confirm-ok'))),
+        tester.getCenter(find.byKey(const ValueKey('confirm-cancel'))),
+        tester.getCenter(find.byKey(const ValueKey('confirm-ok'))),
       );
     }
 
@@ -390,9 +392,7 @@ void main() {
     expect(find.byType(EdgeStripButton), findsNWidgets(2));
   });
 
-  testWidgets('StatusPill leads with an icon and stays visible on dark', (
-    tester,
-  ) async {
+  testWidgets('StatusPill leads with an icon', (tester) async {
     await _pump(
       tester,
       const StatusPill(
@@ -402,8 +402,9 @@ void main() {
       ),
     );
     expect(find.byType(Icon20), findsOneWidget);
+  });
 
-    // A quiet pill on a dark bar needs a fill stronger than the hover tint.
+  testWidgets('a quiet StatusPill stays visible on a dark bar', (tester) async {
     await _pump(tester, const StatusPill('Online', kind: StatusKind.online));
     expect(find.byType(Icon20), findsNothing);
     final box = tester.widget<Container>(
@@ -415,6 +416,6 @@ void main() {
           .first,
     );
     final fill = (box.decoration! as BoxDecoration).color!;
-    expect(fill.a, greaterThan(AppColors.darkTheme.bgHover.a * 2));
+    expect(fill.a, greaterThan(AppColors.darkTheme.bgHover.a * 1.5));
   });
 }

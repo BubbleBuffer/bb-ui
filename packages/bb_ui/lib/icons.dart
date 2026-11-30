@@ -758,21 +758,13 @@ const icoGlyphs = <Ico, LucideGlyph>{
     LucideIcons.unplug,
     LucideIcons.unplug500,
   ), // unplug
-  Ico.tv: (
-    LucideIcons.tv300,
-    LucideIcons.tv,
-    LucideIcons.tv500,
-  ), // tv
+  Ico.tv: (LucideIcons.tv300, LucideIcons.tv, LucideIcons.tv500), // tv
   Ico.clipboardPaste: (
     LucideIcons.clipboardPaste300,
     LucideIcons.clipboardPaste,
     LucideIcons.clipboardPaste500,
   ), // clipboard-paste
-  Ico.ban: (
-    LucideIcons.ban300,
-    LucideIcons.ban,
-    LucideIcons.ban500,
-  ), // ban
+  Ico.ban: (LucideIcons.ban300, LucideIcons.ban, LucideIcons.ban500), // ban
   Ico.penTool: (
     LucideIcons.penTool300,
     LucideIcons.penTool,
@@ -788,11 +780,7 @@ const icoGlyphs = <Ico, LucideGlyph>{
     LucideIcons.focus,
     LucideIcons.focus500,
   ), // focus
-  Ico.pin: (
-    LucideIcons.pin300,
-    LucideIcons.pin,
-    LucideIcons.pin500,
-  ), // pin
+  Ico.pin: (LucideIcons.pin300, LucideIcons.pin, LucideIcons.pin500), // pin
   Ico.pinOff: (
     LucideIcons.pinOff300,
     LucideIcons.pinOff,

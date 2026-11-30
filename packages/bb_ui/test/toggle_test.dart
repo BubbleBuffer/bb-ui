@@ -9,7 +9,6 @@ import 'ping_support.dart';
 void main() {
   testWidgets('Toggle carries its semantic label and state', (tester) async {
     final handle = tester.ensureSemantics();
-    addTearDown(handle.dispose);
     var changed = false;
     await tester.pumpWidget(
       AppTheme(
@@ -31,5 +30,6 @@ void main() {
     expect(find.bySemanticsLabel('Wi-Fi'), findsOneWidget);
     await tester.tap(find.byType(Toggle));
     expect(changed, isTrue);
+    handle.dispose();
   });
 }

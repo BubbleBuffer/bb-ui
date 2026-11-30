@@ -51,9 +51,11 @@ class StatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final p = c.palette;
-    // The quiet kinds fill with a veil of the ink colour rather than the
-    // hover tint, which is nearly invisible on a dark bar.
-    final quiet = c.textPrimary.withValues(alpha: c.dark ? .16 : .05);
+    // On a dark bar the hover tint is nearly invisible, so the quiet kinds
+    // fill with a wash of the ink colour there.
+    final quiet = c.dark
+        ? c.textPrimary.withValues(alpha: Alpha.tint)
+        : c.bgHover;
     final (Color fill, Color ink, Color mark) = switch (kind) {
       StatusKind.online => (quiet, c.textSecondary, p.statusDoneMark),
       StatusKind.offline => (quiet, c.textTertiary, c.textTertiary),
