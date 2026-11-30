@@ -2,6 +2,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../icons.dart';
 import '../tokens.dart';
 import '../layout.dart';
 
@@ -29,27 +30,41 @@ enum StatusKind {
 
 /// A status in a pill: "Online", "Offline", "Hosting", "1 request".
 ///
+/// With [icon] the pill leads with that glyph, in the kind's mark colour,
+/// instead of the dot or ring.
+///
 /// Pills are for statuses only; use a button for anything that acts.
 class StatusPill extends StatelessWidget {
-  const StatusPill(this.label, {super.key, this.kind = StatusKind.neutral});
+  const StatusPill(
+    this.label, {
+    super.key,
+    this.kind = StatusKind.neutral,
+    this.icon,
+  });
   final String label;
   final StatusKind kind;
+
+  /// A glyph before the label, replacing the kind's dot or ring.
+  final Ico? icon;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final p = c.palette;
+    // The quiet kinds fill with a veil of the ink colour rather than the
+    // hover tint, which is nearly invisible on a dark bar.
+    final quiet = c.textPrimary.withValues(alpha: c.dark ? .16 : .05);
     final (Color fill, Color ink, Color mark) = switch (kind) {
-      StatusKind.online => (c.bgHover, c.textSecondary, p.statusDoneMark),
-      StatusKind.offline => (c.bgHover, c.textTertiary, c.textTertiary),
-      StatusKind.active => (c.bgHover, c.textSecondary, p.spaceMoss),
+      StatusKind.online => (quiet, c.textSecondary, p.statusDoneMark),
+      StatusKind.offline => (quiet, c.textTertiary, c.textTertiary),
+      StatusKind.active => (quiet, c.textSecondary, p.spaceMoss),
       StatusKind.attention => (
         p.statusNeedsYouBg,
         p.statusNeedsYouInk,
         p.statusNeedsYouMark,
       ),
       StatusKind.danger => (c.dangerBg, p.dangerInk, p.dangerInk),
-      StatusKind.neutral => (c.bgHover, c.textSecondary, c.textTertiary),
+      StatusKind.neutral => (quiet, c.textSecondary, c.textTertiary),
     };
     return Container(
       constraints: const BoxConstraints(minHeight: Sizes.pill),
@@ -58,7 +73,10 @@ class StatusPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (kind != StatusKind.neutral) ...[
+          if (icon != null) ...[
+            Icon20(icon!, size: IconSize.sm, color: mark),
+            const Gap(Space.xs),
+          ] else if (kind != StatusKind.neutral) ...[
             _Mark(color: mark, ring: kind == StatusKind.offline),
             const Gap(Space.xs),
           ],

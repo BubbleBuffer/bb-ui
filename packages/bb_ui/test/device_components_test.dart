@@ -352,4 +352,32 @@ void main() {
     expect((tab, stats), (1, 1));
     expect(find.byType(EdgeStripButton), findsNWidgets(2));
   });
+
+  testWidgets('StatusPill leads with an icon and stays visible on dark', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const StatusPill(
+        'Missing',
+        kind: StatusKind.danger,
+        icon: Ico.triangleAlert,
+      ),
+    );
+    expect(find.byType(Icon20), findsOneWidget);
+
+    // A quiet pill on a dark bar needs a fill stronger than the hover tint.
+    await _pump(tester, const StatusPill('Online', kind: StatusKind.online));
+    expect(find.byType(Icon20), findsNothing);
+    final box = tester.widget<Container>(
+      find
+          .descendant(
+            of: find.byType(StatusPill),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    final fill = (box.decoration! as BoxDecoration).color!;
+    expect(fill.a, greaterThan(AppColors.darkTheme.bgHover.a * 2));
+  });
 }
