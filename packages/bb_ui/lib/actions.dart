@@ -7,6 +7,8 @@
 // This file also holds the behaviours a component can carry itself: an app
 // turns one on by placing the matching wrapper, not by writing the Action.
 
+import 'package:flutter/foundation.dart'
+    show DiagnosticPropertiesBuilder, IterableProperty, listEquals;
 import 'package:flutter/widgets.dart';
 
 import 'icons.dart';
