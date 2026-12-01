@@ -127,7 +127,8 @@ the same payload look like two actions and the duplicate goes unseen. The
 unequal, and both use the identity `hashCode`. It reports an Intent type with
 two different payloads too (a row per item), which is the sign the type needs
 `ValueIntent`; allowlist it (`identity-intent OpenIntent`) only for an Intent
-you cannot give equality. The report names a type's actions `Type` when all
+you cannot give equality. The Intents bb_ui's own widgets send to themselves
+(`LocalIntent`) are left out of this rule. The report names a type's actions `Type` when all
 its Intents are equal, otherwise `Type[n]`, or `Type(props: [...])` for a
 `ValueIntent`.
 

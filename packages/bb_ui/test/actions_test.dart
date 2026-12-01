@@ -257,6 +257,9 @@ void main() {
       await t.tap(find.text('Row'));
       await t.pumpAndSettle();
       expect(ran, ['row']);
+      // The next route opens in a fresh navigator state.
+      t.state<NavigatorState>(find.byType(Navigator)).pop();
+      await t.pumpAndSettle();
     }
   });
 

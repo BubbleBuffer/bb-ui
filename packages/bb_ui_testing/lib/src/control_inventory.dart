@@ -26,6 +26,10 @@ const identityIntentRule = 'identity-intent';
 
 const _secondaryRegions = {'command-palette', 'menu'};
 
+/// Intents bb_ui's own widgets send to themselves: each carries a closure and
+/// is unequal by design, so the app cannot give them equality.
+const _kitIntents = {'LocalIntent'};
+
 /// One interactive control on stage, as its `ControlMark` reports it.
 class ControlEntry {
   ControlEntry._({
@@ -211,7 +215,9 @@ class ControlInventory {
       // rules miss the duplicate.
       final byIdentity = <int, ControlEntry>{
         for (final c in group)
-          if (c.intent.hashCode == identityHashCode(c.intent)) c.actionId: c,
+          if (!_kitIntents.contains('${c.intent.runtimeType}') &&
+              c.intent.hashCode == identityHashCode(c.intent))
+            c.actionId: c,
       };
       if (byIdentity.length > 1) {
         findings.add(
