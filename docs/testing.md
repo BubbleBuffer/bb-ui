@@ -1,7 +1,8 @@
 # Widget coverage, control inventory and test journeys
 
 Add `bb_ui_testing` to a Flutter app with a Git dev dependency. Pin it to a
-reviewed commit that contains the package. It uses the Flutter SDK and
+release tag (the same `v<version>` as `bb_ui`) or to a reviewed commit that
+contains the package. It uses the Flutter SDK and
 `flutter_test`, requires Dart 3.13.4 or another compatible 3.x release, and
 can run with your app's existing `bb_ui` pin.
 
@@ -12,7 +13,7 @@ dev_dependencies:
   bb_ui_testing:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: <reviewed-commit>
+      ref: v0.14.0 # or a reviewed commit
       path: packages/bb_ui_testing
 ```
 
@@ -76,13 +77,14 @@ publishes the LCOV file and both reports with the CI run.
 A view that shows one action on several controls, or look-alike controls for
 different actions, is hard to read. `takeControlInventory` lists the
 interactive bb_ui controls on stage in a pumped view, and
-`expectDistinctControls` fails the test when they break one of three rules:
+`expectDistinctControls` fails the test when they break one of four rules:
 
 | Rule | Finding |
 | --- | --- |
 | `duplicate-action` | The same action is on two or more primary controls. |
 | `look-alike` | Controls with different actions share a label, a tooltip or an icon. |
 | `toggle-shadow` | A value control and a command control send the same Intent type (a toggle and a button for one state). |
+| `identity-intent` | Two or more primary controls send unequal Intents of one type that hash by identity (no `==`), so the rules above cannot tell whether they are the same action. |
 
 ```dart
 testWidgets('the settings view has no redundant controls', (tester) async {
@@ -105,10 +107,29 @@ without a finding. A control with no `intent`, or one hidden offstage, is not
 listed.
 
 Two Intents are the same action when they have the same runtime type and are
-`==`. A payload Intent should implement `==` (and `hashCode`), so that
-`PickIntent(1)` on two controls counts as one action and `PickIntent(2)` as
-another. Without `==`, only the same const instance matches. The report names
-a type's actions `Type` when all its Intents are equal, otherwise `Type[n]`.
+`==`. A payload Intent should have value equality, so that `OpenIntent(1)` on
+two controls counts as one action and `OpenIntent(2)` as another. Extend
+`ValueIntent` from `bb_ui` and list the fields in `props`; it supplies `==`
+and `hashCode`:
+
+```dart
+class OpenIntent extends ValueIntent {
+  const OpenIntent(this.id);
+  final int id;
+  @override
+  List<Object?> get props => [id];
+}
+```
+
+Without `==`, only the same const instance matches, so two controls that send
+the same payload look like two actions and the duplicate goes unseen. The
+`identity-intent` rule reports that: controls whose Intents are of one type,
+unequal, and both use the identity `hashCode`. It reports an Intent type with
+two different payloads too (a row per item), which is the sign the type needs
+`ValueIntent`; allowlist it (`identity-intent OpenIntent`) only for an Intent
+you cannot give equality. The report names a type's actions `Type` when all
+its Intents are equal, otherwise `Type[n]`, or `Type(props: [...])` for a
+`ValueIntent`.
 
 `allowlist` names a text file with one `<rule> <action key or label>` entry per
 line. Blank lines and comments (a `#` that starts a line or follows a space, and is

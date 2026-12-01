@@ -1,10 +1,12 @@
 # bb_ui
 
-Flutter primitives without Material, using `bb_tokens`. Version 0.13.0 builds
+Flutter primitives without Material, using `bb_tokens`. Version 0.14.0 builds
 every component from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
 [0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of
-0.12 is in the [0.12 guide](../../docs/migration-0.12.md).
+0.12 is in the [0.12 guide](../../docs/migration-0.12.md), and the 0.13 and
+0.14 changes are in the [0.13](../../docs/migration-0.13.md) and
+[0.14](../../docs/migration-0.14.md) guides.
 
 Import `package:bb_ui/bb_ui.dart` for the primitives and re-exported tokens.
 `package:bb_ui/tokens.dart` remains a compatibility entry point. A host provides
@@ -54,7 +56,19 @@ Actions(
 ```
 
 `intentHandler` and `valueHandler` (in `actions.dart`) are the lookup the
-controls use, for an app's own controls. A `PaletteCommand` carries an
+controls use, for an app's own controls. Inside a popover, modal panel or sheet
+they also find the Actions visible at the context that opened the route.
+
+- `IntentAction<T>((intent, context) => ..., enabled: (intent) => ...)` is an
+  Action made from a closure, for a local command; the controls below draw
+  disabled while `enabled` is false.
+- `ValueIntent` is a base class for Intents with value equality: list the
+  fields in `props`.
+- `PickIntent<T>(value)` in a `MenuItem` inside `showPopover` closes the
+  popover with `value`; no Action is needed.
+- `RouteOpener(opener: context, child: ...)` is what bb_ui's routes place; put
+  it in a route of your own for the same lookup.
+ A `PaletteCommand` carries an
 `intent`, and `command.invoke(context)` runs it.
 
 Each control that takes an `intent` also places a `ControlMark` (in `actions.dart`)

@@ -18,10 +18,15 @@ class SheetRoute<T> extends PopupRoute<T> {
     required this.builder,
     required this.barrier,
     this.duration = Motion.sheet,
+    this.opener,
   });
   final WidgetBuilder builder;
   final Color barrier;
   final Duration duration;
+
+  /// The context that opened the sheet: controls inside find the Actions
+  /// visible there (see [RouteOpener]).
+  final BuildContext? opener;
 
   @override
   Color? get barrierColor => barrier;
@@ -37,9 +42,13 @@ class SheetRoute<T> extends PopupRoute<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => RouteDismissActions(
-    child: Align(alignment: Alignment.bottomCenter, child: builder(context)),
-  );
+  ) {
+    final page = RouteDismissActions(
+      child: Align(alignment: Alignment.bottomCenter, child: builder(context)),
+    );
+    final from = opener;
+    return from == null ? page : RouteOpener(opener: from, child: page);
+  }
 
   @override
   Widget buildTransitions(
@@ -68,6 +77,7 @@ Future<T?> showSheet<T>(BuildContext context, WidgetBuilder builder) =>
         builder: builder,
         barrier: context.colors.overlay,
         duration: Motion.of(context).sheet,
+        opener: context,
       ),
     );
 

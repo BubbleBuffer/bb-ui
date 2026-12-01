@@ -51,9 +51,12 @@ const _treeNodes = [
 const _nodeIds = ['group', 'rect', 'circle', 'text'];
 
 /// Chooses the active tool.
-class SetToolIntent extends Intent {
+class SetToolIntent extends ValueIntent {
   const SetToolIntent(this.tool);
   final String tool;
+
+  @override
+  List<Object?> get props => [tool];
 }
 
 /// Shows or hides the item the outline row stands for.
@@ -62,41 +65,49 @@ class ToggleItemVisibleIntent extends Intent {
 }
 
 /// Selects an outline row; [press] says whether Shift or Ctrl/Cmd was down.
-class PressNodeIntent extends Intent {
+class PressNodeIntent extends ValueIntent {
   const PressNodeIntent(this.id, this.press);
   final String id;
   final TreeRowPress press;
-}
 
-/// A command picked in an outline row's context menu ('rename' or
-/// 'visibility').
-class NodeMenuCommandIntent extends Intent {
-  const NodeMenuCommandIntent(this.command);
-  final String command;
+  @override
+  List<Object?> get props => [id, press];
 }
 
 /// Sets the opacity.
-class SetOpacityIntent extends Intent {
+class SetOpacityIntent extends ValueIntent {
   const SetOpacityIntent(this.opacity);
   final double opacity;
+
+  @override
+  List<Object?> get props => [opacity];
 }
 
 /// Sets the number of steps.
-class SetStepsIntent extends Intent {
+class SetStepsIntent extends ValueIntent {
   const SetStepsIntent(this.steps);
   final double steps;
+
+  @override
+  List<Object?> get props => [steps];
 }
 
 /// Sets the editing mode.
-class SetModeIntent extends Intent {
+class SetModeIntent extends ValueIntent {
   const SetModeIntent(this.mode);
   final String mode;
+
+  @override
+  List<Object?> get props => [mode];
 }
 
 /// Sets the text alignment.
-class SetAlignIntent extends Intent {
+class SetAlignIntent extends ValueIntent {
   const SetAlignIntent(this.align);
   final String align;
+
+  @override
+  List<Object?> get props => [align];
 }
 
 /// Which colour a picker popover edits.
@@ -104,15 +115,21 @@ enum PickerTarget { fill, stroke, sample }
 
 /// Opens the colour picker popover for [target], anchored at the control that
 /// asked.
-class OpenPickerIntent extends Intent {
+class OpenPickerIntent extends ValueIntent {
   const OpenPickerIntent(this.target);
   final PickerTarget target;
+
+  @override
+  List<Object?> get props => [target];
 }
 
 /// Sets the sample colour from a swatch in the grid (`null` for none).
-class SetSampleColorIntent extends Intent {
+class SetSampleColorIntent extends ValueIntent {
   const SetSampleColorIntent(this.color);
   final Color? color;
+
+  @override
+  List<Object?> get props => [color];
 }
 
 /// A swatch in the static row; it does nothing in the specimen.
@@ -203,30 +220,22 @@ class _EditorGalleryState extends State<EditorGallery> {
     final action = await showPopover<String>(
       context,
       at & Size.zero,
-      // The popover's route is below the page's Actions, so it answers its
-      // own Intent.
-      (menuContext) => Actions(
-        actions: {
-          NodeMenuCommandIntent: CallbackAction<NodeMenuCommandIntent>(
-            onInvoke: (intent) => Navigator.of(menuContext).pop(intent.command),
+      // A PickIntent in a popover closes it with its value.
+      (_) => MenuList(
+        width: Widths.menu,
+        children: [
+          const MenuItem(
+            label: 'Rename',
+            icon: Ico.pencil,
+            intent: PickIntent('rename'),
           ),
-        },
-        child: MenuList(
-          width: Widths.menu,
-          children: [
-            const MenuItem(
-              label: 'Rename',
-              icon: Ico.pencil,
-              intent: NodeMenuCommandIntent('rename'),
-            ),
-            const MenuSeparator(),
-            MenuItem(
-              label: _itemVisible ? 'Hide' : 'Show',
-              icon: _itemVisible ? Ico.eyeOff : Ico.eye,
-              intent: const NodeMenuCommandIntent('visibility'),
-            ),
-          ],
-        ),
+          const MenuSeparator(),
+          MenuItem(
+            label: _itemVisible ? 'Hide' : 'Show',
+            icon: _itemVisible ? Ico.eyeOff : Ico.eye,
+            intent: const PickIntent('visibility'),
+          ),
+        ],
       ),
     );
     if (!mounted) return;

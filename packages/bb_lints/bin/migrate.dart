@@ -35,12 +35,18 @@ Future<void> main(List<String> args) async {
     intents: value('--only') != 'tokens',
   );
   final changed = await migrate(args.first, options);
+  // A dry run writes nothing, so it must not say it did.
+  final verb = options.dryRun ? 'would change' : 'migrated';
   for (final path in changed) {
-    stdout.writeln('migrated $path');
+    stdout.writeln('$verb $path');
   }
   // A repository that is not dart-formatted keeps its own layout.
   if (changed.isNotEmpty && !options.dryRun && !args.contains('--no-format')) {
     await Process.run('dart', ['format', ...changed], runInShell: true);
   }
-  stdout.writeln('${changed.length} files changed.');
+  stdout.writeln(
+    options.dryRun
+        ? '${changed.length} files would change.'
+        : '${changed.length} files changed.',
+  );
 }
