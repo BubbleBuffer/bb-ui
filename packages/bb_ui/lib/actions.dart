@@ -7,6 +7,8 @@
 // This file also holds the behaviours a component can carry itself: an app
 // turns one on by placing the matching wrapper, not by writing the Action.
 
+import 'package:flutter/foundation.dart'
+    show DiagnosticPropertiesBuilder, IterableProperty, listEquals;
 import 'package:flutter/widgets.dart';
 
 import 'icons.dart';
@@ -22,8 +24,34 @@ const _zoomEpsilon = 1e-6;
 /// The callback that runs [intent] through the nearest enabled Action above
 /// [context], or null when there is no [intent] or no such Action. Controls
 /// call it in `build` and draw themselves disabled on null.
+///
+/// Inside a route that carries a [RouteOpener] (bb_ui's popover, modal panel
+/// and sheet routes), an Intent that nothing in the route answers is looked up
+/// again from the context that opened the route. A [PickIntent] that nothing
+/// answers inside a popover pops it with the value.
 VoidCallback? intentHandler(BuildContext context, Intent? intent) =>
-    intent == null ? null : Actions.handler<Intent>(context, intent);
+    intent == null ? null : _handler(context, intent, pick: true);
+
+VoidCallback? _handler(
+  BuildContext context,
+  Intent intent, {
+  required bool pick,
+}) {
+  final own = Actions.handler<Intent>(context, intent);
+  if (own != null) return own;
+  final route = RouteOpener.maybeOf(context);
+  if (route == null) return null;
+  if (pick && route.answersPick && intent is PickIntent<Object?>) {
+    return () => Navigator.of(context).pop(intent.value);
+  }
+  final opener = route.opener;
+  if (!opener.mounted) return null;
+  final fromOpener = _handler(opener, intent, pick: false);
+  if (fromOpener == null) return null;
+  return () {
+    if (opener.mounted) fromOpener();
+  };
+}
 
 /// The callback a value control calls with a new value: it builds the Intent
 /// for that value with [intent] and runs it. Null (disabled) when there is no
@@ -72,6 +100,126 @@ class ControlMark extends InheritedWidget {
 
   @override
   bool updateShouldNotify(ControlMark oldWidget) => false;
+}
+
+/// An Intent with value equality: two of the same runtime type are `==` when
+/// their [props] are. Extend it and list the fields, instead of writing
+/// `==` and `hashCode` by hand:
+///
+/// ```dart
+/// class OpenFileIntent extends ValueIntent {
+///   const OpenFileIntent(this.path);
+///   final String path;
+///   @override
+///   List<Object?> get props => [path];
+/// }
+/// ```
+///
+/// Equal Intents are one action to tools such as the control inventory, so
+/// `OpenFileIntent('a')` on two controls is a duplicate and `OpenFileIntent('b')`
+/// is another action.
+abstract class ValueIntent extends Intent {
+  const ValueIntent();
+
+  /// The values that make two Intents of one type equal.
+  List<Object?> get props;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ValueIntent &&
+          other.runtimeType == runtimeType &&
+          listEquals(props, other.props);
+
+  @override
+  int get hashCode => Object.hash(runtimeType, Object.hashAll(props));
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<Object?>('props', props));
+  }
+}
+
+/// Picks [value]. Inside a popover opened with `showPopover`, a control whose
+/// Intent is a `PickIntent` closes the popover with [value] as its result, so
+/// `MenuItem(intent: PickIntent(color))` needs no Action of the app's. An
+/// Action for the Intent inside the route answers instead.
+class PickIntent<T> extends ValueIntent {
+  const PickIntent(this.value);
+  final T value;
+
+  @override
+  List<Object?> get props => [value];
+}
+
+/// Marks the content of a route as opened from [opener]. bb_ui's popover,
+/// modal panel and sheet routes place it; an Intent that nothing inside the
+/// route answers is then looked up at the [opener], so a control in the route
+/// finds the Actions the opener sees. An [opener] that is no longer mounted
+/// answers nothing (the control is disabled). Place it in your own route for
+/// the same.
+class RouteOpener extends InheritedWidget {
+  const RouteOpener({
+    super.key,
+    required this.opener,
+    this.answersPick = false,
+    required super.child,
+  });
+
+  /// The context that opened the route.
+  final BuildContext opener;
+
+  /// Whether the route pops with the value of a [PickIntent] that nothing
+  /// else answers.
+  final bool answersPick;
+
+  /// The nearest marker above [context], or null.
+  static RouteOpener? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<RouteOpener>();
+
+  @override
+  bool updateShouldNotify(RouteOpener oldWidget) => false;
+}
+
+/// An Action that runs a closure with the Intent and the context that invoked
+/// it, so a local command needs no Action class of its own:
+///
+/// ```dart
+/// Actions(
+///   actions: {
+///     RenameIntent: IntentAction<RenameIntent>(
+///       (intent, context) => rename(intent.id),
+///       enabled: (intent) => canRename(intent.id),
+///     ),
+///   },
+///   child: ...
+/// )
+/// ```
+///
+/// A control sending an Intent this Action answers draws disabled while
+/// [enabled] returns false. The guard is asked again whenever the controls
+/// below rebuild with the Action (an Action made in `build` is a new one on
+/// each rebuild). Without [enabled] the Action is always enabled.
+class IntentAction<T extends Intent> extends ContextAction<T> {
+  IntentAction(this.run, {this.enabled});
+
+  /// What the Action does, given the Intent and the context it was invoked
+  /// from.
+  final void Function(T intent, BuildContext context) run;
+
+  /// Whether the Action is enabled for an Intent.
+  final bool Function(T intent)? enabled;
+
+  @override
+  bool isEnabled(T intent, [BuildContext? context]) =>
+      enabled?.call(intent) ?? true;
+
+  @override
+  Object? invoke(T intent, [BuildContext? context]) {
+    if (context != null) run(intent, context);
+    return null;
+  }
 }
 
 /// Makes Flutter's [DismissIntent] close the route [child] is in. bb_ui's

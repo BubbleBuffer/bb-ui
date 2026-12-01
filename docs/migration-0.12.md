@@ -92,6 +92,44 @@ Actions(
 )
 ```
 
+## A local command
+
+A command that only runs code next to its owner needs no Action class. Name
+the Intent, place an `IntentAction` (0.14) in an `Actions` beside the code that
+owns the state, and give it an `enabled` guard when the command is sometimes
+unavailable:
+
+```dart
+class RenameIntent extends ValueIntent {
+  const RenameIntent(this.id);
+  final String id;
+  @override
+  List<Object?> get props => [id];
+}
+
+class _NoteViewState extends State<NoteView> {
+  bool _locked = false;
+
+  @override
+  Widget build(BuildContext context) => Actions(
+    actions: {
+      RenameIntent: IntentAction<RenameIntent>(
+        (intent, context) => _startRename(intent.id),
+        enabled: (intent) => !_locked,
+      ),
+    },
+    child: TextBtn('Rename', intent: RenameIntent(widget.id)),
+  );
+}
+```
+
+The closure gets the Intent and the context it was invoked from. The control
+below draws disabled while the guard is false, and does not run the closure.
+The Actions map is made in `build`, so every rebuild gives the controls a new
+Action and the guard is asked again; keep it there when the guard reads state.
+`ValueIntent` gives an Intent with fields the `==` and `hashCode` it needs
+([0.14 guide](migration-0.14.md)).
+
 ## A control without an enabled Action is disabled
 
 A control looks its Intent up through `Actions` when it builds. With no Action
@@ -100,6 +138,15 @@ disabled state and ignores taps. That replaces passing `onTap: null`: to
 disable a command, make its Action disabled (`Action.isEnabled`) rather than
 removing the argument. A value control checks the Intent built from its current
 value.
+
+Flutter's lookup stops at the nearest `Actions` that maps the Intent's type. If
+that Action is disabled, the control is disabled, even when an enabled Action
+for the same Intent type sits further up: a disabled inner Action shadows an
+enabled outer one. Do not map an Intent in an inner `Actions` just to disable it
+unless that is what you want; leave the type out of the inner map instead. (A
+route opened from bb_ui's `showPopover`, `showModalPanel` or `showSheet` is the
+exception since 0.14: an Intent nothing in the route answers is looked up again
+at the context that opened the route, see the [0.14 guide](migration-0.14.md).)
 
 In tests, wrap the control in the `Actions` it needs, or it stays disabled.
 
@@ -132,10 +179,15 @@ A command whose Intent has no enabled Action is listed but does not run; set
 
 ## Run the migrate step
 
-From a checkout of bb-ui (after `dart pub get` in `packages/bb_lints`):
+From `packages/bb_lints` in a checkout of bb-ui. `dart run` fetches the
+package's dependencies itself, so no `dart pub get` comes first (run from the
+checkout's root it fails: that is a Flutter workspace). The app's own
+dependencies should be fetched, so that its types resolve. An app that lists
+`bb_lints` as a dev dependency can run the same commands from its own
+directory instead, with `.` for the path:
 
 ```sh
-dart run bb_lints:migrate /path/to/app --only intents --dry-run   # list files
+dart run bb_lints:migrate /path/to/app --only intents --dry-run   # list files it would change
 dart run bb_lints:migrate /path/to/app --only intents
 ```
 

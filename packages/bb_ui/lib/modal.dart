@@ -36,6 +36,7 @@ Future<T?> showModalPanel<T>(
     shrink: shrink,
     barrier: context.colors.overlay,
     duration: Motion.of(context).fast,
+    opener: context,
   ),
 );
 
@@ -47,12 +48,17 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     required this.shrink,
     required this.barrier,
     this.duration = Motion.fast,
+    this.opener,
   });
   final WidgetBuilder builder;
   final double width, height;
   final bool shrink;
   final Color barrier;
   final Duration duration;
+
+  /// The context that opened the panel: controls inside find the Actions
+  /// visible there (see [RouteOpener]).
+  final BuildContext? opener;
 
   @override
   Color? get barrierColor => barrier;
@@ -74,7 +80,7 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     final size = MediaQuery.sizeOf(context);
     final w = (size.width - 2 * Space.xxxl).clamp(Widths.panel, width);
     final h = (size.height - 2 * Space.xxxl).clamp(Heights.dialogMin, height);
-    return Center(
+    final panel = Center(
       child: Shortcuts(
         shortcuts: const {
           SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
@@ -92,6 +98,8 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
         ),
       ),
     );
+    final from = opener;
+    return from == null ? panel : RouteOpener(opener: from, child: panel);
   }
 
   @override

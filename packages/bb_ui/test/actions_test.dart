@@ -166,4 +166,151 @@ void main() {
     await t.pumpAndSettle();
     expect(ran, ['go']);
   });
+
+  testWidgets(
+    'an IntentAction runs a closure, and its guard disables controls',
+    (t) async {
+      const intent = _Open(7);
+      final ran = <int>[];
+      var allowed = false;
+      late StateSetter rebuild;
+      late bool enabled;
+      await _pump(
+        t,
+        StatefulBuilder(
+          builder: (context, setState) {
+            rebuild = setState;
+            return Actions(
+              actions: {
+                _Open: IntentAction<_Open>(
+                  (i, _) => ran.add(i.id),
+                  enabled: (_) => allowed,
+                ),
+              },
+              child: Builder(
+                builder: (context) {
+                  enabled = intentHandler(context, intent) != null;
+                  return const TextBtn('Go', intent: intent);
+                },
+              ),
+            );
+          },
+        ),
+      );
+      expect(enabled, isFalse);
+      await t.tap(find.text('Go'));
+      expect(ran, isEmpty);
+
+      rebuild(() => allowed = true);
+      await t.pump();
+      expect(enabled, isTrue);
+      await t.tap(find.text('Go'));
+      expect(ran, [7]);
+    },
+  );
+
+  test('ValueIntents of one type are equal when their props are', () {
+    final one = 1;
+    expect(_Open(one), _Open(one));
+    expect(_Open(one).hashCode, _Open(one).hashCode);
+    expect(_Open(one), isNot(_Open(2)));
+    expect(PickIntent(one), isNot(_Open(one)));
+    expect(PickIntent(one), PickIntent(one));
+  });
+
+  testWidgets('a PickIntent row closes the popover with its value', (t) async {
+    await _pump(t, const Text('anchor'));
+    final result = showPopover<int>(
+      t.element(find.text('anchor')),
+      Rect.zero,
+      (_) => const MenuList(
+        children: [MenuItem(label: 'Two', intent: PickIntent(2))],
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('Two'));
+    await t.pumpAndSettle();
+    expect(await result, 2);
+  });
+
+  testWidgets('route content finds the Actions at the context that opened it', (
+    t,
+  ) async {
+    const row = MenuItem(label: 'Row', intent: Ping('row'));
+    final opens = <Future<void> Function(BuildContext)>[
+      (c) => showPopover<void>(
+        c,
+        Rect.zero,
+        (_) => const MenuList(children: [row]),
+      ),
+      (c) => showModalPanel<void>(c, (_) => row),
+      (c) => showSheet<void>(c, (_) => row),
+    ];
+    for (final open in opens) {
+      final ran = <Object?>[];
+      await _pump(
+        t,
+        Answer(onPing: (p) => ran.add(p.tag), child: const Text('anchor')),
+      );
+      open(t.element(find.text('anchor')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Row'));
+      await t.pumpAndSettle();
+      expect(ran, ['row']);
+      // The next route opens in a fresh navigator state.
+      t.state<NavigatorState>(find.byType(Navigator)).pop();
+      await t.pumpAndSettle();
+    }
+  });
+
+  testWidgets(
+    'route content of an unmounted opener is disabled, not an error',
+    (t) async {
+      final ran = <Object?>[];
+      late StateSetter hideOpener, rebuildRoute;
+      var shown = true;
+      await _pump(
+        t,
+        StatefulBuilder(
+          builder: (context, setState) {
+            hideOpener = setState;
+            return shown
+                ? Answer(
+                    onPing: (p) => ran.add(p.tag),
+                    child: const Text('anchor'),
+                  )
+                : const SizedBox();
+          },
+        ),
+      );
+      showModalPanel<void>(
+        t.element(find.text('anchor')),
+        (_) => StatefulBuilder(
+          builder: (context, setState) {
+            rebuildRoute = setState;
+            return const MenuItem(label: 'Row', intent: Ping('row'));
+          },
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.tap(find.text('Row'));
+      expect(ran, ['row']);
+
+      hideOpener(() => shown = false);
+      await t.pump();
+      rebuildRoute(() {});
+      await t.pump();
+      await t.tap(find.text('Row'));
+      expect(ran, ['row']);
+      expect(t.takeException(), isNull);
+    },
+  );
+}
+
+class _Open extends ValueIntent {
+  const _Open(this.id);
+  final int id;
+
+  @override
+  List<Object?> get props => [id];
 }

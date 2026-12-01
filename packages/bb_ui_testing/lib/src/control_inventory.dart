@@ -22,8 +22,13 @@ import 'package:flutter_test/flutter_test.dart';
 const duplicateActionRule = 'duplicate-action';
 const lookAlikeRule = 'look-alike';
 const toggleShadowRule = 'toggle-shadow';
+const identityIntentRule = 'identity-intent';
 
 const _secondaryRegions = {'command-palette', 'menu'};
+
+/// Intents bb_ui's own widgets send to themselves: each carries a closure and
+/// is unequal by design, so the app cannot give them equality.
+const _kitIntents = {'LocalIntent'};
 
 /// One interactive control on stage, as its `ControlMark` reports it.
 class ControlEntry {
@@ -118,7 +123,7 @@ class ControlInventory {
   List<ControlEntry> get _primary =>
       controls.where((c) => !c.secondary).toList();
 
-  /// Checks the three redundancy rules; [allowlist] is the path of a text
+  /// Checks the four redundancy rules; [allowlist] is the path of a text
   /// file with one `<rule> <action key or label>` entry per line (see
   /// `docs/testing.md`).
   ControlCheck check({String? allowlist}) {
@@ -200,6 +205,26 @@ class ControlInventory {
           ControlFinding(
             toggleShadowRule,
             'a value control and a command control both send $type',
+            _keys(['$type'], group),
+            group,
+          ),
+        );
+      }
+      // Unequal Intents of one type that both hash by identity: if two of
+      // them are the same action in spirit, `==` cannot tell, so the other
+      // rules miss the duplicate.
+      final byIdentity = <int, ControlEntry>{
+        for (final c in group)
+          if (!_kitIntents.contains('${c.intent.runtimeType}') &&
+              c.intent.hashCode == identityHashCode(c.intent))
+            c.actionId: c,
+      };
+      if (byIdentity.length > 1) {
+        findings.add(
+          ControlFinding(
+            identityIntentRule,
+            '$type has ${byIdentity.length} unequal Intents that hash by '
+            'identity; give it value equality (extend ValueIntent)',
             _keys(['$type'], group),
             group,
           ),

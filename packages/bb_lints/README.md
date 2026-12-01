@@ -25,7 +25,7 @@ plugins:
   bb_lints:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.13.0
+      ref: v0.14.0
       path: packages/bb_lints
     diagnostics:
       # Opt-in rules; the others are on by default.
@@ -77,12 +77,14 @@ tool for many.
 
 ## Migrate a package to bb_ui 0.8
 
-From a checkout of bb-ui (after `dart pub get` in `packages/bb_lints`), with
-the target package's dependencies fetched:
+From `packages/bb_lints` in a checkout of bb-ui (`dart run` fetches the tool's
+dependencies itself, so no `dart pub get` comes first), with the target
+package's dependencies fetched. An app that lists `bb_lints` as a dev
+dependency can run the same commands from its own directory:
 
 ```sh
 dart run bb_lints:migrate /path/to/app            # rewrite in place
-dart run bb_lints:migrate /path/to/app --dry-run  # list the files only
+dart run bb_lints:migrate /path/to/app --dry-run  # list the files it would change
 ```
 
 It resolves every library under `lib/` and rewrites what is mechanical:

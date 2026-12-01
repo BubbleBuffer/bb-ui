@@ -16,15 +16,30 @@ class CancelIntent extends Intent {
 }
 
 /// A payload Intent: equal when the payload is.
-class PickIntent extends Intent {
-  const PickIntent(this.id);
+class ItemIntent extends Intent {
+  const ItemIntent(this.id);
   final int id;
 
   @override
-  bool operator ==(Object other) => other is PickIntent && other.id == id;
+  bool operator ==(Object other) => other is ItemIntent && other.id == id;
 
   @override
   int get hashCode => id.hashCode;
+}
+
+/// Equality by identity, as an Intent without `==` has.
+class OpenIntent extends Intent {
+  const OpenIntent(this.id);
+  final int id;
+}
+
+/// The same payload with the equality helper.
+class RowIntent extends ValueIntent {
+  const RowIntent(this.id);
+  final int id;
+
+  @override
+  List<Object?> get props => [id];
 }
 
 class FlagIntent extends Intent {
@@ -69,8 +84,8 @@ void main() {
     final cases = <String, (List<Widget>, List<String>)>{
       'same action twice': (
         [
-          IconBtn(Ico.check, intent: PickIntent(1), semanticLabel: 'Pick one'),
-          TextBtn('Choose', intent: PickIntent(1)),
+          IconBtn(Ico.check, intent: ItemIntent(1), semanticLabel: 'Pick one'),
+          TextBtn('Choose', intent: ItemIntent(1)),
         ],
         ['duplicate-action'],
       ),
@@ -99,10 +114,24 @@ void main() {
         ],
         ['toggle-shadow'],
       ),
+      'unequal intents of one type that hash by identity': (
+        [
+          const TextBtn('Open a', intent: OpenIntent(1)),
+          const TextBtn('Open b', intent: OpenIntent(2)),
+        ],
+        ['identity-intent'],
+      ),
+      'unequal intents of one type with value equality': (
+        [
+          const TextBtn('Row a', intent: RowIntent(1)),
+          const TextBtn('Row b', intent: RowIntent(2)),
+        ],
+        <String>[],
+      ),
       'distinct controls': (
         [
-          IconBtn(Ico.check, intent: PickIntent(1), semanticLabel: 'First'),
-          IconBtn(Ico.close, intent: PickIntent(2), semanticLabel: 'Second'),
+          IconBtn(Ico.check, intent: ItemIntent(1), semanticLabel: 'First'),
+          IconBtn(Ico.close, intent: ItemIntent(2), semanticLabel: 'Second'),
           const TextBtn('Save', intent: SaveIntent()),
           Toggle(value: false, intent: FlagIntent.new),
         ],

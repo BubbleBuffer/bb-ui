@@ -194,10 +194,15 @@ class PopoverRoute<T> extends PopupRoute<T> {
     required this.anchor,
     required this.builder,
     this.duration = Motion.fast,
+    this.opener,
   });
   final Rect anchor;
   final WidgetBuilder builder;
   final Duration duration;
+
+  /// The context that opened the popover: controls inside find the Actions
+  /// visible there (see [RouteOpener]), and a `PickIntent` pops the popover.
+  final BuildContext? opener;
 
   @override
   Color? get barrierColor => null;
@@ -213,12 +218,18 @@ class PopoverRoute<T> extends PopupRoute<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => RouteDismissActions(
-    child: CustomSingleChildLayout(
-      delegate: _PopoverLayout(anchor),
-      child: builder(context),
-    ),
-  );
+  ) {
+    final page = RouteDismissActions(
+      child: CustomSingleChildLayout(
+        delegate: _PopoverLayout(anchor),
+        child: builder(context),
+      ),
+    );
+    final from = opener;
+    return from == null
+        ? page
+        : RouteOpener(opener: from, answersPick: true, child: page);
+  }
 
   @override
   Widget buildTransitions(
@@ -255,6 +266,8 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
 }
 
 /// Shows [builder] as a popover under [anchor]; completes with what it pops.
+/// Controls inside see the Actions visible at [context], and a `MenuItem`
+/// whose intent is a `PickIntent(value)` pops the popover with `value`.
 Future<T?> showPopover<T>(
   BuildContext context,
   Rect anchor,
@@ -264,6 +277,7 @@ Future<T?> showPopover<T>(
     anchor: anchor,
     builder: builder,
     duration: Motion.of(context).fast,
+    opener: context,
   ),
 );
 

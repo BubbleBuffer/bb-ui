@@ -15,6 +15,10 @@
 # A static row of swatches that do nothing in the specimen.
 [editor] duplicate-action ChooseSwatchIntent
 
+# The inspector and a specimen show the same opacity and alignment controls.
+[editor] duplicate-action SetOpacityIntent
+[editor] duplicate-action SetAlignIntent
+
 # A zoom control whose buttons are enabled but do nothing, beside the live one.
 [editor] duplicate-action HoldZoomIntent
 [editor] look-alike Zoom in
