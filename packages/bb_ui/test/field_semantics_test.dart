@@ -109,6 +109,32 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('PlainField with a leading icon keeps one text field', (t) async {
+    final handle = t.ensureSemantics();
+    final controller = TextEditingController();
+    final focus = FocusNode();
+    addTearDown(controller.dispose);
+    addTearDown(focus.dispose);
+    await _pump(
+      t,
+      FieldFrame(
+        child: PlainField(
+          controller: controller,
+          focusNode: focus,
+          style: const TextStyle(fontSize: 14),
+          placeholder: 'Search',
+          leading: Ico.search,
+        ),
+      ),
+    );
+    _expectOneField(t, 'Search', focus: focus);
+    expect(
+      t.getTopRight(find.byType(Icon20)).dx,
+      lessThan(t.getTopLeft(find.byType(EditableText)).dx),
+    );
+    handle.dispose();
+  });
+
   testWidgets('ObscuredField is one text field with tap and focus', (t) async {
     final handle = t.ensureSemantics();
     final controller = TextEditingController();

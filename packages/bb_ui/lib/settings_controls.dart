@@ -115,8 +115,17 @@ class SettingsRow extends StatelessWidget {
 
 /// Switch: a 30x18 pill, accent when on.
 class Toggle extends StatelessWidget {
-  const Toggle({super.key, required this.value, required this.intent});
+  const Toggle({
+    super.key,
+    required this.value,
+    required this.intent,
+    this.semanticLabel,
+  });
   final bool value;
+
+  /// What the switch is for, read by a screen reader ("Wi-Fi"). Without it
+  /// the switch reads only as on or off.
+  final String? semanticLabel;
 
   /// The Intent for the new state; with no enabled Action for it the switch
   /// is inert.
@@ -136,6 +145,7 @@ class Toggle extends StatelessWidget {
       child: Semantics(
         toggled: value,
         button: true,
+        label: semanticLabel,
         child: MouseRegion(
           cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
           child: GestureDetector(

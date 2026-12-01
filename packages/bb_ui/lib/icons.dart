@@ -123,6 +123,24 @@ enum Ico {
   palette,
   folderPlus,
   sparkles,
+  scanLine,
+  scanEye,
+  scan,
+  camera,
+  power,
+  split,
+  crosshair,
+  minimize2,
+  wifiOff,
+  unplug,
+  tv,
+  clipboardPaste,
+  ban,
+  penTool,
+  hexagon,
+  focus,
+  pin,
+  pinOff,
 }
 
 /// The Lucide glyph behind each [Ico].
@@ -690,6 +708,84 @@ const icoGlyphs = <Ico, LucideGlyph>{
     LucideIcons.sparkles,
     LucideIcons.sparkles500,
   ), // sparkles
+  Ico.scanLine: (
+    LucideIcons.scanLine300,
+    LucideIcons.scanLine,
+    LucideIcons.scanLine500,
+  ), // scan-line
+  Ico.scanEye: (
+    LucideIcons.scanEye300,
+    LucideIcons.scanEye,
+    LucideIcons.scanEye500,
+  ), // scan-eye
+  Ico.scan: (
+    LucideIcons.scan300,
+    LucideIcons.scan,
+    LucideIcons.scan500,
+  ), // scan
+  Ico.camera: (
+    LucideIcons.camera300,
+    LucideIcons.camera,
+    LucideIcons.camera500,
+  ), // camera
+  Ico.power: (
+    LucideIcons.power300,
+    LucideIcons.power,
+    LucideIcons.power500,
+  ), // power
+  Ico.split: (
+    LucideIcons.split300,
+    LucideIcons.split,
+    LucideIcons.split500,
+  ), // split
+  Ico.crosshair: (
+    LucideIcons.crosshair300,
+    LucideIcons.crosshair,
+    LucideIcons.crosshair500,
+  ), // crosshair
+  Ico.minimize2: (
+    LucideIcons.minimize2300,
+    LucideIcons.minimize2,
+    LucideIcons.minimize2500,
+  ), // minimize-2
+  Ico.wifiOff: (
+    LucideIcons.wifiOff300,
+    LucideIcons.wifiOff,
+    LucideIcons.wifiOff500,
+  ), // wifi-off
+  Ico.unplug: (
+    LucideIcons.unplug300,
+    LucideIcons.unplug,
+    LucideIcons.unplug500,
+  ), // unplug
+  Ico.tv: (LucideIcons.tv300, LucideIcons.tv, LucideIcons.tv500), // tv
+  Ico.clipboardPaste: (
+    LucideIcons.clipboardPaste300,
+    LucideIcons.clipboardPaste,
+    LucideIcons.clipboardPaste500,
+  ), // clipboard-paste
+  Ico.ban: (LucideIcons.ban300, LucideIcons.ban, LucideIcons.ban500), // ban
+  Ico.penTool: (
+    LucideIcons.penTool300,
+    LucideIcons.penTool,
+    LucideIcons.penTool500,
+  ), // pen-tool
+  Ico.hexagon: (
+    LucideIcons.hexagon300,
+    LucideIcons.hexagon,
+    LucideIcons.hexagon500,
+  ), // hexagon
+  Ico.focus: (
+    LucideIcons.focus300,
+    LucideIcons.focus,
+    LucideIcons.focus500,
+  ), // focus
+  Ico.pin: (LucideIcons.pin300, LucideIcons.pin, LucideIcons.pin500), // pin
+  Ico.pinOff: (
+    LucideIcons.pinOff300,
+    LucideIcons.pinOff,
+    LucideIcons.pinOff500,
+  ), // pin-off
 };
 
 class Icon20 extends StatelessWidget {

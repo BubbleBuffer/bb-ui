@@ -28,4 +28,3 @@ Sparkline
 Spinner
 StacksCheckbox
 SwatchGrid
-Toggle

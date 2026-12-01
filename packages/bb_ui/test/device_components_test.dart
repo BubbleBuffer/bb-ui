@@ -169,6 +169,45 @@ void main() {
     expect(answer, isTrue);
   });
 
+  testWidgets('ConfirmBox puts its buttons side by side when they fit', (
+    tester,
+  ) async {
+    Future<(Offset, Offset)> corners({
+      required double width,
+      required bool sideBySide,
+    }) async {
+      // Overlay entries keep their first child, so start from an empty tree.
+      await tester.pumpWidget(const SizedBox());
+      await _pump(
+        tester,
+        SizedBox(
+          width: width,
+          child: ConfirmBox(
+            title: 'Delete page?',
+            confirmLabel: 'Delete',
+            danger: true,
+            sideBySide: sideBySide,
+            onDone: (_) {},
+          ),
+        ),
+      );
+      return (
+        tester.getCenter(find.byKey(const ValueKey('confirm-cancel'))),
+        tester.getCenter(find.byKey(const ValueKey('confirm-ok'))),
+      );
+    }
+
+    var (cancel, ok) = await corners(width: 320, sideBySide: true);
+    expect(cancel.dy, ok.dy);
+    expect(cancel.dx, lessThan(ok.dx));
+
+    (cancel, ok) = await corners(width: 240, sideBySide: true);
+    expect(ok.dy, lessThan(cancel.dy));
+
+    (cancel, ok) = await corners(width: 320, sideBySide: false);
+    expect(ok.dy, lessThan(cancel.dy));
+  });
+
   testWidgets('showToast shows a card, counts down and removes itself', (
     tester,
   ) async {
@@ -351,5 +390,32 @@ void main() {
     await tester.pump();
     expect((tab, stats), (1, 1));
     expect(find.byType(EdgeStripButton), findsNWidgets(2));
+  });
+
+  testWidgets('StatusPill leads with an icon', (tester) async {
+    await _pump(
+      tester,
+      const StatusPill(
+        'Missing',
+        kind: StatusKind.danger,
+        icon: Ico.triangleAlert,
+      ),
+    );
+    expect(find.byType(Icon20), findsOneWidget);
+  });
+
+  testWidgets('a quiet StatusPill stays visible on a dark bar', (tester) async {
+    await _pump(tester, const StatusPill('Online', kind: StatusKind.online));
+    expect(find.byType(Icon20), findsNothing);
+    final box = tester.widget<Container>(
+      find
+          .descendant(
+            of: find.byType(StatusPill),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    final fill = (box.decoration! as BoxDecoration).color!;
+    expect(fill.a, greaterThan(AppColors.darkTheme.bgHover.a * 1.5));
   });
 }

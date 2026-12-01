@@ -27,6 +27,7 @@ class PlainField extends StatefulWidget {
     this.autocorrect = true,
     this.keyboardType,
     this.semanticLabel,
+    this.leading,
   });
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -48,6 +49,9 @@ class PlainField extends StatefulWidget {
   /// The field's name for screen readers and the semantics tree; defaults to
   /// [placeholder].
   final String? semanticLabel;
+
+  /// A glyph before the text, for example a magnifier on a search field.
+  final Ico? leading;
 
   @override
   State<PlainField> createState() => _PlainFieldState();
@@ -82,50 +86,66 @@ class _PlainFieldState extends State<PlainField> {
     final c = context.colors;
     // One node: the field's own text-field node merges the label with tap and
     // focus, so an unfocused field can be found and focused.
-    return Semantics(
-      label: widget.semanticLabel ?? widget.placeholder,
-      onTap: widget.focusNode.requestFocus,
-      onFocus: widget.focusNode.requestFocus,
-      child: Stack(
-        children: [
-          if (widget.controller.text.isEmpty)
-            Positioned.fill(
-              child: ExcludeSemantics(
-                child: IgnorePointer(
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      widget.placeholder,
-                      maxLines: 1,
-                      overflow: TextOverflow.clip,
-                      style: widget.style.copyWith(color: c.textTertiary),
-                    ),
+    final field = Stack(
+      children: [
+        if (widget.controller.text.isEmpty)
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: IgnorePointer(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    widget.placeholder,
+                    maxLines: 1,
+                    overflow: TextOverflow.clip,
+                    style: widget.style.copyWith(color: c.textTertiary),
                   ),
                 ),
               ),
             ),
-          EditableText(
-            controller: widget.controller,
-            focusNode: widget.focusNode,
-            style: widget.style,
-            cursorColor: c.textPrimary,
-            backgroundCursorColor: c.textTertiary,
-            selectionColor: c.textSelection,
-            cursorWidth: Stroke.regular,
-            autofocus: widget.autofocus,
-            onChanged: widget.onChanged,
-            onSubmitted: widget.onSubmitted,
-            selectionControls: noteSelectionControls,
-            textInputAction: widget.textInputAction,
-            inputFormatters: widget.inputFormatters,
-            textCapitalization: widget.textCapitalization,
-            autocorrect: widget.autocorrect,
-            enableSuggestions: widget.autocorrect,
-            keyboardType: widget.keyboardType,
-            maxLines: 1,
           ),
-        ],
-      ),
+        EditableText(
+          controller: widget.controller,
+          focusNode: widget.focusNode,
+          style: widget.style,
+          cursorColor: c.textPrimary,
+          backgroundCursorColor: c.textTertiary,
+          selectionColor: c.textSelection,
+          cursorWidth: Stroke.regular,
+          autofocus: widget.autofocus,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
+          selectionControls: noteSelectionControls,
+          textInputAction: widget.textInputAction,
+          inputFormatters: widget.inputFormatters,
+          textCapitalization: widget.textCapitalization,
+          autocorrect: widget.autocorrect,
+          enableSuggestions: widget.autocorrect,
+          keyboardType: widget.keyboardType,
+          maxLines: 1,
+        ),
+      ],
+    );
+    final leading = widget.leading;
+    return Semantics(
+      label: widget.semanticLabel ?? widget.placeholder,
+      onTap: widget.focusNode.requestFocus,
+      onFocus: widget.focusNode.requestFocus,
+      child: leading == null
+          ? field
+          : Row(
+              children: [
+                ExcludeSemantics(
+                  child: Icon20(
+                    leading,
+                    size: IconSize.sm,
+                    color: c.iconTertiary,
+                  ),
+                ),
+                const Gap(Space.sm),
+                Expanded(child: field),
+              ],
+            ),
     );
   }
 }
