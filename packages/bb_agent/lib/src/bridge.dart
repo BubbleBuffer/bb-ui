@@ -23,8 +23,8 @@ const _semanticsDefine = String.fromEnvironment('BB_AGENT_SEMANTICS', defaultVal
 /// Active only when the `BB_AGENT` dart-define or environment variable is set,
 /// and never in release mode unless `allowRelease` is passed. Listens on
 /// 127.0.0.1 on a random port; every request needs the random token.
-class BbAgent {
-  BbAgent._(this._server, this.token, this._settle);
+class BbAgent with WidgetsBindingObserver {
+  BbAgent._(this._server, this.token, this._settle, this._keepAlive);
 
   /// The running bridge, or null when not enabled.
   static BbAgent? instance;
@@ -32,6 +32,7 @@ class BbAgent {
   final HttpServer _server;
   final String token;
   final Duration _settle;
+  final bool _keepAlive;
   final _rec = Recorder();
   final _pointer = PointerDriver();
   SemanticsHandle? _semantics;
@@ -57,12 +58,14 @@ class BbAgent {
   ///
   /// [enabled] forces the decision (tests); [infoFile] overrides the path the
   /// enabling variable names; [settle] is how long an input command waits for
-  /// the UI to go idle before answering.
+  /// the UI to go idle before answering. [keepAlive] keeps frames flowing when
+  /// the window is minimized or hidden (see the README).
   static Future<BbAgent?> start({
     bool? enabled,
     String? infoFile,
     bool allowRelease = false,
     Duration settle = const Duration(milliseconds: 600),
+    bool keepAlive = true,
   }) async {
     if (instance != null) return instance;
     final env = _enableDefine.isNotEmpty
@@ -75,7 +78,7 @@ class BbAgent {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     final rnd = Random.secure();
     final token = base64Url.encode([for (var i = 0; i < 24; i++) rnd.nextInt(256)]);
-    final agent = BbAgent._(server, token, settle);
+    final agent = BbAgent._(server, token, settle, keepAlive);
     instance = agent;
     agent._install();
     var path = infoFile ?? env;
@@ -97,7 +100,7 @@ class BbAgent {
   }
 
   void _install() {
-    if (_semanticsDefine != '0') {
+    if ((_semanticsDefine == '1' ? (Platform.environment['BB_AGENT_SEMANTICS'] ?? '1') : _semanticsDefine) != '0') {
       _semantics = SemanticsBinding.instance.ensureSemantics();
     }
     _prevOnError = FlutterError.onError;
@@ -106,10 +109,35 @@ class BbAgent {
       _prevOnError?.call(details);
     };
     SchedulerBinding.instance.addTimingsCallback(_rec.onTimings);
+    if (_keepAlive) {
+      WidgetsBinding.instance.addObserver(this);
+      didChangeAppLifecycleState(WidgetsBinding.instance.lifecycleState ?? AppLifecycleState.resumed);
+    }
+  }
+
+  // A minimized or hidden window reports `hidden`, which turns frames off in
+  // the framework: setState then never reaches the screen or the semantics
+  // tree. Declaring the app resumed again keeps it rendering.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      scheduleMicrotask(() {
+        if (instance == this) {
+          // hidden -> resumed is not a legal transition; go through inactive.
+          final b = WidgetsBinding.instance;
+          if (b.lifecycleState == AppLifecycleState.hidden ||
+              b.lifecycleState == AppLifecycleState.paused) {
+            b.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+          }
+          b.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        }
+      });
+    }
   }
 
   Future<void> close() async {
     FlutterError.onError = _prevOnError;
+    WidgetsBinding.instance.removeObserver(this);
     SchedulerBinding.instance.removeTimingsCallback(_rec.onTimings);
     _semantics?.dispose();
     await _server.close(force: true);
@@ -159,7 +187,16 @@ class BbAgent {
   Future<Object> _dispatch(String name, Map<String, Object?> a) async {
     switch (name) {
       case 'ping':
-        return {'ok': true, 'pid': pid, 'idle': isIdle(), 'semantics': _semantics != null};
+        return {
+          'ok': true, 'pid': pid, 'idle': isIdle(), 'semantics': _semantics != null,
+          'lifecycle': '${WidgetsBinding.instance.lifecycleState}',
+          'framesEnabled': SchedulerBinding.instance.framesEnabled,
+        };
+      case 'lifecycle':
+        final st = AppLifecycleState.values.firstWhere((x) => x.name == a['state']);
+        WidgetsBinding.instance.handleAppLifecycleStateChanged(st);
+        return {'lifecycle': '${WidgetsBinding.instance.lifecycleState}',
+          'framesEnabled': SchedulerBinding.instance.framesEnabled};
       case 'tree':
         final snap = _snapshot(compact: a['full'] != true);
         if (a['json'] == true) return {'tree': snap.root.toJson()};

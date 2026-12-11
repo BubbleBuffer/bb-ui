@@ -112,6 +112,8 @@ Future<void> main(List<String> argv) async {
       final t = opt('--timeout');
       if (t != null) body['timeout'] = int.parse(t);
       body['gone'] = flag('--gone');
+    case 'lifecycle':
+      body['state'] = args.single;
     case 'ping' || 'errors' || 'stats':
       break;
     default:

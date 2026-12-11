@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -209,14 +207,18 @@ Future<void> sendKey(String chord, {bool down = true, bool up = true}) async {
     if (withChar && isDown && textual && k.keyLabel.length == 1) {
       ch = shift ? k.keyLabel.toUpperCase() : k.keyLabel.toLowerCase();
     }
-    ui.PlatformDispatcher.instance.onKeyData?.call(ui.KeyData(
-      timeStamp: Duration(microseconds: DateTime.now().microsecondsSinceEpoch),
-      type: isDown ? ui.KeyEventType.down : ui.KeyEventType.up,
-      physical: phys.usbHidUsage,
-      logical: k.keyId,
-      character: ch,
-      synthesized: false,
-    ));
+    final stamp = Duration(microseconds: DateTime.now().microsecondsSinceEpoch);
+    final event = isDown
+        ? KeyDownEvent(physicalKey: phys, logicalKey: k, character: ch, timeStamp: stamp)
+        : KeyUpEvent(physicalKey: phys, logicalKey: k, timeStamp: stamp);
+    // Update the pressed-key state, then deliver to the focus tree the way
+    // the key event manager does.
+    HardwareKeyboard.instance.handleKeyEvent(event);
+    // ignore: deprecated_member_use
+    ServicesBinding.instance.keyEventManager.keyMessageHandler?.call(
+      // ignore: deprecated_member_use
+      KeyMessage([event], null),
+    );
   }
 
   if (down) {
