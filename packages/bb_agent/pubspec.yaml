@@ -1,0 +1,19 @@
+name: bb_agent
+description: Debug bridge that lets an AI agent read, screenshot and operate a running Flutter app, plus a command-line client.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+executables:
+  bb:
