@@ -4,6 +4,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'bb_attach.dart';
+
 const _usage = '''
 bb [--info FILE] <command> [args]
 
@@ -14,13 +16,23 @@ bb [--info FILE] <command> [args]
   drag <p> <p> [<p>...] [--ms N] [--secondary]      p = id or x,y (logical px)
   scroll <id|x,y> <dx> <dy>
   type <text> [--replace]           into the focused text field
-  key <chord> [--down|--up]         ctrl+shift+s, enter, escape, f5 ...
+  key <chord> [--down|--up]         raw key event: ctrl+shift+s, enter, escape, f5 ...
+  submit                            the focused field's text input action (what Enter does
+                                    with an IME: done/go/search/newline); `key enter` is raw
   act <id> <semantics-action>       tap, longPress, increase, scrollDown ...
   intent <IntentTypeName>           run a bb_ui control's Intent via Actions
   shot <file.png> [--node <id|#identifier|label>] [--scale N]
   wait [--idle] [--label T] [--id IDENT] [--role R] [--gone] [--timeout MS]
   errors                            framework errors and prints since last call
   stats                             frame timings since last call
+
+Hot reload (debug builds only; needs the flutter tool on PATH or BB_FLUTTER):
+  attach [--detach] [--app-dir DIR] [--target FILE] [--flutter PATH]
+                                    start `flutter attach` for the app (keep it
+                                    running, or --detach); run from the app dir
+  reload                            hot reload: ok + ms, or the compile errors
+  restart                           hot restart (state is lost)
+  detach                            stop the attach daemon
 
 The info file (port + token) comes from --info, BB_AGENT_INFO, or BB_AGENT.
 ''';
@@ -55,6 +67,19 @@ Future<void> main(List<String> argv) async {
   }
 
   final cmd = args.removeAt(0);
+  if (cmd == 'attach') {
+    await runAttach(info, cfg, args);
+    return;
+  }
+  if (cmd == 'reload' || cmd == 'restart' || cmd == 'detach') {
+    if (cfg['vmService'] == null) {
+      stderr.writeln(
+        'the app reports no VM service: hot reload needs a debug build',
+      );
+      exit(1);
+    }
+    exit(await sendAttach(info, cmd == 'detach' ? 'stop' : cmd));
+  }
   final body = <String, Object?>{};
   Object? point(String s) {
     final m = RegExp(r'^@?(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$').firstMatch(s);
@@ -125,6 +150,8 @@ Future<void> main(List<String> argv) async {
       final t = opt('--timeout');
       if (t != null) body['timeout'] = int.parse(t);
       body['gone'] = flag('--gone');
+    case 'submit':
+      break;
     case 'lifecycle':
       body['state'] = args.single;
     case 'ping' || 'errors' || 'stats':

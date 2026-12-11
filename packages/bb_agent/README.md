@@ -1,7 +1,7 @@
 # bb_agent
 
 A debug bridge that lets an AI agent see and operate a running Flutter app (a
-"DOM" for Flutter), plus a command-line client. Released with bb_ui 0.15.0.
+"DOM" for Flutter), plus a command-line client. Released with bb_ui 0.15.0; hot reload since 0.2.0 (bb_ui 0.15.1).
 
 ## Enable
 
@@ -37,7 +37,37 @@ act <id> <semantics-action> intent <IntentTypeName>
 shot <file.png> [--node T] PNG from the layer tree, whole view or one node
 wait [--idle] [--label T] [--id IDENT] [--role R] [--gone] [--timeout MS]
 errors   stats              framework errors/prints, frame timings since last call
+submit                      the focused field's text input action (done/go/search/
+                            newline), as Enter does with an IME; `key enter` is raw
+attach [--detach] [--app-dir D] [--target F]   hot reload daemon (below)
+reload   restart   detach   hot reload / hot restart / stop the daemon
 ```
+
+A tap hovers first and lets one frame pass before the pointer goes down, so rows
+that rebuild on hover still receive it. A `BbPart` may give a `tapPoint` for
+concave shapes; `tap #id` presses there instead of the centre.
+
+## Hot reload
+
+Debug builds only (release has no VM service; the commands say so). In debug the
+bridge writes the Dart VM service URI into the info file (`vmService`). `bb attach`
+runs `flutter attach -d windows --debug-url <uri> --machine` as a child (the flutter
+tool owns the incremental compile) and serves `reload`/`restart` over loopback
+with its own token, in a file `<info>.attach.json`. Run it from the app directory
+(or `--app-dir`); the flutter tool must be on PATH or named by `--flutter` /
+`BB_FLUTTER`. Keep it running as a background task, or use `--detach`.
+
+```
+bb attach --detach          # once
+# edit Dart source
+bb reload                   # reload ok 230 ms   (or the compile errors, exit 1)
+bb tree --changed           # what the edit changed
+bb restart                  # full restart when state must reset
+bb detach
+```
+
+Neither command takes focus or opens a window: the attach daemon and the flutter
+tool run without one, and the app stays minimized as the launcher started it.
 
 Coordinates are logical pixels. A control with a bb_ui `ControlMark` shows its
 Intent type and whether it is enabled; `intent` runs that Intent through
@@ -65,9 +95,11 @@ loses the touch slop at its start, as a real one does. Not for web.
 Flutter runner's first `ShowWindow` then uses that, so the window is minimized
 and never activated.
 
-The example's `windows/CMakeLists.txt` honours `BB_WIN_SDK`, but on a machine
-whose newest Windows SDK is incomplete (MSB8037) `flutter build windows` still
-fails: configure by hand with `cmake -S windows -B build/windows/x64 -G
+Build with `flutter build windows --debug`. On a clean build directory its
+install step can fail on a missing `build\native_assets\windows`; create that
+folder and build again. The example's `windows/CMakeLists.txt` honours
+`BB_WIN_SDK`; only as a fallback, on a machine whose newest Windows SDK is
+incomplete (MSB8037) and `flutter build windows` fails, configure by hand with `cmake -S windows -B build/windows/x64 -G
 "Visual Studio 17 2022" -A "x64,version=10.0.22621.0"`, then `cmake --build
 build/windows/x64 --config Debug --target INSTALL`.
 

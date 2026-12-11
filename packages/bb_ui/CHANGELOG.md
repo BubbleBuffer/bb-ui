@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.15.1
+
+Nothing breaking; additive.
+
+- `BbPart.tapPoint` (optional `Offset`, same coordinates as `rect`): where
+  `bb tap` presses the part, for concave shapes whose centre lies outside.
+- `bb_agent` 0.2.0: hot reload and restart (`bb attach`, `bb reload`,
+  `bb restart`, `bb detach`; debug builds), the VM service URI in the info
+  file, `bb submit` (the focused field's text input action; `bb key enter`
+  stays a raw key event), and taps now hover and let one frame pass before
+  the pointer goes down, so rows that rebuild on hover no longer swallow them.
+
 ## 0.15.0
 
 Nothing breaking, and no behaviour changes for an app that uses none of the

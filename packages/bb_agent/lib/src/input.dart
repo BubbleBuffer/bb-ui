@@ -47,12 +47,23 @@ class PointerDriver {
     );
   }
 
+  Future<void> _frame() async {
+    WidgetsBinding.instance.scheduleFrame();
+    await WidgetsBinding.instance.endOfFrame.timeout(
+      const Duration(milliseconds: 250),
+      onTimeout: () {},
+    );
+  }
+
   Future<void> press(
     Offset at, {
     int buttons = kPrimaryButton,
     Duration hold = const Duration(milliseconds: 40),
   }) async {
     hover(at);
+    // Rows that rebuild on hover (MouseRegion + setState) must have rebuilt
+    // before the press, or the rebuild swallows the tap.
+    await _frame();
     final p = _nextPointer++;
     _send(
       PointerDownEvent(

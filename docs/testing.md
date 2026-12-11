@@ -155,8 +155,15 @@ Enable: call `await BbAgent.start()` first in `main()`, then run the app with
 that the call does nothing, and it never runs in release mode. Then drive it
 with the CLI, `dart packages/bb_agent/bin/bb.dart --info <file> <command>`:
 `tree`, `tree --changed`, `find`, `tap`, `drag`, `scroll`, `type`, `key`,
-`act`, `intent`, `shot <file> [--node T]`, `wait`, `errors`, `stats`. The
-package README has the full list and the security model.
+`act`, `intent`, `submit`, `shot <file> [--node T]`, `wait`, `errors`, `stats`.
+`key enter` is a raw key event; `submit` runs the focused field's text input
+action, as Enter does with an IME. The package README has the full list and the
+security model.
+
+Editing the app's Dart code while it runs (debug builds): `bb attach --detach`
+once, then loop edit, `bb reload` (ok + ms, or the compile errors), `bb tree
+--changed` or `bb shot`; `bb restart` when state must reset. See the package
+README, "Hot reload".
 
 Ids. The stable id of a control is its Semantics `identifier`. Every bb_ui
 control that takes an `intent` sets it: the control's `ValueKey<String>` when

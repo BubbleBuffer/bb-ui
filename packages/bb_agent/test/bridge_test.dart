@@ -156,6 +156,69 @@ void main() {
     expect(moved.dx, inInclusiveRange(80, 100));
     expect(moved.dy, inInclusiveRange(55, 70));
   });
+
+  testWidgets('submit runs the field action; tap uses a part tapPoint', (
+    tester,
+  ) async {
+    final focus = FocusNode();
+    final submitted = <String>[];
+    final downs = <Offset>[];
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              width: 200,
+              height: 100,
+              child: EditableText(
+                controller: TextEditingController(text: 'hi'),
+                focusNode: focus,
+                style: const TextStyle(),
+                cursorColor: const Color(0xFF000000),
+                backgroundCursorColor: const Color(0xFF000000),
+                textInputAction: TextInputAction.go,
+                onSubmitted: submitted.add,
+              ),
+            ),
+            Positioned(
+              left: 50,
+              top: 200,
+              width: 100,
+              height: 100,
+              child: BbParts(
+                parts: const [
+                  BbPart(
+                    identifier: 'shape',
+                    label: 'Shape',
+                    rect: Rect.fromLTWH(0, 0, 100, 100),
+                    tapPoint: Offset(10, 20),
+                  ),
+                ],
+                child: Listener(
+                  behavior: HitTestBehavior.opaque,
+                  onPointerDown: (e) => downs.add(e.position),
+                  child: const SizedBox.expand(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    focus.requestFocus();
+    await tester.pump();
+    await tester.runAsync(() async {
+      await _json(agent, 'submit');
+      await _json(agent, 'tap', {'target': '#shape'});
+    });
+    expect(submitted, ['hi']);
+    expect(downs, [const Offset(60, 220)]);
+    // The VM service URI goes into the info file (null where unavailable).
+    expect(agent.vmService, anyOf(isNull, startsWith('http')));
+  });
 }
 
 class _Kit extends StatefulWidget {
