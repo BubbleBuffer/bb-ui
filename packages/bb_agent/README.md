@@ -1,8 +1,7 @@
 # bb_agent
 
 A debug bridge that lets an AI agent see and operate a running Flutter app (a
-"DOM" for Flutter), plus a command-line client. Spike: not released, not part
-of the kit's public API.
+"DOM" for Flutter), plus a command-line client. Released with bb_ui 0.15.0.
 
 ## Enable
 
