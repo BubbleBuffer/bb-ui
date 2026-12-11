@@ -11,6 +11,7 @@ class BbPart {
     required this.label,
     required this.rect,
     this.value,
+    this.tapPoint,
   });
 
   /// The stable id tools address the part by (`bb tap '#handle-1'`). Keep it
@@ -25,6 +26,11 @@ class BbPart {
 
   /// The part's state as text (a position, a size), if it has one.
   final String? value;
+
+  /// Where `bb tap` presses the part, in the same coordinates as [rect];
+  /// the centre of [rect] when null. For concave shapes whose centre lies
+  /// outside the shape.
+  final Offset? tapPoint;
 }
 
 /// Describes the [parts] of [child], a custom painter or any widget that

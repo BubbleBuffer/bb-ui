@@ -3,6 +3,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -11,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter/widgets.dart';
 
 import 'capture.dart';
@@ -46,6 +48,27 @@ class BbAgent with WidgetsBindingObserver {
   FlutterExceptionHandler? _prevOnError;
 
   int get port => _server.port;
+
+  /// The Dart VM service URI (debug and profile builds), which `bb reload`
+  /// and `bb restart` use; null in release builds. Written to the info file
+  /// as `vmService`.
+  String? vmService;
+
+  static Future<String?> _vmServiceUri() async {
+    if (kReleaseMode) return null;
+    try {
+      var info = await developer.Service.getInfo();
+      if (info.serverUri == null) {
+        info = await developer.Service.controlWebServer(
+          enable: true,
+          silenceOutput: true,
+        );
+      }
+      return info.serverUri?.toString();
+    } on Object {
+      return null;
+    }
+  }
 
   /// Where print output is captured: wrap `main`'s body in this to see
   /// `print` calls in the `errors` command.
@@ -88,6 +111,7 @@ class BbAgent with WidgetsBindingObserver {
       for (var i = 0; i < 24; i++) rnd.nextInt(256),
     ]);
     final agent = BbAgent._(server, token, settle, keepAlive);
+    agent.vmService = await _vmServiceUri();
     instance = agent;
     agent._install();
     var path = infoFile ?? env;
@@ -103,6 +127,7 @@ class BbAgent with WidgetsBindingObserver {
           'token': token,
           'pid': pid,
           'url': 'http://127.0.0.1:${server.port}',
+          if (agent.vmService != null) 'vmService': agent.vmService,
         }),
       );
       await tmp.rename(path);
@@ -227,6 +252,7 @@ class BbAgent with WidgetsBindingObserver {
         return {
           'ok': true,
           'pid': pid,
+          'vmService': vmService,
           'idle': isIdle(),
           'semantics': _semantics != null,
           'lifecycle': '${WidgetsBinding.instance.lifecycleState}',
@@ -342,6 +368,8 @@ class BbAgent with WidgetsBindingObserver {
           throw _Fail(e.message);
         }
         return await _after({});
+      case 'submit':
+        return await _after({'action': _submit()});
       case 'act':
         final id = _target(a, needNode: true).node!.id;
         final act = ui.SemanticsAction.values
@@ -437,7 +465,7 @@ class BbAgent with WidgetsBindingObserver {
           'no node with id $id (ids change when the tree is rebuilt; run tree again)',
         );
       }
-      return (at: n.rect.center, node: n);
+      return (at: _tapPointOf(n), node: n);
     }
     final pt = RegExp(r'^@?(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$').firstMatch(s);
     if (pt != null && !needNode) {
@@ -489,7 +517,50 @@ class BbAgent with WidgetsBindingObserver {
       );
     }
     final n = hits[index ?? 0];
-    return (at: n.rect.center, node: n);
+    return (at: _tapPointOf(n), node: n);
+  }
+
+  /// The rect centre, or the `tapPoint` of the `BbPart` with this identifier
+  /// (for shapes whose centre is not on the shape).
+  Offset _tapPointOf(AgentNode n) {
+    if (n.identifier.isNotEmpty) {
+      Offset? found;
+      void walk(Element e) {
+        if (found != null) return;
+        if (e.widget.runtimeType.toString() == 'BbParts') {
+          final box = e.renderObject;
+          if (box is RenderBox && box.hasSize) {
+            for (final p in (e.widget as dynamic).parts as Iterable) {
+              final pt = (p as dynamic).tapPoint as Offset?;
+              if (pt != null && (p as dynamic).identifier == n.identifier) {
+                found = box.localToGlobal(pt);
+                return;
+              }
+            }
+          }
+        }
+        e.visitChildren(walk);
+      }
+
+      final root = WidgetsBinding.instance.rootElement;
+      if (root != null) walk(root);
+      if (found != null) return found!;
+    }
+    return n.rect.center;
+  }
+
+  /// What Enter does on a real keyboard with an IME: runs the text input
+  /// action the focused field declares.
+  String _submit() {
+    final ctx = FocusManager.instance.primaryFocus?.context;
+    final state = ctx?.findAncestorStateOfType<EditableTextState>();
+    if (state == null) throw _Fail('no focused text field');
+    final w = state.widget;
+    final action =
+        w.textInputAction ??
+        (w.maxLines == 1 ? TextInputAction.done : TextInputAction.newline);
+    state.performAction(action);
+    return '$action';
   }
 
   String _invokeIntent(String name) {
