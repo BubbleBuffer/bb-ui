@@ -1,3 +1,6 @@
+// Tooling code, not UI: the token-scale lint does not apply.
+// ignore_for_file: bb_lints/no_magic_numbers
+
 import 'dart:async';
 import 'dart:collection';
 import 'dart:typed_data';
@@ -19,7 +22,10 @@ Future<Uint8List> screenshot({Rect? rect, double scale = 1}) async {
   final bounds = rect == null
       ? view.paintBounds
       : Rect.fromLTWH(
-          rect.left * dpr, rect.top * dpr, rect.width * dpr, rect.height * dpr,
+          rect.left * dpr,
+          rect.top * dpr,
+          rect.width * dpr,
+          rect.height * dpr,
         ).intersect(view.paintBounds);
   final image = await layer.toImage(bounds, pixelRatio: scale);
   try {
@@ -59,11 +65,17 @@ class Recorder {
     _frames.clear();
     if (f.isEmpty) return {'frames': 0};
     double avg(Duration Function(FrameTiming) g) =>
-        f.map((e) => g(e).inMicroseconds).reduce((a, b) => a + b) / f.length / 1000;
+        f.map((e) => g(e).inMicroseconds).reduce((a, b) => a + b) /
+        f.length /
+        1000;
     return {
       'frames': f.length,
-      'avgBuildMs': double.parse(avg((e) => e.buildDuration).toStringAsFixed(2)),
-      'avgRasterMs': double.parse(avg((e) => e.rasterDuration).toStringAsFixed(2)),
+      'avgBuildMs': double.parse(
+        avg((e) => e.buildDuration).toStringAsFixed(2),
+      ),
+      'avgRasterMs': double.parse(
+        avg((e) => e.rasterDuration).toStringAsFixed(2),
+      ),
       'maxTotalMs': f
           .map((e) => e.totalSpan.inMicroseconds / 1000)
           .reduce((a, b) => a > b ? a : b)

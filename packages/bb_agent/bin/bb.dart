@@ -8,17 +8,17 @@ const _usage = '''
 bb [--info FILE] <command> [args]
 
   ping
-  tree [--json] [--full]            UI outline: [id] role "label" @x,y WxH flags intent {actions}
-  find <text> [--role R]            nodes whose label/value/hint/intent match
-  tap <id|label|x,y> [--double|--long|--secondary] [--index N] [--role R]
+  tree [--json] [--full] [--changed]  UI outline: [id] role #identifier "label" @x,y WxH flags intent {actions}
+  find <text|#identifier> [--role R]  nodes whose label/value/hint/intent match
+  tap <id|#identifier|label|x,y> [--double|--long|--secondary] [--index N] [--role R]
   drag <p> <p> [<p>...] [--ms N] [--secondary]      p = id or x,y (logical px)
   scroll <id|x,y> <dx> <dy>
   type <text> [--replace]           into the focused text field
   key <chord> [--down|--up]         ctrl+shift+s, enter, escape, f5 ...
   act <id> <semantics-action>       tap, longPress, increase, scrollDown ...
   intent <IntentTypeName>           run a bb_ui control's Intent via Actions
-  shot <file.png> [<id>] [--scale N]
-  wait [--idle] [--label T] [--role R] [--gone] [--timeout MS]
+  shot <file.png> [--node <id|#identifier|label>] [--scale N]
+  wait [--idle] [--label T] [--id IDENT] [--role R] [--gone] [--timeout MS]
   errors                            framework errors and prints since last call
   stats                             frame timings since last call
 
@@ -33,7 +33,8 @@ Future<void> main(List<String> argv) async {
     info = args[ii + 1];
     args.removeRange(ii, ii + 2);
   }
-  info ??= Platform.environment['BB_AGENT_INFO'] ?? Platform.environment['BB_AGENT'];
+  info ??=
+      Platform.environment['BB_AGENT_INFO'] ?? Platform.environment['BB_AGENT'];
   if (args.isEmpty || args.first == '-h' || args.first == '--help') {
     stdout.write(_usage);
     return;
@@ -57,13 +58,21 @@ Future<void> main(List<String> argv) async {
   final body = <String, Object?>{};
   Object? point(String s) {
     final m = RegExp(r'^@?(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$').firstMatch(s);
-    return m == null ? s : [double.parse(m.group(1)!), double.parse(m.group(2)!)];
+    return m == null
+        ? s
+        : [double.parse(m.group(1)!), double.parse(m.group(2)!)];
   }
 
   String? outFile;
   switch (cmd) {
     case 'tap':
-      body['kind'] = flag('--double') ? 'double' : flag('--long') ? 'long' : flag('--secondary') ? 'secondary' : 'tap';
+      body['kind'] = flag('--double')
+          ? 'double'
+          : flag('--long')
+          ? 'long'
+          : flag('--secondary')
+          ? 'secondary'
+          : 'tap';
       final i = opt('--index');
       if (i != null) body['index'] = int.parse(i);
       final r = opt('--role');
@@ -98,15 +107,19 @@ Future<void> main(List<String> argv) async {
     case 'tree':
       body['json'] = flag('--json');
       body['full'] = flag('--full');
+      body['changed'] = flag('--changed');
     case 'shot':
       final sc = opt('--scale');
       if (sc != null) body['scale'] = double.parse(sc);
+      final nd = opt('--node');
+      if (nd != null) body['target'] = nd;
       outFile = args[0];
-      if (args.length > 1) body['target'] = args[1];
     case 'wait':
       flag('--idle');
       final l = opt('--label');
       if (l != null) body['label'] = l;
+      final wid = opt('--id');
+      if (wid != null) body['label'] = '#$wid';
       final r = opt('--role');
       if (r != null) body['role'] = r;
       final t = opt('--timeout');
@@ -148,8 +161,10 @@ Future<void> main(List<String> argv) async {
       final m = j['matches'] as List;
       if (m.isEmpty) stdout.writeln('(no match)');
       for (final n in m) {
-        stdout.writeln('[${n['id']}] ${n['role']} "${n['label']}" @${(n['rect'] as List).join(',')}'
-            '${n['intent'] != null ? ' intent=${n['intent']}' : ''}');
+        stdout.writeln(
+          '[${n['id']}] ${n['role']} "${n['label']}" @${(n['rect'] as List).join(',')}'
+          '${n['intent'] != null ? ' intent=${n['intent']}' : ''}',
+        );
       }
     } else {
       stdout.writeln(jsonEncode(j));

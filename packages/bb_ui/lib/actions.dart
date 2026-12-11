@@ -70,14 +70,19 @@ ValueChanged<T>? valueHandler<T>(
 
 /// How a control tells tools what it does: a pass-through widget a control
 /// that takes an `intent` places around what it builds. It adds nothing to
-/// layout, painting or semantics; `bb_ui_testing`'s control inventory reads it.
+/// layout or painting; `bb_ui_testing`'s control inventory reads it. For
+/// semantics it sets the node's `identifier` (see below) and nothing else.
+///
+/// The identifier is [controlKey] when that is a `ValueKey<String>`, else the
+/// type name of [intent]; tools such as `bb_agent` use it as the stable id of
+/// the control.
 ///
 /// [intent] is the Intent a tap runs (null for a read-only control, which the
 /// inventory skips). A value control ([isValue]) passes the Intent built from
 /// the value it shows or would produce next. [control] and
 /// [controlKey] name the widget that placed the mark.
 class ControlMark extends InheritedWidget {
-  const ControlMark({
+  ControlMark({
     super.key,
     required this.intent,
     required this.control,
@@ -88,8 +93,18 @@ class ControlMark extends InheritedWidget {
     this.tooltip,
     this.semanticLabel,
     this.icon,
-    required super.child,
-  });
+    required Widget child,
+  }) : super(child: _identified(child, controlKey, intent));
+
+  // The Semantics identifier is the agent-facing id of the control: its
+  // `ValueKey<String>` when it has one, else the Intent's type name. It adds
+  // no node of its own; it merges into the control's semantics node.
+  static Widget _identified(Widget child, Key? key, Intent? intent) {
+    final id = key is ValueKey<String>
+        ? key.value
+        : intent?.runtimeType.toString();
+    return id == null ? child : Semantics(identifier: id, child: child);
+  }
 
   final Intent? intent;
   final Type control;

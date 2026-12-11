@@ -188,10 +188,17 @@ AgentNode? _build(
     physical.height / dpr,
   );
   final flags = _normalizeFlags(data.flagsCollection.toStrings());
-  final actions = <String>[
-    for (final a in ui.SemanticsAction.values)
-      if (data.hasAction(a)) a.name,
-  ]..removeWhere((a) => const {'didGainAccessibilityFocus', 'didLoseAccessibilityFocus', 'focus'}.contains(a));
+  final actions =
+      <String>[
+        for (final a in ui.SemanticsAction.values)
+          if (data.hasAction(a)) a.name,
+      ]..removeWhere(
+        (a) => const {
+          'didGainAccessibilityFocus',
+          'didLoseAccessibilityFocus',
+          'focus',
+        }.contains(a),
+      );
   final hidden = flags.contains('isHidden');
   final children = <AgentNode>[];
   n.visitChildren((c) {
@@ -298,15 +305,21 @@ String renderText(AgentNode root) {
   final b = StringBuffer();
   void w(AgentNode n, int d) {
     final pad = '  ' * d;
-    final parts = <String>['$pad[${n.id}] ${n.role}'];
+    final parts = <String>[
+      '$pad[${n.id}] ${n.role}${n.identifier.isEmpty ? '' : ' #${n.identifier}'}',
+    ];
     if (n.label.isNotEmpty) parts.add('"${n.label.replaceAll('\n', ' ')}"');
     if (n.value.isNotEmpty) parts.add('value="${n.value}"');
     if (n.hint.isNotEmpty) parts.add('hint="${n.hint}"');
     final r = n.rect;
-    parts.add('@${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}');
+    parts.add(
+      '@${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}',
+    );
     if (n.flags.isNotEmpty) parts.add(n.flags.join(','));
     if (n.intent != null) {
-      parts.add('intent=${n.intent}${n.markEnabled == false ? '(disabled)' : ''}');
+      parts.add(
+        'intent=${n.intent}${n.markEnabled == false ? '(disabled)' : ''}',
+      );
     }
     if (n.actions.isNotEmpty) parts.add('{${n.actions.join(',')}}');
     b.writeln(parts.join(' '));

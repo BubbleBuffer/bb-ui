@@ -58,7 +58,10 @@ class _ExampleAppState extends State<ExampleApp> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Samples: $count', style: ts(context.type.title, context.colors.textPrimary)),
+              Text(
+                'Samples: $count',
+                style: ts(context.type.title, context.colors.textPrimary),
+              ),
               const SizedBox(height: 12),
               const PrimaryButton(label: 'Add sample', intent: AddIntent()),
               const SizedBox(height: 12),
@@ -73,27 +76,39 @@ class _ExampleAppState extends State<ExampleApp> {
                 ),
               ),
               const SizedBox(height: 12),
-              // Canvas with its own pointer handling. Left: nothing tells the
-              // semantics tree about the dot. Right: a Semantics node does.
+              // A canvas with its own pointer handling. BbParts tells the
+              // semantics tree about the dots, so tools see and address them.
               SizedBox(
                 width: 400,
                 height: 200,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: ColoredBox(color: context.colors.bgSecondary),
+                child: BbParts(
+                  parts: [
+                    BbPart(
+                      identifier: 'dot-a',
+                      label: 'Handle A',
+                      value: '${dot.dx.round()},${dot.dy.round()}',
+                      rect: Rect.fromCenter(center: dot, width: 24, height: 24),
                     ),
-                    _Dot(
-                      pos: dot,
-                      label: null,
-                      onMove: (d) => setState(() => dot += d),
-                    ),
-                    _Dot(
-                      pos: dot2,
+                    BbPart(
+                      identifier: 'dot-b',
                       label: 'Handle B',
-                      onMove: (d) => setState(() => dot2 += d),
+                      value: '${dot2.dx.round()},${dot2.dy.round()}',
+                      rect: Rect.fromCenter(
+                        center: dot2,
+                        width: 24,
+                        height: 24,
+                      ),
                     ),
                   ],
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: ColoredBox(color: context.colors.bgSecondary),
+                      ),
+                      _Dot(pos: dot, onMove: (d) => setState(() => dot += d)),
+                      _Dot(pos: dot2, onMove: (d) => setState(() => dot2 += d)),
+                    ],
+                  ),
                 ),
               ),
               Text(
@@ -109,23 +124,25 @@ class _ExampleAppState extends State<ExampleApp> {
 }
 
 class _Dot extends StatelessWidget {
-  const _Dot({required this.pos, required this.label, required this.onMove});
+  const _Dot({required this.pos, required this.onMove});
   final Offset pos;
-  final String? label;
   final ValueChanged<Offset> onMove;
   @override
-  Widget build(BuildContext context) {
-    // Positions are relative to the 400x200 canvas, which sits at 24,~120.
-    final w = Listener(
+  Widget build(BuildContext context) => Positioned(
+    left: pos.dx - 12,
+    top: pos.dy - 12,
+    child: Listener(
       onPointerMove: (e) => onMove(e.delta),
-      child: const SizedBox(width: 24, height: 24, child: DecoratedBox(
-        decoration: BoxDecoration(color: Color(0xFFE5484D), shape: BoxShape.circle),
-      )),
-    );
-    return Positioned(
-      left: pos.dx - 12,
-      top: pos.dy - 12,
-      child: label == null ? w : Semantics(label: label, child: w),
-    );
-  }
+      child: const SizedBox(
+        width: 24,
+        height: 24,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Color(0xFFE5484D),
+            shape: BoxShape.circle,
+          ),
+        ),
+      ),
+    ),
+  );
 }

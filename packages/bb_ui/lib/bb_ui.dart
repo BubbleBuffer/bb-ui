@@ -20,6 +20,7 @@ export 'modal.dart';
 export 'number_field.dart';
 export 'pairing.dart';
 export 'palette.dart';
+export 'parts.dart';
 export 'picker_sheet.dart';
 export 'property_panel.dart';
 export 'reference_chip.dart';
