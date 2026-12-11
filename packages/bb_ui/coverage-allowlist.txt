@@ -1,5 +1,6 @@
 # Widgets without build hits in the bb_ui test LCOV baseline.
 AdaptiveLayout
+BbParts
 DetailPanel
 EmptyState
 FoldableStackCard

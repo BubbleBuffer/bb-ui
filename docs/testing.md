@@ -13,7 +13,7 @@ dev_dependencies:
   bb_ui_testing:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.14.0 # or a reviewed commit
+      ref: v0.15.0 # or a reviewed commit
       path: packages/bb_ui_testing
 ```
 
@@ -143,6 +143,33 @@ and fails the test; delete it when the finding goes away.
 
 The helper writes `<view>.json` and `<view>.md` to `build/control-inventory`
 (set `reportDirectory`, or pass null to skip the files) before it fails.
+
+## Operating a running app
+
+`bb_agent` lets an agent read, screenshot and operate a running debug or
+profile build of an app, through the semantics tree. It is separate from the
+tests above; use it to look at the real app.
+
+Enable: call `await BbAgent.start()` first in `main()`, then run the app with
+`BB_AGENT=<info file path>` in the environment or as a dart-define. Without
+that the call does nothing, and it never runs in release mode. Then drive it
+with the CLI, `dart packages/bb_agent/bin/bb.dart --info <file> <command>`:
+`tree`, `tree --changed`, `find`, `tap`, `drag`, `scroll`, `type`, `key`,
+`act`, `intent`, `shot <file> [--node T]`, `wait`, `errors`, `stats`. The
+package README has the full list and the security model.
+
+Ids. The stable id of a control is its Semantics `identifier`. Every bb_ui
+control that takes an `intent` sets it: the control's `ValueKey<String>` when
+it has one, else the Intent's type name. `tap`, `find`, `wait --id` and
+`shot --node` take `#identifier`, a node id, or label text; the label is only
+a fallback, and a label that matches several nodes is refused with the
+candidates listed.
+
+Custom-painted widgets. A canvas that paints and hit-tests its own content
+is invisible to the tree. Wrap it in `BbParts(parts: [BbPart(identifier:,
+label:, rect:, value:)], child: ...)` to publish named parts in the widget's
+own coordinates. This is optional; a canvas without it stays operable by
+screenshot and coordinates.
 
 ## Test journeys
 

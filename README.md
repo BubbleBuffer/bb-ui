@@ -1,7 +1,7 @@
 # bb-ui
 
 Shared BubbleBuffer Flutter primitives and design tokens, without Material or
-an agent backend. `bb_ui` is version **0.14.0** (`bb_tokens` is **0.10.1**, `bb_lints`
+an agent backend. `bb_ui` is version **0.15.0** (`bb_tokens` is **0.10.1**, `bb_lints`
 **0.10.1**); moving from 0.7 is in
 the [0.8 migration guide](docs/migration-0.8.md), and moving to the intents of
 0.12 in the [0.12 migration guide](docs/migration-0.12.md). The 0.13 and 0.14
@@ -33,7 +33,7 @@ dependencies:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.14.0
+      ref: v0.15.0
       path: packages/bb_ui
 ```
 
@@ -58,7 +58,7 @@ plugins:
   bb_lints:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.14.0
+      ref: v0.15.0
       path: packages/bb_lints
 ```
 

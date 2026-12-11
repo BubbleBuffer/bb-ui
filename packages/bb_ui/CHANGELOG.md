@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.15.0
+
+Nothing breaking, and no behaviour changes for an app that uses none of the
+new API. Controls now carry a stable id in the semantics tree for tools.
+
+- Every control that takes an `intent` sets the Semantics `identifier` of its
+  node: its `ValueKey<String>` when it has one, else the Intent's type name.
+  It adds no node and changes no layout or painting. `ControlMark` is no
+  longer a `const` constructor.
+- `BbParts` and `BbPart` (optional): a custom-painted widget lists named parts
+  (identifier, label, rect, value) and they appear in the semantics tree.
+- New package `bb_agent` 0.1.0 (debug bridge and CLI for operating a running
+  app); see `docs/testing.md`, "Operating a running app".
+
 ## 0.14.0
 
 Nothing breaking. An app that uses none of the new APIs behaves as before,
