@@ -305,17 +305,23 @@ class DialogButton extends StatelessWidget {
   }
 }
 
-/// Pushes a full-screen page (mobile).
+/// Pushes a full-screen page (mobile) with interactive swipe-back.
 Future<T?> pushScreen<T>(
   BuildContext context,
   WidgetBuilder builder, {
   String? name,
+  bool fromLeft = false,
+  bool bidirectional = false,
+  bool swipeBack = true,
 }) => Navigator.of(context).push<T>(
   pageRoute<T>(
     builder,
     motion: Motion.of(context),
     slide: true,
     settings: RouteSettings(name: name),
+    fromLeft: fromLeft,
+    bidirectional: bidirectional,
+    swipeBack: swipeBack,
   ),
 );
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.15.2
+
+Nothing breaking; additive.
+
+- `MobileNavigationGesture`: arena-safe horizontal drag recognizer that yields
+  to inner horizontal scrollers, drag handlers, mostly-vertical drags,
+  covered routes, and active text selection / selection handles.
+- `pageRoute` and `pushScreen`: slide routes on touch density now support
+  interactive swipe-back by default (`swipeBack: true`), with optional
+  `fromLeft` and `bidirectional` directions while keeping settled routes
+  `opaque: true`.
+
 ## 0.15.1
 
 Nothing breaking; additive.
