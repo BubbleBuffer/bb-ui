@@ -16,6 +16,7 @@ export 'lines.dart';
 export 'lucide.dart';
 export 'marked_list.dart';
 export 'menu.dart';
+export 'mobile_navigation_gesture.dart';
 export 'modal.dart';
 export 'number_field.dart';
 export 'pairing.dart';
