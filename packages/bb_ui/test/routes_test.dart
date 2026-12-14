@@ -37,9 +37,24 @@ void main() {
     // Settled opaque route keeps underlying route offstage.
     expect(find.text('home'), findsNothing);
 
-    await t.drag(find.text('pushed'), const Offset(260, 0));
+    await t.drag(find.text('pushed'), const Offset(400, 0));
     await t.pumpAndSettle();
     expect(find.text('pushed'), findsNothing);
+    expect(find.text('home'), findsOneWidget);
+  });
+
+  testWidgets('fast fling pops even over a short distance', (t) async {
+    final nav = GlobalKey<NavigatorState>();
+    await t.pumpWidget(harness(navKey: nav));
+    pushScreen<void>(
+      nav.currentContext!,
+      (_) => const SizedBox.expand(child: Text('flung')),
+    );
+    await t.pumpAndSettle();
+
+    await t.fling(find.text('flung'), const Offset(120, 0), 900);
+    await t.pumpAndSettle();
+    expect(find.text('flung'), findsNothing);
     expect(find.text('home'), findsOneWidget);
   });
 
@@ -63,7 +78,7 @@ void main() {
     await t.pumpWidget(harness(navKey: nav));
     await t.pumpAndSettle();
 
-    await t.drag(find.text('home'), const Offset(300, 0));
+    await t.drag(find.text('home'), const Offset(400, 0));
     await t.pumpAndSettle();
     expect(find.text('home'), findsOneWidget);
     expect(nav.currentState!.canPop(), isFalse);
@@ -81,11 +96,11 @@ void main() {
     );
     await t.pumpAndSettle();
 
-    await t.drag(find.text('left-drawer'), const Offset(260, 0));
+    await t.drag(find.text('left-drawer'), const Offset(400, 0));
     await t.pumpAndSettle();
     expect(find.text('left-drawer'), findsOneWidget);
 
-    await t.drag(find.text('left-drawer'), const Offset(-260, 0));
+    await t.drag(find.text('left-drawer'), const Offset(-400, 0));
     await t.pumpAndSettle();
     expect(find.text('left-drawer'), findsNothing);
     expect(find.text('home'), findsOneWidget);
@@ -102,7 +117,7 @@ void main() {
       bidirectional: true,
     );
     await t.pumpAndSettle();
-    await t.drag(find.text('bi-left'), const Offset(260, 0));
+    await t.drag(find.text('bi-left'), const Offset(400, 0));
     await t.pumpAndSettle();
     expect(find.text('bi-left'), findsNothing);
 
@@ -113,7 +128,7 @@ void main() {
       bidirectional: true,
     );
     await t.pumpAndSettle();
-    await t.drag(find.text('bi-right'), const Offset(-260, 0));
+    await t.drag(find.text('bi-right'), const Offset(-400, 0));
     await t.pumpAndSettle();
     expect(find.text('bi-right'), findsNothing);
     expect(find.text('home'), findsOneWidget);
@@ -129,7 +144,7 @@ void main() {
     );
     await t.pumpAndSettle();
 
-    await t.drag(find.text('locked'), const Offset(300, 0));
+    await t.drag(find.text('locked'), const Offset(400, 0));
     await t.pumpAndSettle();
     expect(find.text('locked'), findsOneWidget);
   });
@@ -143,7 +158,7 @@ void main() {
     );
     await t.pumpAndSettle();
 
-    await t.drag(find.text('desktop-pushed'), const Offset(300, 0));
+    await t.drag(find.text('desktop-pushed'), const Offset(400, 0));
     await t.pumpAndSettle();
     expect(find.text('desktop-pushed'), findsOneWidget);
   });
@@ -163,15 +178,18 @@ void main() {
         child: const SizedBox(
           width: 1800,
           height: 200,
-          child: Text('scrollable-page'),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text('scrollable-page'),
+          ),
         ),
       ),
     );
     await t.pumpAndSettle();
 
-    await t.drag(find.text('scrollable-page'), const Offset(-220, 0));
+    await t.drag(find.byType(SingleChildScrollView), const Offset(-220, 0));
     await t.pumpAndSettle();
-    expect(find.text('scrollable-page'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
     expect(scroll.offset, greaterThan(0));
   });
 }
