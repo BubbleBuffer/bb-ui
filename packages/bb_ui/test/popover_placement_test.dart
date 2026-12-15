@@ -43,6 +43,7 @@ Future<void> _open(
                       child: Builder(
                         builder: (context) => GestureDetector(
                           key: _anchor,
+                          behavior: HitTestBehavior.opaque,
                           onTap: () => showPopover<void>(
                             context,
                             globalRectOf(context),
