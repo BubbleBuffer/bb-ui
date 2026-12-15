@@ -32,7 +32,7 @@ export function PlainInput(props: PlainInputProps): JSX.Element {
   let input: HTMLInputElement | undefined;
   const focusFirst = whenAttached(() => props.autofocus && input?.focus({ preventScroll: true }));
   return (
-    <div class="bb-plain">
+    <div class="bb-plain" data-lead={props.leading ? '' : undefined} style={{ '--bb-lead-size': `var(--bb-icon-${props.leadingSize ?? 'sm'})` }}>
       <Show when={props.leading}>
         {(icon) => (
           <span class="bb-plain-lead">
@@ -70,7 +70,10 @@ export function PlainInput(props: PlainInputProps): JSX.Element {
           onCopy={(e) => props.obscured && e.preventDefault()}
           onCut={(e) => props.obscured && e.preventDefault()}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') props.onSubmitted?.(e.currentTarget.value);
+            if (e.key === 'Enter') {
+              props.onSubmitted?.(e.currentTarget.value);
+              e.currentTarget.blur();
+            }
           }}
         />
       </div>

@@ -154,8 +154,9 @@ async function step(page, s) {
       return 'release';
     case 'type': {
       const [key, text] = arg;
-      const c = await target(key);
-      await page.mouse.click(c.x, c.y);
+      await target(key);
+      // The Flutter recorder enters text without a pointer: focus the field, leave the mouse where it is.
+      await page.evaluate((k) => document.getElementById(k)?.focus(), key);
       await page.keyboard.press('Control+A');
       if (text === '') await page.keyboard.press('Backspace');
       else await page.keyboard.insertText(text);
