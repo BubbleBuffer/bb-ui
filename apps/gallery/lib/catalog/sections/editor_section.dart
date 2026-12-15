@@ -1,0 +1,185 @@
+import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../gallery_actions.dart';
+import '../catalog_model.dart';
+import '../catalog_tokens.dart';
+
+List<Widget> _tools(String tool, Intent Function(String) put) => [
+  for (final (id, icon, label) in const [
+    ('pointer', Ico.pointer, 'Select'),
+    ('hand', Ico.hand, 'Pan'),
+    ('pen', Ico.penTool, 'Pen'),
+  ])
+    ToolButton(
+      icon: icon,
+      tooltip: label,
+      shortcut: label.substring(0, 1),
+      selected: tool == id,
+      intent: put(id),
+    ),
+  const ToolRailSeparator(),
+  const ToolButton(
+    icon: Ico.trash,
+    tooltip: 'Delete',
+    intent: UnavailableIntent(),
+  ),
+];
+
+final editorSection = CatalogSection('editor', 'Editor controls', [
+  CatalogEntry(
+    'ToolRail',
+    (context, _) => Examples([
+      Example(
+        'Vertical',
+        Live<String>(
+          initial: 'pointer',
+          builder: (context, tool, put) =>
+              ToolRail(semanticLabel: 'Tools', children: _tools(tool, put)),
+        ),
+      ),
+      Example(
+        'Horizontal',
+        Live<String>(
+          initial: 'hand',
+          builder: (context, tool, put) => ToolRail(
+            direction: Axis.horizontal,
+            semanticLabel: 'Tools',
+            children: _tools(tool, put),
+          ),
+        ),
+      ),
+    ]),
+    also: const ['ToolButton', 'ToolRailSeparator'],
+  ),
+  CatalogEntry(
+    'NumberField',
+    (context, _) => Examples([
+      Example(
+        'Scrub',
+        Live<double>(
+          initial: Sample.number,
+          builder: (context, value, put) => SizedBox(
+            width: Sample.numberWidth,
+            child: NumberField(
+              value: value,
+              label: 'X',
+              min: Sample.numberMin,
+              max: Sample.numberMax,
+              onChanged: (v) => Actions.maybeInvoke(context, put(v)),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Unit',
+        Live<double>(
+          initial: Sample.hundred,
+          builder: (context, value, put) => SizedBox(
+            width: Sample.numberWidth,
+            child: NumberField(
+              value: value,
+              unit: '%',
+              label: 'W',
+              onChanged: (v) => Actions.maybeInvoke(context, put(v)),
+            ),
+          ),
+        ),
+      ),
+      const Example(
+        'Disabled',
+        SizedBox(
+          width: Sample.numberWidth,
+          child: NumberField(value: Sample.number, label: 'Y', enabled: false),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'BbSlider',
+    (context, _) => Examples([
+      Example(
+        'Continuous',
+        Live<double>(
+          initial: Sample.slider,
+          builder: (context, value, put) => SizedBox(
+            width: Sample.sliderWidth,
+            child: BbSlider(value: value, semanticLabel: 'Amount', intent: put),
+          ),
+        ),
+      ),
+      Example(
+        'Steps',
+        Live<double>(
+          initial: Sample.sliderStep,
+          builder: (context, value, put) => SizedBox(
+            width: Sample.sliderWidth,
+            child: BbSlider(
+              value: value,
+              divisions: Sample.sliderSteps,
+              semanticLabel: 'Amount',
+              intent: put,
+            ),
+          ),
+        ),
+      ),
+      const Example(
+        'Disabled',
+        SizedBox(
+          width: Sample.sliderWidth,
+          child: BbSlider(value: Sample.slider, semanticLabel: 'Amount'),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry('ColorPickerPanel', (context, _) {
+    final c = context.colors;
+    final swatches = [c.accent, c.okBg, c.infoBg, c.attnBg, c.dangerBg];
+    return Examples([
+      Example(
+        'Panel',
+        Live<Color?>(
+          initial: c.accent,
+          builder: (context, value, put) => ColorPickerPanel(
+            color: value,
+            swatches: swatches,
+            onChanged: (colour) => Actions.maybeInvoke(context, put(colour)),
+          ),
+        ),
+      ),
+      Example(
+        'No alpha',
+        Live<Color?>(
+          initial: c.okBg,
+          builder: (context, value, put) => ColorPickerPanel(
+            color: value,
+            showAlpha: false,
+            allowNone: false,
+            onChanged: (colour) => Actions.maybeInvoke(context, put(colour)),
+          ),
+        ),
+      ),
+      Example(
+        'Popover',
+        Live<Color?>(
+          initial: c.accent,
+          builder: (context, value, put) => anchored(
+            (anchor) => SecondaryButton(
+              label: 'Colour',
+              icon: Ico.palette,
+              intent: RunIntent(
+                (ctx) => showColorPicker(
+                  anchor,
+                  anchor: anchorRect(anchor),
+                  color: value,
+                  swatches: swatches,
+                  onChanged: (colour) => Actions.maybeInvoke(ctx, put(colour)),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ]);
+  }, also: const ['showColorPicker']),
+]);

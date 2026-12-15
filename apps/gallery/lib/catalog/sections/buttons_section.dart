@@ -1,0 +1,173 @@
+import 'package:bb_ui/bb_ui.dart';
+
+import '../../gallery_actions.dart';
+import '../catalog_model.dart';
+
+const _unavailable = UnavailableIntent();
+
+final buttonsSection = CatalogSection('buttons', 'Buttons', [
+  CatalogEntry(
+    'PrimaryButton',
+    (context, _) => Examples([
+      Example('Default', PrimaryButton(label: 'Save', intent: pressed)),
+      Example(
+        'With icon',
+        PrimaryButton(label: 'Add', icon: Ico.plus, intent: pressed),
+      ),
+      const Example(
+        'Disabled',
+        PrimaryButton(label: 'Save', intent: _unavailable),
+      ),
+      for (final size in ControlSize.values)
+        Example(
+          'size ${size.name}',
+          PrimaryButton(label: 'Save', size: size, intent: pressed),
+        ),
+      Example(
+        'Expand',
+        Stage(
+          width: Widths.popover,
+          child: PrimaryButton(
+            label: 'Continue',
+            expand: true,
+            intent: pressed,
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'SecondaryButton',
+    (context, _) => Examples([
+      Example('Default', SecondaryButton(label: 'Cancel', intent: pressed)),
+      Example(
+        'With icon',
+        SecondaryButton(label: 'Copy', icon: Ico.copy, intent: pressed),
+      ),
+      Example(
+        'Danger',
+        SecondaryButton(label: 'Delete', danger: true, intent: pressed),
+      ),
+      const Example(
+        'Disabled',
+        SecondaryButton(label: 'Cancel', intent: _unavailable),
+      ),
+      for (final size in ControlSize.values)
+        Example(
+          'size ${size.name}',
+          SecondaryButton(label: 'Cancel', size: size, intent: pressed),
+        ),
+    ]),
+  ),
+  CatalogEntry(
+    'OutlineButton',
+    (context, _) => Examples([
+      Example('Default', OutlineButton(label: 'Manage', intent: pressed)),
+      Example(
+        'With icon',
+        OutlineButton(
+          label: 'Export',
+          icon: Icon20(Ico.download, color: context.colors.textPrimary),
+          intent: pressed,
+        ),
+      ),
+      Example(
+        'Danger',
+        OutlineButton(label: 'Remove', danger: true, intent: pressed),
+      ),
+      const Example(
+        'Disabled',
+        OutlineButton(label: 'Manage', intent: _unavailable),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'TextBtn',
+    (context, _) => Examples([
+      Example('Default', TextBtn('Share', intent: pressed)),
+      Example('With icon', TextBtn('Link', icon: Ico.link, intent: pressed)),
+      Example(
+        'Colour',
+        TextBtn(
+          'Delete',
+          color: KitInks.of(context.colors).danger,
+          intent: pressed,
+        ),
+      ),
+      Example('Disabled', TextBtn('Share', intent: _unavailable)),
+      for (final size in ControlSize.values)
+        Example(
+          'size ${size.name}',
+          TextBtn('Share', size: size, intent: pressed),
+        ),
+    ]),
+  ),
+  CatalogEntry(
+    'IconBtn',
+    (context, _) => Examples([
+      Example(
+        'Default',
+        IconBtn(Ico.settings, semanticLabel: 'Settings', intent: pressed),
+      ),
+      Example(
+        'Selected',
+        IconBtn(
+          Ico.star,
+          selected: true,
+          semanticLabel: 'Starred',
+          intent: pressed,
+        ),
+      ),
+      const Example(
+        'Disabled',
+        IconBtn(Ico.trash, semanticLabel: 'Delete', intent: _unavailable),
+      ),
+      Example(
+        'Tooltip',
+        IconBtn(
+          Ico.copy,
+          semanticLabel: 'Copy',
+          tooltip: 'Copy',
+          intent: pressed,
+        ),
+      ),
+      for (final size in ControlSize.values)
+        Example(
+          'size ${size.name}',
+          IconBtn(Ico.plus, size: size, semanticLabel: 'Add', intent: pressed),
+        ),
+      for (final glyph in IconSize.values)
+        Example(
+          'glyph ${glyph.name}',
+          IconBtn(
+            Ico.plus,
+            glyph: glyph,
+            size: ControlSize.xxl,
+            semanticLabel: 'Add',
+            intent: pressed,
+          ),
+        ),
+    ]),
+  ),
+  CatalogEntry(
+    'CopyButton',
+    (context, _) => Examples([
+      const Example('Default', CopyButton('bb_ui')),
+      const Example('size lg', CopyButton('bb_ui', size: ControlSize.lg)),
+    ]),
+  ),
+  CatalogEntry(
+    'FooterAction',
+    (context, _) => Examples([
+      Example('Default', FooterAction(label: 'Open', intent: pressed)),
+      Example(
+        'Main',
+        FooterAction(label: 'Continue', main: true, intent: pressed),
+      ),
+      const Example(
+        'Disabled',
+        FooterAction(label: 'Open', intent: _unavailable),
+      ),
+    ]),
+  ),
+]);

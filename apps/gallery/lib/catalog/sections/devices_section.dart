@@ -1,0 +1,353 @@
+import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../gallery_actions.dart';
+import '../catalog_model.dart';
+import '../catalog_tokens.dart';
+
+const _displays = [
+  DisplayInfo(
+    id: '1',
+    label: 'Display 1 · main',
+    width: Sample.screenWidth,
+    height: Sample.screenHeight,
+    detail: 'Main',
+  ),
+  DisplayInfo(
+    id: '2',
+    label: 'Display 2',
+    width: Sample.screen2Width,
+    height: Sample.screen2Height,
+    x: Sample.screenWidth,
+  ),
+];
+
+final devicesSection = CatalogSection('devices', 'Devices and session', [
+  CatalogEntry(
+    'DeviceRow',
+    (context, _) => Examples([
+      Example(
+        'Online, selectable',
+        Live<bool>(
+          initial: true,
+          builder: (context, selected, put) => SizedBox(
+            width: Widths.sheet,
+            child: DeviceRow(
+              icon: Ico.monitor,
+              title: 'Studio PC',
+              status: const StatusPill('Online', kind: StatusKind.online),
+              id: 'H4PD-R8TN-B7QK',
+              meta: const ['Last mode Game'],
+              selected: selected,
+              intent: put(!selected),
+              trailing: PrimaryButton(
+                label: 'Connect',
+                size: ControlSize.lg,
+                intent: pressed,
+              ),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Hosting',
+        SizedBox(
+          width: Widths.sheet,
+          child: DeviceRow(
+            icon: Ico.server,
+            title: 'DESKTOP',
+            status: const StatusPill('Hosting', kind: StatusKind.active),
+            meta: const ['Phone connected'],
+            trailing: TextBtn('Manage', icon: Ico.settings, intent: pressed),
+          ),
+        ),
+      ),
+      const Example(
+        'Offline, unavailable',
+        SizedBox(
+          width: Widths.sheet,
+          child: DeviceRow(
+            icon: Ico.laptop,
+            title: 'Office tower',
+            status: StatusPill('Offline'),
+            meta: ['Last seen 2 Oct'],
+            trailing: SecondaryButton(
+              label: 'Connect',
+              size: ControlSize.lg,
+              intent: UnavailableIntent(),
+            ),
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'DetailPanel',
+    (context, _) => Examples([
+      Example(
+        'With rows and actions',
+        SizedBox(
+          width: Widths.picker,
+          child: DetailPanel(
+            eyebrow: 'Selected',
+            title: 'Studio PC',
+            id: 'H4PD-R8TN-B7QK',
+            rows: const [
+              KeyValueRow('Relay', 'play.example.net', mono: true),
+              KeyValueRow('Allowed', 'View and input'),
+            ],
+            actions: [
+              SecondaryButton(label: 'Forget', danger: true, intent: pressed),
+            ],
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'KeyValueRow',
+    (context, _) => const Examples([
+      Example(
+        'Plain',
+        SizedBox(width: Widths.picker, child: KeyValueRow('Mode', 'Game')),
+      ),
+      Example(
+        'Mono',
+        SizedBox(
+          width: Widths.picker,
+          child: KeyValueRow('Relay', 'play.example.net', mono: true),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'CodeField',
+    (context, _) => Examples([
+      Example(
+        'Typing',
+        Typed(
+          builder: (context, controller, _) => SizedBox(
+            width: Widths.dialog,
+            child: CodeField(
+              controller: controller,
+              groups: Sample.codeGroups,
+              placeholder: 'XXXX-XXXX',
+              semanticLabel: 'One-time code',
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Filled',
+        Typed(
+          initial: Sample.oneTimeCode,
+          builder: (context, controller, _) => SizedBox(
+            width: Widths.dialog,
+            child: CodeField(
+              controller: controller,
+              groups: Sample.codeGroups,
+              semanticLabel: 'One-time code',
+            ),
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'CodeDisplay',
+    (context, _) => Examples([
+      const Example(
+        'Medium',
+        CodeDisplay(Sample.oneTimeCode, groups: Sample.codeGroups),
+      ),
+      const Example(
+        'Large',
+        CodeDisplay(
+          Sample.oneTimeCode,
+          groups: Sample.codeGroups,
+          size: CodeDisplaySize.large,
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'OneTimeCode',
+    (context, _) => const Examples([
+      Example(
+        'Caption and copy',
+        OneTimeCode(
+          Sample.oneTimeCode,
+          groups: Sample.codeGroups,
+          label: 'Code',
+          caption: 'Valid for 5 minutes',
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'ComparisonNumber',
+    (context, _) => const Examples([
+      Example(
+        'Comparison',
+        ComparisonNumber(
+          Sample.comparison,
+          label: 'Compare',
+          caption: 'It must match on the other device.',
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'QrFrame',
+    (context, _) => Examples([
+      Example(
+        'Quiet zone',
+        QrFrame(
+          size: Sample.qrFrame,
+          caption: 'Scan with the phone camera',
+          child: FittedBox(
+            child: Icon20(
+              Ico.qrCode,
+              size: IconSize.xxl,
+              stroke: Stroke.hair,
+              color: QrFrame.ink,
+            ),
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'DisplayPicker',
+    (context, _) => Examples([
+      Example(
+        'Map and list',
+        Live<String>(
+          initial: '1',
+          builder: (context, selected, put) => DisplayPicker(
+            displays: _displays,
+            selectedId: selected,
+            subtitle: '2 on Studio PC',
+            intent: (display) => put(display.id),
+          ),
+        ),
+      ),
+    ]),
+    also: const ['DisplayInfo'],
+  ),
+  CatalogEntry(
+    'EdgeTab',
+    (context, _) => Examples([
+      Example(
+        'Resting',
+        EdgeTab(
+          label: 'Studio PC',
+          value: '12 ms',
+          mark: context.colors.accent,
+          intent: pressed,
+        ),
+      ),
+      Example(
+        'Opened',
+        EdgeTab(
+          label: 'Studio PC',
+          value: '12 ms',
+          mark: context.colors.accent,
+          opened: true,
+          intent: pressed,
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'EdgeStrip',
+    (context, _) => Examples([
+      Example(
+        'Groups',
+        Live<bool>(
+          initial: false,
+          builder: (context, stats, put) => EdgeStrip(
+            groups: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const EdgeStripButton(
+                    icon: Ico.pointer,
+                    label: 'Captured',
+                    signal: true,
+                    intent: UnavailableIntent(),
+                  ),
+                  const Gap(Space.xs),
+                  const KeyChord(['Ctrl', 'Alt', 'Z']),
+                ],
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  EdgeStripButton(
+                    icon: Ico.monitor,
+                    label: 'Display',
+                    menu: true,
+                    intent: pressed,
+                  ),
+                  EdgeStripButton(
+                    icon: Ico.activity,
+                    label: 'Stats',
+                    selected: stats,
+                    intent: put(!stats),
+                  ),
+                  const EdgeStripButton(
+                    icon: Ico.settings,
+                    semanticLabel: 'Settings',
+                    intent: UnavailableIntent(),
+                  ),
+                ],
+              ),
+              EdgeStripButton(
+                icon: Ico.logOut,
+                label: 'Leave',
+                intent: pressed,
+              ),
+            ],
+            pinLast: true,
+          ),
+        ),
+      ),
+    ]),
+    also: const ['EdgeStripButton'],
+  ),
+  CatalogEntry(
+    'MetricsPanel',
+    (context, _) => const Examples([
+      Example(
+        'With a trend',
+        MetricsPanel(
+          title: 'Stream',
+          hint: 'Ctrl+Alt+S',
+          trend: Sample.sparkline,
+          trendCaption: 'frame time',
+          trendValue: '16.7 ms',
+          metrics: [
+            Metric('round trip', '12 ms'),
+            Metric('decode', '2.1 ms'),
+            Metric('frames', '143.8 fps'),
+          ],
+        ),
+      ),
+      Example(
+        'Metrics only',
+        MetricsPanel(title: 'Link', metrics: [Metric('packet loss', '0.0%')]),
+      ),
+    ]),
+    also: const ['Metric'],
+  ),
+  CatalogEntry(
+    'Sparkline',
+    (context, _) => const Examples([
+      Example(
+        'Trend',
+        SizedBox(width: Widths.popover, child: Sparkline(Sample.sparkline)),
+      ),
+    ]),
+  ),
+]);

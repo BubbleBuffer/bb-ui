@@ -1,0 +1,211 @@
+import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/widgets.dart';
+
+import '../catalog_model.dart';
+import '../catalog_tokens.dart';
+
+String _kindLabel(NoticeKind kind) => switch (kind) {
+  NoticeKind.info => 'Information',
+  NoticeKind.success => 'Done',
+  NoticeKind.attention => 'Check this',
+  NoticeKind.danger => 'Failed',
+};
+
+final statusSection = CatalogSection('status', 'Status and feedback', [
+  CatalogEntry(
+    'NoticeBanner',
+    (context, _) => Examples([
+      for (final kind in NoticeKind.values)
+        Example(
+          kind.name,
+          SizedBox(
+            width: Widths.notice,
+            child: NoticeBanner(
+              kind: kind,
+              title: _kindLabel(kind),
+              message: 'What happened and what is still true.',
+            ),
+          ),
+        ),
+      Example(
+        'With actions',
+        SizedBox(
+          width: Widths.notice,
+          child: NoticeBanner(
+            kind: NoticeKind.attention,
+            title: 'Offline',
+            message: 'Changes are kept on this device.',
+            actions: [
+              TextBtn('Retry', intent: pressed),
+              TextBtn('Details', intent: pressed),
+            ],
+          ),
+        ),
+      ),
+      Example(
+        'Message only',
+        const SizedBox(
+          width: Widths.notice,
+          child: NoticeBanner(message: 'Saved to this device.'),
+        ),
+      ),
+      Example(
+        'Dismissible',
+        Live<int>(
+          initial: 0,
+          builder: (context, round, put) => KeyedSubtree(
+            key: ValueKey(round),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Space.sm,
+              children: [
+                const SizedBox(
+                  width: Widths.notice,
+                  child: DismissScope(
+                    child: NoticeBanner(
+                      kind: NoticeKind.success,
+                      message: 'Copied to the clipboard.',
+                      intent: DismissIntent(),
+                    ),
+                  ),
+                ),
+                TextBtn(
+                  'Show again',
+                  intent: RunIntent(
+                    (ctx) => Actions.maybeInvoke(ctx, put(round + 1)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ]),
+    also: const ['DismissScope'],
+  ),
+  CatalogEntry(
+    'EmptyState',
+    (context, _) => Examples([
+      Example(
+        'Message and action',
+        SizedBox(
+          width: Widths.notice,
+          child: EmptyState(
+            icon: Ico.inbox,
+            title: 'Nothing here yet',
+            message: 'Add a first note to start.',
+            action: PrimaryButton(label: 'New note', intent: pressed),
+          ),
+        ),
+      ),
+      const Example(
+        'Title only',
+        SizedBox(
+          width: Widths.notice,
+          child: EmptyState(icon: Ico.search, title: 'No results'),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'ToastCard',
+    (context, _) => Examples([
+      Example(
+        'Toast',
+        opener<String>('Toast', (ctx) async {
+          showToast(
+            ctx,
+            builder: (c, progress) => ToastCard(
+              title: 'Saved',
+              message: 'Closes after a few seconds.',
+              icon: Ico.circleCheck,
+              progress: progress,
+              width: Widths.notice,
+            ),
+          );
+          return 'Toast shown';
+        }),
+      ),
+      const Example(
+        'Static, with progress',
+        ToastCard(
+          title: 'Saved',
+          message: 'Closes after a few seconds.',
+          icon: Ico.circleCheck,
+          progress: Sample.toastProgress,
+          width: Widths.notice,
+        ),
+      ),
+      const Example(
+        'With content',
+        ToastCard(
+          title: 'Shortcut',
+          content: KeyChord(['Ctrl', 'K']),
+          width: Widths.notice,
+        ),
+      ),
+    ]),
+    also: const ['showToast'],
+  ),
+  CatalogEntry(
+    'StatusPill',
+    (context, _) => Examples([
+      for (final kind in StatusKind.values)
+        Example(kind.name, StatusPill(_pillLabel(kind), kind: kind)),
+      const Example(
+        'With icon',
+        StatusPill('Hosting', kind: StatusKind.active, icon: Ico.server),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'ProgressBar',
+    (context, _) => Examples([
+      const Example(
+        'Value',
+        SizedBox(
+          width: Widths.panel,
+          child: ProgressBar(value: Sample.progress, semanticLabel: 'Upload'),
+        ),
+      ),
+      const Example(
+        'Done',
+        SizedBox(
+          width: Widths.panel,
+          child: ProgressBar(value: 1, semanticLabel: 'Upload'),
+        ),
+      ),
+      const Example(
+        'Unknown',
+        SizedBox(width: Widths.panel, child: ProgressBar()),
+      ),
+      Example(
+        'Colour',
+        SizedBox(
+          width: Widths.panel,
+          child: ProgressBar(
+            value: Sample.progress,
+            color: KitInks.of(context.colors).danger,
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'Spinner',
+    (context, _) => Examples([
+      for (final size in IconSize.values)
+        Example('size ${size.name}', Spinner(size: size)),
+    ]),
+  ),
+]);
+
+String _pillLabel(StatusKind kind) => switch (kind) {
+  StatusKind.online => 'Online',
+  StatusKind.offline => 'Offline',
+  StatusKind.active => 'Hosting',
+  StatusKind.attention => '1 request',
+  StatusKind.danger => 'Failed',
+  StatusKind.neutral => 'Idle',
+};

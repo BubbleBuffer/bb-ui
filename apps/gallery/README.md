@@ -1,10 +1,27 @@
-# UI primitives gallery
+# Component catalog
 
-A small, standalone Flutter app for `bb_ui`: buttons (including a disabled
-example), a live text field, checkbox selection, reference chips, a foldable
-stack and semantic colour swatches. It has no agent, host process or network
-dependency. Switch between light and dark at the top; the layout reflows at
-compact widths and scrolls in short windows.
+A standalone Flutter app for `bb_ui`: one page with every public component,
+live. The sidebar lists the sections (buttons, fields, menus, dialogs,
+search, session, editor, canvas, icons, colours, type and more); picking one
+scrolls to it, and the search field filters components and icons by name. Each
+entry shows its variants and states, and the examples work: menus, dialogs,
+sheets, toasts and the command palette open, and values change.
+
+The top bar switches light and dark, the theme profile (standard or pawth),
+pointer or touch density and full or phone width, for everything at once.
+The address keeps the place: `#/buttons` opens a section, `#/MenuItem` a
+component, `#/scene/search` a full-page scene. The catalog needs no agent,
+host process or network.
+
+Each widget in `bb_ui` and `bb_tokens` has an entry under
+[`lib/catalog/sections`](lib/catalog/sections), or a line with a reason in the
+allowlist of [`test/catalog_test.dart`](test/catalog_test.dart), which fails
+when a new widget has neither. Icons, colours, type styles, spacing and radii
+are read from the token classes, so they cannot go stale.
+
+Without Flutter, `node scripts/gallery.mjs` at the repository root downloads the
+web build of the newest `ci` run on `main` (or `--run <id>`) and serves it on
+`http://127.0.0.1:8765/`. It needs Node 18 and a logged-in `gh`.
 
 ```sh
 # From the repository root:
@@ -18,6 +35,8 @@ The checked-in web runner is ready for `flutter build web`. To add a local
 desktop runner, run `flutter create --platforms=linux --project-name bb_ui_gallery .`
 here (or choose the target OS), then `flutter run -d linux`.
 
+The earlier pages stay as scenes, in the sidebar's "Scenes" group, and open
+full-page with `--dart-define=SCENE=<name>` for tests, journeys and goldens.
 A second page shows the search widgets over sample results: a panel with filters
 and keyboard selection, a phone list and a flat list with type labels. Run it
 with `flutter run -d chrome --dart-define=SCENE=search`. A third page shows the
