@@ -265,7 +265,11 @@ class BbViewport extends ChangeNotifier {
   /// less [padding] and sits in its middle. With [maxZoom], does not zoom in
   /// past that (a small drawing stays at its size). Does nothing without a
   /// rect or a view size.
-  void fit({Rect? rect, EdgeInsets padding = EdgeInsets.zero, double? maxZoom}) {
+  void fit({
+    Rect? rect,
+    EdgeInsets padding = EdgeInsets.zero,
+    double? maxZoom,
+  }) {
     final r = rect ?? _contentBounds;
     var z = fitZoom(rect: r, padding: padding);
     if (r == null || z == null) return;

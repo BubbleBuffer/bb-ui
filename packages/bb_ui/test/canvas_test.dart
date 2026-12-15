@@ -176,45 +176,46 @@ void main() {
     expect(tool.log.where((e) => e.startsWith('up')), isEmpty);
   });
 
-  testWidgets('middle button, Space and an unclaimed drag pan; the tool waits', (
-    tester,
-  ) async {
-    final tool = _Tool();
-    final v = await _pump(tester, tool: tool);
-    var g = await tester.startGesture(
-      const Offset(100, 100),
-      kind: PointerDeviceKind.mouse,
-      buttons: kMiddleMouseButton,
-    );
-    await g.moveBy(const Offset(30, 10));
-    await g.up();
-    expect(v.offset, const Offset(40, 30));
+  testWidgets(
+    'middle button, Space and an unclaimed drag pan; the tool waits',
+    (tester) async {
+      final tool = _Tool();
+      final v = await _pump(tester, tool: tool);
+      var g = await tester.startGesture(
+        const Offset(100, 100),
+        kind: PointerDeviceKind.mouse,
+        buttons: kMiddleMouseButton,
+      );
+      await g.moveBy(const Offset(30, 10));
+      await g.up();
+      expect(v.offset, const Offset(40, 30));
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
-    g = await tester.startGesture(
-      const Offset(100, 100),
-      pointer: 2,
-      kind: PointerDeviceKind.mouse,
-    );
-    await g.moveBy(const Offset(-5, 5));
-    await g.up();
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
-    expect(v.offset, const Offset(35, 35));
-    expect(tool.log, isEmpty);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
+      g = await tester.startGesture(
+        const Offset(100, 100),
+        pointer: 2,
+        kind: PointerDeviceKind.mouse,
+      );
+      await g.moveBy(const Offset(-5, 5));
+      await g.up();
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+      expect(v.offset, const Offset(35, 35));
+      expect(tool.log, isEmpty);
 
-    // A tool that declines the press leaves a touch drag to the canvas.
-    final decline = _Tool(claims: false);
-    await _pump(tester, tool: decline, viewport: v);
-    g = await tester.startGesture(
-      const Offset(100, 100),
-      pointer: 5,
-      kind: PointerDeviceKind.touch,
-    );
-    await g.moveBy(const Offset(10, 0));
-    await g.up();
-    expect(v.offset, const Offset(45, 35));
-    expect(decline.log, ['down 33,33']);
-  });
+      // A tool that declines the press leaves a touch drag to the canvas.
+      final decline = _Tool(claims: false);
+      await _pump(tester, tool: decline, viewport: v);
+      g = await tester.startGesture(
+        const Offset(100, 100),
+        pointer: 5,
+        kind: PointerDeviceKind.touch,
+      );
+      await g.moveBy(const Offset(10, 0));
+      await g.up();
+      expect(v.offset, const Offset(45, 35));
+      expect(decline.log, ['down 33,33']);
+    },
+  );
 
   testWidgets('the wheel zooms about the pointer, by input configuration', (
     tester,
@@ -276,7 +277,8 @@ void main() {
         ),
       ],
     );
-    Rect partRect() => tester.getRect(find.byKey(const ValueKey('bb-part-node')));
+    Rect partRect() =>
+        tester.getRect(find.byKey(const ValueKey('bb-part-node')));
     expect(partRect(), const Rect.fromLTWH(10, 20, 20, 20));
     v.panBy(const Offset(5, 5));
     await tester.pump();

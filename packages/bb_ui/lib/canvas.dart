@@ -544,10 +544,7 @@ class _BbCanvasState extends State<BbCanvas> {
         label: widget.semanticLabel,
         child: widget.overlay == null
             ? surface
-            : Stack(
-                fit: StackFit.expand,
-                children: [surface, widget.overlay!],
-              ),
+            : Stack(fit: StackFit.expand, children: [surface, widget.overlay!]),
       );
     },
   );

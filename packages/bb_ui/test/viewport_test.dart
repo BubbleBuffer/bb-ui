@@ -4,10 +4,8 @@ import 'package:bb_ui/viewport.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Matcher _near(Offset o) => predicate<Offset>(
-  (v) => (v - o).distance < 1e-6,
-  'is within 1e-6 of $o',
-);
+Matcher _near(Offset o) =>
+    predicate<Offset>((v) => (v - o).distance < 1e-6, 'is within 1e-6 of $o');
 
 void main() {
   test('screen and content map to each other and round trip', () {
@@ -41,12 +39,9 @@ void main() {
 
   test('bounds: free, cover and reachable keep the content where promised', () {
     const content = Rect.fromLTWH(0, 0, 800, 600);
-    BbViewport make(BbViewportBounds b) => BbViewport(
-      bounds: b,
-      contentBounds: content,
-      minZoom: 0.1,
-      maxZoom: 8,
-    )..resize(const Size(400, 300));
+    BbViewport make(BbViewportBounds b) =>
+        BbViewport(bounds: b, contentBounds: content, minZoom: 0.1, maxZoom: 8)
+          ..resize(const Size(400, 300));
 
     final free = make(BbViewportBounds.free)..panBy(const Offset(5000, 5000));
     expect(free.offset, const Offset(5000, 5000));
