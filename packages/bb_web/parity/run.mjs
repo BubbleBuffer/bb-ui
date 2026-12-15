@@ -195,7 +195,8 @@ async function main() {
   await server.listen();
   const address = server.httpServer.address();
   const url = `http://127.0.0.1:${address.port}/parity/index.html`;
-  const browser = await chromium.launch({ headless: true });
+  // On Linux, Chromium's font hinting rounds every letter to whole pixels; Flutter's does not.
+  const browser = await chromium.launch({ headless: true, args: ['--font-render-hinting=none', '--enable-font-subpixel-positioning'] });
   let failed = false;
   try {
     const files = fs.readdirSync(scenarioDir).filter((f) => f.endsWith('.json')).sort();
