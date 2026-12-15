@@ -15,7 +15,9 @@ test('a popover stays inside the window margin sideways', () => {
   assert.equal(p.x, 292);
 });
 
-test('a tooltip is centred under its anchor and clamped to the window', () => {
+test('a tooltip is centred under its anchor, flips above when there is no room, and is clamped to the window', () => {
   const p = placeBelow({ left: 0, top: 10, width: 20, height: 20 }, { width: 80, height: 24 }, window, 8, 6);
   assert.deepEqual(p, { x: 8, y: 36 });
+  const low = placeBelow({ left: 100, top: window.height - 30, width: 20, height: 20 }, { width: 80, height: 24 }, window, 8, 6);
+  assert.equal(low.y, window.height - 30 - 6 - 24);
 });

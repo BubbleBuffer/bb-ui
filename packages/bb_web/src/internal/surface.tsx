@@ -17,7 +17,7 @@ export function Surface(props: SurfaceProps): JSX.Element {
     <div
       id={props.id}
       class="bb-menu-surface"
-      role={props.readsAsText ? 'text' : undefined}
+      role={(props.readsAsText ? 'text' : undefined) as never} // ARIA 1.3 `text`, not yet in the JSX typings
       style={{ '--bb-surface-w': props.width, '--bb-surface-pad': props.padding, '--bb-surface-radius': props.radius }}
     >
       <div class="bb-menu-clip">{props.child}</div>
