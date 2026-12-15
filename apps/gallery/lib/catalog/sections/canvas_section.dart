@@ -78,8 +78,6 @@ class _Board extends CustomPainter {
   bool shouldRepaint(_Board old) => old.rects != rects || old.colors != colors;
 }
 
-/// ZoomControl fills the height an overlay gives it (its readout is centred
-/// in loose bounds); IntrinsicHeight keeps it one control tall.
 class _BoardDemo extends StatefulWidget {
   const _BoardDemo();
 
@@ -123,13 +121,11 @@ class _BoardDemoState extends State<_BoardDemo> {
             padding: const EdgeInsets.all(Space.sm),
             child: ListenableBuilder(
               listenable: _viewport,
-              builder: (context, _) => IntrinsicHeight(
-                child: ZoomControl(
-                  zoom: _viewport.zoom,
-                  min: _viewport.lowestZoom,
-                  max: _viewport.highestZoom,
-                  fit: const ZoomFitIntent(),
-                ),
+              builder: (context, _) => ZoomControl(
+                zoom: _viewport.zoom,
+                min: _viewport.lowestZoom,
+                max: _viewport.highestZoom,
+                fit: const ZoomFitIntent(),
               ),
             ),
           ),
@@ -175,12 +171,51 @@ class _TransformDemoState extends State<_TransformDemo> {
         semanticLabel: 'Page',
         builder: (context, viewport) => BbViewportTransform(
           viewport: viewport,
-          child: ColoredBox(
-            color: context.colors.bgElevated,
-            child: Center(
-              child: Text(
-                'A widget tree that pans and zooms',
-                style: ts(context.type.h2, context.colors.textPrimary),
+          child: SizedBox(
+            width: Sample.contentWidth,
+            height: Sample.contentHeight,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: context.colors.bgElevated,
+                border: Border.all(color: context.colors.border),
+                borderRadius: context.shape.panel,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.xl),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: Space.md,
+                  children: [
+                    Text(
+                      'Release checklist',
+                      style: ts(context.type.h3, context.colors.textPrimary),
+                    ),
+                    for (final (done, label) in const [
+                      (true, 'Write the notes'),
+                      (true, 'Tag the build'),
+                      (false, 'Publish'),
+                    ])
+                      Row(
+                        spacing: Space.sm,
+                        children: [
+                          Icon20(
+                            done ? Ico.circleCheck : Ico.circle,
+                            color: done
+                                ? context.colors.accent
+                                : context.colors.iconTertiary,
+                          ),
+                          Text(
+                            label,
+                            style: ts(
+                              context.type.ui,
+                              context.colors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    PrimaryButton(label: 'Publish', intent: pressed),
+                  ],
+                ),
               ),
             ),
           ),
@@ -191,13 +226,11 @@ class _TransformDemoState extends State<_TransformDemo> {
             padding: const EdgeInsets.all(Space.sm),
             child: ListenableBuilder(
               listenable: _viewport,
-              builder: (context, _) => IntrinsicHeight(
-                child: ZoomControl(
-                  zoom: _viewport.zoom,
-                  min: _viewport.lowestZoom,
-                  max: _viewport.highestZoom,
-                  fit: const ZoomFitIntent(),
-                ),
+              builder: (context, _) => ZoomControl(
+                zoom: _viewport.zoom,
+                min: _viewport.lowestZoom,
+                max: _viewport.highestZoom,
+                fit: const ZoomFitIntent(),
               ),
             ),
           ),
@@ -210,19 +243,12 @@ class _TransformDemoState extends State<_TransformDemo> {
 final canvasSection = CatalogSection('canvas', 'Canvas and viewport', [
   CatalogEntry(
     'BbCanvas',
-    (context, _) => const Examples([
-      Example(
-        'Drag draws; wheel zooms; Space or middle button pans',
-        _BoardDemo(),
-      ),
-    ]),
+    (context, _) => const Examples([Example('Grid with shapes', _BoardDemo())]),
     also: const ['BbViewportActions'],
   ),
   CatalogEntry(
     'BbViewportTransform',
-    (context, _) => const Examples([
-      Example('A widget tree in content units', _TransformDemo()),
-    ]),
+    (context, _) => const Examples([Example('Widget tree', _TransformDemo())]),
   ),
   CatalogEntry(
     'ZoomControl',

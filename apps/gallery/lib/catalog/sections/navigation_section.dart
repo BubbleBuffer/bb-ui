@@ -73,7 +73,7 @@ final navigationSection = CatalogSection('navigation', 'Navigation and focus', [
     'DpadScope',
     (context, _) => Examples([
       Example(
-        'Arrows move focus, Enter activates, Escape goes back',
+        'Focus group',
         DpadScope(
           onBack: _nothing,
           child: Row(
@@ -100,7 +100,6 @@ final navigationSection = CatalogSection('navigation', 'Navigation and focus', [
   ),
   CatalogEntry(
     'MobileNavigationGesture',
-    (context, _) =>
-        const Examples([Example('Horizontal swipe, touch', _Swipe())]),
+    (context, _) => const Examples([Example('Swipe', _Swipe())]),
   ),
 ]);

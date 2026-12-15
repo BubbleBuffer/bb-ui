@@ -14,19 +14,21 @@ Widget _menuButton(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: Space.sm,
     children: [
-      SecondaryButton(
-        label: label,
-        icon: Ico.more,
-        intent: RunIntent((ctx) async {
-          final picked = await showPopover<String>(
-            ctx,
-            globalRectOf(ctx),
-            (_) => MenuList(children: items(ctx)),
-          );
-          if (picked != null && ctx.mounted) {
-            Actions.maybeInvoke(ctx, put(picked));
-          }
-        }),
+      anchored(
+        (anchor) => SecondaryButton(
+          label: label,
+          icon: Ico.more,
+          intent: RunIntent((ctx) async {
+            final picked = await showPopover<String>(
+              anchor,
+              globalRectOf(anchor),
+              (_) => MenuList(children: items(anchor)),
+            );
+            if (picked != null && ctx.mounted) {
+              Actions.maybeInvoke(ctx, put(picked));
+            }
+          }),
+        ),
       ),
       Text(
         value,
@@ -60,7 +62,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
             ),
             const MenuSeparator(),
             MenuItem(
-              label: 'Disabled (enabled: false)',
+              label: 'Disabled',
               icon: Ico.clipboardPaste,
               enabled: false,
               intent: pressed,
@@ -75,7 +77,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
         ),
       ),
       Example(
-        'Pick rows close the popover with a value',
+        'Pick rows',
         _menuButton(
           'Pick',
           (_) => const [
@@ -105,7 +107,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
         ),
       ),
       Example(
-        'Command rows (closesMenu) close first, then run',
+        'closesMenu',
         Live<String>(
           initial: 'No command run',
           builder: (context, value, put) => Column(
@@ -113,32 +115,34 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: Space.sm,
             children: [
-              SecondaryButton(
-                label: 'Folder',
-                icon: Ico.folder,
-                intent: RunIntent(
-                  (ctx) => showPopover<void>(
-                    ctx,
-                    globalRectOf(ctx),
-                    (_) => MenuList(
-                      children: [
-                        MenuItem(
-                          label: 'Change folder…',
-                          icon: Ico.folderOpen,
-                          closesMenu: true,
-                          intent: RunIntent(
-                            (_) => Actions.maybeInvoke(
-                              ctx,
-                              put('Ran Change folder'),
+              anchored(
+                (anchor) => SecondaryButton(
+                  label: 'Folder',
+                  icon: Ico.folder,
+                  intent: RunIntent(
+                    (ctx) => showPopover<void>(
+                      anchor,
+                      globalRectOf(anchor),
+                      (_) => MenuList(
+                        children: [
+                          MenuItem(
+                            label: 'Change folder…',
+                            icon: Ico.folderOpen,
+                            closesMenu: true,
+                            intent: RunIntent(
+                              (_) => Actions.maybeInvoke(
+                                ctx,
+                                put('Ran Change folder'),
+                              ),
                             ),
                           ),
-                        ),
-                        MenuItem(
-                          label: 'Stays open when run',
-                          icon: Ico.info,
-                          intent: pressed,
-                        ),
-                      ],
+                          MenuItem(
+                            label: 'Stays open when run',
+                            icon: Ico.info,
+                            intent: pressed,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

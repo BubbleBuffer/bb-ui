@@ -149,7 +149,7 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
     'SelectButton',
     (context, _) => Examples([
       Example(
-        'Opens a menu or a sheet',
+        'Menu or sheet',
         Live<String>(
           initial: 'Ask',
           builder: (context, value, put) => SelectButton<String>(

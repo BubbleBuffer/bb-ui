@@ -2,7 +2,10 @@
 // scroll position. One object, so the sidebar, the top bar, the content and
 // the address bar all read the same state.
 
+import 'dart:async';
+
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../canvas_gallery.dart';
@@ -109,9 +112,11 @@ class CatalogController extends ChangeNotifier {
   /// The section id in view, or `scene/<id>`.
   late String inView;
 
-  /// Counts requests to scroll to [link], so the page scrolls once per ask.
-  int scrollRequests = 0;
   bool _scrolling = false;
+  int _anchorToken = 0;
+
+  /// Whether the page position follows [link]; a scroll by hand ends it.
+  bool _anchored = true;
 
   String get query => search.text.trim().toLowerCase();
 
@@ -161,33 +166,123 @@ class CatalogController extends ChangeNotifier {
       search.addListener(_searchChanged);
     }
     inView = target ?? sections.first.id;
-    scrollRequests++;
+    _anchored = true;
+    if (scene == null) _anchor(_linkOffset, animate: true);
+    notifyListeners();
+  }
+
+  /// Puts the page where its link says, once it is laid out; the page calls
+  /// it when it first builds.
+  void start() {
+    if (scene == null) _anchor(_linkOffset, animate: false);
+  }
+
+  /// The page is scrolled by hand: stop holding it at the link.
+  void cancelAnchor() {
+    _anchorToken++;
+    _scrolling = false;
+    _anchored = false;
+  }
+
+  /// Where the viewport must scroll to so the heading of [key] sits
+  /// [Chrome.anchorGap] below the top; null while it is not laid out.
+  double? _offsetOf(GlobalKey? key, double gap) {
+    final box = key?.currentContext?.findRenderObject();
+    if (box == null || !box.attached || !scroll.hasClients) return null;
+    final viewport = RenderAbstractViewport.maybeOf(box);
+    if (viewport == null) return null;
+    final position = scroll.position;
+    return (viewport.getOffsetToReveal(box, 0).offset - gap).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+  }
+
+  double? _linkOffset() {
+    final key = keyFor(_link);
+    if (key == null) return scroll.hasClients ? 0 : null;
+    return _offsetOf(key, Chrome.anchorGap);
+  }
+
+  /// Runs [change] (a switch that reflows the page) and keeps the page where
+  /// it was: at the link, or on the same part of the section in view.
+  void _refit(VoidCallback change) {
+    if (scene != null || !scroll.hasClients) {
+      change();
+      notifyListeners();
+      return;
+    }
+    final key = sectionKeys[inView];
+    final viewport = viewportKey.currentContext?.findRenderObject();
+    final box = key?.currentContext?.findRenderObject();
+    final held = !_anchored && box is RenderBox && viewport is RenderBox
+        ? box.localToGlobal(Offset.zero, ancestor: viewport).dy
+        : null;
+    change();
+    _anchor(
+      held == null ? _linkOffset : () => _offsetOf(key, held),
+      animate: false,
+    );
+    notifyListeners();
+  }
+
+  /// Moves the page to [offset] and keeps correcting it while the layout
+  /// settles (fonts arrive, examples build), until it holds for a while or
+  /// the page is scrolled by hand.
+  void _anchor(double? Function() offset, {required bool animate}) {
+    final token = ++_anchorToken;
     _scrolling = true;
-    notifyListeners();
+    _settle(token, offset, animate);
   }
 
-  /// The scroll the request started has ended.
-  void scrolled() => _scrolling = false;
-
-  void setDark(bool value) {
-    dark = value;
-    notifyListeners();
+  Future<void> _nextFrame() {
+    final done = Completer<void>();
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) => done.complete())
+      ..scheduleFrame();
+    return done.future;
   }
 
-  void setProfile(ThemeProfile value) {
-    profile = value;
-    notifyListeners();
+  Future<void> _settle(
+    int token,
+    double? Function() offset,
+    bool animate,
+  ) async {
+    var stable = 0;
+    var first = animate;
+    for (var frame = 0; frame < Chrome.settleFrames; frame++) {
+      await _nextFrame();
+      if (token != _anchorToken) return;
+      final target = offset();
+      if (target == null) continue;
+      final at = scroll.position.pixels;
+      if ((target - at).abs() <= Chrome.anchorTolerance) {
+        if (++stable >= Chrome.stableFrames) break;
+        continue;
+      }
+      stable = 0;
+      if (first) {
+        first = false;
+        await scroll.animateTo(
+          target,
+          duration: Chrome.scroll,
+          curve: Motion.ease,
+        );
+        if (token != _anchorToken) return;
+      } else {
+        scroll.position.jumpTo(target);
+      }
+    }
+    if (token == _anchorToken) _scrolling = false;
   }
 
-  void setTouch(bool value) {
-    touch = value;
-    notifyListeners();
-  }
+  void setDark(bool value) => _refit(() => dark = value);
 
-  void setPhone(bool value) {
-    phone = value;
-    notifyListeners();
-  }
+  void setProfile(ThemeProfile value) => _refit(() => profile = value);
+
+  void setTouch(bool value) => _refit(() => touch = value);
+
+  void setPhone(bool value) => _refit(() => phone = value);
 
   void _searchChanged() => notifyListeners();
 

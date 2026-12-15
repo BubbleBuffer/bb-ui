@@ -41,7 +41,10 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
             child: MarkedRow(
               label: 'Send the file',
               colour: c.attnBg,
-              detail: const Text('Due tomorrow'),
+              detail: Text(
+                'Due tomorrow',
+                style: ts(context.type.caption, c.textSecondary),
+              ),
               trailing: const Keycap('D'),
             ),
           ),

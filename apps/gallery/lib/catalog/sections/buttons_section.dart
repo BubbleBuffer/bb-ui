@@ -1,13 +1,9 @@
 import 'package:bb_ui/bb_ui.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 
 const _unavailable = UnavailableIntent();
-
-/// Shrinks a button that would fill the width it is given.
-Widget _fit(Widget child) => IntrinsicWidth(child: child);
 
 final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
@@ -88,26 +84,21 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
     'TextBtn',
     (context, _) => Examples([
-      Example('Default', _fit(TextBtn('Share', intent: pressed))),
-      Example(
-        'With icon',
-        _fit(TextBtn('Link', icon: Ico.link, intent: pressed)),
-      ),
+      Example('Default', TextBtn('Share', intent: pressed)),
+      Example('With icon', TextBtn('Link', icon: Ico.link, intent: pressed)),
       Example(
         'Colour',
-        _fit(
-          TextBtn(
-            'Delete',
-            color: KitInks.of(context.colors).danger,
-            intent: pressed,
-          ),
+        TextBtn(
+          'Delete',
+          color: KitInks.of(context.colors).danger,
+          intent: pressed,
         ),
       ),
-      Example('Disabled', _fit(TextBtn('Share', intent: _unavailable))),
+      Example('Disabled', TextBtn('Share', intent: _unavailable)),
       for (final size in ControlSize.values)
         Example(
           'size ${size.name}',
-          _fit(TextBtn('Share', size: size, intent: pressed)),
+          TextBtn('Share', size: size, intent: pressed),
         ),
     ]),
   ),

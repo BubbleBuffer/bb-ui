@@ -12,7 +12,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     'ConfirmBox',
     (context, _) => Examples([
       Example(
-        'Open: confirm',
+        'Confirm',
         opener<bool>(
           'Confirm',
           (ctx) => showConfirm(
@@ -25,7 +25,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
       Example(
-        'Open: danger',
+        'Danger',
         opener<bool>(
           'Delete',
           (ctx) => showConfirm(
@@ -40,7 +40,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
       Example(
-        'Open: side by side',
+        'Side by side',
         opener<bool>(
           'Side by side',
           (ctx) => showConfirm(
@@ -166,7 +166,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
                       style: ts(context.type.ui, context.colors.textPrimary),
                     ),
                   ),
-                const PanelRow(child: Text('Disabled')),
+                PanelRow(child: sample(context, 'Disabled')),
               ],
             ),
           ),
@@ -178,7 +178,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     'ModalPanelRoute',
     (context, _) => Examples([
       Example(
-        'Open: panel',
+        'Panel',
         opener<String>(
           'Panel',
           (ctx) => showModalPanel<String>(
@@ -191,7 +191,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
                 spacing: Space.lg,
                 children: [
                   const SectionHeader('Rename'),
-                  const InputBox(child: Text('Sample collection')),
+                  InputBox(child: sample(context, 'Sample collection')),
                   DialogButton(
                     label: 'Done',
                     filled: true,
@@ -212,7 +212,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     'ScreenScaffold',
     (context, _) => Examples([
       Example(
-        'Open: full-screen page, swipe back',
+        'Full screen',
         opener<String>(
           'Page',
           (ctx) => pushScreen<String>(
@@ -240,7 +240,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     'SheetSurface',
     (context, _) => Examples([
       Example(
-        'Open: bottom sheet',
+        'Sheet',
         opener<String>(
           'Sheet',
           (ctx) => showSheet<String>(
@@ -300,7 +300,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     'PickerSheet',
     (context, _) => Examples([
       Example(
-        'Open: picker (sheet on a phone, panel elsewhere)',
+        'Picker',
         opener<String>(
           'Picker',
           (ctx) => showPickerSheet<String>(ctx, (c) => _Picker()),

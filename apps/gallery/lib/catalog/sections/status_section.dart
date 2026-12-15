@@ -88,7 +88,7 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
     'EmptyState',
     (context, _) => Examples([
       Example(
-        'With a message and an action',
+        'Message and action',
         SizedBox(
           width: Widths.notice,
           child: EmptyState(
@@ -112,7 +112,7 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
     'ToastCard',
     (context, _) => Examples([
       Example(
-        'Open: toast (closes by itself)',
+        'Toast',
         opener<String>('Toast', (ctx) async {
           showToast(
             ctx,
@@ -177,7 +177,7 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
         ),
       ),
       const Example(
-        'Unknown (moving)',
+        'Unknown',
         SizedBox(width: Widths.panel, child: ProgressBar()),
       ),
       Example(

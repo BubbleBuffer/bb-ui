@@ -252,7 +252,7 @@ final searchSection = CatalogSection('search', 'Search', [
     'CommandPalette',
     (context, _) => Examples([
       Example(
-        'Open: palette',
+        'Palette',
         opener<PaletteCommand>(
           'Open palette',
           (ctx) => showCommandPalette(ctx, commands: _commands()),
@@ -274,7 +274,7 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
       Example(
-        'Static, with a query',
+        'With a query',
         Stage(
           width: Widths.palette,
           height: Sample.midFrame,
@@ -288,7 +288,7 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
       Example(
-        'Opened by an Intent',
+        'By Intent',
         Live<String>(
           initial: 'No command run',
           builder: (context, value, put) => CommandPaletteActions(

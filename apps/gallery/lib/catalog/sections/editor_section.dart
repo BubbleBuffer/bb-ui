@@ -56,7 +56,7 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
     'NumberField',
     (context, _) => Examples([
       Example(
-        'Label scrubs, arrows step',
+        'Scrub',
         Live<double>(
           initial: Sample.number,
           builder: (context, value, put) => SizedBox(
@@ -148,7 +148,7 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
         ),
       ),
       Example(
-        'No alpha, no none',
+        'No alpha',
         Live<Color?>(
           initial: c.okBg,
           builder: (context, value, put) => ColorPickerPanel(
@@ -160,18 +160,20 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
         ),
       ),
       Example(
-        'Open: popover',
+        'Popover',
         Live<Color?>(
           initial: c.accent,
-          builder: (context, value, put) => SecondaryButton(
-            label: 'Colour',
-            icon: Ico.palette,
-            intent: RunIntent(
-              (ctx) => showColorPicker(
-                ctx,
-                color: value,
-                swatches: swatches,
-                onChanged: (colour) => Actions.maybeInvoke(ctx, put(colour)),
+          builder: (context, value, put) => anchored(
+            (anchor) => SecondaryButton(
+              label: 'Colour',
+              icon: Ico.palette,
+              intent: RunIntent(
+                (ctx) => showColorPicker(
+                  anchor,
+                  color: value,
+                  swatches: swatches,
+                  onChanged: (colour) => Actions.maybeInvoke(ctx, put(colour)),
+                ),
               ),
             ),
           ),

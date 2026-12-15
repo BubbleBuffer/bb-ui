@@ -1,3 +1,5 @@
+import 'package:bb_ui/bb_ui.dart';
+
 // The catalog's own layout values and sample data. Shared design values come
 // from bb_tokens; only what is particular to the catalog lives here.
 
@@ -15,6 +17,15 @@ abstract final class Chrome {
   /// How far a section's top may sit below the viewport's top and still
   /// count as the one in view.
   static const double spyOffset = 72;
+
+  /// How far below the viewport's top a linked heading is put.
+  static const double anchorGap = Space.xxl;
+
+  /// A linked heading is held in place for at most this many frames, and
+  /// is done once it stayed still for [stableFrames] of them.
+  static const int settleFrames = 240;
+  static const int stableFrames = 30;
+  static const double anchorTolerance = .5;
 
   /// The widest the content grows.
   static const double contentMax = 1100;

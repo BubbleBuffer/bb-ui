@@ -124,7 +124,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
     'CodeField',
     (context, _) => Examples([
       Example(
-        'Typing formats the code',
+        'Typing',
         Typed(
           builder: (context, controller, _) => SizedBox(
             width: Widths.dialog,
@@ -174,7 +174,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
     'OneTimeCode',
     (context, _) => const Examples([
       Example(
-        'With caption and copy',
+        'Caption and copy',
         OneTimeCode(
           Sample.oneTimeCode,
           groups: Sample.codeGroups,
@@ -188,7 +188,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
     'ComparisonNumber',
     (context, _) => const Examples([
       Example(
-        'Both devices show it',
+        'Comparison',
         ComparisonNumber(
           Sample.comparison,
           label: 'Compare',
@@ -263,7 +263,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
     'EdgeStrip',
     (context, _) => Examples([
       Example(
-        'Groups with seams',
+        'Groups',
         Live<bool>(
           initial: false,
           builder: (context, stats, put) => EdgeStrip(

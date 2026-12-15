@@ -81,7 +81,7 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         SizedBox(width: Widths.form, child: SettingsHeading('Sync')),
       ),
       Example(
-        'Primary, with space above',
+        'Primary',
         SizedBox(
           width: Widths.form,
           child: SettingsHeading('Appearance', primary: true, top: Space.lg),
@@ -123,7 +123,7 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
     'PropertySection',
     (context, _) => Examples([
       Example(
-        'Open, with rows',
+        'With rows',
         Stage(
           width: Widths.panel,
           child: Padding(
@@ -152,16 +152,16 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
           ),
         ),
       ),
-      const Example(
+      Example(
         'Collapsed',
         Stage(
           width: Widths.panel,
           child: Padding(
-            padding: EdgeInsets.all(Space.md),
+            padding: const EdgeInsets.all(Space.md),
             child: PropertySection(
               title: 'Effects',
               initiallyExpanded: false,
-              children: [Text('Hidden')],
+              children: [sample(context, 'Hidden')],
             ),
           ),
         ),
@@ -189,7 +189,7 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         ),
       ),
       Example(
-        'Open, with footer',
+        'With footer',
         SizedBox(
           width: Widths.form,
           child: FoldableStackCard(

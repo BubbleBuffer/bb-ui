@@ -1,6 +1,8 @@
 import 'package:bb_ui_gallery/catalog/catalog_app.dart';
+import 'package:bb_ui_gallery/catalog/catalog_tokens.dart';
 import 'package:bb_ui_gallery/catalog/registry.dart';
 import 'package:bb_ui_testing/src/coverage.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport, RenderBox;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -100,6 +102,39 @@ void main() {
         );
     expect(scrollable.position.pixels, greaterThan(0));
 
+    // The heading of a late section ends where the link says, once the page
+    // has settled, with the normal gap below the top.
+    await tester.pumpWidget(
+      CatalogApp(key: UniqueKey(), initialLink: '/icons'),
+    );
+    for (var i = 0; i < 120; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    // The section heading is the 'Icons' text at the left edge of the page.
+    final heading = find
+        .text('Icons')
+        .evaluate()
+        .map((e) => e.renderObject! as RenderBox)
+        .where((box) => box.localToGlobal(Offset.zero).dx >= Chrome.sidebar)
+        .reduce(
+          (a, b) =>
+              a.localToGlobal(Offset.zero).dx <= b.localToGlobal(Offset.zero).dx
+              ? a
+              : b,
+        );
+    final viewport = RenderAbstractViewport.maybeOf(heading)! as RenderBox;
+    expect(
+      heading.localToGlobal(Offset.zero).dy -
+          viewport.localToGlobal(Offset.zero).dy,
+      closeTo(Chrome.anchorGap, 1),
+    );
+
+    await tester.pumpWidget(
+      CatalogApp(key: UniqueKey(), initialLink: '/MenuItem'),
+    );
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     await tester.enterText(find.byType(EditableText).first, 'Spinner');
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Spinner'), findsWidgets);

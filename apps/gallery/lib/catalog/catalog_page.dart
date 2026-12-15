@@ -335,46 +335,13 @@ class _Content extends StatefulWidget {
 }
 
 class _ContentState extends State<_Content> {
-  int _handled = 0;
-
   CatalogController get _c => widget.controller;
 
   @override
   void initState() {
     super.initState();
-    _c.addListener(_check);
     // A link in the address bar scrolls once the page has been laid out.
-    _handled = _c.scrollRequests - 1;
-    _check();
-  }
-
-  @override
-  void dispose() {
-    _c.removeListener(_check);
-    super.dispose();
-  }
-
-  void _check() {
-    if (_handled == _c.scrollRequests) return;
-    _handled = _c.scrollRequests;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToLink());
-  }
-
-  Future<void> _scrollToLink() async {
-    if (!mounted) return;
-    final link = _c.link;
-    if (_c.scene != null) return _c.scrolled();
-    final ctx = _c.keyFor(link)?.currentContext;
-    if (ctx != null) {
-      await Scrollable.ensureVisible(
-        ctx,
-        duration: Chrome.scroll,
-        curve: Motion.ease,
-      );
-    } else if (_c.scroll.hasClients) {
-      await _c.scroll.animateTo(0, duration: Chrome.scroll, curve: Motion.ease);
-    }
-    _c.scrolled();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _c.start());
   }
 
   @override
@@ -408,42 +375,49 @@ class _Catalog extends StatelessWidget {
     );
     return KeyedSubtree(
       key: controller.viewportKey,
-      child: SingleChildScrollView(
-        controller: controller.scroll,
-        padding: EdgeInsets.all(pad),
-        child: Align(
-          alignment: Alignment.topLeft,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Chrome.contentMax),
-            child: found.isEmpty
-                ? const EmptyState(
-                    icon: Ico.search,
-                    title: 'No component matches',
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: Space.xxxl,
-                    children: [
-                      for (final (section, entries) in found)
-                        Column(
-                          key: controller.sectionKeys[section.id],
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: Space.xxl,
-                          children: [
-                            Text(
-                              section.title,
-                              style: tsDisplay(context.type.h1, c.textPrimary),
-                            ),
-                            for (final entry in entries)
-                              _EntryView(
-                                key: controller.entryKeys[entry.name],
-                                entry: entry,
-                                query: query,
+      child: Listener(
+        onPointerDown: (_) => controller.cancelAnchor(),
+        onPointerSignal: (_) => controller.cancelAnchor(),
+        child: SingleChildScrollView(
+          controller: controller.scroll,
+          padding: EdgeInsets.all(pad),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: Chrome.contentMax),
+              child: found.isEmpty
+                  ? const EmptyState(
+                      icon: Ico.search,
+                      title: 'No component matches',
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: Space.xxxl,
+                      children: [
+                        for (final (section, entries) in found)
+                          Column(
+                            key: controller.sectionKeys[section.id],
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: Space.xxl,
+                            children: [
+                              Text(
+                                section.title,
+                                style: tsDisplay(
+                                  context.type.h1,
+                                  c.textPrimary,
+                                ),
                               ),
-                          ],
-                        ),
-                    ],
-                  ),
+                              for (final entry in entries)
+                                _EntryView(
+                                  key: controller.entryKeys[entry.name],
+                                  entry: entry,
+                                  query: query,
+                                ),
+                            ],
+                          ),
+                      ],
+                    ),
+            ),
           ),
         ),
       ),
