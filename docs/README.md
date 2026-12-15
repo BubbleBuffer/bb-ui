@@ -1,6 +1,8 @@
 # bb-ui documentation
 
 - [Widget coverage, control inventory and test journeys](testing.md)
+- [The web kit (SolidJS)](../packages/bb_web/README.md)
+- [Parity between the Flutter and the web kit](../parity/README.md)
 - [Canvas: viewport and pointer routing](canvas.md)
 - [Verification and golden baselines](verification.md)
 - [Release history, notes and consumers](release.md)

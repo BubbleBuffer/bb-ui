@@ -184,7 +184,12 @@ In a pull request the check also compares the lists with the base branch:
   keep, not a lock.
 
 An exception says why the other platform cannot or should not have the thing.
-"Not built yet" is not a reason.
+"Not built yet" is not a reason. The file has three sections:
+
+- `components`: a component only one kit has (`flutter` or `web`).
+- `props`: a prop only one kit has, or one with another name on the other side
+  (Dart's `controller` is `value` on the web).
+- `scenarios`: a shared prop that no scenario can set, such as a builder.
 
 ## Changing a component
 

@@ -12,6 +12,7 @@ guides cover the button width change and the new command and menu APIs
 | --- | --- |
 | `packages/bb_tokens` | Colours, typography, spacing, radii, motion and themes |
 | `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, and editor controls |
+| `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)), held to the Flutter kit by [parity checks](parity/README.md) |
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, and the 0.8 migrate tool |
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
