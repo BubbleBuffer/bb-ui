@@ -311,8 +311,9 @@ class _Recorder {
       return (found!, null);
     }
     final finder = find.byKey(ValueKey<String>(target));
-    if (finder.evaluate().isEmpty)
+    if (finder.evaluate().isEmpty) {
       throw StateError('No control keyed "$target"');
+    }
     return (tester.getRect(finder.first), tester.element(finder.first));
   }
 
