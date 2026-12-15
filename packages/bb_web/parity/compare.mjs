@@ -18,7 +18,7 @@ const option = (name) => {
 const only = option('--only');
 const referenceDir = path.resolve(option('--reference') ?? path.join(root, '../../parity/reference'));
 const recordingDir = path.resolve(option('--recording') ?? path.join(root, 'build/parity'));
-const toleranceFile = option('--tolerance') ?? [path.join(root, '../../parity/tolerance.json'), path.join(here, 'tolerance.json')].find((f) => fs.existsSync(f));
+const toleranceFile = option('--tolerance') ?? path.join(root, '../../parity/tolerance.json');
 const tol = JSON.parse(fs.readFileSync(toleranceFile, 'utf8'));
 
 const tokens = fs.existsSync(path.join(referenceDir, 'tokens.json')) ? JSON.parse(fs.readFileSync(path.join(referenceDir, 'tokens.json'), 'utf8')) : null;

@@ -35,7 +35,8 @@ export function generate(tokens) {
     const prefix = SCALE_PREFIX[group] ?? kebab(group);
     for (const [key, v] of Object.entries(values)) {
       const name = `--bb-${prefix}-${kebab(key)}`;
-      if (group === 'Motion' && key === 'ease') css.push(`  --bb-ease: cubic-bezier(${v.join(', ')});`);
+      if (Array.isArray(v) && group === 'Motion') css.push(`  --bb-${kebab(key)}: cubic-bezier(${v.join(', ')});`);
+      else if (Array.isArray(v)) css.push(`  ${name}: ${v.map(px).join(' ')};`);
       else if (group === 'Motion') css.push(`  ${name}: ${v}ms;`);
       else if (group === 'Alpha' || group === 'Weight') css.push(`  ${name}: ${num(v)};`);
       else css.push(`  ${name}: ${px(v)};`);
@@ -43,7 +44,7 @@ export function generate(tokens) {
   }
   const f = tokens.fonts;
   css.push(`  --bb-font-sans: "${f.sans}", "${f.mono}", sans-serif;`);
-  css.push(`  --bb-font-mono: "${f.mono}", monospace;`);
+  css.push(`  --bb-font-mono: "${f.mono}", ${(f.monoFallback ?? ['monospace']).join(', ')};`);
   css.push(`  --bb-font-display: "${f.display}", "${f.sans}", sans-serif;`);
   css.push('}', '');
 
