@@ -38,23 +38,26 @@ Future<void> _open(
                 child: Navigator(
                   onGenerateRoute: (settings) => PageRouteBuilder<void>(
                     settings: settings,
-                    pageBuilder: (_, _, _) => Align(
-                      alignment: align,
-                      child: Builder(
-                        builder: (context) => GestureDetector(
-                          key: _anchor,
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => showPopover<void>(
-                            context,
-                            globalRectOf(context),
-                            (_) => const MenuList(
-                              width: 100,
-                              children: [
-                                MenuItem(label: 'One', intent: PickIntent(1)),
-                              ],
+                    pageBuilder: (_, _, _) => Padding(
+                      padding: const EdgeInsets.fromLTRB(40, 40, 40, 10),
+                      child: Align(
+                        alignment: align,
+                        child: Builder(
+                          builder: (context) => GestureDetector(
+                            key: _anchor,
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => showPopover<void>(
+                              context,
+                              globalRectOf(context),
+                              (_) => const MenuList(
+                                width: 100,
+                                children: [
+                                  MenuItem(label: 'One', intent: PickIntent(1)),
+                                ],
+                              ),
                             ),
+                            child: const SizedBox(width: 40, height: 20),
                           ),
-                          child: const SizedBox(width: 40, height: 20),
                         ),
                       ),
                     ),
