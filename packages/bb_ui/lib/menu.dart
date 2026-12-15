@@ -88,7 +88,8 @@ class MenuItem extends StatelessWidget {
   /// tertiary italics.
   final bool firstLine;
 
-  /// What a tap does. With no enabled Action for it the row is drawn disabled.
+  /// What a tap does. With no enabled Action for it the row is inert but keeps
+  /// its look; [enabled] and [closesMenu] rows are also drawn disabled.
   final Intent intent;
 
   /// False draws the row disabled and does not run [intent], whatever the

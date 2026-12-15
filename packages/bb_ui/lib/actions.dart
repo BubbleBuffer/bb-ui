@@ -56,7 +56,8 @@ VoidCallback? _handler(
     return () => Navigator.of(context).pop(intent.value);
   }
   final opener = route.opener;
-  if (!opener.mounted) return null;
+  // With the opener gone, only an Action above the navigator can answer.
+  if (!opener.mounted) return own;
   final fromOpener = _handler(opener, intent, pick: false);
   if (fromOpener == null) return null;
   return () {

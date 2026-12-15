@@ -301,13 +301,22 @@ void main() {
                 : const SizedBox();
           },
         ),
+        above: (app) => Actions(
+          actions: {_Open: IntentAction<_Open>((i, _) => ran.add(i.id))},
+          child: app,
+        ),
       );
       showModalPanel<void>(
         t.element(find.text('anchor')),
         (_) => StatefulBuilder(
           builder: (context, setState) {
             rebuildRoute = setState;
-            return const MenuItem(label: 'Row', intent: Ping('row'));
+            return const MenuList(
+              children: [
+                MenuItem(label: 'Row', intent: Ping('row')),
+                MenuItem(label: 'Root', intent: _Open(7)),
+              ],
+            );
           },
         ),
       );
@@ -321,6 +330,9 @@ void main() {
       await t.pump();
       await t.tap(find.text('Row'));
       expect(ran, ['row']);
+      // An Action above the navigator still answers.
+      await t.tap(find.text('Root'));
+      expect(ran, ['row', 7]);
       expect(t.takeException(), isNull);
     },
   );
