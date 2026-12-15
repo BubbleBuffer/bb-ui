@@ -191,6 +191,12 @@ An exception says why the other platform cannot or should not have the thing.
   (Dart's `controller` is `value` on the web).
 - `scenarios`: a shared prop that no scenario can set, such as a builder.
 
+The checks `both kits have every component`, `web kit matches the recording` and
+`parity recording (flutter)` are required on `main`, without a bypass: a pull
+request cannot merge until all three are green. Renaming one of these jobs means
+renaming it in the ruleset `parity-checks-on-main` too, or no pull request can
+merge.
+
 ## Changing a component
 
 1. Change both kits and the scenario.
