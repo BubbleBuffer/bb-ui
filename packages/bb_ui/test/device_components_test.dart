@@ -2,6 +2,7 @@
 // timing. Pixels are covered by the gallery's golden tests.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -417,5 +418,74 @@ void main() {
     );
     final fill = (box.decoration! as BoxDecoration).color!;
     expect(fill.a, greaterThan(AppColors.darkTheme.bgHover.a * 1.5));
+  });
+
+  testWidgets('a narrow EdgeStrip scrolls so every control stays reachable', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final hits = <Object?>[];
+    final labels = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+    await _pump(
+      tester,
+      size: const Size(320, 600),
+      Answer(
+        onPing: (ping) => hits.add(ping.tag),
+        child: Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: EdgeStrip(
+              groups: [
+                for (final l in labels)
+                  EdgeStripButton(
+                    icon: Ico.activity,
+                    label: l,
+                    intent: Ping(l),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    final strip = tester.getRect(find.byType(EdgeStrip));
+    final last = find.text('Six');
+    expect(tester.getRect(last).right, greaterThan(strip.right));
+    final right = find.bySemanticsLabel('Scroll controls right');
+    for (var i = 0; i < 10 && tester.getRect(last).right > strip.right; i++) {
+      await tester.tap(right);
+      await tester.pumpAndSettle();
+    }
+    expect(tester.getRect(last).right, lessThanOrEqualTo(strip.right));
+    await tester.tap(last);
+    expect(hits, ['Six']);
+    // A mouse wheel moves the strip back.
+    final before = tester.getRect(last).left;
+    final pointer = TestPointer(1, PointerDeviceKind.mouse);
+    await tester.sendEventToBinding(pointer.hover(strip.center));
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, -120)));
+    await tester.pump();
+    expect(tester.getRect(last).left, greaterThan(before));
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+  });
+
+  testWidgets('an EdgeStrip that fits draws no scroll arrows', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(
+      tester,
+      const EdgeStrip(
+        groups: [
+          EdgeStripButton(icon: Ico.activity, label: 'Stats', intent: Ping()),
+        ],
+      ),
+    );
+    await tester.pump();
+    expect(find.bySemanticsLabel('Scroll controls right'), findsNothing);
+    expect(find.bySemanticsLabel('Scroll controls left'), findsNothing);
+    semantics.dispose();
   });
 }

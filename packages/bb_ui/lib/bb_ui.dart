@@ -24,6 +24,7 @@ export 'pairing.dart';
 export 'palette.dart';
 export 'parts.dart';
 export 'picker_sheet.dart';
+export 'progress_bar.dart';
 export 'property_panel.dart';
 export 'reference_chip.dart';
 export 'routes.dart';
