@@ -47,8 +47,7 @@ export function generate(tokens) {
   css.push(`  --bb-font-display: "${f.display}", "${f.sans}", sans-serif;`);
   css.push('}', '');
 
-  // The display face's axes are kit constants (tokens.dart); tokens.json may carry them.
-  const display = { opszMin: 12, opszMax: 96, width: 90, tracking: -0.03, ...tokens.display };
+  const display = { opszMin: f.opsz.min, opszMax: f.opsz.max, width: f.displayWidth, tracking: f.displayTracking };
   const shadow = (list) => (list.length ? list.map((s) => `${px(s.x)} ${px(s.y)} ${px(s.blur)} ${px(s.spread)} ${s.color}`).join(', ') : 'none');
   for (const [theme, t] of Object.entries(tokens.themes)) {
     css.push(`[data-theme="${theme}"] {`);
