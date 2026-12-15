@@ -87,8 +87,9 @@ screenshots, and the same budgets file. Exit code 0 passed, 1 a step or budget
 failed (the message names the step), 2 usage or connection error. The step
 mapping, the counts and the limits are in `docs/testing.md`, "Journeys against a
 running app". The runner needs the package config (`dart run bb_agent:bb`, or
-run `pub get` first); it imports `package:bb_ui_testing/journey_core.dart`,
-which has no Flutter dependency.
+run `pub get` first). It reads journey files with a generated copy of
+`bb_ui_testing`'s Flutter-free parser (`scripts/sync-shared-sources.sh`), so
+`bb_agent` and `bb_ui_testing` can both be pinned by the same tag.
 
 ```bash
 dart run bb_agent:bb --info "$INFO" journey journeys/smoke.yaml \

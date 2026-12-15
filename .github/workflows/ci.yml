@@ -368,3 +368,67 @@ jobs:
             exit 1
           fi
           echo "$out" | grep -q 'tokens_only' || { echo "$out" >&2; exit 1; }
+
+  git-pins-by-name:
+    name: packages pin by one tag
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - name: The generated copies are current
+        run: bash scripts/sync-shared-sources.sh --check
+      - name: One app pins bb_ui, bb_ui_testing, bb_agent and bb_lints by one ref
+        env:
+          URL: https://github.com/${{ github.repository }}.git
+          REF: ${{ github.ref_name }}
+        run: |
+          # A named ref (a tag or a branch), not a commit: pub compares the
+          # ref as written, and a published package that depends on another
+          # by path resolves that path to a commit hash, so the two pins
+          # disagree and the solve fails. bb_tokens is reached through
+          # bb_ui and is not pinned directly.
+          set -euo pipefail
+          dir="$RUNNER_TEMP/pins"
+          mkdir -p "$dir/lib"
+          cat > "$dir/pubspec.yaml" <<YAML
+          name: pins
+          publish_to: none
+          environment:
+            sdk: ^3.13.4
+          dependencies:
+            flutter:
+              sdk: flutter
+            bb_ui:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/bb_ui
+          dev_dependencies:
+            bb_ui_testing:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/bb_ui_testing
+            bb_agent:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/bb_agent
+            bb_lints:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/bb_lints
+          YAML
+          printf "import 'package:bb_ui/bb_ui.dart';\n\nfinal colors = AppColors.light;\n" > "$dir/lib/use.dart"
+          cd "$dir"
+          flutter pub get
+          dart analyze --fatal-infos lib

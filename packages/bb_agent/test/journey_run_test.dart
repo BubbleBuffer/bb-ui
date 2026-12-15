@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bb_agent/src/journey_run.dart';
-import 'package:bb_ui_testing/journey_core.dart';
+import 'package:bb_agent/src/journey_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _png = [137, 80, 78, 71, 13, 10, 26, 10];

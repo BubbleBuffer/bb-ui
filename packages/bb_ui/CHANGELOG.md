@@ -9,6 +9,14 @@ Nothing breaking; additive. A strip without `pinLast` is unchanged.
   between them and the pinned group. Keyboard and screen-reader order stay as
   drawn. If the pinned group leaves too little room to scroll, everything
   scrolls as before.
+- `bb_agent` 0.3.1: pinning `bb_agent` and `bb_ui_testing` by the same tag
+  failed pub's version solve in 0.16.0, because `bb_agent` depended on
+  `bb_ui_testing` by path and pub then saw two different git sources. `bb_agent`
+  no longer depends on it; the journey file parser is a generated copy
+  (`scripts/sync-shared-sources.sh`). Pin `bb_ui`, `bb_ui_testing`, `bb_agent`
+  and `bb_lints` by one tag. `bb_ui` still depends on `bb_tokens` by path, so
+  pin only `bb_ui` and import the tokens through `package:bb_ui/tokens.dart`
+  (or pin both by commit).
 
 ## 0.16.0
 

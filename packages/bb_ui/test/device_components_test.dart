@@ -490,6 +490,7 @@ void main() {
     final hits = <Object?>[];
     for (final (width, scale, pinLast, inView) in cases) {
       hits.clear();
+      await tester.pumpWidget(const SizedBox()); // a fresh strip each time
       await _pump(
         tester,
         size: Size(width, 600),
