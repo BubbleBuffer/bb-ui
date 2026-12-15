@@ -164,8 +164,7 @@ class BbCanvasInput {
   /// A primary drag while one of these keys is down pans; Space when null.
   final Set<LogicalKeyboardKey>? panKeys;
 
-  Set<LogicalKeyboardKey> get _panKeys =>
-      panKeys ?? {LogicalKeyboardKey.space};
+  Set<LogicalKeyboardKey> get _panKeys => panKeys ?? {LogicalKeyboardKey.space};
 
   /// The device kinds whose drag pans when no tool takes it.
   final Set<PointerDeviceKind> unclaimedDragPans;

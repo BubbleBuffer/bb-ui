@@ -167,11 +167,14 @@ class ZoomControl extends StatelessWidget {
                 excludeSemantics: true,
                 child: Text(
                   percentText,
-                  style: ts(
-                    context.type.uiSmall,
-                    c.textPrimary,
-                    weight: Weight.strong,
-                  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                  style:
+                      ts(
+                        context.type.uiSmall,
+                        c.textPrimary,
+                        weight: Weight.strong,
+                      ).copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                 ),
               ),
             ),
