@@ -411,10 +411,13 @@
 }
 .bb-confirm-buttons[data-row] {
   flex-direction: row;
+  align-items: center;
 }
 .bb-confirm-buttons[data-row] > * {
   flex: 1 1 0;
+  width: 0;
   min-width: 0;
+  box-sizing: border-box;
 }
 .bb-dialog-btn {
   --bb-dlg-base: var(--bb-accent);

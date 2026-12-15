@@ -94,7 +94,7 @@ export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
             ref={[trap, place]}
           >
             <ActionsContext value={scope}>
-              {popover ? options.builder({ close }) : <Surface child={options.builder({ close })} />}
+              {popover ? options.builder({ close }) : <Surface readsAsText child={options.builder({ close })} />}
             </ActionsContext>
           </div>
         </div>

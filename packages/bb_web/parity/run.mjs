@@ -75,7 +75,10 @@ async function semantics(page, cdp) {
         const round = (n) => Math.round(n * 10) / 10;
         // The AX tree does not list nodes in reading order; the document does.
         const order = [...document.querySelectorAll('*')].indexOf(own);
-        return { order, id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
+        const group = this.nodeType === 3 ? own.closest('[role=text]') : null;
+        let groupRect = null;
+        if (group) { const g = group.getBoundingClientRect(); groupRect = [round(g.left), round(g.top), round(g.width), round(g.height)]; }
+        return { order, group: group ? [...document.querySelectorAll('[role=text]')].indexOf(group) : null, groupRect, id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
           rect: [round(r.left), round(r.top), round(r.width), round(r.height)], text: this.nodeType === 3 ? this.textContent : null };
       }`,
     });
@@ -95,7 +98,14 @@ async function semantics(page, cdp) {
       entry.focused = props.focused === true;
     }
     entry.rect = info.rect;
-    out.push({ entry, order: info.order });
+    // Texts under one role="text" element are read as one text (Flutter merges them): one entry with its box.
+    const merged = info.group === null ? null : out.find((o) => o.group === info.group);
+    if (merged) {
+      merged.entry.label += ` ${entry.label}`;
+      continue;
+    }
+    if (info.group !== null) entry.rect = info.groupRect;
+    out.push({ entry, order: info.order, group: info.group });
   }
   return out.map((o, i) => [o, i]).sort((a, b) => a[0].order - b[0].order || a[1] - b[1]).map(([o]) => o.entry);
 }

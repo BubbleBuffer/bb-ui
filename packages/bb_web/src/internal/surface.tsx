@@ -6,6 +6,8 @@ export interface SurfaceProps {
   radius?: string;
   padding?: string;
   width?: string;
+  /** The texts inside are read as one, as the Flutter kit merges a modal panel's. */
+  readsAsText?: boolean;
   child: JSX.Element;
 }
 
@@ -15,6 +17,7 @@ export function Surface(props: SurfaceProps): JSX.Element {
     <div
       id={props.id}
       class="bb-menu-surface"
+      role={props.readsAsText ? 'text' : undefined}
       style={{ '--bb-surface-w': props.width, '--bb-surface-pad': props.padding, '--bb-surface-radius': props.radius }}
     >
       <div class="bb-menu-clip">{props.child}</div>
