@@ -211,8 +211,17 @@ everything else, so the dark theme is the whole of a dark-first product.
   the buttons in one row when the dialog is wide enough) and `ToastCard` with `showToast`,
   which places a card on the root overlay, counts down with a line along its
   edge (none with reduced motion) and removes itself.
+- Canvas: `BbViewport` (zoom, offset, limits, bounds, fit, reveal and the
+  screen/content mapping, no widgets) and `BbCanvas` (wheel, trackpad, touch,
+  middle-button and Space panning, pointer routing to an app-side
+  `BbCanvasTool`, parts in content coordinates), with `BbViewportActions` for
+  the zoom Intents. See [docs/canvas.md](../../docs/canvas.md).
+- Progress: `ProgressBar` is a thin bar for work with a known (`value`, 0 to
+  1) or unknown (`null`, a sliding segment) amount left, such as a transfer; it
+  reports its percentage through semantics.
 - Session chrome: `EdgeTab` (the resting tab) and `EdgeStrip` with
-  `EdgeStripButton`s hang from the top edge; `MetricsPanel` with `Sparkline`
+  `EdgeStripButton`s hang from the top edge (a strip wider than its space
+  scrolls sideways, with arrows at both ends); `MetricsPanel` with `Sparkline`
   shows live numbers; `DisplayPicker` draws the screens of a machine to scale
   as a map and a list, and the number keys 1 to 9 pick one.
 

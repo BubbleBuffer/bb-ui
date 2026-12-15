@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.15.3
+
+Nothing breaking; additive.
+
+- `EdgeStrip` no longer overflows a narrow window. A strip that fits keeps its
+  size; one that does not fills the space and scrolls sideways, with arrow
+  buttons at both ends, the mouse wheel and touch drag, and keyboard focus
+  scrolls the focused control into view.
+- `ProgressBar`: a thin bar, determinate (`value` 0 to 1) or indeterminate
+  (`value` null, a sliding segment that rests with reduced motion), reporting
+  its percentage and `semanticLabel` through semantics.
+
 ## 0.15.2
 
 Nothing breaking; additive.
