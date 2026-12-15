@@ -46,7 +46,11 @@ VoidCallback? _handler(
   if (route == null) return own;
   final inRoute = _actionInRoute(context, intent);
   if (inRoute != null) {
-    return inRoute.isEnabled(intent, context) ? own : null;
+    return (inRoute is ContextAction<Intent>
+            ? inRoute.isEnabled(intent, context)
+            : inRoute.isEnabled(intent))
+        ? own
+        : null;
   }
   if (pick && route.answersPick && intent is PickIntent<Object?>) {
     return () => Navigator.of(context).pop(intent.value);
