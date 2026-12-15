@@ -1,7 +1,7 @@
 # bb_agent
 
 A debug bridge that lets an AI agent see and operate a running Flutter app (a
-"DOM" for Flutter), plus a command-line client. Released with bb_ui 0.15.0; hot reload since 0.2.0 (bb_ui 0.15.1).
+"DOM" for Flutter), plus a command-line client. Released with bb_ui 0.16.0; hot reload since 0.2.0 (bb_ui 0.15.1); journeys since 0.3.0.
 
 ## Enable
 
