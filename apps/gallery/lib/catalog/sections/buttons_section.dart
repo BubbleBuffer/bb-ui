@@ -5,6 +5,9 @@ import '../catalog_model.dart';
 
 const _unavailable = UnavailableIntent();
 
+/// Shrinks a button that would fill the width it is given.
+Widget _fit(Widget child) => IntrinsicWidth(child: child);
+
 final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
     'PrimaryButton',
@@ -84,21 +87,26 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
     'TextBtn',
     (context, _) => Examples([
-      Example('Default', TextBtn('Share', intent: pressed)),
-      Example('With icon', TextBtn('Link', icon: Ico.link, intent: pressed)),
+      Example('Default', _fit(TextBtn('Share', intent: pressed))),
+      Example(
+        'With icon',
+        _fit(TextBtn('Link', icon: Ico.link, intent: pressed)),
+      ),
       Example(
         'Colour',
-        TextBtn(
-          'Delete',
-          color: KitInks.of(context.colors).danger,
-          intent: pressed,
+        _fit(
+          TextBtn(
+            'Delete',
+            color: KitInks.of(context.colors).danger,
+            intent: pressed,
+          ),
         ),
       ),
-      const Example('Disabled', TextBtn('Share', intent: _unavailable)),
+      Example('Disabled', _fit(TextBtn('Share', intent: _unavailable))),
       for (final size in ControlSize.values)
         Example(
           'size ${size.name}',
-          TextBtn('Share', size: size, intent: pressed),
+          _fit(TextBtn('Share', size: size, intent: pressed)),
         ),
     ]),
   ),

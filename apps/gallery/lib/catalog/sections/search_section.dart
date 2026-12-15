@@ -85,47 +85,56 @@ final searchSection = CatalogSection('search', 'Search', [
     (context, _) => Examples([
       Example(
         'Live',
-        Stage(
-          width: Widths.palette,
-          height: Sample.panelStage,
-          child: Typed(
-            builder: (context, controller, _) => Live<String?>(
-              initial: null,
-              builder: (context, kind, put) => ListenableBuilder(
-                listenable: controller,
-                builder: (context, _) => SearchPanel(
-                  controller: controller,
-                  placeholder: 'Search the notes…',
-                  idleNote: 'Type to search.',
-                  onQueryChanged: (_) {},
-                  onPick: (_) {},
-                  sections: [
-                    for (final section in _sections(controller.text))
-                      if (kind == null || section.id == kind) section,
-                  ],
-                  narrowedNote: kind == null ? null : 'Showing only $kind',
-                  filters: SearchTypeChips(
-                    chips: [
-                      SearchTypeChip(
-                        id: 'all',
-                        label: 'All',
-                        selected: kind == null,
-                        intent: put(null),
-                      ),
-                      for (final name in const ['Documents', 'Chats'])
-                        SearchTypeChip(
-                          id: name,
-                          label: name,
-                          selected: kind == name,
-                          intent: put(kind == name ? null : name),
+        // The panel takes focus when it opens, which would scroll the page to
+        // it; it is built when asked for.
+        Live<bool>(
+          initial: false,
+          builder: (context, shown, show) => !shown
+              ? SecondaryButton(label: 'Show panel', intent: show(true))
+              : Stage(
+                  width: Widths.palette,
+                  height: Sample.panelStage,
+                  child: Typed(
+                    builder: (context, controller, _) => Live<String?>(
+                      initial: null,
+                      builder: (context, kind, put) => ListenableBuilder(
+                        listenable: controller,
+                        builder: (context, _) => SearchPanel(
+                          controller: controller,
+                          placeholder: 'Search the notes…',
+                          idleNote: 'Type to search.',
+                          onQueryChanged: (_) {},
+                          onPick: (_) {},
+                          sections: [
+                            for (final section in _sections(controller.text))
+                              if (kind == null || section.id == kind) section,
+                          ],
+                          narrowedNote: kind == null
+                              ? null
+                              : 'Showing only $kind',
+                          filters: SearchTypeChips(
+                            chips: [
+                              SearchTypeChip(
+                                id: 'all',
+                                label: 'All',
+                                selected: kind == null,
+                                intent: put(null),
+                              ),
+                              for (final name in const ['Documents', 'Chats'])
+                                SearchTypeChip(
+                                  id: name,
+                                  label: name,
+                                  selected: kind == name,
+                                  intent: put(kind == name ? null : name),
+                                ),
+                            ],
+                          ),
+                          selectionResetKey: Object.hash(controller.text, kind),
                         ),
-                    ],
+                      ),
+                    ),
                   ),
-                  selectionResetKey: Object.hash(controller.text, kind),
                 ),
-              ),
-            ),
-          ),
         ),
       ),
     ]),
