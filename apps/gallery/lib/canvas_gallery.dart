@@ -6,13 +6,15 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import 'gallery_tokens.dart';
-
 const _board = Rect.fromLTWH(0, 0, 1200, 800);
 const _gridStep = 100.0;
 const _minZoom = 0.25;
 const _maxZoom = 8.0;
 const _minSide = 4.0;
+const _samples = [
+  Rect.fromLTWH(200, 150, 300, 200),
+  Rect.fromLTWH(600, 400, 250, 250),
+];
 
 /// Draws a rectangle by dragging; the app owns what a drawing is.
 class _RectTool extends BbCanvasTool {
@@ -58,10 +60,7 @@ class _CanvasGalleryState extends State<CanvasGallery> {
     bounds: BbViewportBounds.reachable,
     contentBounds: _board,
   );
-  final _rects = <Rect>[
-    const Rect.fromLTWH(200, 150, 300, 200),
-    const Rect.fromLTWH(600, 400, 250, 250),
-  ];
+  final _rects = <Rect>[..._samples];
   Rect? _draft;
   late final _tool = _RectTool(({draft, committed}) {
     setState(() {

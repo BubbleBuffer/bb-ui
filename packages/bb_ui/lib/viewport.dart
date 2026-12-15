@@ -6,7 +6,10 @@
 /// input, such as a remote picture that zooms.
 library;
 
-import 'package:flutter/foundation.dart';
+// The fields are private and the parameters public, so they cannot be
+// initializing formals.
+// ignore_for_file: prefer_initializing_formals
+
 import 'package:flutter/widgets.dart';
 
 const _epsilon = 1e-9;

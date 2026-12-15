@@ -1,4 +1,3 @@
-import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui_gallery/gallery.dart';
 import 'package:bb_ui_testing/bb_ui_testing.dart';
 import 'package:flutter/gestures.dart';

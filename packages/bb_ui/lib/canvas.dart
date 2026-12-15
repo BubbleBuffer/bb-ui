@@ -132,7 +132,7 @@ class BbCanvasInput {
     this.trackpad = true,
     this.touch = true,
     this.middleButtonPans = true,
-    this.panKeys = const {LogicalKeyboardKey.space},
+    this.panKeys,
     this.unclaimedDragPans = const {
       PointerDeviceKind.touch,
       PointerDeviceKind.mouse,
@@ -161,8 +161,11 @@ class BbCanvasInput {
   /// A drag with the middle button pans, wherever it starts.
   final bool middleButtonPans;
 
-  /// A primary drag while one of these keys is down pans.
-  final Set<LogicalKeyboardKey> panKeys;
+  /// A primary drag while one of these keys is down pans; Space when null.
+  final Set<LogicalKeyboardKey>? panKeys;
+
+  Set<LogicalKeyboardKey> get _panKeys =>
+      panKeys ?? {LogicalKeyboardKey.space};
 
   /// The device kinds whose drag pans when no tool takes it.
   final Set<PointerDeviceKind> unclaimedDragPans;
@@ -261,7 +264,7 @@ class _BbCanvasState extends State<BbCanvas> {
 
   // Keys -------------------------------------------------------------------
 
-  bool _panKeysDown() => widget.input.panKeys.any(
+  bool _panKeysDown() => widget.input._panKeys.any(
     HardwareKeyboard.instance.logicalKeysPressed.contains,
   );
 
