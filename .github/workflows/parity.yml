@@ -1,0 +1,67 @@
+name: parity
+
+# The web kit against the Flutter kit. How it works: parity/README.md. The
+# recording of the Flutter kit is checked by the job parity-flutter in ci.yml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # A label can approve a change to the exceptions, so it runs the check again.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pairs:
+    name: both kits have every component
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node --test parity/pairs.test.mjs
+      - name: Compare the two kits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'parity-exception-approved') && '--approved' || '' }}
+        run: node parity/pairs.mjs ${BASE:+--base "$BASE"} $APPROVED
+
+  web:
+    name: web kit matches the recording
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: packages/bb_web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/bb_web/package-lock.json
+      - run: npm ci
+      - run: npm run tokens:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run parity
+      - run: npm run parity:compare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: parity-web
+          path: packages/bb_web/build/parity
+          if-no-files-found: ignore

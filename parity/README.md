@@ -134,3 +134,36 @@ One frame per theme, named `start`, then one per step, named `<n>:<step name>`:
   - `icon`: `name` (the `Ico`), `rect` (its square), `color`, `stroke` in
     Lucide's 24-unit grid (1.55, 2 or 2.5).
 - Text cursors and selections are not recorded.
+
+## Every component in both kits
+
+`node parity/pairs.mjs` reads both kits' source and fails when:
+
+- a public widget or `show…` function of one kit is missing in the other, or a
+  prop is;
+- no scenario sets a shared prop, uses a value of its enum, or shows a control
+  hovered, pressed, focused and disabled;
+- an entry in `exceptions.json` or `backlog.json` is no longer true.
+
+A new component therefore lands in both kits, with a scenario, in one pull
+request. The message names the file to add.
+
+In a pull request the check also compares the lists with the base branch:
+
+- `backlog.json` may only lose entries. There is no override.
+- `exceptions.json` and `tolerance.json` may only change when the pull request
+  has the label `parity-exception-approved`. The owner sets it; an agent asks.
+  GitHub lets everyone with write access set labels, so this is a rule people
+  keep, not a lock.
+
+An exception says why the other platform cannot or should not have the thing.
+"Not built yet" is not a reason.
+
+## Changing a component
+
+1. Change both kits and the scenario.
+2. Push. `parity-flutter` fails and uploads the new recording as
+   `parity-reference`. Look at its screenshots, then commit it to
+   `parity/reference/`.
+3. In `packages/bb_web`, `npm run parity` and `npm run parity:compare` show what
+   the web kit does differently. This part runs on any machine with Node.
