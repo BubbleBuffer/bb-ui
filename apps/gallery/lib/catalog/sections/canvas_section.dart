@@ -78,6 +78,8 @@ class _Board extends CustomPainter {
   bool shouldRepaint(_Board old) => old.rects != rects || old.colors != colors;
 }
 
+/// ZoomControl fills the height an overlay gives it (its readout is centred
+/// in loose bounds); IntrinsicHeight keeps it one control tall.
 class _BoardDemo extends StatefulWidget {
   const _BoardDemo();
 
@@ -121,11 +123,13 @@ class _BoardDemoState extends State<_BoardDemo> {
             padding: const EdgeInsets.all(Space.sm),
             child: ListenableBuilder(
               listenable: _viewport,
-              builder: (context, _) => ZoomControl(
-                zoom: _viewport.zoom,
-                min: _viewport.lowestZoom,
-                max: _viewport.highestZoom,
-                fit: const ZoomFitIntent(),
+              builder: (context, _) => IntrinsicHeight(
+                child: ZoomControl(
+                  zoom: _viewport.zoom,
+                  min: _viewport.lowestZoom,
+                  max: _viewport.highestZoom,
+                  fit: const ZoomFitIntent(),
+                ),
               ),
             ),
           ),
@@ -187,11 +191,13 @@ class _TransformDemoState extends State<_TransformDemo> {
             padding: const EdgeInsets.all(Space.sm),
             child: ListenableBuilder(
               listenable: _viewport,
-              builder: (context, _) => ZoomControl(
-                zoom: _viewport.zoom,
-                min: _viewport.lowestZoom,
-                max: _viewport.highestZoom,
-                fit: const ZoomFitIntent(),
+              builder: (context, _) => IntrinsicHeight(
+                child: ZoomControl(
+                  zoom: _viewport.zoom,
+                  min: _viewport.lowestZoom,
+                  max: _viewport.highestZoom,
+                  fit: const ZoomFitIntent(),
+                ),
               ),
             ),
           ),

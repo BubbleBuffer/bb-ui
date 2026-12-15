@@ -167,7 +167,7 @@ const _widths = [
   ('content', Widths.content),
 ];
 
-final tokensSection = CatalogSection('tokens', 'Colours', [
+final tokensSection = CatalogSection('colours', 'Colours', [
   CatalogEntry(
     'AppColors',
     (context, _) => Wrap(
