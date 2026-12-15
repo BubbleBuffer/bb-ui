@@ -61,8 +61,10 @@ final color = await showPopover<Color>(
 );
 ```
 
-An Action for the Intent inside the popover, or an enabled Action of the same
-`PickIntent<T>` type above the opener, answers instead. Sheets and modal
+An Action for the Intent placed inside the popover answers instead (a disabled
+one disables the row, since 0.17), and so does an Action of the same
+`PickIntent<T>` type at the opener, which is tried when nothing in the popover
+maps it. Sheets and modal
 panels do not pop on a `PickIntent`; use `Navigator.pop` there.
 
 ## Route content sees the opener's Actions
@@ -74,8 +76,11 @@ from. A route is pushed on the `Navigator`, which is usually above the
 `Actions` of the screen that opened it, so until 0.14 every route had to bring
 its own `Actions`, or the controls in it stayed disabled.
 
-- Actions inside the route still win. An Intent that nothing in the route
-  answers (no Action, or only a disabled one) is looked up at the opener.
+- Actions inside the route still win, enabled or not: a disabled one inside
+  the route disables the control (0.17; before, it fell through to the pick or
+  the opener). An Intent that nothing in the route maps is looked up at the
+  opener. Actions above the navigator are not inside the route, so a disabled
+  one there never blocks the opener's.
 - If the opener is no longer mounted (its screen was replaced while the route
   was open), the Intent has no Action: the control is disabled, nothing
   throws.

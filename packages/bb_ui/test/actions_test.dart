@@ -4,21 +4,40 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'ping_support.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Widget Function(Widget app)? above,
+}) async {
   await tester.pumpWidget(
     AppTheme(
       colors: AppColors.light,
       density: Density.pointer,
-      child: WidgetsApp(
-        color: const Color(0xFFFFFFFF),
-        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
-          settings: settings,
-          pageBuilder: (context, _, _) => builder(context),
+      child: (above ?? (w) => w)(
+        WidgetsApp(
+          color: const Color(0xFFFFFFFF),
+          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (context, _, _) => builder(context),
+          ),
+          home: Center(child: child),
         ),
-        home: Center(child: child),
       ),
     ),
   );
+}
+
+bool _markEnabled(WidgetTester t, String label) => t
+    .widget<ControlMark>(
+      find
+          .ancestor(of: find.text(label), matching: find.byType(ControlMark))
+          .first,
+    )
+    .enabled;
+
+Future<void> _closeRoute(WidgetTester t) async {
+  t.state<NavigatorState>(find.byType(Navigator)).pop();
+  await t.pumpAndSettle();
 }
 
 void main() {
@@ -282,13 +301,23 @@ void main() {
                 : const SizedBox();
           },
         ),
+        above: (app) => Actions(
+          actions: {_Open: IntentAction<_Open>((i, _) => ran.add(i.id))},
+          child: app,
+        ),
       );
       showModalPanel<void>(
         t.element(find.text('anchor')),
         (_) => StatefulBuilder(
           builder: (context, setState) {
             rebuildRoute = setState;
-            return const MenuItem(label: 'Row', intent: Ping('row'));
+            return MenuList(
+              key: UniqueKey(), // a rebuild reaches the rows
+              children: const [
+                MenuItem(label: 'Row', intent: Ping('row')),
+                MenuItem(label: 'Root', intent: _Open(7)),
+              ],
+            );
           },
         ),
       );
@@ -298,13 +327,172 @@ void main() {
 
       hideOpener(() => shown = false);
       await t.pump();
+      // Only the Action above the navigator still answers, whether or not the
+      // route has rebuilt since.
+      await t.tap(find.text('Row'));
+      await t.tap(find.text('Root'));
+      expect(ran, ['row', 7]);
       rebuildRoute(() {});
       await t.pump();
       await t.tap(find.text('Row'));
-      expect(ran, ['row']);
+      await t.tap(find.text('Root'));
+      expect(ran, ['row', 7, 7]);
       expect(t.takeException(), isNull);
     },
   );
+
+  testWidgets('a disabled pick row stays put and the menu stays open', (
+    t,
+  ) async {
+    await _pump(t, const Text('anchor'));
+    final result = showPopover<int>(
+      t.element(find.text('anchor')),
+      Rect.zero,
+      (_) => const MenuList(
+        children: [
+          MenuItem(label: 'One', intent: PickIntent(1), enabled: false),
+          MenuItem(label: 'Two', intent: PickIntent(2)),
+        ],
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(_markEnabled(t, 'One'), isFalse);
+    expect(_markEnabled(t, 'Two'), isTrue);
+    await t.tap(find.text('One'));
+    await t.pumpAndSettle();
+    expect(find.text('Two'), findsOneWidget);
+    await t.tap(find.text('Two'));
+    await t.pumpAndSettle();
+    expect(await result, 2);
+  });
+
+  testWidgets(
+    'a closesMenu row closes the popover, then runs the opener Action',
+    (t) async {
+      final ran = <bool>[]; // whether the menu was still open when it ran
+      var allowed = true;
+      late StateSetter rebuild;
+      const row = MenuItem(label: 'Row', intent: Ping('row'), closesMenu: true);
+      await _pump(
+        t,
+        StatefulBuilder(
+          builder: (context, setState) {
+            rebuild = setState;
+            return Actions(
+              actions: {
+                Ping: IntentAction<Ping>(
+                  (_, c) => ran.add(Navigator.of(c).canPop()),
+                  enabled: (_) => allowed,
+                ),
+              },
+              child: const Text('anchor'),
+            );
+          },
+        ),
+      );
+      final anchor = t.element(find.text('anchor'));
+      showPopover<void>(
+        anchor,
+        Rect.zero,
+        (_) => const MenuList(children: [row]),
+      );
+      await t.pumpAndSettle();
+      await t.tap(find.text('Row'));
+      await t.pumpAndSettle();
+      expect(ran, [false]);
+      expect(find.text('Row'), findsNothing);
+
+      // Disabled while the opener's Action is, and then it closes nothing.
+      rebuild(() => allowed = false);
+      await t.pump();
+      showPopover<void>(
+        anchor,
+        Rect.zero,
+        (_) => const MenuList(children: [row]),
+      );
+      await t.pumpAndSettle();
+      expect(_markEnabled(t, 'Row'), isFalse);
+      await t.tap(find.text('Row'));
+      await t.pumpAndSettle();
+      expect(ran, [false]);
+      expect(find.text('Row'), findsOneWidget);
+      await _closeRoute(t);
+
+      // Outside a popover it pops nothing and just runs.
+      rebuild(() => allowed = true);
+      await t.pump();
+      showModalPanel<void>(anchor, (_) => row);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Row'));
+      await t.pumpAndSettle();
+      expect(ran, [false, true]);
+      expect(find.text('Row'), findsOneWidget);
+    },
+  );
+
+  testWidgets('an Action inside the route is the answer, one above is not', (
+    t,
+  ) async {
+    // Inside the route: a disabled Action disables the pick row.
+    await _pump(t, const Text('anchor'));
+    final anchor = t.element(find.text('anchor'));
+    final inside = showPopover<int>(
+      anchor,
+      Rect.zero,
+      (_) => Actions(
+        actions: {
+          PickIntent<int>: IntentAction<PickIntent<int>>(
+            (_, _) {},
+            enabled: (_) => false,
+          ),
+        },
+        child: const MenuList(
+          children: [MenuItem(label: 'One', intent: PickIntent(1))],
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(_markEnabled(t, 'One'), isFalse);
+    await t.tap(find.text('One'));
+    await t.pumpAndSettle();
+    expect(find.text('One'), findsOneWidget);
+    await _closeRoute(t);
+    expect(await inside, isNull);
+
+    // Above the navigator: disabled root Actions block neither the opener's
+    // Action nor the pick.
+    final ran = <Object?>[];
+    await _pump(
+      t,
+      Answer(onPing: (p) => ran.add(p.tag), child: const Text('anchor')),
+      above: (app) => Actions(
+        actions: {
+          Ping: IntentAction<Ping>((_, _) {}, enabled: (_) => false),
+          PickIntent<int>: IntentAction<PickIntent<int>>(
+            (_, _) {},
+            enabled: (_) => false,
+          ),
+        },
+        child: app,
+      ),
+    );
+    final result = showPopover<int>(
+      t.element(find.text('anchor')),
+      Rect.zero,
+      (_) => const MenuList(
+        children: [
+          MenuItem(label: 'Ping', intent: Ping('p')),
+          MenuItem(label: 'Two', intent: PickIntent(2)),
+        ],
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('Ping'));
+    expect(ran, ['p']);
+    await t.tap(find.text('Two'));
+    await t.pumpAndSettle();
+    expect(await result, 2);
+  });
 }
 
 class _Open extends ValueIntent {

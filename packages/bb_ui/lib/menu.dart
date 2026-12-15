@@ -79,6 +79,8 @@ class MenuItem extends StatelessWidget {
     this.danger = false,
     this.onHover,
     this.firstLine = false,
+    this.enabled = true,
+    this.closesMenu = false,
   });
   final String label;
 
@@ -86,8 +88,22 @@ class MenuItem extends StatelessWidget {
   /// tertiary italics.
   final bool firstLine;
 
-  /// What a tap does. With no enabled Action for it the row is inert.
+  /// What a tap does. With no enabled Action for it the row is inert but keeps
+  /// its look; [enabled] and [closesMenu] rows are also drawn disabled.
   final Intent intent;
+
+  /// False draws the row disabled and does not run [intent], whatever the
+  /// Intent would resolve to. Semantics and the control inventory report it
+  /// disabled. For a pick row: `enabled: valid`.
+  final bool enabled;
+
+  /// Closes the popover the row is in, then runs [intent]: for a command that
+  /// opens a dialog or a file chooser. The handler is resolved as usual (in the
+  /// route first, then at the opener), so the row is disabled when nothing
+  /// enabled answers. Outside a popover it pops nothing and just runs the
+  /// Intent. A [PickIntent] row already closes its popover; this has no
+  /// further effect there.
+  final bool closesMenu;
   final Ico? icon;
   final Widget? leading;
   final Widget? trailing;
@@ -100,14 +116,33 @@ class MenuItem extends StatelessWidget {
     final c = context.colors;
     final ty = context.type;
     final m = context.metrics;
-    final color = danger ? c.inlineCodeText : null;
+    var tap = enabled ? intentHandler(context, intent) : null;
+    final run = tap;
+    if (run != null &&
+        closesMenu &&
+        intent is! PickIntent<Object?> &&
+        ModalRoute.of(context) is PopoverRoute) {
+      final navigator = Navigator.of(context);
+      tap = () {
+        navigator.pop();
+        run();
+      };
+    }
+    final on = tap != null;
+    // Rows that merely have no Action keep their look (as before); a row the
+    // app disabled, or a closing row nothing answers, is drawn disabled.
+    final color = !enabled || (closesMenu && !on)
+        ? c.textDisabled
+        : danger
+        ? c.inlineCodeText
+        : null;
     final lead =
         leading ??
         (icon == null
             ? null
             : Icon20(icon!, size: m.icon, color: color ?? c.iconPrimary));
     Widget row = Hover(
-      onTap: intentHandler(context, intent),
+      onTap: tap,
       selected: selected,
       radius: Radii.md,
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
@@ -146,7 +181,7 @@ class MenuItem extends StatelessWidget {
       intent: intent,
       control: runtimeType,
       controlKey: key,
-      enabled: intentHandler(context, intent) != null,
+      enabled: on,
       label: label,
       icon: icon,
       child: row,

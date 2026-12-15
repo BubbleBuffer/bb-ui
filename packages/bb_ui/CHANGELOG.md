@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.17.0
+
+Additive, with one behaviour change in a rare case (the last item). See
+[docs/migration-0.17.md](../../docs/migration-0.17.md).
+
+- `MenuItem.enabled` (default true): false draws the row disabled, does not run
+  its intent, and reports disabled to semantics and `ControlMark`, whatever the
+  intent would resolve to. For a pick menu with invalid choices:
+  `MenuItem(label: l, intent: PickIntent(x), enabled: valid)`.
+- `MenuItem.closesMenu` (default false): a tap or keyboard activation closes
+  the popover the row is in, then runs its intent, so a command that opens a
+  dialog or file chooser runs with the menu already closed. The Action can sit
+  only at the widget that opened the menu; the row is disabled when nothing
+  enabled answers. Outside a popover it pops nothing.
+- A disabled Action placed inside a route now wins: in `showPopover`,
+  `showModalPanel` and `showSheet` content, an Action for the Intent inside
+  the route is the answer, enabled or not. A disabled one disables the
+  control; before, a `PickIntent` row still picked and other Intents fell
+  through to the opener. Actions above the navigator are not inside the route
+  and never block the pick or the opener's Actions.
+
 ## 0.16.1
 
 Nothing breaking; additive. A strip without `pinLast` is unchanged.

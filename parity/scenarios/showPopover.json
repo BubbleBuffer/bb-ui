@@ -34,6 +34,29 @@
       ]
     },
     {
+      "name": "closes-menu",
+      "stage": [480, 360],
+      "themes": ["light"],
+      "disabled": ["Off"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": {
+          "showPopover": {
+            "child": {
+              "MenuList": {
+                "children": [
+                  { "MenuItem": { "key": "rename", "label": "Rename", "closesMenu": true, "intent": "Rename" } },
+                  { "MenuItem": { "key": "off", "label": "Off", "closesMenu": true, "intent": "Off" } },
+                  { "MenuItem": { "key": "locked", "label": "Locked", "enabled": false, "intent": "pick:locked" } }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "steps": [{ "tap": "open" }, { "tap": "off" }, { "tap": "locked" }, { "tap": "rename" }]
+    },
+    {
       "name": "flips",
       "stage": [400, 200],
       "themes": ["light"],

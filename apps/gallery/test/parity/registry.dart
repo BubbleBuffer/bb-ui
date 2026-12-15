@@ -335,6 +335,8 @@ final Map<String, NodeBuilder> registry = {
     danger: _bool(p, 'danger'),
     onHover: _callback(run, p, 'onHover'),
     firstLine: _bool(p, 'firstLine'),
+    enabled: p['enabled'] != false,
+    closesMenu: _bool(p, 'closesMenu'),
   ),
   'MenuSeparator': (c, p, run) => const MenuSeparator(),
   'MenuList': (c, p, run) {
