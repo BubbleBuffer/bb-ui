@@ -374,14 +374,13 @@ class BbAgent with WidgetsBindingObserver {
       case 'back':
         // What the platform back button or gesture does: the navigator pops.
         // On the root route this asks the app to exit, as the platform would.
-        await ServicesBinding.instance.defaultBinaryMessenger
-            .handlePlatformMessage(
-              SystemChannels.navigation.name,
-              SystemChannels.navigation.codec.encodeMethodCall(
-                const MethodCall('popRoute'),
-              ),
-              null,
-            );
+        ServicesBinding.instance.channelBuffers.push(
+          SystemChannels.navigation.name,
+          SystemChannels.navigation.codec.encodeMethodCall(
+            const MethodCall('popRoute'),
+          ),
+          (_) {},
+        );
         return await _after({});
       case 'act':
         final id = _target(a, needNode: true).node!.id;
