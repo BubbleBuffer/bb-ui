@@ -229,7 +229,8 @@ class _Contact {
   final PointerDeviceKind kind;
 }
 
-class _BbCanvasState extends State<BbCanvas> {
+class _BbCanvasState extends State<BbCanvas>
+    with WidgetsBindingObserver {
   final _contacts = <int, _Contact>{};
   int? _toolPointer, _panPointer;
   final _pinchIds = <int>[];
@@ -246,6 +247,14 @@ class _BbCanvasState extends State<BbCanvas> {
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(_onKey);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// The window lost focus or went away: no pointer-up will follow, so the
+  /// drag ends here.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _cancelAll(widget.tool);
   }
 
   @override
@@ -256,6 +265,7 @@ class _BbCanvasState extends State<BbCanvas> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     HardwareKeyboard.instance.removeHandler(_onKey);
     _cancelTool(widget.tool);
     super.dispose();

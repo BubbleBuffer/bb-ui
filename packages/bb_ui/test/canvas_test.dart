@@ -158,6 +158,22 @@ void main() {
     expect(tool.log, ['down 20,15', 'cancel']);
   });
 
+  testWidgets('a window losing focus mid-drag ends the drag once', (
+    tester,
+  ) async {
+    final tool = _Tool();
+    await _pump(tester, tool: tool);
+    final g = await tester.startGesture(
+      const Offset(50, 50),
+      kind: PointerDeviceKind.mouse,
+    );
+    await g.moveTo(const Offset(900, 900)); // far outside the canvas
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await g.moveBy(const Offset(10, 0));
+    await g.up();
+    expect(tool.log, ['down 20,15', 'move 445,440', 'cancel']);
+  });
+
   testWidgets(
     'middle button, Space and an unclaimed drag pan; the tool waits',
     (tester) async {
