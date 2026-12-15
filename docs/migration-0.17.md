@@ -31,3 +31,5 @@ single rule.
   field now needs one.
 - `IconBtn`, `TextBtn`, `MenuItem` and `DialogButton` report the button role and
   whether they are enabled to assistive tech, as `PrimaryButton` already did.
+- A `PlainField` or `ObscuredField` that gets the focus back reports it to
+  assistive tech.
