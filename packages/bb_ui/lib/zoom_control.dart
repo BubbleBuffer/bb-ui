@@ -140,6 +140,7 @@ class ZoomControl extends StatelessWidget {
                         minWidth: ControlSize.xxl.height,
                       ),
                       child: Center(
+                        heightFactor: 1,
                         child: Text(
                           percentText,
                           style:

@@ -1,6 +1,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 
 /// A button that opens a popover menu of [items] and shows what was picked.
@@ -14,14 +15,14 @@ Widget _menuButton(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: Space.sm,
     children: [
-      anchored(
-        (anchor) => SecondaryButton(
+      Builder(
+        builder: (anchor) => SecondaryButton(
           label: label,
           icon: Ico.more,
           intent: RunIntent((ctx) async {
             final picked = await showPopover<String>(
               anchor,
-              anchorRect(anchor),
+              globalRectOf(anchor),
               (_) => MenuList(children: items(anchor)),
             );
             if (picked != null && ctx.mounted) {
@@ -66,6 +67,11 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
               icon: Ico.clipboardPaste,
               enabled: false,
               intent: pressed,
+            ),
+            const MenuItem(
+              label: 'No Action answers',
+              icon: Ico.clipboardPaste,
+              intent: UnavailableIntent(),
             ),
             MenuItem(
               label: 'Danger',
@@ -115,14 +121,14 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: Space.sm,
             children: [
-              anchored(
-                (anchor) => SecondaryButton(
+              Builder(
+                builder: (anchor) => SecondaryButton(
                   label: 'Folder',
                   icon: Ico.folder,
                   intent: RunIntent(
                     (ctx) => showPopover<void>(
                       anchor,
-                      anchorRect(anchor),
+                      globalRectOf(anchor),
                       (_) => MenuList(
                         children: [
                           MenuItem(

@@ -163,14 +163,14 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
         'Popover',
         Live<Color?>(
           initial: c.accent,
-          builder: (context, value, put) => anchored(
-            (anchor) => SecondaryButton(
+          builder: (context, value, put) => Builder(
+            builder: (anchor) => SecondaryButton(
               label: 'Colour',
               icon: Ico.palette,
               intent: RunIntent(
                 (ctx) => showColorPicker(
                   anchor,
-                  anchor: anchorRect(anchor),
+                  anchor: globalRectOf(anchor),
                   color: value,
                   swatches: swatches,
                   onChanged: (colour) => Actions.maybeInvoke(ctx, put(colour)),

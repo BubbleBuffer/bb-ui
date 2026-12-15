@@ -483,25 +483,34 @@ class PanelRow extends StatelessWidget {
   });
   final Widget child;
 
-  /// What a tap does; null draws a plain, non-tappable row.
+  /// What a tap does; null draws a plain, non-tappable row in its normal look.
+  /// With no enabled Action for it the row is inert and drawn disabled (half
+  /// strength).
   final Intent? intent;
   final bool selected;
   final EdgeInsetsGeometry? padding;
 
   @override
-  Widget build(BuildContext context) => ControlMark(
-    intent: intent,
-    control: runtimeType,
-    controlKey: key,
-    enabled: intentHandler(context, intent) != null,
-    child: Hover(
-      onTap: intentHandler(context, intent),
-      selected: selected,
-      selectedColor: context.colors.bgPressed,
-      borderRadius: context.shape.ctl,
-      padding:
-          padding ?? EdgeInsets.symmetric(horizontal: context.metrics.insetX),
-      child: child,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final onTap = intentHandler(context, intent);
+    return ControlMark(
+      intent: intent,
+      control: runtimeType,
+      controlKey: key,
+      enabled: onTap != null,
+      child: Opacity(
+        opacity: intent != null && onTap == null ? Alpha.muted : 1,
+        child: Hover(
+          onTap: onTap,
+          selected: selected,
+          selectedColor: context.colors.bgPressed,
+          borderRadius: context.shape.ctl,
+          padding:
+              padding ??
+              EdgeInsets.symmetric(horizontal: context.metrics.insetX),
+          child: child,
+        ),
+      ),
+    );
+  }
 }

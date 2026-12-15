@@ -65,11 +65,7 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
       Example('Default', OutlineButton(label: 'Manage', intent: pressed)),
       Example(
         'With icon',
-        OutlineButton(
-          label: 'Export',
-          icon: Icon20(Ico.download, color: context.colors.textPrimary),
-          intent: pressed,
-        ),
+        OutlineButton(label: 'Export', icon: Ico.download, intent: pressed),
       ),
       Example(
         'Danger',

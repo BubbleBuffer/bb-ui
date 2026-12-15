@@ -109,7 +109,9 @@ class SwatchButton extends StatelessWidget {
   final Color? color;
 
   /// What a tap or activation does; null, or no enabled Action for it,
-  /// disables interaction.
+  /// disables interaction. With an Intent nothing answers the swatch is drawn
+  /// disabled (half strength, its colour still readable); with none it is a
+  /// plain swatch in its normal look.
   final Intent? intent;
 
   /// Draws an accent selection ring around the swatch.
@@ -152,29 +154,32 @@ class SwatchButton extends StatelessWidget {
           onTap: onPressed,
           lift: 0,
           radius: Radii.sm,
-          child: Container(
-            width: dim,
-            height: dim,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Radii.sm),
-              border: Border.all(
-                color: selected
-                    ? c.accent
-                    : enabled
-                    ? c.borderStrong
-                    : c.borderSubtle,
-                width: selected ? Stroke.bold : Stroke.hair,
+          child: Opacity(
+            opacity: intent != null && !enabled ? Alpha.muted : 1,
+            child: Container(
+              width: dim,
+              height: dim,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Radii.sm),
+                border: Border.all(
+                  color: selected
+                      ? c.accent
+                      : enabled
+                      ? c.borderStrong
+                      : c.borderSubtle,
+                  width: selected ? Stroke.bold : Stroke.hair,
+                ),
               ),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.sm),
-              child: CustomPaint(
-                painter: _SwatchPainter(
-                  color: color,
-                  surface: c.bgPrimary,
-                  checkerLight: c.bgPrimary,
-                  checkerDark: c.border,
-                  noneStroke: c.palette.dangerInk,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(Radii.sm),
+                child: CustomPaint(
+                  painter: _SwatchPainter(
+                    color: color,
+                    surface: c.bgPrimary,
+                    checkerLight: c.bgPrimary,
+                    checkerDark: c.border,
+                    noneStroke: c.palette.dangerInk,
+                  ),
                 ),
               ),
             ),

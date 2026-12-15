@@ -130,9 +130,10 @@
   border-color: var(--bb-thread);
 }
 .bb-textbtn {
-  /* The Dart widget centres its label in all the width it is given. */
+  /* As wide as its content, like the Dart widget. */
   display: flex;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: var(--bb-space-xs);
