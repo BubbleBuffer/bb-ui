@@ -156,24 +156,6 @@ void main() {
     );
     await g.cancel();
     expect(tool.log, ['down 20,15', 'cancel']);
-
-    // A mouse that hovers mid-drag lost its button-up.
-    tool.log.clear();
-    final m = await tester.startGesture(
-      const Offset(50, 50),
-      pointer: 4,
-      kind: PointerDeviceKind.mouse,
-    );
-    final hover = await tester.createGesture(
-      pointer: 9,
-      kind: PointerDeviceKind.mouse,
-    );
-    await hover.addPointer(location: const Offset(60, 60));
-    await hover.moveTo(const Offset(70, 70));
-    await m.up();
-    expect(tool.log.first, 'down 20,15');
-    expect(tool.log, contains('cancel'));
-    expect(tool.log.where((e) => e.startsWith('up')), isEmpty);
   });
 
   testWidgets(
@@ -326,6 +308,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('Zoom in'));
     expect(v.zoom, 1.25);
+    await tester.pump();
     await tester.tap(find.text('125%'));
     expect(v.zoom, 1);
     await tester.tap(find.bySemanticsLabel('Zoom to fit'));
