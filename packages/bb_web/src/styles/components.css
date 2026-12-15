@@ -27,14 +27,12 @@
   text-align: center;
   background: var(--bb-hover-bg, transparent);
   border-radius: var(--bb-hover-radius, var(--bb-shape-ctl));
-  box-shadow: var(--bb-hover-shadow, none);
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color var(--bb-motion-fast) var(--bb-ease),
-    transform var(--bb-motion-fast) var(--bb-ease),
-    box-shadow var(--bb-motion-fast) var(--bb-ease);
+    transform var(--bb-motion-fast) var(--bb-ease);
 }
 .bb-hover:disabled {
   cursor: default;
@@ -42,7 +40,6 @@
 .bb-hover:not(:disabled):hover {
   transform: translateY(calc(-1px * var(--bb-hover-lift, 1)));
   background: var(--bb-hover-bg-hover, var(--bb-bg-hover));
-  box-shadow: var(--bb-hover-shadow-hover, var(--bb-hover-shadow, none));
 }
 .bb-hover[data-selected]:not(:disabled) {
   background: var(--bb-hover-bg-selected, var(--bb-bg-hover));
