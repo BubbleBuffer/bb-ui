@@ -251,7 +251,7 @@ class _EdgeStripState extends State<EdgeStrip> {
             final body = [
               for (
                 var i = 0;
-                i < (pinned ? groups.length - 1 : groups.length);
+                i < (pin ? groups.length - 1 : groups.length);
                 i++
               ) ...[if (i > 0) const _Seam(), groups[i]],
             ];
