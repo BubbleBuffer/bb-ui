@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bb_agent/src/journey_run.dart';
+import 'package:bb_ui_testing/journey_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _png = [137, 80, 78, 71, 13, 10, 26, 10];
@@ -109,36 +110,43 @@ void main() {
       jsonDecode(File('${dir.path}/report.json').readAsStringSync())
           as Map<String, Object?>;
 
-  test('maps every step to bridge commands and counts like the test driver', () {
-    late final _FakeBridge bridge;
-    bridge = _FakeBridge(
-      [
-        _node(1, role: 'button', identifier: 'add', actions: ['tap']),
-        _node(2, role: 'textfield', label: 'Name'),
-        _node(
-          4,
-          role: 'button',
-          label: 'Reset',
-          tooltip: 'Reset samples',
-          actions: ['tap'],
-        ),
-        _node(5, role: 'scrollable', label: 'List', rect: [0, 0, 200, 200]),
-        _node(6, label: 'Row 9', rect: [0, 500, 100, 20]),
-      ],
-      onCall: (command, body) {
-        if (command == 'tap' && body['target'] == 1) {
-          // The tap opens a route: a new scope appears.
-          bridge.nodes.add(_node(9, flags: ['scopesRoute']));
-        }
-        if (command == 'type') {
-          bridge.nodes[1] = _node(2, role: 'textfield', label: 'Name', value: 'Alice');
-        }
-        if (command == 'scroll') {
-          bridge.nodes[4] = _node(6, label: 'Row 9', rect: [0, 100, 100, 20]);
-        }
-      },
-    );
-    final file = write('tour.yaml', '''
+  test(
+    'maps every step to bridge commands and counts like the test driver',
+    () async {
+      late final _FakeBridge bridge;
+      bridge = _FakeBridge(
+        [
+          _node(1, role: 'button', identifier: 'add', actions: ['tap']),
+          _node(2, role: 'textfield', label: 'Name'),
+          _node(
+            4,
+            role: 'button',
+            label: 'Reset',
+            tooltip: 'Reset samples',
+            actions: ['tap'],
+          ),
+          _node(5, role: 'scrollable', label: 'List', rect: [0, 0, 200, 200]),
+          _node(6, label: 'Row 9', rect: [0, 500, 100, 20]),
+        ],
+        onCall: (command, body) {
+          if (command == 'tap' && body['target'] == 1) {
+            // The tap opens a route: a new scope appears.
+            bridge.nodes.add(_node(9, flags: ['scopesRoute']));
+          }
+          if (command == 'type') {
+            bridge.nodes[1] = _node(
+              2,
+              role: 'textfield',
+              label: 'Name',
+              value: 'Alice',
+            );
+          }
+          if (command == 'scroll') {
+            bridge.nodes[4] = _node(6, label: 'Row 9', rect: [0, 100, 100, 20]);
+          }
+        },
+      );
+      final file = write('tour.yaml', '''
 goal: Tour
 steps:
   - tap:
@@ -167,61 +175,66 @@ steps:
   - wait: 1
 ''');
 
-    final result = await _run([
-      file,
-      '--report',
-      '${dir.path}/report.json',
-      '--screenshots',
-      '${dir.path}/shots',
-    ], bridge);
+      final result = await _run([
+        file,
+        '--report',
+        '${dir.path}/report.json',
+        '--screenshots',
+        '${dir.path}/shots',
+      ], bridge);
 
-    expect(result.err, isEmpty);
-    expect(result.code, 0);
-    expect(bridge.calls, [
-      'tap {"target":1,"kind":"tap"}',
-      'shot',
-      'tap {"target":4,"kind":"long"}',
-      'shot',
-      'tap {"target":2}',
-      'type {"text":"Alice","replace":true}',
-      'shot',
-      'scroll {"target":5,"dx":0.0,"dy":100.0}',
-      'shot',
-      'key {"chord":"Arrow Down","down":true,"up":true}',
-      'shot',
-      'back {}',
-      'shot',
-      'shot',
-      'shot',
-      'shot',
-    ]);
-    expect(readReport(), {
-      'goals': [
-        {
-          'goal': 'Tour',
-          'counts': {
-            'taps': 2,
-            'textEntries': 1,
-            'scrolls': 1,
-            'keys': 2,
-            'menus': 1,
+      expect(result.err, isEmpty);
+      expect(result.code, 0);
+      expect(bridge.calls, [
+        'tap {"target":1,"kind":"tap"}',
+        'shot',
+        'tap {"target":4,"kind":"long"}',
+        'shot',
+        'tap {"target":2}',
+        'type {"text":"Alice","replace":true}',
+        'shot',
+        'scroll {"target":5,"dx":0.0,"dy":100.0}',
+        'shot',
+        'key {"chord":"Arrow Down","down":true,"up":true}',
+        'shot',
+        'back {}',
+        'shot',
+        'shot',
+        'shot',
+        'shot',
+      ]);
+      expect(readReport(), {
+        'goals': [
+          {
+            'goal': 'Tour',
+            'counts': {
+              'taps': 2,
+              'textEntries': 1,
+              'scrolls': 1,
+              'keys': 2,
+              'menus': 1,
+            },
+            'total': 6,
+            'stepCount': 9,
+            'failedStep': null,
           },
-          'total': 6,
-          'stepCount': 9,
-          'failedStep': null,
-        },
-      ],
-    });
-    final shots = Directory('${dir.path}/shots').listSync().map((f) => f.path);
-    expect(shots.length, 9);
-    expect(shots.any((p) => p.endsWith('/1-Tour-step-9.png')), isTrue);
-  });
+        ],
+      });
+      final shots = Directory('${dir.path}/shots')
+          .listSync()
+          .map((f) => f.path);
+      expect(shots.length, 9);
+      expect(shots.any((p) => p.endsWith('/1-Tour-step-9.png')), isTrue);
+    },
+  );
 
-  test('a failed step stops the run, names the step and still reports', () async {
-    final bridge = _FakeBridge([
-      _node(1, role: 'button', identifier: 'add', actions: ['tap']),
-    ]);
-    final file = write('fail.yaml', '''
+  test(
+    'a failed step stops the run, names the step and still reports',
+    () async {
+      final bridge = _FakeBridge([
+        _node(1, role: 'button', identifier: 'add', actions: ['tap']),
+      ]);
+      final file = write('fail.yaml', '''
 goal: Break it
 steps:
   - tap:
@@ -232,29 +245,30 @@ steps:
       key: add
 ''');
 
-    final result = await _run([
-      file,
-      '--report',
-      '${dir.path}/report.json',
-      '--screenshots',
-      '${dir.path}/shots',
-    ], bridge);
+      final result = await _run([
+        file,
+        '--report',
+        '${dir.path}/report.json',
+        '--screenshots',
+        '${dir.path}/shots',
+      ], bridge);
 
-    expect(result.code, 1);
-    expect(
-      result.err.single,
-      allOf(
-        contains('journey "Break it" failed at step 2'),
-        contains('{"tap":{"key":"missing"}}'),
-        contains('no node matches key "missing"'),
-      ),
-    );
-    final goal = (readReport()['goals'] as List).single as Map;
-    expect(goal['failedStep'], 2);
-    expect(goal['stepCount'], 1);
-    expect(bridge.calls, ['tap {"target":1,"kind":"tap"}', 'shot', 'shot']);
-    expect(Directory('${dir.path}/shots').listSync().length, 2);
-  });
+      expect(result.code, 1);
+      expect(
+        result.err.single,
+        allOf(
+          contains('journey "Break it" failed at step 2'),
+          contains('{"tap":{"key":"missing"}}'),
+          contains('no node matches key "missing"'),
+        ),
+      );
+      final goal = (readReport()['goals'] as List).single as Map;
+      expect(goal['failedStep'], 2);
+      expect(goal['stepCount'], 1);
+      expect(bridge.calls, ['tap {"target":1,"kind":"tap"}', 'shot', 'shot']);
+      expect(Directory('${dir.path}/shots').listSync().length, 2);
+    },
+  );
 
   test('finders match by their documented field and refuse to guess', () async {
     final nodes = [
@@ -267,7 +281,8 @@ steps:
       _node(6, role: 'button', label: 'Twin', rect: [0, 0, 5, 5]),
     ];
     List<int> ids(String kind, String text) => [
-      for (final n in findNodes(nodes, JourneySelector(kind, text))) n['id']! as int,
+      for (final n in findNodes(nodes, JourneySelector(kind, text)))
+        n['id']! as int,
     ];
     expect(ids('key', 'save'), [1]);
     expect(ids('key', 'Save'), isEmpty, reason: 'exact and case-sensitive');
@@ -281,48 +296,61 @@ steps:
       'tap:\n      text: Save': 'matches 3 nodes',
       'expect:\n      find:\n        key: save\n      present: false':
           'expected no node for key "save"',
-      'expect:\n      find:\n        tooltip: Nope': 'expected a node for tooltip',
+      'expect:\n      find:\n        tooltip: Nope':
+          'expected a node for tooltip',
     };
     for (final entry in cases.entries) {
-      final file = write('case.yaml', 'goal: Refuse\nsteps:\n  - ${entry.key}\n');
+      final file = write(
+        'case.yaml',
+        'goal: Refuse\nsteps:\n  - ${entry.key}\n',
+      );
       final result = await _run([file], _FakeBridge(nodes));
       expect(result.code, 1, reason: entry.key);
       expect(result.err.single, contains(entry.value), reason: entry.key);
     }
   });
 
-  test('usage and connection errors exit 2 and a lost app keeps its report', () async {
-    final good = write('good.yaml', 'goal: G\nsteps:\n  - back: ~\n  - back: ~\n');
-    final broken = write('broken.yaml', 'goal: [\n');
+  test(
+    'usage and connection errors exit 2 and a lost app keeps its report',
+    () async {
+      final good = write(
+        'good.yaml',
+        'goal: G\nsteps:\n  - back: ~\n  - back: ~\n',
+      );
+      final broken = write('broken.yaml', 'goal: [\n');
 
-    final cases = {
-      'no file': (<String>[], _FakeBridge([])),
-      'unknown option': ([good, '--nope'], _FakeBridge([])),
-      'missing file': (['${dir.path}/none.yaml'], _FakeBridge([])),
-      'invalid journey': ([broken], _FakeBridge([])),
-      'app not reachable': ([good], _FakeBridge([], dropAfter: 0)),
-    };
-    for (final entry in cases.entries) {
-      final result = await _run(entry.value.$1, entry.value.$2);
-      expect(result.code, 2, reason: entry.key);
-      expect(result.err, isNotEmpty, reason: entry.key);
-    }
+      final cases = {
+        'no file': (<String>[], _FakeBridge([])),
+        'unknown option': ([good, '--nope'], _FakeBridge([])),
+        'missing file': (['${dir.path}/none.yaml'], _FakeBridge([])),
+        'invalid journey': ([broken], _FakeBridge([])),
+        'app not reachable': ([good], _FakeBridge([], dropAfter: 0)),
+      };
+      for (final entry in cases.entries) {
+        final result = await _run(entry.value.$1, entry.value.$2);
+        expect(result.code, 2, reason: entry.key);
+        expect(result.err, isNotEmpty, reason: entry.key);
+      }
 
-    // The bridge answers ping and the first step, then the app is gone.
-    final lost = _FakeBridge([], dropAfter: 2);
-    final result = await _run([
-      good,
-      '--report',
-      '${dir.path}/report.json',
-    ], lost);
-    expect(result.code, 2);
-    final goal = (readReport()['goals'] as List).single as Map;
-    expect(goal['failedStep'], 2);
-    expect(goal['stepCount'], 1);
-  });
+      // The bridge answers ping and the first step, then the app is gone.
+      final lost = _FakeBridge([], dropAfter: 2);
+      final result = await _run([
+        good,
+        '--report',
+        '${dir.path}/report.json',
+      ], lost);
+      expect(result.code, 2);
+      final goal = (readReport()['goals'] as List).single as Map;
+      expect(goal['failedStep'], 2);
+      expect(goal['stepCount'], 1);
+    },
+  );
 
   test('budgets fail a run that does more than its budget allows', () async {
-    final file = write('b.yaml', 'goal: B\nsteps:\n  - key: Enter\n  - key: Enter\n');
+    final file = write(
+      'b.yaml',
+      'goal: B\nsteps:\n  - key: Enter\n  - key: Enter\n',
+    );
     final budgets = '${dir.path}/budgets.json';
     for (final (limit, code) in [(1, 1), (2, 0)]) {
       File(budgets).writeAsStringSync(

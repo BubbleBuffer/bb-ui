@@ -175,7 +175,8 @@ List<JourneyNode> findNodes(List<JourneyNode> nodes, JourneySelector selector) {
   };
   final seen = <String, JourneyNode>{};
   for (final n in nodes.where(matches)) {
-    final k = '${jsonEncode(n['rect'])}|${_field(n, 'label')}|'
+    final k =
+        '${jsonEncode(n['rect'])}|${_field(n, 'label')}|'
         '${_field(n, 'identifier')}';
     final old = seen[k];
     if (old == null ||

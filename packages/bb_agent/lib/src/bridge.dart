@@ -12,7 +12,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart' show TextInputAction;
+import 'package:flutter/services.dart'
+    show MethodCall, ServicesBinding, SystemChannels, TextInputAction;
 import 'package:flutter/widgets.dart';
 
 import 'capture.dart';
@@ -373,7 +374,14 @@ class BbAgent with WidgetsBindingObserver {
       case 'back':
         // What the platform back button or gesture does: the navigator pops.
         // On the root route this asks the app to exit, as the platform would.
-        await WidgetsBinding.instance.handlePopRoute();
+        await ServicesBinding.instance.defaultBinaryMessenger
+            .handlePlatformMessage(
+              SystemChannels.navigation.name,
+              SystemChannels.navigation.codec.encodeMethodCall(
+                const MethodCall('popRoute'),
+              ),
+              null,
+            );
         return await _after({});
       case 'act':
         final id = _target(a, needNode: true).node!.id;
