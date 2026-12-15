@@ -1,0 +1,108 @@
+import 'package:bb_ui_gallery/catalog/catalog_app.dart';
+import 'package:bb_ui_gallery/catalog/registry.dart';
+import 'package:bb_ui_testing/src/coverage.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Public widgets that are not catalog entries, and why.
+const _allowlist = {
+  'RouteDismissActions': 'plumbing behind showPopover and showSheet',
+  'BbParts': 'accessibility plumbing of BbCanvas',
+};
+
+void main() {
+  test('every public widget has a catalog entry or a reason', () {
+    final registered = {
+      for (final section in sections)
+        for (final entry in section.entries) ...entry.names,
+    };
+    final declared = <String>{};
+    for (final lib in const [
+      '../../packages/bb_ui/lib',
+      '../../packages/bb_tokens/lib',
+    ]) {
+      final scan = scanWidgetCoverage(
+        libPath: lib,
+        allowMissingTestDirectory: true,
+        testPath: 'test/none',
+      );
+      for (final widget in scan.widgets) {
+        final path = widget.source.replaceAll(r'\', '/');
+        // src/ holds plumbing that bb_ui does not export.
+        if (!path.startsWith('src/') && !path.contains('/src/')) {
+          declared.add(widget.name);
+        }
+      }
+    }
+    final missing = declared
+        .difference(registered)
+        .difference(_allowlist.keys.toSet());
+    expect(
+      missing,
+      isEmpty,
+      reason: 'Add a catalog entry, or an allowlist line with a reason.',
+    );
+    expect(
+      _allowlist.keys.where(
+        (n) => !declared.contains(n) || registered.contains(n),
+      ),
+      isEmpty,
+      reason: 'The allowlist holds a widget that is gone or has an entry.',
+    );
+  });
+
+  for (final dark in [false, true]) {
+    for (final width in [390.0, 1280.0]) {
+      testWidgets('every section scrolls into view, dark=$dark at $width', (
+        tester,
+      ) async {
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          CatalogApp(initialLink: '/', initialDark: dark),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+        final scrollable = tester
+            .stateList<ScrollableState>(find.byType(Scrollable))
+            .reduce(
+              (a, b) => a.position.maxScrollExtent >= b.position.maxScrollExtent
+                  ? a
+                  : b,
+            );
+        final max = scrollable.position.maxScrollExtent;
+        for (var at = 0.0; at < max; at += 600) {
+          scrollable.position.jumpTo(at);
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  testWidgets('a deep link opens at its entry and search filters', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const CatalogApp(initialLink: '/MenuItem'));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    final scrollable = tester
+        .stateList<ScrollableState>(find.byType(Scrollable))
+        .reduce(
+          (a, b) =>
+              a.position.maxScrollExtent >= b.position.maxScrollExtent ? a : b,
+        );
+    expect(scrollable.position.pixels, greaterThan(0));
+
+    await tester.enterText(find.byType(EditableText).first, 'Spinner');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Spinner'), findsWidgets);
+    expect(find.text('PrimaryButton'), findsNothing);
+  });
+}

@@ -15,7 +15,7 @@ guides cover the button width change and the new command and menu APIs
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, and the 0.8 migrate tool |
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
-| `apps/gallery` | Interactive neutral specimens and Linux golden tests |
+| `apps/gallery` | The component catalog (every widget, live) and Linux golden tests |
 
 The packages retain their existing APIs and directory names after extraction
 from `BubbleBuffer/agent-kit`. The agent-specific gallery remains in agent-kit.
@@ -80,8 +80,8 @@ dart analyze --fatal-infos   # with the bb_lints rules; flutter analyze skips pl
 bash scripts/check-private-strings.sh --patterns /path/to/private-rules
 ```
 
-Run the [gallery](apps/gallery/README.md) with `flutter run -d chrome` from
-`apps/gallery`. See the [docs index](docs/README.md) for testing, CI,
+Run the [catalog](apps/gallery/README.md) with `flutter run -d chrome` from
+`apps/gallery`, or open the CI build with `node scripts/gallery.mjs`. See the [docs index](docs/README.md) for testing, CI,
 golden baselines and migration.
 
 ## Licence

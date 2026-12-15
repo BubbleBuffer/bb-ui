@@ -1,0 +1,217 @@
+import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/widgets.dart';
+
+import '../catalog_model.dart';
+
+/// A button that opens a popover menu of [items] and shows what was picked.
+Widget _menuButton(
+  String label,
+  List<Widget> Function(BuildContext context) items,
+) => Live<String>(
+  initial: 'Nothing picked',
+  builder: (context, value, put) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: Space.sm,
+    children: [
+      SecondaryButton(
+        label: label,
+        icon: Ico.more,
+        intent: RunIntent((ctx) async {
+          final picked = await showPopover<String>(
+            ctx,
+            globalRectOf(ctx),
+            (_) => MenuList(children: items(ctx)),
+          );
+          if (picked != null && ctx.mounted) {
+            Actions.maybeInvoke(ctx, put(picked));
+          }
+        }),
+      ),
+      Text(
+        value,
+        style: ts(context.type.uiSmall, context.colors.textSecondary),
+      ),
+    ],
+  ),
+);
+
+final menusSection = CatalogSection('menus', 'Menus and popovers', [
+  CatalogEntry(
+    'MenuItem',
+    (context, _) => Examples([
+      Example(
+        'Rows',
+        MenuList(
+          children: [
+            MenuItem(label: 'Default', intent: pressed),
+            MenuItem(label: 'With icon', icon: Ico.pencil, intent: pressed),
+            MenuItem(
+              label: 'Selected',
+              icon: Ico.check,
+              selected: true,
+              intent: pressed,
+            ),
+            MenuItem(
+              label: 'With shortcut',
+              icon: Ico.copy,
+              trailing: const KeyChord(['Ctrl', 'C']),
+              intent: pressed,
+            ),
+            const MenuSeparator(),
+            MenuItem(
+              label: 'Disabled (enabled: false)',
+              icon: Ico.clipboardPaste,
+              enabled: false,
+              intent: pressed,
+            ),
+            MenuItem(
+              label: 'Danger',
+              icon: Ico.trash,
+              danger: true,
+              intent: pressed,
+            ),
+          ],
+        ),
+      ),
+      Example(
+        'Pick rows close the popover with a value',
+        _menuButton(
+          'Pick',
+          (_) => const [
+            MenuItem(
+              label: 'Rename',
+              icon: Ico.pencil,
+              intent: PickIntent('Picked Rename'),
+            ),
+            MenuItem(
+              label: 'Duplicate',
+              icon: Ico.duplicate,
+              intent: PickIntent('Picked Duplicate'),
+            ),
+            MenuSeparator(),
+            MenuItem(
+              label: 'Not yet valid',
+              enabled: false,
+              intent: PickIntent('Picked nothing'),
+            ),
+            MenuItem(
+              label: 'Delete',
+              icon: Ico.trash,
+              danger: true,
+              intent: PickIntent('Picked Delete'),
+            ),
+          ],
+        ),
+      ),
+      Example(
+        'Command rows (closesMenu) close first, then run',
+        Live<String>(
+          initial: 'No command run',
+          builder: (context, value, put) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: Space.sm,
+            children: [
+              SecondaryButton(
+                label: 'Folder',
+                icon: Ico.folder,
+                intent: RunIntent(
+                  (ctx) => showPopover<void>(
+                    ctx,
+                    globalRectOf(ctx),
+                    (_) => MenuList(
+                      children: [
+                        MenuItem(
+                          label: 'Change folder…',
+                          icon: Ico.folderOpen,
+                          closesMenu: true,
+                          intent: RunIntent(
+                            (_) => Actions.maybeInvoke(
+                              ctx,
+                              put('Ran Change folder'),
+                            ),
+                          ),
+                        ),
+                        MenuItem(
+                          label: 'Stays open when run',
+                          icon: Ico.info,
+                          intent: pressed,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Text(
+                value,
+                style: ts(context.type.uiSmall, context.colors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'MenuList',
+    (context, _) => Examples([
+      Example(
+        'With header',
+        MenuList(
+          header: 'Sort by',
+          children: [
+            MenuItem(label: 'Name', selected: true, intent: pressed),
+            MenuItem(label: 'Date', intent: pressed),
+          ],
+        ),
+      ),
+      Example(
+        'On a bare surface',
+        MenuSurface(
+          width: Widths.popover,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const MenuHeader('Group'),
+              MenuItem(label: 'First', intent: pressed),
+              const MenuSeparator(),
+              MenuItem(label: 'Second', intent: pressed),
+            ],
+          ),
+        ),
+      ),
+    ]),
+    also: const ['MenuSurface', 'MenuHeader', 'MenuSeparator'],
+  ),
+  CatalogEntry(
+    'AppTooltip',
+    (context, _) => Examples([
+      Example(
+        'Label (hover)',
+        AppTooltip(
+          label: 'Save',
+          child: IconBtn(Ico.save, semanticLabel: 'Save', intent: pressed),
+        ),
+      ),
+      Example(
+        'With shortcut (hover)',
+        AppTooltip(
+          label: 'Search',
+          shortcut: 'Ctrl+K',
+          child: IconBtn(Ico.search, semanticLabel: 'Search', intent: pressed),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'Keycap',
+    (context, _) => const Examples([
+      Example('Key', Keycap('Esc')),
+      Example('Raised', Keycap('Ctrl', raised: true)),
+      Example('Chord', KeyChord(['Ctrl', 'Shift', 'P'])),
+    ]),
+    also: const ['KeyChord'],
+  ),
+]);
