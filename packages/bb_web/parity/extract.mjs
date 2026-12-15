@@ -67,26 +67,63 @@ export function extractPaint(options) {
   const paint = [];
   const skip = new Set(options.skip ?? []);
 
-  function textEntry(el, rects, text, cs, opacity) {
-    if (!rects.length || !text) return;
+  const isInline = (el) => getComputedStyle(el).display === 'inline';
+  /** The styled pieces of a paragraph: its text nodes and the inline elements in it, in order. */
+  function runsOf(el) {
+    const runs = [];
+    const visit = (node, owner) => {
+      if (node.nodeType === 3) {
+        const keep = /^pre/.test(getComputedStyle(owner).whiteSpace);
+        const text = keep ? node.textContent : node.textContent.replace(/\s+/g, ' ');
+        if (text.trim()) {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          runs.push({ text, owner, rects: [...range.getClientRects()].filter((r) => r.width > 0) });
+        }
+      } else if (node.nodeType === 1 && node !== el && isInline(node) && !node.matches('svg')) {
+        for (const c of node.childNodes) visit(c, node);
+      }
+    };
+    for (const c of el.childNodes) visit(c, el);
+    if (runs.length) {
+      runs[0].text = runs[0].text.replace(/^\s+/, '');
+      runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, '');
+    }
+    return runs;
+  }
+
+  function paragraph(runs, opacity) {
+    const rects = runs.flatMap((r) => r.rects);
+    if (!rects.length) return;
     const l = Math.min(...rects.map((r) => r.left));
     const t = Math.min(...rects.map((r) => r.top));
     const rr = Math.max(...rects.map((r) => r.right));
     const bb = Math.max(...rects.map((r) => r.bottom));
-    const c = color(cs.color, opacity);
+    const first = getComputedStyle(runs[0].owner);
+    const c = color(first.color, opacity);
     if (!c) return;
-    const size = px(cs.fontSize);
-    const lh = cs.lineHeight === 'normal' ? size * 1.2 : px(cs.lineHeight);
-    paint.push({
+    const size = px(first.fontSize);
+    const lh = first.lineHeight === 'normal' ? size * 1.2 : px(first.lineHeight);
+    const entry = {
       kind: 'text',
-      text,
+      text: runs.map((r) => r.text).join(''),
       rect: [round(l), round(t), round(rr - l), round(bb - t)],
       color: c,
-      family: cs.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, ''),
+      family: first.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, ''),
       size: round(size),
-      weight: weightOf(cs),
+      weight: weightOf(first),
       line: round(lh),
-    });
+    };
+    const spacing = first.letterSpacing === 'normal' ? 0 : px(first.letterSpacing);
+    if (spacing !== 0) entry.tracking = round(spacing);
+    if (first.fontStyle === 'italic') entry.italic = true;
+    if (runs.length > 1) {
+      entry.runs = runs.map((r) => {
+        const cs = getComputedStyle(r.owner);
+        return { text: r.text, color: color(cs.color, opacity) ?? '#00000000', weight: weightOf(cs) };
+      });
+    }
+    paint.push(entry);
   }
 
   function walk(el) {
@@ -163,23 +200,12 @@ export function extractPaint(options) {
         const m = mirror.getBoundingClientRect();
         const left = rect.left + px(cs.borderLeftWidth) + px(cs.paddingLeft);
         const top = rect.top + (rect.height - m.height) / 2;
-        textEntry(el, [{ left, top, right: left + m.width, bottom: top + m.height }], value, cs, opacity);
+        paragraph([{ text: value, owner: el, rects: [{ left, top, right: left + m.width, bottom: top + m.height, width: m.width }] }], opacity);
       }
       return;
     }
-    // Own text nodes of this element make one paragraph.
-    const nodes = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
-    if (nodes.length) {
-      const rects = [];
-      let text = '';
-      for (const n of nodes) {
-        const range = document.createRange();
-        range.selectNodeContents(n);
-        rects.push(...[...range.getClientRects()].filter((r) => r.width > 0));
-        text += n.textContent;
-      }
-      textEntry(el, rects, text.replace(/\s+/g, ' ').trim(), cs, opacity);
-    }
+    // An element with text of its own, or inline children, makes one paragraph.
+    if (!isInline(el)) paragraph(runsOf(el), opacity);
     for (const child of el.children) walk(child);
   }
   for (const child of document.body.children) {
@@ -199,7 +225,7 @@ export function findControl(key) {
       (e) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim() === want,
     );
   } else {
-    el = document.getElementById(key) ?? document.querySelector(`[data-intent="${CSS.escape(key)}"]`);
+    el = document.getElementById(key);
   }
   if (!el) return null;
   const r = el.getBoundingClientRect();

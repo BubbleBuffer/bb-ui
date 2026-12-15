@@ -62,7 +62,7 @@ async function semantics(page, cdp) {
         let r;
         if (this.nodeType === 3) { range.selectNodeContents(this); r = range.getBoundingClientRect(); } else r = el.getBoundingClientRect();
         const round = (n) => Math.round(n * 10) / 10;
-        return { id: el.id || el.getAttribute('data-intent') || null, password: el instanceof HTMLInputElement && el.type === 'password',
+        return { id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
           rect: [round(r.left), round(r.top), round(r.width), round(r.height)], text: this.nodeType === 3 ? this.textContent : null };
       }`,
     });
@@ -98,41 +98,49 @@ async function frame(page, cdp, state, name, theme, shotPath) {
   return { frame: name, theme, log, semantics: sem, paint, shot: shotPath.replaceAll('\\', '/') };
 }
 
-const keyName = { Space: 'Space' };
-
+/** Runs one step and returns its name for the frame, as the Flutter recorder names it. */
 async function step(page, s) {
   const [kind, arg] = Object.entries(s)[0];
   const target = async (key) => {
     const found = await page.evaluate(findControl, key);
     if (!found) throw new Error(`No control ${key}`);
+    await page.evaluate((k) => window.bbParity.point(k), key);
     return found;
   };
   switch (kind) {
     case 'tap': {
       const c = await target(arg);
-      await page.mouse.click(c.x, c.y);
-      break;
+      await page.mouse.move(c.x, c.y);
+      await page.mouse.down();
+      await page.mouse.up();
+      return `tap ${arg}`;
     }
     case 'tapAt':
-      await page.mouse.click(arg[0], arg[1]);
-      break;
+      await page.evaluate(() => window.bbParity.point(null));
+      await page.mouse.move(arg[0], arg[1]);
+      await page.mouse.down();
+      await page.mouse.up();
+      return `tapAt ${arg[0]},${arg[1]}`;
     case 'hover': {
-      if (arg === null) await page.mouse.move(-20, -20);
-      else {
+      if (arg === null) {
+        await page.evaluate(() => window.bbParity.point(null));
+        await page.mouse.move(-10, -10);
+      } else {
         const c = await target(arg);
         await page.mouse.move(c.x, c.y);
       }
-      break;
+      return `hover ${arg ?? 'off'}`;
     }
     case 'press': {
       const c = await target(arg);
       await page.mouse.move(c.x, c.y);
       await page.mouse.down();
-      break;
+      await page.waitForTimeout(150);
+      return `press ${arg}`;
     }
     case 'release':
       await page.mouse.up();
-      break;
+      return 'release';
     case 'type': {
       const [key, text] = arg;
       const c = await target(key);
@@ -140,20 +148,22 @@ async function step(page, s) {
       await page.keyboard.press('Control+A');
       if (text === '') await page.keyboard.press('Backspace');
       else await page.keyboard.insertText(text);
-      break;
+      return `type ${key}`;
     }
     case 'key':
-      await page.keyboard.press(keyName[arg] ?? arg);
-      break;
+      await page.evaluate(() => window.bbParity.point(null));
+      await page.keyboard.press(arg);
+      return `key ${arg}`;
     case 'wait':
       await page.waitForTimeout(arg);
-      break;
+      return `wait ${arg}`;
     default:
       throw new Error(`Unknown step ${kind}`);
   }
 }
 
 async function main() {
+  fs.rmSync(outDir, { recursive: true, force: true });
   const server = await createServer({ root, server: { host: '127.0.0.1', port: 0, strictPort: false }, logLevel: 'error' });
   await server.listen();
   const address = server.httpServer.address();
@@ -185,24 +195,21 @@ async function main() {
         await cdp.send('DOM.enable');
         const themes = spec.themes ?? allThemes;
         const frames = [];
-        const shot = (frameName, theme) => `shots/${scenario.component}/${spec.name}.${theme}.${frameName.replace(':', '-')}.png`;
+        const shot = (frameName, theme) => `shots/${scenario.component}/${spec.name}.${theme}.${frameName.replace(/[^A-Za-z0-9._-]+/g, '-')}.png`;
         try {
-          for (const theme of themes) {
-            await page.mouse.move(-20, -20);
-            await page.evaluate(([s, t]) => window.bbParity.mount(s, t), [spec, theme]);
-            frames.push(await frame(page, cdp, null, 'start', theme, shot('start', theme)));
+          const starts = [];
+          const stepFrames = [];
+          for (let i = 0; i < themes.length; i++) {
+            await page.mouse.move(-10, -10);
+            await page.evaluate(([s, t]) => window.bbParity.mount(s, t), [spec, themes[i]]);
+            starts.push(await frame(page, cdp, null, 'start', themes[i], shot('start', themes[i])));
+            if (i > 0) continue;
+            for (const [n, s] of (spec.steps ?? []).entries()) {
+              const name = `${n + 1}:${await step(page, s)}`;
+              stepFrames.push(await frame(page, cdp, null, name, themes[0], shot(name, themes[0])));
+            }
           }
-          const first = themes[0];
-          await page.mouse.move(-20, -20);
-          await page.evaluate(([s, t]) => window.bbParity.mount(s, t), [spec, first]);
-          await settle(page);
-          let n = 0;
-          for (const s of spec.steps ?? []) {
-            n++;
-            await step(page, s);
-            const name = `${n}:${Object.keys(s)[0]}`;
-            frames.push(await frame(page, cdp, null, name, first, shot(name, first)));
-          }
+          frames.push(...starts, ...stepFrames);
         } catch (e) {
           failed = true;
           console.error(`${scenario.component}/${spec.name}: ${e.stack ?? e}`);

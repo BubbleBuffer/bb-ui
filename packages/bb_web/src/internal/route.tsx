@@ -8,6 +8,7 @@ import { placePopover } from '../behavior/placement.ts';
 import { focusTrap, listen, measure } from '../components/dom.ts';
 import { Motion, Space } from '../generated/tokens.ts';
 import { ActionsContext } from './scope.ts';
+import { Surface } from './surface.tsx';
 
 /** What a route's content can do. */
 export interface RouteHandle<T> {
@@ -92,7 +93,9 @@ export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
             }}
             ref={[trap, place]}
           >
-            <ActionsContext value={scope}>{options.builder({ close })}</ActionsContext>
+            <ActionsContext value={scope}>
+              {popover ? options.builder({ close }) : <Surface child={options.builder({ close })} />}
+            </ActionsContext>
           </div>
         </div>
       </Portal>

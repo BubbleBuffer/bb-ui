@@ -8,18 +8,16 @@ import { build, openRoute, type RunContext } from './specimens.tsx';
 type Json = Record<string, any>;
 
 const lines: string[] = [];
-let opener: Element = document.body;
 let dispose: (() => void) | undefined;
+let pointed: Element | null = null;
+const find = (key: string): Element | null => document.getElementById(key);
 
-// The control that was activated last is where a route opens from.
-document.addEventListener(
-  'click',
-  (e) => {
-    const target = (e.target as Element | null)?.closest('button, input');
-    if (target) opener = target;
-  },
-  true,
-);
+/** The control a route opens from: the one pointed at last, else the one with the keyboard focus. */
+function opener(): Element {
+  if (pointed?.isConnected) return pointed;
+  const active = document.activeElement;
+  return active && active !== document.body ? active : document.body;
+}
 
 // The one command the scenarios know: `probe` is Ctrl+K.
 setCommandShortcuts((id) => (id === 'probe' ? [{ key: 'k', ctrl: true }] : undefined));
@@ -34,6 +32,7 @@ function unmount(): void {
 
 function mount(spec: Json, theme: string): void {
   unmount();
+  pointed = null;
   document.documentElement.dataset.theme = theme;
   const [width, height] = spec.stage ?? [400, 300];
   const stage = document.getElementById('stage')!;
@@ -44,7 +43,7 @@ function mount(spec: Json, theme: string): void {
     log: (line) => lines.push(line),
     disabled,
     opens,
-    opener: () => opener,
+    opener,
   };
   const actions: ActionMap = {
     ProbeIntent: {
@@ -63,6 +62,9 @@ function mount(spec: Json, theme: string): void {
 
 (window as any).bbParity = {
   mount,
+  point: (key: string | null) => {
+    pointed = key === null || key.startsWith('label:') ? null : find(key);
+  },
   unmount,
   drain: () => lines.splice(0),
 };
