@@ -114,7 +114,9 @@ export interface MenuSeparatorProps {
 }
 
 export function MenuSeparator(props: MenuSeparatorProps): JSX.Element {
-  return <div id={props.id} class="bb-menu-separator" role="presentation" />;
+  return <div id={props.id} class="bb-menu-separator" role="presentation">
+      <div />
+    </div>;
 }
 
 export interface MenuListProps {

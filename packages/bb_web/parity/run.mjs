@@ -60,9 +60,18 @@ async function semantics(page, cdp) {
         const own = this.nodeType === 3 ? this.parentElement : this;
         // Text of a control that is plain text (disabled) belongs to that control: its id and box.
         const el = this.nodeType === 3 ? own.closest('[data-intent][id]') ?? own : own;
-        const range = document.createRange();
         let r;
-        if (this.nodeType === 3 && !el.id) { range.selectNodeContents(this); r = range.getBoundingClientRect(); } else r = el.getBoundingClientRect();
+        const px = (v) => parseFloat(v) || 0;
+        if (this.nodeType === 3 && !el.id) {
+          // A text's node is its paragraph: the content box of the nearest block around it (Flutter's Text box).
+          let block = own;
+          while (block.parentElement && getComputedStyle(block).display === 'inline') block = block.parentElement;
+          const b = block.getBoundingClientRect();
+          const cs = getComputedStyle(block);
+          r = { left: b.left + px(cs.borderLeftWidth) + px(cs.paddingLeft), top: b.top + px(cs.borderTopWidth) + px(cs.paddingTop),
+            width: b.width - px(cs.borderLeftWidth) - px(cs.borderRightWidth) - px(cs.paddingLeft) - px(cs.paddingRight),
+            height: b.height - px(cs.borderTopWidth) - px(cs.borderBottomWidth) - px(cs.paddingTop) - px(cs.paddingBottom) };
+        } else r = el.getBoundingClientRect();
         const round = (n) => Math.round(n * 10) / 10;
         return { id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
           rect: [round(r.left), round(r.top), round(r.width), round(r.height)], text: this.nodeType === 3 ? this.textContent : null };

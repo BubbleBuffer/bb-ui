@@ -31,7 +31,7 @@ function convert(name: string, raw: Json, run: RunContext): Json {
   const out: Json = {};
   for (const [k, v] of Object.entries(raw)) {
     if (k === 'key') out.id = v;
-    else if (k === 'text') out.value = v;
+    else if (k === 'text' && /Field$/.test(name)) out.value = v;
     else if (k === 'intent') out.intent = intentOf(v);
     else if (k === 'header' && component(v)) out.header = Object.values(v)[0]!.text;
     else if (k.startsWith('on') && v === true) {

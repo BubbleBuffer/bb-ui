@@ -254,7 +254,7 @@
 /* Menus (menu.dart) */
 .bb-menu-surface {
   box-sizing: border-box;
-  width: var(--bb-surface-w, auto);
+  width: var(--bb-surface-w, fit-content);
   padding: var(--bb-surface-pad, 0);
   background: var(--bb-bg-elevated);
   border-radius: var(--bb-surface-radius, var(--bb-shape-panel));
@@ -306,8 +306,7 @@
 .bb-menu-separator {
   padding: var(--bb-space-xs) 0;
 }
-.bb-menu-separator::before {
-  content: "";
+.bb-menu-separator > div {
   display: block;
   height: var(--bb-stroke-hair);
   background: var(--bb-border);
