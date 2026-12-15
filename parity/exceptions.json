@@ -1,0 +1,11 @@
+{
+  "components": {
+    "flutter": {
+      "ControlMark": "Puts the identifier of a control into Flutter's semantics tree. On the web the control's own element carries it.",
+      "Gap": "Space between the children of a Row or Column. On the web that is the CSS `gap`.",
+      "Hover": "Draws the hover, pressed, selected and focus looks. On the web they are CSS states."
+    },
+    "web": {}
+  },
+  "props": {}
+}
