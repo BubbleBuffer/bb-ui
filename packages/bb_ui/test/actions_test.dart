@@ -311,8 +311,9 @@ void main() {
         (_) => StatefulBuilder(
           builder: (context, setState) {
             rebuildRoute = setState;
-            return const MenuList(
-              children: [
+            return MenuList(
+              key: UniqueKey(), // a rebuild reaches the rows
+              children: const [
                 MenuItem(label: 'Row', intent: Ping('row')),
                 MenuItem(label: 'Root', intent: _Open(7)),
               ],
@@ -326,13 +327,16 @@ void main() {
 
       hideOpener(() => shown = false);
       await t.pump();
+      // Only the Action above the navigator still answers, whether or not the
+      // route has rebuilt since.
+      await t.tap(find.text('Row'));
+      await t.tap(find.text('Root'));
+      expect(ran, ['row', 7]);
       rebuildRoute(() {});
       await t.pump();
       await t.tap(find.text('Row'));
-      expect(ran, ['row']);
-      // An Action above the navigator still answers.
       await t.tap(find.text('Root'));
-      expect(ran, ['row', 7]);
+      expect(ran, ['row', 7, 7]);
       expect(t.takeException(), isNull);
     },
   );

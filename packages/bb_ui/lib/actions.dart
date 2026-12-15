@@ -60,9 +60,8 @@ VoidCallback? _handler(
   if (!opener.mounted) return own;
   final fromOpener = _handler(opener, intent, pick: false);
   if (fromOpener == null) return null;
-  return () {
-    if (opener.mounted) fromOpener();
-  };
+  // The opener can go without this route rebuilding, so ask again on the tap.
+  return () => opener.mounted ? fromOpener() : own?.call();
 }
 
 // The Action for [intent]'s type that an Actions widget between [context] and
