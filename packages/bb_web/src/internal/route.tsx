@@ -34,6 +34,16 @@ export function discardRoutes(): void {
   for (const teardown of [...open]) teardown();
 }
 
+let titleCount = 0;
+
+/** A dialog is named by the title its content marks, when there is one. */
+function nameFromTitle(dialog: HTMLElement): void {
+  const title = dialog.querySelector('[data-dialog-title]');
+  if (!title) return;
+  title.id ||= `bb-dialog-title-${++titleCount}`;
+  dialog.setAttribute('aria-labelledby', title.id);
+}
+
 export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
   const opener = lastRunScope() ?? rootScope;
   const anchorRect = options.anchor?.getBoundingClientRect();
@@ -110,10 +120,10 @@ export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
               '--bb-panel-w': options.width === undefined ? undefined : `${options.width}px`,
               '--bb-panel-max-h': options.height === undefined ? undefined : `${options.height}px`,
             }}
-            ref={[trap, place]}
+            ref={[trap, place, nameFromTitle]}
           >
             <ActionsContext value={scope}>
-              {popover ? options.builder({ close }) : <Surface readsAsText child={options.builder({ close })} />}
+              {popover ? options.builder({ close }) : <Surface child={options.builder({ close })} />}
             </ActionsContext>
           </div>
         </div>

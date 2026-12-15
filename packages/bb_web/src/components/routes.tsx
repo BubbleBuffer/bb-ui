@@ -107,7 +107,7 @@ export function ConfirmBox(props: ConfirmBoxProps): JSX.Element {
   return (
     <ActionsContext value={scope}>
       <div id={props.id} class="bb-confirm">
-        <div class="bb-confirm-title bb-display-h3 bb-w-display">{props.title}</div>
+        <div class="bb-confirm-title bb-display-h3 bb-w-display" data-dialog-title="">{props.title}</div>
         <Show when={props.message}>{(text) => <div class="bb-confirm-message bb-type-ui-small bb-w-regular">{text()}</div>}</Show>
         <div class="bb-confirm-buttons" data-row={row() ? '' : undefined} ref={measure((box) => setWidth(box.width))}>
           <Show when={row()} fallback={<>{ok()}{cancel()}</>}>
@@ -145,18 +145,10 @@ export function DialogButton(props: DialogButtonProps): JSX.Element {
     'data-color': accent() ? undefined : '',
     style: { '--bb-dlg-color': roleColor(props.color), '--bb-dlg-h': props.height === undefined ? undefined : `${props.height}px` },
   });
-  // A button nothing answers is plain text with its look, as in the Flutter kit.
   return (
-    <Show
-      when={run()}
-      fallback={<div {...common()} data-disabled="">{props.label}</div>}
-    >
-      {(go) => (
-        <button type="button" {...common()} onMouseDown={keepFocus} onClick={() => go()()}>
-          {props.label}
-        </button>
-      )}
-    </Show>
+    <button type="button" {...common()} disabled={!run()} onMouseDown={keepFocus} onClick={() => run()?.()}>
+      {props.label}
+    </button>
   );
 }
 

@@ -46,8 +46,7 @@ export function IconBtn(props: IconBtnProps) {
       class="bb-hover bb-iconbtn"
       data-intent={props.intent.type}
       aria-label={props.semanticLabel ?? props.tooltip ?? props.icon}
-      // Drawn disabled but not `disabled`: the Flutter kit still reports this button as enabled.
-      data-disabled={run() ? undefined : ''}
+      disabled={!run()}
       data-selected={props.selected ? '' : undefined}
       style={{
         '--bb-ib-h': `var(--bb-control-${props.size ?? 'sm'})`,
@@ -165,14 +164,9 @@ export function TextBtn(props: TextBtnProps): JSX.Element {
       <span>{props.label}</span>
     </>
   );
-  // A button nothing answers is plain text with its look, as in the Flutter kit.
   return (
-    <Show when={run()} fallback={<div {...common()} data-disabled="">{content()}</div>}>
-      {(go) => (
-        <button type="button" {...common()} onMouseDown={keepFocus} onClick={() => go()()}>
-          {content()}
-        </button>
-      )}
-    </Show>
+    <button type="button" {...common()} disabled={!run()} onMouseDown={keepFocus} onClick={() => run()?.()}>
+      {content()}
+    </button>
   );
 }

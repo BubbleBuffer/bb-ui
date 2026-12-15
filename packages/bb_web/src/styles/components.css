@@ -36,18 +36,18 @@
     transform var(--bb-motion-fast) var(--bb-ease),
     box-shadow var(--bb-motion-fast) var(--bb-ease);
 }
-.bb-hover:is(:disabled, [data-disabled]) {
+.bb-hover:disabled {
   cursor: default;
 }
-.bb-hover:not(:is(:disabled, [data-disabled])):hover {
+.bb-hover:not(:disabled):hover {
   transform: translateY(calc(-1px * var(--bb-hover-lift, 1)));
   background: var(--bb-hover-bg-hover, var(--bb-bg-hover));
   box-shadow: var(--bb-hover-shadow-hover, var(--bb-hover-shadow, none));
 }
-.bb-hover[data-selected]:not(:is(:disabled, [data-disabled])) {
+.bb-hover[data-selected]:not(:disabled) {
   background: var(--bb-hover-bg-selected, var(--bb-bg-hover));
 }
-.bb-hover:not(:is(:disabled, [data-disabled])):active {
+.bb-hover:not(:disabled):active {
   transform: translateY(1px);
   background: var(--bb-hover-bg-pressed, var(--bb-bg-pressed));
 }
@@ -70,8 +70,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bb-hover,
-  .bb-hover:not(:is(:disabled, [data-disabled])):hover,
-  .bb-hover:not(:is(:disabled, [data-disabled])):active {
+  .bb-hover:not(:disabled):hover,
+  .bb-hover:not(:disabled):active {
     transition: none;
     transform: none;
   }
@@ -114,7 +114,7 @@
   --bb-hover-bg-pressed: var(--bb-accent-hover);
   --bb-btn-ink: var(--bb-accent-ink);
 }
-.bb-btn-primary:is(:disabled, [data-disabled]) {
+.bb-btn-primary:disabled {
   --bb-hover-bg: var(--bb-bg-tertiary);
   --bb-btn-ink: var(--bb-text-disabled);
 }
@@ -128,7 +128,7 @@
   --bb-btn-ink: var(--bb-inline-code-text);
   border-color: color-mix(in srgb, var(--bb-inline-code-text) calc(var(--bb-alpha-muted) * 100%), transparent);
 }
-.bb-btn-secondary:is(:disabled, [data-disabled]) {
+.bb-btn-secondary:disabled {
   --bb-btn-ink: var(--bb-text-disabled);
   border-color: var(--bb-thread);
 }
@@ -452,11 +452,11 @@
   --bb-hover-bg-hover: var(--bb-accent-hover);
   color: var(--bb-accent-ink);
 }
-.bb-dialog-btn[data-filled]:is(:disabled, [data-disabled]) {
+.bb-dialog-btn[data-filled]:disabled {
   --bb-hover-bg: var(--bb-bg-tertiary);
 }
-.bb-dialog-btn:is(:disabled, [data-disabled]),
-.bb-dialog-btn[data-filled][data-accent]:is(:disabled, [data-disabled]),
-.bb-dialog-btn[data-filled]:is(:disabled, [data-disabled]) {
+.bb-dialog-btn:disabled,
+.bb-dialog-btn[data-filled][data-accent]:disabled,
+.bb-dialog-btn[data-filled]:disabled {
   color: var(--bb-text-disabled);
 }

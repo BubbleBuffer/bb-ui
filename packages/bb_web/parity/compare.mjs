@@ -55,9 +55,25 @@ function compareFrame(ctx, ref, got, report) {
   // A missing `enabled` means true and a missing `focused` means false (Flutter leaves them out on non-controls).
   // Flutter joins merged child texts with a newline, Chromium with a space.
   const norm = (e) => ({ ...e, label: e.label?.replaceAll('\n', ' '), enabled: e.enabled ?? true, focused: e.focused ?? false });
+  // The web route is a labelled role="dialog"; Flutter records no node for a route, so it is left out here, not removed from the markup.
+  let gotRaw = got.semantics.filter((e) => e.role !== 'dialog');
+  // Flutter merges the neighbouring texts of a panel into one node labelled with them, newline apart, and boxes it as the whole panel.
+  // The web keeps them as separate texts (merging them would flatten the dialog for screen readers). A reference label with newlines is
+  // therefore matched against consecutive web texts; the pair counts as one node, with the web union box, or the reference box when
+  // that contains the union (the panel).
+  for (const r of ref.semantics) {
+    const parts = r.role === 'text' && r.label?.includes('\n') ? r.label.split('\n') : null;
+    const at = parts ? gotRaw.findIndex((_, i) => parts.every((p, k) => gotRaw[i + k]?.role === 'text' && gotRaw[i + k].label === p)) : -1;
+    if (at < 0) continue;
+    const run = gotRaw.slice(at, at + parts.length);
+    const x0 = Math.min(...run.map((e) => e.rect[0])), y0 = Math.min(...run.map((e) => e.rect[1]));
+    const x1 = Math.max(...run.map((e) => e.rect[0] + e.rect[2])), y1 = Math.max(...run.map((e) => e.rect[1] + e.rect[3]));
+    const [rx, ry, rw, rh] = r.rect;
+    const inside = rx <= x0 + 1 && ry <= y0 + 1 && rx + rw >= x1 - 1 && ry + rh >= y1 - 1;
+    gotRaw = [...gotRaw.slice(0, at), { ...run[0], label: r.label, rect: inside ? r.rect : [x0, y0, x1 - x0, y1 - y0] }, ...gotRaw.slice(at + parts.length)];
+  }
   const refSem = ref.semantics.map(norm);
-  // The web "dialog" container has no label and no Flutter counterpart; the role stays in the DOM (Flutter marks only named routes).
-  const gotSem = got.semantics.filter((e) => !(e.role === 'dialog' && !e.label)).map(norm);
+  const gotSem = gotRaw.map(norm);
   const describe = (list) => list.map((s) => `${s.role}:${s.label ?? s.id ?? ''}`).join(',');
   // Nodes are paired by role, id and label first (in order, each used once); then what is left is a difference.
   const keyOf = (e) => `${e.role}|${e.id ?? ''}|${e.label ?? ''}`;

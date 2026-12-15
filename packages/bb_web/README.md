@@ -66,6 +66,11 @@ function Save() {
 - Native `<button>` and `<input>`; dialogs are focus-trapped elements with
   `role="dialog"`, rendered through a Portal, and the page behind them is
   `inert` while they are open.
+- The markup is native elements and correct ARIA, never shaped to please the
+  recording. A disabled control is a `<button disabled>`, a dialog keeps
+  `role="dialog"` and its name. Where Flutter describes a control worse, fix
+  Flutter or normalise in `parity/compare.mjs` (with a comment), never degrade
+  the markup.
 - Icons are Lucide (ISC), generated from `lucide-static`.
 
 `npm run lint` checks the rules on `src/components`.

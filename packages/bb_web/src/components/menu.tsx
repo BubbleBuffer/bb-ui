@@ -97,15 +97,10 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
       {props.trailing}
     </>
   );
-  // A row nothing answers is plain text with its look, as in the Flutter kit.
   return (
-    <Show when={run()} fallback={<div {...common()} data-disabled="">{content()}</div>}>
-      {(go) => (
-        <button type="button" {...common()} onMouseDown={keepFocus} onClick={() => go()()}>
-          {content()}
-        </button>
-      )}
-    </Show>
+    <button type="button" {...common()} disabled={!run()} onMouseDown={keepFocus} onClick={() => run()?.()}>
+      {content()}
+    </button>
   );
 }
 
