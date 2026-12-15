@@ -136,22 +136,27 @@ export function DialogButton(props: DialogButtonProps): JSX.Element {
   const scope = useScope();
   const run = () => intentHandler(scope, props.intent);
   const accent = () => props.color === undefined || props.color === 'accent';
+  const common = () => ({
+    id: props.id,
+    class: 'bb-hover bb-dialog-btn bb-type-ui bb-w-strong',
+    'data-intent': props.intent.type,
+    'data-filled': props.filled ? '' : undefined,
+    'data-accent': accent() ? '' : undefined,
+    'data-color': accent() ? undefined : '',
+    style: { '--bb-dlg-color': roleColor(props.color), '--bb-dlg-h': props.height === undefined ? undefined : `${props.height}px` },
+  });
+  // A button nothing answers is plain text with its look, as in the Flutter kit.
   return (
-    <button
-      type="button"
-      id={props.id}
-      class="bb-hover bb-dialog-btn bb-type-ui bb-w-strong"
-      data-intent={props.intent.type}
-      disabled={!run()}
-      data-filled={props.filled ? '' : undefined}
-      data-accent={accent() ? '' : undefined}
-      data-color={accent() ? undefined : ''}
-      style={{ '--bb-dlg-color': roleColor(props.color), '--bb-dlg-h': props.height === undefined ? undefined : `${props.height}px` }}
-      onMouseDown={keepFocus}
-      onClick={() => run()?.()}
+    <Show
+      when={run()}
+      fallback={<div {...common()} data-disabled="">{props.label}</div>}
     >
-      {props.label}
-    </button>
+      {(go) => (
+        <button type="button" {...common()} onMouseDown={keepFocus} onClick={() => go()()}>
+          {props.label}
+        </button>
+      )}
+    </Show>
   );
 }
 

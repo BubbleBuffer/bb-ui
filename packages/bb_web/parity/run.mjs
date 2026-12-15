@@ -57,10 +57,12 @@ async function semantics(page, cdp) {
       objectId: object.objectId,
       returnByValue: true,
       functionDeclaration: `function () {
-        const el = this.nodeType === 3 ? this.parentElement : this;
+        const own = this.nodeType === 3 ? this.parentElement : this;
+        // Text of a control that is plain text (disabled) belongs to that control: its id and box.
+        const el = this.nodeType === 3 ? own.closest('[data-intent][id]') ?? own : own;
         const range = document.createRange();
         let r;
-        if (this.nodeType === 3) { range.selectNodeContents(this); r = range.getBoundingClientRect(); } else r = el.getBoundingClientRect();
+        if (this.nodeType === 3 && !el.id) { range.selectNodeContents(this); r = range.getBoundingClientRect(); } else r = el.getBoundingClientRect();
         const round = (n) => Math.round(n * 10) / 10;
         return { id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
           rect: [round(r.left), round(r.top), round(r.width), round(r.height)], text: this.nodeType === 3 ? this.textContent : null };
@@ -70,7 +72,7 @@ async function semantics(page, cdp) {
     if (role === 'text' && !String(node.name?.value ?? '').trim()) continue;
     const entry = { role };
     const control = role === 'button' || role === 'textbox';
-    if (control && info.id) entry.id = info.id;
+    if ((control || role === 'text') && info.id) entry.id = info.id;
     if (node.name?.value) entry.label = String(node.name.value);
     if (role === 'textbox') {
       if (info.password) entry.obscured = true;
