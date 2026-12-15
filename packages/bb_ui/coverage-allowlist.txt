@@ -13,7 +13,6 @@ MenuSeparator
 MetricsPanel
 OneTimeCode
 OutlineButton
-PanelRow
 PickerGroup
 PickerSheet
 QrFrame
@@ -26,5 +25,4 @@ SettingsHeading
 SheetHeader
 Sparkline
 Spinner
-StacksCheckbox
 SwatchGrid
