@@ -3,6 +3,7 @@ library;
 
 export 'actions.dart';
 export 'buttons.dart';
+export 'canvas.dart';
 export 'color_picker.dart';
 export 'devices.dart';
 export 'dpad_focus.dart';
@@ -39,4 +40,5 @@ export 'tokens.dart';
 export 'tool_rail.dart';
 export 'tooltip.dart';
 export 'tree_row.dart';
+export 'viewport.dart';
 export 'zoom_control.dart';
