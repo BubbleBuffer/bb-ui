@@ -15,3 +15,8 @@ shots/
 .vscode/
 .idea/
 .agents/
+
+# bb_web
+packages/bb_web/node_modules/
+packages/bb_web/dist/
+packages/bb_web/build/
