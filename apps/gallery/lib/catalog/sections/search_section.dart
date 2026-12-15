@@ -154,6 +154,16 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
       Example(
+        'Disabled',
+        SizedBox(
+          width: Widths.form,
+          child: SearchResultRow(
+            result: _result(0, 'plan'),
+            intent: UnavailableIntent(),
+          ),
+        ),
+      ),
+      Example(
         'Muted title',
         SizedBox(
           width: Widths.form,
@@ -217,6 +227,19 @@ final searchSection = CatalogSection('search', 'Search', [
                 ),
             ],
           ),
+        ),
+      ),
+      Example(
+        'Disabled',
+        SearchTypeChips(
+          chips: [
+            SearchTypeChip(
+              id: 'documents',
+              label: 'Documents',
+              selected: false,
+              intent: UnavailableIntent(),
+            ),
+          ],
         ),
       ),
       Example(

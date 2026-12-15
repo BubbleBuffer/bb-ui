@@ -27,17 +27,24 @@ replacement on the button; leave the icon out or put the widget beside it.
 ## Disabled controls look disabled (changes the look)
 
 A control whose Intent no enabled Action answers was inert but looked live
-for these five. They are now drawn as disabled, like the buttons:
+for these controls. They are now drawn as disabled, like the buttons:
 
 - `Toggle`, `StacksCheckbox`, `SwatchButton` and `PanelRow` at half strength
   (`Alpha.muted`). On or off, checked or not, and a swatch's colour stay
   readable.
 - `MenuItem` with its label and icon in `textDisabled`, as `enabled: false`
   already drew it.
+- `IconBtn` and `TextBtn` with their icon and label in `textDisabled`. An
+  explicit `color` greys out too: a `TextBtn` or `IconBtn` given a colour no
+  longer keeps it while nothing answers its Intent.
+- `MarkedRow`, `ReferenceChip`, `SheetItem`, `FooterAction`, `SearchResultRow`,
+  the chips of `SearchTypeChips`, `DeviceRow`, `EdgeTab` and `EdgeStripButton`
+  at half strength (`Alpha.muted`).
 
 An app that showed a control inert on purpose, without a command behind it,
 should say so in the control: `StacksCheckbox`, `PanelRow` and `SwatchButton`
-without an `intent` are display only and keep their normal look. `MenuItem`
+without an `intent` are display only and keep their normal look, as do a
+`MarkedRow`, `ReferenceChip` and `DeviceRow` without one. `MenuItem`
 requires an `intent`, so a row nothing answers is disabled. If menus in your
 app have rows whose Action is placed only while a document is open, expect
 them to turn grey while it is closed; that is the point.
@@ -47,7 +54,9 @@ them to turn grey while it is closed; that is the point.
 `TextBtn` stretched to the width it was offered (a `Center` without
 `widthFactor`), so in a `Column` with loose width, an `Expanded` or a `SizedBox`
 it was as wide as the space. It is now as wide as its label, icon and padding;
-its minimum height is unchanged. Where a layout relied on the stretch, say so:
+its minimum height is unchanged. It is also as tall as its content when the
+height offered is bounded (it filled that too). Where a layout relied on the
+stretch, say so:
 
 ```dart
 SizedBox(width: double.infinity, child: TextBtn('Show more', intent: ...))

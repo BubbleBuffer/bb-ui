@@ -18,6 +18,20 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
         ),
       ),
       Example(
+        'Disabled',
+        Stage(
+          width: Widths.dialog,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: MarkedRow(
+              label: 'Write the draft',
+              colour: c.accent,
+              intent: const UnavailableIntent(),
+            ),
+          ),
+        ),
+      ),
+      Example(
         'Dot, small',
         Stage(
           width: Widths.dialog,
@@ -191,6 +205,14 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
       Example(
         'Tappable',
         ReferenceChip(label: 'Open', colour: c.infoBg, intent: pressed),
+      ),
+      Example(
+        'Disabled',
+        ReferenceChip(
+          label: 'Open',
+          colour: c.infoBg,
+          intent: const UnavailableIntent(),
+        ),
       ),
     ]);
   }),

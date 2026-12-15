@@ -200,7 +200,7 @@ class SheetItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final color = danger ? c.inlineCodeText : null;
-    return ControlMark(
+    final mark = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -237,6 +237,10 @@ class SheetItem extends StatelessWidget {
           ),
         ),
       ),
+    );
+    return Opacity(
+      opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
+      child: mark,
     );
   }
 }

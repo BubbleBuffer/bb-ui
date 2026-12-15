@@ -14,8 +14,17 @@ One breaking change (`OutlineButton.icon`); several controls look different
   drawn disabled in the same case (its label and icon in `textDisabled`), where
   it kept its look before. A `StacksCheckbox`, `PanelRow` or `SwatchButton`
   without an `intent` is display only and keeps its normal look.
-- `TextBtn` is as wide as its content under loose width constraints; it
-  filled the width it was offered. Its minimum height is unchanged.
+- The same rule for the rest of the controls that took an Intent and kept their
+  look when nothing answered it: `IconBtn` and `TextBtn` draw their icon and
+  label in `textDisabled`, also over an explicit `color`; `MarkedRow` (with an
+  `intent`), `ReferenceChip` (with an `intent`), `SheetItem`, `FooterAction`,
+  `SearchResultRow`, `SearchTypeChips`' chips, `DeviceRow` (with an `intent`),
+  `EdgeTab` and `EdgeStripButton` at half strength (`Alpha.muted`). A
+  `MarkedRow`, `ReferenceChip` or `DeviceRow` without an `intent` is display
+  only and keeps its look.
+- `TextBtn` is as wide and as tall as its content under loose constraints; it
+  filled the width and the height it was offered. Its minimum height is
+  unchanged.
 - `ZoomControl` is as tall as its content; it filled the height it was offered.
 - `showPopover`, `PopoverRoute`, `showColorPicker` and `SelectButton` place the
   popover correctly when the Navigator is not at the window's origin or sits

@@ -44,6 +44,36 @@ void main() {
       PanelRow,
       const PanelRow(intent: Ping(), child: SizedBox(width: 80, height: 20)),
     ),
+    'MarkedRow': (
+      MarkedRow,
+      const MarkedRow(
+        label: 'Draft',
+        colour: Color(0xFFCC3333),
+        intent: Ping(),
+      ),
+    ),
+    'ReferenceChip': (
+      ReferenceChip,
+      const ReferenceChip(
+        label: 'Note',
+        colour: Color(0xFFCC3333),
+        intent: Ping(),
+      ),
+    ),
+    'SheetItem': (SheetItem, const SheetItem(label: 'Move', intent: Ping())),
+    'FooterAction': (
+      FooterAction,
+      const FooterAction(label: 'Open', intent: Ping()),
+    ),
+    'EdgeTab': (EdgeTab, const EdgeTab(label: 'Studio', intent: Ping())),
+    'EdgeStripButton': (
+      EdgeStripButton,
+      const EdgeStripButton(icon: Ico.plus, label: 'Add', intent: Ping()),
+    ),
+    'DeviceRow': (
+      DeviceRow,
+      const DeviceRow(icon: Ico.page, title: 'Laptop', intent: Ping()),
+    ),
   };
 
   for (final MapEntry(key: name, value: (type, control)) in controls.entries) {
@@ -65,6 +95,9 @@ void main() {
           StacksCheckbox(checked: false),
           PanelRow(child: SizedBox(width: 80, height: 20)),
           SwatchButton(color: Color(0xFFCC3333)),
+          MarkedRow(label: 'Draft', colour: Color(0xFFCC3333)),
+          ReferenceChip(label: 'Note', colour: Color(0xFFCC3333)),
+          DeviceRow(icon: Ico.page, title: 'Laptop'),
         ],
       ),
       on: false,
@@ -74,12 +107,47 @@ void main() {
     }
   });
 
-  testWidgets('MenuItem text is disabled when nothing answers', (tester) async {
-    const item = MenuItem(label: 'Rename', intent: Ping());
-    Color? ink() => tester.widget<Text>(find.text('Rename')).style?.color;
-    await _pump(tester, item, on: true);
-    expect(ink(), AppColors.light.textPrimary);
-    await _pump(tester, item, on: false);
-    expect(ink(), AppColors.light.textDisabled);
-  });
+  // Label and icon go to textDisabled, also over an explicit colour.
+  final inks = <String, (Widget, Color Function(WidgetTester), Color)>{
+    'MenuItem': (
+      const MenuItem(label: 'Rename', intent: Ping()),
+      (t) => t.widget<Text>(find.text('Rename')).style!.color!,
+      AppColors.light.textPrimary,
+    ),
+    'TextBtn': (
+      const TextBtn('Share', intent: Ping()),
+      (t) => t.widget<Text>(find.text('Share')).style!.color!,
+      AppColors.light.textPrimary,
+    ),
+    'TextBtn with a colour': (
+      TextBtn('Share', intent: const Ping(), color: AppColors.light.danger),
+      (t) => t.widget<Text>(find.text('Share')).style!.color!,
+      AppColors.light.danger,
+    ),
+    'TextBtn icon': (
+      const TextBtn('Share', intent: Ping(), icon: Ico.plus),
+      (t) => t.widget<Icon20>(find.byType(Icon20)).color,
+      AppColors.light.textPrimary,
+    ),
+    'IconBtn': (
+      const IconBtn(Ico.plus, intent: Ping()),
+      (t) => t.widget<Icon20>(find.byType(Icon20)).color,
+      AppColors.light.iconSecondary,
+    ),
+    'IconBtn with a colour': (
+      IconBtn(Ico.plus, intent: const Ping(), color: AppColors.light.danger),
+      (t) => t.widget<Icon20>(find.byType(Icon20)).color,
+      AppColors.light.danger,
+    ),
+  };
+
+  for (final MapEntry(key: name, value: (widget, ink, normal))
+      in inks.entries) {
+    testWidgets('$name ink is disabled when nothing answers', (tester) async {
+      await _pump(tester, widget, on: true);
+      expect(ink(tester), normal);
+      await _pump(tester, widget, on: false);
+      expect(ink(tester), AppColors.light.textDisabled);
+    });
+  }
 }

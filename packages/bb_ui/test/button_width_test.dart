@@ -1,6 +1,6 @@
 // SecondaryButton, Segmented and TextBtn are as wide as their content under
-// loose constraints (`expand` makes the first two fill); ZoomControl is as tall
-// as its own content.
+// loose constraints (`expand` makes the first two fill); ZoomControl and TextBtn
+// are as tall as their own content, not the height offered.
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -72,6 +72,31 @@ void main() {
   ) async {
     await _pump(tester, const TextBtn('Share', intent: Ping()));
     expect(tester.getSize(find.byType(TextBtn)).width, lessThan(200));
+  });
+
+  testWidgets('TextBtn takes its own height, not the height offered', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.pointer,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              height: 300,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: const TextBtn('Share', intent: Ping()),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(TextBtn)).height, lessThan(100));
   });
 
   testWidgets('ZoomControl takes its own height, not the height offered', (

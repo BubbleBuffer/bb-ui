@@ -63,7 +63,13 @@ class IconBtn extends StatelessWidget {
           width: width ?? size.height,
           height: size.height,
           child: Center(
-            child: Icon20(icon, size: glyph, color: color ?? c.iconSecondary),
+            child: Icon20(
+              icon,
+              size: glyph,
+              color: intentHandler(context, intent) == null
+                  ? c.textDisabled
+                  : (color ?? c.iconSecondary),
+            ),
           ),
         ),
       ),
@@ -311,7 +317,11 @@ class TextBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final ink = color == c.accent ? c.accentText : (color ?? c.textPrimary);
+    final ink = intentHandler(context, intent) == null
+        ? c.textDisabled
+        : color == c.accent
+        ? c.accentText
+        : (color ?? c.textPrimary);
     return ControlMark(
       intent: intent,
       control: runtimeType,
@@ -330,6 +340,7 @@ class TextBtn extends StatelessWidget {
             constraints: BoxConstraints(minHeight: size.height),
             child: Center(
               widthFactor: 1,
+              heightFactor: 1,
               child: icon == null
                   ? Text(label, style: ts(context.type.ui, ink))
                   : Row(

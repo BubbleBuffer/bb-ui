@@ -96,7 +96,7 @@ class DeviceRow extends StatelessWidget {
         ],
       ],
     );
-    return ControlMark(
+    final mark = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -147,6 +147,12 @@ class DeviceRow extends StatelessWidget {
             ),
         ],
       ),
+    );
+    return Opacity(
+      opacity: intent != null && intentHandler(context, intent) == null
+          ? Alpha.muted
+          : 1,
+      child: mark,
     );
   }
 }
