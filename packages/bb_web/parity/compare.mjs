@@ -95,7 +95,9 @@ function compareFrame(ctx, ref, got, report) {
     }
     const g = gotSem[pairs[i]];
     for (const key of ['role', 'id', 'label', 'value', 'obscured', 'selected', 'enabled', 'focused']) exact(`${at} ${key}`, r[key], g[key]);
-    if (!sameRect(r.rect, g.rect)) add(`${at} rect`, r.rect, g.rect);
+    // Flutter boxes a panel's merged text as the whole panel; a web text inside that box is the same text.
+    const holds = r.role === 'text' && r.rect[0] <= g.rect[0] + 1 && r.rect[1] <= g.rect[1] + 1 && r.rect[0] + r.rect[2] >= g.rect[0] + g.rect[2] - 1 && r.rect[1] + r.rect[3] >= g.rect[1] + g.rect[3] - 1;
+    if (!holds && !sameRect(r.rect, g.rect)) add(`${at} rect`, r.rect, g.rect);
   });
   gotSem.forEach((g, j) => {
     if (!usedGot.has(j)) add(`semantics ${g.role} "${g.label ?? ''}"`, 'absent', 'present');
