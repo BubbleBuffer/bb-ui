@@ -1,5 +1,6 @@
 # bb-ui documentation
 
+- [Component catalog](../apps/gallery/README.md)
 - [Widget coverage, control inventory and test journeys](testing.md)
 - [Canvas: viewport and pointer routing](canvas.md)
 - [Verification and golden baselines](verification.md)
