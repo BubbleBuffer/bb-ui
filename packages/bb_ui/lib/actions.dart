@@ -26,9 +26,12 @@ const _zoomEpsilon = 1e-6;
 /// call it in `build` and draw themselves disabled on null.
 ///
 /// Inside a route that carries a [RouteOpener] (bb_ui's popover, modal panel
-/// and sheet routes), an Intent that nothing in the route answers is looked up
-/// again from the context that opened the route. A [PickIntent] that nothing
-/// answers inside a popover pops it with the value.
+/// and sheet routes), an Action placed inside the route for the Intent is the
+/// answer, enabled or not: a disabled one disables the control. An Intent
+/// that no Action inside the route answers (Actions above the navigator do not
+/// count as inside) is looked up again from the context that opened the route.
+/// A [PickIntent] that nothing inside the route answers pops a popover with
+/// the value, ahead of the opener lookup.
 VoidCallback? intentHandler(BuildContext context, Intent? intent) =>
     intent == null ? null : _handler(context, intent, pick: true);
 
@@ -37,20 +40,44 @@ VoidCallback? _handler(
   Intent intent, {
   required bool pick,
 }) {
-  final own = Actions.handler<Intent>(context, intent);
-  if (own != null) return own;
   final route = RouteOpener.maybeOf(context);
-  if (route == null) return null;
+  // Registers the dependency on the nearest Actions either way.
+  final own = Actions.handler<Intent>(context, intent);
+  if (route == null) return own;
+  final inRoute = _actionInRoute(context, intent);
+  if (inRoute != null) {
+    return (inRoute is ContextAction<Intent>
+            ? inRoute.isEnabled(intent, context)
+            : inRoute.isEnabled(intent))
+        ? own
+        : null;
+  }
   if (pick && route.answersPick && intent is PickIntent<Object?>) {
     return () => Navigator.of(context).pop(intent.value);
   }
   final opener = route.opener;
-  if (!opener.mounted) return null;
+  // With the opener gone, only an Action above the navigator can answer.
+  if (!opener.mounted) return own;
   final fromOpener = _handler(opener, intent, pick: false);
   if (fromOpener == null) return null;
-  return () {
-    if (opener.mounted) fromOpener();
-  };
+  // The opener can go without this route rebuilding, so ask again on the tap.
+  return () => opener.mounted ? fromOpener() : own?.call();
+}
+
+// The Action for [intent]'s type that an Actions widget between [context] and
+// the nearest RouteOpener holds: one the route itself placed.
+Action<Intent>? _actionInRoute(BuildContext context, Intent intent) {
+  Action<Intent>? found;
+  context.visitAncestorElements((e) {
+    final w = e.widget;
+    if (w is RouteOpener) return false;
+    if (w is Actions) {
+      found = w.actions[intent.runtimeType];
+      return found == null;
+    }
+    return true;
+  });
+  return found;
 }
 
 /// The callback a value control calls with a new value: it builds the Intent
