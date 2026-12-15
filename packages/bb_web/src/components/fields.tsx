@@ -94,12 +94,12 @@ export function SearchField(props: SearchFieldProps): JSX.Element {
       height="var(--bb-metric-field)"
       padding="var(--bb-metric-pad-x)"
       child={
-        <div class="bb-search" id={props.id}>
+        <div class="bb-search">
           <span class="bb-search-lead">
             <Glyph icon="search" size="metricIconSmall" />
           </span>
           <PlainInput
-            id={props.fieldId}
+            id={props.fieldId ?? props.id}
             text={text()}
             role="item"
             weight="regular"
@@ -166,6 +166,7 @@ export function ObscuredField(props: ObscuredFieldProps): JSX.Element {
       child={
         <PlainInput
           id={props.id}
+          cover
           text={text()}
           role="body"
           obscured

@@ -21,6 +21,8 @@ export interface PlainInputProps {
   autocapitalize?: string;
   autocorrect?: boolean;
   inputMode?: string;
+  /** The input covers the whole frame (its accessible box), the text keeping its place. */
+  cover?: boolean;
   leading?: Ico;
   leadingSize?: IconSizeName;
   inputRef?: (el: HTMLInputElement) => void;
@@ -32,7 +34,7 @@ export function PlainInput(props: PlainInputProps): JSX.Element {
   let input: HTMLInputElement | undefined;
   const focusFirst = whenAttached(() => props.autofocus && input?.focus({ preventScroll: true }));
   return (
-    <div class="bb-plain" data-lead={props.leading ? '' : undefined} style={{ '--bb-lead-size': `var(--bb-icon-${props.leadingSize ?? 'sm'})` }}>
+    <div class="bb-plain" data-cover={props.cover ? '' : undefined} data-lead={props.leading ? '' : undefined} style={{ '--bb-lead-size': `var(--bb-icon-${props.leadingSize ?? 'sm'})` }}>
       <Show when={props.leading}>
         {(icon) => (
           <span class="bb-plain-lead">

@@ -240,6 +240,15 @@
   color: var(--bb-text-tertiary);
   pointer-events: none;
 }
+.bb-plain[data-cover] {
+  position: static;
+}
+.bb-plain[data-cover] .bb-plain-input {
+  /* Over the frame's border box; the text stays where the padding puts it. */
+  inset: calc(-1 * var(--bb-stroke-hair));
+  width: auto;
+  padding-left: calc(var(--bb-frame-pad, var(--bb-space-sm)) + var(--bb-stroke-hair));
+}
 .bb-plain[data-lead] {
   --bb-plain-pad: calc(var(--bb-lead-size) + var(--bb-metric-icon-gap));
 }

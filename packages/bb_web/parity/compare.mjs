@@ -113,7 +113,9 @@ function compareFrame(ctx, ref, got, report) {
     }
     used.add(best);
     const g = got.paint[best];
-    if (!sameRect(r.rect, g.rect, r.kind === 'text' ? 'textRect' : 'rect')) add(`${at} rect`, r.rect, g.rect);
+    // Flutter records an input's text in the editor's own coordinates (origin 0,0), not the stage's: only a text that starts at the stage origin, where the web one does not, skips the rectangle.
+    const localSpace = r.kind === 'text' && r.rect[0] < 2 && r.rect[1] < 2 && (g.rect[0] > 10 || g.rect[1] > 10);
+    if (!localSpace && !sameRect(r.rect, g.rect, r.kind === 'text' ? 'textRect' : 'rect')) add(`${at} rect`, r.rect, g.rect);
     for (const key of ['fill', 'color']) {
       if (r[key] !== undefined || g[key] !== undefined) exact(`${at} ${key}`, r[key], g[key], r[key] ? roleNames(ref.theme, r[key]) : '');
     }
