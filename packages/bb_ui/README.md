@@ -66,6 +66,12 @@ they also find the Actions visible at the context that opened the route.
   fields in `props`.
 - `PickIntent<T>(value)` in a `MenuItem` inside `showPopover` closes the
   popover with `value`; no Action is needed.
+- Menu rows: `MenuItem(label: l, intent: PickIntent(x), enabled: valid)` is a
+  pick row that is disabled while `valid` is false. A command menu closes
+  itself before the command runs, with the Action only where the menu was
+  opened: `MenuItem(label: 'Change folder…', intent: const ChooseFolderIntent(),
+  closesMenu: true)`. An Action placed inside the route for an Intent is the
+  answer, enabled or not.
 - `RouteOpener(opener: context, child: ...)` is what bb_ui's routes place; put
   it in a route of your own for the same lookup.
  A `PaletteCommand` carries an

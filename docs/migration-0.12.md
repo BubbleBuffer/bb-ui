@@ -143,10 +143,15 @@ Flutter's lookup stops at the nearest `Actions` that maps the Intent's type. If
 that Action is disabled, the control is disabled, even when an enabled Action
 for the same Intent type sits further up: a disabled inner Action shadows an
 enabled outer one. Do not map an Intent in an inner `Actions` just to disable it
-unless that is what you want; leave the type out of the inner map instead. (A
-route opened from bb_ui's `showPopover`, `showModalPanel` or `showSheet` is the
-exception since 0.14: an Intent nothing in the route answers is looked up again
-at the context that opened the route, see the [0.14 guide](migration-0.14.md).)
+unless that is what you want; leave the type out of the inner map instead.
+
+The one rule, since 0.17 also in a route opened from bb_ui's `showPopover`,
+`showModalPanel` or `showSheet`: an Action placed inside the route for the
+Intent is the answer, enabled or not. A disabled one disables the control, and
+neither the `PickIntent` fallback nor the opener's Actions apply. Only an Intent
+that nothing inside the route maps is looked up again at the context that
+opened the route (see the [0.14 guide](migration-0.14.md)); Actions above the
+navigator are not inside the route.
 
 In tests, wrap the control in the `Actions` it needs, or it stays disabled.
 
