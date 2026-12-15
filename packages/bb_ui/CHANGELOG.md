@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.16.0
+
+Nothing breaking; additive. No migration is needed. Apps that keep their own
+pan and zoom code can move to the viewport and canvas at their own pace
+(see [docs/canvas.md](../../docs/canvas.md)).
+
+- `BbViewport`: a widget-free pan and zoom controller. Zoom, offset, limits,
+  a bounds policy (`BbViewportBounds.free`, `cover`, `reachable`), `fit`,
+  `reset`, zoom about a focal point, `panBy`, `centerOn`, `reveal`, and
+  mapping of points, lengths and rects between screen and content.
+- `BbCanvas`: a canvas widget on a viewport. Wheel and Ctrl+wheel zoom or pan
+  (set per app with `BbCanvasInput`), trackpad pan and pinch, two-finger
+  touch pan and zoom, middle-button and Space pan, pointer capture during a
+  drag. Escape, a lost pointer or a lost window focus cancels a drag, and a
+  second finger cancels a tool drag. An app-side `BbCanvasTool` receives
+  content coordinates, device kind, buttons, modifiers and pressure. `parts`
+  in content coordinates follow the viewport. `BbViewportTransform` paints a
+  child through the viewport and `BbViewportActions` answers the zoom
+  Intents.
+- `ZoomControl`: optional `fitIcon`, `fitLabel`, `zoomInLabel`,
+  `zoomOutLabel`, `readoutLabel`, shortcuts for each button, `readoutButton`
+  (false draws a plain percentage). Part keys derive from the control's own
+  key (`zc` gives `zc-in`, `zc-out`, `zc-fit`). Defaults are unchanged.
+- `bb_agent` 0.3.0: `bb journey <file>...` runs the journey files of
+  `bb_ui_testing` against a running debug or profile app, with the same step
+  format, exit code, report and screenshots (`--report`, `--screenshots`,
+  `--budgets`). New bridge command `back` and a `tooltip` field on tree
+  nodes. See [docs/testing.md](../../docs/testing.md), "Journeys against a
+  running app", for a `windows-latest` workflow recipe.
+
 ## 0.15.3
 
 Nothing breaking; additive.
