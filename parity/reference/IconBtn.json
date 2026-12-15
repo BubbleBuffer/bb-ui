@@ -31,7 +31,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.light.start.png"
@@ -65,7 +65,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.dark.start.png"
@@ -99,7 +99,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.touch.start.png"
@@ -133,7 +133,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.pawth.start.png"
@@ -167,7 +167,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.pawth-dark.start.png"
@@ -217,7 +217,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.light.1-hover-trash.png"
@@ -267,7 +267,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.light.2-press-trash.png"
@@ -319,7 +319,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.light.3-release.png"
@@ -353,7 +353,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/states.light.4-hover-off.png"
@@ -387,7 +387,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "ring",
@@ -440,7 +440,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "ring",
@@ -545,7 +545,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -569,7 +569,7 @@
               14
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -581,7 +581,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/variants.light.start.png"
@@ -667,7 +667,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -691,7 +691,7 @@
               14
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -703,7 +703,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/variants.dark.start.png"
@@ -789,7 +789,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -813,7 +813,7 @@
               14
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -825,7 +825,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/variants.touch.start.png"
@@ -911,7 +911,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -935,7 +935,7 @@
               14
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -947,7 +947,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/variants.pawth.start.png"
@@ -1033,7 +1033,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -1057,7 +1057,7 @@
               14
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -1069,7 +1069,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/variants.pawth-dark.start.png"
@@ -1155,7 +1155,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -1179,7 +1179,7 @@
               14
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -1191,7 +1191,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/variants.light.1-tap-off.png"
@@ -1263,7 +1263,7 @@
               14
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -1275,7 +1275,7 @@
               16
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2.5
           },
           {
             "kind": "icon",
@@ -1287,7 +1287,7 @@
               18
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "icon",
@@ -1335,7 +1335,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/tooltip.light.start.png"
@@ -1369,7 +1369,7 @@
               20
             ],
             "color": "#c6baacff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/tooltip.dark.start.png"
@@ -1419,7 +1419,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/tooltip.light.1-hover-trash.png"
@@ -1469,7 +1469,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "box",
@@ -1563,7 +1563,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/tooltip.light.3-key-Escape.png"
@@ -1597,7 +1597,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/tooltip.light.4-hover-off.png"
@@ -1631,7 +1631,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "ring",
@@ -1728,7 +1728,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/command.light.start.png"
@@ -1778,7 +1778,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           }
         ],
         "shot": "shots/IconBtn/command.light.1-hover-find.png"
@@ -1828,7 +1828,7 @@
               20
             ],
             "color": "#625c55ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "box",

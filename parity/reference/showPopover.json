@@ -1242,6 +1242,576 @@
         "shot": "shots/showPopover/menu.light.10-tapAt-440-340.png"
       }
     ],
+    "closes-menu": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showPopover/closes-menu.light.start.png"
+      },
+      {
+        "frame": "1:tap open",
+        "theme": "light",
+        "log": [
+          "Open"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "rename",
+            "label": "Rename",
+            "focused": false,
+            "rect": [
+              30,
+              80,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              30,
+              108,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "locked",
+            "label": "Locked",
+            "rect": [
+              30,
+              136,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              74,
+              260,
+              96
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Rename",
+            "rect": [
+              38,
+              84.9,
+              50.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              38,
+              112.9,
+              19.3,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Locked",
+            "rect": [
+              38,
+              140.9,
+              44.8,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showPopover/closes-menu.light.1-tap-open.png"
+      },
+      {
+        "frame": "2:tap off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "rename",
+            "label": "Rename",
+            "focused": false,
+            "rect": [
+              30,
+              80,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              30,
+              108,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "locked",
+            "label": "Locked",
+            "rect": [
+              30,
+              136,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              74,
+              260,
+              96
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Rename",
+            "rect": [
+              38,
+              84.9,
+              50.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              38,
+              112.9,
+              19.3,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Locked",
+            "rect": [
+              38,
+              140.9,
+              44.8,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showPopover/closes-menu.light.2-tap-off.png"
+      },
+      {
+        "frame": "3:tap locked",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "rename",
+            "label": "Rename",
+            "focused": false,
+            "rect": [
+              30,
+              80,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              30,
+              108,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "locked",
+            "label": "Locked",
+            "rect": [
+              30,
+              136,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              74,
+              260,
+              96
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Rename",
+            "rect": [
+              38,
+              84.9,
+              50.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              38,
+              112.9,
+              19.3,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Locked",
+            "rect": [
+              38,
+              140.9,
+              44.8,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showPopover/closes-menu.light.3-tap-locked.png"
+      },
+      {
+        "frame": "4:tap rename",
+        "theme": "light",
+        "log": [
+          "Rename",
+          "result null"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showPopover/closes-menu.light.4-tap-rename.png"
+      }
+    ],
     "flips": [
       {
         "frame": "start",

@@ -31,7 +31,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -80,7 +80,7 @@
               20
             ],
             "color": "#f3efe7ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -178,7 +178,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -227,7 +227,7 @@
               20
             ],
             "color": "#f3efe7ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -294,7 +294,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -359,7 +359,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -426,7 +426,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -475,7 +475,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -524,7 +524,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -592,7 +592,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -706,6 +706,29 @@
               240,
               28
             ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
           }
         ],
         "paint": [
@@ -780,7 +803,7 @@
               20
             ],
             "color": "#874016ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -839,7 +862,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -848,6 +871,48 @@
               60,
               208.9,
               19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              244.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              280.9,
+              41.5,
               18.2
             ],
             "color": "#282a2fff",
@@ -934,6 +999,29 @@
               240,
               28
             ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
           }
         ],
         "paint": [
@@ -1008,7 +1096,7 @@
               20
             ],
             "color": "#f0a064ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1067,7 +1155,7 @@
               20
             ],
             "color": "#f3efe7ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1076,6 +1164,64 @@
               60,
               208.9,
               19.3,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#575b64ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              244.9,
+              54.5,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              275,
+              240,
+              28
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              279.9,
+              41.5,
               18.2
             ],
             "color": "#f3efe7ff",
@@ -1159,6 +1305,29 @@
             "rect": [
               24,
               284,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              336,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              388,
               240,
               44
             ]
@@ -1255,27 +1424,11 @@
             "italic": true
           },
           {
-            "kind": "box",
-            "rect": [
-              24,
-              179,
-              240,
-              44
-            ],
-            "fill": "#282a2f0d",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
             "kind": "text",
             "text": "Leading",
             "rect": [
               64,
-              190.6,
+              191.6,
               56.9,
               20.8
             ],
@@ -1320,6 +1473,48 @@
               68,
               295.6,
               22,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              346,
+              24,
+              24
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              68,
+              347.6,
+              62.3,
+              20.8
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              399.6,
+              47.4,
               20.8
             ],
             "color": "#282a2fff",
@@ -1406,6 +1601,29 @@
               240,
               28
             ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
           }
         ],
         "paint": [
@@ -1480,7 +1698,7 @@
               20
             ],
             "color": "#874016ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1539,7 +1757,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1548,6 +1766,64 @@
               60,
               209.6,
               17.9,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#625c558c",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              245.6,
+              50.6,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              275,
+              240,
+              28
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              280.6,
+              38.5,
               16.9
             ],
             "color": "#282a2fff",
@@ -1634,6 +1910,29 @@
               240,
               28
             ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
           }
         ],
         "paint": [
@@ -1708,7 +2007,7 @@
               20
             ],
             "color": "#f0a064ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1767,7 +2066,7 @@
               20
             ],
             "color": "#f3efe7ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1776,6 +2075,64 @@
               60,
               209.6,
               17.9,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#c6baac8c",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              245.6,
+              50.6,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              275,
+              240,
+              28
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              280.6,
+              38.5,
               16.9
             ],
             "color": "#f3efe7ff",
@@ -1862,6 +2219,29 @@
               240,
               28
             ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
           }
         ],
         "paint": [
@@ -1936,7 +2316,7 @@
               20
             ],
             "color": "#874016ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -1995,7 +2375,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -2004,6 +2384,48 @@
               60,
               208.9,
               19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              244.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              280.9,
+              41.5,
               18.2
             ],
             "color": "#282a2fff",
@@ -2090,6 +2512,29 @@
               240,
               28
             ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
           }
         ],
         "paint": [
@@ -2164,7 +2609,7 @@
               20
             ],
             "color": "#874016ff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -2223,7 +2668,7 @@
               20
             ],
             "color": "#282a2fff",
-            "stroke": 1.55
+            "stroke": 2
           },
           {
             "kind": "text",
@@ -2239,9 +2684,655 @@
             "size": 14,
             "weight": 450,
             "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              244.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              280.9,
+              41.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
           }
         ],
         "shot": "shots/MenuItem/variants.light.2-tap-off.png"
+      },
+      {
+        "frame": "3:tap disabled",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              64.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              227.7,
+              64.9,
+              28.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              100.9,
+              40.6,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              136.9,
+              49.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              172.9,
+              222.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              208.9,
+              19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              244.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              280.9,
+              41.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/variants.light.3-tap-disabled.png"
+      },
+      {
+        "frame": "4:tap closes",
+        "theme": "light",
+        "log": [
+          "Closes"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "disabled",
+            "label": "Disabled",
+            "rect": [
+              24,
+              240,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "focused": false,
+            "rect": [
+              24,
+              276,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              64.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              227.7,
+              64.9,
+              28.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              100.9,
+              40.6,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              136.9,
+              49.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              172.9,
+              222.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              208.9,
+              19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              244,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              60,
+              244.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              275,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              279.9,
+              41.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/variants.light.4-tap-closes.png"
       }
     ]
   }
