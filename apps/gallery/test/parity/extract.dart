@@ -30,14 +30,17 @@ String hex(Color c, [double opacity = 1]) {
 /// The stage's own background is not part of what a control paints.
 const stageBackground = ValueKey<String>('parity-stage-background');
 
-/// The Lucide glyphs of [Ico]: code point to the first name and weight.
-final Map<int, (Ico, int)> _iconByCodePoint = () {
-  final map = <int, (Ico, int)>{};
+/// The Lucide glyphs of [Ico]: font family and code point to the first name and
+/// weight. The weights are separate fonts that share their code points.
+final Map<(String, int), (Ico, int)> _iconByGlyph = () {
+  final map = <(String, int), (Ico, int)>{};
   for (final ico in Ico.values) {
     final glyph = icoGlyphs[ico]!;
     final weights = [glyph.$1, glyph.$2, glyph.$3];
     for (var i = 0; i < weights.length; i++) {
-      map.putIfAbsent(weights[i].codePoint, () => (ico, i));
+      final glyph = weights[i];
+      final family = 'packages/${glyph.fontPackage}/${glyph.fontFamily}';
+      map.putIfAbsent((family, glyph.codePoint), () => (ico, i));
     }
   }
   return map;
@@ -260,10 +263,9 @@ class PaintExtractor extends PaintingContext {
     final plain = runs.map((r) => r.$1).join();
     final size = style.fontSize ?? 14;
     final icon = runs.length == 1 && plain.runes.length == 1
-        ? _iconByCodePoint[plain.runes.first]
+        ? _iconByGlyph[(style.fontFamily ?? '', plain.runes.first)]
         : null;
-    if (icon != null &&
-        (style.fontFamily ?? '').toLowerCase().contains('lucide')) {
+    if (icon != null) {
       final centre = _global(offset & own).center;
       out.add({
         'kind': 'icon',
