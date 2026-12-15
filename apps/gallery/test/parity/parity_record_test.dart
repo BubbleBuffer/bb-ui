@@ -14,7 +14,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -108,7 +107,9 @@ void _collectKeys(Object? v, Set<String> out) {
       }
     }
   } else if (v is List) {
-    v.forEach((e) => _collectKeys(e, out));
+    for (final e in v) {
+      _collectKeys(e, out);
+    }
   }
 }
 
@@ -235,8 +236,13 @@ class _Recorder {
                 alignment: Alignment.topLeft,
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Builder(
-                    builder: (c) => buildNode(c, scenario['child'], _run),
+                  // Taller than the stage is allowed: the shot clips it.
+                  child: OverflowBox(
+                    alignment: Alignment.topLeft,
+                    maxHeight: double.infinity,
+                    child: Builder(
+                      builder: (c) => buildNode(c, scenario['child'], _run),
+                    ),
                   ),
                 ),
               ),

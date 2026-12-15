@@ -8,7 +8,6 @@ import 'dart:ui' as ui show Tristate;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import 'registry.dart';
@@ -130,12 +129,12 @@ class PaintExtractor extends PaintingContext {
     out.add({
       'kind': 'box',
       'rect': rectJson(rect),
-      if (visibleFill) 'fill': hex(fill!, opacity),
+      if (visibleFill) 'fill': hex(fill, opacity),
       if (radius != null && radius.any((r) => r > 0))
         'radius': [for (final r in radius) n(r)],
       'border': ?border,
       'borders': ?borders,
-      if (shadow != null) 'shadow': shadow,
+      'shadow': ?shadow,
     });
   }
 
@@ -334,6 +333,7 @@ class PaintExtractor extends PaintingContext {
   void addLayer(Layer layer) {}
 
   @override
+  // ignore: must_call_super
   void stopRecordingIfNeeded() {}
 
   @override
@@ -435,7 +435,7 @@ class PaintExtractor extends PaintingContext {
   }) {
     final effective = Matrix4.translationValues(offset.dx, offset.dy, 0)
       ..multiply(transform)
-      ..translate(-offset.dx, -offset.dy);
+      ..translateByDouble(-offset.dx, -offset.dy, 0, 1);
     final before = matrix;
     matrix = before.multiplied(effective);
     try {
@@ -485,10 +485,10 @@ class _RecordingCanvas implements Canvas {
   int getSaveCount() => _saved.length + 1;
 
   @override
-  void translate(double dx, double dy) => _local.translate(dx, dy);
+  void translate(double dx, double dy) => _local.translateByDouble(dx, dy, 0, 1);
 
   @override
-  void scale(double sx, [double? sy]) => _local.scale(sx, sy ?? sx, 1.0);
+  void scale(double sx, [double? sy]) => _local.scaleByDouble(sx, sy ?? sx, 1, 1);
 
   @override
   void transform(Float64List matrix4) =>
