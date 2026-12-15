@@ -53,6 +53,13 @@
       "themes": ["light", "dark"],
       "child": { "IconBtn": { "key": "trash", "icon": "trash", "tooltip": "Delete page", "intent": "Trash" } },
       "steps": [{ "hover": "trash" }, { "wait": 600 }, { "key": "Escape" }, { "hover": null }, { "key": "Tab" }]
+    },
+    {
+      "name": "command",
+      "stage": [320, 140],
+      "themes": ["light"],
+      "child": { "IconBtn": { "key": "find", "icon": "search", "glyph": "lg", "tooltip": "Find", "command": "probe", "intent": "Find" } },
+      "steps": [{ "hover": "find" }, { "wait": 600 }]
     }
   ]
 }

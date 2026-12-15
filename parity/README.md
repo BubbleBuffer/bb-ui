@@ -61,7 +61,12 @@ that recording. Flutter is the reference.
   `null` for none.
 - Callbacks (`onChanged`, `onSubmitted`, `onDone`, `onHover`) are given as
   `true` and log `<name> <value>`.
-- A field is given `text` for its starting value instead of a controller.
+- A field is given `text` for its starting value instead of a controller and
+  focus node. `style` is the name of a `TypeScale` role, default `ui`, in
+  `textPrimary`.
+- `padding` is one number for all four sides, except on `FieldFrame`, where it
+  is the horizontal padding.
+- The command `probe` has the shortcut Ctrl+K. No other command exists.
 
 Steps, each taking one action and then waiting until nothing moves:
 

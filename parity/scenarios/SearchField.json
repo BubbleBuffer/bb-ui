@@ -16,6 +16,12 @@
       "child": {
         "Box": { "width": 280, "child": { "SearchField": { "key": "search", "onChanged": true } } }
       }
+    },
+    {
+      "name": "placeholder",
+      "stage": [700, 120],
+      "themes": ["light"],
+      "child": { "Box": { "width": 280, "child": { "SearchField": { "key": "search", "placeholder": "Find a device", "onChanged": true } } } }
     }
   ]
 }

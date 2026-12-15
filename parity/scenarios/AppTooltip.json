@@ -24,6 +24,15 @@
         }
       },
       "steps": [{ "hover": "help" }, { "wait": 600 }]
+    },
+    {
+      "name": "command",
+      "stage": [400, 160],
+      "themes": ["light"],
+      "child": {
+        "AppTooltip": { "label": "Find", "command": "probe", "child": { "TextBtn": { "key": "find", "label": "Find", "intent": "Find" } } }
+      },
+      "steps": [{ "hover": "find" }, { "wait": 600 }]
     }
   ]
 }
