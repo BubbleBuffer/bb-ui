@@ -229,8 +229,7 @@ class _Contact {
   final PointerDeviceKind kind;
 }
 
-class _BbCanvasState extends State<BbCanvas>
-    with WidgetsBindingObserver {
+class _BbCanvasState extends State<BbCanvas> with WidgetsBindingObserver {
   final _contacts = <int, _Contact>{};
   int? _toolPointer, _panPointer;
   final _pinchIds = <int>[];
