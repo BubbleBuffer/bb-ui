@@ -101,6 +101,10 @@ async function semantics(page, cdp) {
 }
 
 async function frame(page, cdp, state, name, theme, shotPath) {
+  // A route that closes under a resting pointer changes what is hovered without a mouse event; Chromium finds out on a timer, so say it now.
+  await settle(page);
+  await page.waitForFunction(() => !document.querySelector('[data-closing]'));
+  if (page.lastMouse) await page.mouse.move(page.lastMouse.x, page.lastMouse.y);
   await settle(page);
   const log = await page.evaluate(() => window.bbParity.drain());
   const sem = await semantics(page, cdp);
@@ -203,6 +207,8 @@ async function main() {
         const [w, h] = spec.stage ?? [400, 300];
         const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
         const page = await context.newPage();
+        const move = page.mouse.move.bind(page.mouse);
+        page.mouse.move = (x, y, o) => ((page.lastMouse = { x, y }), move(x, y, o));
         page.on('pageerror', (e) => console.error(`${scenario.component}/${spec.name}: ${e.message}`));
         await page.addInitScript(() => {
           addEventListener('DOMContentLoaded', () => {
