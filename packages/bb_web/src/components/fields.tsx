@@ -85,8 +85,10 @@ const mediumWidth = 600;
 export function SearchField(props: SearchFieldProps): JSX.Element {
   const [text, setText] = createSignal(props.value ?? '');
   const localScope = createActionScope(localActions);
+  let input: HTMLInputElement | undefined;
   const clear = localIntent(() => {
     setText('');
+    input?.focus({ preventScroll: true });
     props.onChanged('');
   });
   return (
@@ -105,7 +107,10 @@ export function SearchField(props: SearchFieldProps): JSX.Element {
             weight="regular"
             placeholder={props.placeholder ?? (innerWidth < mediumWidth ? 'Search' : 'Search pages…')}
             label={props.placeholder ?? (innerWidth < mediumWidth ? 'Search' : 'Search pages…')}
-            inputRef={props.inputRef}
+            inputRef={(el) => {
+              input = el;
+              props.inputRef?.(el);
+            }}
             onText={(next) => {
               setText(next);
               props.onChanged(next);

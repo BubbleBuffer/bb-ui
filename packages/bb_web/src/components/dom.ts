@@ -42,12 +42,19 @@ export function focusTrap(options: { focusSelf?: boolean } = {}): (el: HTMLEleme
       const first = items[0]!;
       const last = items[items.length - 1]!;
       const active = document.activeElement;
-      if (event.shiftKey && (active === first || active === node)) {
+      // In a modal, past either end focus rests on the dialog itself for one step, then wraps (as Flutter's route scope does); a popover wraps at once.
+      const rest = options.focusSelf === true;
+      if (event.shiftKey && rest && active === node) {
         event.preventDefault();
         last.focus();
+      } else if (event.shiftKey && (active === first || active === node)) {
+        event.preventDefault();
+        if (rest) node.focus({ preventScroll: true });
+        else last.focus();
       } else if (!event.shiftKey && active === last) {
         event.preventDefault();
-        first.focus();
+        if (rest) node.focus({ preventScroll: true });
+        else first.focus();
       } else if (!node.contains(active)) {
         event.preventDefault();
         first.focus();
