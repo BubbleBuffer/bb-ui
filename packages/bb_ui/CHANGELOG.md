@@ -21,7 +21,8 @@ One breaking change (`OutlineButton.icon`); several controls look different
   popover correctly when the Navigator is not at the window's origin or sits
   under a scale or rotation: the global anchor rectangle is converted to the
   coordinates of the Navigator's overlay, and the edges the popover keeps clear
-  of, and flips at, are the overlay's, not the window's.
+  of, and flips at, are the overlay's, not the window's. `globalRectOf` returns
+  the box as painted (its size scaled with a scaled ancestor).
 - `SearchPanel.autofocus` (default true, today's behaviour): false leaves the
   focus where it is when the panel opens.
 - Fixes carried from 0.17.0 (already on main): a `FieldFrame` is one Tab stop,

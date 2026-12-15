@@ -329,8 +329,13 @@ Future<T?> showPopover<T>(
   ),
 );
 
-/// The global rectangle of [context]'s render box (to anchor a popover).
+/// The global rectangle of [context]'s render box (to anchor a popover): the
+/// box as painted, so under a scale or rotation it is the bounding rectangle of
+/// the transformed box.
 Rect globalRectOf(BuildContext context) {
   final box = context.findRenderObject() as RenderBox;
-  return box.localToGlobal(Offset.zero) & box.size;
+  return MatrixUtils.transformRect(
+    box.getTransformTo(null),
+    Offset.zero & box.size,
+  );
 }
