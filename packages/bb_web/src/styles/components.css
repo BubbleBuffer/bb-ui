@@ -247,7 +247,11 @@
   /* Over the frame's border box; the text stays where the padding puts it. */
   inset: calc(-1 * var(--bb-stroke-hair));
   width: auto;
+  height: auto;
   padding-left: calc(var(--bb-frame-pad, var(--bb-space-sm)) + var(--bb-stroke-hair));
+}
+.bb-plain[data-cover] .bb-plain-placeholder {
+  inset: 0 var(--bb-frame-pad, var(--bb-space-sm));
 }
 .bb-plain[data-lead] {
   --bb-plain-pad: calc(var(--bb-lead-size) + var(--bb-metric-icon-gap));
@@ -262,6 +266,9 @@
   flex: 1 1 auto;
   min-width: 0;
   gap: var(--bb-metric-icon-gap);
+}
+.bb-search > .bb-iconbtn {
+  margin-left: calc(-1 * var(--bb-metric-icon-gap));
 }
 .bb-search-lead {
   color: var(--bb-icon-tertiary);

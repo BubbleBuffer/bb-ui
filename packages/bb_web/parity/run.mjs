@@ -73,7 +73,9 @@ async function semantics(page, cdp) {
             height: b.height - px(cs.borderTopWidth) - px(cs.borderBottomWidth) - px(cs.paddingTop) - px(cs.paddingBottom) };
         } else r = el.getBoundingClientRect();
         const round = (n) => Math.round(n * 10) / 10;
-        return { id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
+        // The AX tree does not list nodes in reading order; the document does.
+        const order = [...document.querySelectorAll('*')].indexOf(own);
+        return { order, id: el.id || null, password: el instanceof HTMLInputElement && el.type === 'password',
           rect: [round(r.left), round(r.top), round(r.width), round(r.height)], text: this.nodeType === 3 ? this.textContent : null };
       }`,
     });
@@ -93,9 +95,9 @@ async function semantics(page, cdp) {
       entry.focused = props.focused === true;
     }
     entry.rect = info.rect;
-    out.push(entry);
+    out.push({ entry, order: info.order });
   }
-  return out;
+  return out.map((o, i) => [o, i]).sort((a, b) => a[0].order - b[0].order || a[1] - b[1]).map(([o]) => o.entry);
 }
 
 async function frame(page, cdp, state, name, theme, shotPath) {
