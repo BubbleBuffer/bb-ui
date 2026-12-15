@@ -31,6 +31,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -43,6 +44,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -182,6 +184,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -194,6 +197,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -333,6 +337,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -345,6 +350,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -484,6 +490,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -496,6 +503,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -635,6 +643,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -647,6 +656,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -788,6 +798,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -800,6 +811,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -941,6 +953,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Move",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -953,6 +966,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -1084,6 +1098,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Leave",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,
@@ -1096,6 +1111,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Stay",
+            "enabled": true,
             "focused": false,
             "rect": [
               48,

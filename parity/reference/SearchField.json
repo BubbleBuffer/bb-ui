@@ -362,7 +362,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
-            "focused": false,
+            "focused": true,
             "rect": [
               57,
               30,
@@ -462,6 +462,7 @@
           {
             "role": "button",
             "label": "Clear search",
+            "enabled": true,
             "focused": false,
             "rect": [
               271,
@@ -572,6 +573,7 @@
           {
             "role": "button",
             "label": "Clear search",
+            "enabled": true,
             "focused": true,
             "rect": [
               271,
@@ -734,7 +736,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
-            "focused": false,
+            "focused": true,
             "rect": [
               57,
               30,

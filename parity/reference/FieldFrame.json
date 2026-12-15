@@ -747,7 +747,7 @@
             "id": "first",
             "label": "First",
             "value": "",
-            "focused": false,
+            "focused": true,
             "rect": [
               33,
               32,
@@ -869,7 +869,7 @@
             "id": "first",
             "label": "First",
             "value": "",
-            "focused": true,
+            "focused": false,
             "rect": [
               33,
               32,
@@ -881,7 +881,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
-            "focused": false,
+            "focused": true,
             "rect": [
               37,
               88,
@@ -927,23 +927,6 @@
             "line": 20
           },
           {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              246,
-              42
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
-          },
-          {
             "kind": "box",
             "rect": [
               24,
@@ -977,6 +960,23 @@
             "size": 14,
             "weight": 720,
             "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              73,
+              246,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
           }
         ],
         "shot": "shots/FieldFrame/frame.light.4-key-Tab.png"
@@ -991,7 +991,7 @@
             "id": "first",
             "label": "First",
             "value": "",
-            "focused": false,
+            "focused": true,
             "rect": [
               33,
               32,

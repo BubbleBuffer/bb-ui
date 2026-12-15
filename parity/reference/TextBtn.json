@@ -11,6 +11,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -48,6 +49,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -85,6 +87,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -122,6 +125,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -159,6 +163,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -196,6 +201,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -249,6 +255,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -304,6 +311,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -357,6 +365,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -394,6 +403,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -450,6 +460,7 @@
             "role": "button",
             "id": "more",
             "label": "Show more",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -506,6 +517,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -518,6 +530,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -527,9 +540,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,
@@ -608,6 +623,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -620,6 +636,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -629,9 +646,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,
@@ -710,6 +729,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -722,6 +742,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -731,9 +752,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,
@@ -812,6 +835,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -824,6 +848,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -833,9 +858,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,
@@ -914,6 +941,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -926,6 +954,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -935,9 +964,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,
@@ -1016,6 +1047,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -1028,6 +1060,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -1037,9 +1070,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,
@@ -1118,6 +1153,7 @@
             "role": "button",
             "id": "icon",
             "label": "Add",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -1130,6 +1166,7 @@
             "role": "button",
             "id": "accent",
             "label": "Open",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -1139,9 +1176,11 @@
             ]
           },
           {
-            "role": "text",
+            "role": "button",
             "id": "off",
             "label": "Off",
+            "enabled": false,
+            "focused": false,
             "rect": [
               24,
               104,

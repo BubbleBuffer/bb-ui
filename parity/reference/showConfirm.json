@@ -139,6 +139,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Delete",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -151,6 +152,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -350,6 +352,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Delete",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -362,6 +365,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -623,6 +627,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Delete",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -635,6 +640,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -896,6 +902,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Delete",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -908,6 +915,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Cancel",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -1287,6 +1295,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Stay",
+            "enabled": true,
             "focused": false,
             "rect": [
               164,
@@ -1299,6 +1308,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Leave",
+            "enabled": true,
             "focused": false,
             "rect": [
               304,
@@ -1483,6 +1493,7 @@
             "role": "button",
             "id": "confirm-cancel",
             "label": "Stay",
+            "enabled": true,
             "focused": true,
             "rect": [
               164,
@@ -1495,6 +1506,7 @@
             "role": "button",
             "id": "confirm-ok",
             "label": "Leave",
+            "enabled": true,
             "focused": false,
             "rect": [
               304,

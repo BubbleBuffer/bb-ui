@@ -302,7 +302,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
-            "focused": false,
+            "focused": true,
             "rect": [
               149,
               126,
@@ -491,6 +491,178 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "focused": false,
+            "rect": [
+              149,
+              126,
+              402,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "done",
+            "label": "Done",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              140,
+              160,
+              57.7,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              700,
+              600
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              120,
+              420,
+              360
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              120,
+              420,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              149,
+              126.9,
+              38.1,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              160,
+              57.7,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Done",
+            "rect": [
+              152,
+              172.9,
+              33.7,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showModalPanel/panel.light.3-key-Tab.png"
+      },
+      {
+        "frame": "4:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
             "focused": true,
             "rect": [
               149,
@@ -635,178 +807,6 @@
               6,
               8
             ]
-          },
-          {
-            "kind": "box",
-            "rect": [
-              140,
-              160,
-              57.7,
-              44
-            ],
-            "fill": "#ece6dbff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
-            "kind": "text",
-            "text": "Done",
-            "rect": [
-              152,
-              172.9,
-              33.7,
-              18.2
-            ],
-            "color": "#b8ada1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          }
-        ],
-        "shot": "shots/showModalPanel/panel.light.3-key-Tab.png"
-      },
-      {
-        "frame": "4:key Tab",
-        "theme": "light",
-        "log": [],
-        "semantics": [
-          {
-            "role": "textbox",
-            "id": "name",
-            "label": "Name",
-            "value": "",
-            "focused": false,
-            "rect": [
-              149,
-              126,
-              402,
-              20
-            ]
-          },
-          {
-            "role": "button",
-            "id": "done",
-            "label": "Done",
-            "enabled": false,
-            "focused": false,
-            "rect": [
-              140,
-              160,
-              57.7,
-              44
-            ]
-          }
-        ],
-        "paint": [
-          {
-            "kind": "box",
-            "rect": [
-              24,
-              24,
-              60.8,
-              46
-            ],
-            "fill": "#fffaf1ff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Open",
-            "rect": [
-              37,
-              37.9,
-              34.8,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              0,
-              0,
-              700,
-              600
-            ],
-            "fill": "#282a2f73"
-          },
-          {
-            "kind": "box",
-            "rect": [
-              140,
-              120,
-              420,
-              360
-            ],
-            "fill": "#fffaf1ff",
-            "radius": [
-              12,
-              18,
-              10,
-              16
-            ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
-          },
-          {
-            "kind": "box",
-            "rect": [
-              140,
-              120,
-              420,
-              32
-            ],
-            "fill": "#f3efe7ff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ],
-            "border": {
-              "width": 1,
-              "color": "#e4dccfff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Name",
-            "rect": [
-              149,
-              126.9,
-              38.1,
-              18.2
-            ],
-            "color": "#6c645dff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
           },
           {
             "kind": "box",
