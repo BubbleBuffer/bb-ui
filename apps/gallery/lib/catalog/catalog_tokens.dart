@@ -56,8 +56,9 @@ abstract final class Sample {
   static const double narrowFrame = 240;
   static const double canvasFrame = 260;
   static const double qrFrame = 140;
-  static const double contentWidth = 480;
-  static const double contentHeight = 240;
+  static const double contentWidth = 560;
+  static const double contentHeight = 340;
+  static const double card = 320;
   static const double progress = .4;
   static const double toastProgress = .6;
   static const double slider = .35;

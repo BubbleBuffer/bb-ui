@@ -163,7 +163,7 @@ class _TransformDemoState extends State<_TransformDemo> {
   @override
   Widget build(BuildContext context) => Stage(
     width: Widths.palette,
-    height: Sample.canvasFrame,
+    height: Sample.contentHeight,
     child: BbViewportActions(
       viewport: _viewport,
       child: BbCanvas(
@@ -174,47 +174,56 @@ class _TransformDemoState extends State<_TransformDemo> {
           child: SizedBox(
             width: Sample.contentWidth,
             height: Sample.contentHeight,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: context.colors.bgElevated,
-                border: Border.all(color: context.colors.border),
-                borderRadius: context.shape.panel,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(Space.xl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Space.md,
-                  children: [
-                    Text(
-                      'Release checklist',
-                      style: ts(context.type.h3, context.colors.textPrimary),
+            child: Center(
+              child: SizedBox(
+                width: Sample.card,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: context.colors.bgElevated,
+                    border: Border.all(color: context.colors.border),
+                    borderRadius: context.shape.panel,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.xl),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: Space.md,
+                      children: [
+                        Text(
+                          'Release checklist',
+                          style: ts(
+                            context.type.h3,
+                            context.colors.textPrimary,
+                          ),
+                        ),
+                        for (final (done, label) in const [
+                          (true, 'Write the notes'),
+                          (true, 'Tag the build'),
+                          (false, 'Publish'),
+                        ])
+                          Row(
+                            spacing: Space.sm,
+                            children: [
+                              Icon20(
+                                done ? Ico.circleCheck : Ico.circle,
+                                color: done
+                                    ? context.colors.accent
+                                    : context.colors.iconTertiary,
+                              ),
+                              Text(
+                                label,
+                                style: ts(
+                                  context.type.ui,
+                                  context.colors.textPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        PrimaryButton(label: 'Publish', intent: pressed),
+                      ],
                     ),
-                    for (final (done, label) in const [
-                      (true, 'Write the notes'),
-                      (true, 'Tag the build'),
-                      (false, 'Publish'),
-                    ])
-                      Row(
-                        spacing: Space.sm,
-                        children: [
-                          Icon20(
-                            done ? Ico.circleCheck : Ico.circle,
-                            color: done
-                                ? context.colors.accent
-                                : context.colors.iconTertiary,
-                          ),
-                          Text(
-                            label,
-                            style: ts(
-                              context.type.ui,
-                              context.colors.textPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    PrimaryButton(label: 'Publish', intent: pressed),
-                  ],
+                  ),
                 ),
               ),
             ),

@@ -78,6 +78,14 @@ Widget sample(BuildContext context, String text) =>
 Widget anchored(Widget Function(BuildContext anchor) build) =>
     Builder(builder: build);
 
+/// The rectangle of [anchor] in the coordinates of the Navigator its popover
+/// opens in: the examples' Navigator does not start at the window's corner.
+Rect anchorRect(BuildContext anchor) {
+  final rect = globalRectOf(anchor);
+  final nav = Navigator.of(anchor).context.findRenderObject()! as RenderBox;
+  return rect.shift(-nav.localToGlobal(Offset.zero));
+}
+
 class RunIntent extends Intent {
   const RunIntent(this.run);
   final void Function(BuildContext context) run;

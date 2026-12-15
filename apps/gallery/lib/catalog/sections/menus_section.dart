@@ -21,7 +21,7 @@ Widget _menuButton(
           intent: RunIntent((ctx) async {
             final picked = await showPopover<String>(
               anchor,
-              globalRectOf(anchor),
+              anchorRect(anchor),
               (_) => MenuList(children: items(anchor)),
             );
             if (picked != null && ctx.mounted) {
@@ -122,7 +122,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
                   intent: RunIntent(
                     (ctx) => showPopover<void>(
                       anchor,
-                      globalRectOf(anchor),
+                      anchorRect(anchor),
                       (_) => MenuList(
                         children: [
                           MenuItem(
