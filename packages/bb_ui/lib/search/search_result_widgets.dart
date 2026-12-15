@@ -98,7 +98,7 @@ class SearchResultRow extends StatelessWidget {
         ? base.copyWith(color: c.textTertiary, fontStyle: FontStyle.italic)
         : base;
     final typeLabel = result.typeLabel;
-    final mark = ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: result.rowKey,
@@ -176,7 +176,7 @@ class SearchResultRow extends StatelessWidget {
     );
     return Opacity(
       opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: mark,
+      child: control,
     );
   }
 }

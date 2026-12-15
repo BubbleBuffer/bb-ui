@@ -101,7 +101,7 @@ class MarkedRow extends StatelessWidget {
     if (intent == null) {
       return Padding(padding: padding, child: content);
     }
-    final mark = ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -118,7 +118,7 @@ class MarkedRow extends StatelessWidget {
       opacity: intent != null && intentHandler(context, intent) == null
           ? Alpha.muted
           : 1,
-      child: mark,
+      child: control,
     );
   }
 }

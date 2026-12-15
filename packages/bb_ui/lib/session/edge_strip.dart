@@ -52,7 +52,7 @@ class EdgeTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final mark = ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -120,7 +120,7 @@ class EdgeTab extends StatelessWidget {
     );
     return Opacity(
       opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: mark,
+      child: control,
     );
   }
 }
@@ -468,7 +468,7 @@ class EdgeStripButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ink = signal ? c.accentText : c.textPrimary;
-    final mark = ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -522,7 +522,7 @@ class EdgeStripButton extends StatelessWidget {
     );
     return Opacity(
       opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: mark,
+      child: control,
     );
   }
 }

@@ -52,7 +52,7 @@ class _TypeChip extends StatelessWidget {
     final ty = context.type;
     final m = context.touch;
     final ink = selected ? c.bgPrimary : c.textSecondary;
-    final mark = ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -104,7 +104,7 @@ class _TypeChip extends StatelessWidget {
     );
     return Opacity(
       opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: mark,
+      child: control,
     );
   }
 }

@@ -25,7 +25,7 @@ class ReferenceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final mark = ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -64,7 +64,7 @@ class ReferenceChip extends StatelessWidget {
       opacity: intent != null && intentHandler(context, intent) == null
           ? Alpha.muted
           : 1,
-      child: mark,
+      child: control,
     );
   }
 }

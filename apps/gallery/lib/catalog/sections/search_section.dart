@@ -1,6 +1,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
