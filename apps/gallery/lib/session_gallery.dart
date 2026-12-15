@@ -253,10 +253,7 @@ class _SessionGalleryState extends State<SessionGallery> {
                             ),
                             const Gap(Space.xxl),
                             if (compact)
-                              SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: strip,
-                              )
+                              strip
                             else
                               FittedBox(fit: BoxFit.scaleDown, child: strip),
                           ],

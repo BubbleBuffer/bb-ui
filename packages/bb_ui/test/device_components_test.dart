@@ -487,8 +487,9 @@ void main() {
       (390.0, 2.0, false, false),
       (200.0, 2.0, true, false),
     ];
+    final hits = <Object?>[];
     for (final (width, scale, pinLast, inView) in cases) {
-      final hits = <Object?>[];
+      hits.clear();
       await _pump(
         tester,
         size: Size(width, 600),
