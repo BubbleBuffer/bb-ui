@@ -37,9 +37,14 @@ export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
   const result = new Promise<T | undefined>((resolve) => (finish = resolve));
   let dispose: () => void = () => {};
 
+  // The page behind a route is out of reach of keyboard and screen reader until it closes.
+  const behind = [...document.body.children].filter((e) => !e.classList.contains('bb-route-host') && !e.hasAttribute('inert'));
+  for (const e of behind) e.setAttribute('inert', '');
+
   const close = (value?: T) => {
     if (done) return;
     done = true;
+    for (const e of behind) e.removeAttribute('inert');
     finish(value);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setClosing(true);

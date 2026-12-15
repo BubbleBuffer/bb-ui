@@ -59,11 +59,15 @@ export interface RouteInfo {
 
 /** A node of the tree of Actions. */
 export class ActionScope {
-  constructor(
-    readonly parent: ActionScope | null,
-    readonly actions: ActionMap = {},
-    readonly route: RouteInfo | null = null,
-  ) {}
+  readonly parent: ActionScope | null;
+  readonly actions: ActionMap;
+  readonly route: RouteInfo | null;
+
+  constructor(parent: ActionScope | null, actions: ActionMap = {}, route: RouteInfo | null = null) {
+    this.parent = parent;
+    this.actions = actions;
+    this.route = route;
+  }
 
   /** A scope below this one. */
   child(actions: ActionMap = {}, route: RouteInfo | null = null): ActionScope {
