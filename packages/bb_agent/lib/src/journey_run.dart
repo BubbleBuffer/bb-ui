@@ -7,7 +7,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:bb_ui_testing/journey_core.dart';
+import 'journey_core.dart';
 
 /// The process exit codes of `bb journey`.
 const journeyPassed = 0;
