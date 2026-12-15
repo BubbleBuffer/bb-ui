@@ -331,4 +331,32 @@ void main() {
     expect(v.zoom, 2); // the 200 x 150 content fills 400 x 300
     semantics.dispose();
   });
+
+  testWidgets('BbViewportTransform draws its child through the viewport', (
+    tester,
+  ) async {
+    final v = BbViewport(zoom: 2, offset: const Offset(10, 20));
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox.fromSize(
+            size: _size,
+            child: BbViewportTransform(
+              viewport: v,
+              child: const SizedBox(key: ValueKey('box'), width: 5, height: 5),
+            ),
+          ),
+        ),
+      ),
+    );
+    final box = find.byKey(const ValueKey('box'));
+    expect(tester.getTopLeft(box), const Offset(10, 20));
+    expect(tester.getBottomRight(box), const Offset(20, 30));
+    v.panBy(const Offset(5, 5));
+    await tester.pump();
+    expect(tester.getTopLeft(box), const Offset(15, 25));
+  });
 }
+
