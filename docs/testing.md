@@ -155,7 +155,8 @@ Enable: call `await BbAgent.start()` first in `main()`, then run the app with
 that the call does nothing, and it never runs in release mode. Then drive it
 with the CLI, `dart packages/bb_agent/bin/bb.dart --info <file> <command>`:
 `tree`, `tree --changed`, `find`, `tap`, `drag`, `scroll`, `type`, `key`,
-`act`, `intent`, `submit`, `shot <file> [--node T]`, `wait`, `errors`, `stats`.
+`act`, `intent`, `back`, `submit`, `shot <file> [--node T]`, `wait`, `errors`,
+`stats`, and `journey <file>` (below).
 `key enter` is a raw key event; `submit` runs the focused field's text input
 action, as Enter does with an IME. The package README has the full list and the
 security model.
@@ -305,3 +306,88 @@ the budgets for the goals in the current report, run the test with
 `BB_UI_UPDATE_BUDGETS=1` or pass `update: true` to `checkBudgets` in the test.
 Run updates with `--concurrency=1` if multiple test files share the budget file.
 Review the budget diff before committing it.
+
+## Journeys against a running app
+
+The journey files above also run against the real app, through `bb_agent`. Use
+this for what a widget test cannot show: the real window, real plugins, real
+timing.
+
+```bash
+dart run bb_agent:bb --info <info file> journey journeys/save_note.yaml \
+  --report build/journeys/report.json --screenshots build/journeys/screenshots \
+  --budgets journeys/budgets.json
+```
+
+The app must be a debug or profile build started with `BB_AGENT` set (see
+"Operating a running app"). The command takes one or more files (it stops at the
+first failure), reads them with the same `loadJourneyFile` parser, and runs each
+step against the bridge. Exit code `0` means every journey passed, `1` a step
+or a budget failed (the message names the goal, the step number and the step as
+written), `2` a usage problem, an unreadable journey or a lost connection.
+`--expect-timeout MS` (default 3000) is how long `expect` keeps looking.
+
+The runner is pure Dart and lives in `bb_agent` (`journey_run.dart`); the parser,
+the report records and the budget check it shares with `runJourney` are in
+`package:bb_ui_testing/journey_core.dart`, a second library of `bb_ui_testing`
+that imports no Flutter, so the command-line tool can load it on the plain Dart
+VM. `bb_ui_testing.dart` exports what it did before.
+
+### How steps map
+
+Each step reads the semantics tree (`tree --json`) before it acts, finds its
+node and uses the node's id. Matching is exact and case-sensitive.
+
+| Finder | Matches the node whose |
+| --- | --- |
+| `key` | Semantics `identifier` equals the key. A bb_ui control sets it from its `ValueKey<String>`, else from its Intent type name; a plain widget needs `Semantics(identifier:)`. |
+| `text` | label, one line of a multi-line label, or value equals the text (a merged button label, a text field's content). |
+| `semanticsLabel` | label equals the text. |
+| `tooltip` | semantics tooltip equals the text (`Semantics(tooltip:)`, Flutter's `Tooltip`). A bb_ui `AppTooltip` draws its text outside the semantics tree; the button's label is usually the same text, so use `semanticsLabel` or `key`. |
+
+A finder that matches nothing fails the step. With several matches a step first
+prefers nodes that can be tapped (or text fields, for `type`); if more than one
+remains it fails and lists them. Two nodes with one rect, label and identifier
+count as one. Nothing is guessed.
+
+| Step | Against the app |
+| --- | --- |
+| `tap`, `longPress` | `tap <id>` / `tap <id> --long`. |
+| `type` | `tap <id>` to focus the field (not counted), then `type --replace`. |
+| `scroll` | A mouse wheel by `(-dx, -dy)` at the `in` node (desktop scrollables ignore a mouse drag), repeated until a `find` node's centre lies inside the `in` node's rect or `maxScrolls` is spent. Each wheel step counts as a scroll. |
+| `key` | `key <chord>`: Flutter key names as in the test driver (`Enter`, `Escape`, `Arrow Down` or `ArrowDown`), also chords such as `ctrl+s`. |
+| `back` | `back`: the navigator pops. On the root route the platform back asks the app to exit. |
+| `expect` | Reads the tree until the condition holds or the timeout passes. |
+| `wait` | Waits that many milliseconds. |
+
+Counts follow the test driver: taps, text entries, scrolls and keys, with
+`back` as a key and `expect` and `wait` free. `menus` is an approximation: a
+tap counts as a menu when a new route scope (`scopesRoute`) is in the tree
+afterwards, which covers pushed routes, dialogs and Flutter's popup menus; an
+overlay that publishes no route scope is not counted.
+
+The report is the `JourneyReport` JSON (`goals` with `goal`, `counts`, `total`,
+`stepCount`, `failedStep`), saved after each journey and on a failure.
+`--screenshots` writes a PNG with `shot` after every attempted step, named like
+the test driver's (`<run>-<goal>-step-<n>.png`). `--budgets` runs the budget
+check of "Budgets" against the same report; `--update-budgets` stores the counts
+instead (as `BB_UI_UPDATE_BUDGETS` does).
+
+### Running it in CI on Windows
+
+A GitHub-hosted `windows-latest` runner has a desktop session, so the app runs
+there like on a PC. The `journeys-windows` job of this repo's `ci.yml` does it
+for `packages/bb_agent/example`:
+
+1. `flutter pub get`, then `flutter build windows --debug` in the app directory.
+   On a clean build directory the install step can fail on a missing
+   `build\native_assets\windows`; create the folder and build again.
+2. `tool/launch_windows.ps1 -Exe <app.exe> -Info <info file>` starts the app
+   minimized and not activated, and prints its PID. Wait for the info file.
+3. `dart run bb_agent:bb --info <info file> journey ...` from the app directory.
+   The job fails when a journey or a budget fails.
+4. Upload the report and screenshots with `actions/upload-artifact` (also on
+   failure), and stop the app by its PID with `Stop-Process -Id <pid>`.
+
+On a failure the job prints `tree` and `errors` first, which show what the app
+looked like.

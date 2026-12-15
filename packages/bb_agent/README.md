@@ -24,12 +24,13 @@ resumed again whenever the window is minimized or hidden, so frames keep flowing
 
 ## Commands
 
-`dart bin/bb.dart --info <file> <command>` (pure `dart:io`, or
-`dart run bb_agent:bb`; `BB_AGENT_INFO` can replace `--info`):
+`dart bin/bb.dart --info <file> <command>` (pure Dart, or
+`dart run bb_agent:bb`; run `pub get` first; `BB_AGENT_INFO` can replace
+`--info`):
 
 ```
 tree [--json] [--full] [--changed]  [id] role "label" @x,y WxH flags intent=Name {actions}
-find <text|#identifier>     match identifier / label / value / hint / identifier / intent
+find <text|#identifier>     match identifier / label / value / hint / tooltip / intent
 tap <id|#identifier|label|x,y> [--double|--long|--secondary] [--index N]
 drag <p> <p> ... [--ms N]   p = node id or x,y; real pointer events
 scroll <p> <dx> <dy>        type <text> [--replace]      key ctrl+shift+s
@@ -39,6 +40,10 @@ wait [--idle] [--label T] [--id IDENT] [--role R] [--gone] [--timeout MS]
 errors   stats              framework errors/prints, frame timings since last call
 submit                      the focused field's text input action (done/go/search/
                             newline), as Enter does with an IME; `key enter` is raw
+back                        the platform back: the navigator pops (on the root route
+                            the app is asked to exit)
+journey <file>... [--report F] [--screenshots D] [--budgets F]
+                            run journey files against the app (below)
 attach [--detach] [--app-dir D] [--target F]   hot reload daemon (below)
 reload   restart   detach   hot reload / hot restart / stop the daemon
 ```
@@ -72,6 +77,49 @@ tool run without one, and the app stays minimized as the launcher started it.
 Coordinates are logical pixels. A control with a bb_ui `ControlMark` shows its
 Intent type and whether it is enabled; `intent` runs that Intent through
 `Actions` from the control's own context.
+
+## Journeys
+
+`bb journey <file>...` runs the journey files of `bb_ui_testing` (`goal` and
+`steps` of `tap`, `longPress`, `type`, `scroll`, `key`, `back`, `expect`,
+`wait`) against the running app, with the same counts, JSON report and
+screenshots, and the same budgets file. Exit code 0 passed, 1 a step or budget
+failed (the message names the step), 2 usage or connection error. The step
+mapping, the counts and the limits are in `docs/testing.md`, "Journeys against a
+running app". The runner needs the package config (`dart run bb_agent:bb`, or
+run `pub get` first); it imports `package:bb_ui_testing/journey_core.dart`,
+which has no Flutter dependency.
+
+```bash
+dart run bb_agent:bb --info "$INFO" journey journeys/smoke.yaml \
+  --report build/journeys/report.json --screenshots build/journeys/screenshots
+```
+
+GitHub Actions on `windows-latest` (the repo's `journeys-windows` job runs
+`example/journeys/smoke.yaml` this way):
+
+```yaml
+- run: flutter pub get
+- working-directory: app
+  shell: pwsh
+  run: flutter build windows --debug   # if install fails on build\native_assets\windows, create it and rebuild
+- shell: pwsh
+  run: |
+    $info = Join-Path $env:RUNNER_TEMP 'bb_agent.json'
+    $procId = & path\to\bb_agent\tool\launch_windows.ps1 -Exe app\build\windows\x64\runner\Debug\app.exe -Info $info
+    "BB_APP_PID=$procId" >> $env:GITHUB_ENV
+    "BB_INFO=$info" >> $env:GITHUB_ENV
+    while (-not (Test-Path $info)) { Start-Sleep -Milliseconds 500 }
+- working-directory: app
+  shell: pwsh
+  run: dart run bb_agent:bb --info $env:BB_INFO journey journeys/smoke.yaml --report build/journeys/report.json --screenshots build/journeys/screenshots
+- if: always()
+  shell: pwsh
+  run: Stop-Process -Id $env:BB_APP_PID -ErrorAction SilentlyContinue
+- if: ${{ !cancelled() }}
+  uses: actions/upload-artifact@v4   # pin by SHA
+  with: { name: journeys, path: app/build/journeys }
+```
 
 ## Security model
 

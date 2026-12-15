@@ -1,0 +1,34 @@
+# Run against the running example app:
+#   dart run bb_agent:bb --info <info file> journey journeys/smoke.yaml
+goal: Add a sample and look at details
+steps:
+  - tap:
+      key: AddIntent
+  - expect:
+      find:
+        text: "Samples: 1"
+  - type:
+      find:
+        semanticsLabel: Name
+      text: Alice
+  - expect:
+      find:
+        text: Alice
+  - tap:
+      tooltip: Reset samples
+  - expect:
+      find:
+        text: "Samples: 0"
+  - tap:
+      key: open-details
+  - expect:
+      find:
+        text: Details page
+  - back: ~
+  - expect:
+      find:
+        text: Details page
+      present: false
+  - expect:
+      find:
+        text: "Samples: 0"

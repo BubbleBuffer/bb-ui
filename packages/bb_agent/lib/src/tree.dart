@@ -13,6 +13,7 @@ class AgentNode {
     this.value = '',
     this.hint = '',
     this.identifier = '',
+    this.tooltip = '',
     this.flags = const [],
     this.actions = const [],
     this.children = const [],
@@ -20,7 +21,7 @@ class AgentNode {
 
   final int id;
   final String role;
-  final String label, value, hint, identifier;
+  final String label, value, hint, identifier, tooltip;
 
   /// Global bounds in logical pixels: left, top, width, height.
   final Rect rect;
@@ -38,6 +39,7 @@ class AgentNode {
       value.isNotEmpty ||
       hint.isNotEmpty ||
       identifier.isNotEmpty ||
+      tooltip.isNotEmpty ||
       flags.isNotEmpty ||
       actions.isNotEmpty ||
       intent != null;
@@ -49,6 +51,7 @@ class AgentNode {
     if (value.isNotEmpty) 'value': value,
     if (hint.isNotEmpty) 'hint': hint,
     if (identifier.isNotEmpty) 'identifier': identifier,
+    if (tooltip.isNotEmpty) 'tooltip': tooltip,
     'rect': [
       rect.left.round(),
       rect.top.round(),
@@ -215,6 +218,7 @@ AgentNode? _build(
     value: data.value,
     hint: data.hint,
     identifier: data.identifier,
+    tooltip: data.tooltip,
     flags: flags,
     actions: actions,
     children: children,
@@ -311,6 +315,7 @@ String renderText(AgentNode root) {
     if (n.label.isNotEmpty) parts.add('"${n.label.replaceAll('\n', ' ')}"');
     if (n.value.isNotEmpty) parts.add('value="${n.value}"');
     if (n.hint.isNotEmpty) parts.add('hint="${n.hint}"');
+    if (n.tooltip.isNotEmpty) parts.add('tooltip="${n.tooltip}"');
     final r = n.rect;
     parts.add(
       '@${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}',
