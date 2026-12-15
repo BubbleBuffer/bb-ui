@@ -423,6 +423,7 @@ void main() {
   testWidgets('a narrow EdgeStrip scrolls so every control stays reachable', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     final hits = <Object?>[];
     final labels = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
     await _pump(
@@ -432,9 +433,8 @@ void main() {
         onPing: (ping) => hits.add(ping.tag),
         child: Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: const TextScaler.linear(2)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
             child: EdgeStrip(
               groups: [
                 for (final l in labels)
@@ -449,6 +449,7 @@ void main() {
         ),
       ),
     );
+    await tester.pump();
     expect(tester.takeException(), isNull);
     final strip = tester.getRect(find.byType(EdgeStrip));
     final last = find.text('Six');
@@ -469,9 +470,11 @@ void main() {
     await tester.pump();
     expect(tester.getRect(last).left, greaterThan(before));
     expect(tester.takeException(), isNull);
+    semantics.dispose();
   });
 
   testWidgets('an EdgeStrip that fits draws no scroll arrows', (tester) async {
+    final semantics = tester.ensureSemantics();
     await _pump(
       tester,
       const EdgeStrip(
@@ -483,5 +486,6 @@ void main() {
     await tester.pump();
     expect(find.bySemanticsLabel('Scroll controls right'), findsNothing);
     expect(find.bySemanticsLabel('Scroll controls left'), findsNothing);
+    semantics.dispose();
   });
 }

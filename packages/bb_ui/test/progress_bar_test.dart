@@ -42,7 +42,10 @@ void main() {
     await _pump(tester, const ProgressBar());
     final start = tester.getRect(find.byType(FractionallySizedBox)).left;
     await tester.pump(const Duration(milliseconds: 500));
-    expect(tester.getRect(find.byType(FractionallySizedBox)).left, isNot(start));
+    expect(
+      tester.getRect(find.byType(FractionallySizedBox)).left,
+      isNot(start),
+    );
 
     await _pump(tester, const ProgressBar(), reduce: true);
     await tester.pump();

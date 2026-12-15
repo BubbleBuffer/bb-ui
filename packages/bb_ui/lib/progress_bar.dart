@@ -86,7 +86,8 @@ class _ProgressBarState extends State<ProgressBar>
                     alignment: Alignment.centerLeft,
                     child: FractionalTranslation(
                       translation: Offset(
-                        (t * (1 + _segmentShare) - (moving ? _segmentShare : 0)) /
+                        (t * (1 + _segmentShare) -
+                                (moving ? _segmentShare : 0)) /
                             _segmentShare,
                         0,
                       ),

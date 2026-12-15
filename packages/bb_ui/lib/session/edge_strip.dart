@@ -220,24 +220,24 @@ class _EdgeStripState extends State<EdgeStrip> {
                 child: Listener(
                   onPointerSignal: _wheel,
                   child: SingleChildScrollView(
-                  controller: _scroll,
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var i = 0; i < groups.length; i++) ...[
-                        if (i > 0)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: Space.xxs,
+                    controller: _scroll,
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < groups.length; i++) ...[
+                          if (i > 0)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: Space.xxs,
+                              ),
+                              child: VLine(height: Space.xl),
                             ),
-                            child: VLine(height: Space.xl),
-                          ),
-                        groups[i],
+                          groups[i],
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
                 ),
               ),
             ),
