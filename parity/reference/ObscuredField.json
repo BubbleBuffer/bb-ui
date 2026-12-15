@@ -1,0 +1,586 @@
+{
+  "component": "ObscuredField",
+  "cases": {
+    "password": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Password",
+            "rect": [
+              37,
+              31.6,
+              67.5,
+              20.8
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/ObscuredField/password.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Password",
+            "rect": [
+              37,
+              31.6,
+              67.5,
+              20.8
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/ObscuredField/password.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Password",
+            "rect": [
+              37,
+              35.6,
+              67.5,
+              20.8
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/ObscuredField/password.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Password",
+            "rect": [
+              37,
+              33.6,
+              54.8,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/ObscuredField/password.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Password",
+            "rect": [
+              37,
+              33.6,
+              54.8,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/ObscuredField/password.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:type pass",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "•••••••",
+            "rect": [
+              0,
+              1.6,
+              49.1,
+              22.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              42
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/ObscuredField/password.light.1-type-pass.png"
+      },
+      {
+        "frame": "2:key Enter",
+        "theme": "light",
+        "log": [
+          "onSubmitted hunter2"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Password",
+            "obscured": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "•••••••",
+            "rect": [
+              0,
+              1.6,
+              49.1,
+              22.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/ObscuredField/password.light.2-key-Enter.png"
+      }
+    ],
+    "labelled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Account password",
+            "obscured": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "•••",
+            "rect": [
+              0,
+              1.6,
+              21,
+              22.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              42
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/ObscuredField/labelled.light.start.png"
+      },
+      {
+        "frame": "1:key Backspace",
+        "theme": "light",
+        "log": [
+          "onChanged ab"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "pass",
+            "label": "Account password",
+            "obscured": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "••",
+            "rect": [
+              0,
+              1.6,
+              14,
+              22.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              42
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/ObscuredField/labelled.light.1-key-Backspace.png"
+      }
+    ]
+  }
+}

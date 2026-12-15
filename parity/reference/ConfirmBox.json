@@ -1,0 +1,1196 @@
+{
+  "component": "ConfirmBox",
+  "cases": {
+    "box": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              80,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              152,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              124.7,
+              49,
+              118.6,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              122.5,
+              80.2,
+              123,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              166.5,
+              118.9,
+              35.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              152,
+              272,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              161.8,
+              159.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              80,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              152,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              124.7,
+              49,
+              118.6,
+              24
+            ],
+            "color": "#f3efe7ff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              122.5,
+              80.2,
+              123,
+              15.6
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              166.5,
+              118.9,
+              35.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              151,
+              272,
+              34
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              161.8,
+              158.9,
+              44.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              23
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              77,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              109,
+              272,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              161,
+              272,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              130.4,
+              48.5,
+              107.2,
+              21.6
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 18,
+            "weight": 620,
+            "line": 23.4,
+            "tracking": -0.5
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              117.4,
+              77,
+              133.2,
+              16
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              109,
+              272,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              165.2,
+              121.3,
+              37.6,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              160,
+              272,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              160.2,
+              173.3,
+              47.6,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              73,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              105,
+              272,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              141,
+              272,
+              30
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              145,
+              49.8,
+              78,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 13,
+            "weight": 620,
+            "line": 18.9,
+            "tracking": -0.4
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              122.5,
+              73.2,
+              123,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              105,
+              272,
+              28
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              167.7,
+              110.6,
+              32.5,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              140,
+              272,
+              30
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              163.4,
+              146.6,
+              41.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              73,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              105,
+              272,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              141,
+              272,
+              30
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              145,
+              49.8,
+              78,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Bricolage Grotesque",
+            "size": 13,
+            "weight": 620,
+            "line": 18.9,
+            "tracking": -0.4
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              122.5,
+              73.2,
+              123,
+              15.6
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              105,
+              272,
+              28
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              167.7,
+              110.6,
+              32.5,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              140,
+              272,
+              30
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              163.4,
+              146.6,
+              41.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:tap confirm-ok",
+        "theme": "light",
+        "log": [
+          "onDone true"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              80,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              152,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              124.7,
+              49,
+              118.6,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              122.5,
+              80.2,
+              123,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              111,
+              272,
+              32
+            ],
+            "fill": "#c97f4aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              166.5,
+              117.9,
+              35.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              152,
+              272,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              161.8,
+              159.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.light.1-tap-confirm-ok.png"
+      },
+      {
+        "frame": "2:tap confirm-cancel",
+        "theme": "light",
+        "log": [
+          "onDone false"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Move to trash?",
+            "rect": [
+              48,
+              48,
+              272,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "You can restore it later.",
+            "rect": [
+              48,
+              80,
+              272,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Move",
+            "focused": false,
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "focused": false,
+            "rect": [
+              48,
+              152,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Move to trash?",
+            "rect": [
+              124.7,
+              49,
+              118.6,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "You can restore it later.",
+            "rect": [
+              122.5,
+              80.2,
+              123,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              112,
+              272,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              166.5,
+              118.9,
+              35.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              151,
+              272,
+              34
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              161.8,
+              158.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/ConfirmBox/box.light.2-tap-confirm-cancel.png"
+      }
+    ],
+    "narrow-side-by-side": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Leave?",
+            "rect": [
+              48,
+              48,
+              172,
+              26
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Leave",
+            "focused": false,
+            "rect": [
+              48,
+              90,
+              172,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Stay",
+            "focused": false,
+            "rect": [
+              48,
+              130,
+              172,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Leave?",
+            "rect": [
+              107.4,
+              49,
+              53.2,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              90,
+              172,
+              32
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Leave",
+            "rect": [
+              114.9,
+              96.9,
+              38.3,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              130,
+              172,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Stay",
+            "rect": [
+              119.7,
+              137.9,
+              28.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/ConfirmBox/narrow-side-by-side.light.start.png"
+      }
+    ]
+  }
+}

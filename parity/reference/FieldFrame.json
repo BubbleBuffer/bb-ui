@@ -1,0 +1,1230 @@
+{
+  "component": "FieldFrame",
+  "cases": {
+    "frame": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#999da6ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.3,
+              32.1,
+              19.5
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.3,
+              51.4,
+              19.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32.5,
+              222,
+              19
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88.5,
+              214,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              33.6,
+              26.9,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              1.1,
+              43.7,
+              17.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32.5,
+              222,
+              19
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88.5,
+              214,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              33.6,
+              26.9,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#999da6ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              1.1,
+              43.7,
+              17.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover first",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.1-hover-first.png"
+      },
+      {
+        "frame": "2:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.2-hover-off.png"
+      },
+      {
+        "frame": "3:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              42
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.3-key-Tab.png"
+      },
+      {
+        "frame": "4:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": true,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              42
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.4-key-Tab.png"
+      },
+      {
+        "frame": "5:key Shift+Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": false,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              42
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.5-key-Shift-Tab.png"
+      },
+      {
+        "frame": "6:tap second",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              32,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "focused": true,
+            "rect": [
+              37,
+              88,
+              214,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              33,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              73,
+              246,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.6-tap-second.png"
+      }
+    ]
+  }
+}

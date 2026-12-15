@@ -1,0 +1,2248 @@
+{
+  "component": "MenuItem",
+  "cases": {
+    "states": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/states.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              34,
+              24,
+              24
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              68,
+              35.6,
+              35.7,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/MenuItem/states.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              29.6,
+              29,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/MenuItem/states.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              29.6,
+              29,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/MenuItem/states.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover copy",
+        "theme": "light",
+        "log": [
+          "onHover"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              27,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              27.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.1-hover-copy.png"
+      },
+      {
+        "frame": "2:press copy",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              25,
+              240,
+              28
+            ],
+            "fill": "#282a2f14",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              29,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              29.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.2-press-copy.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "Copy"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              27,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              27.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.3-release.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.4-hover-off.png"
+      },
+      {
+        "frame": "5:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              34
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.5-key-Tab.png"
+      },
+      {
+        "frame": "6:key Enter",
+        "theme": "light",
+        "log": [
+          "Copy"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              34
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/MenuItem/states.light.6-key-Enter.png"
+      }
+    ],
+    "variants": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              64.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              227.7,
+              64.9,
+              28.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              100.9,
+              40.6,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              136.9,
+              49.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              172.9,
+              222.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              208.9,
+              19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/variants.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              64.9,
+              54.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              227.7,
+              64.9,
+              28.3,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#f0a064ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              100.9,
+              40.6,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              136.9,
+              49.8,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              172.9,
+              222.6,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              208.9,
+              19.3,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/variants.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              128,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              180,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              232,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              284,
+              240,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              35.6,
+              35.6,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              87.6,
+              62.3,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              225.6,
+              88.3,
+              30.4,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              138,
+              24,
+              24
+            ],
+            "color": "#874016ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              68,
+              139.6,
+              46.4,
+              20.8
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22,
+            "italic": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              179,
+              240,
+              44
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              64,
+              190.6,
+              56.9,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              243.6,
+              221,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              294,
+              24,
+              24
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              68,
+              295.6,
+              22,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/MenuItem/variants.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              29.6,
+              28.9,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              65.6,
+              50.6,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              230.2,
+              65.6,
+              25.8,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              101.6,
+              37.7,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              137.6,
+              46.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              173.6,
+              221.9,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              209.6,
+              17.9,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/MenuItem/variants.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              29.6,
+              28.9,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              65.6,
+              50.6,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              230.2,
+              65.6,
+              25.8,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#f0a064ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              101.6,
+              37.7,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              137.6,
+              46.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              173.6,
+              221.9,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              209.6,
+              17.9,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/MenuItem/variants.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              64.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              227.7,
+              64.9,
+              28.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              100.9,
+              40.6,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              136.9,
+              49.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              172.9,
+              222.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              208.9,
+              19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/variants.light.1-hover-off.png"
+      },
+      {
+        "frame": "2:tap off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nNow",
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "danger",
+            "label": "Delete",
+            "focused": false,
+            "rect": [
+              24,
+              96,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "leading",
+            "label": "Leading",
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that does not fit into the width of the row",
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "off",
+            "label": "Off",
+            "rect": [
+              24,
+              204,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              64.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Now",
+            "rect": [
+              227.7,
+              64.9,
+              28.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              32,
+              100,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              60,
+              100.9,
+              40.6,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "italic": true
+          },
+          {
+            "kind": "text",
+            "text": "Leading",
+            "rect": [
+              60,
+              136.9,
+              49.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A label that does not fit into the width of the row",
+            "rect": [
+              32,
+              172.9,
+              222.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20,
+            "ellipsis": true
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              208,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              60,
+              208.9,
+              19.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/variants.light.2-tap-off.png"
+      }
+    ]
+  }
+}

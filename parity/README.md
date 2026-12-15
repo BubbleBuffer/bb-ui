@@ -37,7 +37,8 @@ that recording. Flutter is the reference.
 - `stage` is the window in logical pixels, default `[400, 300]`, at device
   pixel ratio 1. The child sits at the top left, 24 px in from both edges, on
   `bgPrimary`, with loose constraints (it takes its own size, at most the rest
-  of the stage).
+  of the stage in width). Its height is not limited: a child taller than the
+  stage runs past the bottom edge and the shot clips it.
 - `themes` are the themes the first frame is recorded in; the steps run only in
   the first one. Default: `light`, `dark`, `touch`, `pawth`, `pawth-dark`.
   `touch` is the standard light profile at touch density; the others are at
@@ -134,6 +135,32 @@ One frame per theme, named `start`, then one per step, named `<n>:<step name>`:
   - `icon`: `name` (the `Ico`), `rect` (its square), `color`, `stroke` in
     Lucide's 24-unit grid (1.55, 2 or 2.5).
 - Text cursors and selections are not recorded.
+
+## Recorder notes (Flutter side)
+
+What the recording does where the contract left a choice. The web side matches
+these readings.
+
+- Frame names are `<n>:<verb> <arg>` (`1:hover save`); the first frame of each
+  theme is `start`. All `start` frames come first, then the step frames
+  (steps run in the first theme only). A shot is
+  `shots/<Component>/<case>.<theme>.<frame>.png`, the frame with every run of
+  characters other than `A-Za-z0-9._-` replaced by `-` (Windows has no `:`).
+- A text entry may also carry `runs` (the styled pieces of a multi-style
+  paragraph, each `text`, `color`, `weight`), `tracking` (letter spacing in
+  px), `italic` and `ellipsis: true` (the text was cut with an ellipsis).
+- The text of an obscured field is bullets (U+2022); its semantics value is
+  omitted and `obscured: true` is set.
+- `onHover` is logged without a value; a callback with an empty value logs the
+  name and a trailing space (`onChanged `).
+- A modal barrier shows up in semantics as a node labelled `Close`.
+- `pick:V` intents are answered only by popovers in the kit; inside
+  `showModalPanel` they are disabled and log nothing.
+- `Enter` on a focused field also delivers the text input action (submit).
+- A semantics `id` is the control's key; the kit's fallback of an intent type
+  name is dropped. A disabled menu item has role `text`, not `button`.
+- A tooltip case waits 400 ms of real time first, because the kit's warm-up
+  skip reads the wall clock.
 
 ## Every component in both kits
 

@@ -1,0 +1,1911 @@
+{
+  "component": "SecondaryButton",
+  "cases": {
+    "states": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              78,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              78,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.3,
+              28,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              74.2,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74.2,
+              46
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              38.6,
+              24.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              74.2,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74.2,
+              46
+            ],
+            "fill": "#24262cff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              38.6,
+              24.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover edit",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              76.1,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              36.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.1-hover-edit.png"
+      },
+      {
+        "frame": "2:press edit",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              25,
+              76.1,
+              46
+            ],
+            "fill": "#282a2f14",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              39,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              38.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.2-press-edit.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "Edit"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              76.1,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              36.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.3-release.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.4-hover-off.png"
+      },
+      {
+        "frame": "5:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              22,
+              22,
+              80.1,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.5-key-Tab.png"
+      },
+      {
+        "frame": "6:key Enter",
+        "theme": "light",
+        "log": [
+          "Edit"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              76.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              22,
+              22,
+              80.1,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/SecondaryButton/states.light.6-key-Enter.png"
+      }
+    ],
+    "danger": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              68.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              68.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              37.9,
+              42.8,
+              18.2
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/danger.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              68.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              68.8,
+              46
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#f0a06480"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              36.9,
+              42.8,
+              18.2
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/danger.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              71.9,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              71.9,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              36.3,
+              45.9,
+              19.5
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/danger.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              65.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              65.8,
+              46
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              37.6,
+              39.8,
+              16.9
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SecondaryButton/danger.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              65.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              65.8,
+              46
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#f0a06480"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              37.6,
+              39.8,
+              16.9
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SecondaryButton/danger.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover delete",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              68.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              68.8,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              36.9,
+              42.8,
+              18.2
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/danger.light.1-hover-delete.png"
+      }
+    ],
+    "disabled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              52.1,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              68.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              52.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              37,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              68.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.9,
+              42.8,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/disabled.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              52.1,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              68.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              52.1,
+              46
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              37,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              68.8,
+              46
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.9,
+              42.8,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/disabled.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              54,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              71.9,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              54,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              37,
+              37.3,
+              28,
+              19.5
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              71.9,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.3,
+              45.9,
+              19.5
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/disabled.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              50.2,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              65.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              50.2,
+              46
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              37,
+              38.6,
+              24.2,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              65.8,
+              46
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              92.6,
+              39.8,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SecondaryButton/disabled.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              50.2,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              65.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              50.2,
+              46
+            ],
+            "fill": "#24262cff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              37,
+              38.6,
+              24.2,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              65.8,
+              46
+            ],
+            "fill": "#24262cff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              92.6,
+              39.8,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SecondaryButton/disabled.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:tap edit",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              52.1,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              68.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              52.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              37,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              68.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.9,
+              42.8,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/disabled.light.1-tap-edit.png"
+      }
+    ],
+    "sizes": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "small",
+            "label": "Small",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              63.6,
+              30
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wide",
+            "label": "Wide",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              62,
+              200,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              63.6,
+              30
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Small",
+            "rect": [
+              37,
+              29.9,
+              37.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              62,
+              200,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Wide",
+            "rect": [
+              107.5,
+              75.9,
+              33,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SecondaryButton/sizes.light.start.png"
+      }
+    ]
+  }
+}

@@ -135,7 +135,7 @@ jobs:
       - name: Run non-golden tests
         if: matrix.package != 'bb_ui'
         working-directory: ${{ matrix.dir }}
-        run: flutter test --exclude-tags golden ${{ matrix.args }}
+        run: flutter test --exclude-tags 'golden || parity' ${{ matrix.args }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ !cancelled() && matrix.package == 'gallery' }}
         with:
@@ -146,7 +146,7 @@ jobs:
         if: matrix.package == 'bb_ui'
         working-directory: packages/bb_ui
         run: |
-          flutter test --exclude-tags golden --coverage \
+          flutter test --exclude-tags 'golden || parity' --coverage \
             --coverage-path "$RUNNER_TEMP/bb-ui-coverage.lcov"
       - name: Check bb_ui widget coverage
         if: matrix.package == 'bb_ui'
@@ -192,7 +192,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         working-directory: apps/gallery
         run: |
-          flutter test --exclude-tags golden
+          flutter test --exclude-tags 'golden || parity'
           flutter test --tags golden --update-goldens
       - name: Collect candidates and rendering environment
         if: github.event_name == 'workflow_dispatch'
@@ -218,6 +218,40 @@ jobs:
           name: golden-failures
           path: apps/gallery/test/failures
           if-no-files-found: ignore
+
+  parity-flutter:
+    name: parity recording (flutter)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - run: flutter pub get
+      - name: Record the scenarios with the real widgets
+        working-directory: apps/gallery
+        run: flutter test --tags parity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: parity-reference
+          path: parity/reference
+          if-no-files-found: error
+      - name: The recording equals the committed files
+        run: |
+          git add --intent-to-add parity/reference
+          if ! git diff --quiet -- parity/reference; then
+            git status --porcelain parity/reference | head -50
+            git diff --stat -- parity/reference | tail -20
+            git diff -- parity/reference -- '*.json' | head -300
+            echo "::error::The Flutter kit records something other than parity/reference. Download the parity-reference artifact of this run, look at it (the PNGs in shots/ too), and commit it over parity/reference."
+            exit 1
+          fi
 
   gallery-web:
     name: build gallery web
