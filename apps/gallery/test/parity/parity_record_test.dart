@@ -163,6 +163,8 @@ class _Recorder {
     final commands = AppTooltip.commandShortcuts;
     AppTooltip.commandShortcuts = commandShortcuts;
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    // Tests draw shadows without blur by default; the shots show real ones.
+    debugDisableShadows = false;
     final starts = <Json>[], stepFrames = <Json>[];
     try {
       final text = jsonEncode(scenario);
@@ -188,6 +190,7 @@ class _Recorder {
       _run.disposeAll();
     } finally {
       debugDefaultTargetPlatformOverride = null;
+      debugDisableShadows = true;
       AppTooltip.commandShortcuts = commands;
       semantics.dispose();
     }

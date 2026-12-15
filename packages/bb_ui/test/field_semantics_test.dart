@@ -3,6 +3,7 @@
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -107,6 +108,27 @@ void main() {
     );
     _expectOneField(t, 'Folder path', focus: focus);
     handle.dispose();
+  });
+
+  testWidgets('Tab reaches the text of a FieldFrame in one step', (t) async {
+    final controller = TextEditingController();
+    final focus = FocusNode();
+    addTearDown(controller.dispose);
+    addTearDown(focus.dispose);
+    await _pump(
+      t,
+      FieldFrame(
+        child: PlainField(
+          controller: controller,
+          focusNode: focus,
+          style: const TextStyle(fontSize: 14),
+          placeholder: 'Path',
+        ),
+      ),
+    );
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pump();
+    expect(focus.hasPrimaryFocus, isTrue);
   });
 
   testWidgets('PlainField with a leading icon keeps one text field', (t) async {

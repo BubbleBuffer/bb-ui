@@ -235,8 +235,11 @@ class _FieldFrameState extends State<FieldFrame> {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Focus(
-      // Only watches focus for the ring; the text field is the one node.
+      // Only watches focus for the ring; the text field is the one node, and
+      // the one Tab stop.
       includeSemantics: false,
+      canRequestFocus: false,
+      skipTraversal: true,
       onFocusChange: (value) => setState(() => _focus = value),
       child: MouseRegion(
         onEnter: (_) => setState(() => _hover = true),
