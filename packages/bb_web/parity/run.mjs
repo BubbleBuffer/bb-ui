@@ -151,7 +151,16 @@ async function step(page, s) {
       return `type ${key}`;
     }
     case 'key':
-      await page.evaluate(() => window.bbParity.point(null));
+      await page.evaluate(() => {
+        window.bbParity.point(null);
+        // With nothing focused Flutter's Tab starts at the first control; Chromium would continue from the last click. Reset its starting point.
+        if (document.activeElement === document.body) {
+          getSelection()?.removeAllRanges();
+          document.body.tabIndex = -1;
+          document.body.focus();
+          document.body.removeAttribute('tabindex');
+        }
+      });
       await page.keyboard.press(arg);
       return `key ${arg}`;
     case 'wait':

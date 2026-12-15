@@ -190,6 +190,26 @@ export function extractPaint(options) {
         }
       }
     }
+    // A ring drawn as the outline of a ::after (the kit's focus ring).
+    const after = getComputedStyle(el, '::after');
+    if (after.content !== 'none' && after.outlineStyle !== 'none' && px(after.outlineWidth) > 0) {
+      const c = color(after.outlineColor, opacity);
+      const w = px(after.outlineWidth);
+      const grow = px(after.outlineOffset) + w / 2;
+      const x = rect.left + px(cs.borderLeftWidth) + px(after.left);
+      const y = rect.top + px(cs.borderTopWidth) + px(after.top);
+      const width = px(after.width);
+      const height = px(after.height);
+      if (c) {
+        paint.push({
+          kind: 'ring',
+          rect: [round(x - grow), round(y - grow), round(width + 2 * grow), round(height + 2 * grow)],
+          width: w,
+          color: c,
+          radius: [after.borderTopLeftRadius, after.borderTopRightRadius, after.borderBottomRightRadius, after.borderBottomLeftRadius].map((r) => round(Math.min(px(r), height / 2, width / 2) + grow)),
+        });
+      }
+    }
     if (el instanceof HTMLInputElement) {
       const value = el.type === 'password' ? '•'.repeat(el.value.length) : el.value;
       if (value) {

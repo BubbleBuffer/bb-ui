@@ -16,6 +16,7 @@ const option = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const only = option('--only');
+const ignoreStroke = args.includes('--ignore-stroke');
 const referenceDir = path.resolve(option('--reference') ?? path.join(root, '../../parity/reference'));
 const recordingDir = path.resolve(option('--recording') ?? path.join(root, 'build/parity'));
 const toleranceFile = option('--tolerance') ?? path.join(root, '../../parity/tolerance.json');
@@ -51,22 +52,48 @@ function compareFrame(ctx, ref, got, report) {
   };
   exact('log', ref.log, got.log);
 
-  const n = Math.max(ref.semantics.length, got.semantics.length);
-  if (ref.semantics.length !== got.semantics.length) {
-    add('semantics count', `${ref.semantics.length} [${ref.semantics.map((s) => `${s.role}:${s.label ?? s.id ?? ''}`)}]`, `${got.semantics.length} [${got.semantics.map((s) => `${s.role}:${s.label ?? s.id ?? ''}`)}]`);
-  } else {
-    for (let i = 0; i < n; i++) {
-      const r = ref.semantics[i];
-      const g = got.semantics[i];
-      const at = `semantics[${i}] ${r.role}${r.label ? ` "${r.label}"` : ''}`;
-      for (const key of ['role', 'id', 'label', 'value', 'obscured', 'selected', 'enabled', 'focused']) exact(`${at} ${key}`, r[key], g[key]);
-      if (!sameRect(r.rect, g.rect)) add(`${at} rect`, r.rect, g.rect);
+  // A missing `enabled` means true and a missing `focused` means false (Flutter leaves them out on non-controls).
+  const norm = (e) => ({ ...e, enabled: e.enabled ?? true, focused: e.focused ?? false });
+  const refSem = ref.semantics.map(norm);
+  // The web "dialog" container has no label and no Flutter counterpart; the role stays in the DOM (Flutter marks only named routes).
+  const gotSem = got.semantics.filter((e) => !(e.role === 'dialog' && !e.label)).map(norm);
+  const describe = (list) => list.map((s) => `${s.role}:${s.label ?? s.id ?? ''}`).join(',');
+  // Nodes are paired by role, id and label first (in order, each used once); then what is left is a difference.
+  const keyOf = (e) => `${e.role}|${e.id ?? ''}|${e.label ?? ''}`;
+  const pool = new Map();
+  gotSem.forEach((g, i) => pool.set(keyOf(g), [...(pool.get(keyOf(g)) ?? []), i]));
+  const pairs = refSem.map((r) => {
+    const list = pool.get(keyOf(r));
+    return list?.length ? list.shift() : -1;
+  });
+  const usedGot = new Set(pairs.filter((i) => i >= 0));
+  refSem.forEach((r, i) => {
+    const at = `semantics ${r.role}${r.label ? ` "${r.label}"` : ''}${r.id ? ` #${r.id}` : ''}`;
+    if (pairs[i] < 0) {
+      // Same node with another label or id: report field by field against the nearest unpaired node of the same role.
+      const near = gotSem.map((g, j) => [g, j]).filter(([g, j]) => !usedGot.has(j) && g.role === r.role).sort((x, y) => Math.hypot(x[0].rect[0] - r.rect[0], x[0].rect[1] - r.rect[1]) - Math.hypot(y[0].rect[0] - r.rect[0], y[0].rect[1] - r.rect[1]))[0];
+      if (!near) return add(`${at}`, 'present', 'missing');
+      usedGot.add(near[1]);
+      pairs[i] = near[1];
     }
-  }
+    const g = gotSem[pairs[i]];
+    for (const key of ['role', 'id', 'label', 'value', 'obscured', 'selected', 'enabled', 'focused']) exact(`${at} ${key}`, r[key], g[key]);
+    if (!sameRect(r.rect, g.rect)) add(`${at} rect`, r.rect, g.rect);
+  });
+  gotSem.forEach((g, j) => {
+    if (!usedGot.has(j)) add(`semantics ${g.role} "${g.label ?? ''}"`, 'absent', 'present');
+  });
+  // Reading order: the focusable nodes (buttons and text boxes) follow each other in the same order.
+  const focusable = (list, map) => list.map((e, i) => [e, i]).filter(([e]) => e.role === 'button' || e.role === 'textbox').map(([e]) => keyOf(e));
+  const refOrder = focusable(refSem).join(' > ');
+  const gotOrder = focusable(gotSem).join(' > ');
+  if (refOrder !== gotOrder && refSem.length === gotSem.length) add('focus order', refOrder, gotOrder);
 
-  // Paint entries are matched by kind and nearest rectangle.
+  // Paint entries are matched by kind and text or icon name, then by the nearest rectangle.
   const used = new Set();
   const centre = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2];
+  // Two Ico names that share one glyph in the Lucide set are the same icon.
+  const iconName = (n) => (n === 'copy' ? 'duplicate' : n);
   for (const r of ref.paint) {
     let best = -1;
     let bestD = Infinity;
@@ -74,7 +101,8 @@ function compareFrame(ctx, ref, got, report) {
       if (used.has(i) || g.kind !== r.kind) return;
       const [a, b] = centre(r.rect);
       const [c, d] = centre(g.rect);
-      const dist = Math.hypot(a - c, b - d) + (r.kind === 'text' && r.text !== g.text ? 1000 : 0);
+      const other = (r.kind === 'text' && r.text !== g.text) || (r.kind === 'icon' && iconName(r.name) !== iconName(g.name));
+      const dist = Math.hypot(a - c, b - d) + Math.hypot(r.rect[2] - g.rect[2], r.rect[3] - g.rect[3]) + (other ? 10000 : 0);
       if (dist < bestD) [best, bestD] = [i, dist];
     });
     const at = `paint ${r.kind}${r.text ? ` "${r.text}"` : ''}${r.name ? ` ${r.name}` : ''} @${r.rect.map(Math.round)}`;
@@ -88,7 +116,8 @@ function compareFrame(ctx, ref, got, report) {
     for (const key of ['fill', 'color']) {
       if (r[key] !== undefined || g[key] !== undefined) exact(`${at} ${key}`, r[key], g[key], r[key] ? roleNames(ref.theme, r[key]) : '');
     }
-    for (const key of ['text', 'family', 'size', 'weight', 'line', 'name', 'stroke', 'width']) {
+    if (r.kind === 'icon' && iconName(r.name) === iconName(g.name)) g.name = r.name;
+    for (const key of ['text', 'family', 'size', 'weight', 'line', 'name', ...(ignoreStroke ? [] : ['stroke']), 'width']) {
       if (r[key] !== undefined || g[key] !== undefined) exact(`${at} ${key}`, r[key], g[key]);
     }
     if (r.radius || g.radius) {

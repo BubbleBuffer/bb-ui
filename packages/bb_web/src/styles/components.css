@@ -18,6 +18,7 @@
   font: inherit;
 }
 .bb-hover {
+  position: relative;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -50,9 +51,18 @@
   transform: translateY(1px);
   background: var(--bb-hover-bg-pressed, var(--bb-bg-pressed));
 }
-.bb-hover:focus-visible {
+/* The focus ring: a 2px stroke centred on the control's box inflated by the
+   focus gap, in the control's own radius (hover.dart). It is an outline on a
+   pseudo-element whose border box is the centre line of the stroke. */
+.bb-hover:focus-visible::after,
+.bb-field-frame:focus-within::after {
+  content: "";
+  position: absolute;
+  inset: var(--bb-ring-inset, calc(-1 * var(--bb-size-focus-gap)));
+  border-radius: inherit;
   outline: var(--bb-stroke-bold) solid var(--bb-focus);
-  outline-offset: calc(var(--bb-size-focus-gap) - var(--bb-stroke-bold) / 2);
+  outline-offset: calc(-1 * var(--bb-stroke-bold) / 2);
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .bb-hover,
@@ -177,8 +187,7 @@
   border-color: var(--bb-thread-strong);
 }
 .bb-field-frame:focus-within {
-  outline: var(--bb-stroke-bold) solid var(--bb-focus);
-  outline-offset: calc(var(--bb-size-focus-gap) - var(--bb-stroke-bold) / 2 - var(--bb-stroke-hair));
+  --bb-ring-inset: calc(-1 * (var(--bb-size-focus-gap) + var(--bb-stroke-hair)));
 }
 @media (prefers-reduced-motion: reduce) {
   .bb-field-frame { transition: none; }
