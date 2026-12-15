@@ -359,4 +359,3 @@ void main() {
     expect(tester.getTopLeft(box), const Offset(15, 25));
   });
 }
-
