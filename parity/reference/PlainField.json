@@ -1,0 +1,699 @@
+{
+  "component": "PlainField",
+  "cases": {
+    "typing": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              24.9,
+              38.1,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              24.9,
+              38.1,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              24.3,
+              40.9,
+              19.5
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              25.1,
+              34.8,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PlainField/typing.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              25.1,
+              34.8,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PlainField/typing.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:tap name",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              24.9,
+              38.1,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.light.1-tap-name.png"
+      },
+      {
+        "frame": "2:type name",
+        "theme": "light",
+        "log": [
+          "onChanged Alice"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "Alice",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Alice",
+            "rect": [
+              0,
+              0.9,
+              32.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.light.2-type-name.png"
+      },
+      {
+        "frame": "3:key Enter",
+        "theme": "light",
+        "log": [
+          "onSubmitted Alice"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "Alice",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Alice",
+            "rect": [
+              0,
+              0.9,
+              32.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.light.3-key-Enter.png"
+      },
+      {
+        "frame": "4:type name",
+        "theme": "light",
+        "log": [
+          "onChanged "
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "name",
+            "label": "Name",
+            "value": "",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              24,
+              24.9,
+              38.1,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/typing.light.4-type-name.png"
+      }
+    ],
+    "labelled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "city",
+            "label": "City",
+            "value": "Vienna",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "home",
+            "rect": [
+              24,
+              26,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Vienna",
+            "rect": [
+              0,
+              0.9,
+              45,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/labelled.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "city",
+            "label": "City",
+            "value": "Vienna",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "home",
+            "rect": [
+              24,
+              26,
+              16,
+              16
+            ],
+            "color": "#999da6ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Vienna",
+            "rect": [
+              0,
+              0.9,
+              45,
+              19.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/labelled.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "city",
+            "label": "City",
+            "value": "Vienna",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "home",
+            "rect": [
+              24,
+              26,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Vienna",
+            "rect": [
+              0,
+              0.3,
+              48.2,
+              19.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/labelled.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "city",
+            "label": "City",
+            "value": "Vienna",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "home",
+            "rect": [
+              24,
+              25.5,
+              16,
+              16
+            ],
+            "color": "#625c55b3",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Vienna",
+            "rect": [
+              0,
+              1.1,
+              40.9,
+              17.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PlainField/labelled.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "city",
+            "label": "City",
+            "value": "Vienna",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "home",
+            "rect": [
+              24,
+              25.5,
+              16,
+              16
+            ],
+            "color": "#c6baacb3",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Vienna",
+            "rect": [
+              0,
+              1.1,
+              40.9,
+              17.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PlainField/labelled.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:key Backspace",
+        "theme": "light",
+        "log": [
+          "onChanged Vienn"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "city",
+            "label": "City",
+            "value": "Vienn",
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "home",
+            "rect": [
+              24,
+              26,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Vienn",
+            "rect": [
+              0,
+              0.9,
+              37.2,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/labelled.light.1-key-Backspace.png"
+      }
+    ],
+    "style": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "Large",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              26
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Large",
+            "rect": [
+              0,
+              0,
+              52.8,
+              26
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 20,
+            "weight": 720,
+            "line": 26
+          }
+        ],
+        "shot": "shots/PlainField/style.light.start.png"
+      }
+    ]
+  }
+}

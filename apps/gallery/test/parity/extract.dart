@@ -205,7 +205,9 @@ class PaintExtractor extends PaintingContext {
     final runs = <(String, TextStyle)>[];
     void walk(InlineSpan s, TextStyle? parent) {
       final own = s.style;
-      final style = parent == null ? own : (own == null ? parent : parent.merge(own));
+      final style = parent == null
+          ? own
+          : (own == null ? parent : parent.merge(own));
       if (s is TextSpan) {
         final text = s.text;
         if (text != null && text.isNotEmpty) {
@@ -260,12 +262,15 @@ class PaintExtractor extends PaintingContext {
     final icon = runs.length == 1 && plain.runes.length == 1
         ? _iconByCodePoint[plain.runes.first]
         : null;
-    if (icon != null && (style.fontFamily ?? '').toLowerCase().contains('lucide')) {
+    if (icon != null &&
+        (style.fontFamily ?? '').toLowerCase().contains('lucide')) {
       final centre = _global(offset & own).center;
       out.add({
         'kind': 'icon',
         'name': icon.$1.name,
-        'rect': rectJson(Rect.fromCenter(center: centre, width: size, height: size)),
+        'rect': rectJson(
+          Rect.fromCenter(center: centre, width: size, height: size),
+        ),
         'color': hex(color, opacity),
         'stroke': _strokes[icon.$2],
       });
@@ -485,10 +490,12 @@ class _RecordingCanvas implements Canvas {
   int getSaveCount() => _saved.length + 1;
 
   @override
-  void translate(double dx, double dy) => _local.translateByDouble(dx, dy, 0, 1);
+  void translate(double dx, double dy) =>
+      _local.translateByDouble(dx, dy, 0, 1);
 
   @override
-  void scale(double sx, [double? sy]) => _local.scaleByDouble(sx, sy ?? sx, 1, 1);
+  void scale(double sx, [double? sy]) =>
+      _local.scaleByDouble(sx, sy ?? sx, 1, 1);
 
   @override
   void transform(Float64List matrix4) =>
@@ -504,7 +511,8 @@ class _RecordingCanvas implements Canvas {
   Float64List getTransform() => _total.storage;
 
   @override
-  void drawRect(Rect rect, Paint paint) => _shape(RRect.fromRectXY(rect, 0, 0), paint);
+  void drawRect(Rect rect, Paint paint) =>
+      _shape(RRect.fromRectXY(rect, 0, 0), paint);
 
   @override
   void drawRRect(RRect rrect, Paint paint) => _shape(rrect, paint);
@@ -515,7 +523,8 @@ class _RecordingCanvas implements Canvas {
     if (color.a * _owner.opacity <= 0) return;
     final rect = MatrixUtils.transformRect(_total, rr.outerRect);
     final radius = [
-      for (final r in [rr.tlRadiusX, rr.trRadiusX, rr.brRadiusX, rr.blRadiusX]) n(r),
+      for (final r in [rr.tlRadiusX, rr.trRadiusX, rr.brRadiusX, rr.blRadiusX])
+        n(r),
     ];
     if (paint.style == PaintingStyle.stroke) {
       _owner.out.add({
@@ -566,7 +575,8 @@ List<Json> extractSemantics(SemanticsNode root, Map<int, String> ids) {
         role = 'text';
       }
       if (role != null) {
-        final id = ids[node.id] ??
+        final id =
+            ids[node.id] ??
             (data.identifier.isEmpty || intentName.hasMatch(data.identifier)
                 ? null
                 : data.identifier);

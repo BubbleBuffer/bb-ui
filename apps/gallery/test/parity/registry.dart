@@ -103,7 +103,8 @@ void openRoute(RunContext run, Json spec) {
 String? _str(Json p, String k) => p[k] as String?;
 double? _num(Json p, String k) => (p[k] as num?)?.toDouble();
 bool _bool(Json p, String k) => p[k] == true;
-Key? _key(Json p) => p['key'] == null ? null : ValueKey<String>(p['key']! as String);
+Key? _key(Json p) =>
+    p['key'] == null ? null : ValueKey<String>(p['key']! as String);
 
 Intent _intent(Json p) {
   final s = p['intent']! as String;
@@ -202,8 +203,11 @@ final Map<String, TypeSpec Function(TypeScale)> typeRoles = {
   'codeSmall': (t) => t.codeSmall,
 };
 
-typedef NodeBuilder =
-    Widget Function(BuildContext context, Json props, RunContext run);
+typedef NodeBuilder = Widget Function(
+  BuildContext context,
+  Json props,
+  RunContext run,
+);
 
 /// Builds the widget of a scenario node: an object with one key, the
 /// component, and its props as the value.

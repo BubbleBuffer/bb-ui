@@ -1,0 +1,1723 @@
+{
+  "component": "PrimaryButton",
+  "cases": {
+    "states": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.5,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.5,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.3,
+              33.5,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              53,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              53,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              37.6,
+              29,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              53,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              53,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              37.6,
+              29,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover save",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              55.2,
+              44
+            ],
+            "fill": "#c97f4aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              35.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.1-hover-save.png"
+      },
+      {
+        "frame": "2:press save",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              25,
+              55.2,
+              44
+            ],
+            "fill": "#c97f4aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              37.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.2-press-save.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "Save"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              55.2,
+              44
+            ],
+            "fill": "#c97f4aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              35.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.3-release.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.4-hover-off.png"
+      },
+      {
+        "frame": "5:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              61.2,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.5-key-Tab.png"
+      },
+      {
+        "frame": "6:key Enter",
+        "theme": "light",
+        "log": [
+          "Save"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              61.2,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.6-key-Enter.png"
+      },
+      {
+        "frame": "7:key Space",
+        "theme": "light",
+        "log": [
+          "Save"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "save",
+            "label": "Save",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              55.2,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              36,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              61.2,
+              50
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/PrimaryButton/states.light.7-key-Space.png"
+      }
+    ],
+    "disabled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ],
+            "fill": "#222428ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#575b64ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              81.5,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              81.5,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              36.3,
+              33.5,
+              19.5
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              77,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              77,
+              44
+            ],
+            "fill": "#dcd4c8ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#625c558c",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              37.6,
+              29,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              77,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              77,
+              44
+            ],
+            "fill": "#3b3e45ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#c6baac8c",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              37.6,
+              29,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover label:Save",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.light.1-hover-label-Save.png"
+      },
+      {
+        "frame": "2:tap label:Save",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.light.2-tap-label-Save.png"
+      },
+      {
+        "frame": "3:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Save",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              79.2,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              37,
+              18,
+              18
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Save",
+            "rect": [
+              60,
+              36.9,
+              31.2,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/disabled.light.3-key-Tab.png"
+      }
+    ],
+    "sizes": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "xs",
+            "label": "xs",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              38.6,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "sm",
+            "label": "sm",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              43.6,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "md",
+            "label": "md",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              92,
+              44.8,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "dense",
+            "label": "dense",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              63.5,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "lg",
+            "label": "lg",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              174,
+              36.6,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "xl",
+            "label": "xl",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              218,
+              60.2,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "standard",
+            "label": "standard",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              270,
+              81.9,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "xxl",
+            "label": "xxl",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              324,
+              44.1,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              38.6,
+              24
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "xs",
+            "rect": [
+              36,
+              26.9,
+              14.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              43.6,
+              28
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "sm",
+            "rect": [
+              36,
+              60.9,
+              19.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              92,
+              44.8,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "md",
+            "rect": [
+              36,
+              98.9,
+              20.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              63.5,
+              34
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "dense",
+            "rect": [
+              36,
+              139.9,
+              39.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              174,
+              36.6,
+              36
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "lg",
+            "rect": [
+              36,
+              182.9,
+              12.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              218,
+              60.2,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              36,
+              231,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "xl",
+            "rect": [
+              60,
+              230.9,
+              12.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              270,
+              81.9,
+              46
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "standard",
+            "rect": [
+              36,
+              283.9,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              324,
+              44.1,
+              48
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "xxl",
+            "rect": [
+              36,
+              338.9,
+              20.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PrimaryButton/sizes.light.start.png"
+      }
+    ],
+    "expand": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wide",
+            "label": "Wide",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A label that is much too long",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              76,
+              160,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Wide",
+            "rect": [
+              87.5,
+              36.9,
+              33,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              160,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              36,
+              89,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "A label that is much too long",
+            "rect": [
+              60,
+              88.9,
+              109.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/PrimaryButton/expand.light.start.png"
+      }
+    ]
+  }
+}

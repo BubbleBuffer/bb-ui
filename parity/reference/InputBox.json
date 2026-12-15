@@ -1,0 +1,768 @@
+{
+  "component": "InputBox",
+  "cases": {
+    "box": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              30,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              84,
+              222,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Title",
+            "rect": [
+              33,
+              30.9,
+              30.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              84.9,
+              24.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/InputBox/box.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              30,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              84,
+              222,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Title",
+            "rect": [
+              33,
+              30.9,
+              30.4,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              240,
+              44
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              84.9,
+              24.4,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/InputBox/box.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              36,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              96,
+              222,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Title",
+            "rect": [
+              33,
+              36.3,
+              32.5,
+              19.5
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              96.3,
+              26.1,
+              19.5
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/InputBox/box.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              28.5,
+              222,
+              19
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              80.5,
+              222,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Title",
+            "rect": [
+              33,
+              29.6,
+              27.1,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              240,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              81.6,
+              21.6,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/InputBox/box.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              28.5,
+              222,
+              19
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              80.5,
+              222,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Title",
+            "rect": [
+              33,
+              29.6,
+              27.1,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              240,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              81.6,
+              21.6,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/InputBox/box.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:type title",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "Notes",
+            "focused": true,
+            "rect": [
+              33,
+              30,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              84,
+              222,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              0,
+              0.9,
+              38.4,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              84.9,
+              24.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/InputBox/box.light.1-type-title.png"
+      },
+      {
+        "frame": "2:key Enter",
+        "theme": "light",
+        "log": [
+          "onSubmitted Notes"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "title",
+            "label": "Title",
+            "value": "Notes",
+            "focused": false,
+            "rect": [
+              33,
+              30,
+              222,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "tall",
+            "label": "Tall",
+            "value": "",
+            "focused": false,
+            "rect": [
+              33,
+              84,
+              222,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              0,
+              0.9,
+              38.4,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Tall",
+            "rect": [
+              33,
+              84.9,
+              24.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/InputBox/box.light.2-key-Enter.png"
+      }
+    ]
+  }
+}

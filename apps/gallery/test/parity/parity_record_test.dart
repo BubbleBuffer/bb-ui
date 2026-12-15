@@ -151,8 +151,8 @@ class _Recorder {
     final stage = (scenario['stage'] as List<Object?>? ?? _stageSize)
         .map((e) => (e! as num).toDouble())
         .toList();
-    final themes =
-        (scenario['themes'] as List<Object?>? ?? _defaultThemes).cast<String>();
+    final themes = (scenario['themes'] as List<Object?>? ?? _defaultThemes)
+        .cast<String>();
     final steps = (scenario['steps'] as List<Object?>? ?? const [])
         .cast<Json>();
     tester.view
@@ -217,11 +217,13 @@ class _Recorder {
         child: WidgetsApp(
           color: kMaskOpaque,
           debugShowCheckedModeBanner: false,
-          pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
-              PageRouteBuilder<T>(
-                settings: settings,
-                pageBuilder: (context, animation, secondary) => builder(context),
-              ),
+          pageRouteBuilder:
+              <T>(RouteSettings settings, WidgetBuilder builder) =>
+                  PageRouteBuilder<T>(
+                    settings: settings,
+                    pageBuilder: (context, animation, secondary) =>
+                        builder(context),
+                  ),
           builder: (context, child) => look.wrap(
             Actions(
               actions: <Type, Action<Intent>>{ProbeIntent: ProbeAction(_run)},
@@ -309,7 +311,8 @@ class _Recorder {
       return (found!, null);
     }
     final finder = find.byKey(ValueKey<String>(target));
-    if (finder.evaluate().isEmpty) throw StateError('No control keyed "$target"');
+    if (finder.evaluate().isEmpty)
+      throw StateError('No control keyed "$target"');
     return (tester.getRect(finder.first), tester.element(finder.first));
   }
 

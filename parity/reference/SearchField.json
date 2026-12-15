@@ -1,0 +1,1030 @@
+{
+  "component": "SearchField",
+  "cases": {
+    "search": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              238,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              57,
+              30.9,
+              94.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SearchField/search.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              238,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#999da6ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#999da6ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              57,
+              30.9,
+              94.4,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SearchField/search.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              69,
+              35,
+              222,
+              22
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              37,
+              36,
+              20,
+              20
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              69,
+              35.6,
+              107.9,
+              20.8
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/SearchField/search.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              28.5,
+              238,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55b3",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              57,
+              29.6,
+              87.6,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SearchField/search.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              28.5,
+              238,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              7,
+              5,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#999da6ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              30,
+              16,
+              16
+            ],
+            "color": "#c6baacb3",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              57,
+              29.6,
+              87.6,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SearchField/search.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              238,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              57,
+              30.9,
+              94.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              286,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/SearchField/search.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:type search",
+        "theme": "light",
+        "log": [
+          "onChanged cat"
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "cat",
+            "focused": true,
+            "rect": [
+              57,
+              30,
+              214,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Clear search",
+            "focused": false,
+            "rect": [
+              271,
+              28,
+              24,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "cat",
+            "rect": [
+              0,
+              0.9,
+              18.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "close",
+            "rect": [
+              276,
+              33,
+              14,
+              14
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              286,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/SearchField/search.light.2-type-search.png"
+      },
+      {
+        "frame": "3:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "cat",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              214,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Clear search",
+            "focused": true,
+            "rect": [
+              271,
+              28,
+              24,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "cat",
+            "rect": [
+              0,
+              0.9,
+              18.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "close",
+            "rect": [
+              276,
+              33,
+              14,
+              14
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              268,
+              25,
+              30,
+              30
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              286,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              238.8,
+              58,
+              88.4,
+              30
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "border": {
+              "width": 1,
+              "color": "#ede6daff"
+            },
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Clear search",
+            "rect": [
+              247.8,
+              65.2,
+              70.4,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SearchField/search.light.3-key-Tab.png"
+      },
+      {
+        "frame": "4:tap label:Clear search",
+        "theme": "light",
+        "log": [
+          "onChanged "
+        ],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search pages…",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              238,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search pages…",
+            "rect": [
+              57,
+              30.9,
+              94.4,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              286,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          }
+        ],
+        "shot": "shots/SearchField/search.light.4-tap-label-Clear-search.png"
+      }
+    ],
+    "compact": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              238,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search",
+            "rect": [
+              57,
+              30.9,
+              43,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SearchField/compact.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Search",
+            "value": "",
+            "focused": false,
+            "rect": [
+              69,
+              35,
+              222,
+              22
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              37,
+              36,
+              20,
+              20
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Search",
+            "rect": [
+              69,
+              35.6,
+              49.2,
+              20.8
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/SearchField/compact.touch.start.png"
+      }
+    ],
+    "placeholder": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "search",
+            "label": "Find a device",
+            "value": "",
+            "focused": false,
+            "rect": [
+              57,
+              30,
+              238,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              280,
+              32
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "search",
+            "rect": [
+              33,
+              32,
+              16,
+              16
+            ],
+            "color": "#6c645dff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Find a device",
+            "rect": [
+              57,
+              30.9,
+              83,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SearchField/placeholder.light.start.png"
+      }
+    ]
+  }
+}

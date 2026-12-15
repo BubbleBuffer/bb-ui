@@ -68,8 +68,7 @@ Json _themeJson(ParityTheme t) {
   return {
     'colors': {
       for (final e in colorRoles.entries) e.key: hex(e.value(colors)),
-      for (final e in shadowRoles.entries)
-        e.key: _shadowList(e.value(colors)),
+      for (final e in shadowRoles.entries) e.key: _shadowList(e.value(colors)),
     },
     'type': {
       for (final e in typeRoles.entries)
@@ -258,13 +257,11 @@ Object? _normalize(Object? v) {
 }
 
 /// Every token of every look, as written to tokens.json.
-Json exportTokens() =>
-    _normalize({
-          'themes': {for (final t in parityThemes) t.name: _themeJson(t)},
-          'scales': _scales(),
-          'fonts': _fonts(File(tokenSource).readAsStringSync()),
-        })
-        as Json;
+Json exportTokens() => _normalize({
+  'themes': {for (final t in parityThemes) t.name: _themeJson(t)},
+  'scales': _scales(),
+  'fonts': _fonts(File(tokenSource).readAsStringSync()),
+}) as Json;
 
 // ---------------------------------------------------------------------------
 // The completeness check. Dart has no reflection, so the lists above are
@@ -307,7 +304,8 @@ Set<String> _declared(String body, RegExp statement) {
   for (final m in statement.allMatches(body)) {
     for (final piece in _splitTop(m.group(1)!)) {
       final p = piece.trim();
-      final name = RegExp(r'^(\w+)\s*(=|$)').firstMatch(p)?.group(1) ??
+      final name =
+          RegExp(r'^(\w+)\s*(=|$)').firstMatch(p)?.group(1) ??
           RegExp(r'^[\w<>?,. ]+?\s+(\w+)\s*(=|$)').firstMatch(p)?.group(1);
       if (name != null) names.add(name);
     }
@@ -325,7 +323,14 @@ final _staticValues = RegExp(
 const _notTokens = {
   'Space': {'steps'},
   'Motion': {'easing'},
-  'AppColors': {'dark', 'palette', 'light', 'darkTheme', 'pawthLight', 'pawthDark'},
+  'AppColors': {
+    'dark',
+    'palette',
+    'light',
+    'darkTheme',
+    'pawthLight',
+    'pawthDark',
+  },
 };
 
 Set<String> _enumValues(String source, String header) {
@@ -385,15 +390,21 @@ Map<String, Set<String>> missingTokens() {
     'Motion',
     'Layout',
   ]) {
-    final header = name == 'Space' || name == 'Stroke' || name == 'Alpha' ||
-            name == 'Widths' || name == 'Heights' || name == 'Sizes'
+    final header =
+        name == 'Space' ||
+            name == 'Stroke' ||
+            name == 'Alpha' ||
+            name == 'Widths' ||
+            name == 'Heights' ||
+            name == 'Sizes'
         ? 'abstract final class $name {'
         : 'class $name {';
     compare(
       name,
-      _declared(_body(source, header), _staticValues).difference(
-        _notTokens[name] ?? const {},
-      ),
+      _declared(
+        _body(source, header),
+        _staticValues,
+      ).difference(_notTokens[name] ?? const {}),
       (scales[name]! as Json).keys,
     );
   }
