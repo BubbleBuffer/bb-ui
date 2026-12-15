@@ -1,0 +1,13 @@
+{
+  "component": "ObscuredField",
+  "cases": [
+    {
+      "name": "password",
+      "stage": [320, 120],
+      "child": {
+        "Box": { "width": 240, "child": { "ObscuredField": { "key": "pass", "placeholder": "Password", "onSubmitted": true } } }
+      },
+      "steps": [{ "type": ["pass", "hunter2"] }, { "key": "Enter" }]
+    }
+  ]
+}

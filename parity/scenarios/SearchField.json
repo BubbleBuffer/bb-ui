@@ -1,0 +1,21 @@
+{
+  "component": "SearchField",
+  "cases": [
+    {
+      "name": "search",
+      "stage": [700, 120],
+      "child": {
+        "Box": { "width": 280, "child": { "SearchField": { "key": "search", "onChanged": true } } }
+      },
+      "steps": [{ "key": "Tab" }, { "type": ["search", "cat"] }, { "key": "Tab" }, { "tap": "label:Clear search" }]
+    },
+    {
+      "name": "compact",
+      "stage": [400, 120],
+      "themes": ["light", "touch"],
+      "child": {
+        "Box": { "width": 280, "child": { "SearchField": { "key": "search", "onChanged": true } } }
+      }
+    }
+  ]
+}

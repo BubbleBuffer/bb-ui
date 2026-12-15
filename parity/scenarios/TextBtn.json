@@ -1,0 +1,34 @@
+{
+  "component": "TextBtn",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 120],
+      "child": { "TextBtn": { "key": "more", "label": "Show more", "intent": "More" } },
+      "steps": [
+        { "hover": "more" },
+        { "press": "more" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Space" }
+      ]
+    },
+    {
+      "name": "variants",
+      "stage": [320, 200],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "TextBtn": { "key": "icon", "label": "Add", "icon": "plus", "intent": "Add" } },
+            { "TextBtn": { "key": "accent", "label": "Open", "color": "accent", "size": "lg", "intent": "Open" } },
+            { "TextBtn": { "key": "off", "label": "Off", "intent": "Off" } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "off" }, { "tap": "off" }]
+    }
+  ]
+}

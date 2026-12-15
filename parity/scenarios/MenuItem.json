@@ -1,0 +1,44 @@
+{
+  "component": "MenuItem",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 140],
+      "child": {
+        "Box": { "width": 240, "child": { "MenuItem": { "key": "copy", "label": "Copy", "icon": "copy", "onHover": true, "intent": "Copy" } } }
+      },
+      "steps": [
+        { "hover": "copy" },
+        { "press": "copy" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Enter" }
+      ]
+    },
+    {
+      "name": "variants",
+      "stage": [320, 320],
+      "disabled": ["Off"],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "Column": {
+              "gap": 8,
+              "children": [
+                { "MenuItem": { "key": "plain", "label": "Plain", "intent": "Plain" } },
+                { "MenuItem": { "key": "selected", "label": "Selected", "selected": true, "trailing": { "Text": { "text": "Now" } }, "intent": "Selected" } },
+                { "MenuItem": { "key": "danger", "label": "Delete", "icon": "trash", "danger": true, "intent": "Delete" } },
+                { "MenuItem": { "key": "leading", "label": "Leading", "leading": { "Box": { "width": 20, "height": 20 } }, "intent": "Leading" } },
+                { "MenuItem": { "key": "long", "label": "A label that does not fit into the width of the row", "intent": "Long" } },
+                { "MenuItem": { "key": "off", "label": "Off", "icon": "ban", "intent": "Off" } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [{ "hover": "off" }, { "tap": "off" }]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+# Parity between the Flutter and the web kit
+
+`bb_ui` (Flutter) and `bb_web` (SolidJS) are two kits with one design. This
+folder holds what keeps them the same: scenarios that both run, a recording of
+what the Flutter kit did in them, and the checks that compare the web kit with
+that recording. Flutter is the reference.
+
+| Path | Holds |
+| --- | --- |
+| `scenarios/<Component>.json` | What to build and which steps to take. Both kits read the same file. |
+| `reference/tokens.json` | Every resolved token of the Flutter kit. `bb_web` generates its CSS from it. |
+| `reference/<Component>.json` | What the Flutter kit showed after every step. Recorded by CI, never edited. |
+| `reference/shots/` | A screenshot per recorded frame. |
+| `tolerance.json` | How far the web kit may be off, per kind of value. |
+| `exceptions.json` | Components and props only one kit has, each with a reason. |
+| `backlog.json` | Flutter components the web kit does not have yet. It can only get shorter. |
+
+## Scenarios
+
+```json
+{
+  "component": "PrimaryButton",
+  "cases": [
+    {
+      "name": "basic",
+      "stage": [320, 120],
+      "themes": ["light", "dark"],
+      "disabled": ["Save"],
+      "child": { "PrimaryButton": { "key": "save", "label": "Save", "intent": "Save" } },
+      "opens": { "Open": { "showConfirm": { "title": "Delete?", "confirmLabel": "Delete" } } },
+      "steps": [{ "tap": "save" }]
+    }
+  ]
+}
+```
+
+- `stage` is the window in logical pixels, default `[400, 300]`, at device
+  pixel ratio 1. The child sits at the top left, 24 px in from both edges, on
+  `bgPrimary`, with loose constraints (it takes its own size, at most the rest
+  of the stage).
+- `themes` are the themes the first frame is recorded in; the steps run only in
+  the first one. Default: `light`, `dark`, `touch`, `pawth`, `pawth-dark`.
+  `touch` is the standard light profile at touch density; the others are at
+  pointer density.
+- A node is an object with one key, the component, and its props as the value.
+  Props have the names of the Dart constructor, positional ones included. Enum
+  values, icons (`Ico`) and colour roles (`AppColors` field) are their names.
+  `key` is the control's `ValueKey<String>` / `id`.
+- `child` and `children` hold nodes. Any other prop that takes a widget or
+  component holds a node too.
+- Layout-only nodes that are not components: `Text` `{text}` (type `ui`, colour
+  `textPrimary`), `Box` `{width?, height?, child?}`, `Column` and `Row`
+  `{gap?, children}` (start-aligned, shrink-wrapped).
+- An `intent` is a string `X`. Both kits send `ProbeIntent(X)`, a value intent.
+  Its handler logs `X`, then runs the entry of `opens` for `X`. An intent in
+  `disabled` has no enabled handler. `pick:V` is `PickIntent(V)`; it has no
+  handler of its own, and what the route answered is logged as `result V`.
+- `opens` shows a route: `showPopover` `{child}` (anchored to the control that
+  was tapped last), `showModalPanel` `{width?, height?, shrink?, child}` or
+  `showConfirm` `{...}`. When it closes, the log gets `result <value>`, with
+  `null` for none.
+- Callbacks (`onChanged`, `onSubmitted`, `onDone`, `onHover`) are given as
+  `true` and log `<name> <value>`.
+- A field is given `text` for its starting value instead of a controller.
+
+Steps, each taking one action and then waiting until nothing moves:
+
+| Step | Does |
+| --- | --- |
+| `{"tap": K}` | Clicks the middle of the control with key `K`. |
+| `{"tapAt": [x, y]}` | Clicks a point of the stage. |
+| `{"hover": K}` | Moves the mouse onto `K`; `null` moves it off the stage. |
+| `{"press": K}` | Holds the button down on `K`, until `{"release": true}`. |
+| `{"type": [K, text]}` | Focuses field `K` and replaces its text, as a user would. |
+| `{"key": chord}` | Presses `Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`, `Backspace` or an `Arrow…` key. |
+| `{"wait": ms}` | Lets time pass, for delays such as a tooltip's. |
+
+`K` is a key, or `label:Text` for the node with that label.
+
+## Recording
+
+One frame per theme, named `start`, then one per step, named `<n>:<step name>`:
+
+```json
+{
+  "component": "PrimaryButton",
+  "cases": {
+    "basic": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          { "role": "button", "id": "save", "label": "Save", "enabled": true, "focused": false, "rect": [24, 24, 80, 44] }
+        ],
+        "paint": [
+          { "kind": "box", "rect": [24, 24, 80, 44], "fill": "#rrggbbaa", "radius": [10, 10, 10, 10] },
+          { "kind": "text", "text": "Save", "rect": [36, 36, 30, 20], "color": "#rrggbbaa", "family": "Atkinson Hyperlegible Next", "size": 14, "weight": 720, "line": 20 }
+        ],
+        "shot": "shots/PrimaryButton/basic.light.start.png"
+      }
+    ]
+  }
+}
+```
+
+- Rects are `[left, top, width, height]` on the stage, after transforms,
+  rounded to 0.1.
+- `log` holds what was logged since the previous frame.
+- `semantics` lists, in reading order, every node a screen reader would stop
+  at. `role` is `button`, `textbox`, `dialog` (a modal or popover route) or
+  `text`. `id` is left out when there is none. `value` is a field's text,
+  `obscured` is true for a password field (its value is then left out),
+  `selected` is there when the node has that state. A field's label is its name;
+  its placeholder is not repeated.
+- Content behind an open route that a screen reader cannot reach is left out.
+- `paint` lists what is visible, in paint order, with opacity multiplied into
+  the colour. Fully transparent things are left out.
+  - `box`: `fill`, `radius` (top left, top right, bottom right, bottom left),
+    `border` `{"width", "color"}` when all four sides are equal, else
+    `borders` `{"top": {...}}`, `shadow` `[{color, x, y, blur, spread}]`
+    without the fully transparent ones. Absent values are left out. A line is a
+    box.
+  - `ring`: a focus ring, `rect` along the middle of its stroke, `width`,
+    `color`, `radius`.
+  - `text`: one entry per paragraph or field. `rect` bounds the glyph boxes
+    (font ascent to descent, not the line box), clipped to what is visible.
+    `weight` is the `wght` axis where there is one.
+  - `icon`: `name` (the `Ico`), `rect` (its square), `color`, `stroke` in
+    Lucide's 24-unit grid (1.55, 2 or 2.5).
+- Text cursors and selections are not recorded.

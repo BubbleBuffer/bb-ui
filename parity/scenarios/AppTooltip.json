@@ -1,0 +1,29 @@
+{
+  "component": "AppTooltip",
+  "cases": [
+    {
+      "name": "hover",
+      "stage": [400, 160],
+      "child": {
+        "AppTooltip": {
+          "label": "Bold",
+          "shortcut": "Ctrl+B",
+          "child": { "TextBtn": { "key": "bold", "label": "B", "intent": "Bold" } }
+        }
+      },
+      "steps": [{ "hover": "bold" }, { "wait": 600 }, { "tap": "bold" }, { "hover": null }]
+    },
+    {
+      "name": "long",
+      "stage": [400, 160],
+      "themes": ["light"],
+      "child": {
+        "AppTooltip": {
+          "label": "A tooltip with a label that is long enough to need a second line",
+          "child": { "TextBtn": { "key": "help", "label": "Help", "intent": "Help" } }
+        }
+      },
+      "steps": [{ "hover": "help" }, { "wait": 600 }]
+    }
+  ]
+}

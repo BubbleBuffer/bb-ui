@@ -1,0 +1,65 @@
+{
+  "component": "PrimaryButton",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 120],
+      "child": { "PrimaryButton": { "key": "save", "label": "Save", "intent": "Save" } },
+      "steps": [
+        { "hover": "save" },
+        { "press": "save" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Enter" },
+        { "key": "Space" }
+      ]
+    },
+    {
+      "name": "disabled",
+      "stage": [320, 120],
+      "disabled": ["Save"],
+      "child": { "PrimaryButton": { "label": "Save", "icon": "check", "intent": "Save" } },
+      "steps": [{ "hover": "label:Save" }, { "tap": "label:Save" }, { "key": "Tab" }]
+    },
+    {
+      "name": "sizes",
+      "stage": [400, 620],
+      "themes": ["light"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "PrimaryButton": { "key": "xs", "label": "xs", "size": "xs", "intent": "A" } },
+            { "PrimaryButton": { "key": "sm", "label": "sm", "size": "sm", "intent": "B" } },
+            { "PrimaryButton": { "key": "md", "label": "md", "size": "md", "intent": "C" } },
+            { "PrimaryButton": { "key": "dense", "label": "dense", "size": "dense", "intent": "D" } },
+            { "PrimaryButton": { "key": "lg", "label": "lg", "size": "lg", "intent": "E" } },
+            { "PrimaryButton": { "key": "xl", "label": "xl", "size": "xl", "icon": "plus", "intent": "F" } },
+            { "PrimaryButton": { "key": "standard", "label": "standard", "size": "standard", "intent": "G" } },
+            { "PrimaryButton": { "key": "xxl", "label": "xxl", "size": "xxl", "intent": "H" } }
+          ]
+        }
+      }
+    },
+    {
+      "name": "expand",
+      "stage": [320, 200],
+      "themes": ["light"],
+      "child": {
+        "Box": {
+          "width": 160,
+          "child": {
+            "Column": {
+              "gap": 8,
+              "children": [
+                { "PrimaryButton": { "key": "wide", "label": "Wide", "expand": true, "intent": "A" } },
+                { "PrimaryButton": { "key": "long", "label": "A label that is much too long", "icon": "check", "expand": true, "intent": "B" } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

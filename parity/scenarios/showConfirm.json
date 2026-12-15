@@ -1,0 +1,35 @@
+{
+  "component": "showConfirm",
+  "cases": [
+    {
+      "name": "danger",
+      "stage": [600, 500],
+      "themes": ["light", "dark"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": {
+          "showConfirm": { "title": "Delete this page?", "message": "Its sub-pages are deleted too.", "confirmLabel": "Delete", "danger": true }
+        }
+      },
+      "steps": [
+        { "tap": "open" },
+        { "hover": "confirm-ok" },
+        { "tap": "confirm-ok" },
+        { "tap": "open" },
+        { "tap": "confirm-cancel" },
+        { "tap": "open" },
+        { "key": "Escape" }
+      ]
+    },
+    {
+      "name": "side-by-side",
+      "stage": [600, 400],
+      "themes": ["light", "pawth"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": { "showConfirm": { "title": "Leave?", "confirmLabel": "Leave", "cancelLabel": "Stay", "sideBySide": true } }
+      },
+      "steps": [{ "tap": "open" }, { "key": "Tab" }, { "key": "Enter" }]
+    }
+  ]
+}

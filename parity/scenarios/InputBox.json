@@ -1,0 +1,24 @@
+{
+  "component": "InputBox",
+  "cases": [
+    {
+      "name": "box",
+      "stage": [320, 180],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "Column": {
+              "gap": 16,
+              "children": [
+                { "InputBox": { "child": { "PlainField": { "key": "title", "placeholder": "Title", "onSubmitted": true } } } },
+                { "InputBox": { "height": 44, "child": { "PlainField": { "key": "tall", "placeholder": "Tall" } } } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [{ "type": ["title", "Notes"] }, { "key": "Enter" }]
+    }
+  ]
+}

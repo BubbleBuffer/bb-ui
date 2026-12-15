@@ -1,0 +1,42 @@
+{
+  "component": "IconBtn",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 140],
+      "child": { "IconBtn": { "key": "trash", "icon": "trash", "intent": "Trash" } },
+      "steps": [
+        { "hover": "trash" },
+        { "press": "trash" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Enter" }
+      ]
+    },
+    {
+      "name": "variants",
+      "stage": [320, 260],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "IconBtn": { "key": "selected", "icon": "star", "selected": true, "semanticLabel": "Starred", "intent": "Star" } },
+            { "IconBtn": { "key": "large", "icon": "plus", "size": "xl", "glyph": "xl", "color": "accentText", "radius": 4, "intent": "Add" } },
+            { "IconBtn": { "key": "wide", "icon": "chevronDown", "width": 60, "glyph": "xs", "intent": "Menu" } },
+            { "IconBtn": { "key": "off", "icon": "close", "intent": "Off" } }
+          ]
+        }
+      },
+      "steps": [{ "tap": "off" }]
+    },
+    {
+      "name": "tooltip",
+      "stage": [320, 140],
+      "themes": ["light", "dark"],
+      "child": { "IconBtn": { "key": "trash", "icon": "trash", "tooltip": "Delete page", "intent": "Trash" } },
+      "steps": [{ "hover": "trash" }, { "wait": 600 }, { "key": "Escape" }, { "hover": null }, { "key": "Tab" }]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "component": "FieldFrame",
+  "cases": [
+    {
+      "name": "frame",
+      "stage": [320, 220],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "Column": {
+              "gap": 16,
+              "children": [
+                { "FieldFrame": { "height": 36, "child": { "PlainField": { "key": "first", "placeholder": "First" } } } },
+                { "FieldFrame": { "height": 44, "padding": 12, "child": { "PlainField": { "key": "second", "text": "Second" } } } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [
+        { "hover": "first" },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Tab" },
+        { "key": "Shift+Tab" },
+        { "tap": "second" }
+      ]
+    }
+  ]
+}

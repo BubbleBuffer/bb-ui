@@ -1,0 +1,29 @@
+{
+  "component": "ConfirmBox",
+  "cases": [
+    {
+      "name": "box",
+      "stage": [400, 360],
+      "child": {
+        "Box": {
+          "width": 320,
+          "child": { "ConfirmBox": { "title": "Move to trash?", "message": "You can restore it later.", "confirmLabel": "Move", "onDone": true } }
+        }
+      },
+      "steps": [{ "tap": "confirm-ok" }, { "tap": "confirm-cancel" }]
+    },
+    {
+      "name": "narrow-side-by-side",
+      "stage": [400, 360],
+      "themes": ["light"],
+      "child": {
+        "Box": {
+          "width": 220,
+          "child": {
+            "ConfirmBox": { "title": "Leave?", "confirmLabel": "Leave", "cancelLabel": "Stay", "danger": true, "sideBySide": true, "onDone": true }
+          }
+        }
+      }
+    }
+  ]
+}
