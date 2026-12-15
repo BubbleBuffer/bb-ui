@@ -108,7 +108,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   let stale = false;
   for (const [name, text] of Object.entries(files)) {
     const file = path.join(outDir, name);
-    const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    // A Windows checkout may have turned line feeds into CRLF; that is not a stale file.
+    const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n') : null;
     if (check) {
       if (current !== text) {
         console.error(`stale: src/generated/${name} (run npm run tokens)`);
