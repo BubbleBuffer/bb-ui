@@ -27,6 +27,13 @@ export interface RouteOptions<T> {
   shrink?: boolean;
 }
 
+const open = new Set<() => void>();
+
+/** Drops every open route at once, without the closing animation and without an answer (a host that replaces the whole page). */
+export function discardRoutes(): void {
+  for (const teardown of [...open]) teardown();
+}
+
 export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
   const opener = lastRunScope() ?? rootScope;
   const anchorRect = options.anchor?.getBoundingClientRect();
@@ -42,6 +49,17 @@ export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
   const behind = [...document.body.children].filter((e) => !e.classList.contains('bb-route-host') && !e.hasAttribute('inert'));
   for (const e of behind) e.setAttribute('inert', '');
 
+  const teardown = () => {
+    open.delete(teardown);
+    if (!done) {
+      done = true;
+      for (const e of behind) e.removeAttribute('inert');
+    }
+    dispose();
+    host.remove();
+  };
+  open.add(teardown);
+
   const close = (value?: T) => {
     if (done) return;
     done = true;
@@ -50,6 +68,7 @@ export function openRoute<T>(options: RouteOptions<T>): Promise<T | undefined> {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setClosing(true);
     setTimeout(() => {
+      open.delete(teardown);
       dispose();
       host.remove();
     }, reduced ? 0 : Motion.fast);

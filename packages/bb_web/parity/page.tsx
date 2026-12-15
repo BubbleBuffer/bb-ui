@@ -19,6 +19,8 @@ function opener(): Element {
   return active && active !== document.body ? active : document.body;
 }
 
+import { discardRoutes } from '../src/internal/route.tsx';
+
 // The one command the scenarios know: `probe` is Ctrl+K.
 setCommandShortcuts((id) => (id === 'probe' ? [{ key: 'k', ctrl: true }] : undefined));
 
@@ -26,7 +28,7 @@ function unmount(): void {
   dispose?.();
   dispose = undefined;
   document.getElementById('stage')!.replaceChildren();
-  for (const host of document.querySelectorAll('.bb-route-host')) host.remove();
+  discardRoutes();
   lines.length = 0;
 }
 

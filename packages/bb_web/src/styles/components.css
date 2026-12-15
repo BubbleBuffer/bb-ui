@@ -54,6 +54,10 @@
 /* The focus ring: a 2px stroke centred on the control's box inflated by the
    focus gap, in the control's own radius (hover.dart). It is an outline on a
    pseudo-element whose border box is the centre line of the stroke. */
+.bb-hover {
+  /* Not the frame's inset: a button inside a focused field keeps its own ring. */
+  --bb-ring-inset: initial;
+}
 .bb-hover:focus-visible::after,
 .bb-field-frame:focus-within::after {
   content: "";
@@ -267,7 +271,7 @@
   min-width: 0;
   gap: var(--bb-metric-icon-gap);
 }
-.bb-search > .bb-iconbtn {
+.bb-search .bb-iconbtn {
   margin-left: calc(-1 * var(--bb-metric-icon-gap));
 }
 .bb-search-lead {
