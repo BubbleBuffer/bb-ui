@@ -1,0 +1,239 @@
+{
+  "component": "MenuSurface",
+  "cases": {
+    "plain": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          }
+        ],
+        "shot": "shots/MenuSurface/plain.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#0000006b",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          }
+        ],
+        "shot": "shots/MenuSurface/plain.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          }
+        ],
+        "shot": "shots/MenuSurface/plain.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          }
+        ],
+        "shot": "shots/MenuSurface/plain.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#0000006b",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          }
+        ],
+        "shot": "shots/MenuSurface/plain.pawth-dark.start.png"
+      }
+    ],
+    "sized": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Inside",
+            "rect": [
+              36,
+              36,
+              176,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              200,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Inside",
+            "rect": [
+              36,
+              36.9,
+              41.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuSurface/sized.light.start.png"
+      }
+    ]
+  }
+}

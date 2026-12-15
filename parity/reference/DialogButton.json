@@ -1,0 +1,2306 @@
+{
+  "component": "DialogButton",
+  "cases": {
+    "variants": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              71.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              71.9,
+              33.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#222428ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              76,
+              240,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              130,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              182,
+              240,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              124.1,
+              36.3,
+              39.9,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              126.1,
+              89.3,
+              35.8,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              130,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              112.4,
+              142.3,
+              63.3,
+              19.5
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              182,
+              240,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              132.7,
+              194.3,
+              22.5,
+              19.5
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              30
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              98,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              150,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              126.7,
+              29.6,
+              34.5,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              30
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              128.5,
+              66.6,
+              31,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              98,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              116.6,
+              111.6,
+              54.9,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              150,
+              240,
+              28
+            ],
+            "fill": "#dcd4c8ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              134.2,
+              155.6,
+              19.5,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/DialogButton/variants.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              60,
+              240,
+              30
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              98,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              150,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              126.7,
+              29.6,
+              34.5,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              60,
+              240,
+              30
+            ],
+            "fill": "#24262cff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              128.5,
+              66.6,
+              31,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              98,
+              240,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              116.6,
+              111.6,
+              54.9,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              150,
+              240,
+              28
+            ],
+            "fill": "#3b3e45ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              134.2,
+              155.6,
+              19.5,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/DialogButton/variants.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover filled",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              32
+            ],
+            "fill": "#c97f4aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              29.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              71.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.1-hover-filled.png"
+      },
+      {
+        "frame": "2:hover plain",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              63,
+              240,
+              34
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              70.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.2-hover-plain.png"
+      },
+      {
+        "frame": "3:press plain",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              65,
+              240,
+              34
+            ],
+            "fill": "#282a2f14",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              72.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.3-press-plain.png"
+      },
+      {
+        "frame": "4:release",
+        "theme": "light",
+        "log": [
+          "B"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              63,
+              240,
+              34
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              70.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.4-release.png"
+      },
+      {
+        "frame": "5:hover coloured",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              71.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              105,
+              240,
+              44
+            ],
+            "fill": "#874016e6",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              117.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.5-hover-coloured.png"
+      },
+      {
+        "frame": "6:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              71.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.6-hover-off.png"
+      },
+      {
+        "frame": "7:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "filled",
+            "label": "Filled",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "plain",
+            "label": "Plain",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "coloured",
+            "label": "Coloured",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Filled",
+            "rect": [
+              125.4,
+              30.9,
+              37.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              246,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              240,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Plain",
+            "rect": [
+              127.3,
+              71.9,
+              33.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              106,
+              240,
+              44
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Coloured",
+            "rect": [
+              114.5,
+              118.9,
+              59.1,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              158,
+              240,
+              32
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              133.5,
+              164.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/DialogButton/variants.light.7-key-Tab.png"
+      }
+    ]
+  }
+}

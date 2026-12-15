@@ -1,0 +1,80 @@
+{
+  "component": "showPopover",
+  "cases": [
+    {
+      "name": "menu",
+      "stage": [480, 360],
+      "themes": ["light", "dark"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": {
+          "showPopover": {
+            "child": {
+              "MenuList": {
+                "children": [
+                  { "MenuItem": { "key": "one", "label": "One", "intent": "pick:one" } },
+                  { "MenuItem": { "key": "two", "label": "Two", "intent": "Two" } }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        { "tap": "open" },
+        { "key": "Tab" },
+        { "key": "Tab" },
+        { "key": "Tab" },
+        { "key": "Escape" },
+        { "tap": "open" },
+        { "tap": "two" },
+        { "tap": "one" },
+        { "tap": "open" },
+        { "tapAt": [440, 340] }
+      ]
+    },
+    {
+      "name": "closes-menu",
+      "stage": [480, 360],
+      "themes": ["light"],
+      "disabled": ["Off"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": {
+          "showPopover": {
+            "child": {
+              "MenuList": {
+                "children": [
+                  { "MenuItem": { "key": "rename", "label": "Rename", "closesMenu": true, "intent": "Rename" } },
+                  { "MenuItem": { "key": "off", "label": "Off", "closesMenu": true, "intent": "Off" } },
+                  { "MenuItem": { "key": "locked", "label": "Locked", "enabled": false, "intent": "pick:locked" } }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "steps": [{ "tap": "open" }, { "tap": "off" }, { "tap": "locked" }, { "tap": "rename" }]
+    },
+    {
+      "name": "flips",
+      "stage": [400, 200],
+      "themes": ["light"],
+      "child": {
+        "Column": {
+          "gap": 60,
+          "children": [
+            { "Box": { "width": 20, "height": 20 } },
+            { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } }
+          ]
+        }
+      },
+      "opens": {
+        "Open": {
+          "showPopover": { "child": { "MenuList": { "children": [{ "MenuItem": { "key": "one", "label": "One", "intent": "pick:one" } }] } } }
+        }
+      },
+      "steps": [{ "tap": "open" }]
+    }
+  ]
+}

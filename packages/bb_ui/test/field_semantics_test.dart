@@ -3,6 +3,7 @@
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -106,6 +107,54 @@ void main() {
       ),
     );
     _expectOneField(t, 'Folder path', focus: focus);
+    handle.dispose();
+  });
+
+  testWidgets('Tab reaches each FieldFrame in one step, and back', (t) async {
+    final handle = t.ensureSemantics();
+    final controllers = [TextEditingController(), TextEditingController()];
+    final nodes = [FocusNode(), FocusNode()];
+    for (var i = 0; i < 2; i++) {
+      addTearDown(controllers[i].dispose);
+      addTearDown(nodes[i].dispose);
+    }
+    await _pump(
+      t,
+      FocusScope(
+        autofocus: true,
+        child: Column(
+          children: [
+            for (var i = 0; i < 2; i++)
+              FieldFrame(
+                child: PlainField(
+                  controller: controllers[i],
+                  focusNode: nodes[i],
+                  style: const TextStyle(fontSize: 14),
+                  placeholder: 'Field $i',
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    await t.pump();
+    Future<void> expectFocus(int i) async {
+      await t.pump();
+      expect(nodes[i].hasPrimaryFocus, isTrue);
+      expect(
+        t.getSemantics(find.byType(EditableText).at(i)),
+        isSemantics(isFocused: true),
+      );
+    }
+
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await expectFocus(0);
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await expectFocus(1);
+    await t.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await expectFocus(0);
     handle.dispose();
   });
 

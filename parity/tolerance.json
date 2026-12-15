@@ -1,0 +1,7 @@
+{
+  "rect": { "abs": 1.5, "rel": 0.02 },
+  "textRect": { "abs": 3, "rel": 0.04 },
+  "radius": 1,
+  "shadow": { "offset": 0.5, "blur": 1, "spread": 0.5 },
+  "screenshot": { "blur": 2, "window": 8, "minScore": 0.97 }
+}

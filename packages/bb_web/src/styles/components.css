@@ -1,0 +1,459 @@
+/* Component styles. Every value is a token variable (src/generated/tokens.css). */
+
+.bb-icon {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--bb-icon-size);
+  height: var(--bb-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The shared interactive surface (hover.dart): hover, pressed, selected and
+   focus looks are CSS states. Priority: pressed > selected > hover > background. */
+:where(.bb-hover) {
+  font: inherit;
+}
+.bb-hover {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  text-align: center;
+  background: var(--bb-hover-bg, transparent);
+  border-radius: var(--bb-hover-radius, var(--bb-shape-ctl));
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--bb-motion-fast) var(--bb-ease),
+    transform var(--bb-motion-fast) var(--bb-ease);
+}
+.bb-hover:disabled {
+  cursor: default;
+}
+.bb-hover:not(:disabled):hover {
+  transform: translateY(calc(-1px * var(--bb-hover-lift, 1)));
+  background: var(--bb-hover-bg-hover, var(--bb-bg-hover));
+}
+.bb-hover[data-selected]:not(:disabled) {
+  background: var(--bb-hover-bg-selected, var(--bb-bg-hover));
+}
+.bb-hover:not(:disabled):active {
+  transform: translateY(1px);
+  background: var(--bb-hover-bg-pressed, var(--bb-bg-pressed));
+}
+/* The focus ring: a 2px stroke centred on the control's box inflated by the
+   focus gap, in the control's own radius (hover.dart). It is an outline on a
+   pseudo-element whose border box is the centre line of the stroke. */
+.bb-hover {
+  /* Not the frame's inset: a button inside a focused field keeps its own ring. */
+  --bb-ring-inset: initial;
+}
+.bb-hover:focus-visible::after,
+.bb-field-frame:focus-within::after {
+  content: "";
+  position: absolute;
+  inset: var(--bb-ring-inset, calc(-1 * var(--bb-size-focus-gap)));
+  border-radius: inherit;
+  outline: var(--bb-stroke-bold) solid var(--bb-focus);
+  outline-offset: calc(-1 * var(--bb-stroke-bold) / 2);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-hover,
+  .bb-hover:not(:disabled):hover,
+  .bb-hover:not(:disabled):active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Buttons (buttons.dart) */
+.bb-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--bb-ib-w, var(--bb-ib-h));
+  height: var(--bb-ib-h);
+  color: var(--bb-ib-color, var(--bb-icon-secondary));
+}
+.bb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-space-xs);
+  min-height: calc(var(--bb-btn-h) + 2 * var(--bb-btn-border, 0px));
+  max-width: 100%;
+  padding: 0 var(--bb-btn-pad, var(--bb-space-md));
+  color: var(--bb-btn-ink);
+}
+.bb-btn[data-expand] {
+  display: flex;
+  width: 100%;
+}
+.bb-btn-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bb-btn-primary {
+  --bb-btn-border: 0px;
+  --bb-hover-bg: var(--bb-accent);
+  --bb-hover-bg-hover: var(--bb-accent-hover);
+  --bb-hover-bg-pressed: var(--bb-accent-hover);
+  --bb-btn-ink: var(--bb-accent-ink);
+}
+.bb-btn-primary:disabled {
+  --bb-hover-bg: var(--bb-bg-tertiary);
+  --bb-btn-ink: var(--bb-text-disabled);
+}
+.bb-btn-secondary {
+  --bb-btn-border: var(--bb-stroke-hair);
+  --bb-hover-bg: var(--bb-bg-primary);
+  --bb-btn-ink: var(--bb-text-primary);
+  border: var(--bb-stroke-hair) solid var(--bb-thread);
+}
+.bb-btn-secondary[data-danger] {
+  --bb-btn-ink: var(--bb-inline-code-text);
+  border-color: color-mix(in srgb, var(--bb-inline-code-text) calc(var(--bb-alpha-muted) * 100%), transparent);
+}
+.bb-btn-secondary:disabled {
+  --bb-btn-ink: var(--bb-text-disabled);
+  border-color: var(--bb-thread);
+}
+.bb-textbtn {
+  /* The Dart widget centres its label in all the width it is given. */
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-space-xs);
+  min-height: var(--bb-btn-h);
+  padding: 0 var(--bb-space-sm);
+  color: var(--bb-textbtn-ink, var(--bb-text-primary));
+  white-space: nowrap;
+}
+
+/* Tooltip (tooltip.dart) */
+.bb-tooltip-anchor {
+  display: contents;
+}
+.bb-tooltip {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  max-width: var(--bb-width-tooltip);
+  padding: var(--bb-space-xs) var(--bb-space-sm);
+  background: var(--bb-bg-elevated);
+  border: var(--bb-stroke-hair) solid var(--bb-border-subtle);
+  border-radius: var(--bb-radius-md);
+  box-shadow: var(--bb-seam-hover);
+  color: var(--bb-text-primary);
+  white-space: pre-wrap;
+  pointer-events: none;
+  animation: bb-fade var(--bb-motion-fast) var(--bb-ease);
+}
+.bb-tooltip-hint {
+  color: var(--bb-text-tertiary);
+  --bb-w: var(--bb-weight-regular);
+}
+@keyframes bb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-tooltip, .bb-route, .bb-barrier { animation: none; }
+}
+
+/* Fields (fields.dart) */
+.bb-field-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--bb-frame-h, auto);
+  padding: 0 var(--bb-frame-pad, var(--bb-space-sm));
+  background: var(--bb-bg-secondary);
+  border: var(--bb-stroke-hair) solid var(--bb-border);
+  border-radius: var(--bb-shape-field);
+  transition: border-color var(--bb-motion-fast) var(--bb-ease);
+}
+.bb-field-frame:hover {
+  border-color: var(--bb-thread-strong);
+}
+.bb-field-frame:focus-within {
+  --bb-ring-inset: calc(-1 * (var(--bb-size-focus-gap) + var(--bb-stroke-hair)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-field-frame { transition: none; }
+}
+.bb-plain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: var(--bb-metric-icon-gap);
+  color: var(--bb-text-primary);
+}
+.bb-plain-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--bb-plain-line);
+}
+.bb-plain-input {
+  /* The input spans the whole field, the leading icon included, as the Flutter text field does. */
+  position: absolute;
+  inset: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0 var(--bb-plain-pad, 0);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--bb-text-primary);
+  font: inherit;
+  line-height: var(--bb-plain-line);
+}
+.bb-plain-input::selection {
+  background: var(--bb-text-selection);
+}
+.bb-plain-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--bb-text-tertiary);
+  pointer-events: none;
+}
+.bb-plain[data-cover] {
+  position: static;
+}
+.bb-plain[data-cover] .bb-plain-input {
+  /* Over the frame's border box; the text stays where the padding puts it. */
+  inset: calc(-1 * var(--bb-stroke-hair));
+  width: auto;
+  height: auto;
+  padding-left: calc(var(--bb-frame-pad, var(--bb-space-sm)) + var(--bb-stroke-hair));
+}
+.bb-plain[data-cover] .bb-plain-placeholder {
+  inset: 0 var(--bb-frame-pad, var(--bb-space-sm));
+}
+.bb-plain[data-lead] {
+  --bb-plain-pad: calc(var(--bb-lead-size) + var(--bb-metric-icon-gap));
+}
+.bb-plain-lead {
+  color: var(--bb-icon-tertiary);
+  flex: none;
+}
+.bb-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: var(--bb-metric-icon-gap);
+}
+.bb-search .bb-iconbtn {
+  margin-left: calc(-1 * var(--bb-metric-icon-gap));
+}
+.bb-search-lead {
+  color: var(--bb-icon-tertiary);
+  flex: none;
+}
+
+/* Menus (menu.dart) */
+.bb-menu-surface {
+  box-sizing: border-box;
+  width: var(--bb-surface-w, fit-content);
+  padding: var(--bb-surface-pad, 0);
+  background: var(--bb-bg-elevated);
+  border-radius: var(--bb-surface-radius, var(--bb-shape-panel));
+  box-shadow: var(--bb-seam-hover);
+}
+.bb-menu-clip {
+  overflow: hidden;
+  border-radius: var(--bb-surface-radius, var(--bb-shape-panel));
+}
+.bb-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.bb-menu-header {
+  padding: var(--bb-space-xs) var(--bb-space-sm);
+  color: var(--bb-text-tertiary);
+}
+.bb-menu-item {
+  --bb-hover-radius: var(--bb-shape-ctl);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--bb-metric-row);
+  padding: 0 var(--bb-space-sm);
+  gap: var(--bb-metric-icon-gap);
+  color: var(--bb-menu-ink, var(--bb-text-primary));
+  text-align: left;
+}
+.bb-menu-item[data-first-line] .bb-menu-label {
+  color: var(--bb-text-tertiary);
+  font-style: italic;
+}
+.bb-menu-item[data-dim] {
+  --bb-menu-ink: var(--bb-text-disabled);
+  --bb-menu-icon: var(--bb-text-disabled);
+}
+.bb-menu-item .bb-icon {
+  color: var(--bb-menu-icon, var(--bb-icon-primary));
+}
+.bb-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bb-menu-separator {
+  padding: var(--bb-space-xs) 0;
+}
+.bb-menu-separator > div {
+  display: block;
+  height: var(--bb-stroke-hair);
+  background: var(--bb-border);
+}
+
+/* Routes (menu.dart, modal.dart) */
+.bb-route-host {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+}
+.bb-barrier {
+  position: absolute;
+  inset: 0;
+  background: var(--bb-barrier, transparent);
+  animation: bb-fade var(--bb-motion-fast) var(--bb-ease);
+}
+.bb-route {
+  position: absolute;
+  animation: bb-fade var(--bb-motion-fast) var(--bb-ease);
+  outline: none;
+}
+.bb-route[data-closing],
+.bb-barrier[data-closing] {
+  opacity: 0;
+  transition: opacity var(--bb-motion-fast) var(--bb-ease);
+}
+.bb-route[data-popover][data-unplaced] {
+  visibility: hidden;
+}
+.bb-route[data-modal] {
+  display: flex;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  box-sizing: border-box;
+  width: clamp(var(--bb-width-panel), calc(100vw - 2 * var(--bb-space-xxxl)), var(--bb-panel-w, var(--bb-width-content)));
+  max-height: clamp(var(--bb-height-dialog-min), calc(100vh - 2 * var(--bb-space-xxxl)), var(--bb-panel-max-h, var(--bb-height-dialog)));
+}
+.bb-route[data-modal]:not([data-shrink]) {
+  height: clamp(var(--bb-height-dialog-min), calc(100vh - 2 * var(--bb-space-xxxl)), var(--bb-panel-max-h, var(--bb-height-dialog)));
+}
+.bb-route[data-modal] > .bb-menu-surface {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: auto;
+}
+.bb-route[data-modal] > .bb-menu-surface > .bb-menu-clip {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Confirm box and dialog button (modal.dart) */
+.bb-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--bb-space-xl) var(--bb-space-xl) var(--bb-space-lg);
+}
+.bb-confirm-title {
+  margin: 0;
+  text-align: center;
+  color: var(--bb-text-primary);
+}
+.bb-confirm-message {
+  margin: var(--bb-space-xs) 0 0;
+  text-align: center;
+  color: var(--bb-text-secondary);
+}
+.bb-confirm-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-sm);
+  margin-top: var(--bb-space-lg);
+}
+.bb-confirm-buttons[data-row] {
+  flex-direction: row;
+  align-items: center;
+}
+.bb-confirm-buttons[data-row] > * {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bb-dialog-btn {
+  --bb-dlg-base: var(--bb-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(var(--bb-dlg-h, var(--bb-metric-control)) + 2 * var(--bb-stroke-hair));
+  padding: 0 var(--bb-space-md);
+  --bb-hover-bg: var(--bb-bg-primary);
+  --bb-hover-bg-hover: var(--bb-bg-hover);
+  --bb-hover-bg-pressed: var(--bb-bg-pressed);
+  color: var(--bb-text-primary);
+  border: var(--bb-stroke-hair) solid var(--bb-thread);
+}
+.bb-dialog-btn[data-color] {
+  --bb-dlg-base: var(--bb-dlg-color);
+}
+.bb-dialog-btn[data-filled] {
+  border: 0;
+  min-height: var(--bb-dlg-h, var(--bb-metric-control));
+  --bb-hover-bg: var(--bb-dlg-base);
+  --bb-hover-bg-hover: color-mix(in srgb, var(--bb-dlg-base) calc(var(--bb-alpha-strong) * 100%), transparent);
+  --bb-hover-bg-pressed: var(--bb-dlg-base);
+  color: light-dark(var(--bb-bg-primary), var(--bb-accent-ink));
+}
+.bb-dialog-btn[data-filled][data-accent] {
+  --bb-hover-bg-hover: var(--bb-accent-hover);
+  color: var(--bb-accent-ink);
+}
+.bb-dialog-btn[data-filled]:disabled {
+  --bb-hover-bg: var(--bb-bg-tertiary);
+}
+.bb-dialog-btn:disabled,
+.bb-dialog-btn[data-filled][data-accent]:disabled,
+.bb-dialog-btn[data-filled]:disabled {
+  color: var(--bb-text-disabled);
+}

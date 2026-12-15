@@ -1,0 +1,49 @@
+{
+  "component": "showModalPanel",
+  "cases": [
+    {
+      "name": "panel",
+      "stage": [700, 600],
+      "themes": ["light", "dark"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": {
+          "showModalPanel": {
+            "width": 420,
+            "height": 360,
+            "child": {
+              "Column": {
+                "gap": 8,
+                "children": [
+                  { "InputBox": { "child": { "PlainField": { "key": "name", "placeholder": "Name" } } } },
+                  { "PrimaryButton": { "key": "done", "label": "Done", "intent": "pick:done" } }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        { "tap": "open" },
+        { "key": "Tab" },
+        { "key": "Tab" },
+        { "key": "Tab" },
+        { "key": "Escape" },
+        { "tap": "open" },
+        { "tapAt": [10, 10] },
+        { "tap": "open" },
+        { "tap": "done" }
+      ]
+    },
+    {
+      "name": "shrink",
+      "stage": [400, 400],
+      "themes": ["light"],
+      "child": { "SecondaryButton": { "key": "open", "label": "Open", "intent": "Open" } },
+      "opens": {
+        "Open": { "showModalPanel": { "shrink": true, "child": { "Box": { "height": 80, "child": { "Text": { "text": "Short" } } } } } }
+      },
+      "steps": [{ "tap": "open" }]
+    }
+  ]
+}

@@ -1,0 +1,1754 @@
+{
+  "component": "showConfirm",
+  "cases": {
+    "danger": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              60.8,
+              46
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              36.9,
+              34.8,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.dark.start.png"
+      },
+      {
+        "frame": "1:tap open",
+        "theme": "light",
+        "log": [
+          "Open"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              600,
+              500
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete this page?",
+            "rect": [
+              231.9,
+              186,
+              136.1,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "Its sub-pages are deleted too.",
+            "rect": [
+              219.4,
+              217.2,
+              161.3,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              255.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              277.8,
+              296.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.1-tap-open.png"
+      },
+      {
+        "frame": "2:hover confirm-ok",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              600,
+              500
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete this page?",
+            "rect": [
+              231.9,
+              186,
+              136.1,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "Its sub-pages are deleted too.",
+            "rect": [
+              219.4,
+              217.2,
+              161.3,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              248,
+              272,
+              32
+            ],
+            "fill": "#874016e6",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              254.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              277.8,
+              296.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.2-hover-confirm-ok.png"
+      },
+      {
+        "frame": "3:tap confirm-ok",
+        "theme": "light",
+        "log": [
+          "result true"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.3-tap-confirm-ok.png"
+      },
+      {
+        "frame": "4:tap open",
+        "theme": "light",
+        "log": [
+          "Open"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              600,
+              500
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete this page?",
+            "rect": [
+              231.9,
+              186,
+              136.1,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "Its sub-pages are deleted too.",
+            "rect": [
+              219.4,
+              217.2,
+              161.3,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              255.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              277.8,
+              296.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.4-tap-open.png"
+      },
+      {
+        "frame": "5:tap confirm-cancel",
+        "theme": "light",
+        "log": [
+          "result false"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.5-tap-confirm-cancel.png"
+      },
+      {
+        "frame": "6:tap open",
+        "theme": "light",
+        "log": [
+          "Open"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Cancel",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              600,
+              500
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              161,
+              320,
+              178
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete this page?",
+            "rect": [
+              231.9,
+              186,
+              136.1,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "text",
+            "text": "Its sub-pages are deleted too.",
+            "rect": [
+              219.4,
+              217.2,
+              161.3,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              249,
+              272,
+              32
+            ],
+            "fill": "#874016ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              255.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              289,
+              272,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              277.8,
+              296.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.6-tap-open.png"
+      },
+      {
+        "frame": "7:key Escape",
+        "theme": "light",
+        "log": [
+          "result false"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              60.8,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              36.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/danger.light.7-key-Escape.png"
+      }
+    ],
+    "side-by-side": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/side-by-side.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              58.3,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              58.3,
+              46
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.6,
+              32.3,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/showConfirm/side-by-side.pawth.start.png"
+      },
+      {
+        "frame": "1:tap open",
+        "theme": "light",
+        "log": [
+          "Open"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Leave?",
+            "rect": [
+              140,
+              142,
+              320,
+              116
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Stay",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              164,
+              208,
+              132,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Leave",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              304,
+              209,
+              132,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              600,
+              400
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              142,
+              320,
+              116
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Leave?",
+            "rect": [
+              273.4,
+              167,
+              53.2,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              208,
+              132,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Stay",
+            "rect": [
+              215.7,
+              215.9,
+              28.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              304,
+              209,
+              132,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Leave",
+            "rect": [
+              350.9,
+              215.9,
+              38.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/side-by-side.light.1-tap-open.png"
+      },
+      {
+        "frame": "2:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Leave?",
+            "rect": [
+              140,
+              142,
+              320,
+              116
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-cancel",
+            "label": "Stay",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              164,
+              208,
+              132,
+              34
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Leave",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              304,
+              209,
+              132,
+              32
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              37.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              600,
+              400
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              140,
+              142,
+              320,
+              116
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Leave?",
+            "rect": [
+              273.4,
+              167,
+              53.2,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 620,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "box",
+            "rect": [
+              164,
+              208,
+              132,
+              34
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Stay",
+            "rect": [
+              215.7,
+              215.9,
+              28.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              162,
+              206,
+              136,
+              38
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              304,
+              209,
+              132,
+              32
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Leave",
+            "rect": [
+              350.9,
+              215.9,
+              38.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/side-by-side.light.2-key-Tab.png"
+      },
+      {
+        "frame": "3:key Enter",
+        "theme": "light",
+        "log": [
+          "result false"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.8,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              60.8,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              37,
+              36.9,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/showConfirm/side-by-side.light.3-key-Enter.png"
+      }
+    ]
+  }
+}

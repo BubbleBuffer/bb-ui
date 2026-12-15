@@ -1,0 +1,38 @@
+{
+  "name": "bb-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SolidJS 2 components of the BubbleBuffer design, the web twin of bb_ui.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "./dist/bb-web.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check",
+    "icons": "node scripts/icons.mjs",
+    "dev": "vite",
+    "build": "node scripts/tokens.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/dts.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "parity": "node parity/run.mjs",
+    "parity:compare": "node parity/compare.mjs"
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@types/node": "22.20.8",
+    "lucide-static": "1.55.0",
+    "pngjs": "7.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}

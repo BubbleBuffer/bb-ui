@@ -184,7 +184,7 @@ class MenuItem extends StatelessWidget {
       enabled: on,
       label: label,
       icon: icon,
-      child: row,
+      child: Semantics(button: true, enabled: on, child: row),
     );
   }
 }

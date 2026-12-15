@@ -1,0 +1,39 @@
+{
+  "component": "MenuList",
+  "cases": [
+    {
+      "name": "list",
+      "stage": [400, 320],
+      "child": {
+        "MenuSurface": {
+          "child": {
+            "MenuList": {
+              "children": [
+                { "MenuHeader": { "text": "Page" } },
+                { "MenuItem": { "key": "copy", "label": "Copy", "icon": "copy", "intent": "Copy" } },
+                { "MenuSeparator": {} },
+                { "MenuItem": { "key": "delete", "label": "Delete", "icon": "trash", "danger": true, "intent": "Delete" } }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "narrow",
+      "stage": [400, 200],
+      "themes": ["light"],
+      "child": {
+        "MenuSurface": {
+          "child": {
+            "MenuList": {
+              "width": 180,
+              "header": { "MenuHeader": { "text": "Sort" } },
+              "children": [{ "MenuItem": { "key": "name", "label": "Name", "intent": "Name" } }]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

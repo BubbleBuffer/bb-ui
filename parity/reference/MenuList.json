@@ -1,0 +1,997 @@
+{
+  "component": "MenuList",
+  "cases": {
+    "list": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Page",
+            "rect": [
+              38,
+              36,
+              232,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              58,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              99,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Page",
+            "rect": [
+              38,
+              36.2,
+              28.1,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              38,
+              62,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              66,
+              62.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              30,
+              92,
+              248,
+              1
+            ],
+            "fill": "#e4dccfff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              38,
+              103,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              66,
+              103.9,
+              40.5,
+              18.2
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuList/list.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Page",
+            "rect": [
+              38,
+              36,
+              232,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              58,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              99,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#0000006b",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#0000006b",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Page",
+            "rect": [
+              38,
+              36.2,
+              28.1,
+              15.6
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              38,
+              62,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              66,
+              62.9,
+              31.2,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              30,
+              92,
+              248,
+              1
+            ],
+            "fill": "#41444cff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              38,
+              103,
+              20,
+              20
+            ],
+            "color": "#f0a064ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              66,
+              103.9,
+              40.5,
+              18.2
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuList/list.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Page",
+            "rect": [
+              38,
+              36,
+              232,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              58,
+              248,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              115,
+              248,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              141
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              141
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Page",
+            "rect": [
+              38,
+              36,
+              30.4,
+              16
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              38,
+              68,
+              24,
+              24
+            ],
+            "color": "#282a2fff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              74,
+              69.6,
+              35.7,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "box",
+            "rect": [
+              30,
+              108,
+              248,
+              1
+            ],
+            "fill": "#e4dccfff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              38,
+              125,
+              24,
+              24
+            ],
+            "color": "#874016ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              74,
+              126.6,
+              46.2,
+              20.8
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/MenuList/list.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Page",
+            "rect": [
+              38,
+              36,
+              232,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              58,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              99,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Page",
+            "rect": [
+              38,
+              36.2,
+              26.8,
+              15.6
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              38,
+              62,
+              20,
+              20
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              66,
+              63.6,
+              29,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              30,
+              92,
+              248,
+              1
+            ],
+            "fill": "#b8ada1ff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              38,
+              103,
+              20,
+              20
+            ],
+            "color": "#874016ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              66,
+              104.6,
+              37.6,
+              16.9
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/MenuList/list.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Page",
+            "rect": [
+              38,
+              36,
+              232,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              58,
+              248,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              99,
+              248,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#0000006b",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              260,
+              109
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#0000006b",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Page",
+            "rect": [
+              38,
+              36.2,
+              26.8,
+              15.6
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "duplicate",
+            "rect": [
+              38,
+              62,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              66,
+              63.6,
+              29,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              30,
+              92,
+              248,
+              1
+            ],
+            "fill": "#575b64ff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              38,
+              103,
+              20,
+              20
+            ],
+            "color": "#f0a064ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              66,
+              104.6,
+              37.6,
+              16.9
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/MenuList/list.pawth-dark.start.png"
+      }
+    ],
+    "narrow": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Sort",
+            "rect": [
+              38,
+              36,
+              152,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "name",
+            "label": "Name",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              30,
+              58,
+              168,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              180,
+              68
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              180,
+              68
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f24",
+                "x": 0,
+                "y": 8,
+                "blur": 20,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Sort",
+            "rect": [
+              38,
+              36.2,
+              23.7,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Name",
+            "rect": [
+              38,
+              62.9,
+              36.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuList/narrow.light.start.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "component": "DialogButton",
+  "cases": [
+    {
+      "name": "variants",
+      "stage": [320, 320],
+      "disabled": ["Off"],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "Column": {
+              "gap": 8,
+              "children": [
+                { "DialogButton": { "key": "filled", "label": "Filled", "filled": true, "intent": "A" } },
+                { "DialogButton": { "key": "plain", "label": "Plain", "intent": "B" } },
+                { "DialogButton": { "key": "coloured", "label": "Coloured", "color": "inlineCodeText", "filled": true, "height": 44, "intent": "C" } },
+                { "DialogButton": { "key": "off", "label": "Off", "filled": true, "intent": "Off" } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [
+        { "hover": "filled" },
+        { "hover": "plain" },
+        { "press": "plain" },
+        { "release": true },
+        { "hover": "coloured" },
+        { "hover": null },
+        { "key": "Tab" }
+      ]
+    }
+  ]
+}

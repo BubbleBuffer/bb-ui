@@ -1,0 +1,58 @@
+{
+  "component": "SecondaryButton",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 120],
+      "child": { "SecondaryButton": { "key": "edit", "label": "Edit", "icon": "pencil", "intent": "Edit" } },
+      "steps": [
+        { "hover": "edit" },
+        { "press": "edit" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Enter" }
+      ]
+    },
+    {
+      "name": "danger",
+      "stage": [320, 120],
+      "child": { "SecondaryButton": { "key": "delete", "label": "Delete", "danger": true, "intent": "Delete" } },
+      "steps": [{ "hover": "delete" }]
+    },
+    {
+      "name": "disabled",
+      "stage": [320, 180],
+      "disabled": ["Edit", "Delete"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "SecondaryButton": { "key": "edit", "label": "Edit", "intent": "Edit" } },
+            { "SecondaryButton": { "key": "delete", "label": "Delete", "danger": true, "intent": "Delete" } }
+          ]
+        }
+      },
+      "steps": [{ "tap": "edit" }]
+    },
+    {
+      "name": "sizes",
+      "stage": [320, 200],
+      "themes": ["light"],
+      "child": {
+        "Box": {
+          "width": 200,
+          "child": {
+            "Column": {
+              "gap": 8,
+              "children": [
+                { "SecondaryButton": { "key": "small", "label": "Small", "size": "sm", "intent": "A" } },
+                { "SecondaryButton": { "key": "wide", "label": "Wide", "expand": true, "intent": "B" } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "component": "MenuSurface",
+  "cases": [
+    {
+      "name": "plain",
+      "stage": [320, 140],
+      "child": { "MenuSurface": { "child": { "Box": { "width": 120, "height": 60 } } } }
+    },
+    {
+      "name": "sized",
+      "stage": [320, 140],
+      "themes": ["light"],
+      "child": { "MenuSurface": { "radius": 4, "padding": 12, "width": 200, "child": { "Text": { "text": "Inside" } } } }
+    }
+  ]
+}

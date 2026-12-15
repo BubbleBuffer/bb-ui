@@ -1,0 +1,35 @@
+{
+  "component": "PlainField",
+  "cases": [
+    {
+      "name": "typing",
+      "stage": [320, 100],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": { "PlainField": { "key": "name", "placeholder": "Name", "onChanged": true, "onSubmitted": true } }
+        }
+      },
+      "steps": [{ "tap": "name" }, { "type": ["name", "Alice"] }, { "key": "Enter" }, { "type": ["name", ""] }]
+    },
+    {
+      "name": "labelled",
+      "stage": [320, 100],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "PlainField": { "key": "city", "text": "Vienna", "semanticLabel": "City", "leading": "home", "autofocus": true, "onChanged": true }
+          }
+        }
+      },
+      "steps": [{ "key": "Backspace" }]
+    },
+    {
+      "name": "style",
+      "stage": [320, 100],
+      "themes": ["light"],
+      "child": { "Box": { "width": 240, "child": { "PlainField": { "key": "title", "text": "Large", "placeholder": "Title", "style": "h3" } } } }
+    }
+  ]
+}

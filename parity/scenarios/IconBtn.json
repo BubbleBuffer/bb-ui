@@ -1,0 +1,65 @@
+{
+  "component": "IconBtn",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 140],
+      "child": { "IconBtn": { "key": "trash", "icon": "trash", "intent": "Trash" } },
+      "steps": [
+        { "hover": "trash" },
+        { "press": "trash" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Enter" }
+      ]
+    },
+    {
+      "name": "variants",
+      "stage": [320, 260],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "IconBtn": { "key": "selected", "icon": "star", "selected": true, "semanticLabel": "Starred", "intent": "Star" } },
+            { "IconBtn": { "key": "large", "icon": "plus", "size": "xl", "glyph": "xl", "color": "accentText", "radius": 4, "intent": "Add" } },
+            { "IconBtn": { "key": "wide", "icon": "chevronDown", "width": 60, "glyph": "xs", "intent": "Menu" } },
+            { "IconBtn": { "key": "off", "icon": "close", "intent": "Off" } }
+          ]
+        }
+      },
+      "steps": [{ "tap": "off" }]
+    },
+    {
+      "name": "glyphs",
+      "stage": [200, 320],
+      "themes": ["light"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "IconBtn": { "key": "xs", "icon": "search", "glyph": "xs", "size": "xxl", "intent": "A" } },
+            { "IconBtn": { "key": "sm", "icon": "search", "glyph": "sm", "size": "xxl", "intent": "B" } },
+            { "IconBtn": { "key": "md", "icon": "search", "glyph": "md", "size": "xxl", "intent": "C" } },
+            { "IconBtn": { "key": "xxl", "icon": "search", "glyph": "xxl", "size": "xxl", "intent": "D" } }
+          ]
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "stage": [320, 140],
+      "themes": ["light", "dark"],
+      "child": { "IconBtn": { "key": "trash", "icon": "trash", "tooltip": "Delete page", "intent": "Trash" } },
+      "steps": [{ "hover": "trash" }, { "wait": 600 }, { "key": "Escape" }, { "hover": null }, { "key": "Tab" }]
+    },
+    {
+      "name": "command",
+      "stage": [320, 140],
+      "themes": ["light"],
+      "child": { "IconBtn": { "key": "find", "icon": "search", "glyph": "lg", "tooltip": "Find", "command": "probe", "intent": "Find" } },
+      "steps": [{ "hover": "find" }, { "wait": 600 }]
+    }
+  ]
+}

@@ -52,6 +52,7 @@ class IconBtn extends StatelessWidget {
     final tip = tooltip ?? semanticLabel;
     final button = Semantics(
       button: true,
+      enabled: intentHandler(context, intent) != null,
       label: semanticLabel ?? tooltip ?? icon.name,
       child: Hover(
         onTap: intentHandler(context, intent),
@@ -313,23 +314,27 @@ class TextBtn extends StatelessWidget {
       enabled: intentHandler(context, intent) != null,
       label: label,
       icon: icon,
-      child: Hover(
-        radius: Radii.md,
-        onTap: intentHandler(context, intent),
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: size.height),
-          child: Center(
-            child: icon == null
-                ? Text(label, style: ts(context.type.ui, ink))
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon20(icon!, size: IconSize.md, color: ink),
-                      const Gap(Space.xs),
-                      Text(label, style: ts(context.type.ui, ink)),
-                    ],
-                  ),
+      child: Semantics(
+        button: true,
+        enabled: intentHandler(context, intent) != null,
+        child: Hover(
+          radius: Radii.md,
+          onTap: intentHandler(context, intent),
+          padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: size.height),
+            child: Center(
+              child: icon == null
+                  ? Text(label, style: ts(context.type.ui, ink))
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon20(icon!, size: IconSize.md, color: ink),
+                        const Gap(Space.xs),
+                        Text(label, style: ts(context.type.ui, ink)),
+                      ],
+                    ),
+            ),
           ),
         ),
       ),

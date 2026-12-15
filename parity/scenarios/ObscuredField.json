@@ -1,0 +1,25 @@
+{
+  "component": "ObscuredField",
+  "cases": [
+    {
+      "name": "password",
+      "stage": [320, 120],
+      "child": {
+        "Box": { "width": 240, "child": { "ObscuredField": { "key": "pass", "placeholder": "Password", "onSubmitted": true } } }
+      },
+      "steps": [{ "type": ["pass", "hunter2"] }, { "key": "Enter" }]
+    },
+    {
+      "name": "labelled",
+      "stage": [320, 120],
+      "themes": ["light"],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": { "ObscuredField": { "key": "pass", "text": "abc", "semanticLabel": "Account password", "autofocus": true, "onChanged": true } }
+        }
+      },
+      "steps": [{ "key": "Backspace" }]
+    }
+  ]
+}
