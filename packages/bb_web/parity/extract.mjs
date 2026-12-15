@@ -104,10 +104,21 @@ export function extractPaint(options) {
     if (!c) return;
     const size = px(first.fontSize);
     const lh = first.lineHeight === 'normal' ? size * 1.2 : px(first.lineHeight);
+    // Text cut off by an ancestor's overflow clip is recorded as the part that shows (Flutter clips to its own box).
+    let clip = null;
+    for (let e = runs[0].owner; e && e !== document.body; e = e.parentElement) {
+      const ecs = getComputedStyle(e);
+      if (ecs.overflowX !== 'visible' || ecs.overflowY !== 'visible') {
+        const r = e.getBoundingClientRect();
+        clip = clip ? { left: Math.max(clip.left, r.left), top: Math.max(clip.top, r.top), right: Math.min(clip.right, r.right), bottom: Math.min(clip.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+      }
+    }
+    const vis = clip ? { l: Math.max(l, clip.left), t: Math.max(t, clip.top), r: Math.min(rr, clip.right), b: Math.min(bb, clip.bottom) } : { l, t, r: rr, b: bb };
+    if (vis.r <= vis.l || vis.b <= vis.t) return;
     const entry = {
       kind: 'text',
       text: runs.map((r) => r.text).join(''),
-      rect: [round(l), round(t), round(rr - l), round(bb - t)],
+      rect: [round(vis.l), round(vis.t), round(vis.r - vis.l), round(vis.b - vis.t)],
       color: c,
       family: first.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, ''),
       size: round(size),
@@ -117,6 +128,7 @@ export function extractPaint(options) {
     const spacing = first.letterSpacing === 'normal' ? 0 : px(first.letterSpacing);
     if (spacing !== 0) entry.tracking = round(spacing);
     if (first.fontStyle === 'italic') entry.italic = true;
+    if (first.textOverflow === 'ellipsis' && runs[0].owner.scrollWidth > runs[0].owner.clientWidth) entry.ellipsis = true;
     if (runs.length > 1) {
       entry.runs = runs.map((r) => {
         const cs = getComputedStyle(r.owner);

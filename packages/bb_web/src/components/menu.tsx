@@ -53,34 +53,59 @@ export interface MenuItemProps {
   onHover?: () => void;
   /** The label stands in for a missing page title: tertiary italics. */
   firstLine?: boolean;
+  /** False draws the row disabled and does not run the intent, whatever it would resolve to. */
+  enabled?: boolean;
+  /** Closes the popover the row is in, then runs the intent. Outside a popover it just runs it. */
+  closesMenu?: boolean;
 }
 
 export function MenuItem(props: MenuItemProps): JSX.Element {
   const scope = useScope();
-  const run = () => intentHandler(scope, props.intent);
-  return (
-    <button
-      type="button"
-      id={props.id}
-      class="bb-hover bb-menu-item bb-type-item bb-w-regular"
-      data-intent={props.intent.type}
-      disabled={!run()}
-      data-selected={props.selected ? '' : undefined}
-      data-first-line={props.firstLine ? '' : undefined}
-      style={{
-        '--bb-menu-ink': props.danger ? roleColor('inlineCodeText') : undefined,
-        '--bb-menu-icon': props.danger ? roleColor('inlineCodeText') : undefined,
-      }}
-      onMouseDown={keepFocus}
-      onPointerEnter={() => props.onHover?.()}
-      onClick={() => run()?.()}
-    >
+  const enabled = () => props.enabled ?? true;
+  const run = (): (() => void) | null => {
+    const found = enabled() ? intentHandler(scope, props.intent) : null;
+    const route = scope.nearestRoute();
+    if (found && props.closesMenu && props.intent.type !== 'PickIntent' && route?.answersPick) {
+      return () => {
+        route.close();
+        found();
+      };
+    }
+    return found;
+  };
+  // Rows that merely have no action keep their look; a row the app disabled, or a closing row nothing answers, is drawn disabled.
+  const dim = () => !enabled() || (props.closesMenu === true && !run());
+  const common = () => ({
+    id: props.id,
+    class: 'bb-hover bb-menu-item bb-type-item',
+    'data-intent': props.intent.type,
+    'data-selected': props.selected ? '' : undefined,
+    'data-first-line': props.firstLine ? '' : undefined,
+    'data-dim': dim() ? '' : undefined,
+    style: {
+      '--bb-menu-ink': props.danger ? roleColor('inlineCodeText') : undefined,
+      '--bb-menu-icon': props.danger ? roleColor('inlineCodeText') : undefined,
+    },
+    onPointerEnter: () => props.onHover?.(),
+  });
+  const content = () => (
+    <>
       <Show when={props.leading} fallback={<Show when={props.icon}>{(icon) => <Glyph icon={icon()} size="metricIcon" />}</Show>}>
         {props.leading}
       </Show>
-      <span class="bb-menu-label">{props.label}</span>
+      <span class="bb-menu-label bb-type-item bb-w-regular">{props.label}</span>
       {props.trailing}
-    </button>
+    </>
+  );
+  // A row nothing answers is plain text with its look, as in the Flutter kit.
+  return (
+    <Show when={run()} fallback={<div {...common()} data-disabled="">{content()}</div>}>
+      {(go) => (
+        <button type="button" {...common()} onMouseDown={keepFocus} onClick={() => go()()}>
+          {content()}
+        </button>
+      )}
+    </Show>
   );
 }
 

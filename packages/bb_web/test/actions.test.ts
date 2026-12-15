@@ -37,3 +37,11 @@ test('a PickIntent nothing answers closes a popover with its value, but not a mo
   assert.deepEqual(closed, ['x']);
   assert.equal(intentHandler(new ActionScope(null, {}, modal), pickIntent('x')), null);
 });
+
+test('an action the route placed answers even when disabled, without handing over to the opener', () => {
+  const calls: string[] = [];
+  const opener = rootScope.child({ Open: handler(calls, 'opener') });
+  const route: RouteInfo = { opener, answersPick: false, close: () => {} };
+  const inside = rootScope.child({}, route).child({ Open: handler(calls, 'inside', false) });
+  assert.equal(intentHandler(inside, open), null);
+});

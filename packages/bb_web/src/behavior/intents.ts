@@ -95,11 +95,25 @@ function nearestEnabled(scope: ActionScope, intent: Intent): ActionHandler | nul
   return null;
 }
 
+/** The action for the intent's type that a scope between `scope` and its route placed (the route's own content). */
+function actionInRoute(scope: ActionScope, intent: Intent): ActionHandler | null {
+  for (let s: ActionScope | null = scope; s; s = s.parent) {
+    const action = s.actions[intent.type];
+    if (action) return action;
+    if (s.route) return null;
+  }
+  return null;
+}
+
 function find(scope: ActionScope, intent: Intent, pick: boolean): (() => void) | null {
-  const own = nearestEnabled(scope, intent);
-  if (own) return () => own.run(intent);
   const route = scope.nearestRoute();
-  if (!route) return null;
+  if (!route) {
+    const own = nearestEnabled(scope, intent);
+    return own ? () => own.run(intent) : null;
+  }
+  // An action the route itself placed answers, enabled or not: a disabled one does not hand over to the opener.
+  const inRoute = actionInRoute(scope, intent);
+  if (inRoute) return inRoute.enabled?.(intent) ?? true ? () => inRoute.run(intent) : null;
   if (pick && route.answersPick && intent.type === 'PickIntent') {
     return () => route.close(pickedValue(intent));
   }

@@ -289,6 +289,10 @@
   color: var(--bb-text-tertiary);
   font-style: italic;
 }
+.bb-menu-item[data-dim] {
+  --bb-menu-ink: var(--bb-text-disabled);
+  --bb-menu-icon: var(--bb-text-disabled);
+}
 .bb-menu-item .bb-icon {
   color: var(--bb-menu-icon, var(--bb-icon-primary));
 }

@@ -53,7 +53,8 @@ function compareFrame(ctx, ref, got, report) {
   exact('log', ref.log, got.log);
 
   // A missing `enabled` means true and a missing `focused` means false (Flutter leaves them out on non-controls).
-  const norm = (e) => ({ ...e, enabled: e.enabled ?? true, focused: e.focused ?? false });
+  // Flutter joins merged child texts with a newline, Chromium with a space.
+  const norm = (e) => ({ ...e, label: e.label?.replaceAll('\n', ' '), enabled: e.enabled ?? true, focused: e.focused ?? false });
   const refSem = ref.semantics.map(norm);
   // The web "dialog" container has no label and no Flutter counterpart; the role stays in the DOM (Flutter marks only named routes).
   const gotSem = got.semantics.filter((e) => !(e.role === 'dialog' && !e.label)).map(norm);

@@ -211,7 +211,8 @@ async function main() {
           const starts = [];
           const stepFrames = [];
           for (let i = 0; i < themes.length; i++) {
-            await page.mouse.move(-10, -10);
+            // The pointer stays where the steps left it, as in the Flutter recorder.
+            if (i === 0) await page.mouse.move(-10, -10);
             await page.evaluate(([s, t]) => window.bbParity.mount(s, t), [spec, themes[i]]);
             starts.push(await frame(page, cdp, null, 'start', themes[i], shot('start', themes[i])));
             if (i > 0) continue;
