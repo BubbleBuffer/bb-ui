@@ -170,6 +170,7 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
               intent: RunIntent(
                 (ctx) => showColorPicker(
                   anchor,
+                  anchor: anchorRect(anchor),
                   color: value,
                   swatches: swatches,
                   onChanged: (colour) => Actions.maybeInvoke(ctx, put(colour)),
