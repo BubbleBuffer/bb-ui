@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.1
+
+Nothing breaking; additive. A strip without `pinLast` is unchanged.
+
+- `EdgeStrip.pinLast`: the last group (the leave action) stays at the end of
+  the strip and never scrolls; only the groups before it do, with the arrows
+  between them and the pinned group. Keyboard and screen-reader order stay as
+  drawn. If the pinned group leaves too little room to scroll, everything
+  scrolls as before.
+
 ## 0.16.0
 
 Nothing breaking; additive. No migration is needed. Apps that keep their own

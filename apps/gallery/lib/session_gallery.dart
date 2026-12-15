@@ -115,6 +115,7 @@ class _SessionGalleryState extends State<SessionGallery> {
     final c = context.colors;
     final compact = context.sizeClass.isCompact;
     final strip = EdgeStrip(
+      pinLast: true,
       groups: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.sm),

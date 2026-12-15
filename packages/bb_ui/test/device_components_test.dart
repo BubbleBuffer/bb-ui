@@ -473,6 +473,87 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('a pinned last group stays in view while the rest scrolls', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    // (width, text scale, pinLast, Leave in view at first). A strip with no
+    // pinned group scrolls Leave away; one too narrow for the pinned group
+    // plus room to scroll falls back to scrolling everything.
+    const cases = [
+      (390.0, 1.0, true, true),
+      (390.0, 2.0, true, true),
+      (320.0, 2.0, true, true),
+      (390.0, 2.0, false, false),
+      (200.0, 2.0, true, false),
+    ];
+    for (final (width, scale, pinLast, inView) in cases) {
+      final hits = <Object?>[];
+      await _pump(
+        tester,
+        size: Size(width, 600),
+        Answer(
+          onPing: (ping) => hits.add(ping.tag),
+          child: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: EdgeStrip(
+                pinLast: pinLast,
+                groups: [
+                  for (final l in ['One', 'Two', 'Three', 'Four', 'Five'])
+                    EdgeStripButton(
+                      icon: Ico.activity,
+                      label: l,
+                      intent: Ping(l),
+                    ),
+                  const EdgeStripButton(
+                    icon: Ico.logOut,
+                    label: 'Leave',
+                    intent: Ping('Leave'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      final reason = 'width $width, scale $scale, pinLast $pinLast';
+      expect(tester.takeException(), isNull, reason: reason);
+      final strip = tester.getRect(find.byType(EdgeStrip));
+      final leave = find.text('Leave');
+      expect(
+        tester.getRect(leave).right <= strip.right,
+        inView,
+        reason: reason,
+      );
+      final before = tester.getRect(leave);
+      final right = find.bySemanticsLabel('Scroll controls right');
+      for (
+        var i = 0;
+        i < 10 && tester.getRect(leave).right > strip.right;
+        i++
+      ) {
+        await tester.tap(right);
+        await tester.pumpAndSettle();
+      }
+      expect(tester.getRect(leave).right, lessThanOrEqualTo(strip.right));
+      if (inView) {
+        // Scrolling the rest never moves the pinned group.
+        if (right.evaluate().isNotEmpty) {
+          await tester.tap(right);
+          await tester.pumpAndSettle();
+        }
+        expect(tester.getRect(leave), before, reason: reason);
+      }
+      await tester.tap(leave);
+      expect(hits, ['Leave'], reason: reason);
+    }
+    semantics.dispose();
+  });
+
   testWidgets('an EdgeStrip that fits draws no scroll arrows', (tester) async {
     final semantics = tester.ensureSemantics();
     await _pump(

@@ -221,7 +221,7 @@ everything else, so the dark theme is the whole of a dark-first product.
   reports its percentage through semantics.
 - Session chrome: `EdgeTab` (the resting tab) and `EdgeStrip` with
   `EdgeStripButton`s hang from the top edge (a strip wider than its space
-  scrolls sideways, with arrows at both ends); `MetricsPanel` with `Sparkline`
+  scrolls sideways, with arrows at both ends; `pinLast` keeps the last group in view); `MetricsPanel` with `Sparkline`
   shows live numbers; `DisplayPicker` draws the screens of a machine to scale
   as a map and a list, and the number keys 1 to 9 pick one.
 

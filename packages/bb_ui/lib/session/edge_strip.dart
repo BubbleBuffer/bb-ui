@@ -2,6 +2,7 @@
 // rest and a strip of grouped controls when open.
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
@@ -128,9 +129,17 @@ class EdgeTab extends StatelessWidget {
 /// drags it, the mouse wheel and the arrow buttons at either end move it, and
 /// moving keyboard focus to a control scrolls that control into view, so
 /// every control stays reachable.
+///
+/// With [pinLast] the last group stays at the end and never scrolls; only the
+/// groups before it do. Keyboard and screen-reader order stay as drawn. When
+/// the last group alone leaves too little room, everything scrolls as it does
+/// without [pinLast].
 class EdgeStrip extends StatefulWidget {
-  const EdgeStrip({super.key, required this.groups});
+  const EdgeStrip({super.key, required this.groups, this.pinLast = false});
   final List<Widget> groups;
+
+  /// Keeps the last group (the leave action) in view while the rest scrolls.
+  final bool pinLast;
 
   @override
   State<EdgeStrip> createState() => _EdgeStripState();
@@ -140,8 +149,19 @@ class EdgeStrip extends StatefulWidget {
 /// visible width.
 const _scrollShare = 0.6;
 
+/// The least width the scrolling groups need beside a pinned group: two
+/// arrows and a control's worth of room. With less, everything scrolls.
+const _minScrollWidth = 144.0;
+
+/// A change of the pinned group's measured width below this is noise.
+const _widthSlack = 0.5;
+
 class _EdgeStripState extends State<EdgeStrip> {
   final _scroll = ScrollController();
+
+  /// The pinned group's natural width, measured in layout; null until the
+  /// first frame, when the strip assumes it fits.
+  double? _pinnedWidth;
 
   @override
   void initState() {
@@ -156,6 +176,16 @@ class _EdgeStripState extends State<EdgeStrip> {
   }
 
   void _changed() => setState(() {});
+
+  void _measured(double width) {
+    final old = _pinnedWidth;
+    if (old != null && (old - width).abs() < _widthSlack) return;
+    _pinnedWidth = width;
+    // Layout cannot rebuild; the decision follows a frame later.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
 
   void _by(double direction) {
     final p = _scroll.position;
@@ -194,62 +224,156 @@ class _EdgeStripState extends State<EdgeStrip> {
     final atStart = !scrolls || _scroll.position.pixels <= 0;
     final atEnd =
         !scrolls || _scroll.position.pixels >= _scroll.position.maxScrollExtent;
+    final pin = widget.pinLast && groups.length > 1;
     return Semantics(
       container: true,
       child: Container(
         height: ControlSize.xl.height,
         padding: const EdgeInsets.symmetric(horizontal: Space.xs),
         decoration: _surface(c),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (scrolls)
-              _StripArrow(
-                icon: Ico.chevronLeft,
-                label: 'Scroll controls left',
-                onTap: atStart ? null : () => _by(-1),
-              ),
-            Flexible(
-              child: NotificationListener<ScrollMetricsNotification>(
-                // The extent is known only after layout, so the arrows
-                // follow it a frame later.
-                onNotification: (_) {
-                  if (mounted) setState(() {});
-                  return false;
-                },
-                child: Listener(
-                  onPointerSignal: _wheel,
-                  child: SingleChildScrollView(
-                    controller: _scroll,
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var i = 0; i < groups.length; i++) ...[
-                          if (i > 0)
-                            const Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: Space.xxs,
-                              ),
-                              child: VLine(height: Space.xl),
-                            ),
-                          groups[i],
-                        ],
-                      ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // The pinned group, its seam and the strip's padding come off the
+            // width before the rest gets any.
+            final measured = _pinnedWidth;
+            final room =
+                box.maxWidth - Space.xs * 2 - _seamWidth - (measured ?? 0);
+            final pinned = pin && (measured == null || room >= _minScrollWidth);
+            final body = [
+              for (
+                var i = 0;
+                i < (pinned ? groups.length - 1 : groups.length);
+                i++
+              ) ...[if (i > 0) const _Seam(), groups[i]],
+            ];
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (scrolls)
+                  _StripArrow(
+                    icon: Ico.chevronLeft,
+                    label: 'Scroll controls left',
+                    onTap: atStart ? null : () => _by(-1),
+                  ),
+                Flexible(
+                  child: NotificationListener<ScrollMetricsNotification>(
+                    // The extent is known only after layout, so the arrows
+                    // follow it a frame later.
+                    onNotification: (_) {
+                      if (mounted) setState(() {});
+                      return false;
+                    },
+                    child: Listener(
+                      onPointerSignal: _wheel,
+                      child: SingleChildScrollView(
+                        controller: _scroll,
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ...body,
+                            if (pin && !pinned) ...[
+                              const _Seam(),
+                              _Natural(onWidth: _measured, child: groups.last),
+                            ],
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            if (scrolls)
-              _StripArrow(
-                icon: Ico.chevronRight,
-                label: 'Scroll controls right',
-                onTap: atEnd ? null : () => _by(1),
-              ),
-          ],
+                if (scrolls)
+                  _StripArrow(
+                    icon: Ico.chevronRight,
+                    label: 'Scroll controls right',
+                    onTap: atEnd ? null : () => _by(1),
+                  ),
+                if (pinned) ...[
+                  const _Seam(),
+                  _Natural(onWidth: _measured, child: groups.last),
+                ],
+              ],
+            );
+          },
         ),
       ),
+    );
+  }
+}
+
+/// The width of a [_Seam].
+const _seamWidth = Space.xxs * 2 + Stroke.hair + Space.hair * 2;
+
+/// The line between two groups.
+class _Seam extends StatelessWidget {
+  const _Seam();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(horizontal: Space.xxs),
+    child: VLine(height: Space.xl),
+  );
+}
+
+/// Lays its child out at its natural width, reports that width, and clips the
+/// child to the space it is given. The pinned group is measured this way so
+/// the strip can tell whether it leaves room for the groups that scroll.
+class _Natural extends SingleChildRenderObjectWidget {
+  const _Natural({required this.onWidth, super.child});
+  final ValueChanged<double> onWidth;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderNatural(onWidth);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderNatural renderObject) {
+    renderObject.onWidth = onWidth;
+  }
+}
+
+class _RenderNatural extends RenderShiftedBox {
+  _RenderNatural(this.onWidth) : super(null);
+  ValueChanged<double> onWidth;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final child = this.child;
+    if (child == null) return constraints.smallest;
+    return constraints.constrain(child.getDryLayout(_loose(constraints)));
+  }
+
+  BoxConstraints _loose(BoxConstraints c) => BoxConstraints(
+    maxWidth: double.infinity,
+    minHeight: c.minHeight,
+    maxHeight: c.maxHeight,
+  );
+
+  @override
+  void performLayout() {
+    final child = this.child;
+    if (child == null) {
+      size = constraints.smallest;
+      return;
+    }
+    child.layout(_loose(constraints), parentUsesSize: true);
+    onWidth(child.size.width);
+    size = constraints.constrain(child.size);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final child = this.child;
+    if (child == null) return;
+    if (child.size.width <= size.width) {
+      super.paint(context, offset);
+      return;
+    }
+    context.pushClipRect(
+      needsCompositing,
+      offset,
+      Offset.zero & size,
+      super.paint,
     );
   }
 }
