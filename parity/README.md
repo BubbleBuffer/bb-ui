@@ -153,12 +153,12 @@ these readings.
   omitted and `obscured: true` is set.
 - `onHover` is logged without a value; a callback with an empty value logs the
   name and a trailing space (`onChanged `).
-- A modal barrier shows up in semantics as a node labelled `Close`.
 - `pick:V` intents are answered only by popovers in the kit; inside
   `showModalPanel` they are disabled and log nothing.
 - `Enter` on a focused field also delivers the text input action (submit).
 - A semantics `id` is the control's key; the kit's fallback of an intent type
-  name is dropped. A disabled menu item has role `text`, not `button`.
+  name is dropped. A disabled menu item, dialog button, text button or icon button
+  keeps role `button` with `enabled: false`.
 - A tooltip case waits 400 ms of real time first, because the kit's warm-up
   skip reads the wall clock.
 
