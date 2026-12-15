@@ -132,8 +132,14 @@ class EdgeTab extends StatelessWidget {
 ///
 /// With [pinLast] the last group stays at the end and never scrolls; only the
 /// groups before it do. Keyboard and screen-reader order stay as drawn. When
-/// the last group alone leaves too little room, everything scrolls as it does
-/// without [pinLast].
+/// the last group leaves less than 144 logical pixels for the groups before
+/// it, everything scrolls as it does without [pinLast].
+///
+/// The strip measures its pinned group in layout, which needs the strip's
+/// width, so it cannot sit inside an `IntrinsicWidth` or another widget that
+/// asks for intrinsic dimensions. While the first frame measures the pinned
+/// group, the strip draws nothing, so a group that does not fit never shows
+/// the wrong layout.
 class EdgeStrip extends StatefulWidget {
   const EdgeStrip({super.key, required this.groups, this.pinLast = false});
   final List<Widget> groups;
@@ -233,6 +239,9 @@ class _EdgeStripState extends State<EdgeStrip> {
         decoration: _surface(c),
         child: LayoutBuilder(
           builder: (context, box) {
+            // Until the pinned group is measured the layout may be wrong.
+            // Hide that frame rather than let it jump.
+            final hide = widget.pinLast && _pinnedWidth == null;
             // The pinned group, its seam and the strip's padding come off the
             // width before the rest gets any.
             final measured = _pinnedWidth;
@@ -246,53 +255,59 @@ class _EdgeStripState extends State<EdgeStrip> {
                 i++
               ) ...[if (i > 0) const _Seam(), groups[i]],
             ];
-            return Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (scrolls)
-                  _StripArrow(
-                    icon: Ico.chevronLeft,
-                    label: 'Scroll controls left',
-                    onTap: atStart ? null : () => _by(-1),
-                  ),
-                Flexible(
-                  child: NotificationListener<ScrollMetricsNotification>(
-                    // The extent is known only after layout, so the arrows
-                    // follow it a frame later.
-                    onNotification: (_) {
-                      if (mounted) setState(() {});
-                      return false;
-                    },
-                    child: Listener(
-                      onPointerSignal: _wheel,
-                      child: SingleChildScrollView(
-                        controller: _scroll,
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            ...body,
-                            if (pin && !pinned) ...[
-                              const _Seam(),
-                              _Natural(onWidth: _measured, child: groups.last),
+            return Opacity(
+              opacity: hide ? 0 : 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (scrolls)
+                    _StripArrow(
+                      icon: Ico.chevronLeft,
+                      label: 'Scroll controls left',
+                      onTap: atStart ? null : () => _by(-1),
+                    ),
+                  Flexible(
+                    child: NotificationListener<ScrollMetricsNotification>(
+                      // The extent is known only after layout, so the arrows
+                      // follow it a frame later.
+                      onNotification: (_) {
+                        if (mounted) setState(() {});
+                        return false;
+                      },
+                      child: Listener(
+                        onPointerSignal: _wheel,
+                        child: SingleChildScrollView(
+                          controller: _scroll,
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ...body,
+                              if (pin && !pinned) ...[
+                                const _Seam(),
+                                _Natural(
+                                  onWidth: _measured,
+                                  child: groups.last,
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                if (scrolls)
-                  _StripArrow(
-                    icon: Ico.chevronRight,
-                    label: 'Scroll controls right',
-                    onTap: atEnd ? null : () => _by(1),
-                  ),
-                if (pinned) ...[
-                  const _Seam(),
-                  _Natural(onWidth: _measured, child: groups.last),
+                  if (scrolls)
+                    _StripArrow(
+                      icon: Ico.chevronRight,
+                      label: 'Scroll controls right',
+                      onTap: atEnd ? null : () => _by(1),
+                    ),
+                  if (pinned) ...[
+                    const _Seam(),
+                    _Natural(onWidth: _measured, child: groups.last),
+                  ],
                 ],
-              ],
+              ),
             );
           },
         ),
