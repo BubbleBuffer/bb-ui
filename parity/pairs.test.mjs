@@ -81,6 +81,7 @@ for (const [name, input, expected] of [
   ["a needless exception", { exceptions: { props: { Button: { flutter: { size: "why" } } } } }, /needs no exception/],
   ["a component without a scenario", { dart: extraDart, web: extraWeb.replace("Chip(props: ButtonProps)", "Chip(props: ChipProps)\nexport interface ChipProps { text: string }") }, /^No scenario uses Chip/],
   ["a prop no scenario sets", { example: change((c) => delete c.child.Column.children[0].Button.onDone) }, /^No scenario sets Button\.onDone/],
+  ["an excuse for a prop a scenario does set", { exceptions: { scenarios: { Button: { onDone: "why" } } } }, /but one does/],
   ["an enum value no scenario uses", { example: change((c) => (c.child.Column.children[1].Button.size = "sm")) }, /^No scenario uses Size lg/],
   ["a state no scenario shows", { example: change((c) => (c.disabled = [])) }, /^No scenario shows Button in the state "disabled"/],
   ["an unknown step", { example: change((c) => c.steps.push({ click: "a" })) }, /unknown step/],
@@ -95,6 +96,8 @@ for (const [name, input, expected] of [
 test("the backlog and an exception with a reason excuse a missing component", () => {
   assert.deepEqual(run({ dart: extraDart, backlog: ["Chip"] }), []);
   assert.deepEqual(run({ dart: extraDart, exceptions: { components: { flutter: { Chip: "why" } } } }), []);
+  const example = change((c) => delete c.child.Column.children[0].Button.onDone);
+  assert.deepEqual(run({ example, exceptions: { scenarios: { Button: { onDone: "why" } } } }), []);
 });
 
 test("against the base, the backlog never grows and exceptions need approval", () => {

@@ -7,5 +7,57 @@
     },
     "web": {}
   },
-  "props": {}
+  "props": {
+    "PlainField": {
+      "flutter": {
+        "controller": "Flutter keeps a field's text in a controller. On the web it is the prop `value`.",
+        "focusNode": "Flutter moves focus through a focus node. On the web it is the element, from `inputRef`."
+      },
+      "web": {
+        "value": "The web form of Flutter's `controller`: the text of the field.",
+        "inputRef": "The web form of Flutter's `focusNode`: the `<input>` itself."
+      }
+    },
+    "SearchField": {
+      "flutter": {
+        "controller": "Flutter keeps a field's text in a controller. On the web it is the prop `value`.",
+        "focusNode": "Flutter moves focus through a focus node. On the web it is the element, from `inputRef`.",
+        "fieldKey": "A widget key. On the web it is the element id `fieldId`."
+      },
+      "web": {
+        "value": "The web form of Flutter's `controller`: the text of the field.",
+        "inputRef": "The web form of Flutter's `focusNode`: the `<input>` itself.",
+        "fieldId": "The web form of Flutter's `fieldKey`: the id of the `<input>`."
+      }
+    },
+    "ObscuredField": {
+      "flutter": {
+        "controller": "Flutter keeps a field's text in a controller. On the web it is the prop `value`.",
+        "focusNode": "Flutter moves focus through a focus node. On the web it is the element, from `inputRef`."
+      },
+      "web": {
+        "value": "The web form of Flutter's `controller`: the text of the field.",
+        "inputRef": "The web form of Flutter's `focusNode`: the `<input>` itself."
+      }
+    }
+  },
+  "scenarios": {
+    "PlainField": {
+      "textInputAction": "Only changes the on-screen keyboard, which no recording shows.",
+      "textCapitalization": "Only changes the on-screen keyboard, which no recording shows.",
+      "autocorrect": "Only changes the on-screen keyboard, which no recording shows.",
+      "keyboardType": "Only changes the on-screen keyboard, which no recording shows.",
+      "inputFormatters": "A function, which a JSON scenario cannot hold."
+    },
+    "ObscuredField": {
+      "textInputAction": "Only changes the on-screen keyboard, which no recording shows."
+    },
+    "showPopover": {
+      "anchor": "The runners anchor to the control that was tapped last.",
+      "builder": "A scenario gives the content as `child`."
+    },
+    "showModalPanel": {
+      "builder": "A scenario gives the content as `child`."
+    }
+  }
 }

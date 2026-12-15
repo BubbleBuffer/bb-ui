@@ -239,7 +239,9 @@ export function check({ dart, web, scenarios, exceptions, backlog }) {
     }
     for (const prop of flutter) {
       if (!webProps.has(prop)) continue;
-      if (!use.props.has(prop)) problems.push(`No scenario sets ${name}.${prop}. Add a case that does.`);
+      const unscripted = exceptions.scenarios?.[name]?.[prop];
+      if (!use.props.has(prop) && !unscripted) problems.push(`No scenario sets ${name}.${prop}. Add a case that does.`);
+      if (use.props.has(prop) && unscripted) problems.push(`parity/exceptions.json says no scenario can set ${name}.${prop}, but one does. Remove it.`);
       const values = dart.enums.get(types[prop]);
       if (values && types[prop] !== "Ico") {
         const seen = enumValues.get(types[prop]) ?? enumValues.set(types[prop], new Set()).get(types[prop]);
