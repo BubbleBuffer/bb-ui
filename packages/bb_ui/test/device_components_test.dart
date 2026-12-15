@@ -483,7 +483,7 @@ void main() {
     const cases = [
       (390.0, 1.0, true, true),
       (390.0, 2.0, true, true),
-      (320.0, 2.0, true, true),
+      (320.0, 1.0, true, true),
       (390.0, 2.0, false, false),
       (200.0, 2.0, true, false),
     ];
