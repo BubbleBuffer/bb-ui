@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import 'gallery_actions.dart';
 import 'gallery_tokens.dart';
+import 'canvas_gallery.dart';
 import 'devices_gallery.dart';
 import 'editor_gallery.dart';
 import 'palette_gallery.dart';
@@ -15,7 +16,15 @@ import 'session_gallery.dart';
 const _maxTextScale = 2.0;
 
 /// Which specimen page the gallery shows.
-enum GalleryScene { primitives, search, palette, devices, session, editor }
+enum GalleryScene {
+  primitives,
+  search,
+  palette,
+  devices,
+  session,
+  editor,
+  canvas,
+}
 
 class GalleryApp extends StatefulWidget {
   const GalleryApp({
@@ -84,6 +93,7 @@ class _GalleryAppState extends State<GalleryApp> {
       GalleryScene.devices => const DevicesGallery(),
       GalleryScene.session => const SessionGallery(),
       GalleryScene.editor => const EditorGallery(),
+      GalleryScene.canvas => const CanvasGallery(),
     },
   );
 
