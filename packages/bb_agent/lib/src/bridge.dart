@@ -12,7 +12,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart' show TextInputAction;
+import 'package:flutter/services.dart'
+    show MethodCall, ServicesBinding, SystemChannels, TextInputAction;
 import 'package:flutter/widgets.dart';
 
 import 'capture.dart';
@@ -370,6 +371,17 @@ class BbAgent with WidgetsBindingObserver {
         return await _after({});
       case 'submit':
         return await _after({'action': _submit()});
+      case 'back':
+        // What the platform back button or gesture does: the navigator pops.
+        // On the root route this asks the app to exit, as the platform would.
+        ServicesBinding.instance.channelBuffers.push(
+          SystemChannels.navigation.name,
+          SystemChannels.navigation.codec.encodeMethodCall(
+            const MethodCall('popRoute'),
+          ),
+          (_) {},
+        );
+        return await _after({});
       case 'act':
         final id = _target(a, needNode: true).node!.id;
         final act = ui.SemanticsAction.values
@@ -430,7 +442,14 @@ class BbAgent with WidgetsBindingObserver {
         if (n.identifier == text.substring(1)) exact.add(n);
         return;
       }
-      final fields = [n.label, n.value, n.hint, n.identifier, n.intent ?? ''];
+      final fields = [
+        n.label,
+        n.value,
+        n.hint,
+        n.identifier,
+        n.tooltip,
+        n.intent ?? '',
+      ];
       if (q.isEmpty) {
         part.add(n);
       } else if (fields.any((f) => f.toLowerCase() == q)) {
@@ -482,6 +501,7 @@ class BbAgent with WidgetsBindingObserver {
             n.value,
             n.hint,
             n.identifier,
+            n.tooltip,
             n.intent ?? '',
           ].any((f) => f.toLowerCase() == s.toLowerCase()),
         )

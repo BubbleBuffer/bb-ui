@@ -1,8 +1,10 @@
-// Command-line client for the bb_agent bridge. Pure dart:io: run it with
-// `dart bin/bb.dart ...` (no package resolution needed) or
-// `dart run bb_agent:bb ...`.
+// Command-line client for the bb_agent bridge. Pure Dart, no Flutter: run it
+// with `dart bin/bb.dart ...` or `dart run bb_agent:bb ...` (the journey runner
+// is a package import, so the package config must exist: run `pub get`).
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:bb_agent/src/journey_run.dart';
 
 import 'bb_attach.dart';
 
@@ -17,6 +19,11 @@ bb [--info FILE] <command> [args]
   scroll <id|x,y> <dx> <dy>
   type <text> [--replace]           into the focused text field
   key <chord> [--down|--up]         raw key event: ctrl+shift+s, enter, escape, f5 ...
+  back                              the platform back: the navigator pops (the root route
+                                    asks the app to exit)
+  journey <file>... [--report F] [--screenshots D] [--budgets F]
+                                    run journey files (docs/testing.md); exit 0 passed,
+                                    1 a step failed, 2 usage or connection error
   submit                            the focused field's text input action (what Enter does
                                     with an IME: done/go/search/newline); `key enter` is raw
   act <id> <semantics-action>       tap, longPress, increase, scrollDown ...
@@ -55,7 +62,13 @@ Future<void> main(List<String> argv) async {
     stderr.writeln('no info file: pass --info FILE or set BB_AGENT_INFO');
     exit(2);
   }
-  final cfg = jsonDecode(File(info).readAsStringSync()) as Map<String, dynamic>;
+  final Map<String, dynamic> cfg;
+  try {
+    cfg = jsonDecode(File(info).readAsStringSync()) as Map<String, dynamic>;
+  } on Object catch (e) {
+    stderr.writeln('cannot read the info file $info: $e');
+    exit(2);
+  }
 
   bool flag(String f) => args.remove(f);
   String? opt(String f) {
@@ -67,6 +80,11 @@ Future<void> main(List<String> argv) async {
   }
 
   final cmd = args.removeAt(0);
+  if (cmd == 'journey') {
+    final code = await runJourneyCli(args, HttpBridgeClient(cfg));
+    await stdout.flush();
+    exit(code);
+  }
   if (cmd == 'attach') {
     await runAttach(info, cfg, args);
     return;
@@ -154,7 +172,7 @@ Future<void> main(List<String> argv) async {
       break;
     case 'lifecycle':
       body['state'] = args.single;
-    case 'ping' || 'errors' || 'stats':
+    case 'ping' || 'errors' || 'stats' || 'back':
       break;
     default:
       stderr.write('unknown command "$cmd"\n$_usage');

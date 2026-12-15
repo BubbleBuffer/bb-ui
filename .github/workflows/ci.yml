@@ -119,6 +119,8 @@ jobs:
           - {package: bb_tokens, dir: packages/bb_tokens}
           - {package: bb_ui, dir: packages/bb_ui}
           - {package: bb_ui_testing, dir: packages/bb_ui_testing}
+          # Only the journey runner tests (pure Dart) run for bb_agent here.
+          - {package: bb_agent, dir: packages/bb_agent, args: test/journey_run_test.dart}
           - {package: gallery, dir: apps/gallery}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -133,7 +135,7 @@ jobs:
       - name: Run non-golden tests
         if: matrix.package != 'bb_ui'
         working-directory: ${{ matrix.dir }}
-        run: flutter test --exclude-tags golden
+        run: flutter test --exclude-tags golden ${{ matrix.args }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ !cancelled() && matrix.package == 'gallery' }}
         with:
@@ -237,6 +239,74 @@ jobs:
         with:
           name: primitives-gallery-web
           path: apps/gallery/build/web
+
+  journeys-windows:
+    name: journeys against a running app (windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      # The runner image has no unzip, which the Flutter setup script needs.
+      - run: choco install unzip --no-progress -y
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - run: flutter pub get
+      - name: Build the example app
+        working-directory: packages/bb_agent/example
+        shell: pwsh
+        run: |
+          flutter build windows --debug
+          if ($LASTEXITCODE -ne 0) {
+            # A clean build directory can lack this folder at the install step.
+            New-Item -ItemType Directory -Force build\native_assets\windows | Out-Null
+            flutter build windows --debug
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Launch it minimized, by PID
+        shell: pwsh
+        run: |
+          $info = Join-Path $env:RUNNER_TEMP 'bb_agent.json'
+          $exe = 'packages\bb_agent\example\build\windows\x64\runner\Debug\bb_agent_example.exe'
+          $procId = & packages\bb_agent\tool\launch_windows.ps1 -Exe $exe -Info $info
+          "BB_APP_PID=$procId" >> $env:GITHUB_ENV
+          "BB_INFO=$info" >> $env:GITHUB_ENV
+          $deadline = (Get-Date).AddSeconds(60)
+          while (-not (Test-Path $info) -and (Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 500
+          }
+          if (-not (Test-Path $info)) { throw 'the app wrote no info file' }
+      - name: Run the journeys
+        working-directory: packages/bb_agent/example
+        shell: pwsh
+        run: >
+          dart run bb_agent:bb --info $env:BB_INFO journey journeys/smoke.yaml
+          --report build/journeys/report.json
+          --screenshots build/journeys/screenshots
+          --budgets journeys/budgets.json
+      - name: Show the UI tree of a failed run
+        if: failure()
+        working-directory: packages/bb_agent/example
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          dart run bb_agent:bb --info $env:BB_INFO tree
+          dart run bb_agent:bb --info $env:BB_INFO errors
+      - name: Stop the app by PID
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:BB_APP_PID) { Stop-Process -Id $env:BB_APP_PID -ErrorAction SilentlyContinue }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: journeys-windows
+          path: packages/bb_agent/example/build/journeys
+          if-no-files-found: ignore
 
   git-consumer:
     name: git dependency resolves

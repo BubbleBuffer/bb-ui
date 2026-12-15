@@ -230,7 +230,11 @@ void _initKeys() {
     final n = k.keyLabel.length == 1 ? k.keyLabel.toLowerCase() : k.debugName;
     if (n != null) _logicalByName.putIfAbsent(n.toLowerCase(), () => k);
     final d = k.debugName;
-    if (d != null) _logicalByName.putIfAbsent(d.toLowerCase(), () => k);
+    if (d != null) {
+      _logicalByName.putIfAbsent(d.toLowerCase(), () => k);
+      // `ArrowDown` as well as `Arrow Down`, as journey files spell it.
+      _logicalByName.putIfAbsent(d.toLowerCase().replaceAll(' ', ''), () => k);
+    }
   }
   for (final k in PhysicalKeyboardKey.knownPhysicalKeys) {
     final d = k.debugName;

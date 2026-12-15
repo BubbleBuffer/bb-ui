@@ -1,0 +1,12 @@
+{
+  "goals": {
+    "Add a sample and look at details": {
+      "total": 5,
+      "taps": 3,
+      "textEntries": 1,
+      "scrolls": 0,
+      "keys": 1,
+      "menus": 1
+    }
+  }
+}

@@ -65,6 +65,41 @@ class _ExampleAppState extends State<ExampleApp> {
               const SizedBox(height: 12),
               const PrimaryButton(label: 'Add sample', intent: AddIntent()),
               const SizedBox(height: 12),
+              // Plain controls with a Semantics identifier or tooltip, which
+              // the journeys in journeys/ address.
+              Row(
+                children: [
+                  _Link(
+                    label: 'Reset',
+                    tooltip: 'Reset samples',
+                    onTap: () => setState(() => count = 0),
+                  ),
+                  const SizedBox(width: 24),
+                  _Link(
+                    label: 'Open details',
+                    identifier: 'open-details',
+                    onTap: () => Navigator.of(context).push(
+                      PageRouteBuilder<void>(
+                        transitionDuration: Duration.zero,
+                        reverseTransitionDuration: Duration.zero,
+                        pageBuilder: (context, a, b) => ColoredBox(
+                          color: context.colors.desk,
+                          child: Center(
+                            child: Text(
+                              'Details page',
+                              style: ts(
+                                context.type.title,
+                                context.colors.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
               SizedBox(
                 width: 300,
                 child: PlainField(
@@ -117,6 +152,37 @@ class _ExampleAppState extends State<ExampleApp> {
               ),
             ],
           ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _Link extends StatelessWidget {
+  const _Link({
+    required this.label,
+    required this.onTap,
+    this.identifier,
+    this.tooltip,
+  });
+  final String label;
+  final VoidCallback onTap;
+  final String? identifier;
+  final String? tooltip;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    identifier: identifier,
+    tooltip: tooltip,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(
+          label,
+          style: ts(context.type.body, context.colors.textPrimary),
         ),
       ),
     ),

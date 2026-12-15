@@ -6,9 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'journey_report.dart';
-
-const _defaultScrollDy = -200.0;
-const _defaultMaxScrolls = 50;
+import 'journey_steps.dart';
 
 /// Executes a goal with single-action step maps. Selectors contain exactly one
 /// of `key` (a String ValueKey), `text`, `tooltip`, or `semanticsLabel`.
@@ -83,7 +81,7 @@ Future<void> _runStep(
   Object? step,
   JourneyCounts counts,
 ) async {
-  final map = _map(step, 'step');
+  final map = journeyMap(step, 'step');
   if (map.length != 1) {
     throw const FormatException('Each step needs one action.');
   }
@@ -107,7 +105,7 @@ Future<void> _runStep(
       }
       return;
     case 'type':
-      final config = _config(value, {'find', 'text'}, {'find', 'text'});
+      final config = journeyConfig(value, {'find', 'text'}, {'find', 'text'});
       final text = config['text'];
       if (text is! String) {
         throw const FormatException('type.text must be a string.');
@@ -118,17 +116,20 @@ Future<void> _runStep(
       await tester.pumpAndSettle();
       return;
     case 'scroll':
-      final config = _config(
+      final config = journeyConfig(
         value,
         {'find', 'in', 'dx', 'dy', 'maxScrolls'},
         {'find', 'in'},
       );
       final target = _find(config['find']);
       final container = _unique(_find(config['in']));
-      final dx = _number(config['dx'] ?? 0, 'scroll.dx');
-      final dy = _number(config['dy'] ?? _defaultScrollDy, 'scroll.dy');
-      final maximum = _integer(
-        config['maxScrolls'] ?? _defaultMaxScrolls,
+      final dx = journeyNumber(config['dx'] ?? 0, 'scroll.dx');
+      final dy = journeyNumber(
+        config['dy'] ?? journeyDefaultScrollDy,
+        'scroll.dy',
+      );
+      final maximum = journeyInteger(
+        config['maxScrolls'] ?? journeyDefaultMaxScrolls,
         'scroll.maxScrolls',
       );
       if (dx == 0 && dy == 0) {
@@ -168,7 +169,7 @@ Future<void> _runStep(
       await tester.pumpAndSettle();
       return;
     case 'expect':
-      final config = _config(value, {'find', 'present'}, {'find'});
+      final config = journeyConfig(value, {'find', 'present'}, {'find'});
       final present = config['present'] ?? true;
       if (present is! bool) {
         throw const FormatException('expect.present must be boolean.');
@@ -176,49 +177,20 @@ Future<void> _runStep(
       expect(_find(config['find']), present ? findsWidgets : findsNothing);
       return;
     case 'wait':
-      await tester.pump(Duration(milliseconds: _integer(value, 'wait')));
+      await tester.pump(Duration(milliseconds: journeyInteger(value, 'wait')));
       return;
     default:
       throw FormatException('Unknown journey action: $action.');
   }
 }
 
-Map<String, dynamic> _map(Object? value, String name) {
-  if (value is! Map || value.keys.any((key) => key is! String)) {
-    throw FormatException('$name must be an object.');
-  }
-  return Map<String, dynamic>.from(value);
-}
-
-Map<String, dynamic> _config(
-  Object? value,
-  Set<String> allowed,
-  Set<String> required,
-) {
-  final config = _map(value, 'action configuration');
-  if (!allowed.containsAll(config.keys) ||
-      !config.keys.toSet().containsAll(required)) {
-    throw FormatException(
-      'Expected required keys $required and only keys $allowed.',
-    );
-  }
-  return config;
-}
-
 Finder _find(Object? value) {
-  final selector = _map(value, 'selector');
-  if (selector.length != 1 || selector.values.single is! String) {
-    throw const FormatException(
-      'A selector needs exactly one string property.',
-    );
-  }
-  final text = selector.values.single as String;
-  return switch (selector.keys.single) {
-    'key' => find.byKey(ValueKey<String>(text)),
-    'text' => find.text(text),
-    'tooltip' => find.byTooltip(text),
-    'semanticsLabel' => find.bySemanticsLabel(text),
-    _ => throw FormatException('Unknown selector: ${selector.keys.single}.'),
+  final selector = parseJourneySelector(value);
+  return switch (selector.kind) {
+    'key' => find.byKey(ValueKey<String>(selector.text)),
+    'text' => find.text(selector.text),
+    'tooltip' => find.byTooltip(selector.text),
+    _ => find.bySemanticsLabel(selector.text),
   };
 }
 
@@ -229,20 +201,6 @@ Finder _unique(Finder target) {
     reason: 'Journey action needs exactly one target.',
   );
   return target;
-}
-
-double _number(Object? value, String name) {
-  if (value is! num || !value.isFinite) {
-    throw FormatException('$name must be finite.');
-  }
-  return value.toDouble();
-}
-
-int _integer(Object? value, String name) {
-  if (value is! int || value < 0) {
-    throw FormatException('$name must be a nonnegative integer.');
-  }
-  return value;
 }
 
 LogicalKeyboardKey _key(Object? value) {
@@ -294,12 +252,10 @@ Future<void> _screenshot(
   JourneyRecord record,
   int step,
 ) async {
-  final directory = report?.screenshotDirectory;
-  if (directory == null) {
+  final destination = report?.screenshotPath(record, step);
+  if (destination == null) {
     return;
   }
-  final slug = record.goal.replaceAll(RegExp('[^a-zA-Z0-9_-]+'), '_');
-  final run = report!.records.length;
   final result = await tester.runAsync(() async {
     try {
       final image = await captureImage(tester.binding.rootElement!);
@@ -308,7 +264,7 @@ Future<void> _screenshot(
         if (bytes == null) {
           throw StateError('Could not encode journey screenshot.');
         }
-        final file = File('$directory/$run-$slug-step-$step.png');
+        final file = File(destination);
         file.parent.createSync(recursive: true);
         file.writeAsBytesSync(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
