@@ -291,11 +291,11 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const EdgeStripButton(
+                  EdgeStripButton(
                     icon: Ico.pointer,
                     label: 'Captured',
                     signal: true,
-                    intent: UnavailableIntent(),
+                    intent: pressed,
                   ),
                   const Gap(Space.xs),
                   const KeyChord(['Ctrl', 'Alt', 'Z']),

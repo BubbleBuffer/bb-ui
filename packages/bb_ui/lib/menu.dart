@@ -313,8 +313,8 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
   bool shouldRelayout(_PopoverLayout old) => old.anchor != anchor;
 }
 
-/// Shows [builder] as a popover under the global rectangle [anchor]; completes with what it pops.
-/// Controls inside see the Actions visible at [context], and a `MenuItem`
+/// Shows [builder] as a popover under the global rectangle [anchor]; completes
+/// with what it pops. Controls inside see the Actions visible at [context], and a `MenuItem`
 /// whose intent is a `PickIntent(value)` pops the popover with `value`.
 Future<T?> showPopover<T>(
   BuildContext context,
