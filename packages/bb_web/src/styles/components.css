@@ -639,3 +639,8 @@
 .bb-dialog-btn[data-filled]:disabled {
   color: var(--bb-text-disabled);
 }
+
+/* The ring grows with its gap, as the Flutter painter's inflated rounded rect does. */
+.bb-resize:focus::after {
+  border-radius: calc(var(--bb-radius-md) + var(--bb-size-focus-gap));
+}

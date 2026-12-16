@@ -191,6 +191,11 @@ class _Recorder {
               );
             }
           }
+          final dump = tester.binding.renderViews.first.debugLayer
+              ?.toStringDeep();
+          for (final line in (dump ?? 'none').split('\n')) {
+            debugPrint('DIAGL $line');
+          }
         }
         if (i == 0) {
           for (var n = 0; n < steps.length; n++) {

@@ -30,6 +30,7 @@ export function ResizeHandle(props: ResizeHandleProps): JSX.Element {
   const [active, setActive] = createSignal(false);
   let root: HTMLDivElement | undefined;
   let pointer: number | undefined;
+  let last = 0;
   let fromX = 0;
   let fromY = 0;
   const horizontal = () => props.axis === 'horizontal';
@@ -81,11 +82,16 @@ export function ResizeHandle(props: ResizeHandleProps): JSX.Element {
         target.setPointerCapture(event.pointerId);
         target.focus({ preventScroll: true });
         setActive(true);
+        last = 0;
         props.onDragStart?.();
       }}
       onPointerMove={(event) => {
         if (event.pointerId !== pointer) return;
-        props.onDragUpdate?.(along(event));
+        const distance = along(event);
+        // A move that leaves the pointer where it was reports nothing, as the Flutter kit.
+        if (distance === last) return;
+        last = distance;
+        props.onDragUpdate?.(distance);
       }}
       onPointerUp={(event) => {
         if (event.pointerId !== pointer) return;

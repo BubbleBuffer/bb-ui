@@ -44,7 +44,7 @@
     },
     {
       "name": "detail",
-      "stage": [320, 200],
+      "stage": [320, 300],
       "disabled": ["Off"],
       "child": {
         "Box": {
