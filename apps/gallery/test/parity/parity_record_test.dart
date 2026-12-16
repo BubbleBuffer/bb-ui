@@ -123,6 +123,8 @@ const _keys = {
   'ArrowDown': LogicalKeyboardKey.arrowDown,
   'ArrowLeft': LogicalKeyboardKey.arrowLeft,
   'ArrowRight': LogicalKeyboardKey.arrowRight,
+  'Home': LogicalKeyboardKey.home,
+  'End': LogicalKeyboardKey.end,
 };
 const _modifiers = {
   'Shift': LogicalKeyboardKey.shiftLeft,

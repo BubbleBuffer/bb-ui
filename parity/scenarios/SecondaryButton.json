@@ -53,6 +53,22 @@
           }
         }
       }
+    },
+    {
+      "name": "keyHint",
+      "stage": [320, 200],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "SecondaryButton": { "key": "edit", "label": "Edit", "icon": "pencil", "keyHint": "Ctrl+E", "intent": "Edit" } },
+            { "SecondaryButton": { "key": "delete", "label": "Delete", "danger": true, "keyHint": "Ctrl+D", "intent": "Delete" } },
+            { "SecondaryButton": { "key": "off", "label": "Off", "keyHint": "Ctrl+K", "intent": "Off" } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "edit" }]
     }
   ]
 }

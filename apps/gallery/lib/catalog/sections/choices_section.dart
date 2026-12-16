@@ -152,6 +152,35 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         ),
       ),
       Example(
+        'Nothing selected',
+        Live<String?>(
+          initial: null,
+          builder: (context, value, put) => Segmented<String>(
+            value: value,
+            options: const [
+              SegmentOption(value: 'day', label: 'Day'),
+              SegmentOption(value: 'week', label: 'Week'),
+            ],
+            intent: put,
+          ),
+        ),
+      ),
+      Example(
+        'Selected segment answers again',
+        Live<String>(
+          initial: 'day',
+          builder: (context, value, put) => Segmented<String>(
+            value: value,
+            reselect: true,
+            options: const [
+              SegmentOption(value: 'day', label: 'Day'),
+              SegmentOption(value: 'week', label: 'Week'),
+            ],
+            intent: put,
+          ),
+        ),
+      ),
+      Example(
         'Disabled',
         Segmented<String>(
           value: 'day',
@@ -175,6 +204,19 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
           builder: (context, value, put) => SelectButton<String>(
             value: value,
             title: 'Notifications',
+            options: const ['Ask', 'Always', 'Never'],
+            labelOf: (option) => option,
+            intent: put,
+          ),
+        ),
+      ),
+      Example(
+        'Placeholder',
+        Live<String?>(
+          initial: null,
+          builder: (context, value, put) => SelectButton<String>(
+            value: value,
+            placeholder: 'Choose',
             options: const ['Ask', 'Always', 'Never'],
             labelOf: (option) => option,
             intent: put,

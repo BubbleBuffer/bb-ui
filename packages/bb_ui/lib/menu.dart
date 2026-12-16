@@ -81,8 +81,13 @@ class MenuItem extends StatelessWidget {
     this.firstLine = false,
     this.enabled = true,
     this.closesMenu = false,
+    this.detail,
   });
   final String label;
+
+  /// A second line under the label, quieter than it: a path, a model, a
+  /// status. One line, cut with an ellipsis.
+  final String? detail;
 
   /// [label] stands in for a missing page title (the page's first line):
   /// tertiary italics.
@@ -151,21 +156,43 @@ class MenuItem extends StatelessWidget {
           children: [
             if (lead != null) ...[lead, Gap(m.iconGap)],
             Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: firstLine
-                    ? ts(
-                        ty.item,
-                        on ? c.textTertiary : c.textDisabled,
-                        weight: Weight.regular,
-                      ).copyWith(fontStyle: FontStyle.italic)
-                    : ts(
-                        ty.item,
-                        color ?? c.textPrimary,
-                        weight: Weight.regular,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: detail == null ? 0 : Space.xs,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: firstLine
+                          ? ts(
+                              ty.item,
+                              on ? c.textTertiary : c.textDisabled,
+                              weight: Weight.regular,
+                            ).copyWith(fontStyle: FontStyle.italic)
+                          : ts(
+                              ty.item,
+                              color ?? c.textPrimary,
+                              weight: Weight.regular,
+                            ),
+                    ),
+                    if (detail != null)
+                      Text(
+                        detail!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: ts(
+                          ty.uiSmall,
+                          on ? c.textTertiary : c.textDisabled,
+                          weight: Weight.regular,
+                        ),
                       ),
+                  ],
+                ),
               ),
             ),
             ?trailing,

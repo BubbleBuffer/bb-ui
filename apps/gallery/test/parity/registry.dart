@@ -53,7 +53,12 @@ class ProbeAction extends Action<ProbeIntent> {
   final RunContext run;
 
   @override
-  bool isEnabled(ProbeIntent intent) => !run.disabled.contains(intent.value);
+  bool isEnabled(ProbeIntent intent) {
+    final value = intent.value;
+    final colon = value.indexOf(':');
+    return !run.disabled.contains(value) &&
+        !(colon > 0 && run.disabled.contains(value.substring(0, colon)));
+  }
 
   @override
   Object? invoke(ProbeIntent intent) {
@@ -272,6 +277,7 @@ final Map<String, NodeBuilder> registry = {
     size: _size(p, ControlSize.xl),
     icon: _ico(p, 'icon'),
     expand: _bool(p, 'expand'),
+    keyHint: _str(p, 'keyHint'),
   ),
   'SecondaryButton': (c, p, run) => SecondaryButton(
     key: _key(p),
@@ -281,6 +287,7 @@ final Map<String, NodeBuilder> registry = {
     icon: _ico(p, 'icon'),
     danger: _bool(p, 'danger'),
     expand: _bool(p, 'expand'),
+    keyHint: _str(p, 'keyHint'),
   ),
   'TextBtn': (c, p, run) => TextBtn(
     _str(p, 'label')!,
@@ -289,6 +296,7 @@ final Map<String, NodeBuilder> registry = {
     size: _size(p, ControlSize.sm),
     color: _color(c, p, 'color'),
     icon: _ico(p, 'icon'),
+    keyHint: _str(p, 'keyHint'),
   ),
   'IconBtn': (c, p, run) => IconBtn(
     _ico(p, 'icon')!,
@@ -327,6 +335,7 @@ final Map<String, NodeBuilder> registry = {
   'MenuItem': (c, p, run) => MenuItem(
     key: _key(p),
     label: _str(p, 'label')!,
+    detail: _str(p, 'detail'),
     intent: _intent(p),
     icon: _ico(p, 'icon'),
     leading: _child(c, p, 'leading', run),
@@ -339,6 +348,31 @@ final Map<String, NodeBuilder> registry = {
     closesMenu: _bool(p, 'closesMenu'),
   ),
   'MenuSeparator': (c, p, run) => const MenuSeparator(),
+  'TabStrip': (c, p, run) => TabStrip<String>(
+    value: _str(p, 'value')!,
+    intent: (v) => ProbeIntent('${_str(p, 'intent')!}:$v'),
+    semanticLabel: _str(p, 'semanticLabel'),
+    tabs: [
+      for (final t in (p['tabs'] as List<Object?>? ?? const []).cast<Json>())
+        TabOption<String>(
+          value: t['value']! as String,
+          label: _str(t, 'label')!,
+          icon: _ico(t, 'icon'),
+          count: (t['count'] as num?)?.toInt(),
+          key: t['key'] == null ? null : ValueKey<String>(t['key']! as String),
+        ),
+    ],
+  ),
+  'ResizeHandle': (c, p, run) => ResizeHandle(
+    axis: _enum(Axis.values, p, 'axis', Axis.horizontal),
+    onDragStart: _callback(run, p, 'onDragStart'),
+    onDragUpdate: _valueCallback<double>(run, p, 'onDragUpdate'),
+    onDragEnd: _valueCallback<bool>(run, p, 'onDragEnd'),
+    onNudge: _valueCallback<double>(run, p, 'onNudge'),
+    onEven: _callback(run, p, 'onEven'),
+    dragging: _bool(p, 'dragging'),
+    semanticLabel: _str(p, 'semanticLabel') ?? 'Resize panes',
+  ),
   'MenuList': (c, p, run) {
     // Dart takes the header as a string; a scenario may give a MenuHeader.
     final header = p['header'];

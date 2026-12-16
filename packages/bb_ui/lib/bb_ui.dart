@@ -33,6 +33,8 @@ export 'section_header.dart';
 export 'selection.dart';
 export 'session.dart';
 export 'settings_controls.dart';
+export 'tab_strip.dart';
+export 'resize_handle.dart';
 export 'sheet.dart';
 export 'slider.dart';
 export 'stack_card.dart';

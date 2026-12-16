@@ -15,6 +15,48 @@ Widget _block(BuildContext context, String text) => DecoratedBox(
   ),
 );
 
+class _SplitDemo extends StatefulWidget {
+  const _SplitDemo();
+
+  @override
+  State<_SplitDemo> createState() => _SplitDemoState();
+}
+
+class _SplitDemoState extends State<_SplitDemo> {
+  static const _min = 80.0, _even = 160.0;
+  double _first = _even, _start = _even;
+  bool _dragging = false;
+
+  void _set(double v) =>
+      setState(() => _first = v.clamp(_min, _even * 2 - _min));
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: Widths.dialog,
+    height: Sample.shortFrame,
+    child: Row(
+      children: [
+        SizedBox(width: _first, child: _block(context, 'Left')),
+        ResizeHandle(
+          axis: Axis.horizontal,
+          dragging: _dragging,
+          onDragStart: () => setState(() {
+            _start = _first;
+            _dragging = true;
+          }),
+          onDragUpdate: (d) => _set(_start + d),
+          onDragEnd: (_) => setState(() => _dragging = false),
+          onNudge: (d) => _set(_first + d),
+          onEven: () => _set(_even),
+        ),
+        Expanded(child: _block(context, 'Right')),
+      ],
+    ),
+  );
+}
+
+const _filesCount = 12, _tasksCount = 3;
+
 final layoutSection = CatalogSection('layout', 'Text and layout', [
   CatalogEntry(
     'Gap',
@@ -133,5 +175,34 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
         ),
       ),
     ]),
+  ),
+  CatalogEntry(
+    'TabStrip',
+    (context, _) => Examples([
+      Example(
+        'Tabs with counts',
+        Live<String>(
+          initial: 'files',
+          builder: (context, value, put) => SizedBox(
+            width: Widths.dialog,
+            child: TabStrip<String>(
+              value: value,
+              intent: put,
+              tabs: const [
+                TabOption(value: 'files', label: 'Files', count: _filesCount),
+                TabOption(value: 'notes', label: 'Notes'),
+                TabOption(value: 'tasks', label: 'Tasks', count: _tasksCount),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ]),
+    also: const ['TabOption'],
+  ),
+  CatalogEntry(
+    'ResizeHandle',
+    (context, _) =>
+        const Examples([Example('Between two panes', _SplitDemo())]),
   ),
 ]);

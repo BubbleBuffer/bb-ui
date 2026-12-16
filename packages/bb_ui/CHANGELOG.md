@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.19.0
+
+Additive: options on existing controls, two new controls and a pane helper.
+Nothing changes for code that does not use them, except the notes below. See
+[docs/migration-0.19.md](../../docs/migration-0.19.md).
+
+- `showModalPanel` and `ScreenScaffold` make room for the on-screen keyboard
+  (`viewInsets`): a panel shrinks above it, and a shrink-wrapped panel scrolls while it is up, so the focused field stays visible.
+- `SystemInsets`: pads a pane by the system bars and the keyboard, with no
+  minimum, and sets the bar icon brightness from the pane colour.
+- `PlainField`: `minLines`, `maxLines` (default 1) and `readOnly`. A
+  multi-line field takes the multiline keyboard and Enter inserts a newline.
+- `SettingsField`: `label`, `error`, `trailing` and `readOnly`.
+- `SettingsHeading.action`; `KeyValueRow.copyable` and `.trailing`;
+  `Toggle.label` and `.pending`.
+- `SelectButton.value` may be null, with a `placeholder`; `Segmented.value` may
+  be null, and `Segmented.reselect` lets the selected segment answer again.
+- `MenuItem.detail`: a second, quieter line.
+- `ProgressBar.height`, `.trackColor` and `.borderRadius`; `EmptyState.icon` is
+  optional; `NoticeBanner.compact`; `StatusKind.positive`.
+- `keyHint` on `PrimaryButton`, `SecondaryButton`, `OutlineButton` and
+  `TextBtn`: a key cap after the label.
+- New `TabStrip` (underline tabs with an optional count; arrow keys move
+  between tabs) and `ResizeHandle` (drag, double-click to even out, arrow
+  keys, focus ring).
+- `StatusKind` has a new value: an exhaustive `switch` over it needs a
+  `positive` case.
+
 ## 0.18.0
 
 One breaking change (`OutlineButton.icon`); several controls look different

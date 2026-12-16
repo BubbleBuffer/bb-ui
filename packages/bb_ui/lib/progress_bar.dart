@@ -16,8 +16,15 @@ const _percentScale = 100;
 /// The bar reports `value` through semantics as a percentage, and
 /// [semanticLabel] names what is in progress ("Uploading").
 class ProgressBar extends StatefulWidget {
-  const ProgressBar({super.key, this.value, this.semanticLabel, this.color})
-    : assert(value == null || (value >= 0 && value <= 1));
+  const ProgressBar({
+    super.key,
+    this.value,
+    this.semanticLabel,
+    this.color,
+    this.trackColor,
+    this.height = Space.xs,
+    this.borderRadius = Radii.pill,
+  }) : assert(value == null || (value >= 0 && value <= 1));
 
   /// The fraction done, from 0 to 1; null when the amount is unknown.
   final double? value;
@@ -27,6 +34,15 @@ class ProgressBar extends StatefulWidget {
 
   /// The fill colour; the accent colour when null.
   final Color? color;
+
+  /// The track behind the fill; `bgPressed` when null.
+  final Color? trackColor;
+
+  /// The bar's thickness.
+  final double height;
+
+  /// The corners of the track and the fill.
+  final BorderRadius borderRadius;
 
   @override
   State<ProgressBar> createState() => _ProgressBarState();
@@ -55,18 +71,18 @@ class _ProgressBarState extends State<ProgressBar>
       value: value == null ? null : '${(value * _percentScale).round()}%',
       child: ExcludeSemantics(
         child: ClipRRect(
-          borderRadius: Radii.pill,
+          borderRadius: widget.borderRadius,
           child: SizedBox(
-            height: Space.xs,
+            height: widget.height,
             child: ColoredBox(
-              color: c.bgPressed,
+              color: widget.trackColor ?? c.bgPressed,
               child: AnimatedBuilder(
                 animation: _ctl,
                 builder: (context, _) {
                   final bar = DecoratedBox(
                     decoration: BoxDecoration(
                       color: fill,
-                      borderRadius: Radii.pill,
+                      borderRadius: widget.borderRadius,
                     ),
                   );
                   if (value != null) {

@@ -11,6 +11,10 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
     (context, _) => Examples([
       Example('Default', PrimaryButton(label: 'Save', intent: pressed)),
       Example(
+        'With key hint',
+        PrimaryButton(label: 'Save', keyHint: 'Ctrl+S', intent: pressed),
+      ),
+      Example(
         'With icon',
         PrimaryButton(label: 'Add', icon: Ico.plus, intent: pressed),
       ),
@@ -48,6 +52,10 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         'Danger',
         SecondaryButton(label: 'Delete', danger: true, intent: pressed),
       ),
+      Example(
+        'With key hint',
+        SecondaryButton(label: 'Cancel', keyHint: 'Esc', intent: pressed),
+      ),
       const Example(
         'Disabled',
         SecondaryButton(label: 'Cancel', intent: _unavailable),
@@ -71,6 +79,10 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         'Danger',
         OutlineButton(label: 'Remove', danger: true, intent: pressed),
       ),
+      Example(
+        'With key hint',
+        OutlineButton(label: 'Manage', keyHint: 'Ctrl+M', intent: pressed),
+      ),
       const Example(
         'Disabled',
         OutlineButton(label: 'Manage', intent: _unavailable),
@@ -82,6 +94,10 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
     (context, _) => Examples([
       Example('Default', TextBtn('Share', intent: pressed)),
       Example('With icon', TextBtn('Link', icon: Ico.link, intent: pressed)),
+      Example(
+        'With key hint',
+        TextBtn('Share', keyHint: 'Ctrl+S', intent: pressed),
+      ),
       Example(
         'Colour',
         TextBtn(

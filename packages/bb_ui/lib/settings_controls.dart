@@ -233,17 +233,24 @@ class Toggle extends StatelessWidget {
 }
 
 /// A value with a chevron that opens a menu of [options] (a popover, or a
-/// sheet on a compact screen).
+/// sheet on a compact screen). Without a [value] it shows [placeholder] in the
+/// quiet colour, and no option is marked.
 class SelectButton<T> extends StatelessWidget {
   const SelectButton({
     super.key,
-    required this.value,
+    this.value,
     required this.options,
     required this.labelOf,
     required this.intent,
     this.title,
+    this.placeholder = '',
   });
-  final T value;
+
+  /// The chosen option; null while nothing is chosen.
+  final T? value;
+
+  /// What shows while [value] is null.
+  final String placeholder;
   final List<T> options;
   final String Function(T) labelOf;
 
@@ -306,14 +313,20 @@ class SelectButton<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final change = valueHandler<T>(context, intent, value);
+    final current = value;
+    // Which option the Intent is asked about while nothing is chosen.
+    final probe = current ?? (options.isEmpty ? null : options.first);
+    final change = probe == null
+        ? null
+        : valueHandler<T>(context, intent, probe);
+    final text = current == null ? placeholder : labelOf(current);
     return ControlMark(
-      intent: intent(value),
+      intent: probe == null ? null : intent(probe),
       control: runtimeType,
       controlKey: key,
       isValue: true,
       enabled: change != null,
-      label: labelOf(value),
+      label: text,
       child: Semantics(
         button: true,
         enabled: change != null,
@@ -330,12 +343,16 @@ class SelectButton<T> extends StatelessWidget {
                 children: [
                   Flexible(
                     child: Text(
-                      labelOf(value),
+                      text,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: ts(
                         context.type.ui,
-                        change == null ? c.textDisabled : c.textSecondary,
+                        change == null
+                            ? c.textDisabled
+                            : current == null
+                            ? c.textTertiary
+                            : c.textSecondary,
                         weight: Weight.regular,
                       ),
                     ),
@@ -393,14 +410,16 @@ class SegmentOption<T> {
 class Segmented<T> extends StatelessWidget {
   const Segmented({
     super.key,
-    required this.value,
+    this.value,
     required this.options,
     required this.intent,
     this.expand = false,
+    this.reselect = false,
   });
 
-  /// Currently selected value.
-  final T value;
+  /// Currently selected value; null when nothing is selected (a value that is
+  /// not known yet). Every segment then answers a tap.
+  final T? value;
 
   /// Ordered options rendered left to right.
   final List<SegmentOption<T>> options;
@@ -411,6 +430,10 @@ class Segmented<T> extends StatelessWidget {
 
   /// When true, segments share the available width equally.
   final bool expand;
+
+  /// When true the selected segment answers a tap too (it sends its own
+  /// Intent again), for a choice that opens something each time.
+  final bool reselect;
 
   KeyEventResult _handleKey(ValueChanged<T>? change, KeyEvent event) {
     if (change == null || options.length < 2) {
@@ -425,8 +448,11 @@ class Segmented<T> extends StatelessWidget {
       return KeyEventResult.ignored;
     }
     final index = options.indexWhere((o) => o.value == value);
-    if (index < 0) return KeyEventResult.ignored;
-    final next = key == LogicalKeyboardKey.arrowRight
+    final right = key == LogicalKeyboardKey.arrowRight;
+    // With nothing selected the arrows start at an end.
+    final next = index < 0
+        ? (right ? 0 : options.length - 1)
+        : right
         ? (index + 1) % options.length
         : (index - 1 + options.length) % options.length;
     change(options[next].value);
@@ -436,7 +462,9 @@ class Segmented<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final change = valueHandler<T>(context, intent, value);
+    final change = options.isEmpty
+        ? null
+        : valueHandler<T>(context, intent, value ?? options.first.value);
     final enabled = change != null;
     final iconSize = context.touch ? IconSize.md : IconSize.sm;
     final padY = context.touch ? Space.sm : Space.xs;
@@ -470,10 +498,14 @@ class Segmented<T> extends StatelessWidget {
         enabled: enabled,
         label: label,
         excludeSemantics: true,
-        onTap: enabled && !selected ? () => change(option.value) : null,
+        onTap: enabled && (reselect || !selected)
+            ? () => change(option.value)
+            : null,
         child: Hover(
           key: option.key,
-          onTap: enabled && !selected ? () => change(option.value) : null,
+          onTap: enabled && (reselect || !selected)
+              ? () => change(option.value)
+              : null,
           borderRadius: context.shape.ctl,
           lift: 0,
           background: selected ? c.bgPrimary : null,
@@ -512,7 +544,7 @@ class Segmented<T> extends StatelessWidget {
         control: runtimeType,
         controlKey: option.key,
         isValue: true,
-        enabled: enabled && !selected,
+        enabled: enabled && (reselect || !selected),
         label: option.label,
         tooltip: tip,
         semanticLabel: option.semanticLabel,
@@ -680,6 +712,7 @@ class OutlineButton extends StatelessWidget {
     required this.intent,
     this.danger = false,
     this.icon,
+    this.keyHint,
   });
   final String label;
   final Intent intent;
@@ -687,6 +720,9 @@ class OutlineButton extends StatelessWidget {
 
   /// A leading icon, drawn in the label's colour.
   final Ico? icon;
+
+  /// The shortcut that does the same, shown after the label as a key cap.
+  final String? keyHint;
 
   @override
   Widget build(BuildContext context) {
@@ -724,6 +760,10 @@ class OutlineButton extends StatelessWidget {
                 const Gap(Space.xs),
               ],
               Text(label, style: ts(context.type.ui, color)),
+              if (keyHint != null) ...[
+                const Gap(Space.xs),
+                Keycap(keyHint!, color: color),
+              ],
             ],
           ),
         ),

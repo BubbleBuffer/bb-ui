@@ -54,7 +54,17 @@ function compareFrame(ctx, ref, got, report) {
 
   // A missing `enabled` means true and a missing `focused` means false (Flutter leaves them out on non-controls).
   // Flutter joins merged child texts with a newline, Chromium with a space.
-  const norm = (e) => ({ ...e, label: e.label?.replaceAll('\n', ' '), enabled: e.enabled ?? true, focused: e.focused ?? false });
+  // Flutter records a tab as a selected button in a mutually exclusive group; the web markup keeps role="tab".
+  // Flutter records a label-only Semantics container (TabStrip's tablist, ResizeHandle) as text; the web markup keeps role="tablist"/"separator".
+  const normaliseRole = (role) => (role === 'tab' ? 'button' : role === 'tablist' || role === 'separator' ? 'text' : role);
+  const norm = (e) => ({
+    ...e,
+    _role: e.role,
+    role: normaliseRole(e.role),
+    label: e.label?.replaceAll('\n', ' '),
+    enabled: e.enabled ?? true,
+    focused: e.focused ?? false,
+  });
   // The web route is a labelled role="dialog"; Flutter records no node for a route, so it is left out here, not removed from the markup.
   let gotRaw = got.semantics.filter((e) => e.role !== 'dialog');
   // Flutter merges the neighbouring texts of a panel into one node labelled with them, newline apart, and boxes it as the whole panel.
@@ -94,7 +104,11 @@ function compareFrame(ctx, ref, got, report) {
       pairs[i] = near[1];
     }
     const g = gotSem[pairs[i]];
-    for (const key of ['role', 'id', 'label', 'value', 'obscured', 'selected', 'enabled', 'focused']) exact(`${at} ${key}`, r[key], g[key]);
+    for (const key of ['role', 'id', 'label', 'value', 'obscured', 'selected', 'enabled', 'focused']) {
+      // Flutter's TabStrip excludes the semantics of the focusable child, so its tab nodes do not report focus; the web tab does.
+      if (key === 'focused' && g._role === 'tab') continue;
+      exact(`${at} ${key}`, r[key], g[key]);
+    }
     // Flutter boxes a panel's merged text as the whole panel; a web text inside that box is the same text.
     const holds = r.role === 'text' && r.rect[0] <= g.rect[0] + 1 && r.rect[1] <= g.rect[1] + 1 && r.rect[0] + r.rect[2] >= g.rect[0] + g.rect[2] - 1 && r.rect[1] + r.rect[3] >= g.rect[1] + g.rect[3] - 1;
     if (!holds && !sameRect(r.rect, g.rect)) add(`${at} rect`, r.rect, g.rect);
@@ -142,8 +156,10 @@ function compareFrame(ctx, ref, got, report) {
       if (r[key] !== undefined || g[key] !== undefined) exact(`${at} ${key}`, r[key], g[key]);
     }
     if (r.radius || g.radius) {
-      const rr = r.radius ?? [0, 0, 0, 0];
-      const gr = g.radius ?? [0, 0, 0, 0];
+      // Flutter records a pill's Radii.pill as 999; CSS clamps a corner radius to half the box.
+      const clamp = (radius, rect) => radius.map((v) => Math.min(v, rect[2] / 2, rect[3] / 2));
+      const rr = clamp(r.radius ?? [0, 0, 0, 0], r.rect);
+      const gr = clamp(g.radius ?? [0, 0, 0, 0], g.rect);
       if (!rr.every((v, i) => Math.abs(v - gr[i]) <= tol.radius)) add(`${at} radius`, rr, gr);
     }
     for (const key of ['border', 'borders']) {

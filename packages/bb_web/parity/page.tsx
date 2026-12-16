@@ -49,7 +49,11 @@ function mount(spec: Json, theme: string): void {
   };
   const actions: ActionMap = {
     ProbeIntent: {
-      enabled: (intent) => !disabled.has(String(intent.props?.[0])),
+      enabled: (intent) => {
+        const name = String(intent.props?.[0]);
+        const colon = name.indexOf(':');
+        return !disabled.has(name) && !(colon > 0 && disabled.has(name.slice(0, colon)));
+      },
       run: (intent) => {
         const name = String(intent.props?.[0]);
         run.log(name);

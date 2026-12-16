@@ -60,6 +60,21 @@
           }
         }
       }
+    },
+    {
+      "name": "keyHint",
+      "stage": [320, 180],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "PrimaryButton": { "key": "save", "label": "Save", "icon": "check", "keyHint": "Ctrl+S", "intent": "Save" } },
+            { "PrimaryButton": { "key": "off", "label": "Off", "keyHint": "Ctrl+K", "intent": "Off" } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "save" }]
     }
   ]
 }

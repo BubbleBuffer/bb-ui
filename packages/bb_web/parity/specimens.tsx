@@ -3,7 +3,8 @@
 import type { JSX } from '@solidjs/web';
 import {
   AppTooltip, ConfirmBox, DialogButton, FieldFrame, IconBtn, InputBox, MenuHeader, MenuItem, MenuList, MenuSeparator,
-  MenuSurface, ObscuredField, PlainField, PrimaryButton, SearchField, SecondaryButton, SystemInsets, TextBtn,
+  MenuSurface, ObscuredField, PlainField, PrimaryButton, ResizeHandle, SearchField, SecondaryButton, SystemInsets,
+  TabStrip, TextBtn,
   pickIntent, showConfirm, showModalPanel, showPopover, valueIntent,
   type Intent,
 } from '../src/index.ts';
@@ -26,16 +27,25 @@ function intentOf(spec: string): Intent {
   return spec.startsWith('pick:') ? pickIntent(spec.slice(5)) : valueIntent('ProbeIntent', spec);
 }
 
+/** A callback argument as Dart prints it: doubles keep their `.0`, so `16` logs as `16.0`. */
+function callbackValue(value: unknown): string {
+  return typeof value === 'number' && Number.isInteger(value) ? `${value}.0` : String(value);
+}
+
 /** The scenario's props as bb-web props: `key` is `id`, `text` is `value`, `true` callbacks log, nodes are built. */
 function convert(name: string, raw: Json, run: RunContext): Json {
   const out: Json = {};
   for (const [k, v] of Object.entries(raw)) {
     if (k === 'key') out.id = v;
     else if (k === 'text' && /Field$/.test(name)) out.value = v;
+    else if (k === 'intent' && name === 'TabStrip') {
+      const base = String(v);
+      out.intent = (value: string) => valueIntent('ProbeIntent', `${base}:${value}`);
+    }
     else if (k === 'intent') out.intent = intentOf(v);
     else if (k === 'header' && component(v)) out.header = Object.values(v)[0]!.text;
     else if (k.startsWith('on') && v === true) {
-      out[k] = (...args: unknown[]) => run.log(args.length > 0 ? `${k} ${args[0]}` : k);
+      out[k] = (...args: unknown[]) => run.log(args.length > 0 ? `${k} ${callbackValue(args[0])}` : k);
     } else if (component(v)) out[k] = build(v, run);
     else if (Array.isArray(v) && v.every(component)) out[k] = v.map((n) => build(n, run));
     else out[k] = v;
@@ -63,6 +73,8 @@ const registry: Record<string, (p: Json) => JSX.Element> = {
   MenuItem: (p) => <MenuItem {...(p as any)} />,
   MenuSeparator: () => <MenuSeparator />,
   MenuList: (p) => <MenuList {...(p as any)}>{p.children}</MenuList>,
+  TabStrip: (p) => <TabStrip<string> {...(p as any)} />,
+  ResizeHandle: (p) => <ResizeHandle {...(p as any)} />,
   AppTooltip: (p) => <AppTooltip {...(p as any)} />,
   ConfirmBox: (p) => <ConfirmBox {...(p as any)} onDone={p.onDone ?? (() => {})} />,
   FieldFrame: (p) => <FieldFrame {...(p as any)} />,
