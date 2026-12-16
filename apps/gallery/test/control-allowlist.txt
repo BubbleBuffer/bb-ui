@@ -6,7 +6,10 @@
 # controls that carry it show the inert state.
 [editor] duplicate-action UnavailableIntent
 [editor] toggle-shadow UnavailableIntent
-[session] duplicate-action UnavailableIntent
+[session] duplicate-action NoopIntent
+
+# The session strip: controls that are enabled but do nothing in the specimen
+# share one Intent that the page answers with an Action that does nothing.
 
 # The tool rail is shown three times: vertical, horizontal and in the editor
 # layout.
