@@ -90,15 +90,18 @@ void main() {
   ) async {
     await _pump(
       tester,
-      const Row(
-        children: [
-          StacksCheckbox(checked: false),
-          PanelRow(child: SizedBox(width: 80, height: 20)),
-          SwatchButton(color: Color(0xFFCC3333)),
-          MarkedRow(label: 'Draft', colour: Color(0xFFCC3333)),
-          ReferenceChip(label: 'Note', colour: Color(0xFFCC3333)),
-          DeviceRow(icon: Ico.page, title: 'Laptop'),
-        ],
+      const SizedBox(
+        width: 400,
+        child: Column(
+          children: [
+            StacksCheckbox(checked: false),
+            PanelRow(child: SizedBox(width: 80, height: 20)),
+            SwatchButton(color: Color(0xFFCC3333)),
+            MarkedRow(label: 'Draft', colour: Color(0xFFCC3333)),
+            ReferenceChip(label: 'Note', colour: Color(0xFFCC3333)),
+            DeviceRow(icon: Ico.page, title: 'Laptop'),
+          ],
+        ),
       ),
       on: false,
     );
