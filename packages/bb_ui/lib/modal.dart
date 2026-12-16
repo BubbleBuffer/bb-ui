@@ -82,9 +82,9 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     final w = (size.width - 2 * Space.xxxl).clamp(Widths.panel, width);
     final room = math.max(0.0, size.height - keyboard - 2 * Space.xxxl);
     final h = room.clamp(math.min(Heights.dialogMin, room), height).toDouble();
-    // A panel that is as tall as its content scrolls when the keyboard leaves
+    // A panel that is as tall as its content scrolls while a keyboard leaves
     // it less room; a fixed panel holds a body that scrolls itself.
-    final content = shrink
+    final content = shrink && keyboard > 0
         ? SingleChildScrollView(child: builder(context))
         : builder(context);
     final panel = Padding(
