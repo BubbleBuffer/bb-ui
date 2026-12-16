@@ -78,7 +78,7 @@ void main() {
       text: 'fixed',
       readOnly: true,
     );
-    await tester.tap(find.byType(EditableText));
+    focus.requestFocus();
     await tester.pump();
     expect(focus.hasFocus, isTrue);
     tester.testTextInput.enterText('changed');

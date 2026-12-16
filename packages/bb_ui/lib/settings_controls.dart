@@ -163,6 +163,32 @@ class Toggle extends StatelessWidget {
     final change = pending ? null : answered;
     final off = c.palette.switchOff;
     final label = this.label;
+    final switchBox = AnimatedContainer(
+      duration: Motion.of(context).fast,
+      width: Sizes.switchWidth,
+      height: Sizes.switchHeight,
+      padding: const EdgeInsets.all(Space.hair),
+      decoration: BoxDecoration(
+        color: value ? c.accent : off,
+        borderRadius: BorderRadius.circular(Radii.lg),
+      ),
+      child: AnimatedAlign(
+        duration: Motion.of(context).fast,
+        curve: Motion.easing,
+        alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+        child: Container(
+          width: Sizes.switchThumb,
+          height: Sizes.switchThumb,
+          decoration: BoxDecoration(
+            color: c.palette.knob,
+            shape: BoxShape.circle,
+          ),
+          child: pending
+              ? Spinner(size: IconSize.xs, color: c.iconTertiary)
+              : null,
+        ),
+      ),
+    );
     return ControlMark(
       intent: intent(!value),
       control: runtimeType,
@@ -181,50 +207,23 @@ class Toggle extends StatelessWidget {
             onTap: change == null ? null : () => change(!value),
             child: Opacity(
               opacity: answered == null ? Alpha.muted : 1,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedContainer(
-                    duration: Motion.of(context).fast,
-                    width: Sizes.switchWidth,
-                    height: Sizes.switchHeight,
-                    padding: const EdgeInsets.all(Space.hair),
-                    decoration: BoxDecoration(
-                      color: value ? c.accent : off,
-                      borderRadius: BorderRadius.circular(Radii.lg),
-                    ),
-                    child: AnimatedAlign(
-                      duration: Motion.of(context).fast,
-                      curve: Motion.easing,
-                      alignment: value
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: Container(
-                        width: Sizes.switchThumb,
-                        height: Sizes.switchThumb,
-                        decoration: BoxDecoration(
-                          color: c.palette.knob,
-                          shape: BoxShape.circle,
+              child: label == null
+                  ? switchBox
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        switchBox,
+                        const Gap(Space.sm),
+                        Text(
+                          label,
+                          style: ts(
+                            context.type.uiSmall,
+                            c.textSecondary,
+                            weight: Weight.strong,
+                          ),
                         ),
-                        child: pending
-                            ? Spinner(size: IconSize.xs, color: c.iconTertiary)
-                            : null,
-                      ),
+                      ],
                     ),
-                  ),
-                  if (label != null) ...[
-                    const Gap(Space.sm),
-                    Text(
-                      label,
-                      style: ts(
-                        context.type.uiSmall,
-                        c.textSecondary,
-                        weight: Weight.strong,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
             ),
           ),
         ),

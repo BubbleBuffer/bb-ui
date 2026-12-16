@@ -57,10 +57,10 @@ void main() {
     );
     await pump(pending: false);
     expect(find.text('On'), findsOneWidget);
-    await tester.tap(find.byType(Toggle));
+    await tester.tap(find.text('On'));
     expect(changes, 1);
     await pump(pending: true);
-    await tester.tap(find.byType(Toggle));
+    await tester.tap(find.text('On'));
     expect(changes, 1);
     expect(find.byType(Spinner), findsOneWidget);
   });
