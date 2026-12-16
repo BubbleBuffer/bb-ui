@@ -41,33 +41,31 @@ Future<void> _variant(
       maxLines: 3,
     ),
   );
-      AppTheme(
-    AppTheme(
-      colors: AppColors.light,
-      density: Density.pointer,
-      child: ScrollConfiguration(
-        behavior: const AppScrollBehavior(),
-        child: WidgetsApp(
-          color: const Color(0xFFFFFFFF),
-          pageRouteBuilder: <T>(s, b) =>
-              PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
-          home: Builder(
-            builder: (context) => RepaintBoundary(
-              key: outer ? null : key,
-              child: ColoredBox(
-                color: const Color(0xFFFFFFFF),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: overflow
-                        ? OverflowBox(
-                            alignment: Alignment.topLeft,
-                            maxHeight: double.infinity,
-                            child: Builder(builder: (c) => field),
-                          )
-                        : field,
-                  ),
+  final root = AppTheme(
+    colors: AppColors.light,
+    density: Density.pointer,
+    child: ScrollConfiguration(
+      behavior: const AppScrollBehavior(),
+      child: WidgetsApp(
+        color: const Color(0xFFFFFFFF),
+        pageRouteBuilder: <T>(s, b) =>
+            PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
+        home: Builder(
+          builder: (context) => RepaintBoundary(
+            key: outer ? null : key,
+            child: ColoredBox(
+              color: const Color(0xFFFFFFFF),
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: overflow
+                      ? OverflowBox(
+                          alignment: Alignment.topLeft,
+                          maxHeight: double.infinity,
+                          child: Builder(builder: (c) => field),
+                        )
+                      : field,
                 ),
               ),
             ),
@@ -75,7 +73,7 @@ Future<void> _variant(
         ),
       ),
     ),
-    ;
+  );
   await t.pumpWidget(outer ? RepaintBoundary(key: key, child: root) : root);
   await t.pump();
   await t.pump(const Duration(milliseconds: 100));
@@ -107,7 +105,14 @@ void main() {
   testWidgets('diag outer', (t) => _variant(t, 'outer', outer: true));
   testWidgets(
     'diag outer all',
-    (t) => _variant(t, 'outerall', outer: true, sem: true, linux: true, mouse: true),
+    (t) => _variant(
+      t,
+      'outerall',
+      outer: true,
+      sem: true,
+      linux: true,
+      mouse: true,
+    ),
   );
   testWidgets('diag sem', (t) => _variant(t, 'sem', sem: true));
   testWidgets('diag linux', (t) => _variant(t, 'linux', linux: true));
