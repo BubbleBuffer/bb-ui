@@ -105,8 +105,6 @@ function compareFrame(ctx, ref, got, report) {
     }
     const g = gotSem[pairs[i]];
     for (const key of ['role', 'id', 'label', 'value', 'obscured', 'selected', 'enabled', 'focused']) {
-      // Flutter's TabStrip excludes the semantics of the focusable child, so its tab nodes do not report focus; the web tab does.
-      if (key === 'focused' && g._role === 'tab') continue;
       exact(`${at} ${key}`, r[key], g[key]);
     }
     // Flutter boxes a panel's merged text as the whole panel; a web text inside that box is the same text.

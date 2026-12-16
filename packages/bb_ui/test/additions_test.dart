@@ -177,6 +177,14 @@ void main() {
     expect(find.text('2'), findsOneWidget);
     await t.sendKeyEvent(LogicalKeyboardKey.tab);
     await t.pump();
+    // A screen reader hears which tab has the keyboard focus.
+    final semantics = t.ensureSemantics();
+    await t.pump();
+    expect(
+      t.getSemantics(find.bySemanticsLabel('One, 2')),
+      isSemantics(isFocused: true),
+    );
+    semantics.dispose();
     await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await t.pump();
     expect(got.last, 'c');

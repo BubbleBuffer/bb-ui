@@ -198,90 +198,96 @@ class _Tab<T> extends StatelessWidget {
       enabled: enabled && !selected,
       label: option.label,
       icon: option.icon,
-      child: Semantics(
-        button: true,
-        selected: selected,
-        inMutuallyExclusiveGroup: true,
-        enabled: enabled,
-        label: label,
-        excludeSemantics: true,
-        onTap: selected ? null : onTap,
-        // Only the selected tab is a tab stop.
-        child: ExcludeFocus(
-          excluding: !selected,
-          child: Hover(
-            key: option.key,
-            focusNode: node,
-            // A tap on the selected tab does nothing; the tab stays interactive.
-            onTap: selected ? (enabled ? _keep : null) : onTap,
-            lift: 0,
-            borderRadius: context.shape.ctl,
-            padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-            child: IntrinsicWidth(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: context.metrics.listRow.height - Stroke.bold,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (option.icon != null) ...[
-                          Icon20(
-                            option.icon!,
-                            size: IconSize.xs,
-                            color: enabled ? c.iconSecondary : c.textDisabled,
-                          ),
-                          const Gap(Space.xs),
-                        ],
-                        Text(
-                          option.label,
-                          maxLines: 1,
-                          style: ts(ty.ui, ink, weight: Weight.strong),
-                        ),
-                        if (count != null) ...[
-                          const Gap(Space.xs),
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: c.bgPressed,
-                              borderRadius: Radii.pill,
+      child: ListenableBuilder(
+        listenable: node,
+        builder: (_, _) => Semantics(
+          button: true,
+          focusable: enabled && selected,
+          focused: node.hasFocus,
+          onFocus: node.requestFocus,
+          selected: selected,
+          inMutuallyExclusiveGroup: true,
+          enabled: enabled,
+          label: label,
+          excludeSemantics: true,
+          onTap: selected ? null : onTap,
+          // Only the selected tab is a tab stop.
+          child: ExcludeFocus(
+            excluding: !selected,
+            child: Hover(
+              key: option.key,
+              focusNode: node,
+              // A tap on the selected tab does nothing; the tab stays interactive.
+              onTap: selected ? (enabled ? _keep : null) : onTap,
+              lift: 0,
+              borderRadius: context.shape.ctl,
+              padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+              child: IntrinsicWidth(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: context.metrics.listRow.height - Stroke.bold,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (option.icon != null) ...[
+                            Icon20(
+                              option.icon!,
+                              size: IconSize.xs,
+                              color: enabled ? c.iconSecondary : c.textDisabled,
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: Space.xs,
+                            const Gap(Space.xs),
+                          ],
+                          Text(
+                            option.label,
+                            maxLines: 1,
+                            style: ts(ty.ui, ink, weight: Weight.strong),
+                          ),
+                          if (count != null) ...[
+                            const Gap(Space.xs),
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: c.bgPressed,
+                                borderRadius: Radii.pill,
                               ),
-                              child: Text(
-                                '$count',
-                                style:
-                                    ts(
-                                      ty.caption,
-                                      ink,
-                                      weight: Weight.strong,
-                                    ).copyWith(
-                                      fontFeatures: const [
-                                        FontFeature.tabularFigures(),
-                                      ],
-                                    ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: Space.xs,
+                                ),
+                                child: Text(
+                                  '$count',
+                                  style:
+                                      ts(
+                                        ty.caption,
+                                        ink,
+                                        weight: Weight.strong,
+                                      ).copyWith(
+                                        fontFeatures: const [
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                      ),
+                                ),
                               ),
                             ),
-                          ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: Stroke.bold,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: selected ? ink : kTransparent,
-                        borderRadius: BorderRadius.circular(Radii.sm),
                       ),
                     ),
-                  ),
-                ],
+                    SizedBox(
+                      height: Stroke.bold,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: selected ? ink : kTransparent,
+                          borderRadius: BorderRadius.circular(Radii.sm),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

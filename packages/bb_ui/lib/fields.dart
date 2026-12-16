@@ -128,8 +128,6 @@ class _PlainFieldState extends State<PlainField> {
         ListenableBuilder(
           listenable: widget.focusNode,
           builder: (context, _) => EditableText(
-            scrollBehavior: ScrollConfiguration.of(context)
-                .copyWith(scrollbars: false),
             controller: widget.controller,
             focusNode: widget.focusNode,
             style: widget.style,
