@@ -12,6 +12,7 @@ Nothing changes for code that does not use them, except the notes below. See
   minimum, and sets the bar icon brightness from the pane colour.
 - `PlainField`: `minLines`, `maxLines` (default 1) and `readOnly`. A
   multi-line field takes the multiline keyboard and Enter inserts a newline.
+  It scrolls beyond `maxLines` but shows no scrollbar yet.
 - `SettingsField`: `label`, `error`, `trailing` and `readOnly`.
 - `SettingsHeading.action`; `KeyValueRow.copyable` and `.trailing`;
   `Toggle.label` and `.pending`.

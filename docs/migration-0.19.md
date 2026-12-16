@@ -16,7 +16,8 @@ the new options or have an exhaustive `switch` over `StatusKind`.
 
 ## Fields
 
-- `PlainField(maxLines: 4)` grows to four lines and then scrolls;
+- `PlainField(maxLines: 4)` grows to four lines and then scrolls, without a
+  scrollbar for now;
   `minLines` sets the starting height; `readOnly` takes focus and selection
   but no typing. `textInputAction` defaults to search for one line and newline
   for several.

@@ -34,7 +34,7 @@ dependencies:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.18.0
+      ref: v0.19.0
       path: packages/bb_ui
 ```
 
@@ -59,7 +59,7 @@ plugins:
   bb_lints:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.18.0
+      ref: v0.19.0
       path: packages/bb_lints
 ```
 
