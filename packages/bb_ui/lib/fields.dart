@@ -127,7 +127,9 @@ class _PlainFieldState extends State<PlainField> {
         // focused only when it builds.
         ListenableBuilder(
           listenable: widget.focusNode,
-          builder: (_, _) => EditableText(
+          builder: (context, _) => EditableText(
+            scrollBehavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
             controller: widget.controller,
             focusNode: widget.focusNode,
             style: widget.style,
