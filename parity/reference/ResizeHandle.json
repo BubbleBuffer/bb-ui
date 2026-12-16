@@ -1063,61 +1063,6 @@
           }
         ],
         "shot": "shots/ResizeHandle/vertical.light.3-key-ArrowUp.png"
-      },
-      {
-        "frame": "4:key Shift+ArrowDown",
-        "theme": "light",
-        "log": [
-          "onNudge 64.0"
-        ],
-        "semantics": [
-          {
-            "role": "text",
-            "label": "Split rows",
-            "rect": [
-              24,
-              24,
-              180,
-              10
-            ]
-          }
-        ],
-        "paint": [
-          {
-            "kind": "box",
-            "rect": [
-              36,
-              28,
-              156,
-              2
-            ],
-            "fill": "#6c645dff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              186,
-              16
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
-          }
-        ],
-        "shot": "shots/ResizeHandle/vertical.light.4-key-Shift-ArrowDown.png"
       }
     ]
   }
