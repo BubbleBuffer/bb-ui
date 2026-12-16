@@ -22,14 +22,3 @@ route's `Actions` instead of mapping a disabled Action. Actions above the
 navigator are not inside the route: a disabled one there does not block the
 fallbacks. See [0.12](migration-0.12.md) and [0.14](migration-0.14.md) for the
 single rule.
-
-## After 0.17.0
-
-- Tab reaches the text of a `FieldFrame` (so also `SearchField` and
-  `ObscuredField`) in one step. Before, the frame was a Tab stop of its own that
-  drew the focus ring and took no typing. A test that pressed Tab twice for a
-  field now needs one.
-- `IconBtn`, `TextBtn`, `MenuItem` and `DialogButton` report the button role and
-  whether they are enabled to assistive tech, as `PrimaryButton` already did.
-- A `PlainField` or `ObscuredField` that gets the focus back reports it to
-  assistive tech.

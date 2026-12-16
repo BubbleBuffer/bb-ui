@@ -88,8 +88,8 @@ class MenuItem extends StatelessWidget {
   /// tertiary italics.
   final bool firstLine;
 
-  /// What a tap does. With no enabled Action for it the row is inert but keeps
-  /// its look; [enabled] and [closesMenu] rows are also drawn disabled.
+  /// What a tap does. With no enabled Action for it the row is inert and
+  /// drawn disabled.
   final Intent intent;
 
   /// False draws the row disabled and does not run [intent], whatever the
@@ -129,9 +129,8 @@ class MenuItem extends StatelessWidget {
       };
     }
     final on = tap != null;
-    // Rows that merely have no Action keep their look (as before); a row the
-    // app disabled, or a closing row nothing answers, is drawn disabled.
-    final color = !enabled || (closesMenu && !on)
+    // A row nothing answers, or the app disabled, is drawn disabled.
+    final color = !on
         ? c.textDisabled
         : danger
         ? c.inlineCodeText
@@ -159,7 +158,7 @@ class MenuItem extends StatelessWidget {
                 style: firstLine
                     ? ts(
                         ty.item,
-                        c.textTertiary,
+                        on ? c.textTertiary : c.textDisabled,
                         weight: Weight.regular,
                       ).copyWith(fontStyle: FontStyle.italic)
                     : ts(
@@ -223,7 +222,11 @@ class MenuList extends StatelessWidget {
 }
 
 /// A popup with a transparent barrier that shows [builder]'s menu below
-/// (or above, when there is no room) the global rectangle [anchor].
+/// (or above, when there is no room) the global rectangle [anchor]. The
+/// route turns it into the coordinates of the navigator's overlay, so a
+/// navigator that is offset, scaled or rotated in the window places the
+/// popover under the anchor all the same, and the edges it keeps clear of
+/// are the overlay's, not the window's.
 class PopoverRoute<T> extends PopupRoute<T> {
   PopoverRoute({
     required this.anchor,
@@ -238,6 +241,16 @@ class PopoverRoute<T> extends PopupRoute<T> {
   /// The context that opened the popover: controls inside find the Actions
   /// visible there (see [RouteOpener]), and a `PickIntent` pops the popover.
   final BuildContext? opener;
+
+  /// [anchor] in the overlay's own coordinates; [anchor] itself when the
+  /// overlay is not laid out or its transform cannot be inverted.
+  Rect _anchorInOverlay() {
+    final overlay = navigator?.overlay?.context.findRenderObject();
+    if (overlay is! RenderBox || !overlay.hasSize) return anchor;
+    final fromWindow = overlay.getTransformTo(null);
+    if (fromWindow.invert() == 0) return anchor;
+    return MatrixUtils.transformRect(fromWindow, anchor);
+  }
 
   @override
   Color? get barrierColor => null;
@@ -256,7 +269,7 @@ class PopoverRoute<T> extends PopupRoute<T> {
   ) {
     final page = RouteDismissActions(
       child: CustomSingleChildLayout(
-        delegate: _PopoverLayout(anchor),
+        delegate: _PopoverLayout(_anchorInOverlay()),
         child: builder(context),
       ),
     );
@@ -300,8 +313,8 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
   bool shouldRelayout(_PopoverLayout old) => old.anchor != anchor;
 }
 
-/// Shows [builder] as a popover under [anchor]; completes with what it pops.
-/// Controls inside see the Actions visible at [context], and a `MenuItem`
+/// Shows [builder] as a popover under the global rectangle [anchor]; completes
+/// with what it pops. Controls inside see the Actions visible at [context], and a `MenuItem`
 /// whose intent is a `PickIntent(value)` pops the popover with `value`.
 Future<T?> showPopover<T>(
   BuildContext context,
@@ -316,8 +329,13 @@ Future<T?> showPopover<T>(
   ),
 );
 
-/// The global rectangle of [context]'s render box (to anchor a popover).
+/// The global rectangle of [context]'s render box (to anchor a popover): the
+/// box as painted, so under a scale or rotation it is the bounding rectangle of
+/// the transformed box.
 Rect globalRectOf(BuildContext context) {
   final box = context.findRenderObject() as RenderBox;
-  return box.localToGlobal(Offset.zero) & box.size;
+  return MatrixUtils.transformRect(
+    box.getTransformTo(null),
+    Offset.zero & box.size,
+  );
 }

@@ -73,6 +73,7 @@ class _SessionGalleryState extends State<SessionGallery> {
   int _toasts = 0;
 
   late final Map<Type, Action<Intent>> _actions = {
+    NoopIntent: CallbackAction<NoopIntent>(onInvoke: (_) => null),
     ToggleDisplayMenuIntent: CallbackAction<ToggleDisplayMenuIntent>(
       onInvoke: (_) {
         setState(() => _open = !_open);
@@ -154,7 +155,7 @@ class _SessionGalleryState extends State<SessionGallery> {
               icon: Ico.pointer,
               label: 'Captured',
               signal: true,
-              intent: UnavailableIntent(),
+              intent: NoopIntent(),
             ),
             const Gap(Space.xs),
             const KeyChord(['Ctrl', 'Alt', 'Shift', 'Z']),
@@ -175,18 +176,18 @@ class _SessionGalleryState extends State<SessionGallery> {
               icon: Ico.gamepad,
               label: 'Game',
               menu: true,
-              intent: UnavailableIntent(),
+              intent: NoopIntent(),
             ),
             const EdgeStripButton(
               icon: Ico.gauge,
               label: 'Auto',
               menu: true,
-              intent: UnavailableIntent(),
+              intent: NoopIntent(),
             ),
             const EdgeStripButton(
               icon: Ico.volume,
               semanticLabel: 'Audio',
-              intent: UnavailableIntent(),
+              intent: NoopIntent(),
             ),
             EdgeStripButton(
               icon: Ico.activity,
@@ -204,7 +205,7 @@ class _SessionGalleryState extends State<SessionGallery> {
         const EdgeStripButton(
           icon: Ico.logOut,
           label: 'Leave',
-          intent: UnavailableIntent(),
+          intent: NoopIntent(),
         ),
       ],
     );
@@ -249,7 +250,7 @@ class _SessionGalleryState extends State<SessionGallery> {
                               label: 'Studio PC',
                               value: '12 ms',
                               mark: c.accent,
-                              intent: const UnavailableIntent(),
+                              intent: const NoopIntent(),
                             ),
                             const Gap(Space.xxl),
                             if (compact)

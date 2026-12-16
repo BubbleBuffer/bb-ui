@@ -1,6 +1,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 
 final listsSection = CatalogSection('lists', 'Lists and rows', [
@@ -14,6 +15,20 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
           child: Padding(
             padding: const EdgeInsets.all(Space.md),
             child: MarkedRow(label: 'Write the draft', colour: c.accent),
+          ),
+        ),
+      ),
+      Example(
+        'Disabled',
+        Stage(
+          width: Widths.dialog,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: MarkedRow(
+              label: 'Write the draft',
+              colour: c.accent,
+              intent: const UnavailableIntent(),
+            ),
           ),
         ),
       ),
@@ -191,6 +206,14 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
       Example(
         'Tappable',
         ReferenceChip(label: 'Open', colour: c.infoBg, intent: pressed),
+      ),
+      Example(
+        'Disabled',
+        ReferenceChip(
+          label: 'Open',
+          colour: c.infoBg,
+          intent: const UnavailableIntent(),
+        ),
       ),
     ]);
   }),

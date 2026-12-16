@@ -41,7 +41,7 @@ export function MenuHeader(props: MenuHeaderProps): JSX.Element {
 export interface MenuItemProps {
   id?: string;
   label: string;
-  /** What a tap does. With no enabled action for it the row is inert. */
+  /** What a tap does. With no enabled action for it the row is inert and drawn disabled. */
   intent: Intent;
   icon?: Ico;
   /** Any element before the label, instead of an icon. */
@@ -73,8 +73,8 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
     }
     return found;
   };
-  // Rows that merely have no action keep their look; a row the app disabled, or a closing row nothing answers, is drawn disabled.
-  const dim = () => !enabled() || (props.closesMenu === true && !run());
+  // A row nothing answers, or the app disabled, is drawn disabled.
+  const dim = () => !run();
   const common = () => ({
     id: props.id,
     class: 'bb-hover bb-menu-item bb-type-item',

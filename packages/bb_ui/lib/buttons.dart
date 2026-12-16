@@ -63,7 +63,13 @@ class IconBtn extends StatelessWidget {
           width: width ?? size.height,
           height: size.height,
           child: Center(
-            child: Icon20(icon, size: glyph, color: color ?? c.iconSecondary),
+            child: Icon20(
+              icon,
+              size: glyph,
+              color: intentHandler(context, intent) == null
+                  ? c.textDisabled
+                  : (color ?? c.iconSecondary),
+            ),
           ),
         ),
       ),
@@ -240,7 +246,9 @@ class StacksCheckbox extends StatelessWidget {
   final bool checked;
   final double size;
 
-  /// The Intent for the new checked state; null draws a read-only box.
+  /// The Intent for the new checked state; null draws a read-only box, in its
+  /// normal look. With no enabled Action for it the box is inert and drawn
+  /// disabled (half strength, checked or not still readable).
   final Intent Function(bool checked)? intent;
   final Color? fill, ink;
   @override
@@ -255,29 +263,32 @@ class StacksCheckbox extends StatelessWidget {
       enabled: change != null,
       child: Semantics(
         checked: checked,
-        child: Hover(
-          onTap: change == null ? null : () => change(!checked),
-          borderRadius: context.shape.ctl,
-          child: AnimatedContainer(
-            duration: Motion.of(context).fast,
-            curve: Motion.settle,
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              color: checked ? (fill ?? c.accent) : null,
-              borderRadius: context.shape.ctl,
-              border: Border.all(
-                color: checked ? (fill ?? c.accent) : c.threadStrong,
-                width: Stroke.regular,
+        child: Opacity(
+          opacity: intent != null && change == null ? Alpha.muted : 1,
+          child: Hover(
+            onTap: change == null ? null : () => change(!checked),
+            borderRadius: context.shape.ctl,
+            child: AnimatedContainer(
+              duration: Motion.of(context).fast,
+              curve: Motion.settle,
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                color: checked ? (fill ?? c.accent) : null,
+                borderRadius: context.shape.ctl,
+                border: Border.all(
+                  color: checked ? (fill ?? c.accent) : c.threadStrong,
+                  width: Stroke.regular,
+                ),
               ),
+              child: checked
+                  ? Icon20(
+                      Ico.check,
+                      size: IconSize.sm,
+                      color: ink ?? c.accentInk,
+                    )
+                  : null,
             ),
-            child: checked
-                ? Icon20(
-                    Ico.check,
-                    size: IconSize.sm,
-                    color: ink ?? c.accentInk,
-                  )
-                : null,
           ),
         ),
       ),
@@ -306,7 +317,11 @@ class TextBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final ink = color == c.accent ? c.accentText : (color ?? c.textPrimary);
+    final ink = intentHandler(context, intent) == null
+        ? c.textDisabled
+        : color == c.accent
+        ? c.accentText
+        : (color ?? c.textPrimary);
     return ControlMark(
       intent: intent,
       control: runtimeType,
@@ -324,6 +339,8 @@ class TextBtn extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: size.height),
             child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
               child: icon == null
                   ? Text(label, style: ts(context.type.ui, ink))
                   : Row(

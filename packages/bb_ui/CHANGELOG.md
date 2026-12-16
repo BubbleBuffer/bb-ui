@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.18.0
+
+One breaking change (`OutlineButton.icon`); several controls look different
+(disabled controls, two layouts). See
+[docs/migration-0.18.md](../../docs/migration-0.18.md).
+
+- Breaking: `OutlineButton.icon` is an `Ico?`, as on the other buttons, drawn
+  at `IconSize.md` in the label's colour. It took any widget.
+- `Toggle`, `SwatchButton`, `StacksCheckbox` and `PanelRow` are drawn disabled
+  (half strength, `Alpha.muted`) when their Intent has no enabled Action;
+  on/off, checked or not, and a swatch's colour stay readable. `MenuItem` is
+  drawn disabled in the same case (its label and icon in `textDisabled`), where
+  it kept its look before. A `StacksCheckbox`, `PanelRow` or `SwatchButton`
+  without an `intent` is display only and keeps its normal look.
+- The same rule for the rest of the controls that took an Intent and kept their
+  look when nothing answered it: `IconBtn` and `TextBtn` draw their icon and
+  label in `textDisabled`, also over an explicit `color`; `MarkedRow` (with an
+  `intent`), `ReferenceChip` (with an `intent`), `SheetItem`, `FooterAction`,
+  `SearchResultRow`, `SearchTypeChips`' chips, `DeviceRow` (with an `intent`),
+  `EdgeTab` and `EdgeStripButton` at half strength (`Alpha.muted`). A
+  `MarkedRow`, `ReferenceChip` or `DeviceRow` without an `intent` is display
+  only and keeps its look.
+- `TextBtn` is as wide and as tall as its content under loose constraints; it
+  filled the width and the height it was offered. Its minimum height is
+  unchanged.
+- `ZoomControl` is as tall as its content; it filled the height it was offered.
+- `showPopover`, `PopoverRoute`, `showColorPicker` and `SelectButton` place the
+  popover correctly when the Navigator is not at the window's origin or sits
+  under a scale or rotation: the global anchor rectangle is converted to the
+  coordinates of the Navigator's overlay, and the edges the popover keeps clear
+  of, and flips at, are the overlay's, not the window's. `globalRectOf` returns
+  the box as painted (its size scaled with a scaled ancestor).
+- `SearchPanel.autofocus` (default true, today's behaviour): false leaves the
+  focus where it is when the panel opens.
+- Fixes carried from 0.17.0 (already on main): a `FieldFrame` is one Tab stop,
+  its text (so also `SearchField` and `ObscuredField`); `IconBtn`, `TextBtn`,
+  `MenuItem` and `DialogButton` report the button role and their enabled state
+  to assistive tech; a `PlainField` or `ObscuredField` that gets the focus back
+  reports it.
+
 ## 0.17.0
 
 Additive, with one behaviour change in a rare case (the last item). See

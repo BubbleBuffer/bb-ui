@@ -384,6 +384,7 @@ void main() {
       required List<SearchResultSection>? sections,
       required List<String> picked,
       Object? reset,
+      bool autofocus = true,
       String? narrowed,
       String? correction,
       ValueChanged<String>? onQuery,
@@ -401,9 +402,40 @@ void main() {
         narrowedNote: narrowed,
         correction: correction,
         selectionResetKey: reset,
+        autofocus: autofocus,
         filters: const Text('filters'),
       ),
     );
+
+    testWidgets('the field takes the focus on open unless told not to', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      bool fieldFocused() =>
+          FocusManager.instance.primaryFocus?.context
+              ?.findAncestorWidgetOfExactType<SearchField>() !=
+          null;
+      Future<void> open(bool autofocus) async {
+        await _pump(
+          tester,
+          panel(
+            controller: controller,
+            sections: _sections(),
+            picked: [],
+            autofocus: autofocus,
+          ),
+        );
+        await tester.pump();
+      }
+
+      await open(false);
+      expect(fieldFocused(), isFalse);
+      await tester.pumpWidget(const SizedBox());
+      _shown = null;
+      await open(true);
+      expect(fieldFocused(), isTrue);
+    });
 
     testWidgets('arrows move the selection and Enter picks it', (tester) async {
       final controller = TextEditingController();

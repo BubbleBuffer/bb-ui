@@ -128,7 +128,7 @@ class Toggle extends StatelessWidget {
   final String? semanticLabel;
 
   /// The Intent for the new state; with no enabled Action for it the switch
-  /// is inert.
+  /// is inert and drawn disabled (half strength, on or off still readable).
   final Intent Function(bool value) intent;
 
   @override
@@ -150,25 +150,30 @@ class Toggle extends StatelessWidget {
           cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
           child: GestureDetector(
             onTap: change == null ? null : () => change(!value),
-            child: AnimatedContainer(
-              duration: Motion.of(context).fast,
-              width: Sizes.switchWidth,
-              height: Sizes.switchHeight,
-              padding: const EdgeInsets.all(Space.hair),
-              decoration: BoxDecoration(
-                color: value ? c.accent : off,
-                borderRadius: BorderRadius.circular(Radii.lg),
-              ),
-              child: AnimatedAlign(
+            child: Opacity(
+              opacity: change == null ? Alpha.muted : 1,
+              child: AnimatedContainer(
                 duration: Motion.of(context).fast,
-                curve: Motion.easing,
-                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-                child: Container(
-                  width: Sizes.switchThumb,
-                  height: Sizes.switchThumb,
-                  decoration: BoxDecoration(
-                    color: c.palette.knob,
-                    shape: BoxShape.circle,
+                width: Sizes.switchWidth,
+                height: Sizes.switchHeight,
+                padding: const EdgeInsets.all(Space.hair),
+                decoration: BoxDecoration(
+                  color: value ? c.accent : off,
+                  borderRadius: BorderRadius.circular(Radii.lg),
+                ),
+                child: AnimatedAlign(
+                  duration: Motion.of(context).fast,
+                  curve: Motion.easing,
+                  alignment: value
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
+                  child: Container(
+                    width: Sizes.switchThumb,
+                    height: Sizes.switchThumb,
+                    decoration: BoxDecoration(
+                      color: c.palette.knob,
+                      shape: BoxShape.circle,
+                    ),
                   ),
                 ),
               ),
@@ -569,7 +574,9 @@ class OutlineButton extends StatelessWidget {
   final String label;
   final Intent intent;
   final bool danger;
-  final Widget? icon;
+
+  /// A leading icon, drawn in the label's colour.
+  final Ico? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -602,7 +609,10 @@ class OutlineButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[icon!, const Gap(Space.xs)],
+              if (icon != null) ...[
+                Icon20(icon!, size: IconSize.md, color: color),
+                const Gap(Space.xs),
+              ],
               Text(label, style: ts(context.type.ui, color)),
             ],
           ),

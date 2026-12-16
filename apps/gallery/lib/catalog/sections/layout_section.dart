@@ -53,16 +53,44 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
     (context, _) => Examples([
       for (final width in const [
         Sample.narrowFrame,
-        Sample.wideFrame,
-        Widths.palette,
+        SizeClass.mediumWidth,
+        SizeClass.expandedWidth,
       ])
         Example(
           'Frame ${width.round()}',
-          SizedBox(
-            width: width,
-            child: AdaptiveLayout(
-              builder: (context, sizeClass) =>
-                  _block(context, 'Builds as ${sizeClass.name}'),
+          // Shrunk to fit a narrow page, with the frame's width laid out.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: width,
+              child: AdaptiveLayout(
+                builder: (context, sizeClass) => switch (sizeClass) {
+                  SizeClass.compact => Column(
+                    spacing: Space.sm,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _block(context, 'compact: A'),
+                      _block(context, 'compact: B'),
+                    ],
+                  ),
+                  SizeClass.medium => Row(
+                    spacing: Space.sm,
+                    children: [
+                      Expanded(child: _block(context, 'medium: A')),
+                      Expanded(child: _block(context, 'medium: B')),
+                    ],
+                  ),
+                  SizeClass.expanded => Row(
+                    spacing: Space.sm,
+                    children: [
+                      Expanded(child: _block(context, 'expanded: A')),
+                      Expanded(child: _block(context, 'expanded: B')),
+                      Expanded(child: _block(context, 'expanded: C')),
+                    ],
+                  ),
+                },
+              ),
             ),
           ),
         ),

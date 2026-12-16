@@ -63,6 +63,18 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
       const Example(
+        'No Action answers',
+        SizedBox(
+          width: Widths.sheet,
+          child: DeviceRow(
+            icon: Ico.laptop,
+            title: 'Studio PC',
+            meta: ['Last seen 2 Oct'],
+            intent: UnavailableIntent(),
+          ),
+        ),
+      ),
+      const Example(
         'Offline, unavailable',
         SizedBox(
           width: Widths.sheet,
@@ -247,6 +259,14 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
           intent: pressed,
         ),
       ),
+      const Example(
+        'Disabled',
+        EdgeTab(
+          label: 'Studio PC',
+          value: '12 ms',
+          intent: UnavailableIntent(),
+        ),
+      ),
       Example(
         'Opened',
         EdgeTab(
@@ -271,11 +291,11 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const EdgeStripButton(
+                  EdgeStripButton(
                     icon: Ico.pointer,
                     label: 'Captured',
                     signal: true,
-                    intent: UnavailableIntent(),
+                    intent: pressed,
                   ),
                   const Gap(Space.xs),
                   const KeyChord(['Ctrl', 'Alt', 'Z']),

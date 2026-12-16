@@ -1,6 +1,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
@@ -154,6 +155,16 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
       Example(
+        'Disabled',
+        SizedBox(
+          width: Widths.form,
+          child: SearchResultRow(
+            result: _result(0, 'plan'),
+            intent: UnavailableIntent(),
+          ),
+        ),
+      ),
+      Example(
         'Muted title',
         SizedBox(
           width: Widths.form,
@@ -217,6 +228,19 @@ final searchSection = CatalogSection('search', 'Search', [
                 ),
             ],
           ),
+        ),
+      ),
+      Example(
+        'Disabled',
+        SearchTypeChips(
+          chips: [
+            SearchTypeChip(
+              id: 'documents',
+              label: 'Documents',
+              selected: false,
+              intent: UnavailableIntent(),
+            ),
+          ],
         ),
       ),
       Example(

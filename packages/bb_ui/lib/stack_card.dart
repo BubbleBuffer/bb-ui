@@ -269,7 +269,7 @@ class FooterAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return ControlMark(
+    final control = ControlMark(
       intent: intent,
       control: runtimeType,
       controlKey: key,
@@ -289,6 +289,10 @@ class FooterAction extends StatelessWidget {
           style: ts(context.type.uiSmall, main ? c.accentInk : c.textPrimary),
         ),
       ),
+    );
+    return Opacity(
+      opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
+      child: control,
     );
   }
 }

@@ -56,8 +56,12 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
               StacksCheckbox(checked: value, intent: put),
         ),
       ),
-      const Example('Disabled', StacksCheckbox(checked: false)),
-      const Example('Disabled, checked', StacksCheckbox(checked: true)),
+      Example('Disabled', StacksCheckbox(checked: false, intent: _unavailable)),
+      Example(
+        'Disabled, checked',
+        StacksCheckbox(checked: true, intent: _unavailable),
+      ),
+      const Example('Read-only', StacksCheckbox(checked: true)),
       Example(
         'Size',
         Live<bool>(
@@ -218,7 +222,11 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         'Selected',
         SwatchButton(color: c.accent, selected: true, intent: pressed),
       ),
-      Example('Disabled', SwatchButton(color: c.accent)),
+      Example(
+        'Disabled',
+        SwatchButton(color: c.accent, intent: const UnavailableIntent()),
+      ),
+      Example('Display only', SwatchButton(color: c.accent)),
     ]);
   }),
 ]);

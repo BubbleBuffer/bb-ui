@@ -84,6 +84,10 @@
   height: var(--bb-ib-h);
   color: var(--bb-ib-color, var(--bb-icon-secondary));
 }
+/* Disabled wins over an explicit colour, as in the Dart widget. */
+.bb-iconbtn:disabled {
+  color: var(--bb-text-disabled);
+}
 .bb-btn {
   display: inline-flex;
   align-items: center;
@@ -130,9 +134,10 @@
   border-color: var(--bb-thread);
 }
 .bb-textbtn {
-  /* The Dart widget centres its label in all the width it is given. */
+  /* As wide as its content, like the Dart widget. */
   display: flex;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: var(--bb-space-xs);
@@ -140,6 +145,9 @@
   padding: 0 var(--bb-space-sm);
   color: var(--bb-textbtn-ink, var(--bb-text-primary));
   white-space: nowrap;
+}
+.bb-textbtn:disabled {
+  color: var(--bb-text-disabled);
 }
 
 /* Tooltip (tooltip.dart) */

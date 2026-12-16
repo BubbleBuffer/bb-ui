@@ -28,6 +28,7 @@ class SearchPanel extends StatefulWidget {
     this.correction,
     this.correctionPrefix = 'Showing results for ',
     this.selectionResetKey,
+    this.autofocus = true,
   });
   final TextEditingController controller;
 
@@ -66,6 +67,10 @@ class SearchPanel extends StatefulWidget {
   /// (compared with `==`). Without one, it never resets.
   final Object? selectionResetKey;
 
+  /// Whether the query field takes the focus when the panel opens. False
+  /// leaves the focus where it is (a panel shown beside other content).
+  final bool autofocus;
+
   @override
   State<SearchPanel> createState() => _SearchPanelState();
 }
@@ -77,9 +82,11 @@ class _SearchPanelState extends State<SearchPanel> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _focus.requestFocus();
-    });
+    if (widget.autofocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _focus.requestFocus();
+      });
+    }
   }
 
   @override

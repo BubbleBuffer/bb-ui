@@ -63,29 +63,15 @@ class CatalogSection {
         ];
 }
 
-/// Runs a closure from the control that sent it. The catalog answers it
-/// above everything, so examples can open a menu, a dialog or a toast from
-/// the control's own context without an Action class each.
 /// Text inside a component, in the kit's type and colour.
 Widget sample(BuildContext context, String text) =>
     Text(text, style: ts(context.type.ui, context.colors.textPrimary));
 
-/// A button's own place in the tree. The Action a control runs gets the
-/// context of the Actions widget that owns it (the root), so an example that
-/// opens a popover, dialog or sheet takes the context of its button here: the
-/// popover then anchors to the button and the route lands in the frame's
-/// Navigator.
-Widget anchored(Widget Function(BuildContext anchor) build) =>
-    Builder(builder: build);
-
-/// The rectangle of [anchor] in the coordinates of the Navigator its popover
-/// opens in: the examples' Navigator does not start at the window's corner.
-Rect anchorRect(BuildContext anchor) {
-  final rect = globalRectOf(anchor);
-  final nav = Navigator.of(anchor).context.findRenderObject()! as RenderBox;
-  return rect.shift(-nav.localToGlobal(Offset.zero));
-}
-
+/// Runs a closure from the control that sent it. The catalog answers it
+/// above everything, so examples can open a menu, a dialog or a toast without
+/// an Action class each. The closure gets the context of the Actions widget
+/// that owns it (the root); an example that opens a popover, dialog or sheet
+/// from its own button takes the button's context from a Builder.
 class RunIntent extends Intent {
   const RunIntent(this.run);
   final void Function(BuildContext context) run;
@@ -253,8 +239,8 @@ Widget opener<T>(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: Space.sm,
     children: [
-      anchored(
-        (anchor) => SecondaryButton(
+      Builder(
+        builder: (anchor) => SecondaryButton(
           label: label,
           icon: icon,
           intent: RunIntent((ctx) async {

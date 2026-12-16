@@ -104,7 +104,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
           child: DialogButton(
             label: 'Delete',
             filled: true,
-            color: context.colors.dangerBg,
+            color: context.colors.palette.dangerInk,
             intent: pressed,
           ),
         ),
@@ -166,7 +166,11 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
                       style: ts(context.type.ui, context.colors.textPrimary),
                     ),
                   ),
-                PanelRow(child: sample(context, 'Disabled')),
+                PanelRow(
+                  intent: const UnavailableIntent(),
+                  child: sample(context, 'Disabled'),
+                ),
+                PanelRow(child: sample(context, 'Display only')),
               ],
             ),
           ),
