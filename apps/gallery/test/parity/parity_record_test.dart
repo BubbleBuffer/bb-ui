@@ -180,23 +180,6 @@ class _Recorder {
       for (var i = 0; i < themes.length; i++) {
         await _start(themes[i], stage);
         starts.add(await _frame('start'));
-        if (scenario['name'] == 'capped') {
-          for (final e in tester.allElements) {
-            final w = e.widget;
-            if (e.renderObject is RenderBox &&
-                (w is EditableText || w is Scrollable || w is PlainField)) {
-              final r = e.renderObject! as RenderBox;
-              debugPrint(
-                'DIAG ${w.runtimeType} ${r.localToGlobal(Offset.zero)} ${r.size}',
-              );
-            }
-          }
-          final dump = tester.binding.renderViews.first.debugLayer
-              ?.toStringDeep();
-          for (final line in (dump ?? 'none').split('\n')) {
-            debugPrint('DIAGL $line');
-          }
-        }
         if (i == 0) {
           for (var n = 0; n < steps.length; n++) {
             final name = await _step(steps[n]);
