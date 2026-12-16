@@ -13,6 +13,7 @@ Future<void> _variant(
   bool sem = false,
   bool linux = false,
   bool mouse = false,
+  bool outer = false,
 }) async {
   const overflow = true;
   if (sem) {
@@ -40,7 +41,7 @@ Future<void> _variant(
       maxLines: 3,
     ),
   );
-  await t.pumpWidget(
+      AppTheme(
     AppTheme(
       colors: AppColors.light,
       density: Density.pointer,
@@ -52,7 +53,7 @@ Future<void> _variant(
               PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
           home: Builder(
             builder: (context) => RepaintBoundary(
-              key: key,
+              key: outer ? null : key,
               child: ColoredBox(
                 color: const Color(0xFFFFFFFF),
                 child: Align(
@@ -74,7 +75,8 @@ Future<void> _variant(
         ),
       ),
     ),
-  );
+    ;
+  await t.pumpWidget(outer ? RepaintBoundary(key: key, child: root) : root);
   await t.pump();
   await t.pump(const Duration(milliseconds: 100));
   if (mouse) {
@@ -102,7 +104,11 @@ Future<void> _variant(
 }
 
 void main() {
-  testWidgets('diag base', (t) => _variant(t, 'base'));
+  testWidgets('diag outer', (t) => _variant(t, 'outer', outer: true));
+  testWidgets(
+    'diag outer all',
+    (t) => _variant(t, 'outerall', outer: true, sem: true, linux: true, mouse: true),
+  );
   testWidgets('diag sem', (t) => _variant(t, 'sem', sem: true));
   testWidgets('diag linux', (t) => _variant(t, 'linux', linux: true));
   testWidgets('diag mouse', (t) => _variant(t, 'mouse', mouse: true));
