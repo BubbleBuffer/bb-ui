@@ -120,9 +120,13 @@ void main() {
       AppColors.light.textPrimary,
     ),
     'TextBtn with a colour': (
-      TextBtn('Share', intent: const Ping(), color: AppColors.light.danger),
+      TextBtn(
+        'Share',
+        intent: const Ping(),
+        color: AppColors.light.inlineCodeText,
+      ),
       (t) => t.widget<Text>(find.text('Share')).style!.color!,
-      AppColors.light.danger,
+      AppColors.light.inlineCodeText,
     ),
     'TextBtn icon': (
       const TextBtn('Share', intent: Ping(), icon: Ico.plus),
@@ -135,9 +139,13 @@ void main() {
       AppColors.light.iconSecondary,
     ),
     'IconBtn with a colour': (
-      IconBtn(Ico.plus, intent: const Ping(), color: AppColors.light.danger),
+      IconBtn(
+        Ico.plus,
+        intent: const Ping(),
+        color: AppColors.light.inlineCodeText,
+      ),
       (t) => t.widget<Icon20>(find.byType(Icon20)).color,
-      AppColors.light.danger,
+      AppColors.light.inlineCodeText,
     ),
   };
 
