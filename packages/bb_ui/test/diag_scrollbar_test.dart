@@ -2,11 +2,25 @@ import 'dart:ui' as ui;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<void> _variant(WidgetTester t, String name, bool overflow) async {
+Future<void> _variant(
+  WidgetTester t,
+  String name, {
+  bool sem = false,
+  bool linux = false,
+  bool mouse = false,
+}) async {
+  const overflow = true;
+  if (sem) {
+    final h = t.ensureSemantics();
+    addTearDown(h.dispose);
+  }
+  if (linux) debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+  addTearDown(() => debugDefaultTargetPlatformOverride = null);
   t.view.physicalSize = const Size(320, 140);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -63,6 +77,12 @@ Future<void> _variant(WidgetTester t, String name, bool overflow) async {
   );
   await t.pump();
   await t.pump(const Duration(milliseconds: 100));
+  if (mouse) {
+    final g = await t.createGesture(kind: PointerDeviceKind.mouse);
+    await g.addPointer(location: const Offset(-10, -10));
+    addTearDown(g.removePointer);
+    await t.pump();
+  }
   final boundary = t.renderObject<RenderRepaintBoundary>(find.byKey(key));
   final image = (await t.runAsync(() => boundary.toImage()))!;
   final data = (await t.runAsync(
@@ -82,6 +102,12 @@ Future<void> _variant(WidgetTester t, String name, bool overflow) async {
 }
 
 void main() {
-  testWidgets('diag plain', (t) => _variant(t, 'plain', false));
-  testWidgets('diag overflow', (t) => _variant(t, 'overflow', true));
+  testWidgets('diag base', (t) => _variant(t, 'base'));
+  testWidgets('diag sem', (t) => _variant(t, 'sem', sem: true));
+  testWidgets('diag linux', (t) => _variant(t, 'linux', linux: true));
+  testWidgets('diag mouse', (t) => _variant(t, 'mouse', mouse: true));
+  testWidgets(
+    'diag all',
+    (t) => _variant(t, 'all', sem: true, linux: true, mouse: true),
+  );
 }
