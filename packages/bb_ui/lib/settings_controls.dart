@@ -12,17 +12,20 @@ import 'src/local_intent.dart';
 
 /// A section title ("Sync") with a hairline below. A [primary] heading
 /// names the whole section; on a compact screen the top bar shows that
-/// instead.
+/// instead. An [action] (a button such as "Add") sits at the right end of the
+/// title line, which grows to the action's height.
 class SettingsHeading extends StatelessWidget {
   const SettingsHeading(
     this.text, {
     super.key,
     this.top = 0,
     this.primary = false,
+    this.action,
   });
   final String text;
   final double top;
   final bool primary;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -30,17 +33,27 @@ class SettingsHeading extends StatelessWidget {
     if (primary && context.windowSizeClass.isCompact) {
       return const SizedBox(height: Space.xxs);
     }
+    final title = Text(
+      text,
+      style: primary
+          ? tsDisplay(context.type.h3, c.textPrimary)
+          : ts(context.type.body, c.textPrimary, weight: Weight.strong),
+    );
     return Padding(
       padding: EdgeInsets.only(top: top),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            text,
-            style: primary
-                ? tsDisplay(context.type.h3, c.textPrimary)
-                : ts(context.type.body, c.textPrimary, weight: Weight.strong),
-          ),
+          if (action == null)
+            title
+          else
+            Row(
+              children: [
+                Expanded(child: title),
+                const Gap(Space.md),
+                action!,
+              ],
+            ),
           const Gap(Space.md),
           HLine(color: c.border),
           const Gap(Space.lg),
@@ -113,15 +126,27 @@ class SettingsRow extends StatelessWidget {
   }
 }
 
-/// Switch: a 30x18 pill, accent when on.
+/// Switch: a 30x18 pill, accent when on. A [label] is drawn after it (an
+/// "On" or "Off", or the setting's name); [pending] holds the switch while the
+/// new state is being applied.
 class Toggle extends StatelessWidget {
   const Toggle({
     super.key,
     required this.value,
     required this.intent,
     this.semanticLabel,
+    this.label,
+    this.pending = false,
   });
   final bool value;
+
+  /// Text after the switch, in the quiet label style. It names the switch for
+  /// screen readers unless [semanticLabel] is given.
+  final String? label;
+
+  /// The new state is on its way: the thumb shows a spinner and a tap does
+  /// nothing until it arrives. The switch keeps showing [value].
+  final bool pending;
 
   /// What the switch is for, read by a screen reader ("Wi-Fi"). Without it
   /// the switch reads only as on or off.
@@ -134,8 +159,10 @@ class Toggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final change = valueHandler<bool>(context, intent, !value);
+    final answered = valueHandler<bool>(context, intent, !value);
+    final change = pending ? null : answered;
     final off = c.palette.switchOff;
+    final label = this.label;
     return ControlMark(
       intent: intent(!value),
       control: runtimeType,
@@ -145,37 +172,58 @@ class Toggle extends StatelessWidget {
       child: Semantics(
         toggled: value,
         button: true,
-        label: semanticLabel,
+        enabled: pending ? false : null,
+        label: semanticLabel ?? label,
+        excludeSemantics: label != null,
         child: MouseRegion(
           cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
           child: GestureDetector(
             onTap: change == null ? null : () => change(!value),
             child: Opacity(
-              opacity: change == null ? Alpha.muted : 1,
-              child: AnimatedContainer(
-                duration: Motion.of(context).fast,
-                width: Sizes.switchWidth,
-                height: Sizes.switchHeight,
-                padding: const EdgeInsets.all(Space.hair),
-                decoration: BoxDecoration(
-                  color: value ? c.accent : off,
-                  borderRadius: BorderRadius.circular(Radii.lg),
-                ),
-                child: AnimatedAlign(
-                  duration: Motion.of(context).fast,
-                  curve: Motion.easing,
-                  alignment: value
-                      ? Alignment.centerRight
-                      : Alignment.centerLeft,
-                  child: Container(
-                    width: Sizes.switchThumb,
-                    height: Sizes.switchThumb,
+              opacity: answered == null ? Alpha.muted : 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: Motion.of(context).fast,
+                    width: Sizes.switchWidth,
+                    height: Sizes.switchHeight,
+                    padding: const EdgeInsets.all(Space.hair),
                     decoration: BoxDecoration(
-                      color: c.palette.knob,
-                      shape: BoxShape.circle,
+                      color: value ? c.accent : off,
+                      borderRadius: BorderRadius.circular(Radii.lg),
+                    ),
+                    child: AnimatedAlign(
+                      duration: Motion.of(context).fast,
+                      curve: Motion.easing,
+                      alignment: value
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: Container(
+                        width: Sizes.switchThumb,
+                        height: Sizes.switchThumb,
+                        decoration: BoxDecoration(
+                          color: c.palette.knob,
+                          shape: BoxShape.circle,
+                        ),
+                        child: pending
+                            ? Spinner(size: IconSize.xs, color: c.iconTertiary)
+                            : null,
+                      ),
                     ),
                   ),
-                ),
+                  if (label != null) ...[
+                    const Gap(Space.sm),
+                    Text(
+                      label,
+                      style: ts(
+                        context.type.uiSmall,
+                        c.textSecondary,
+                        weight: Weight.strong,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
           ),
@@ -494,8 +542,12 @@ class Segmented<T> extends StatelessWidget {
   }
 }
 
-/// A bordered single-line text field (light fill, 1 px
-/// border, radius 6).
+/// A bordered single-line text field (light fill, 1 px border, radius 6).
+///
+/// With a [label] the field gets its name above it, and an [error] adds a
+/// line below in the danger colour and a danger border. A [trailing] widget
+/// sits inside the frame after the text (a button, or fixed text such as a
+/// domain). A [readOnly] field is dimmed and cannot be edited.
 class SettingsField extends StatefulWidget {
   const SettingsField({
     super.key,
@@ -506,9 +558,19 @@ class SettingsField extends StatefulWidget {
     this.mono = false,
     this.fieldKey,
     this.autofocus = false,
+    this.label,
+    this.error,
+    this.trailing,
+    this.readOnly = false,
   });
   final TextEditingController controller;
   final String placeholder;
+  final String? label;
+
+  /// What is wrong with the text; null when nothing is.
+  final String? error;
+  final Widget? trailing;
+  final bool readOnly;
   final ValueChanged<String>? onSubmitted;
   final ValueChanged<String>? onChanged;
   final bool mono;
@@ -541,23 +603,72 @@ class _SettingsFieldState extends State<SettingsField> {
     final style = widget.mono
         ? ts(ty.code, c.textPrimary, mono: true)
         : ts(ty.item, c.textPrimary, weight: Weight.regular);
-    return GestureDetector(
-      onTap: _focus.requestFocus,
+    final label = widget.label;
+    final error = widget.error;
+    final trailing = widget.trailing;
+    final input = PlainField(
+      key: widget.fieldKey,
+      controller: widget.controller,
+      focusNode: _focus,
+      style: style,
+      placeholder: widget.placeholder,
+      semanticLabel: label,
+      onSubmitted: widget.onSubmitted,
+      onChanged: widget.onChanged,
+      autofocus: widget.autofocus,
+      textInputAction: TextInputAction.done,
+      readOnly: widget.readOnly,
+    );
+    Widget field = GestureDetector(
+      onTap: widget.readOnly ? null : _focus.requestFocus,
       child: FieldFrame(
         height: context.metrics.field.height,
         padding: const EdgeInsets.symmetric(horizontal: Space.md),
-        child: PlainField(
-          key: widget.fieldKey,
-          controller: widget.controller,
-          focusNode: _focus,
-          style: style,
-          placeholder: widget.placeholder,
-          onSubmitted: widget.onSubmitted,
-          onChanged: widget.onChanged,
-          autofocus: widget.autofocus,
-          textInputAction: TextInputAction.done,
-        ),
+        child: trailing == null
+            ? input
+            : Row(
+                children: [
+                  Expanded(child: input),
+                  const Gap(Space.sm),
+                  trailing,
+                ],
+              ),
       ),
+    );
+    if (error != null) {
+      field = DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: context.shape.field,
+          border: Border.all(color: c.dangerInk),
+        ),
+        child: field,
+      );
+    }
+    if (widget.readOnly) {
+      field = Opacity(opacity: Alpha.muted, child: field);
+    }
+    if (label == null && error == null) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (label != null) ...[
+          Text(
+            label,
+            style: ts(ty.uiSmall, c.textPrimary, weight: Weight.strong),
+          ),
+          const Gap(Space.xs),
+        ],
+        field,
+        if (error != null) ...[
+          const Gap(Space.xs),
+          Text(
+            error,
+            style: ts(ty.uiSmall, c.dangerInk, weight: Weight.regular),
+          ),
+        ],
+      ],
     );
   }
 }

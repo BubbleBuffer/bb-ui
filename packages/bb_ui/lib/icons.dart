@@ -141,6 +141,35 @@ enum Ico {
   focus,
   pin,
   pinOff,
+  cpu,
+  wrench,
+  bookOpen,
+  plug,
+  externalLink,
+  keyRound,
+  loader,
+  shieldCheck,
+  cloud,
+  tablet,
+  panelLeftClose,
+  messageSquareText,
+  messagesSquare,
+  image,
+  panelLeftOpen,
+  folderPen,
+  gitBranch,
+  layoutPanelLeft,
+  menu,
+  bot,
+  filePen,
+  messageCircleQuestion,
+  reply,
+  arrowLeft,
+  circleX,
+  listChecks,
+  history,
+  foldVertical,
+  atSign,
 }
 
 /// The Lucide glyph behind each [Ico].
@@ -786,6 +815,143 @@ const icoGlyphs = <Ico, LucideGlyph>{
     LucideIcons.pinOff,
     LucideIcons.pinOff500,
   ), // pin-off
+  Ico.cpu: (LucideIcons.cpu300, LucideIcons.cpu, LucideIcons.cpu500), // cpu
+  Ico.wrench: (
+    LucideIcons.wrench300,
+    LucideIcons.wrench,
+    LucideIcons.wrench500,
+  ), // wrench
+  Ico.bookOpen: (
+    LucideIcons.bookOpen300,
+    LucideIcons.bookOpen,
+    LucideIcons.bookOpen500,
+  ), // book-open
+  Ico.plug: (
+    LucideIcons.plug300,
+    LucideIcons.plug,
+    LucideIcons.plug500,
+  ), // plug
+  Ico.externalLink: (
+    LucideIcons.externalLink300,
+    LucideIcons.externalLink,
+    LucideIcons.externalLink500,
+  ), // external-link
+  Ico.keyRound: (
+    LucideIcons.keyRound300,
+    LucideIcons.keyRound,
+    LucideIcons.keyRound500,
+  ), // key-round
+  Ico.loader: (
+    LucideIcons.loader300,
+    LucideIcons.loader,
+    LucideIcons.loader500,
+  ), // loader
+  Ico.shieldCheck: (
+    LucideIcons.shieldCheck300,
+    LucideIcons.shieldCheck,
+    LucideIcons.shieldCheck500,
+  ), // shield-check
+  Ico.cloud: (
+    LucideIcons.cloud300,
+    LucideIcons.cloud,
+    LucideIcons.cloud500,
+  ), // cloud
+  Ico.tablet: (
+    LucideIcons.tablet300,
+    LucideIcons.tablet,
+    LucideIcons.tablet500,
+  ), // tablet
+  Ico.panelLeftClose: (
+    LucideIcons.panelLeftClose300,
+    LucideIcons.panelLeftClose,
+    LucideIcons.panelLeftClose500,
+  ), // panel-left-close
+  Ico.messageSquareText: (
+    LucideIcons.messageSquareText300,
+    LucideIcons.messageSquareText,
+    LucideIcons.messageSquareText500,
+  ), // message-square-text
+  Ico.messagesSquare: (
+    LucideIcons.messagesSquare300,
+    LucideIcons.messagesSquare,
+    LucideIcons.messagesSquare500,
+  ), // messages-square
+  Ico.image: (
+    LucideIcons.image300,
+    LucideIcons.image,
+    LucideIcons.image500,
+  ), // image
+  Ico.panelLeftOpen: (
+    LucideIcons.panelLeftOpen300,
+    LucideIcons.panelLeftOpen,
+    LucideIcons.panelLeftOpen500,
+  ), // panel-left-open
+  Ico.folderPen: (
+    LucideIcons.folderPen300,
+    LucideIcons.folderPen,
+    LucideIcons.folderPen500,
+  ), // folder-pen
+  Ico.gitBranch: (
+    LucideIcons.gitBranch300,
+    LucideIcons.gitBranch,
+    LucideIcons.gitBranch500,
+  ), // git-branch
+  Ico.layoutPanelLeft: (
+    LucideIcons.layoutPanelLeft300,
+    LucideIcons.layoutPanelLeft,
+    LucideIcons.layoutPanelLeft500,
+  ), // layout-panel-left
+  Ico.menu: (
+    LucideIcons.menu300,
+    LucideIcons.menu,
+    LucideIcons.menu500,
+  ), // menu
+  Ico.bot: (LucideIcons.bot300, LucideIcons.bot, LucideIcons.bot500), // bot
+  Ico.filePen: (
+    LucideIcons.filePen300,
+    LucideIcons.filePen,
+    LucideIcons.filePen500,
+  ), // file-pen
+  Ico.messageCircleQuestion: (
+    LucideIcons.messageCircleQuestion300,
+    LucideIcons.messageCircleQuestion,
+    LucideIcons.messageCircleQuestion500,
+  ), // message-circle-question
+  Ico.reply: (
+    LucideIcons.reply300,
+    LucideIcons.reply,
+    LucideIcons.reply500,
+  ), // reply
+  Ico.arrowLeft: (
+    LucideIcons.arrowLeft300,
+    LucideIcons.arrowLeft,
+    LucideIcons.arrowLeft500,
+  ), // arrow-left
+  Ico.circleX: (
+    LucideIcons.circleX300,
+    LucideIcons.circleX,
+    LucideIcons.circleX500,
+  ), // circle-x
+  Ico.listChecks: (
+    LucideIcons.listChecks300,
+    LucideIcons.listChecks,
+    LucideIcons.listChecks500,
+  ), // list-checks
+  Ico.history: (
+    LucideIcons.history300,
+    LucideIcons.history,
+    LucideIcons.history500,
+  ), // history
+  Ico.foldVertical: (
+    LucideIcons.foldVertical300,
+    LucideIcons.foldVertical,
+    LucideIcons.foldVertical500,
+  ), // fold-vertical
+  Ico.atSign: (
+    LucideIcons.atSign300,
+    LucideIcons.atSign,
+    LucideIcons.atSign500,
+  ), // at-sign
 };
 
 class Icon20 extends StatelessWidget {

@@ -32,4 +32,36 @@ void main() {
     expect(changed, isTrue);
     handle.dispose();
   });
+
+  testWidgets('a label shows after the switch; pending holds the switch', (
+    tester,
+  ) async {
+    var changes = 0;
+    Future<void> pump({required bool pending}) => tester.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.pointer,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Answer(
+            onPing: (_) => changes++,
+            child: Toggle(
+              value: true,
+              label: 'On',
+              pending: pending,
+              intent: (v) => Ping(v),
+            ),
+          ),
+        ),
+      ),
+    );
+    await pump(pending: false);
+    expect(find.text('On'), findsOneWidget);
+    await tester.tap(find.byType(Toggle));
+    expect(changes, 1);
+    await pump(pending: true);
+    await tester.tap(find.byType(Toggle));
+    expect(changes, 1);
+    expect(find.byType(Spinner), findsOneWidget);
+  });
 }

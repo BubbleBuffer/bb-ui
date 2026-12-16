@@ -10,7 +10,9 @@ import 'src/local_intent.dart';
 import 'tokens.dart';
 import 'layout.dart';
 
-/// A single-line text field with a placeholder, built on EditableText.
+/// A text field with a placeholder, built on EditableText. One line by
+/// default; [maxLines] above 1 wraps the text and grows the field up to that
+/// many lines.
 class PlainField extends StatefulWidget {
   const PlainField({
     super.key,
@@ -21,14 +23,17 @@ class PlainField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.autofocus = false,
-    this.textInputAction = TextInputAction.search,
+    this.textInputAction,
     this.inputFormatters,
     this.textCapitalization = TextCapitalization.none,
     this.autocorrect = true,
     this.keyboardType,
     this.semanticLabel,
     this.leading,
-  });
+    this.minLines,
+    this.maxLines = 1,
+    this.readOnly = false,
+  }) : assert(minLines == null || minLines <= maxLines);
   final TextEditingController controller;
   final FocusNode focusNode;
   final TextStyle style;
@@ -36,7 +41,9 @@ class PlainField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final bool autofocus;
-  final TextInputAction textInputAction;
+
+  /// The keyboard's action key. Search on one line, a new line on several.
+  final TextInputAction? textInputAction;
 
   /// Rewrites each edit, for example to upper-case or group a code.
   final List<TextInputFormatter>? inputFormatters;
@@ -52,6 +59,15 @@ class PlainField extends StatefulWidget {
 
   /// A glyph before the text, for example a magnifier on a search field.
   final Ico? leading;
+
+  /// The lines the field takes while the text is shorter. Defaults to one.
+  final int? minLines;
+
+  /// The most lines the field grows to; the text scrolls beyond that.
+  final int maxLines;
+
+  /// The text can be focused and copied but not changed.
+  final bool readOnly;
 
   @override
   State<PlainField> createState() => _PlainFieldState();
@@ -84,6 +100,7 @@ class _PlainFieldState extends State<PlainField> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final multiline = widget.maxLines != 1;
     // One node: the field's own text-field node merges the label with tap and
     // focus, so an unfocused field can be found and focused.
     final field = Stack(
@@ -93,10 +110,12 @@ class _PlainFieldState extends State<PlainField> {
             child: ExcludeSemantics(
               child: IgnorePointer(
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: multiline
+                      ? Alignment.topLeft
+                      : Alignment.centerLeft,
                   child: Text(
                     widget.placeholder,
-                    maxLines: 1,
+                    maxLines: widget.maxLines,
                     overflow: TextOverflow.clip,
                     style: widget.style.copyWith(color: c.textTertiary),
                   ),
@@ -120,13 +139,19 @@ class _PlainFieldState extends State<PlainField> {
             onChanged: widget.onChanged,
             onSubmitted: widget.onSubmitted,
             selectionControls: noteSelectionControls,
-            textInputAction: widget.textInputAction,
+            textInputAction:
+                widget.textInputAction ??
+                (multiline ? TextInputAction.newline : TextInputAction.search),
             inputFormatters: widget.inputFormatters,
             textCapitalization: widget.textCapitalization,
             autocorrect: widget.autocorrect,
             enableSuggestions: widget.autocorrect,
-            keyboardType: widget.keyboardType,
-            maxLines: 1,
+            keyboardType:
+                widget.keyboardType ??
+                (multiline ? TextInputType.multiline : null),
+            minLines: widget.minLines,
+            maxLines: widget.maxLines,
+            readOnly: widget.readOnly,
           ),
         ),
       ],

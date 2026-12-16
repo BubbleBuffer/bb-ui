@@ -75,24 +75,34 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
-    // A dialog route sizes against the screen it covers.
+    // A dialog route sizes against the screen it covers, less the keyboard.
     // ignore: bb_lints/no_window_size
     final size = MediaQuery.sizeOf(context);
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     final w = (size.width - 2 * Space.xxxl).clamp(Widths.panel, width);
-    final h = (size.height - 2 * Space.xxxl).clamp(Heights.dialogMin, height);
-    final panel = Center(
-      child: Shortcuts(
-        shortcuts: const {
-          SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
-        },
-        child: RouteDismissActions(
-          child: Focus(
-            autofocus: true,
-            child: ConstrainedBox(
-              constraints: shrink
-                  ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
-                  : BoxConstraints.tight(Size(w, h)),
-              child: MenuSurface(child: builder(context)),
+    final room = math.max(0.0, size.height - keyboard - 2 * Space.xxxl);
+    final h = room.clamp(math.min(Heights.dialogMin, room), height);
+    // A panel that is as tall as its content scrolls when the keyboard leaves
+    // it less room; a fixed panel holds a body that scrolls itself.
+    final content = shrink
+        ? SingleChildScrollView(child: builder(context))
+        : builder(context);
+    final panel = Padding(
+      padding: EdgeInsets.only(bottom: keyboard),
+      child: Center(
+        child: Shortcuts(
+          shortcuts: const {
+            SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
+          },
+          child: RouteDismissActions(
+            child: Focus(
+              autofocus: true,
+              child: ConstrainedBox(
+                constraints: shrink
+                    ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
+                    : BoxConstraints.tight(Size(w, h)),
+                child: MenuSurface(child: content),
+              ),
             ),
           ),
         ),
@@ -349,9 +359,10 @@ class ScreenScaffold extends StatelessWidget {
     return ColoredBox(
       color: c.bgPrimary,
       child: Padding(
+        // The keyboard covers the gesture bar, so the larger of the two.
         padding: EdgeInsets.only(
           top: mq.padding.top,
-          bottom: mq.padding.bottom,
+          bottom: math.max(mq.padding.bottom, mq.viewInsets.bottom),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

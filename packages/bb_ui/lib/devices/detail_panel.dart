@@ -9,7 +9,8 @@ import '../layout.dart';
 
 /// One label and value pair in a [DetailPanel] or on its own. The label has a
 /// fixed column, so several rows line up. A [mono] value is for identifiers
-/// and addresses.
+/// and addresses. A [trailing] widget (a button, an icon) follows the value,
+/// and [copyable] adds the copy button there.
 class KeyValueRow extends StatelessWidget {
   const KeyValueRow(
     this.label,
@@ -17,10 +18,16 @@ class KeyValueRow extends StatelessWidget {
     super.key,
     this.mono = false,
     this.labelWidth = Sizes.labelColumn,
+    this.copyable = false,
+    this.trailing,
   });
   final String label, value;
   final bool mono;
   final double labelWidth;
+
+  /// Puts a copy button for [value] after it, before [trailing].
+  final bool copyable;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +36,10 @@ class KeyValueRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.xxs),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
+        // A button has no baseline, so a row with one centres instead.
+        crossAxisAlignment: copyable || trailing != null
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
           SizedBox(
@@ -47,6 +57,8 @@ class KeyValueRow extends StatelessWidget {
                   )
                 : Text(value, style: ts(ty.ui, c.textPrimary)),
           ),
+          if (copyable) ...[const Gap(Space.xxs), CopyButton(value)],
+          if (trailing != null) ...[const Gap(Space.xxs), trailing!],
         ],
       ),
     );

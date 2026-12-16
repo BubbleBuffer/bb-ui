@@ -239,6 +239,28 @@
 .bb-plain-input::selection {
   background: var(--bb-text-selection);
 }
+.bb-plain[data-multiline] .bb-plain-box {
+  height: auto;
+}
+.bb-plain[data-multiline] .bb-plain-input {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: calc(var(--bb-plain-line) * var(--bb-plain-min-lines, 1));
+  max-height: calc(var(--bb-plain-line) * var(--bb-plain-max-lines, 1));
+  field-sizing: content;
+  resize: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bb-plain[data-multiline] .bb-plain-placeholder {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: calc(var(--bb-plain-line) * var(--bb-plain-max-lines, 1));
+}
 .bb-plain-placeholder {
   position: absolute;
   inset: 0;
@@ -282,6 +304,15 @@
 .bb-search-lead {
   color: var(--bb-icon-tertiary);
   flex: none;
+}
+
+/* System insets (system_insets.dart) */
+.bb-system-insets {
+  box-sizing: border-box;
+  width: fit-content;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bb-insets-color);
 }
 
 /* Menus (menu.dart) */

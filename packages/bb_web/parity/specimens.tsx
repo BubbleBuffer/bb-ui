@@ -3,7 +3,7 @@
 import type { JSX } from '@solidjs/web';
 import {
   AppTooltip, ConfirmBox, DialogButton, FieldFrame, IconBtn, InputBox, MenuHeader, MenuItem, MenuList, MenuSeparator,
-  MenuSurface, ObscuredField, PlainField, PrimaryButton, SearchField, SecondaryButton, TextBtn,
+  MenuSurface, ObscuredField, PlainField, PrimaryButton, SearchField, SecondaryButton, SystemInsets, TextBtn,
   pickIntent, showConfirm, showModalPanel, showPopover, valueIntent,
   type Intent,
 } from '../src/index.ts';
@@ -67,6 +67,7 @@ const registry: Record<string, (p: Json) => JSX.Element> = {
   ConfirmBox: (p) => <ConfirmBox {...(p as any)} onDone={p.onDone ?? (() => {})} />,
   FieldFrame: (p) => <FieldFrame {...(p as any)} />,
   InputBox: (p) => <InputBox {...(p as any)} />,
+  SystemInsets: (p) => <SystemInsets {...(p as any)} />,
   PlainField: (p) => <PlainField {...(p as any)} placeholder={p.placeholder ?? ''} />,
   ObscuredField: (p) => <ObscuredField {...(p as any)} />,
   SearchField: (p) => <SearchField {...(p as any)} onChanged={p.onChanged ?? (() => {})} />,

@@ -102,6 +102,7 @@ void openRoute(RunContext run, Json spec) {
 
 String? _str(Json p, String k) => p[k] as String?;
 double? _num(Json p, String k) => (p[k] as num?)?.toDouble();
+int? _int(Json p, String k) => (p[k] as num?)?.toInt();
 bool _bool(Json p, String k) => p[k] == true;
 Key? _key(Json p) =>
     p['key'] == null ? null : ValueKey<String>(p['key']! as String);
@@ -263,7 +264,6 @@ final Map<String, NodeBuilder> registry = {
     spacing: _num(p, 'gap') ?? 0,
     children: _children(c, p, run),
   ),
-
   // Buttons.
   'PrimaryButton': (c, p, run) => PrimaryButton(
     key: _key(p),
@@ -400,8 +400,15 @@ final Map<String, NodeBuilder> registry = {
       autofocus: _bool(p, 'autofocus'),
       semanticLabel: _str(p, 'semanticLabel'),
       leading: _ico(p, 'leading'),
+      minLines: _int(p, 'minLines'),
+      maxLines: _int(p, 'maxLines') ?? 1,
+      readOnly: _bool(p, 'readOnly'),
     );
   },
+  'SystemInsets': (c, p, run) => SystemInsets(
+    color: _color(c, p, 'color')!,
+    child: _child(c, p, 'child', run)!,
+  ),
   'ObscuredField': (c, p, run) {
     final (controller, focus) = _fieldState(run, p);
     return ObscuredField(

@@ -15,13 +15,14 @@ export type TextInputAction = 'none' | 'done' | 'go' | 'search' | 'send' | 'next
 export type TextCapitalization = 'none' | 'words' | 'sentences' | 'characters';
 
 const capitalization: Record<TextCapitalization, string> = { none: 'off', words: 'words', sentences: 'sentences', characters: 'characters' };
+const enterKeyHint = (action: TextInputAction): string => (action === 'newline' ? 'enter' : action);
 
 export interface PlainFieldProps {
   id?: string;
   /** The text the field starts with. */
   value?: string;
   /** Called with the element, to focus it or read its selection. */
-  inputRef?: (el: HTMLInputElement) => void;
+  inputRef?: (el: HTMLInputElement | HTMLTextAreaElement) => void;
   /** A TypeScale role; the text is in `textPrimary`. */
   style?: TypeRole;
   placeholder: string;
@@ -40,10 +41,17 @@ export interface PlainFieldProps {
   semanticLabel?: string;
   /** A glyph before the text, for example a magnifier on a search field. */
   leading?: Ico;
+  /** Lines the field takes while its text is shorter; default 1. */
+  minLines?: number;
+  /** Most lines the field grows to; text scrolls beyond. Default 1. */
+  maxLines?: number;
+  /** Focusable and selectable, but not editable. */
+  readOnly?: boolean;
 }
 
 export function PlainField(props: PlainFieldProps): JSX.Element {
   const [text, setText] = createSignal(props.value ?? '');
+  const multiline = () => (props.maxLines ?? 1) !== 1;
   return (
     <PlainInput
       id={props.id}
@@ -52,7 +60,10 @@ export function PlainField(props: PlainFieldProps): JSX.Element {
       placeholder={props.placeholder}
       label={props.semanticLabel ?? props.placeholder}
       autofocus={props.autofocus}
-      enterKeyHint={props.textInputAction ?? 'search'}
+      enterKeyHint={enterKeyHint(props.textInputAction ?? (multiline() ? 'newline' : 'search'))}
+      minLines={props.minLines}
+      maxLines={props.maxLines ?? 1}
+      readOnly={props.readOnly}
       autocapitalize={capitalization[props.textCapitalization ?? 'none']}
       autocorrect={props.autocorrect ?? true}
       inputMode={props.keyboardType}
@@ -72,7 +83,7 @@ export interface SearchFieldProps {
   id?: string;
   /** The text the field starts with. */
   value?: string;
-  inputRef?: (el: HTMLInputElement) => void;
+  inputRef?: (el: HTMLInputElement | HTMLTextAreaElement) => void;
   onChanged: (text: string) => void;
   placeholder?: string;
   /** The id of the text input inside the pill. */
@@ -85,7 +96,7 @@ const mediumWidth = 600;
 export function SearchField(props: SearchFieldProps): JSX.Element {
   const [text, setText] = createSignal(props.value ?? '');
   const localScope = createActionScope(localActions);
-  let input: HTMLInputElement | undefined;
+  let input: HTMLInputElement | HTMLTextAreaElement | undefined;
   const clear = localIntent(() => {
     setText('');
     input?.focus({ preventScroll: true });
@@ -150,7 +161,7 @@ export interface ObscuredFieldProps {
   id?: string;
   /** The text the field starts with. */
   value?: string;
-  inputRef?: (el: HTMLInputElement) => void;
+  inputRef?: (el: HTMLInputElement | HTMLTextAreaElement) => void;
   /** Default `Passphrase`. */
   placeholder?: string;
   autofocus?: boolean;
@@ -178,7 +189,7 @@ export function ObscuredField(props: ObscuredFieldProps): JSX.Element {
           placeholder={placeholder()}
           label={props.semanticLabel ?? placeholder()}
           autofocus={props.autofocus}
-          enterKeyHint={props.textInputAction ?? 'done'}
+          enterKeyHint={enterKeyHint(props.textInputAction ?? 'done')}
           autocorrect={false}
           inputMode="text"
           inputRef={props.inputRef}

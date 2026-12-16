@@ -75,16 +75,26 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
   ),
   CatalogEntry(
     'SettingsHeading',
-    (context, _) => const Examples([
-      Example(
+    (context, _) => Examples([
+      const Example(
         'Heading',
         SizedBox(width: Widths.form, child: SettingsHeading('Sync')),
       ),
-      Example(
+      const Example(
         'Primary',
         SizedBox(
           width: Widths.form,
           child: SettingsHeading('Appearance', primary: true, top: Space.lg),
+        ),
+      ),
+      Example(
+        'With action',
+        SizedBox(
+          width: Widths.form,
+          child: SettingsHeading(
+            'Sync',
+            action: TextBtn('Add', icon: Ico.plus, intent: pressed),
+          ),
         ),
       ),
     ]),

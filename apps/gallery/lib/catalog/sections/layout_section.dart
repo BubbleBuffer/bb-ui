@@ -115,4 +115,23 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
         ),
     ]),
   ),
+  CatalogEntry(
+    'SystemInsets',
+    (context, _) => Examples([
+      Example(
+        'Pane',
+        Stage(
+          width: Widths.dialog,
+          height: Sample.shortFrame,
+          child: SystemInsets(
+            color: context.colors.bgSecondary,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: sample(context, 'Content clear of the system bars'),
+            ),
+          ),
+        ),
+      ),
+    ]),
+  ),
 ]);
