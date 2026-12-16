@@ -1042,7 +1042,7 @@
             "id": "files",
             "label": "Files, 4",
             "enabled": true,
-            "focused": false,
+            "focused": true,
             "selected": true,
             "rect": [
               24,
@@ -1999,7 +1999,7 @@
             "id": "a",
             "label": "Alpha",
             "enabled": true,
-            "focused": false,
+            "focused": true,
             "selected": true,
             "rect": [
               24,
@@ -2184,7 +2184,7 @@
             "id": "a",
             "label": "Alpha",
             "enabled": true,
-            "focused": false,
+            "focused": true,
             "selected": true,
             "rect": [
               24,
@@ -2369,7 +2369,7 @@
             "id": "a",
             "label": "Alpha",
             "enabled": true,
-            "focused": false,
+            "focused": true,
             "selected": true,
             "rect": [
               24,
@@ -2554,7 +2554,7 @@
             "id": "a",
             "label": "Alpha",
             "enabled": true,
-            "focused": false,
+            "focused": true,
             "selected": true,
             "rect": [
               24,
@@ -2739,7 +2739,7 @@
             "id": "a",
             "label": "Alpha",
             "enabled": true,
-            "focused": false,
+            "focused": true,
             "selected": true,
             "rect": [
               24,
