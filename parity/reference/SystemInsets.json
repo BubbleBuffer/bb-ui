@@ -1,0 +1,232 @@
+{
+  "component": "SystemInsets",
+  "cases": {
+    "basic": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Pane",
+            "rect": [
+              24,
+              24,
+              32.4,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              32.4,
+              20
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "Pane",
+            "rect": [
+              24,
+              24.9,
+              32.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SystemInsets/basic.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Pane",
+            "rect": [
+              24,
+              24,
+              32.4,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              32.4,
+              20
+            ],
+            "fill": "#2a2d33ff"
+          },
+          {
+            "kind": "text",
+            "text": "Pane",
+            "rect": [
+              24,
+              24.9,
+              32.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SystemInsets/basic.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Pane",
+            "rect": [
+              24,
+              24,
+              34.7,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              34.7,
+              20
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "Pane",
+            "rect": [
+              24,
+              24.3,
+              34.7,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SystemInsets/basic.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Pane",
+            "rect": [
+              24,
+              24,
+              29.6,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              29.6,
+              19
+            ],
+            "fill": "#fffaf1ff"
+          },
+          {
+            "kind": "text",
+            "text": "Pane",
+            "rect": [
+              24,
+              25.1,
+              29.6,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SystemInsets/basic.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Pane",
+            "rect": [
+              24,
+              24,
+              29.6,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              29.6,
+              19
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Pane",
+            "rect": [
+              24,
+              25.1,
+              29.6,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/SystemInsets/basic.pawth-dark.start.png"
+      }
+    ]
+  }
+}

@@ -694,6 +694,240 @@
         ],
         "shot": "shots/PlainField/style.light.start.png"
       }
+    ],
+    "multiline": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "note",
+            "label": "Note",
+            "value": "A long note that wraps across three lines of words",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "A long note that wraps across three lines of words",
+            "rect": [
+              0,
+              0.9,
+              154.2,
+              59.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/multiline.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "note",
+            "label": "Note",
+            "value": "A long note that wraps across three lines of words",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "A long note that wraps across three lines of words",
+            "rect": [
+              0,
+              0.9,
+              154.2,
+              59.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/multiline.dark.start.png"
+      }
+    ],
+    "capped": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "capped",
+            "label": "Capped",
+            "value": "This text is longer than the two lines that the field shows so the rest is cut off",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "This text is longer than the two lines that the field shows so the rest is cut off",
+            "rect": [
+              0,
+              0.9,
+              158.2,
+              39.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/capped.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "capped",
+            "label": "Capped",
+            "value": "This text is longer than the two lines that the field shows so the rest is cut off",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "This text is longer than the two lines that the field shows so the rest is cut off",
+            "rect": [
+              0,
+              0.9,
+              158.2,
+              39.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/capped.dark.start.png"
+      }
+    ],
+    "readonly": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "locked",
+            "label": "Locked",
+            "value": "Locked text",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Locked text",
+            "rect": [
+              0,
+              0.9,
+              77.4,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/readonly.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "locked",
+            "label": "Locked",
+            "value": "Locked text",
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              160,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Locked text",
+            "rect": [
+              0,
+              0.9,
+              77.4,
+              19.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/PlainField/readonly.dark.start.png"
+      }
     ]
   }
 }

@@ -7,6 +7,8 @@ export { IconBtn, PrimaryButton, SecondaryButton, TextBtn } from './components/b
 export type { IconBtnProps, PrimaryButtonProps, SecondaryButtonProps, TextBtnProps } from './components/buttons.tsx';
 export { AppTooltip } from './components/tooltip.tsx';
 export type { AppTooltipProps } from './components/tooltip.tsx';
+export { SystemInsets } from './components/system-insets.tsx';
+export type { SystemInsetsProps } from './components/system-insets.tsx';
 export { PlainField, FieldFrame, SearchField, ObscuredField } from './components/fields.tsx';
 export type { PlainFieldProps, FieldFrameProps, SearchFieldProps, ObscuredFieldProps, TextInputAction, TextCapitalization } from './components/fields.tsx';
 export { MenuSurface, MenuHeader, MenuItem, MenuSeparator, MenuList } from './components/menu.tsx';

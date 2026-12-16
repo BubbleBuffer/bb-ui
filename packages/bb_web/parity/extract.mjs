@@ -236,6 +236,39 @@ export function extractPaint(options) {
       }
       return;
     }
+    if (el instanceof HTMLTextAreaElement) {
+      const value = el.value;
+      if (value) {
+        const saved = mirror.style.cssText;
+        const innerLeft = rect.left + px(cs.borderLeftWidth) + px(cs.paddingLeft);
+        const innerTop = rect.top + px(cs.borderTopWidth) + px(cs.paddingTop) - el.scrollTop;
+        const width = rect.width - px(cs.borderLeftWidth) - px(cs.borderRightWidth) - px(cs.paddingLeft) - px(cs.paddingRight);
+        mirror.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;';
+        mirror.style.whiteSpace = 'pre-wrap';
+        mirror.style.overflowWrap = 'anywhere';
+        mirror.style.width = `${width}px`;
+        mirror.style.font = cs.font;
+        mirror.style.fontVariationSettings = cs.fontVariationSettings;
+        mirror.style.letterSpacing = cs.letterSpacing;
+        mirror.style.lineHeight = cs.lineHeight;
+        mirror.textContent = value;
+        const range = document.createRange();
+        range.selectNodeContents(mirror);
+        const mrect = mirror.getBoundingClientRect();
+        const dx = innerLeft - mrect.left;
+        const dy = innerTop - mrect.top;
+        const rects = [...range.getClientRects()].filter((r) => r.width > 0).map((r) => ({
+          left: r.left + dx,
+          top: r.top + dy,
+          right: r.right + dx,
+          bottom: r.bottom + dy,
+          width: r.width,
+        }));
+        mirror.style.cssText = saved;
+        if (rects.length) paragraph([{ text: value, owner: el, rects }], opacity);
+      }
+      return;
+    }
     // An element with text of its own, or inline children, makes one paragraph.
     if (!isInline(el)) paragraph(runsOf(el), opacity);
     for (const child of el.children) walk(child);
@@ -253,7 +286,7 @@ export function findControl(key) {
   let el;
   if (key.startsWith('label:')) {
     const want = key.slice(6);
-    el = [...document.querySelectorAll('button, input, [role]')].find(
+    el = [...document.querySelectorAll('button, input, textarea, [role]')].find(
       (e) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim() === want,
     );
   } else {

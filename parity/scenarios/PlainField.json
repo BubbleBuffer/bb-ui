@@ -30,6 +30,61 @@
       "stage": [320, 100],
       "themes": ["light"],
       "child": { "Box": { "width": 240, "child": { "PlainField": { "key": "title", "text": "Large", "placeholder": "Title", "style": "h3" } } } }
+    },
+    {
+      "name": "multiline",
+      "stage": [320, 140],
+      "themes": ["light", "dark"],
+      "child": {
+        "Box": {
+          "width": 160,
+          "child": {
+            "PlainField": {
+              "key": "note",
+              "text": "A long note that wraps across three lines of words",
+              "minLines": 2,
+              "maxLines": 3,
+              "semanticLabel": "Note"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "capped",
+      "stage": [320, 120],
+      "themes": ["light", "dark"],
+      "child": {
+        "Box": {
+          "width": 160,
+          "child": {
+            "PlainField": {
+              "key": "capped",
+              "text": "This text is longer than the two lines that the field shows so the rest is cut off",
+              "maxLines": 2,
+              "semanticLabel": "Capped"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "readonly",
+      "stage": [320, 100],
+      "themes": ["light", "dark"],
+      "child": {
+        "Box": {
+          "width": 160,
+          "child": {
+            "PlainField": {
+              "key": "locked",
+              "text": "Locked text",
+              "readOnly": true,
+              "semanticLabel": "Locked"
+            }
+          }
+        }
+      }
     }
   ]
 }

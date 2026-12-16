@@ -118,16 +118,43 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
   ),
   CatalogEntry(
     'KeyValueRow',
-    (context, _) => const Examples([
-      Example(
+    (context, _) => Examples([
+      const Example(
         'Plain',
         SizedBox(width: Widths.picker, child: KeyValueRow('Mode', 'Game')),
       ),
-      Example(
+      const Example(
         'Mono',
         SizedBox(
           width: Widths.picker,
           child: KeyValueRow('Relay', 'play.example.net', mono: true),
+        ),
+      ),
+      const Example(
+        'Copyable, mono',
+        SizedBox(
+          width: Widths.picker,
+          child: KeyValueRow(
+            'Relay',
+            'play.example.net',
+            copyable: true,
+            mono: true,
+          ),
+        ),
+      ),
+      Example(
+        'With trailing icon button',
+        SizedBox(
+          width: Widths.picker,
+          child: KeyValueRow(
+            'Name',
+            'Studio PC',
+            trailing: IconBtn(
+              Ico.settings,
+              semanticLabel: 'Settings',
+              intent: pressed,
+            ),
+          ),
         ),
       ),
     ]),

@@ -1,0 +1,15 @@
+{
+  "component": "SystemInsets",
+  "cases": [
+    {
+      "name": "basic",
+      "stage": [320, 120],
+      "child": {
+        "SystemInsets": {
+          "color": "bgSecondary",
+          "child": { "Text": { "text": "Pane" } }
+        }
+      }
+    }
+  ]
+}

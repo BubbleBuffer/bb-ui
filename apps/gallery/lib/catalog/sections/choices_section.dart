@@ -35,6 +35,22 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         'Disabled, on',
         Toggle(value: true, semanticLabel: 'Sync', intent: _unavailable),
       ),
+      Example(
+        'With label',
+        Live<bool>(
+          initial: true,
+          builder: (context, value, put) =>
+              Toggle(value: value, label: 'On', intent: put),
+        ),
+      ),
+      Example(
+        'Pending',
+        Live<bool>(
+          initial: true,
+          builder: (context, value, put) =>
+              Toggle(value: value, label: 'On', pending: true, intent: put),
+        ),
+      ),
     ]),
   ),
   CatalogEntry(
