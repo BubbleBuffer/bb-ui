@@ -29,19 +29,25 @@ Future<(TextEditingController, FocusNode)> _pump(
       density: Density.pointer,
       child: WidgetsApp(
         color: AppColors.light.bgPrimary,
-        builder: (context, _) => Align(
-          alignment: Alignment.topLeft,
-          child: SizedBox(
-            width: 160,
-            child: PlainField(
-              key: const ValueKey('field'),
-              controller: controller,
-              focusNode: focus,
-              style: ts(context.type.ui, context.colors.textPrimary),
-              placeholder: 'Name',
-              minLines: minLines,
-              maxLines: maxLines,
-              readOnly: readOnly,
+        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (context, _, _) => builder(context),
+        ),
+        home: Builder(
+          builder: (context) => Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 160,
+              child: PlainField(
+                key: const ValueKey('field'),
+                controller: controller,
+                focusNode: focus,
+                style: ts(context.type.ui, context.colors.textPrimary),
+                placeholder: 'Name',
+                minLines: minLines,
+                maxLines: maxLines,
+                readOnly: readOnly,
+              ),
             ),
           ),
         ),
