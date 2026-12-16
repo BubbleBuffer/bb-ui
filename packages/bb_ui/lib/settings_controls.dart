@@ -640,7 +640,7 @@ class _SettingsFieldState extends State<SettingsField> {
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           borderRadius: context.shape.field,
-          border: Border.all(color: c.dangerInk),
+          border: Border.all(color: c.palette.dangerInk),
         ),
         child: field,
       );
@@ -665,7 +665,7 @@ class _SettingsFieldState extends State<SettingsField> {
           const Gap(Space.xs),
           Text(
             error,
-            style: ts(ty.uiSmall, c.dangerInk, weight: Weight.regular),
+            style: ts(ty.uiSmall, c.palette.dangerInk, weight: Weight.regular),
           ),
         ],
       ],

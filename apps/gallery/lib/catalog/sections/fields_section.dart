@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 
 import '../catalog_model.dart';
 
+const _twoLines = 2, _threeLines = 3, _fourLines = 4;
+
 final fieldsSection = CatalogSection('fields', 'Fields', [
   CatalogEntry(
     'SettingsField',
@@ -138,7 +140,7 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
                 focusNode: focus,
                 style: ts(context.type.ui, context.colors.textPrimary),
                 placeholder: 'Notes',
-                maxLines: 3,
+                maxLines: _threeLines,
               ),
             ),
           ),
@@ -155,8 +157,8 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
                 focusNode: focus,
                 style: ts(context.type.ui, context.colors.textPrimary),
                 placeholder: 'Notes',
-                minLines: 2,
-                maxLines: 4,
+                minLines: _twoLines,
+                maxLines: _fourLines,
               ),
             ),
           ),

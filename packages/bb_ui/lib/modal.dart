@@ -81,7 +81,7 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     final w = (size.width - 2 * Space.xxxl).clamp(Widths.panel, width);
     final room = math.max(0.0, size.height - keyboard - 2 * Space.xxxl);
-    final h = room.clamp(math.min(Heights.dialogMin, room), height);
+    final h = room.clamp(math.min(Heights.dialogMin, room), height).toDouble();
     // A panel that is as tall as its content scrolls when the keyboard leaves
     // it less room; a fixed panel holds a body that scrolls itself.
     final content = shrink
