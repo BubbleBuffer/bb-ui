@@ -4,7 +4,6 @@ DetailPanel
 FoldableStackCard
 InputBox
 MarkedList
-MenuHeader
 MenuSeparator
 MetricsPanel
 OneTimeCode

@@ -2580,6 +2580,634 @@
         ],
         "shot": "shots/TextBtn/keyHint.light.1-hover-more.png"
       }
+    ],
+    "compact": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              63.9,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "Show the original messages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              110,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              29,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              50,
+              28.2,
+              29.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              61,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Show the original messages",
+            "rect": [
+              50,
+              60.2,
+              71.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/TextBtn/compact.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              63.9,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "Show the original messages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              110,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              63.9,
+              24
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              28,
+              14,
+              14
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              50,
+              27.2,
+              29.9,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              61,
+              14,
+              14
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Show the original messages",
+            "rect": [
+              50,
+              60.2,
+              71.9,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/TextBtn/compact.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              66.3,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "Show the original messages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              110,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              66.3,
+              24
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              28,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              50,
+              27,
+              32.3,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              61,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Show the original messages",
+            "rect": [
+              50,
+              60,
+              70.3,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 16,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/TextBtn/compact.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              62.7,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "Show the original messages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              110,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              62.7,
+              24
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              28,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              50,
+              27.2,
+              28.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              61,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Show the original messages",
+            "rect": [
+              50,
+              60.2,
+              75.3,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/TextBtn/compact.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              62.7,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "Show the original messages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              110,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              62.7,
+              24
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              28,
+              14,
+              14
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              50,
+              27.2,
+              28.7,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              61,
+              14,
+              14
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Show the original messages",
+            "rect": [
+              50,
+              60.2,
+              75.3,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/TextBtn/compact.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover open",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              63.9,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "Show the original messages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              56,
+              110,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              63.9,
+              24
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              28,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              50,
+              27.2,
+              29.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "plus",
+            "rect": [
+              32,
+              61,
+              14,
+              14
+            ],
+            "color": "#282a2fff",
+            "stroke": 2.5
+          },
+          {
+            "kind": "text",
+            "text": "Show the original messages",
+            "rect": [
+              50,
+              60.2,
+              71.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16,
+            "ellipsis": true
+          }
+        ],
+        "shot": "shots/TextBtn/compact.light.1-hover-open.png"
+      }
     ]
   }
 }

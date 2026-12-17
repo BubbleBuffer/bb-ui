@@ -240,7 +240,12 @@ void main() {
     final normalIcon = t.getSize(find.byType(Icon20)).width;
     await _pump(
       t,
-      TextBtn('Open', icon: Ico.plus, size: ControlSize.xs, intent: const Ping()),
+      TextBtn(
+        'Open',
+        icon: Ico.plus,
+        size: ControlSize.xs,
+        intent: const Ping(),
+      ),
     );
     expect(fontOf(), lessThan(normalFont));
     expect(t.getSize(find.byType(Icon20)).width, lessThan(normalIcon));
