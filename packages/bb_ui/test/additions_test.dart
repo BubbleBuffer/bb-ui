@@ -230,4 +230,60 @@ void main() {
     // Let the double-tap tracker's timer run out.
     await t.pump(const Duration(seconds: 1));
   });
+
+  testWidgets('TextBtn at ControlSize.xs is the compact form and cuts a long '
+      'label with an ellipsis', (t) async {
+    double fontOf() => t.widget<Text>(find.text('Open')).style!.fontSize!;
+
+    await _pump(t, TextBtn('Open', icon: Ico.plus, intent: const Ping()));
+    final normalFont = fontOf();
+    final normalIcon = t.getSize(find.byType(Icon20)).width;
+    await _pump(
+      t,
+      TextBtn(
+        'Open',
+        icon: Ico.plus,
+        size: ControlSize.xs,
+        intent: const Ping(),
+      ),
+    );
+    expect(fontOf(), lessThan(normalFont));
+    expect(t.getSize(find.byType(Icon20)).width, lessThan(normalIcon));
+
+    await _pump(
+      t,
+      SizedBox(
+        width: 70,
+        child: TextBtn(
+          'Show the original messages',
+          icon: Ico.plus,
+          size: ControlSize.xs,
+          intent: const Ping(),
+        ),
+      ),
+    );
+    expect(t.takeException(), isNull);
+    expect(t.getSize(find.byType(TextBtn)).width, lessThanOrEqualTo(70));
+  });
+
+  testWidgets('SelectButton shows a menu header and a detail per option', (
+    t,
+  ) async {
+    await _pump(
+      t,
+      SelectButton<String>(
+        placeholder: 'Choose',
+        menuHeader: 'Model',
+        options: const ['a', 'b'],
+        labelOf: (o) => o.toUpperCase(),
+        detailOf: (o) => o == 'a' ? 'The first' : null,
+        intent: (v) => Ping(v),
+      ),
+    );
+    await t.tap(find.text('Choose'));
+    await t.pumpAndSettle();
+    expect(find.text('Model'), findsOneWidget);
+    expect(find.text('The first'), findsOneWidget);
+    expect(find.text('B'), findsOneWidget);
+  });
 }

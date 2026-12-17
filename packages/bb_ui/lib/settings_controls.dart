@@ -244,6 +244,8 @@ class SelectButton<T> extends StatelessWidget {
     required this.intent,
     this.title,
     this.placeholder = '',
+    this.menuHeader,
+    this.detailOf,
   });
 
   /// The chosen option; null while nothing is chosen.
@@ -259,6 +261,18 @@ class SelectButton<T> extends StatelessWidget {
   final Intent Function(T value) intent;
   final String? title;
 
+  /// A quiet line above the options in the popover. On a compact screen the
+  /// sheet shows it in place of [title].
+  final String? menuHeader;
+
+  /// A second, quieter line under an option's label; null or empty for none.
+  final String? Function(T option)? detailOf;
+
+  String? _detail(T option) {
+    final d = detailOf?.call(option);
+    return d == null || d.isEmpty ? null : d;
+  }
+
   Future<void> _open(BuildContext context, ValueChanged<T> change) async {
     T? picked;
     // A sheet on a phone-sized window, even from inside a narrow pane or
@@ -269,11 +283,13 @@ class SelectButton<T> extends StatelessWidget {
         (ctx) => LocalActions(
           child: SheetSurface(
             children: [
-              if (title != null) SheetHeader(title!),
+              if ((menuHeader ?? title) != null)
+                SheetHeader((menuHeader ?? title)!),
               for (final o in options)
                 SheetItem(
                   key: ValueKey('option-${labelOf(o)}'),
                   label: labelOf(o),
+                  detail: _detail(o),
                   selected: o == value,
                   intent: LocalIntent(() => Navigator.of(ctx).pop(o)),
                 ),
@@ -288,11 +304,13 @@ class SelectButton<T> extends StatelessWidget {
         (ctx) => LocalActions(
           child: MenuList(
             width: Widths.popover,
+            header: menuHeader,
             children: [
               for (final o in options)
                 MenuItem(
                   key: ValueKey('option-${labelOf(o)}'),
                   label: labelOf(o),
+                  detail: _detail(o),
                   intent: LocalIntent(() => Navigator.of(ctx).pop(o)),
                   trailing: o == value
                       ? Icon20(

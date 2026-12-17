@@ -165,16 +165,18 @@ export function TextBtn(props: TextBtnProps): JSX.Element {
   const scope = useScope();
   const run = () => intentHandler(scope, props.intent);
   const ink = () => roleColor(props.color === 'accent' ? 'accentText' : props.color);
+  // `xs` is the compact form: small type and a small icon.
+  const compact = () => props.size === 'xs';
   const common = () => ({
     id: props.id,
-    class: 'bb-hover bb-textbtn bb-type-ui',
+    class: `bb-hover bb-textbtn ${compact() ? 'bb-type-ui-small' : 'bb-type-ui'}`,
     'data-intent': props.intent.type,
     style: { '--bb-btn-h': `var(--bb-control-${props.size ?? 'sm'})`, '--bb-textbtn-ink': ink() },
   });
   const content = () => (
     <>
-      <Show when={props.icon}>{(icon) => <Glyph icon={icon()} size="md" />}</Show>
-      <span>{props.label}</span>
+      <Show when={props.icon}>{(icon) => <Glyph icon={icon()} size={compact() ? 'xs' : 'md'} />}</Show>
+      <span class="bb-textbtn-label">{props.label}</span>
       <Show when={props.keyHint}>{(hint) => <Keycap label={hint()} />}</Show>
     </>
   );

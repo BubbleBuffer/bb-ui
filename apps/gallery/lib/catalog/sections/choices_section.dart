@@ -224,6 +224,20 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         ),
       ),
       Example(
+        'Header and details',
+        Live<String>(
+          initial: 'Ask',
+          builder: (context, value, put) => SelectButton<String>(
+            value: value,
+            menuHeader: 'Notifications',
+            options: const ['Ask', 'Always', 'Never'],
+            labelOf: (option) => option,
+            detailOf: (option) => option == 'Ask' ? 'Once per session' : null,
+            intent: put,
+          ),
+        ),
+      ),
+      Example(
         'Disabled',
         SelectButton<String>(
           value: 'Ask',

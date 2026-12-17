@@ -45,6 +45,20 @@
         }
       },
       "steps": [{ "hover": "more" }]
+    },
+    {
+      "name": "compact",
+      "stage": [240, 120],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "TextBtn": { "key": "open", "label": "Open", "icon": "plus", "size": "xs", "intent": "Open" } },
+            { "TextBtn": { "key": "plain", "label": "Show more", "size": "xs", "intent": "More" } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "open" }]
     }
   ]
 }

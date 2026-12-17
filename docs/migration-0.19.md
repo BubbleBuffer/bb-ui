@@ -58,3 +58,15 @@ the new options or have an exhaustive `switch` over `StatusKind`.
 
 - New `Ico` entries for the glyphs apps used to declare by hand; they come from
   the Lucide set.
+
+## 0.19.1
+
+Additive; nothing needs to change.
+
+- `TextBtn(size: ControlSize.xs)` draws the label in the small type with a
+  14 px icon, to sit in a row of small text. Any `TextBtn` at `xs` is smaller
+  than before; the other sizes are unchanged. A label wider than the button
+  ends in an ellipsis.
+- `SelectButton(menuHeader: 'Model', detailOf: (o) => o.note)` adds a header
+  above the options and a second line under each option (null or empty for
+  none). `SheetItem(detail: ...)` is the same in a sheet.

@@ -186,8 +186,12 @@ class SheetItem extends StatelessWidget {
     this.leading,
     this.selected = false,
     this.danger = false,
+    this.detail,
   });
   final String label;
+
+  /// A second, quieter line under the label.
+  final String? detail;
 
   /// What a tap does. With no enabled Action for it the row is inert.
   final Intent intent;
@@ -226,9 +230,26 @@ class SheetItem extends StatelessWidget {
                         )),
               const Gap(Space.lg),
               Expanded(
-                child: Text(
-                  label,
-                  style: ts(context.type.body, color ?? c.textPrimary),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      label,
+                      style: ts(context.type.body, color ?? c.textPrimary),
+                    ),
+                    if (detail != null && detail!.isNotEmpty)
+                      Text(
+                        detail!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: ts(
+                          context.type.uiSmall,
+                          c.textTertiary,
+                          weight: Weight.regular,
+                        ),
+                      ),
+                  ],
                 ),
               ),
               if (selected)
