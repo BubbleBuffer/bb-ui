@@ -50,6 +50,12 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
             MenuItem(label: 'Default', intent: pressed),
             MenuItem(label: 'With icon', icon: Ico.pencil, intent: pressed),
             MenuItem(
+              label: 'With detail',
+              icon: Ico.pencil,
+              detail: 'Edits the title and the notes',
+              intent: pressed,
+            ),
+            MenuItem(
               label: 'Selected',
               icon: Ico.check,
               selected: true,

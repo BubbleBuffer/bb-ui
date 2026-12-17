@@ -56,6 +56,10 @@ that recording. Flutter is the reference.
   Its handler logs `X`, then runs the entry of `opens` for `X`. An intent in
   `disabled` has no enabled handler. `pick:V` is `PickIntent(V)`; it has no
   handler of its own, and what the route answered is logged as `result V`.
+  For a value control the scenario still gives its `intent` as `X`; the
+  harnesses build the value intent `X:V` for a value `V` and log `X:V`. An
+  entry `X` in `disabled` disables the whole control, while `X:V` disables
+  only that value.
 - `opens` shows a route: `showPopover` `{child}` (anchored to the control that
   was tapped last), `showModalPanel` `{width?, height?, shrink?, child}` or
   `showConfirm` `{...}`. When it closes, the log gets `result <value>`, with
@@ -78,7 +82,7 @@ Steps, each taking one action and then waiting until nothing moves:
 | `{"hover": K}` | Moves the mouse onto `K`; `null` moves it off the stage. |
 | `{"press": K}` | Holds the button down on `K`, until `{"release": true}`. |
 | `{"type": [K, text]}` | Focuses field `K` and replaces its text, as a user would. |
-| `{"key": chord}` | Presses `Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`, `Backspace` or an `Arrow…` key. |
+| `{"key": chord}` | Presses `Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`, `Backspace`, `Home`, `End` or an `Arrow…` key. |
 | `{"wait": ms}` | Lets time pass, for delays such as a tooltip's. |
 
 `K` is a key, or `label:Text` for the node with that label.

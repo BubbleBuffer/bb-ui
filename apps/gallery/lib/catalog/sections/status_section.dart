@@ -49,6 +49,20 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
           child: NoticeBanner(message: 'Saved to this device.'),
         ),
       ),
+      const Example(
+        'Compact',
+        SizedBox(
+          width: Widths.notice,
+          child: DismissScope(
+            child: NoticeBanner(
+              kind: NoticeKind.attention,
+              message: 'Changes are kept on this device.',
+              compact: true,
+              intent: DismissIntent(),
+            ),
+          ),
+        ),
+      ),
       Example(
         'Dismissible',
         Live<int>(
@@ -104,6 +118,13 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
         SizedBox(
           width: Widths.notice,
           child: EmptyState(icon: Ico.search, title: 'No results'),
+        ),
+      ),
+      const Example(
+        'Without icon',
+        SizedBox(
+          width: Widths.notice,
+          child: EmptyState(title: 'No results', message: 'Try another word.'),
         ),
       ),
     ]),
@@ -169,6 +190,20 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
           child: ProgressBar(value: Sample.progress, semanticLabel: 'Upload'),
         ),
       ),
+      Example(
+        'Thick, square, own colours',
+        SizedBox(
+          width: Widths.panel,
+          child: ProgressBar(
+            value: Sample.progress,
+            semanticLabel: 'Context',
+            height: Space.md,
+            borderRadius: BorderRadius.circular(Radii.sm),
+            color: context.colors.palette.attentionInk,
+            trackColor: context.colors.bgHover,
+          ),
+        ),
+      ),
       const Example(
         'Done',
         SizedBox(
@@ -207,5 +242,6 @@ String _pillLabel(StatusKind kind) => switch (kind) {
   StatusKind.active => 'Hosting',
   StatusKind.attention => '1 request',
   StatusKind.danger => 'Failed',
+  StatusKind.positive => 'Done',
   StatusKind.neutral => 'Idle',
 };

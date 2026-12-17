@@ -29,6 +29,22 @@
         }
       },
       "steps": [{ "hover": "off" }, { "tap": "off" }]
+    },
+    {
+      "name": "keyHint",
+      "stage": [320, 200],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "TextBtn": { "key": "more", "label": "Show more", "icon": "plus", "keyHint": "Ctrl+M", "intent": "More" } },
+            { "TextBtn": { "key": "open", "label": "Open", "color": "accent", "keyHint": "Ctrl+O", "intent": "Open" } },
+            { "TextBtn": { "key": "off", "label": "Off", "keyHint": "Ctrl+K", "intent": "Off" } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "more" }]
     }
   ]
 }

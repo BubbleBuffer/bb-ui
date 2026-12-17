@@ -13,7 +13,9 @@ enum NoticeKind { info, success, attention, danger }
 
 /// An inline message that stays where the thing it explains is: what
 /// happened, what is still true, and the narrowest next step ([actions]).
-/// [title] is optional; the message alone is a calm hint.
+/// [title] is optional; the message alone is a calm hint. A [compact] banner
+/// is outlined with no fill and less padding, for a message inside a dense
+/// pane; it keeps the icon, the message, the [actions] and the dismiss button.
 class NoticeBanner extends StatelessWidget {
   const NoticeBanner({
     super.key,
@@ -22,6 +24,7 @@ class NoticeBanner extends StatelessWidget {
     this.kind = NoticeKind.info,
     this.actions = const [],
     this.intent,
+    this.compact = false,
   });
   final String message;
   final String? title;
@@ -31,6 +34,9 @@ class NoticeBanner extends StatelessWidget {
   /// What the close button does; null draws no close button. `DismissIntent`
   /// inside a `DismissScope` hides the banner.
   final Intent? intent;
+
+  /// Outlined, with no fill and less padding.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -62,14 +68,11 @@ class NoticeBanner extends StatelessWidget {
       liveRegion: kind == NoticeKind.danger || kind == NoticeKind.attention,
       container: true,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(
-          Space.md,
-          Space.md,
-          Space.sm,
-          Space.md,
-        ),
+        padding: compact
+            ? const EdgeInsets.fromLTRB(Space.sm, Space.xs, Space.xxs, Space.xs)
+            : const EdgeInsets.fromLTRB(Space.md, Space.md, Space.sm, Space.md),
         decoration: BoxDecoration(
-          color: fill,
+          color: compact ? null : fill,
           borderRadius: context.shape.field,
           border: Border.all(color: line),
         ),
@@ -80,7 +83,7 @@ class NoticeBanner extends StatelessWidget {
               padding: const EdgeInsets.only(top: Space.hair),
               child: Icon20(icon, color: ink),
             ),
-            const Gap(Space.md),
+            Gap(compact ? Space.sm : Space.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,12 +137,14 @@ class NoticeBanner extends StatelessWidget {
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    required this.icon,
+    this.icon,
     required this.title,
     this.message,
     this.action,
   });
-  final Ico icon;
+
+  /// The mark above the title; null leaves the mark out.
+  final Ico? icon;
   final String title;
   final String? message;
   final Widget? action;
@@ -156,22 +161,24 @@ class EmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: Sizes.emptyMark,
-                height: Sizes.emptyMark,
-                decoration: BoxDecoration(
-                  color: c.bgHover,
-                  borderRadius: context.shape.panel,
-                ),
-                child: Center(
-                  child: Icon20(
-                    icon,
-                    size: IconSize.xxl,
-                    color: c.iconSecondary,
+              if (icon != null) ...[
+                Container(
+                  width: Sizes.emptyMark,
+                  height: Sizes.emptyMark,
+                  decoration: BoxDecoration(
+                    color: c.bgHover,
+                    borderRadius: context.shape.panel,
+                  ),
+                  child: Center(
+                    child: Icon20(
+                      icon!,
+                      size: IconSize.xxl,
+                      color: c.iconSecondary,
+                    ),
                   ),
                 ),
-              ),
-              const Gap(Space.lg),
+                const Gap(Space.lg),
+              ],
               Text(
                 title,
                 textAlign: TextAlign.center,

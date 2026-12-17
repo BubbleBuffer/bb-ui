@@ -41,6 +41,8 @@ export function MenuHeader(props: MenuHeaderProps): JSX.Element {
 export interface MenuItemProps {
   id?: string;
   label: string;
+  /** A second line under the label, quieter than it: a path, a model, a status. One line, cut with an ellipsis. */
+  detail?: string;
   /** What a tap does. With no enabled action for it the row is inert and drawn disabled. */
   intent: Intent;
   icon?: Ico;
@@ -81,6 +83,7 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
     'data-intent': props.intent.type,
     'data-selected': props.selected ? '' : undefined,
     'data-first-line': props.firstLine ? '' : undefined,
+    'data-detail': props.detail === undefined ? undefined : '',
     'data-dim': dim() ? '' : undefined,
     style: {
       '--bb-menu-ink': props.danger ? roleColor('inlineCodeText') : undefined,
@@ -93,7 +96,10 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
       <Show when={props.leading} fallback={<Show when={props.icon}>{(icon) => <Glyph icon={icon()} size="metricIcon" />}</Show>}>
         {props.leading}
       </Show>
-      <span class="bb-menu-label bb-type-item bb-w-regular">{props.label}</span>
+      <span class="bb-menu-text">
+        <span class="bb-menu-label bb-type-item bb-w-regular">{props.label}</span>
+        <Show when={props.detail}>{(text) => <span class="bb-menu-detail bb-type-ui-small bb-w-regular">{text()}</span>}</Show>
+      </span>
       {props.trailing}
     </>
   );

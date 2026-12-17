@@ -1,0 +1,70 @@
+{
+  "component": "TabStrip",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [320, 120],
+      "child": {
+        "TabStrip": {
+          "value": "files",
+          "semanticLabel": "Views",
+          "intent": "Tab",
+          "tabs": [
+            { "key": "files", "value": "files", "label": "Files", "icon": "folder", "count": 4 }
+          ]
+        }
+      },
+      "steps": [
+        { "hover": "label:Views" },
+        { "press": "label:Views" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" }
+      ]
+    },
+    {
+      "name": "keys",
+      "stage": [360, 120],
+      "child": {
+        "TabStrip": {
+          "value": "a",
+          "semanticLabel": "Views",
+          "intent": "Tab",
+          "tabs": [
+            { "key": "a", "value": "a", "label": "Alpha" },
+            { "key": "b", "value": "b", "label": "Beta", "icon": "search" },
+            { "key": "c", "value": "c", "label": "Gamma", "count": 2 }
+          ]
+        }
+      },
+      "steps": [
+        { "key": "Tab" },
+        { "key": "ArrowRight" },
+        { "key": "ArrowLeft" },
+        { "key": "Home" },
+        { "key": "End" }
+      ]
+    },
+    {
+      "name": "disabled",
+      "stage": [320, 120],
+      "disabled": ["Tab"],
+      "child": {
+        "TabStrip": {
+          "value": "a",
+          "semanticLabel": "Views",
+          "intent": "Tab",
+          "tabs": [
+            { "key": "a", "value": "a", "label": "Alpha" },
+            { "key": "b", "value": "b", "label": "Beta", "count": 1 }
+          ]
+        }
+      },
+      "steps": [
+        { "hover": "label:Views" },
+        { "tap": "a" },
+        { "key": "Tab" }
+      ]
+    }
+  ]
+}

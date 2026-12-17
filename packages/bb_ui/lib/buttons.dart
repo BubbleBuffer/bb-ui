@@ -8,6 +8,7 @@ import 'icons.dart';
 import 'tokens.dart';
 import 'tooltip.dart';
 import 'layout.dart';
+import 'palette/command_palette.dart' show Keycap;
 
 /// A square icon button: a [size] hit area with a [glyph]-sized icon.
 class IconBtn extends StatelessWidget {
@@ -100,12 +101,16 @@ class PrimaryButton extends StatelessWidget {
     this.size = ControlSize.xl,
     this.icon,
     this.expand = false,
+    this.keyHint,
   });
   final String label;
   final Intent intent;
   final ControlSize size;
   final Ico? icon;
   final bool expand;
+
+  /// The shortcut that does the same, shown after the label as a key cap.
+  final String? keyHint;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -147,6 +152,10 @@ class PrimaryButton extends StatelessWidget {
                     style: ts(context.type.ui, ink, weight: Weight.strong),
                   ),
                 ),
+                if (keyHint != null) ...[
+                  const Gap(Space.xs),
+                  Keycap(keyHint!, color: ink),
+                ],
               ],
             ),
           ),
@@ -169,6 +178,7 @@ class SecondaryButton extends StatelessWidget {
     this.icon,
     this.danger = false,
     this.expand = false,
+    this.keyHint,
   });
   final String label;
   final Intent intent;
@@ -176,6 +186,9 @@ class SecondaryButton extends StatelessWidget {
   final Ico? icon;
   final bool danger;
   final bool expand;
+
+  /// The shortcut that does the same, shown after the label as a key cap.
+  final String? keyHint;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -224,6 +237,10 @@ class SecondaryButton extends StatelessWidget {
                     style: ts(context.type.ui, ink, weight: Weight.strong),
                   ),
                 ),
+                if (keyHint != null) ...[
+                  const Gap(Space.xs),
+                  Keycap(keyHint!, color: ink),
+                ],
               ],
             ),
           ),
@@ -305,6 +322,7 @@ class TextBtn extends StatelessWidget {
     this.size = ControlSize.sm,
     this.color,
     this.icon,
+    this.keyHint,
   });
   final String label;
   final Intent intent;
@@ -313,6 +331,9 @@ class TextBtn extends StatelessWidget {
 
   /// A leading icon, drawn in the label's colour.
   final Ico? icon;
+
+  /// The shortcut that does the same, shown after the label as a key cap.
+  final String? keyHint;
 
   @override
   Widget build(BuildContext context) {
@@ -341,14 +362,20 @@ class TextBtn extends StatelessWidget {
             child: Center(
               widthFactor: 1,
               heightFactor: 1,
-              child: icon == null
+              child: icon == null && keyHint == null
                   ? Text(label, style: ts(context.type.ui, ink))
                   : Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon20(icon!, size: IconSize.md, color: ink),
-                        const Gap(Space.xs),
+                        if (icon != null) ...[
+                          Icon20(icon!, size: IconSize.md, color: ink),
+                          const Gap(Space.xs),
+                        ],
                         Text(label, style: ts(context.type.ui, ink)),
+                        if (keyHint != null) ...[
+                          const Gap(Space.xs),
+                          Keycap(keyHint!, color: ink),
+                        ],
                       ],
                     ),
             ),

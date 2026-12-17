@@ -15,6 +15,11 @@ function radiusStyle(radius: number | undefined): Record<string, string> {
   return radius === undefined || radius === Radii.md ? {} : { '--bb-hover-radius': `${radius}px` };
 }
 
+/** A small key label after a button's label: the shortcut, in the label's ink colour. */
+function Keycap(props: { label: string }): JSX.Element {
+  return <span class="bb-keycap">{props.label}</span>;
+}
+
 export interface IconBtnProps {
   id?: string;
   icon: Ico;
@@ -79,6 +84,8 @@ export interface PrimaryButtonProps {
   icon?: Ico;
   /** Fills the available width. */
   expand?: boolean;
+  /** The shortcut that does the same, shown after the label as a key cap. */
+  keyHint?: string;
 }
 
 export function PrimaryButton(props: PrimaryButtonProps) {
@@ -98,6 +105,7 @@ export function PrimaryButton(props: PrimaryButtonProps) {
     >
       <Show when={props.icon}>{(icon) => <Glyph icon={icon()} size="md" />}</Show>
       <span class="bb-btn-label bb-type-ui bb-w-strong">{props.label}</span>
+      <Show when={props.keyHint}>{(hint) => <Keycap label={hint()} />}</Show>
     </button>
   );
 }
@@ -113,6 +121,8 @@ export interface SecondaryButtonProps {
   danger?: boolean;
   /** Fills the available width. */
   expand?: boolean;
+  /** The shortcut that does the same, shown after the label as a key cap. */
+  keyHint?: string;
 }
 
 export function SecondaryButton(props: SecondaryButtonProps) {
@@ -133,6 +143,7 @@ export function SecondaryButton(props: SecondaryButtonProps) {
     >
       <Show when={props.icon}>{(icon) => <Glyph icon={icon()} size="md" />}</Show>
       <span class="bb-btn-label bb-type-ui bb-w-strong">{props.label}</span>
+      <Show when={props.keyHint}>{(hint) => <Keycap label={hint()} />}</Show>
     </button>
   );
 }
@@ -146,6 +157,8 @@ export interface TextBtnProps {
   color?: string;
   /** A leading icon, drawn in the label's colour. */
   icon?: Ico;
+  /** The shortcut that does the same, shown after the label as a key cap. */
+  keyHint?: string;
 }
 
 export function TextBtn(props: TextBtnProps): JSX.Element {
@@ -162,6 +175,7 @@ export function TextBtn(props: TextBtnProps): JSX.Element {
     <>
       <Show when={props.icon}>{(icon) => <Glyph icon={icon()} size="md" />}</Show>
       <span>{props.label}</span>
+      <Show when={props.keyHint}>{(hint) => <Keycap label={hint()} />}</Show>
     </>
   );
   return (

@@ -1,0 +1,1069 @@
+{
+  "component": "ResizeHandle",
+  "cases": {
+    "pointer": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/pointer.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/pointer.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/pointer.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/pointer.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/pointer.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover label:Resize panes",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/pointer.light.1-hover-label-Resize-panes.png"
+      },
+      {
+        "frame": "2:press label:Resize panes",
+        "theme": "light",
+        "log": [
+          "onDragStart"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/pointer.light.2-press-label-Resize-panes.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "onDragEnd true"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/pointer.light.3-release.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/pointer.light.4-hover-off.png"
+      }
+    ],
+    "keys": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/keys.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/keys.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/keys.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/keys.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/ResizeHandle/keys.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/keys.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key ArrowRight",
+        "theme": "light",
+        "log": [
+          "onNudge 16.0"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/keys.light.2-key-ArrowRight.png"
+      },
+      {
+        "frame": "3:key ArrowLeft",
+        "theme": "light",
+        "log": [
+          "onNudge -16.0"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/keys.light.3-key-ArrowLeft.png"
+      },
+      {
+        "frame": "4:key Shift+ArrowRight",
+        "theme": "light",
+        "log": [
+          "onNudge 64.0"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/keys.light.4-key-Shift-ArrowRight.png"
+      },
+      {
+        "frame": "5:key ArrowUp",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/keys.light.5-key-ArrowUp.png"
+      },
+      {
+        "frame": "6:key Enter",
+        "theme": "light",
+        "log": [
+          "onEven"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Resize panes",
+            "rect": [
+              24,
+              24,
+              10,
+              160
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              28,
+              36,
+              2,
+              136
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              16,
+              166
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/keys.light.6-key-Enter.png"
+      }
+    ],
+    "vertical": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#999da6ff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#999da6ff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              186,
+              16
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key ArrowDown",
+        "theme": "light",
+        "log": [
+          "onNudge 16.0"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              186,
+              16
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.light.2-key-ArrowDown.png"
+      },
+      {
+        "frame": "3:key ArrowUp",
+        "theme": "light",
+        "log": [
+          "onNudge -16.0"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Split rows",
+            "rect": [
+              24,
+              24,
+              180,
+              10
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              28,
+              156,
+              2
+            ],
+            "fill": "#6c645dff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "kind": "ring",
+            "rect": [
+              21,
+              21,
+              186,
+              16
+            ],
+            "width": 2,
+            "color": "#7ab7ffff",
+            "radius": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "shot": "shots/ResizeHandle/vertical.light.3-key-ArrowUp.png"
+      }
+    ]
+  }
+}

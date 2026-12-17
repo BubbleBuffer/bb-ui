@@ -56,7 +56,8 @@
   --bb-ring-inset: initial;
 }
 .bb-hover:focus-visible::after,
-.bb-field-frame:focus-within::after {
+.bb-field-frame:focus-within::after,
+.bb-resize:focus::after {
   content: "";
   position: absolute;
   inset: var(--bb-ring-inset, calc(-1 * var(--bb-size-focus-gap)));
@@ -148,6 +149,131 @@
 }
 .bb-textbtn:disabled {
   color: var(--bb-text-disabled);
+}
+.bb-keycap {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  padding: calc(var(--bb-space-hair) - var(--bb-stroke-hair)) calc(var(--bb-space-xs) - var(--bb-stroke-hair));
+  border: var(--bb-stroke-hair) solid var(--bb-border);
+  border-radius: var(--bb-radius-sm);
+  color: inherit;
+  font-family: var(--bb-font-mono);
+  font-size: var(--bb-type-ui-small-size);
+  line-height: var(--bb-type-ui-small-line);
+  font-weight: 400;
+  font-variation-settings: normal;
+  white-space: nowrap;
+}
+
+/* Tabs (tab_strip.dart) */
+.bb-tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bb-space-hair);
+  width: fit-content;
+  max-width: 100%;
+}
+.bb-tab {
+  --bb-hover-lift: 0;
+  --bb-tab-ink: var(--bb-text-secondary);
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  height: var(--bb-metric-list-row);
+  padding: 0 var(--bb-space-sm);
+  color: var(--bb-tab-ink);
+  white-space: nowrap;
+}
+.bb-tab[aria-selected="true"] {
+  --bb-tab-ink: var(--bb-text-primary);
+}
+.bb-tab:disabled {
+  --bb-tab-ink: var(--bb-text-disabled);
+}
+.bb-tab-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+}
+.bb-tab-row {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: var(--bb-space-xs);
+  min-height: calc(var(--bb-metric-list-row) - var(--bb-stroke-bold));
+}
+.bb-tab-icon {
+  display: flex;
+  flex: none;
+  color: var(--bb-icon-secondary);
+}
+.bb-tab:disabled .bb-tab-icon {
+  color: var(--bb-text-disabled);
+}
+.bb-tab-label,
+.bb-tab-count {
+  display: block;
+}
+.bb-tab-count {
+  padding: 0 var(--bb-space-xs);
+  border-radius: var(--bb-radius-pill);
+  background: var(--bb-bg-pressed);
+  color: var(--bb-tab-ink);
+  font-feature-settings: "tnum" 1;
+}
+.bb-tab-line {
+  display: block;
+  height: var(--bb-stroke-bold);
+  border-radius: var(--bb-radius-sm);
+  background: transparent;
+}
+.bb-tab[aria-selected="true"] .bb-tab-line {
+  background: var(--bb-tab-ink);
+}
+
+/* Resize handle (resize_handle.dart) */
+.bb-resize {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  outline: none;
+  border-radius: var(--bb-radius-md);
+  touch-action: none;
+}
+.bb-resize[data-axis="horizontal"] {
+  width: fit-content;
+  height: 100%;
+  padding: var(--bb-space-md) var(--bb-space-xxs);
+  cursor: col-resize;
+}
+.bb-resize[data-axis="vertical"] {
+  width: 100%;
+  height: fit-content;
+  padding: var(--bb-space-xxs) var(--bb-space-md);
+  cursor: row-resize;
+}
+.bb-resize-line {
+  display: block;
+  border-radius: var(--bb-radius-sm);
+  background: transparent;
+}
+.bb-resize[data-axis="horizontal"] .bb-resize-line {
+  width: var(--bb-stroke-bold);
+}
+.bb-resize[data-axis="vertical"] .bb-resize-line {
+  flex: 1 1 auto;
+  height: var(--bb-stroke-bold);
+}
+.bb-resize:hover .bb-resize-line,
+.bb-resize:focus .bb-resize-line,
+.bb-resize[data-active] .bb-resize-line,
+.bb-resize[data-dragging] .bb-resize-line {
+  background: var(--bb-thread-strong);
 }
 
 /* Tooltip (tooltip.dart) */
@@ -360,12 +486,29 @@
 .bb-menu-item .bb-icon {
   color: var(--bb-menu-icon, var(--bb-icon-primary));
 }
-.bb-menu-label {
+.bb-menu-text {
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
+}
+.bb-menu-item[data-detail] .bb-menu-text {
+  padding: var(--bb-space-xs) 0;
+}
+.bb-menu-label,
+.bb-menu-detail {
+  display: block;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.bb-menu-detail {
+  color: var(--bb-menu-detail-ink, var(--bb-text-tertiary));
+}
+.bb-menu-item[data-dim] .bb-menu-detail {
+  --bb-menu-detail-ink: var(--bb-text-disabled);
 }
 .bb-menu-separator {
   padding: var(--bb-space-xs) 0;
@@ -495,4 +638,9 @@
 .bb-dialog-btn[data-filled][data-accent]:disabled,
 .bb-dialog-btn[data-filled]:disabled {
   color: var(--bb-text-disabled);
+}
+
+/* The ring grows with its gap, as the Flutter painter's inflated rounded rect does. */
+.bb-resize:focus::after {
+  border-radius: calc(var(--bb-radius-md) + var(--bb-size-focus-gap));
 }

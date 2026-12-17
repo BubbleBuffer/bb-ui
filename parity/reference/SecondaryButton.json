@@ -1906,6 +1906,1616 @@
         ],
         "shot": "shots/SecondaryButton/sizes.light.start.png"
       }
+    ],
+    "keyHint": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit\nCtrl+E",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              138.6,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete\nCtrl+D",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              131.3,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off\nCtrl+K",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              109.5,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              138.6,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              38,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              93.1,
+              37,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+E",
+            "rect": [
+              99.1,
+              39.8,
+              44.5,
+              14.4
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              131.3,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.9,
+              42.8,
+              18.2
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              85.8,
+              91,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+D",
+            "rect": [
+              91.8,
+              93.8,
+              44.5,
+              14.4
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              109.5,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              37,
+              145.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              64,
+              145,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+K",
+            "rect": [
+              70,
+              147.8,
+              44.5,
+              14.4
+            ],
+            "color": "#b8ada1ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SecondaryButton/keyHint.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit\nCtrl+E",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              138.6,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete\nCtrl+D",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              131.3,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off\nCtrl+K",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              109.5,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              138.6,
+              46
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              36.9,
+              26.1,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              93.1,
+              36,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+E",
+            "rect": [
+              99.1,
+              38.8,
+              44.5,
+              14.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              131.3,
+              46
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#f0a06480"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.9,
+              42.8,
+              18.2
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              85.8,
+              91,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+D",
+            "rect": [
+              91.8,
+              93.8,
+              44.5,
+              14.4
+            ],
+            "color": "#f0a064ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              109.5,
+              46
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              37,
+              145.9,
+              21,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              64,
+              145,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#41444cff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+K",
+            "rect": [
+              70,
+              147.8,
+              44.5,
+              14.4
+            ],
+            "color": "#575b64ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SecondaryButton/keyHint.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit\nCtrl+E",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              144.2,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete\nCtrl+D",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              138.1,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off\nCtrl+K",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              114.7,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              144.2,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              36.3,
+              28,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              95,
+              36,
+              60.2,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+E",
+            "rect": [
+              101,
+              38.2,
+              48.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              138.1,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.3,
+              45.9,
+              19.5
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              88.9,
+              91,
+              60.2,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+D",
+            "rect": [
+              94.9,
+              93.2,
+              48.2,
+              15.6
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              114.7,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              37,
+              145.3,
+              22.5,
+              19.5
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              65.5,
+              145,
+              60.2,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+K",
+            "rect": [
+              71.5,
+              147.2,
+              48.2,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Fragment Mono",
+            "size": 13,
+            "weight": 400,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SecondaryButton/keyHint.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit\nCtrl+E",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              136.7,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete\nCtrl+D",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              128.3,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off\nCtrl+K",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              108,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              136.7,
+              46
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.6,
+              24.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              91.2,
+              36,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+E",
+            "rect": [
+              97.2,
+              38.8,
+              44.5,
+              14.4
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              128.3,
+              46
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              92.6,
+              39.8,
+              16.9
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              82.8,
+              91,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+D",
+            "rect": [
+              88.8,
+              93.8,
+              44.5,
+              14.4
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              108,
+              46
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              37,
+              146.6,
+              19.5,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              62.5,
+              145,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+K",
+            "rect": [
+              68.5,
+              147.8,
+              44.5,
+              14.4
+            ],
+            "color": "#625c558c",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SecondaryButton/keyHint.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit\nCtrl+E",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              136.7,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete\nCtrl+D",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              128.3,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off\nCtrl+K",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              108,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              136.7,
+              46
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#f3efe7ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              37.6,
+              24.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              91.2,
+              36,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+E",
+            "rect": [
+              97.2,
+              38.8,
+              44.5,
+              14.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              128.3,
+              46
+            ],
+            "fill": "#24262cff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#f0a06480"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              92.6,
+              39.8,
+              16.9
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              82.8,
+              91,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+D",
+            "rect": [
+              88.8,
+              93.8,
+              44.5,
+              14.4
+            ],
+            "color": "#f0a064ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              108,
+              46
+            ],
+            "fill": "#24262cff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              37,
+              146.6,
+              19.5,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              62.5,
+              145,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+K",
+            "rect": [
+              68.5,
+              147.8,
+              44.5,
+              14.4
+            ],
+            "color": "#c6baac8c",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SecondaryButton/keyHint.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover edit",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "edit",
+            "label": "Edit\nCtrl+E",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              138.6,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "delete",
+            "label": "Delete\nCtrl+D",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              78,
+              131.3,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Off\nCtrl+K",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              132,
+              109.5,
+              46
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              138.6,
+              46
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "icon",
+            "name": "pencil",
+            "rect": [
+              37,
+              37,
+              18,
+              18
+            ],
+            "color": "#282a2fff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Edit",
+            "rect": [
+              61,
+              36.9,
+              26.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              93.1,
+              36,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+E",
+            "rect": [
+              99.1,
+              38.8,
+              44.5,
+              14.4
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              78,
+              131.3,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#87401680"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              37,
+              91.9,
+              42.8,
+              18.2
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              85.8,
+              91,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+D",
+            "rect": [
+              91.8,
+              93.8,
+              44.5,
+              14.4
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              132,
+              109.5,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Off",
+            "rect": [
+              37,
+              145.9,
+              21,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              64,
+              145,
+              56.5,
+              20
+            ],
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 1,
+              "color": "#e4dccfff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Ctrl+K",
+            "rect": [
+              70,
+              147.8,
+              44.5,
+              14.4
+            ],
+            "color": "#b8ada1ff",
+            "family": "Fragment Mono",
+            "size": 12,
+            "weight": 400,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SecondaryButton/keyHint.light.1-hover-edit.png"
+      }
     ]
   }
 }

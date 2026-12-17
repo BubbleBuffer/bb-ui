@@ -20,7 +20,10 @@ const outDir = path.resolve(option('--out') ?? path.join(root, 'build/parity'));
 const scenarioDir = path.resolve(root, '../../parity/scenarios');
 const allThemes = ['light', 'dark', 'touch', 'pawth', 'pawth-dark'];
 
-const roleOf = { button: 'button', textbox: 'textbox', searchbox: 'textbox', dialog: 'dialog', StaticText: 'text' };
+const roleOf = {
+  button: 'button', textbox: 'textbox', searchbox: 'textbox', dialog: 'dialog', StaticText: 'text',
+  tab: 'tab', tablist: 'tablist', separator: 'separator',
+};
 
 /** Waits until fonts are loaded and no animation or transition runs. */
 async function settle(page) {
@@ -43,7 +46,7 @@ async function semantics(page, cdp) {
   // Text inside a control is read as the control's name, not on its own.
   const insideControl = (n) => {
     for (let p = byId.get(n.parentId); p; p = byId.get(p.parentId)) {
-      if (['button', 'textbox', 'searchbox'].includes(p.role?.value)) return true;
+      if (['button', 'textbox', 'searchbox', 'tab'].includes(p.role?.value)) return true;
     }
     return false;
   };
@@ -80,9 +83,9 @@ async function semantics(page, cdp) {
       }`,
     });
     const info = result.value;
-    if (role === 'text' && !String(node.name?.value ?? '').trim()) continue;
+    if (['text', 'tablist', 'separator'].includes(role) && !String(node.name?.value ?? '').trim()) continue;
     const entry = { role };
-    const control = role === 'button' || role === 'textbox';
+    const control = role === 'button' || role === 'textbox' || role === 'tab';
     if ((control || role === 'text') && info.id) entry.id = info.id;
     if (node.name?.value) entry.label = String(node.name.value);
     if (role === 'textbox') {

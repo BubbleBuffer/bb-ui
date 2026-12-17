@@ -7,7 +7,7 @@ holds the scenarios both kits play and the checks that keep them equal.
 Components: `IconBtn`, `PrimaryButton`, `SecondaryButton`, `TextBtn`,
 `AppTooltip`, `PlainField`, `FieldFrame`, `SearchField`, `ObscuredField`,
 `InputBox`, `MenuSurface`, `MenuHeader`, `MenuItem`, `MenuSeparator`,
-`MenuList`, `ConfirmBox`, `DialogButton`, and the route functions
+`MenuList`, `TabStrip`, `ResizeHandle`, `ConfirmBox`, `DialogButton`, and the route functions
 `showPopover`, `showModalPanel`, `showConfirm`.
 
 ## Use

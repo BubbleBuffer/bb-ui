@@ -13,6 +13,10 @@ export { PlainField, FieldFrame, SearchField, ObscuredField } from './components
 export type { PlainFieldProps, FieldFrameProps, SearchFieldProps, ObscuredFieldProps, TextInputAction, TextCapitalization } from './components/fields.tsx';
 export { MenuSurface, MenuHeader, MenuItem, MenuSeparator, MenuList } from './components/menu.tsx';
 export type { MenuSurfaceProps, MenuHeaderProps, MenuItemProps, MenuSeparatorProps, MenuListProps } from './components/menu.tsx';
+export { TabStrip } from './components/tab-strip.tsx';
+export type { TabOption, TabStripProps } from './components/tab-strip.tsx';
+export { ResizeHandle } from './components/resize-handle.tsx';
+export type { ResizeHandleProps } from './components/resize-handle.tsx';
 export { showPopover, showModalPanel, showConfirm, ConfirmBox, DialogButton, InputBox } from './components/routes.tsx';
 export type {
   ShowPopoverProps, ShowModalPanelProps, ShowConfirmProps, ConfirmBoxProps, DialogButtonProps, InputBoxProps, RouteHandle,

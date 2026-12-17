@@ -3435,6 +3435,1354 @@
         ],
         "shot": "shots/MenuItem/variants.light.4-tap-closes.png"
       }
+    ],
+    "detail": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              136,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              192,
+              240,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              30.9,
+              61.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              50.2,
+              222.7,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              86.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              106.2,
+              62.6,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              150,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              60,
+              142.9,
+              42.1,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              60,
+              162.2,
+              77.3,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              198.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              218.2,
+              62.6,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              136,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              192,
+              240,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              48
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              29.9,
+              61.1,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              49.2,
+              222.7,
+              15.6
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              86.9,
+              54.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              106.2,
+              62.6,
+              15.6
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              150,
+              20,
+              20
+            ],
+            "color": "#575b64ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              60,
+              142.9,
+              42.1,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              60,
+              162.2,
+              77.3,
+              15.6
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              198.9,
+              54.5,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              218.2,
+              62.6,
+              15.6
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              50
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              82,
+              240,
+              50
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              240,
+              50
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              198,
+              240,
+              50
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              50
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              29.6,
+              69.8,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              51,
+              220.8,
+              16
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              82,
+              240,
+              50
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              88.6,
+              62.3,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              110,
+              67.8,
+              16
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              153,
+              24,
+              24
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 1.55
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              68,
+              146.6,
+              48.2,
+              20.8
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              68,
+              168,
+              83.8,
+              16
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              204.6,
+              62.3,
+              20.8
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              226,
+              67.8,
+              16
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              47
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              79,
+              240,
+              47
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              134,
+              240,
+              47
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              189,
+              240,
+              47
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              47
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              30.1,
+              56.7,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              48.2,
+              222.7,
+              15.6
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              79,
+              240,
+              47
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              86.1,
+              50.6,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              104.2,
+              62.6,
+              15.6
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              147.5,
+              20,
+              20
+            ],
+            "color": "#625c558c",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              60,
+              141.1,
+              39.1,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              60,
+              159.2,
+              77.3,
+              15.6
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              196.1,
+              50.6,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              214.2,
+              62.6,
+              15.6
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              47
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              79,
+              240,
+              47
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              134,
+              240,
+              47
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              189,
+              240,
+              47
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              47
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              30.1,
+              56.7,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              48.2,
+              222.7,
+              15.6
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              79,
+              240,
+              47
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              86.1,
+              50.6,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              104.2,
+              62.6,
+              15.6
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              147.5,
+              20,
+              20
+            ],
+            "color": "#c6baac8c",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              60,
+              141.1,
+              39.1,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              60,
+              159.2,
+              77.3,
+              15.6
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              196.1,
+              50.6,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              214.2,
+              62.6,
+              15.6
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover file",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              136,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              192,
+              240,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              48
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              29.9,
+              61.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              49.2,
+              222.7,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              86.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              106.2,
+              62.6,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              150,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff",
+            "stroke": 2
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              60,
+              142.9,
+              42.1,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              60,
+              162.2,
+              77.3,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              198.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              218.2,
+              62.6,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.light.1-hover-file.png"
+      }
     ]
   }
 }

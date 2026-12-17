@@ -26,6 +26,7 @@ class Hover extends StatefulWidget {
     this.hoverBackground,
     this.pressedBackground,
     this.border,
+    this.focusNode,
   });
   final Widget child;
   final VoidCallback? onTap, onLongPress, onSecondaryTap;
@@ -42,6 +43,9 @@ class Hover extends StatefulWidget {
   final ValueChanged<bool>? onHoverChanged;
   final List<BoxShadow>? shadow, hoverShadow;
   final BoxBorder? border;
+
+  /// The node the surface takes focus with, for a parent that moves focus.
+  final FocusNode? focusNode;
   @override
   State<Hover> createState() => _HoverState();
 }
@@ -75,6 +79,7 @@ class _HoverState extends State<Hover> {
         : widget.background;
     return FocusableActionDetector(
       enabled: widget.onTap != null,
+      focusNode: widget.focusNode,
       onShowFocusHighlight: (value) => setState(() => _focus = value),
       shortcuts: const {
         SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),

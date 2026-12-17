@@ -24,6 +24,9 @@ enum StatusKind {
   /// Failed or refused: the danger tint.
   danger,
 
+  /// Went well: the constructive tint.
+  positive,
+
   /// No mark of its own.
   neutral,
 }
@@ -66,6 +69,7 @@ class StatusPill extends StatelessWidget {
         p.statusNeedsYouMark,
       ),
       StatusKind.danger => (c.dangerBg, p.dangerInk, p.dangerInk),
+      StatusKind.positive => (c.okBg, p.constructiveInk, p.constructiveInk),
       StatusKind.neutral => (quiet, c.textSecondary, c.textTertiary),
     };
     return Container(

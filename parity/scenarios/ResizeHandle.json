@@ -1,0 +1,79 @@
+{
+  "component": "ResizeHandle",
+  "cases": [
+    {
+      "name": "pointer",
+      "stage": [320, 240],
+      "child": {
+        "Box": {
+          "width": 10,
+          "height": 160,
+          "child": {
+            "ResizeHandle": {
+              "axis": "horizontal",
+              "semanticLabel": "Resize panes",
+              "onDragStart": true,
+              "onDragUpdate": true,
+              "onDragEnd": true
+            }
+          }
+        }
+      },
+      "steps": [
+        { "hover": "label:Resize panes" },
+        { "press": "label:Resize panes" },
+        { "release": true },
+        { "hover": null }
+      ]
+    },
+    {
+      "name": "keys",
+      "stage": [320, 240],
+      "child": {
+        "Box": {
+          "width": 10,
+          "height": 160,
+          "child": {
+            "ResizeHandle": {
+              "axis": "horizontal",
+              "semanticLabel": "Resize panes",
+              "onNudge": true,
+              "onEven": true
+            }
+          }
+        }
+      },
+      "steps": [
+        { "key": "Tab" },
+        { "key": "ArrowRight" },
+        { "key": "ArrowLeft" },
+        { "key": "Shift+ArrowRight" },
+        { "key": "ArrowUp" },
+        { "key": "Enter" }
+      ]
+    },
+    {
+      "name": "vertical",
+      "stage": [320, 180],
+      "child": {
+        "Box": {
+          "width": 180,
+          "height": 10,
+          "child": {
+            "ResizeHandle": {
+              "axis": "vertical",
+              "semanticLabel": "Split rows",
+              "dragging": true,
+              "onNudge": true
+            }
+          }
+        }
+      },
+      "steps": [
+        { "key": "Tab" },
+        { "key": "ArrowDown" },
+        { "key": "ArrowUp" }
+      ]
+    }
+  ]
+}

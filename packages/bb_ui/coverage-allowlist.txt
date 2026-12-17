@@ -1,7 +1,6 @@
 # Widgets without build hits in the bb_ui test LCOV baseline.
 AdaptiveLayout
 DetailPanel
-EmptyState
 FoldableStackCard
 InputBox
 MarkedList
@@ -9,7 +8,6 @@ MenuHeader
 MenuSeparator
 MetricsPanel
 OneTimeCode
-OutlineButton
 PickerGroup
 PickerSheet
 QrFrame
