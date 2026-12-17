@@ -48,13 +48,13 @@
     },
     {
       "name": "compact",
-      "stage": [240, 140],
+      "stage": [240, 120],
       "child": {
         "Column": {
           "gap": 8,
           "children": [
             { "TextBtn": { "key": "open", "label": "Open", "icon": "plus", "size": "xs", "intent": "Open" } },
-            { "Box": { "width": 110, "child": { "TextBtn": { "key": "long", "label": "Show the original messages", "icon": "plus", "size": "xs", "intent": "Long" } } } }
+            { "TextBtn": { "key": "plain", "label": "Show more", "size": "xs", "intent": "More" } }
           ]
         }
       },
