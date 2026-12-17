@@ -147,6 +147,14 @@
   color: var(--bb-textbtn-ink, var(--bb-text-primary));
   white-space: nowrap;
 }
+.bb-textbtn-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bb-textbtn.bb-type-ui-small {
+  gap: var(--bb-space-xxs);
+}
 .bb-textbtn:disabled {
   color: var(--bb-text-disabled);
 }

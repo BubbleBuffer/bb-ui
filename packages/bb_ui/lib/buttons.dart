@@ -314,6 +314,10 @@ class StacksCheckbox extends StatelessWidget {
 }
 
 /// A text-only button on a hover surface (for example "Share").
+///
+/// [size] `ControlSize.xs` is the compact form for a button in a row of small
+/// text: the label is set in the small type and the icon is 14 px. The label
+/// ends in an ellipsis when the button is narrower than it.
 class TextBtn extends StatelessWidget {
   const TextBtn(
     this.label, {
@@ -338,6 +342,8 @@ class TextBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final compact = size == ControlSize.xs;
+    final labelStyle = compact ? context.type.uiSmall : context.type.ui;
     final ink = intentHandler(context, intent) == null
         ? c.textDisabled
         : color == c.accent
@@ -363,15 +369,31 @@ class TextBtn extends StatelessWidget {
               widthFactor: 1,
               heightFactor: 1,
               child: icon == null && keyHint == null
-                  ? Text(label, style: ts(context.type.ui, ink))
+                  ? Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: ts(labelStyle, ink),
+                    )
                   : Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (icon != null) ...[
-                          Icon20(icon!, size: IconSize.md, color: ink),
-                          const Gap(Space.xs),
+                          Icon20(
+                            icon!,
+                            size: compact ? IconSize.xs : IconSize.md,
+                            color: ink,
+                          ),
+                          Gap(compact ? Space.xxs : Space.xs),
                         ],
-                        Text(label, style: ts(context.type.ui, ink)),
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: ts(labelStyle, ink),
+                          ),
+                        ),
                         if (keyHint != null) ...[
                           const Gap(Space.xs),
                           Keycap(keyHint!, color: ink),

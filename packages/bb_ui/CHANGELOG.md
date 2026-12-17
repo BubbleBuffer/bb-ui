@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.1
+
+Additive; defaults look as before.
+
+- `TextBtn(size: ControlSize.xs)` is a compact form for a button in a row of
+  small text: the label is set in the small type and the icon is 14 px. The
+  label of every `TextBtn` now ends in an ellipsis instead of overflowing when
+  the button is narrower than it.
+- `SelectButton.menuHeader` (a quiet line above the options; on a compact
+  screen it replaces `title` in the sheet) and `SelectButton.detailOf` (a
+  second line under an option's label). `SheetItem.detail` is the second line
+  in a sheet.
+
 ## 0.19.0
 
 Additive: options on existing controls, two new controls and a pane helper.

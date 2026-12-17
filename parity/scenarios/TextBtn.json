@@ -45,6 +45,20 @@
         }
       },
       "steps": [{ "hover": "more" }]
+    },
+    {
+      "name": "compact",
+      "stage": [240, 140],
+      "child": {
+        "Column": {
+          "gap": 8,
+          "children": [
+            { "TextBtn": { "key": "open", "label": "Open", "icon": "plus", "size": "xs", "intent": "Open" } },
+            { "Box": { "width": 110, "child": { "TextBtn": { "key": "long", "label": "Show the original messages", "icon": "plus", "size": "xs", "intent": "Long" } } } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "open" }]
     }
   ]
 }
