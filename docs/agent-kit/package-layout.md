@@ -45,30 +45,30 @@ same CI run. Colour generation and its workflow are in the
 
 ## Consuming the kit
 
-A host pins the repository once, by the same ref for every package it takes:
+A host pins the repository by one full commit SHA for every package it takes:
 
 ```yaml
   agent_kit:
     git:
       url: https://github.com/BubbleBuffer/bb-ui.git
-      ref: <tag or branch>
+      ref: <full commit SHA>
       path: packages/agent_kit
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui.git
-      ref: <the same ref>
+      ref: <the same SHA>
       path: packages/bb_ui
 ```
 
 For the adapter alone, use `path: packages/agent_kit_bubblepaw`; it brings core
-transitively. Pin by a named ref (a tag or a branch), not a commit: Pub compares
-the ref as written, and a path dependency inside the repository resolves to the
-commit hash, so a hash pin of one package and the path-resolved source of
-another disagree. Do not copy `bb_ui` sources into an application.
+transitively. Pin by the commit, not a tag or branch name: `agent_kit` reaches
+`bb_ui` by a path dependency, which Pub resolves to the commit hash, and a named
+ref written beside it counts as a different source. Do not copy `bb_ui` sources
+into an application.
 
-CI's `packages pin by one tag` job resolves `agent_kit` together with `bb_ui`,
-`bb_ui_testing`, `bb_agent` and `bb_lints` at one ref and analyzes imports of the
-agent widgets and primitives.
+CI's `git dependency resolves` job resolves `agent_kit`, `bb_ui` and
+`bb_ui_testing` at the pushed commit and analyzes imports of the agent widgets
+and primitives.
 
 ## Fonts and goldens
 

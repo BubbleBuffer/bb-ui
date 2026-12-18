@@ -467,6 +467,12 @@ jobs:
                 url: $URL
                 ref: $REF
                 path: packages/bb_ui
+            # agent_kit reaches bb_ui by path, which resolves to this commit.
+            agent_kit:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/agent_kit
           dev_dependencies:
             bb_ui_testing:
               git:
@@ -474,6 +480,7 @@ jobs:
                 ref: $REF
                 path: packages/bb_ui_testing
           YAML
+          printf "import 'package:agent_kit/agent_kit.dart';\n\nfinal theme = BbTheme.light();\n" > "$dir/lib/agent_use.dart"
           printf "import 'package:bb_ui/bb_ui.dart';\n\nfinal colors = AppColors.light;\nconst hint = AppTooltip.hoverDelay;\n" > "$dir/lib/ui_use.dart"
           printf "import 'package:bb_ui/tokens.dart';\n\nconst radius = Radii.md;\n" > "$dir/lib/tokens_use.dart"
           cat > "$dir/analysis_options.yaml" <<YAML
@@ -512,7 +519,7 @@ jobs:
           cache: true
       - name: The generated copies are current
         run: bash scripts/sync-shared-sources.sh --check
-      - name: One app pins bb_ui, bb_ui_testing, bb_agent, bb_lints and agent_kit by one ref
+      - name: One app pins bb_ui, bb_ui_testing, bb_agent and bb_lints by one ref
         env:
           URL: https://github.com/${{ github.repository }}.git
           REF: ${{ github.ref_name }}
@@ -538,13 +545,6 @@ jobs:
                 url: $URL
                 ref: $REF
                 path: packages/bb_ui
-            # agent_kit depends on bb_ui and bb_ui_testing by path, so the one
-            # ref reaches both.
-            agent_kit:
-              git:
-                url: $URL
-                ref: $REF
-                path: packages/agent_kit
           dev_dependencies:
             bb_ui_testing:
               git:
@@ -563,7 +563,6 @@ jobs:
                 path: packages/bb_lints
           YAML
           printf "import 'package:bb_ui/bb_ui.dart';\n\nfinal colors = AppColors.light;\n" > "$dir/lib/use.dart"
-          printf "import 'package:agent_kit/agent_kit.dart';\n\nfinal theme = BbTheme.light();\n" > "$dir/lib/agent_use.dart"
           cd "$dir"
           flutter pub get
           dart analyze --fatal-infos lib
