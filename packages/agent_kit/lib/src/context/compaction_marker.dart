@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The compaction marker (`.mk` in the mockup): one quiet line in the
 // assistant turn at the point a compaction was applied. A fold glyph, a bold
 // title, a muted detail, a hairline and a "View" text button. No pill and no

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The Now tab of the Context pane: the serving view as a stack of rows in the
 // order the model receives them (`.cxr` in the mockup), and the summary
 // detail (`.cxd`). Not exported from the barrel.

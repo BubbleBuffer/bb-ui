@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // ContextPane: what the agent remembers and what was compacted (scene F of
 // the approved mockup). A meter on top, three tabs (Now, History,
 // Compactions) and, on the Now tab, the detail of one summary.

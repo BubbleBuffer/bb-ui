@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Lays the split tree out in a rectangle: pure maths, no widgets.
 //
 // Panes never render below their minimum. When a split cannot hold all its

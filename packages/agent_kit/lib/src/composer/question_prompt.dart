@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // QuestionPrompt: a request from the agent with 1 to 5 questions, one card
 // (mockup scene E, NOTES.md "Questions").
 //

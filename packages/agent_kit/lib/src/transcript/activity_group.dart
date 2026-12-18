@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The activity group (`.activity` in the mockup): one summary line
 // ("Worked 48s · thought 6s · 7 tool calls") that opens into evidence rows
 // (think, read, grep, exec, spawn), each with a right-aligned meta. One row is

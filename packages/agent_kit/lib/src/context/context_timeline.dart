@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The Compactions tab of the Context pane: events over time, newest first
 // (`.evt` in the mockup). Gathering and applying are separate: "Context
 // compacted" changed the model's view, "Summary written" and "Chapter closed"

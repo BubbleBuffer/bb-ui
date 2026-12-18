@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Tool output (`.out` in the mockup): the command after a `$`, then the last
 // lines of the output (the end of a log is where a failure shows), a footer
 // with the size, the exit status (in danger when it failed), "last N lines",

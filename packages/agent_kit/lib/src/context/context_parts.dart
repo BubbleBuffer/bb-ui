@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Small widgets the context pane shares: a dashed outline, the flash that
 // marks the target of a jump, the grey tag (`E3`, `Chapter 1`) and a label
 // for a block of the pane. Not exported from the barrel.

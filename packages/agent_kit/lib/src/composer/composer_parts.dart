@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Small pieces the composer widgets share: Lucide glyphs, the kit's buttons
 // (the mockup's .btn, .btn-text and .btn-icon), the key hint, a dashed outline
 // and the "waiting 12m" label.

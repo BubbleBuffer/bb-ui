@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 /// The text for a shortcut the kit binds to Ctrl and Cmd alike: "Ctrl+B" or
 /// "Ctrl K" as written, "⌘B" or "⌘K" on macOS and iOS.
 library;

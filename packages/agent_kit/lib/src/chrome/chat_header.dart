@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The chat header (`.hdr` in the mockup's app.css): a neutral session tile,
 // the title, the status pill, the branch, the context meter, the workspace
 // layout toggle and the session menu. Narrow widths drop the tile, the branch

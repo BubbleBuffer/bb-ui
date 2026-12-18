@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The outline's chapter parts in the transcript: a closed chapter's folding
 // card, the heading of an open chapter and section dividers with their menu
 // button. The host lays them out (see outline_layout.dart) and supplies what

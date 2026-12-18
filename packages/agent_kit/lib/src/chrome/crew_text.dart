@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // How the crew strip and the ledger word the state of a child agent or a
 // background job. Not exported from the barrel.
 

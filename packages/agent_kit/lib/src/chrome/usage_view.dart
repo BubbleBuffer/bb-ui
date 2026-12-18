@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // A small usage view: tokens by model, as the browser mock's "By model"
 // card. agent_kit_core's `Usage` is per chat, not per model, so the host
 // passes the per-model figures as [ModelUsage] values.

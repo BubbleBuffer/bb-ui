@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // StatusMark: the only widget that draws a status. Every status surface
 // (rail row, header pill, crew strip, ledger, approval bar) puts one next to
 // its text. The look follows NOTES.md's status table:

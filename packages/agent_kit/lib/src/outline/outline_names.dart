@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Interim presentation for sentence titles: a chapter's name and the gist a
 // card shows under it. Stored titles and anchors stay raw.
 

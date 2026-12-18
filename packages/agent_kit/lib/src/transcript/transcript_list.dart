@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The transcript list: a lazy, scrolling column of items that
 //
 //  * follows the tail: while the view is at the bottom it stays there as

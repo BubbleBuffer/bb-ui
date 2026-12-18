@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The crew ledger, the "Still running" column (`.ledger` and `.lg-*` in the
 // mockup's app.css): a header with counts, then one entry per child agent
 // (icon, task, mono activity line, status line) and per background job

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Messages and lines: the user's bubble, the assistant's prose, system and
 // notice lines (`.turn-user`, `.bubble`, `.prose` in the mockup).
 

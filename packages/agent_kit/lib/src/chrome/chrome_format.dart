@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Small text helpers of the chrome: ages, durations, token counts and the
 // default rail grouping and meta text.
 

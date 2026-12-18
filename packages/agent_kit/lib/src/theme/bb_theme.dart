@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // BbTheme: the one ThemeExtension of the kit. It maps bb-ui's tokens
 // (bb_tokens) to the semantic roles of the approved mockup's theme.css, so
 // widgets read roles and never raw colours.

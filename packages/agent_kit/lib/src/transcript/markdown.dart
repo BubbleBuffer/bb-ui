@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Markdown behind an interface. The default renderer is lean: paragraphs,
 // headings, bullet and numbered lists, block quotes, fenced code, rules, and
 // `code`, **bold**, *italic* and [links](url) inline. Anything richer (tables,

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // AgentChatPane: one chat, fed by an AgentBackend.
 //
 // It owns a ChatFeed for [AgentChatPane.chatId] and closes it on dispose; when

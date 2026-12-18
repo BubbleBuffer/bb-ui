@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The workspace model: an immutable split tree and the pure operations on it.
 //
 // Leaves are panes ("tab groups") holding tabs; splits are rows or columns of

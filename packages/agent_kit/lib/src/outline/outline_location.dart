@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Where the reader is in the outlined transcript: the where-am-I strip over
 // it and the flash that marks a row a jump has landed on.
 

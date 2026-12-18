@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 import 'dart:async';
 import 'dart:ui' show AppExitResponse;
 

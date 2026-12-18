@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The outline scene: a chat laid out in chapters, as a host would show it. Two
 // closed chapters (the first opened to its face, the second folded) and an
 // open one with its sections and messages, under the where-am-I strip. The

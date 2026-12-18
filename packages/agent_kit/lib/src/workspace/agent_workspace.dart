@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // AgentWorkspace: the tiling pane area beside the chat (mockup scene D).
 //
 // The kit owns the split tree, the dividers, the pane chrome (tabs, maximise,

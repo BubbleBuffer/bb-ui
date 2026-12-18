@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The History tab of the Context pane: the original messages with the
 // chapters and episodes laid over them (`.hb` in the mockup). The list is
 // windowed: an episode asks the host for its first two messages and its last

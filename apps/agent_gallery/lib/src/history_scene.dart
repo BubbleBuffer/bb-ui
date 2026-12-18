@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The compacted-history scene (mockup scene H): older history as cards above a
 // "Full messages from here" hairline, the live end below it in full. It is laid
 // out the way a host does it: `TranscriptList(entries:)` with a

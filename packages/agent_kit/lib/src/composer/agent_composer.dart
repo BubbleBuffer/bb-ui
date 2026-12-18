@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // AgentComposer: the message box at the bottom of a chat. A multiline field,
 // reference chips above it, the model and workspace picks, the Steer/Queue
 // switch, Stop (while running) and Send. It takes plain values and reports

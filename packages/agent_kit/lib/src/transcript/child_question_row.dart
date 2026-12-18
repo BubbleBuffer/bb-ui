@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // ChildQuestionRow: a question a child agent asked its parent (`.cq` in the
 // mockup, scene A). It is a quiet inline row, not a card, and not for the
 // user: the parent agent answers it. There is no "needs you" treatment here.

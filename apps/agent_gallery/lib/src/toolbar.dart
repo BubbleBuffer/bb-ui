@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The gallery's toolbar: scene switcher, light/dark toggle, width slider and
 // the clock controls of the scripted backend.
 

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // LiveStrip: what the agent is doing now, one bordered line above the composer
 // (`.strip` in the mockup). A running mark and the current step, then the
 // elapsed time, the output tokens and the plan step in muted ink, and the

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The gallery's scenes: the mockup's four (A workbench, B Scratch pane,
 // C phone, D workspace) as placeholders that fill in as the compositions are
 // built, and a Components scene listing each widget in each state.

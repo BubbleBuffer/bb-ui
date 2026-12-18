@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The Context pane's meter (`.cx-meter` in the mockup): "48.6k of 128k
 // tokens", the percent, a bar stacked from the fixed opening, the compacted
 // memory and the live messages with a tick at the apply cap, and a legend

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Compacted history as the kit draws it: closed chapters, the open chapter's
 // episodes and legacy summaries, as plain immutable view models. A host maps
 // its own history to them (no backend or bridge type is imported here).

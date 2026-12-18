@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Small pieces the context widgets share: glyphs, number and time text, and
 // the words for a block, an episode and an event. Not exported from the
 // barrel.

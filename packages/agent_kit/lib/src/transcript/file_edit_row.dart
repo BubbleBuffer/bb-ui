@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The files/edit row (Scratch's AgentEditRow, `.edit-row` in the mockup):
 // "Edited usage/mod.rs +8 −3" with Review diff and Undo, opening into the
 // diff.

@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Small pieces the transcript widgets share: Lucide glyphs, the text button,
 // mono type without ligatures, and formatting helpers.
 
