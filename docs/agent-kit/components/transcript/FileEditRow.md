@@ -61,8 +61,8 @@ The name is 13/16 at weight 600 and the counts are 12/16 at weight 600, both fix
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimens "Files / edit rows" in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`, lines 97 to 107).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `file_edit_row` from `FileEditRow` indices 2 to 4, light and dark. Indices 0 and 1 are the edit and the created file inside the transcript list.
+- Gallery scene: Components. Specimens "Files / edit rows" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 97 to 107).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `file_edit_row` from `FileEditRow` indices 2 to 4, light and dark. Indices 0 and 1 are the edit and the created file inside the transcript list.
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
   - "counts, callbacks and the diff" (line 349);
   - "shows the last two segments of a Windows or a slash path" (377);

@@ -52,5 +52,5 @@ Does not read the size class. The title ellipsises on one line at any width.
 ## Gallery and tests
 
 - Gallery scene: Outline (`GalleryScene.outline`, `OutlineScene`). The heading is the "Release notes" chapter, the scene's ongoing one.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `outline_chapter_heading` (index 0), `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png`.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_chapter_heading` (index 0), `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png`.
 - Other tests, `packages/agent_kit/test/outline/outline_test.dart`: "chapter and section menus list the host actions"; "without host actions there is no menu button".

@@ -54,6 +54,6 @@ Does not read the size class. The system line is centred within the width it is 
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimen "System and notice lines" in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`). The specimen text is "Context compacted" and "A info notice", "A success notice", and so on, one per tone.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `system_notice_lines`, from the one `SystemLineView` (index 0) and the `NoticeLineView` at index 4, light and dark. The crop covers every line between them. The index 4 pick only lands on the danger line if the transcript list's warning notice counts as index 0; the crop shows that the danger line is at the bottom, so the pick is right (inferred from the crop, not from a run of the test).
+- Gallery scene: Components. Specimen "System and notice lines" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`). The specimen text is "Context compacted" and "A info notice", "A success notice", and so on, one per tone.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `system_notice_lines`, from the one `SystemLineView` (index 0) and the `NoticeLineView` at index 4, light and dark. The crop covers every line between them. The index 4 pick only lands on the danger line if the transcript list's warning notice counts as index 0; the crop shows that the danger line is at the bottom, so the pick is right (inferred from the crop, not from a run of the test).
 - Other tests: `packages/agent_kit/test/transcript/transcript_test.dart`, "notice and system lines" (line 105). Transcript goldens in `packages/agent_kit/test/goldens/transcript_states_*.png`.

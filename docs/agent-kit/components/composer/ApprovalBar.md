@@ -80,8 +80,8 @@ A focus marker. Its `ApprovalKeyPane` wraps a pane of the workspace; only the fo
 
 ## Gallery and tests
 
-- Gallery scene: the Components scene (`apps/gallery/lib/src/components_scene.dart`). Specimens: the ApprovalBar frames in `apps/gallery/lib/components/composer.dart`.
-- Golden shots: `apps/gallery/test/component_shots_test.dart` writes `approval_bar_expanded`, `_medium`, `_phone` and `_deny` to `apps/gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
+- Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: the ApprovalBar frames in `apps/agent_gallery/lib/components/composer.dart`.
+- Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `approval_bar_expanded`, `_medium`, `_phone` and `_deny` to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
 - `packages/agent_kit/test/phone_test.dart`: whole approval labels at 48 px, the composer actions' row and 48 px touch areas, a whole tool name, and the narrow header's status.
 - `packages/agent_kit/test/composer/approval_bar_test.dart`: the pill and age, Review diff, the keys, Deny with reason, the compact layout, narrow actions, two panes, and Details.
 - `packages/agent_kit/test/composer/composer_golden_test.dart`: the composer goldens include the bar.

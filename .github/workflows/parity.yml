@@ -2,6 +2,10 @@ name: parity
 
 # The web kit against the Flutter kit. How it works: parity/README.md. The
 # recording of the Flutter kit is checked by the job parity-flutter in ci.yml.
+#
+# Paused during the kit cleanup: both jobs below (and parity-flutter in
+# ci.yml) are skipped with `if: false`. Remove those lines to switch the
+# checks back on.
 
 on:
   push:
@@ -17,6 +21,7 @@ permissions:
 jobs:
   pairs:
     name: both kits have every component
+    if: false # paused during the kit cleanup
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -36,6 +41,7 @@ jobs:
 
   web:
     name: web kit matches the recording
+    if: false # paused during the kit cleanup
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:

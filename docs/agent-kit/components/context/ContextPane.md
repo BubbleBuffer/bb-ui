@@ -82,8 +82,8 @@ The value of `layout.contextSplit` comes from `KitLayout` in `bb_ui`. The number
 
 ## Gallery and tests
 
-- Gallery scene: Components (`GalleryScene.components`). Specimen: `ContextSpecimens` in `apps/gallery/lib/components/context.dart`, the "Context pane" entries (wide, narrow, narrow with summary open, History, Compactions).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `context_pane_wide`, `context_pane_narrow`, `context_pane_summary`, `context_pane_history` and `context_pane_compactions` (`_light.png` and `_dark.png`, shot indices 0 to 4). The whole sheet is in `apps/gallery/test/goldens/components_1000_<theme>.png`.
+- Gallery scene: Components (`GalleryScene.components`). Specimen: `ContextSpecimens` in `apps/agent_gallery/lib/components/context.dart`, the "Context pane" entries (wide, narrow, narrow with summary open, History, Compactions).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `context_pane_wide`, `context_pane_narrow`, `context_pane_summary`, `context_pane_history` and `context_pane_compactions` (`_light.png` and `_dark.png`, shot indices 0 to 4). The whole sheet is in `apps/agent_gallery/test/goldens/components_1000_<theme>.png`.
 - Other tests:
   - `packages/agent_kit/test/context/context_pane_test.dart`: arrow keys, Home and End; wide and narrow layouts; Back and Esc; timeline and history reverse navigation; the controller; missing data cases; "without details the pane still builds".
   - `packages/agent_kit/test/context/context_golden_test.dart` (tag `golden`): `packages/agent_kit/test/goldens/context_now_{390,420,680}_<theme>.png`, `context_summary_390_<theme>.png`, `context_history_{420,680}_<theme>.png`, `context_compactions_{420,680}_<theme>.png`.

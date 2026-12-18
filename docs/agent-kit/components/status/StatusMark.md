@@ -59,8 +59,8 @@ Does not read the size class. Both forms ellipsise on one line (`maxLines: 1`). 
 
 ## Gallery and tests
 
-- Gallery scene: Components (`GalleryScene.components`). Specimen: `_StatusSpecimens` in `apps/gallery/lib/src/components_scene.dart`. It builds `StatusMark(s)`, `StatusMark(s, detail: '3 agents')` and `StatusMark.pill(s)` for each `ChatStatus.values` entry.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `status_mark` (indices 0 to 17, `_light.png` and `_dark.png`). The whole sheet is in `apps/gallery/test/goldens/components_1000_<theme>.png`.
+- Gallery scene: Components (`GalleryScene.components`). Specimen: `_StatusSpecimens` in `apps/agent_gallery/lib/src/components_scene.dart`. It builds `StatusMark(s)`, `StatusMark(s, detail: '3 agents')` and `StatusMark.pill(s)` for each `ChatStatus.values` entry.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `status_mark` (indices 0 to 17, `_light.png` and `_dark.png`). The whole sheet is in `apps/agent_gallery/test/goldens/components_1000_<theme>.png`.
 - Other tests:
   - `packages/agent_kit/test/status_mark_test.dart`: "every status shows its label in both variants"; "a custom label and a detail replace the default" (the label replaces the default, the detail follows it); "work states map to statuses"; "the running mark breathes, and stops when motion is reduced".
   - `packages/agent_kit/test/status_mark_golden_test.dart` (tag `golden`): "status marks, light" and "status marks, dark", writing `packages/agent_kit/test/goldens/status_mark_light.png` and `status_mark_dark.png`.

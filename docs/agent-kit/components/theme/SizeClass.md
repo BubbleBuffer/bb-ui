@@ -51,10 +51,10 @@ None in the code.
 ## Gallery and tests
 
 - Gallery:
-  - `apps/gallery/lib/src/scenes.dart:227` (`_AreaLine`) shows the width of its area and the class it gets: `Area <width> px → <class>`.
-  - `apps/gallery/lib/components/context.dart:74`, `apps/gallery/lib/components/transcript.dart:18` and `apps/gallery/lib/src/outline_scene.dart:148` wrap their specimens in a `AdaptiveLayout`.
-  - The workbench scenes (A, C and F) use it through `AgentWorkbench` (`apps/gallery/lib/src/scenes.dart:127-151`).
-- Golden: no shot. The scene goldens in `apps/gallery/test/scenes_golden_test.dart` (scenes at 390, 1000, 1440 and 1600 px) show the classes through the layout they produce.
+  - `apps/agent_gallery/lib/src/scenes.dart:227` (`_AreaLine`) shows the width of its area and the class it gets: `Area <width> px → <class>`.
+  - `apps/agent_gallery/lib/components/context.dart:74`, `apps/agent_gallery/lib/components/transcript.dart:18` and `apps/agent_gallery/lib/src/outline_scene.dart:148` wrap their specimens in a `AdaptiveLayout`.
+  - The workbench scenes (A, C and F) use it through `AgentWorkbench` (`apps/agent_gallery/lib/src/scenes.dart:127-151`).
+- Golden: no shot. The scene goldens in `apps/agent_gallery/test/scenes_golden_test.dart` (scenes at 390, 1000, 1440 and 1600 px) show the classes through the layout they produce.
 - Other tests:
   - `packages/agent_kit/test/size_class_test.dart`: the thresholds (599.9, 600, 999.9, 1000 and 1600 px), `atLeast`, and the builder measuring its own container and not the window (`:21`).
   - `packages/agent_kit/test/history/history_test.dart:56` and `packages/agent_kit/test/transcript/harness.dart:37` wrap widgets in a `AdaptiveLayout`.

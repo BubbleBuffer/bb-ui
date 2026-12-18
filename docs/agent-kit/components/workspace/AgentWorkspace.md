@@ -105,8 +105,8 @@ Expanded: tree. Medium: tabbed column. Compact: sheet. The class follows the nea
 
 ## Gallery and tests
 
-- Gallery: Components (`GalleryScene.components`). `WorkspaceSpecimens` in `apps/gallery/lib/components/workspace.dart` builds six stages: `_live` (1000 by 460), `_collapsed` (1000 by 360, the browser collapsed), `_maximised` (1000 by 300, the file pane maximised), `_medium` (700 by 340), `_compact` (390 by 480, sheet) and `_empty` (700 by 160). The pane contents come from `galleryPaneBuilder` (fake browser, terminal, file and activity panes).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `agent_workspace_expanded`, `_collapsed`, `_maximised`, `_medium`, `_compact` (1 px padding) and `_empty`, each `_light.png` and `_dark.png`, into `docs/components/workspace/shots/`.
+- Gallery: Components (`GalleryScene.components`). `WorkspaceSpecimens` in `apps/agent_gallery/lib/components/workspace.dart` builds six stages: `_live` (1000 by 460), `_collapsed` (1000 by 360, the browser collapsed), `_maximised` (1000 by 300, the file pane maximised), `_medium` (700 by 340), `_compact` (390 by 480, sheet) and `_empty` (700 by 160). The pane contents come from `galleryPaneBuilder` (fake browser, terminal, file and activity panes).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `agent_workspace_expanded`, `_collapsed`, `_maximised`, `_medium`, `_compact` (1 px padding) and `_empty`, each `_light.png` and `_dark.png`, into `docs/agent-kit/components/workspace/shots/`.
 - `packages/agent_kit/test/workspace/agent_workspace_test.dart`:
   - Divider: "stops at the minimum, previews, then collapses past it"; "the other side collapses the same way"; "a drag inside the limits resizes without collapsing"; "double-clicking evens the split"; "arrow keys nudge a focused divider".
   - Edge tab: "restores the pane at its previous size"; "a collapsed pane keeps its state"; "a column collapses to a horizontal tab"; "an edge tab of an auto-folded pane unfolds it"; "a pane folds by itself when there is no room".

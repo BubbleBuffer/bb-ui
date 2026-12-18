@@ -38,5 +38,5 @@ Does not read the size class. The card takes the width of its parent.
 ## Gallery and tests
 
 - Gallery scene: History (`GalleryScene.history`, `HistoryScene`). The legacy entry is the first item of the scene's chapter list.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `history_legacy_card` (index 0), `_light.png` and `_dark.png`. The whole scene is in `h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `history_legacy_card` (index 0), `_light.png` and `_dark.png`. The whole scene is in `h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
 - Other tests, `packages/agent_kit/test/history/history_test.dart`: "a legacy card shows title, summary, times and count".

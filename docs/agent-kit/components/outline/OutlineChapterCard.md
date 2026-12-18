@@ -67,8 +67,8 @@ Does not read the size class. In a narrow card the footer count line wraps onto 
 
 ## Gallery and tests
 
-- Gallery scene: Outline (`GalleryScene.outline`, `apps/gallery/lib/src/outline_scene.dart`, `OutlineScene`). The first chapter, "Quota bar", is open; "Backoff" is closed. Both get `cardActions` of "Add to note…".
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `outline_chapter_card_sections` (index 0) and `outline_chapter_card_plain` (index 1), each `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png`.
+- Gallery scene: Outline (`GalleryScene.outline`, `apps/agent_gallery/lib/src/outline_scene.dart`, `OutlineScene`). The first chapter, "Quota bar", is open; "Backoff" is closed. Both get `cardActions` of "Add to note…".
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_chapter_card_sections` (index 0) and `outline_chapter_card_plain` (index 1), each `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png`.
 - Other tests:
   - `packages/agent_kit/test/outline/outline_test.dart`: "a closed chapter shows as a card, its messages open under it"; "host actions appear on an open card and fire"; "a contents section jump reveals its divider and names it".
   - `packages/agent_kit/test/outline/outline_layout_test.dart`: "closed chapters fold to one card each"; "the gist falls back to the first sentence of the summary".

@@ -1,6 +1,6 @@
 name: agent_kit_bubblepaw
 description: Pure Dart BubblePaw stdio JSON-RPC backend for the BubbleBuffer agent kit.
-version: 0.25.1
+version: 0.26.0-dev
 publish_to: none
 resolution: workspace
 

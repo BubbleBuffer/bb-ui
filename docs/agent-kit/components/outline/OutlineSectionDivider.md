@@ -45,5 +45,5 @@ Does not read the size class. The title takes at most the space the dashed rule 
 ## Gallery and tests
 
 - Gallery scene: Outline (`GalleryScene.outline`, `OutlineScene`). The dividers are the sections "Draft" and "Review" of "Release notes".
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `outline_section_divider` (index 0), `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png`.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_section_divider` (index 0), `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png`.
 - Other tests, `packages/agent_kit/test/outline/outline_test.dart`: "a contents section jump reveals its divider and names it"; "chapter and section menus list the host actions"; "without host actions there is no menu button".

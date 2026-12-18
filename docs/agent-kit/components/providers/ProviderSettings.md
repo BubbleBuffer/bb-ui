@@ -73,9 +73,9 @@ Neither widget reads the size class. The width comes from the host. The base URL
 
 ## Gallery and tests
 
-- Gallery: the Components scene's "Providers" heading (`apps/gallery/lib/src/components_scene.dart:42-43`) draws `ProviderSpecimens` (`apps/gallery/lib/components/providers.dart`). The specimens are three `ProviderList`s: idle at 680 px, restart pending at 680 px, and idle at 390 px, each with `onMakeDefault` set to a no-op. `ProviderSettings` has no gallery specimen.
-- Shots: `apps/gallery/test/component_shots_test.dart:127-129` crops the three `ProviderList` specimens from the Components sheet (rendered 1100 px wide, `:49`), light and dark, to `goldens/shots/`. The shots `provider_list`, `provider_list_restart` and `provider_list_phone` are copies of those.
-- Whole sheet: `apps/gallery/test/scenes_golden_test.dart` covers the Components sheet at 1000 px (`components_1000_<theme>.png`).
+- Gallery: the Components scene's "Providers" heading (`apps/agent_gallery/lib/src/components_scene.dart:42-43`) draws `ProviderSpecimens` (`apps/agent_gallery/lib/components/providers.dart`). The specimens are three `ProviderList`s: idle at 680 px, restart pending at 680 px, and idle at 390 px, each with `onMakeDefault` set to a no-op. `ProviderSettings` has no gallery specimen.
+- Shots: `apps/agent_gallery/test/component_shots_test.dart:127-129` crops the three `ProviderList` specimens from the Components sheet (rendered 1100 px wide, `:49`), light and dark, to `goldens/shots/`. The shots `provider_list`, `provider_list_restart` and `provider_list_phone` are copies of those.
+- Whole sheet: `apps/agent_gallery/test/scenes_golden_test.dart` covers the Components sheet at 1000 px (`components_1000_<theme>.png`).
 - Other tests:
   - `packages/agent_kit/test/providers/provider_settings_test.dart`. `ProviderList`: names providers, keys and the default; a provider without a key requirement is usable; Make default is off for a missing key; no setter means no buttons; a pending change says what is saved; an empty host says how to add a provider; the busy model says so. `ProviderSettings`: loads the providers and makes a model the default; a refused change says why; a failed load can be tried again; without `defaultModel` the list is read-only; without `providers` nothing shows.
   - `packages/agent_kit/test/providers/provider_golden_test.dart`: `ProviderList` at 680 px and 390 px, light and dark, against `packages/agent_kit/test/goldens/provider_settings_680_<theme>.png` and `provider_settings_390_<theme>.png`.

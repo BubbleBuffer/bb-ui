@@ -66,7 +66,7 @@ Does not read the size class. The strip is one 40 px line at any width; the titl
 ## Gallery and tests
 
 - Gallery scene: Outline (`GalleryScene.outline`, `OutlineScene`). The strip sits above the list and its tap calls `showContents`.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `outline_where_strip` (index 0, padding 0), `_light.png` and `_dark.png`. The contents sheet has no shot: the strip's shot shows the strip only, and no `outline_contents` file exists under `docs/components/outline/shots/`.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_where_strip` (index 0, padding 0), `_light.png` and `_dark.png`. The contents sheet has no shot: the strip's shot shows the strip only, and no `outline_contents` file exists under `docs/agent-kit/components/outline/shots/`.
 - Other tests, `packages/agent_kit/test/outline/outline_test.dart`:
   - "the contents name a chapter and jump to it"
   - "a contents section jump reveals its divider and names it"
@@ -74,4 +74,4 @@ Does not read the size class. The strip is one 40 px line at any width; the titl
   - "a jump to an unknown span does nothing"
   - "a jump highlights its target, and the highlight fades"
   - "the contents fit a phone: the list scrolls inside the sheet"
-  - The gallery test `apps/gallery/test/outline_scene_test.dart` covers the scene.
+  - The gallery test `apps/agent_gallery/test/outline_scene_test.dart` covers the scene.

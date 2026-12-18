@@ -1,7 +1,7 @@
 """Build a README lockup: a product glyph next to its name, set as outlines, in light and dark.
 
-    python wordmark.py --glyph design/icon/glyph/x-glyph.svg --font app/assets/fonts/Font[wght].ttf \
-        --text Scratch --out design/readme --name scratch
+    python wordmark.py --glyph docs/agent-kit/design/icon/glyph/x-glyph.svg --font app/assets/fonts/Font[wght].ttf \
+        --text Scratch --out docs/agent-kit/design/readme --name scratch
 
 Writes <out>/<name>-light.svg and <name>-dark.svg. Outlines need no font at view time, so GitHub
 renders them as drawn. Needs fontTools (pip install fonttools); run without -I if it lives in the user site.

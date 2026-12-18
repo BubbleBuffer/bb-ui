@@ -1,8 +1,8 @@
 # agent-kit docs
 
-How the kit works now. The same pages are published on the [GitHub wiki](https://github.com/BubbleBuffer/agent-kit/wiki).
+The agent kit lives in the bb-ui repository, in the packages `agent_kit`, `agent_kit_core` and `agent_kit_bubblepaw` and the app `apps/agent_gallery`, under the one version of bb-ui. The former `BubbleBuffer/agent-kit` repository moved here with its history. These pages say how the kit works now.
 
-- [Package layout and pinning](package-layout.md): the workspace, what each package holds, where it came from, how consumers pin a tag and how to release.
+- [Package layout and pinning](package-layout.md): the workspace, what each package holds, where it came from, how consumers pin the repository and how to release.
 - [agent_kit_core](agent-kit-core.md): chat view models, the backend port, the event reducer and the scripted fake backend (pure Dart).
 - [Backend mapping](backend-mapping.md): each kit event and command against the BubblePaw SDK (layers 1 and 2) and Scratch's agent gateway, with the gaps.
 - [agent_kit and the gallery](agent-kit.md): the Flutter widget package, `BbTheme` roles, size classes, `StatusMark`, the gallery app, how to add a widget with its golden and how to view the CI shots.
@@ -12,7 +12,7 @@ agent-kit is a dependency of BubblePaw Desktop (`agent_kit`, `agent_kit_core`, `
 
 ## Component sheets
 
-One sheet per public widget, grouped by the folder under `packages/agent_kit/lib/src/`. Each has light and dark screenshots of its states, taken from the gallery's golden tests (`apps/gallery/test/component_shots_test.dart`), its parameters, the `BbTheme` roles it reads, size-class behaviour, accessibility and the tests that cover it. `shared/` holds internal helpers and has no sheets. To add one, see "Adding a widget" in [agent_kit and the gallery](agent-kit.md).
+One sheet per public widget, grouped by the folder under `packages/agent_kit/lib/src/`. Each has light and dark screenshots of its states, taken from the gallery's golden tests (`apps/agent_gallery/test/component_shots_test.dart`), its parameters, the `BbTheme` roles it reads, size-class behaviour, accessibility and the tests that cover it. `shared/` holds internal helpers and has no sheets. To add one, see "Adding a widget" in [agent_kit and the gallery](agent-kit.md).
 
 ### theme
 

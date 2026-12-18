@@ -98,8 +98,8 @@ The field holds at least two lines and at most six. "Send answer" sends `(childI
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimens "Child questions" in `ContextSpecimens` (`apps/gallery/lib/components/context.dart`, lines 189 to 271). Their order in the tree is pending (`k2`), composing (`k3`), no answer handler (`k4`), answered by the agent (`k1`), answered by you (`k5`) and cancelled (`k6`).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `child_question_pending` (index 0), `child_question_composing` (1), `child_question_no_answer` (2), `child_question_answered` (3) and `child_question_cancelled` (5), light and dark. Index 4 (answered by you) has no shot.
+- Gallery scene: Components. Specimens "Child questions" in `ContextSpecimens` (`apps/agent_gallery/lib/components/context.dart`, lines 189 to 271). Their order in the tree is pending (`k2`), composing (`k3`), no answer handler (`k4`), answered by the agent (`k1`), answered by you (`k5`) and cancelled (`k6`).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `child_question_pending` (index 0), `child_question_composing` (1), `child_question_no_answer` (2), `child_question_answered` (3) and `child_question_cancelled` (5), light and dark. Index 4 (answered by you) has no shot.
 - Widget tests, in `packages/agent_kit/test/transcript/child_question_test.dart`:
   - "pending: waits, offers Open child and Answer yourself" (line 61);
   - "Answer yourself is hidden without an answer handler" (line 85);

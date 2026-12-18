@@ -1,9 +1,12 @@
 # Package layout and pinning
 
+The agent kit lives in the bb-ui repository, in the same pub workspace as the
+bb-ui packages, and ships with them under one version.
+
 ## Workspace
 
-The root `pubspec.yaml` lists four Dart pub workspace members, each with
-`resolution: workspace`:
+The root `pubspec.yaml` lists every package and app as a pub workspace member
+with `resolution: workspace`. The agent kit's members are:
 
 ```
 packages/
@@ -11,7 +14,7 @@ packages/
   agent_kit_bubblepaw/ pure Dart BubblePaw stdio JSON-RPC adapter
   agent_kit/           Flutter agent widgets and compositions
 apps/
-  gallery/             agent scenes, scripted and optional live backend
+  agent_gallery/       agent scenes, scripted and optional live backend
 ```
 
 `agent_kit` has one folder per widget group under `lib/src/` (see
@@ -23,85 +26,65 @@ view models (`Outline`, `OutlineChapter`, `OutlineSection`) and host-supplied
 `OutlineAction`s, needs nothing in `agent_kit_core`, and is exported through the
 `agent_kit` barrel (README: `packages/agent_kit/lib/src/outline/README.md`).
 
-The three library packages share version `0.22.0`; the gallery remains an
-unpublished app. Local members use relative `path:` dependencies. The pure Dart
-packages have their own strict analysis options; the root Flutter lint rules
-cover the widget package and gallery. See [core](agent-kit-core.md),
-[widgets and gallery](agent-kit.md) and the
-[BubblePaw adapter](../packages/agent_kit_bubblepaw/README.md).
+Every package has the same version, `0.26.0-dev`. Members depend on each other
+by relative `path:`. The pure Dart packages have their own strict analysis
+options; the root Flutter lint rules, with the `bb_lints` plugin from
+`packages/bb_lints`, cover the widget package and the gallery. See
+[core](agent-kit-core.md), [widgets and gallery](agent-kit.md) and the
+[BubblePaw adapter](../../packages/agent_kit_bubblepaw/README.md).
 
 ## Shared UI dependency
 
-Product-neutral `bb_ui` and `bb_tokens` now live in
-[BubbleBuffer/bb-ui](https://github.com/BubbleBuffer/bb-ui). Both `agent_kit` and
-the gallery directly declare exactly this source:
-
-```yaml
-  bb_ui:
-    git:
-      url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.19.1
-      path: packages/bb_ui
-```
-
-`bb_tokens` comes through `bb_ui`'s relative path dependency in that repository.
-Reach tokens through `package:bb_ui/tokens.dart` or its main barrel. A direct
-`bb_tokens` entry pinned to a tag can conflict with its transitive source at the
-resolved commit, so leave it transitive. The public token APIs, including
-`KitLayout`, `KitMotion` and `KitInks`, remain available; `KitSpacing` and
-`FormFactor` are gone in bb-ui 0.8 (use `Space`, and `Density` with
-`SizeClass`). The pin is a commit of bb-ui's 0.8 line until its `v0.8.0` tag
-exists; move both pins (and the plugin's `ref` in `analysis_options.yaml`) to
-the tag then.
-
-The bb-ui repository owns the vendored palette, colour generator, generated
-colours, neutral package tests and neutral component gallery. Agent widgets
-continue to read `BbTheme` roles derived from that palette. See
-[bb_tokens colour workflow](https://github.com/BubbleBuffer/bb-ui/blob/v0.19.1/packages/bb_tokens/README.md).
+`agent_kit` and the agent gallery depend on `bb_ui` (and `agent_kit` on
+`bb_ui_testing` as a dev dependency) by path, in the same workspace. `bb_tokens`
+comes through `bb_ui`. Reach tokens through `package:bb_ui/tokens.dart` or its
+main barrel. A change in bb-ui and the agent widgets that use it lands in one
+pull request, and the agent goldens compare against the updated palette in the
+same CI run. Colour generation and its workflow are in the
+[bb_tokens README](../../packages/bb_tokens/README.md).
 
 ## Consuming the kit
 
-For the widgets, declare only `agent_kit`; its relative core dependency is
-resolved within the same Git checkout:
+A host pins the repository once, by the same ref for every package it takes:
 
 ```yaml
   agent_kit:
     git:
-      url: https://github.com/BubbleBuffer/agent-kit.git
-      ref: v0.19.1
+      url: https://github.com/BubbleBuffer/bb-ui.git
+      ref: <tag or branch>
       path: packages/agent_kit
+  bb_ui:
+    git:
+      url: https://github.com/BubbleBuffer/bb-ui.git
+      ref: <the same ref>
+      path: packages/bb_ui
 ```
 
-For the adapter alone, use that URL and ref with
-`path: packages/agent_kit_bubblepaw`. It also brings core transitively.
+For the adapter alone, use `path: packages/agent_kit_bubblepaw`; it brings core
+transitively. Pin by a named ref (a tag or a branch), not a commit: Pub compares
+the ref as written, and a path dependency inside the repository resolves to the
+commit hash, so a hash pin of one package and the path-resolved source of
+another disagree. Do not copy `bb_ui` sources into an application.
 
-When a host needs multiple agent packages directly, pin every same-repository
-entry to the **same full commit SHA**, including a direct core entry if one is
-needed. A direct tag reference and a transitive path dependency resolved at a
-SHA may be treated as different sources by Pub. For direct primitive imports,
-declare `bb_ui` with the exact external source above; do not copy its sources
-into an application.
-
-CI's Git consumer check pins `agent_kit` at the pushed commit, leaves core
-transitive and declares `bb_ui` directly using the same pinned source. It analyzes
-imports from the agent widgets, primitives and token re-export.
+CI's `packages pin by one tag` job resolves `agent_kit` together with `bb_ui`,
+`bb_ui_testing`, `bb_agent` and `bb_lints` at one ref and analyzes imports of the
+agent widgets and primitives.
 
 ## Fonts and goldens
 
 Hosts bundle Atkinson Hyperlegible Next, Fragment Mono and Bricolage Grotesque.
-The agent gallery retains its own files and OFL licences in
-`apps/gallery/assets/fonts`. `agent_kit/testing.dart` loads those files and the
-Lucide icon fonts for the agent tests. The agent gallery, test configuration and
-all existing golden PNGs stay here; neutral-gallery goldens live in bb-ui.
+The agent gallery keeps its own files and OFL licences in
+`apps/agent_gallery/assets/fonts`. `agent_kit/testing.dart` loads those files and the
+Lucide icon fonts for the agent tests. The agent goldens are under
+`packages/agent_kit/test/goldens` and `apps/agent_gallery/test/goldens`; the
+neutral gallery's goldens are under `apps/gallery/test/goldens`.
 
 ## Releasing
 
-1. Release the required bb-ui tag before updating its Git pin here. The
-   current kit pins bb-ui by its tag (`ref: v0.19.1`).
-2. Merge the agent-kit change with hosted CI green. Bump the three library
-   versions together; the current release is `0.25.1`.
-3. Tag the green commit on `main` as `v0.25.1` and push the tag. (Releases 0.20.0 to 0.21.1 were never tagged; the
-   last tag on the remote before it is `v0.25.0`.)
+The repository has one version, set in every package's `pubspec.yaml` (the
+current value is `0.26.0-dev`). A release bumps all of them together and tags
+the green commit on `main`. [Release history, notes and
+consumers](../release.md) describes the tooling.
 
 ### 0.25.1: hosts can turn the approve note off
 
@@ -260,13 +243,13 @@ workspace ignores its generated `pubspec.lock`.
 
 ## CI
 
-`.github/workflows/ci.yml` runs formatting (with a patch artifact on failure),
-`dart analyze --fatal-infos` at the workspace root (which also runs the
-bb_lints plugin; `flutter analyze` and `dart analyze` with sub-directory
-arguments skip it), widget/gallery tests, agent goldens, strict core analysis and
-tests, and the Git consumer check on pushes. `bubblepaw.yml` analyzes and tests
-the adapter, verifies it against a pinned public BubblePaw host, and builds the
-gallery for web and Linux. Colour generation and neutral package CI run in
-bb-ui; the `raw-colours` job here checks the kit's own source. `private-strings.yml` checks tracked files with the `PRIVATE_STRINGS`
-secret, secret formats and personal tool-folder rules. All jobs run on
-GitHub-hosted runners.
+The workflows are the bb-ui repository's, in `.github/workflows`. `ci.yml` runs
+formatting (with a patch artifact on failure), `dart analyze --fatal-infos` at
+the workspace root (which also runs the `bb_lints` plugin; `flutter analyze` and
+`dart analyze` with sub-directory arguments skip it), the widget and gallery
+tests of `agent_kit` and `agent_gallery`, the agent goldens (`agent kit
+goldens`), strict analysis and tests of `agent_kit_core`, the raw-colour check
+(`agent kit no raw colours`) and the pins job. `bubblepaw.yml` analyzes and
+tests the adapter, verifies it against a pinned public BubblePaw host, and builds
+the agent gallery for web and Linux. `private-strings.yml` checks tracked files.
+All jobs run on GitHub-hosted runners.

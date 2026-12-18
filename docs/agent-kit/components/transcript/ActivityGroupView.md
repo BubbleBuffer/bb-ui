@@ -87,8 +87,8 @@ import 'package:agent_kit/agent_kit.dart';
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimens in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`): "Activity group: collapsed" (line 70), "open, exec output clamped" (72), "running, thinking streaming" (80), "thinking text open, failed and cancelled rows" (82), and the mixed group that follows it with no label of its own (91).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `activity_group_collapsed` (index 1), `activity_group_open` (2), `activity_group_running` (3) and `activity_group_mixed` (5), light and dark. Index 0 is the group inside the transcript list.
+- Gallery scene: Components. Specimens in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`): "Activity group: collapsed" (line 70), "open, exec output clamped" (72), "running, thinking streaming" (80), "thinking text open, failed and cancelled rows" (82), and the mixed group that follows it with no label of its own (91).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `activity_group_collapsed` (index 1), `activity_group_open` (2), `activity_group_running` (3) and `activity_group_mixed` (5), light and dark. Index 0 is the group inside the transcript list.
 - Chevrons, open tool rows (arguments, whole target, output) and how finished groups start are tested in `packages/agent_kit/test/transcript/activity_rows_test.dart`; the `transcript_rows_*` goldens show an open exec row and an open read row.
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`: "summary line" (line 132), "a footer shows under the rows only while open" (172), "a host can replace the summary line" (185), "Enter on the focused summary expands it" (196), "opens into rows, one at a time" (219), "the exit status is in danger" (253), "a spawn row opens the child" (262), and "running and failed tool rows use the status mark" (276).
 - Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

@@ -1,9 +1,8 @@
 # agent_kit and the gallery
 
 `packages/agent_kit` is the Flutter widget package of the kit. It depends on
-`bb_ui` from [bb-ui](https://github.com/BubbleBuffer/bb-ui), pinned to bb-ui 0.19.1 (tag `v0.19.1`)
-(primitives, which bring `bb_tokens`), and `agent_kit_core` (chat view
-models and the backend port). `apps/gallery` shows its widgets on
+`bb_ui` (primitives, which bring `bb_tokens`) from the same workspace, and `agent_kit_core` (chat view
+models and the backend port). `apps/agent_gallery` shows its widgets on
 `agent_kit_core`'s scripted fake backend. The look is the approved Scratch-skin
 mockup (`lab/design/scratch-skin/` in the agent GUI lab: `theme.css` for
 values, `app.css` and `app.js` for structure, `shots/` for the picture, and
@@ -13,10 +12,10 @@ spec.
 `packages/agent_kit_bubblepaw` adds a pure Dart `AgentBackend` over an owned
 BubblePaw stdio JSON-RPC child. It pins protocol `0.1`, negotiates capabilities
 and recovers snapshots after event gaps. See its
-[README](../packages/agent_kit_bubblepaw/README.md) for the v0.3.1 mapping and
+[README](../../packages/agent_kit_bubblepaw/README.md) for the v0.3.1 mapping and
 limits. The gallery's optional desktop live mode uses `BP_BIN`, `BP_WORKSPACE`
 and `BP_DATA` Dart defines; with no defines the scripted gallery is unchanged.
-See [gallery usage](../apps/gallery/README.md).
+See [gallery usage](../../apps/agent_gallery/README.md).
 
 ## Package structure
 
@@ -115,7 +114,7 @@ usage.
 
 `package:agent_kit/testing.dart` is not in the barrel: it loads the bundled
 fonts (and the Lucide icon fonts, which `flutter test` does not load) for
-tests. The font files live in `apps/gallery/assets/fonts/` with their OFL
+tests. The font files live in `apps/agent_gallery/assets/fonts/` with their OFL
 licences; the gallery bundles them and `agent_kit`'s tests read them from there.
 Hosts bundle the fonts themselves.
 
@@ -157,7 +156,7 @@ duration: they use `bb_tokens`' scales (`Space`, `ControlSize`, `IconSize`,
 `Stroke`, `Alpha`, `Radii`, `Motion`, the `TypeScale` roles) or
 `theme.metrics`. The few values particular to the kit (a column width, a menu
 width, a timeline's geometry) are named in `lib/src/theme/kit_tokens.dart`, and
-the gallery's specimen frames in `apps/gallery/lib/src/gallery_tokens.dart`.
+the gallery's specimen frames in `apps/agent_gallery/lib/src/gallery_tokens.dart`.
 bb-ui's `bb_lints` analyzer plugin enforces this; it is enabled in the root
 `analysis_options.yaml` and runs in `dart analyze` (not `flutter analyze`, which
 does not report plugin diagnostics). Text-bearing boxes take a minimum height,
@@ -187,16 +186,14 @@ that palette; roles without an `AppColors` field are on `AppColors.palette`.
 The mockup's `theme.css` is generated from the same profile. Widgets use
 `kTransparent` for transparent paint and theme or palette roles for colours.
 
-Colour generation, drift checking and the raw-colour check of bb-ui's own code run
-in bb-ui. Raw colours in this repository's `packages/agent_kit*` and `apps/` are
-caught by `scripts/check-raw-colours.sh` (vendored from bb-ui `v0.7.1`; re-sync it
-when the pin moves) in the `raw-colours` CI job, which first runs
-`scripts/test-check-raw-colours.sh`, a failing-case test of the script.
-To change the palette, follow its
-[bb_tokens workflow](https://github.com/BubbleBuffer/bb-ui/blob/v0.19.1/packages/bb_tokens/README.md),
-release that dependency and update both `bb_ui` Git pins here together. Agent
-CI then compares the existing agent goldens against the updated palette; it
-does not generate a local copy of the shared colours.
+Colour generation and its drift check run for `bb_tokens` in the same CI. Raw
+colours in `packages/agent_kit*` and `apps/agent_gallery` are caught by
+`scripts/check-raw-colours.sh` in the `agent kit no raw colours` CI job, which
+first runs `scripts/test-check-raw-colours.sh`, a failing-case test of the script.
+To change the palette, follow the
+[bb_tokens workflow](../../packages/bb_tokens/README.md). The agent goldens in
+the same CI run compare against the updated palette; the kit does not generate a
+local copy of the shared colours.
 
 ## Size classes
 
@@ -251,7 +248,7 @@ boundary.
 
 ## Gallery
 
-`apps/gallery` (`flutter run -d chrome` in that folder). The toolbar switches
+`apps/agent_gallery` (`flutter run -d chrome` in that folder). The toolbar switches
 scene (the mockup's A workbench, C phone, D workspace and F context as
 `AgentWorkbench` on the fake backend, B Scratch pane as a placeholder, G Outline
 as a hand-built chat in chapters on an `OutlineController`, H Compacted history as the
@@ -269,15 +266,15 @@ time.
 
 1. Add the file under the widget's folder in `agent_kit/lib/src/`, read only
    `BbTheme` roles and `SizeClass`, and export it from the folder's barrel.
-2. Show it in each state in `apps/gallery/lib/src/components_scene.dart`
+2. Show it in each state in `apps/agent_gallery/lib/src/components_scene.dart`
    (and in the scene it belongs to once the composition exists).
 3. Add a widget test (`packages/agent_kit/test/`) and a golden: copy
    `status_mark_golden_test.dart` (tag `golden`, `pumpKit` from
    `test/harness.dart`, light and dark).
 4. Render the golden (below), look at the PNG next to the mockup shot, and
    commit it under `test/goldens/`.
-5. Add a crop of the specimen to `apps/gallery/test/component_shots_test.dart` (its type and position in the scene, see the file header), render it, and copy the PNGs to `docs/components/<folder>/shots/` as `<name>-light.png` and `<name>-dark.png`.
-6. Write the widget's sheet in `docs/components/<folder>/<Widget>.md` (copy a neighbour: demo, parameters, theme roles, size classes, accessibility, gallery and tests) and add it to the index in [README.md](README.md).
+5. Add a crop of the specimen to `apps/agent_gallery/test/component_shots_test.dart` (its type and position in the scene, see the file header), render it, and copy the PNGs to `docs/agent-kit/components/<folder>/shots/` as `<name>-light.png` and `<name>-dark.png`.
+6. Write the widget's sheet in `docs/agent-kit/components/<folder>/<Widget>.md` (copy a neighbour: demo, parameters, theme roles, size classes, accessibility, gallery and tests) and add it to the index in [README.md](README.md).
 7. Update the folder's `README.md` and the table above.
 
 ## Intents inside the widgets
@@ -298,12 +295,12 @@ the composer and an open outline card.
 Golden tests are tagged `golden`; the normal test job excludes them and the
 `goldens` job runs them. They render `StatusMark` in `packages/agent_kit`
 (`test/goldens/status_mark_{light,dark}.png`) and every gallery scene in
-`apps/gallery` (A at 1440 and 1000, C at 390, D at 1600 and 1000, F context and
+`apps/agent_gallery` (A at 1440 and 1000, C at 390, D at 1600 and 1000, F context and
 G outline at 1600 and 390, and the whole Components sheet at 1000 px, light and
 dark;
 `test/goldens/<scene>_<width>_<theme>.png`), with the scripted chat played to
-its end. `apps/gallery/test/component_shots_test.dart` renders the Components, History and Outline scenes again and keeps one crop per widget state as `test/goldens/shots/<name>_<theme>.png`; the [component sheets](components/) show those crops. Text is real because the bundled fonts are loaded in the tests.
-Rendering happens only in CI, on `ubuntu-latest` with Flutter pinned to the
+its end. `apps/agent_gallery/test/component_shots_test.dart` renders the Components, History and Outline scenes again and keeps one crop per widget state as `test/goldens/shots/<name>_<theme>.png`; the [component sheets](components/) show those crops. Text is real because the bundled fonts are loaded in the tests.
+Rendering happens only in CI, on `ubuntu-24.04` with Flutter pinned to the
 version this repo's CI pins (3.47.5); goldens rendered elsewhere will not match.
 
 - Push or pull request: the job compares with the committed PNGs and fails on
@@ -315,6 +312,6 @@ version this repo's CI pins (3.47.5); goldens rendered elsewhere will not match.
   `scenes/` and `crops/` (the widget crops of the component sheets). Compare them with `lab/design/scratch-skin/shots/`.
 - To accept new renders, download the artifact from a manual run, copy
   `components/*.png` to `packages/agent_kit/test/goldens/` and `scenes/*.png`
-  to `apps/gallery/test/goldens/` (`crops/*.png` to `goldens/shots/`, and copy them to `docs/components/<folder>/shots/` as in "Adding a widget"), and commit them.
+  to `apps/agent_gallery/test/goldens/` (`crops/*.png` to `goldens/shots/`, and copy them to `docs/agent-kit/components/<folder>/shots/` as in "Adding a widget"), and commit them.
 - Formatting is not run on the PC either: when the format job fails it uploads
   `format-patch`; `git apply format.patch` fixes it.

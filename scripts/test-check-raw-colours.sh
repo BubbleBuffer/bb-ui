@@ -35,9 +35,9 @@ expect fail 'hex literal in agent_kit' packages/agent_kit/lib/a.dart 'const c = 
 expect fail 'hex literal with spaces' packages/agent_kit/lib/a.dart 'const c = Color ( 0xFF112233 );'
 expect fail 'fromARGB in agent_kit_core' packages/agent_kit_core/lib/a.dart 'final c = Color.fromARGB(255, 1, 2, 3);'
 expect fail 'fromRGBO in agent_kit_bubblepaw' packages/agent_kit_bubblepaw/lib/a.dart 'final c = Color.fromRGBO(1, 2, 3, 1);'
-expect fail 'Color.from in the gallery' apps/gallery/lib/a.dart 'final c = Color.from(alpha: 1, red: 0, green: 0, blue: 0);'
-expect fail 'decimal literal' apps/gallery/lib/a.dart 'final c = Color(4278190080);'
-expect pass 'palette roles' apps/gallery/lib/a.dart "$clean"
+expect fail 'Color.from in the gallery' apps/agent_gallery/lib/a.dart 'final c = Color.from(alpha: 1, red: 0, green: 0, blue: 0);'
+expect fail 'decimal literal' apps/agent_gallery/lib/a.dart 'final c = Color(4278190080);'
+expect pass 'palette roles' apps/agent_gallery/lib/a.dart "$clean"
 expect pass 'generated file ignored' packages/agent_kit/lib/a.g.dart 'const c = Color(0xFF112233);'
 expect pass 'test folder ignored' packages/agent_kit/test/a_test.dart 'const c = Color(0xFF112233);'
 expect pass 'other package ignored' packages/other/lib/a.dart 'const c = Color(0xFF112233);'

@@ -78,8 +78,8 @@ import 'package:agent_kit/agent_kit.dart';
 
 ## Gallery and tests
 
-- Gallery scene: the Components scene (`apps/gallery/lib/src/components_scene.dart`). Specimens: the QuestionPrompt frames in `apps/gallery/lib/components/composer.dart`, including the five-question request.
-- Golden shots: `apps/gallery/test/component_shots_test.dart` writes `question_prompt_pick_one`, `_pick_any`, `_text`, `_steps` and `_phone` to `apps/gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
+- Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: the QuestionPrompt frames in `apps/agent_gallery/lib/components/composer.dart`, including the five-question request.
+- Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `question_prompt_pick_one`, `_pick_any`, `_text`, `_steps` and `_phone` to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
 - `packages/agent_kit/test/composer/question_prompt_test.dart`: the pill, the age, option rows, hidden number keys at compact width, exclusive selection, Other text, tabs and "N of M", the five-question request, number keys, and `captureKeys` off.
 - `packages/agent_kit/test/composer/question_golden_test.dart`: `packages/agent_kit/test/goldens/question_kinds_1000_*.png`, `question_kinds_390_*.png`, `question_requests_1000_*.png` and `question_requests_390_*.png`.
 - `packages/agent_kit/test/composer/composer_golden_test.dart`: the composer goldens include the card.

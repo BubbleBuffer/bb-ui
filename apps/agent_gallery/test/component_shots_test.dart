@@ -1,8 +1,8 @@
 // Golden crops of single widgets for the wiki's component sheets
-// (docs/components/). Each shot renders a gallery scene exactly as the scene
+// (docs/agent-kit/components/). Each shot renders a gallery scene exactly as the scene
 // goldens do, then keeps the rectangle of one specimen (or a few), light and
 // dark, as goldens/shots/<name>_<theme>.png. CI compares them like the other
-// goldens; `docs/components/` copies the PNGs under stable names. A shot picks
+// goldens; `docs/agent-kit/components/` copies the PNGs under stable names. A shot picks
 // its specimen by widget type and position in the scene, so a change to a
 // specimen list in the gallery moves the shots; re-render with
 // `flutter test --update-goldens test/component_shots_test.dart`.

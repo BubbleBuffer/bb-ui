@@ -51,8 +51,8 @@ Does not read the size class. The diff lays out at the width its parent gives it
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimen "Diff view" in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`, lines 108 to 109), built from `_modified().diff`.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `diff_view` from `DiffView` index 1, light and dark.
+- Gallery scene: Components. Specimen "Diff view" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 108 to 109), built from `_modified().diff`.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `diff_view` from `DiffView` index 1, light and dark.
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
   - "counts, callbacks and the diff" (line 349);
   - "the diff numbers lines and strikes removals" (line 420).

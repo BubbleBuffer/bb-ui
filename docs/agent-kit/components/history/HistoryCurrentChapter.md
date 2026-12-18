@@ -39,6 +39,6 @@ Does not read the size class. The header and episode list take the width of thei
 
 ## Gallery and tests
 
-- Gallery scene: History (`GalleryScene.history`, `HistoryScene` in `apps/gallery/lib/src/history_scene.dart`). The open chapter is built with `HistoryCurrentChapter` in the scene's chapter loop.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `history_current_chapter` (index 0), `_light.png` and `_dark.png`. The whole scene is in `apps/gallery/test/goldens/h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
+- Gallery scene: History (`GalleryScene.history`, `HistoryScene` in `apps/agent_gallery/lib/src/history_scene.dart`). The open chapter is built with `HistoryCurrentChapter` in the scene's chapter loop.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `history_current_chapter` (index 0), `_light.png` and `_dark.png`. The whole scene is in `apps/agent_gallery/test/goldens/h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
 - Other tests, `packages/agent_kit/test/history/history_test.dart`: "the current chapter is a plain header over its episodes".

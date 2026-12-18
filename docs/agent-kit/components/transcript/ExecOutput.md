@@ -140,7 +140,7 @@ Does not read the size class. The block does not wrap: it scrolls sideways insid
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimen "Exec output, short" in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `exec_output`, which takes the second `ExecOutput` in the scene (index 1), light and dark. Index 0 is the clamped output inside the open activity group.
+- Gallery scene: Components. Specimen "Exec output, short" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `exec_output`, which takes the second `ExecOutput` in the scene (index 1), light and dark. Index 0 is the clamped output inside the open activity group.
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`: "clamps, shows all, opens the full output" (line 310) and "short output has no clamp button" (338).
 - Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

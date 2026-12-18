@@ -3,13 +3,10 @@
 # palette in bb_tokens (BubbleBuffer/bb-ui); widgets read BbTheme roles or
 # AppColors.
 #
-# Vendored from BubbleBuffer/bb-ui, scripts/check-raw-colours.sh at tag
-# v0.7.1. Sync: when the bb-ui pin changes, diff this file against that tag.
-# Only the checked paths differ (bb-ui checks packages/bb_ui and apps; here
-# the kit's own packages and the gallery app are checked).
+# The kit's own packages and the agent gallery are checked.
 #
-# Checked: packages/agent_kit* and apps/. Not checked: generated files
-# (*.g.dart) and tests (test/ folders). Colors.transparent is Material and
+# Checked: packages/agent_kit* and apps/agent_gallery. Not checked: generated
+# files (*.g.dart) and tests (test/ folders). Colors.transparent is Material and
 # not used; kTransparent from bb_tokens is the UI name.
 #
 # Usage: scripts/check-raw-colours.sh
@@ -24,7 +21,7 @@ hits=$(
       *.g.dart|*/test/*) continue ;;
       *.dart) [[ -f "$file" ]] && grep -nHE "$pattern" -- "$file" || true ;;
     esac
-  done < <(git ls-files -z --cached --others --exclude-standard -- 'packages/agent_kit*' apps)
+  done < <(git ls-files -z --cached --others --exclude-standard -- 'packages/agent_kit*' apps/agent_gallery)
 )
 
 if [[ -n $hits ]]; then
@@ -32,4 +29,4 @@ if [[ -n $hits ]]; then
   echo "$hits" >&2
   exit 1
 fi
-echo "No raw colours in packages/agent_kit* or apps/."
+echo "No raw colours in packages/agent_kit* or apps/agent_gallery."

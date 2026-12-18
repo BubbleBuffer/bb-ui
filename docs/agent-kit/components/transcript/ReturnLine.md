@@ -73,8 +73,8 @@ The text is 13/16 at weight 500, set from a fixed `TypeSpec` in the file, not fr
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimens "Return line and interrupted notice" in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`, lines 114 to 119). The results are `_childResult` (done, task "Map UsageState transitions") and `_childFailed` (failed, task "Survey quota handling in Codex").
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `return_line` from `ReturnLine` indices 1 and 2, and `interrupted_notice` from `InterruptedNotice` index 1, light and dark. Index 0 of each is inside the transcript list.
+- Gallery scene: Components. Specimens "Return line and interrupted notice" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 114 to 119). The results are `_childResult` (done, task "Map UsageState transitions") and `_childFailed` (failed, task "Survey quota handling in Codex").
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `return_line` from `ReturnLine` indices 1 and 2, and `interrupted_notice` from `InterruptedNotice` index 1, light and dark. Index 0 of each is inside the transcript list.
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
   - "a child result opens the child" (line 460);
   - "the interrupted notice resumes" (line 472).

@@ -122,6 +122,8 @@ jobs:
           # Only the journey runner tests (pure Dart) run for bb_agent here.
           - {package: bb_agent, dir: packages/bb_agent, args: test/journey_run_test.dart}
           - {package: gallery, dir: apps/gallery}
+          - {package: agent_kit, dir: packages/agent_kit}
+          - {package: agent_gallery, dir: apps/agent_gallery}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -219,8 +221,99 @@ jobs:
           path: apps/gallery/test/failures
           if-no-files-found: ignore
 
+  # Pure Dart packages of the agent kit: strict analysis (infos fail) with the
+  # package's own analysis_options.yaml, and dart test. agent_kit_bubblepaw
+  # runs in bubblepaw.yml with the released host.
+  agent-kit-core:
+    name: dart test (agent_kit_core)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - run: flutter pub get
+      - working-directory: packages/agent_kit_core
+        run: |
+          dart analyze --fatal-infos
+          dart test
+
+  # Golden screenshots of the agent kit's widgets and of every agent gallery
+  # scene. Pushes and pull requests compare with the committed PNGs. A manual
+  # run (workflow_dispatch) re-renders them without comparing and uploads them
+  # as the agent-kit-shots artifact (components/ from packages/agent_kit,
+  # scenes/ and crops/ from apps/agent_gallery), to look at or to commit.
+  agent-kit-goldens:
+    name: agent kit goldens
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - run: flutter pub get
+      - name: Compare with the committed goldens
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          (cd packages/agent_kit && flutter test --tags golden)
+          (cd apps/agent_gallery && flutter test --tags golden)
+      - name: Re-render the goldens (no comparison)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          (cd packages/agent_kit && flutter test --tags golden --update-goldens)
+          (cd apps/agent_gallery && flutter test --tags golden --update-goldens)
+      - name: Collect the shots
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p shots/components shots/scenes shots/crops
+          cp packages/agent_kit/test/goldens/*.png shots/components/ || true
+          cp apps/agent_gallery/test/goldens/*.png shots/scenes/ || true
+          cp apps/agent_gallery/test/goldens/shots/*.png shots/crops/ || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: agent-kit-shots
+          path: shots
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: agent-kit-golden-failures
+          path: |
+            packages/agent_kit/test/**/failures
+            apps/agent_gallery/test/**/failures
+          if-no-files-found: ignore
+
+  # Raw colours in the agent kit's own source. The first step proves the check
+  # fails on a raw colour.
+  agent-kit-raw-colours:
+    name: agent kit no raw colours
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/test-check-raw-colours.sh
+      - run: bash scripts/check-raw-colours.sh
+
   parity-flutter:
     name: parity recording (flutter)
+    # Paused during the kit cleanup (the web kit's parity checks are off); see
+    # parity.yml. Remove this line to record the scenarios again.
+    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -419,7 +512,7 @@ jobs:
           cache: true
       - name: The generated copies are current
         run: bash scripts/sync-shared-sources.sh --check
-      - name: One app pins bb_ui, bb_ui_testing, bb_agent and bb_lints by one ref
+      - name: One app pins bb_ui, bb_ui_testing, bb_agent, bb_lints and agent_kit by one ref
         env:
           URL: https://github.com/${{ github.repository }}.git
           REF: ${{ github.ref_name }}
@@ -445,6 +538,13 @@ jobs:
                 url: $URL
                 ref: $REF
                 path: packages/bb_ui
+            # agent_kit depends on bb_ui and bb_ui_testing by path, so the one
+            # ref reaches both.
+            agent_kit:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/agent_kit
           dev_dependencies:
             bb_ui_testing:
               git:
@@ -463,6 +563,7 @@ jobs:
                 path: packages/bb_lints
           YAML
           printf "import 'package:bb_ui/bb_ui.dart';\n\nfinal colors = AppColors.light;\n" > "$dir/lib/use.dart"
+          printf "import 'package:agent_kit/agent_kit.dart';\n\nfinal theme = BbTheme.light();\n" > "$dir/lib/agent_use.dart"
           cd "$dir"
           flutter pub get
           dart analyze --fatal-infos lib

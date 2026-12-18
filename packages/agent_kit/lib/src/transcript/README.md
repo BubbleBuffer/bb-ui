@@ -54,7 +54,7 @@ callbacks, never a backend.
 - A control whose callback is missing is not drawn.
 
 Add a widget here as its own file, export it from `transcript.dart`, and add
-a gallery specimen (`apps/gallery/lib/components/transcript.dart`) and a golden
+a gallery specimen (`apps/agent_gallery/lib/components/transcript.dart`) and a golden
 (see `docs/agent-kit.md`).
 
 ## Plan and inserts

@@ -106,8 +106,8 @@ import 'package:agent_kit/agent_kit.dart';
 
 ## Gallery and tests
 
-- Gallery scene: Components (`GalleryScene.components`). Specimen: `TranscriptSpecimens` in `apps/gallery/lib/components/transcript.dart` (the list and "Jump to latest"); mounted by `apps/gallery/lib/src/components_scene.dart`.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `transcript_list` (the first `TranscriptList` in the scene) and `jump_to_latest_button` (the first `JumpToLatestButton`), light and dark. `apps/gallery/test/scenes_golden_test.dart` covers the whole Components sheet (`components_1000_<theme>.png`).
+- Gallery scene: Components (`GalleryScene.components`). Specimen: `TranscriptSpecimens` in `apps/agent_gallery/lib/components/transcript.dart` (the list and "Jump to latest"); mounted by `apps/agent_gallery/lib/src/components_scene.dart`.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `transcript_list` (the first `TranscriptList` in the scene) and `jump_to_latest_button` (the first `JumpToLatestButton`), light and dark. `apps/agent_gallery/test/scenes_golden_test.dart` covers the whole Components sheet (`components_1000_<theme>.png`).
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
   - "follows the tail, lets go on scroll, jumps back" (line 500);
   - "restores an anchor" (539);

@@ -18,7 +18,7 @@ necessarily a stdio RPC. The stdio mapping below is deliberately transport-speci
 Missing capabilities are off: commands requiring them fail with `KitUnsupported`.
 Pane send, cancel and approval controls default to the corresponding
 capabilities. See the
-[adapter README](../packages/agent_kit_bubblepaw/README.md) for lifecycle, errors,
+[adapter README](../../packages/agent_kit_bubblepaw/README.md) for lifecycle, errors,
 verification levels and the complete list of desired port changes.
 
 ## Capabilities and constraints

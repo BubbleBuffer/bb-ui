@@ -85,10 +85,10 @@ Does not read the size class. The gallery picks `padding` from `AdaptiveLayout` 
 
 ## Gallery and tests
 
-- Gallery scene: Outline (`GalleryScene.outline`, `apps/gallery/lib/src/outline_scene.dart`, `OutlineScene`). Its fixture has three chapters: "Quota bar" (closed, first card open), "Backoff" (closed) and "Release notes" (ongoing).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `outline_list` (1600 by 900, with the card and an assistant message, pad 8) and `outline_list_compact` (390 by 844, index 0 of `OutlineList`, pad 0), each `_light.png` and `_dark.png`. The whole scene is in `apps/gallery/test/goldens/g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png` (`scenes_golden_test.dart`).
+- Gallery scene: Outline (`GalleryScene.outline`, `apps/agent_gallery/lib/src/outline_scene.dart`, `OutlineScene`). Its fixture has three chapters: "Quota bar" (closed, first card open), "Backoff" (closed) and "Release notes" (ongoing).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_list` (1600 by 900, with the card and an assistant message, pad 8) and `outline_list_compact` (390 by 844, index 0 of `OutlineList`, pad 0), each `_light.png` and `_dark.png`. The whole scene is in `apps/agent_gallery/test/goldens/g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png` (`scenes_golden_test.dart`).
 - Other tests:
-  - `apps/gallery/test/outline_scene_test.dart`: "the outline scene shows chapters, and a card unfolds".
+  - `apps/agent_gallery/test/outline_scene_test.dart`: "the outline scene shows chapters, and a card unfolds".
   - `packages/agent_kit/test/outline/outline_test.dart`: "a closed chapter shows as a card, its messages open under it"; "folding and unfolding keeps the other rows keys stable"; "the contents name a chapter and jump to it"; "a contents section jump reveals its divider and names it"; "a jump lands on the item of its anchor and flashes the span"; "a jump to an unknown span does nothing"; "a jump highlights its target, and the highlight fades"; "host actions appear on an open card and fire"; "chapter and section menus list the host actions"; "without host actions there is no menu button"; "an empty outline shows only the items"; "a chapter that closes while the reader is inside it stays"; "the contents fit a phone: the list scrolls inside the sheet".
   - `packages/agent_kit/test/outline/outline_layout_test.dart`: the layout rules (titles, gists, sections, folding, anchors and segments).
   - `packages/agent_kit/test/outline/outline_harness.dart`: the shared harness; no golden of its own.

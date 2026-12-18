@@ -57,8 +57,8 @@ Does not read the size class. The width is the parent's; the card takes whatever
 
 ## Gallery and tests
 
-- Gallery scene: History (`GalleryScene.history`, `apps/gallery/lib/src/history_scene.dart`, `HistoryScene`). The chapter list is `_chapters`; the scene opens `c2` and leaves `c1` folded.
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `history_chapter_card_closed` (index 0), `history_chapter_card_open` (index 1) and `history_chapter_card_split` (indices 2 and 3), each `_light.png` and `_dark.png`. The whole scene is in `apps/gallery/test/scenes_golden_test.dart` as `h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
+- Gallery scene: History (`GalleryScene.history`, `apps/agent_gallery/lib/src/history_scene.dart`, `HistoryScene`). The chapter list is `_chapters`; the scene opens `c2` and leaves `c1` folded.
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `history_chapter_card_closed` (index 0), `history_chapter_card_open` (index 1) and `history_chapter_card_split` (indices 2 and 3), each `_light.png` and `_dark.png`. The whole scene is in `apps/agent_gallery/test/scenes_golden_test.dart` as `h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
 - Other tests, `packages/agent_kit/test/history/history_test.dart`:
   - "reads alone, opens into episodes and folds again"
   - "only the last part of a split chapter shows counts"

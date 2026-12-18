@@ -50,8 +50,8 @@ None in the code. Links are tappable text spans (`TapGestureRecognizer`) with no
 
 ## Gallery and tests
 
-- Gallery scene: Components. Specimen "Assistant prose (default markdown renderer)" in `TranscriptSpecimens` (`apps/gallery/lib/components/transcript.dart`).
-- Golden: `apps/gallery/test/component_shots_test.dart` writes `assistant_prose`, which takes the second `AssistantProse` in the scene (light and dark).
+- Gallery scene: Components. Specimen "Assistant prose (default markdown renderer)" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`).
+- Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `assistant_prose`, which takes the second `AssistantProse` in the scene (light and dark).
 - Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
   - "splits blocks" (line 25), "an open fence runs to the end" (37), "numbered lists, headings and quotes" (42), and "inline runs" (49), which test the parser;
   - "the default renderer draws prose and a code block" (58);
