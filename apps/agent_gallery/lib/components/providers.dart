@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Gallery entries of the providers group: the provider list as the settings
 // section draws it, with a restart pending and without.
 

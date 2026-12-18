@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // The gallery's state: the scene, theme and width, and a chat that plays the
 // "Quota bar flickers on reconnect" script on FakeAgentBackend's scripted
 // backend, followed through a ChatFeed.

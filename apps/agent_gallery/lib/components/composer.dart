@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Gallery specimens of the composer group: the composer, the approval bar,
 // the queued row and the question prompt, in every state, at the widths that
 // matter (a wide column, a medium pane and a 390 px phone). The phone ones

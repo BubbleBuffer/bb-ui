@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Transcript specimens for the Components scene: every transcript widget in
 // each of its states, on hand-built `agent_kit_core` items (the "Quota bar
 // flickers on reconnect" turn of the mockup).

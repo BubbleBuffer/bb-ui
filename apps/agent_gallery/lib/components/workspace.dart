@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Gallery entries of the workspace group: AgentWorkspace in each state and
 // size class, on fake panes (a browser card, a terminal and a file preview).
 // The panes are the host's in a real app; these stand in for them.

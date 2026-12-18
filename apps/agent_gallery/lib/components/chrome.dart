@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Gallery entries of the chrome group: the session rail (column, sliding
 // screen, hidden), the chat header in each status and width, the crew strip,
 // the ledger, the context meter and the usage view. The data is the mockup's

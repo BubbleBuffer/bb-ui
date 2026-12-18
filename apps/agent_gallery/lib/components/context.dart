@@ -1,3 +1,4 @@
+// ignore_for_file: bb_lints/no_magic_numbers
 // Context and child-question specimens for the Components scene: the meter,
 // the compaction marker in each state, the Context pane at two widths and on
 // each tab, and the child question row in each state, on hand-built
