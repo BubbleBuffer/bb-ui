@@ -11,7 +11,11 @@ workspace:
   - packages/bb_agent
   - packages/bb_agent/example
   - packages/bb_ui_testing
+  - packages/agent_kit_core
+  - packages/agent_kit_bubblepaw
+  - packages/agent_kit
   - apps/gallery
+  - apps/agent_gallery
 
 dev_dependencies:
   flutter_lints: ^6.0.0
