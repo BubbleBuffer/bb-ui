@@ -19,6 +19,18 @@ allowlist of [`test/catalog_test.dart`](test/catalog_test.dart), which fails
 when a new widget has neither. Icons, colours, type styles, spacing and radii
 are read from the token classes, so they cannot go stale.
 
+A component record is a catalog entry with a `summary` (one sentence saying
+what the component is for) and, when its examples cannot be pictured, a
+`noPicture` reason. [`test/component_records_test.dart`](test/component_records_test.dart)
+renders the labelled `Example`s of every record in light and dark into
+[`test/goldens/components/`](test/goldens/components) and generates
+[`docs/components.md`](../../docs/components.md) and
+[`docs/components.json`](../../docs/components.json) from the records in
+registry order. Refresh them by running the `render golden candidates`
+workflow, then copy the new pictures and generated docs from the
+`primitive-golden-candidates` artifact and commit them; normal golden CI fails
+when a picture or a generated file is stale.
+
 Without Flutter, `node scripts/gallery.mjs` at the repository root downloads the
 web build of the newest `ci` run on `main` (or `--run <id>`) and serves it on
 `http://127.0.0.1:8765/`. It needs Node 18 and a logged-in `gh`.

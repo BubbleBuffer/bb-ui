@@ -78,6 +78,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
     ]),
+    summary: 'A small dialog asking the user to confirm or cancel an action.',
     also: const ['showConfirm'],
   ),
   CatalogEntry(

@@ -53,6 +53,22 @@ void main() {
     );
   });
 
+  test('every record has a summary that ends with a full stop and is at most '
+      '140 characters', () {
+    for (final section in sections) {
+      for (final entry in section.entries) {
+        final summary = entry.summary;
+        if (summary == null) continue;
+        expect(summary, endsWith('.'), reason: '${entry.name} summary');
+        expect(
+          summary.length,
+          lessThanOrEqualTo(140),
+          reason: '${entry.name} summary',
+        );
+      }
+    }
+  });
+
   for (final dark in [false, true]) {
     for (final width in [390.0, 1280.0]) {
       testWidgets('every section scrolls into view, dark=$dark at $width', (

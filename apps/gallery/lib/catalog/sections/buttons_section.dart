@@ -39,6 +39,7 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         ),
       ),
     ]),
+    summary: 'The primary action on a view, filled in the accent colour.',
   ),
   CatalogEntry(
     'SecondaryButton',

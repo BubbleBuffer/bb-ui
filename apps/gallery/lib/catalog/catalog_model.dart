@@ -16,6 +16,8 @@ class CatalogEntry {
     this.builder, {
     this.also = const [],
     this.searchNames,
+    this.summary,
+    this.noPicture,
   });
 
   /// The class name shown as the heading.
@@ -27,6 +29,15 @@ class CatalogEntry {
 
   /// More names a search matches (the icons' names), asked on demand.
   final Iterable<String> Function()? searchNames;
+
+  /// One sentence saying what the component is for. An entry with a summary
+  /// is a component record: the golden test pictures its examples and the
+  /// generated docs page lists it.
+  final String? summary;
+
+  /// Why a component record has no pictures, when its examples cannot be
+  /// rendered as stills. Records with pictures leave this null.
+  final String? noPicture;
 
   /// Every class this entry covers.
   Iterable<String> get names => [name, ...also];
@@ -134,14 +145,22 @@ class Example extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: Space.xs,
-    children: [
-      child,
-      Text(label, style: ts(context.type.caption, context.colors.textTertiary)),
-    ],
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: ColoredBox(
+      color: context.colors.bgPrimary,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: Space.xs,
+        children: [
+          child,
+          Text(
+            label,
+            style: ts(context.type.caption, context.colors.textTertiary),
+          ),
+        ],
+      ),
+    ),
   );
 }
 

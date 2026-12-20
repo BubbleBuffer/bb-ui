@@ -20,6 +20,9 @@ and its references remain in agent-kit and the extracted history.
    branch (`gh workflow run ci.yml --ref <branch>`). A manual run executes the
    gallery behaviour tests, then renders candidates using the same Linux image,
    Flutter version and bundled fonts as push and pull-request comparison.
+   The `primitive-golden-candidates` artifact also holds the component record
+   pictures under `apps/gallery/test/goldens/components/` and the generated
+   `docs/components.md` and `docs/components.json`.
 2. Download the `primitive-golden-candidates` artifact. Check `commit.txt` against
    the intended source commit; the artifact also records Flutter and OS details.
 3. Inspect every `test/goldens/primitives_*.png`, `search_*.png`, `palette_*.png`, `devices_*.png` and `session_*.png` file at 100% size. Check

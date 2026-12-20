@@ -205,6 +205,9 @@ jobs:
           cp apps/gallery/test/goldens/palette_*.png shots/test/goldens/
           cp apps/gallery/test/goldens/devices_*.png shots/test/goldens/
           cp apps/gallery/test/goldens/session_*.png shots/test/goldens/
+          mkdir -p shots/apps/gallery/test/goldens/components shots/docs
+          cp -R apps/gallery/test/goldens/components/. shots/apps/gallery/test/goldens/components/
+          cp docs/components.md docs/components.json shots/docs/
           git rev-parse HEAD > shots/commit.txt
           flutter --version > shots/flutter-version.txt
           cat /etc/os-release > shots/os-release.txt
