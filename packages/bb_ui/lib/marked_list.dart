@@ -3,8 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
-import 'actions.dart';
-import 'hover.dart';
+import 'pressable.dart';
 import 'tokens.dart';
 import 'layout.dart';
 
@@ -98,27 +97,18 @@ class MarkedRow extends StatelessWidget {
         ),
       ],
     );
-    if (intent == null) {
-      return Padding(padding: padding, child: content);
-    }
-    final control = ControlMark(
+    return Pressable(
       intent: intent,
-      control: runtimeType,
+      control: MarkedRow,
       controlKey: key,
-      enabled: intentHandler(context, intent) != null,
+      touchTarget: false,
       label: label,
-      child: Hover(
-        onTap: intentHandler(context, intent),
-        radius: Radii.md,
-        padding: padding,
+      radius: Radii.md,
+      padding: padding,
+      builder: (context, state) => Opacity(
+        opacity: intent != null && !state.enabled ? Alpha.muted : 1,
         child: content,
       ),
-    );
-    return Opacity(
-      opacity: intent != null && intentHandler(context, intent) == null
-          ? Alpha.muted
-          : 1,
-      child: control,
     );
   }
 }

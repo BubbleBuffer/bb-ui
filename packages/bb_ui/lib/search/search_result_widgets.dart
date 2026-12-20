@@ -4,9 +4,8 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../actions.dart';
-import '../hover.dart';
 import '../icons.dart';
+import '../pressable.dart';
 import '../src/local_intent.dart';
 import '../tokens.dart';
 import 'search_result.dart';
@@ -98,19 +97,19 @@ class SearchResultRow extends StatelessWidget {
         ? base.copyWith(color: c.textTertiary, fontStyle: FontStyle.italic)
         : base;
     final typeLabel = result.typeLabel;
-    final control = ControlMark(
+    return Pressable(
+      key: result.rowKey,
       intent: intent,
-      control: runtimeType,
+      control: SearchResultRow,
       controlKey: result.rowKey,
-      enabled: intentHandler(context, intent) != null,
+      touchTarget: false,
       label: result.title,
       icon: result.icon,
-      child: Hover(
-        key: result.rowKey,
-        onTap: intentHandler(context, intent),
-        // By touch, rows run edge to edge.
-        radius: touch ? 0 : Radii.md,
-        padding: EdgeInsets.symmetric(horizontal: m.insetX),
+      // By touch, rows run edge to edge.
+      radius: touch ? 0 : Radii.md,
+      padding: EdgeInsets.symmetric(horizontal: m.insetX),
+      builder: (context, state) => Opacity(
+        opacity: state.enabled ? 1 : Alpha.muted,
         child: Row(
           children: [
             result.leading ??
@@ -173,10 +172,6 @@ class SearchResultRow extends StatelessWidget {
           ],
         ),
       ),
-    );
-    return Opacity(
-      opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: control,
     );
   }
 }
