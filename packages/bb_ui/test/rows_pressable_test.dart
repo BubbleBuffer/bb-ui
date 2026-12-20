@@ -31,7 +31,6 @@ void main() {
     t,
   ) async {
     final semantics = t.ensureSemantics();
-    addTearDown(semantics.dispose);
     final rows = <(String, String, Widget Function(Intent intent))>[
       (
         'TreeRow',
@@ -68,10 +67,7 @@ void main() {
     ];
     for (final (name, label, build) in rows) {
       var runs = 0;
-      await _pump(
-        t,
-        Answer(onPing: (_) => runs++, child: build(const Ping())),
-      );
+      await _pump(t, Answer(onPing: (_) => runs++, child: build(const Ping())));
       expect(
         t.getSemantics(find.bySemanticsLabel(label)),
         isSemantics(
@@ -91,5 +87,6 @@ void main() {
       await t.pump();
       expect(runs, 2, reason: '$name Enter');
     }
+    semantics.dispose();
   });
 }
