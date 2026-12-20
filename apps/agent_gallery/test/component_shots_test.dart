@@ -12,7 +12,7 @@ library;
 
 import 'dart:ui' as ui;
 
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:agent_kit_gallery/gallery.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';

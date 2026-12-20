@@ -6,8 +6,8 @@ library;
 
 import 'dart:ui' as ui;
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart';
+import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/chat_model.dart';
 import 'package:agent_kit_gallery/gallery.dart';
 import 'package:bb_ui/bb_ui.dart' show MenuList, SelectButton;
 import 'package:bb_ui/tokens.dart';

@@ -1,7 +1,7 @@
 // The outline scene builds with its closed chapters, an open one, and works
 // like a host: a card unfolds its messages, the strip opens the contents.
 
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:agent_kit_gallery/gallery.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

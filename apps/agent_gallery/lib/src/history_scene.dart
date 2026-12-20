@@ -7,8 +7,8 @@
 // onto its episodes (a v2 episode, an action log with "+N more" folded, the
 // original messages), a split chapter in two parts, and the current chapter.
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart'
+import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/chat_model.dart'
     show AssistantMessage, TranscriptItem, UserMessage;
 import 'package:bb_ui/bb_ui.dart' show Gap, Space;
 import 'package:flutter/widgets.dart';

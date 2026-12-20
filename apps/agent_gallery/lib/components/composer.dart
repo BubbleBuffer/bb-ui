@@ -5,8 +5,8 @@
 // run in a nested theme scope with the phone form factor, as a phone window
 // would give them (touch sizes, no key hints).
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart'
+import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/chat_model.dart'
     show
         Approval,
         DiffHunk,

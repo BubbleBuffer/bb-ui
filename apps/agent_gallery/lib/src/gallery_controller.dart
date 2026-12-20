@@ -5,9 +5,9 @@
 
 import 'dart:async';
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart';
-import 'package:agent_kit_core/fake.dart';
+import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/chat_model.dart';
+import 'package:bb_ui/chat_fake.dart';
 import 'package:flutter/widgets.dart';
 
 import '../components/workspace.dart';

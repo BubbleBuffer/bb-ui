@@ -4,6 +4,7 @@ library;
 export 'actions.dart';
 export 'buttons.dart';
 export 'canvas.dart';
+export 'chat.dart';
 export 'color_picker.dart';
 export 'devices.dart';
 export 'dpad_focus.dart';

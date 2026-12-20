@@ -1,10 +1,10 @@
 // ignore_for_file: bb_lints/no_magic_numbers
 // Transcript specimens for the Components scene: every transcript widget in
-// each of its states, on hand-built `agent_kit_core` items (the "Quota bar
+// each of its states, on hand-built `chat_model` items (the "Quota bar
 // flickers on reconnect" turn of the mockup).
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart';
+import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

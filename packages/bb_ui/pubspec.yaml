@@ -15,6 +15,10 @@ dependencies:
     path: ../bb_tokens
 
 dev_dependencies:
+  bb_ui_testing:
+    path: ../bb_ui_testing
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  lints: ^6.0.0
+  test: ^1.25.0
