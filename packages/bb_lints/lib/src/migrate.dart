@@ -149,7 +149,7 @@ String _ensureImport(String source, CompilationUnit unit, MigrateOptions o) {
   final imports = unit.directives.whereType<ImportDirective>().map(
     (d) => d.uri.stringValue ?? '',
   );
-  // agent_kit does not re-export the tokens, so only these count.
+  // An import of bb_ui or bb_tokens already brings the tokens.
   if (imports.any(
     (u) => u.startsWith('package:bb_ui/') || u.startsWith('package:bb_tokens/'),
   )) {

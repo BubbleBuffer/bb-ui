@@ -324,8 +324,7 @@ bool _fromUiLibrary(Element? element) {
   final path = uri.path;
   return path.startsWith('flutter/') ||
       path.startsWith('bb_ui/') ||
-      path.startsWith('bb_tokens/') ||
-      path.startsWith('agent_kit/');
+      path.startsWith('bb_tokens/');
 }
 
 bool _isSdk(Uri uri) =>
