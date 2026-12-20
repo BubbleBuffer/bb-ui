@@ -3,7 +3,7 @@
 One quiet line in the assistant turn where a compaction was applied, was running, or failed. It opens the Context pane through `onView`.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -51,5 +51,5 @@ The widget reads `sizeClassOf(context).isCompact`:
 - Gallery scene: Components (`GalleryScene.components`). Specimen: `ContextSpecimens` in `apps/agent_gallery/lib/components/context.dart`, the "Compaction marker: done, running, failed" entries.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `compaction_marker_light.png` and `_dark.png` (shot indices 0 to 2). The whole sheet is in `apps/agent_gallery/test/goldens/components_1000_<theme>.png`.
 - Other tests:
-  - `packages/agent_kit/test/context/context_marker_test.dart`: "done: title, figures and View", "running: no View, shows the detail", "failed: says so and that nothing changed", "the marker's View opens the Context pane".
-  - `packages/agent_kit/test/context/context_golden_test.dart` (tag `golden`): `packages/agent_kit/test/goldens/context_marker_390_<theme>.png` and `context_marker_1000_<theme>.png`.
+  - `packages/bb_ui/test/chat/context/context_marker_test.dart`: "done: title, figures and View", "running: no View, shows the detail", "failed: says so and that nothing changed", "the marker's View opens the Context pane".
+  - `packages/bb_ui/test/chat/context/context_golden_test.dart` (tag `golden`): `packages/bb_ui/test/chat/goldens/context_marker_390_<theme>.png` and `context_marker_1000_<theme>.png`.

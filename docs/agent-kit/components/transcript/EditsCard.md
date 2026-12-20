@@ -3,7 +3,7 @@
 Consecutive file edits as one card: one bordered box, one `FileEditRow` per edit, split by hairlines. `TranscriptList` draws it for two or more edits in a row (a lone edit stays a row), unless the host draws items itself (`TranscriptActions.itemBuilder`).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 | Parameter | Type | Notes |

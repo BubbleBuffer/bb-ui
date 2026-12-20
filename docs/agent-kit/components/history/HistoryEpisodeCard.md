@@ -3,7 +3,7 @@
 One episode of compacted history: a header line, the title and a gist. It opens into its action log, or into the original messages. Used inside `HistoryChapterCard` and `HistoryCurrentChapter`.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -73,7 +73,7 @@ The card reads `sizeClassOf(context).isCompact`:
 
 - Gallery scene: History (`GalleryScene.history`, `HistoryScene`). Episodes `e1` (log), `e2` (messages), `e4` (log) and `e5` (messages) are set open in the scene's controller; `v2` has no actions.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `history_episode_card_unlogged` (index 0), `history_episode_card_log` (index 1) and `history_episode_card_messages` (index 2), each `_light.png` and `_dark.png`. The whole scene is in `h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
-- Other tests, `packages/agent_kit/test/history/history_test.dart`:
+- Other tests, `packages/bb_ui/test/chat/history/history_test.dart`:
   - "header, log, messages and back"
   - "rows past six fold behind \"+N more\""
   - "exactly six rows fold nothing"

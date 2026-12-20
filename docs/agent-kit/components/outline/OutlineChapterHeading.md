@@ -3,7 +3,7 @@
 The heading of a chapter whose messages show in the outline: an open chapter, or a closed one the reader has unfolded. It is a label line over the chapter's title, with an optional menu button. With `closed: true` it shows a "Fold" line instead of the label.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -53,4 +53,4 @@ Does not read the size class. The title ellipsises on one line at any width.
 
 - Gallery scene: Outline (`GalleryScene.outline`, `OutlineScene`). The heading is the "Release notes" chapter, the scene's ongoing one.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_chapter_heading` (index 0), `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png`.
-- Other tests, `packages/agent_kit/test/outline/outline_test.dart`: "chapter and section menus list the host actions"; "without host actions there is no menu button".
+- Other tests, `packages/bb_ui/test/chat/outline/outline_test.dart`: "chapter and section menus list the host actions"; "without host actions there is no menu button".

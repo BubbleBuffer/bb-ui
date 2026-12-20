@@ -2,11 +2,9 @@
 // Context and child-question specimens for the Components scene: the meter,
 // the compaction marker in each state, the Context pane at two widths and on
 // each tab, and the child question row in each state, on hand-built
-// `agent_kit_core` values (the "Quota bar flickers on reconnect" chat).
+// `chat_model` values (the "Quota bar flickers on reconnect" chat).
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart';
-import 'package:agent_kit_core/fake.dart';
+import 'package:bb_ui/chat_fake.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

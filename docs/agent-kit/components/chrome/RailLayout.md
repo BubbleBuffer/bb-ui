@@ -3,7 +3,7 @@
 The layout that places the session rail beside the chat: a column at medium and expanded widths, a sliding screen at compact width. This sheet also covers RailShowButton (the header button that brings the rail back), RailController (the show and hide state) and RailScope (what the layout passes down).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -44,7 +44,7 @@ import 'package:agent_kit/agent_kit.dart';
 | `show(SizeClass)` / `hide(SizeClass)` | methods | Set `open` when compact, `hidden` otherwise. |
 | `toggle(SizeClass)` | method | Hides when visible, shows when not. |
 
-Note: the constructor parameters are written `this._hidden` and `this._open` (`rail_model.dart:21`). Call sites outside the library use `RailController(open: true)` and `RailController(hidden: true)` (`apps/agent_gallery/lib/components/chrome.dart:303`, `:344`; `packages/agent_kit/test/chrome/chrome_golden_test.dart:150`, `:172`). This was not compiled here, so whether those calls build is unverified.
+Note: the constructor parameters are written `this._hidden` and `this._open` (`rail_model.dart:21`). Call sites outside the library use `RailController(open: true)` and `RailController(hidden: true)` (`apps/agent_gallery/lib/components/chrome.dart:303`, `:344`; `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart:150`, `:172`). This was not compiled here, so whether those calls build is unverified.
 
 ### RailScope
 
@@ -83,5 +83,5 @@ An `InheritedWidget` that `RailLayout` installs. It is read with `RailScope.mayb
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ChromeSpecimens` in `apps/agent_gallery/lib/components/chrome.dart`; the hidden frame is `_HiddenRail` (760 × 120, `RailController(hidden: true)`).
 - Golden shot: `apps/agent_gallery/test/component_shots_test.dart` writes `rail_layout_hidden` (RailLayout 1) to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/chrome/chrome_test.dart`: "the hide button folds the column and the show button …", "Ctrl+B toggles the rail", "compact: a sliding screen opened from the menu button and …", and "the controller keeps the two states apart".
-- `packages/agent_kit/test/chrome/chrome_golden_test.dart`: `chrome_rail_hidden_1000_<brightness>.png` and `chrome_rail_compact_390_<brightness>.png` in `packages/agent_kit/test/goldens/`.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart`: "the hide button folds the column and the show button …", "Ctrl+B toggles the rail", "compact: a sliding screen opened from the menu button and …", and "the controller keeps the two states apart".
+- `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart`: `chrome_rail_hidden_1000_<brightness>.png` and `chrome_rail_compact_390_<brightness>.png` in `packages/bb_ui/test/chat/goldens/`.

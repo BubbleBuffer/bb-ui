@@ -3,7 +3,7 @@
 One queued message above the composer, with Send now, Edit and Remove, and an inline edit field.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -66,6 +66,6 @@ import 'package:agent_kit/agent_kit.dart';
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: the QueuedRow frames (640 wide, long text, editing, phone) in `apps/agent_gallery/lib/components/composer.dart`.
 - Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `queued_row_wide`, `_editing` and `_phone` to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/composer/queued_row_test.dart`: the label at 640 and its hiding at 390, long text, Send now and remove callbacks, Edit and Save, Enter saves, and Esc cancels.
-- `packages/agent_kit/test/composer/composer_golden_test.dart`: the composer goldens include the row.
-- `packages/agent_kit/test/compositions/agent_chat_pane_test.dart` mentions the row.
+- `packages/bb_ui/test/chat/composer/queued_row_test.dart`: the label at 640 and its hiding at 390, long text, Send now and remove callbacks, Edit and Save, Enter saves, and Esc cancels.
+- `packages/bb_ui/test/chat/composer/composer_golden_test.dart`: the composer goldens include the row.
+- `packages/bb_ui/test/chat/compositions/agent_chat_pane_test.dart` mentions the row.

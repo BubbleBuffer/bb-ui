@@ -30,7 +30,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
 }
 
 // flutter test does not register dependency fonts automatically. Match the
-// package-qualified family names used by IconData, as agent-kit's loader does.
+// package-qualified family names used by IconData, as the chat test loader does.
 Future<void> _loadPackageFonts(String package) async {
   final root = _packageRoot(package);
   if (root == null) throw StateError('Font package not resolved: $package');

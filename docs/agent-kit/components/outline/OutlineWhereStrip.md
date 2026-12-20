@@ -3,7 +3,7 @@
 The where-am-I strip over the outline: a dot in the chapter's colour, the chapter title, the section after a "›", and a "Contents ▾" label. A tap on the strip opens the contents sheet. Also documented here: `showOutlineContents` (the contents sheet, which has no shot of its own) and `OutlineFlash`, the tint that marks a row a jump has landed on.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -67,7 +67,7 @@ Does not read the size class. The strip is one 40 px line at any width; the titl
 
 - Gallery scene: Outline (`GalleryScene.outline`, `OutlineScene`). The strip sits above the list and its tap calls `showContents`.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_where_strip` (index 0, padding 0), `_light.png` and `_dark.png`. The contents sheet has no shot: the strip's shot shows the strip only, and no `outline_contents` file exists under `docs/agent-kit/components/outline/shots/`.
-- Other tests, `packages/agent_kit/test/outline/outline_test.dart`:
+- Other tests, `packages/bb_ui/test/chat/outline/outline_test.dart`:
   - "the contents name a chapter and jump to it"
   - "a contents section jump reveals its divider and names it"
   - "a jump lands on the item of its anchor and flashes the span"

@@ -5,24 +5,6 @@
 // run in a nested theme scope with the phone form factor, as a phone window
 // would give them (touch sizes, no key hints).
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart'
-    show
-        Approval,
-        DiffHunk,
-        DiffLine,
-        DiffOp,
-        FileDiff,
-        KitChoice,
-        KitRef,
-        Question,
-        QuestionAnswer,
-        QuestionItem,
-        QuestionKind,
-        QuestionOption,
-        QuestionState,
-        QueuedInput,
-        ToolKind;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

@@ -1,9 +1,9 @@
 # SizeClass
 
-The three size classes and the scope that carries one down the tree. `SizeClass` and `SizeClassScope` are bb-ui's (`bb_tokens`); `agent_kit` re-exports them. The builder that measures a container and gives its `builder` the class for that width is bb-ui's `AdaptiveLayout` (it replaced the kit's `AdaptiveLayout`).
+The three size classes and the scope that carries one down the tree. `SizeClass` and `SizeClassScope` are bb-ui's (`bb_tokens`); `chat.dart` re-exports them. The builder that measures a container and gives its `builder` the class for that width is bb-ui's `AdaptiveLayout` (it replaced the kit's `AdaptiveLayout`).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -56,6 +56,6 @@ None in the code.
   - The workbench scenes (A, C and F) use it through `AgentWorkbench` (`apps/agent_gallery/lib/src/scenes.dart:127-151`).
 - Golden: no shot. The scene goldens in `apps/agent_gallery/test/scenes_golden_test.dart` (scenes at 390, 1000, 1440 and 1600 px) show the classes through the layout they produce.
 - Other tests:
-  - `packages/agent_kit/test/size_class_test.dart`: the thresholds (599.9, 600, 999.9, 1000 and 1600 px), `atLeast`, and the builder measuring its own container and not the window (`:21`).
-  - `packages/agent_kit/test/history/history_test.dart:56` and `packages/agent_kit/test/transcript/harness.dart:37` wrap widgets in a `AdaptiveLayout`.
-  - `packages/agent_kit/test/compositions/agent_workbench_test.dart` checks the workbench's ledger or strip by width (expanded, medium and compact).
+  - `packages/bb_ui/test/chat/size_class_test.dart`: the thresholds (599.9, 600, 999.9, 1000 and 1600 px), `atLeast`, and the builder measuring its own container and not the window (`:21`).
+  - `packages/bb_ui/test/chat/history/history_test.dart:56` and `packages/bb_ui/test/chat/transcript/harness.dart:37` wrap widgets in a `AdaptiveLayout`.
+  - `packages/bb_ui/test/chat/compositions/agent_workbench_test.dart` checks the workbench's ledger or strip by width (expanded, medium and compact).

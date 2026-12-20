@@ -3,7 +3,7 @@
 The whole agent app on one `AgentBackend`: the session rail, the chat pane, the crew ledger or strip, and an optional workspace beside the chat (`AgentChatPane` and `AgentContextPane` have their own sheets).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -77,7 +77,7 @@ The workbench reads two classes, not the window width (the layout comment at `ag
 - Gallery scene: A (Workbench) at 1440 px and 1000 px. `buildScene` in `apps/agent_gallery/lib/src/scenes.dart:127-151` builds the `AgentWorkbench`. The same widget builds scene C (Phone, 390 px) and scene F (Context). `apps/agent_gallery/lib/src/live_gallery.dart:147` builds it for the live gallery.
 - Golden: the shot is a copy of `apps/agent_gallery/test/goldens/a_workbench_1000_light.png` (and `_dark.png`). `apps/agent_gallery/test/scenes_golden_test.dart` writes these scene goldens (scene workbench at 1000 × 800), not `component_shots_test.dart`. The copies are byte-identical to the scene goldens.
 - Other tests:
-  - `packages/agent_kit/test/compositions/agent_workbench_test.dart`: the rail lists and opens chats, hides and shows, new chat, paged chats, Cancel on a running agent (and the refused case), the ledger or strip by width, the workspace toggle beside the chat, and the compact sheet.
-  - `packages/agent_kit/test/context/context_marker_test.dart` (group `AgentWorkbench`): the compaction marker's View and the header meter open the Context pane through the workbench.
-  - `packages/agent_kit/test/compositions/compositions_harness.dart`: the shared harness for the composition tests.
+  - `packages/bb_ui/test/chat/compositions/agent_workbench_test.dart`: the rail lists and opens chats, hides and shows, new chat, paged chats, Cancel on a running agent (and the refused case), the ledger or strip by width, the workspace toggle beside the chat, and the compact sheet.
+  - `packages/bb_ui/test/chat/context/context_marker_test.dart` (group `AgentWorkbench`): the compaction marker's View and the header meter open the Context pane through the workbench.
+  - `packages/bb_ui/test/chat/compositions/compositions_harness.dart`: the shared harness for the composition tests.
 - No package golden covers the workbench.

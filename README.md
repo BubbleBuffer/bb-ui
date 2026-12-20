@@ -1,8 +1,8 @@
 # bb-ui
 
-Shared BubbleBuffer Flutter primitives and design tokens, without Material or
-an agent backend. Every package in the repository, the agent kit included, has one
-version, **0.26.0-dev**; moving from 0.7 is in
+Shared BubbleBuffer Flutter primitives, design tokens and the agent kit's chat
+model, widgets and adapter. Every package in the repository has one version,
+**0.26.0-dev**; moving from 0.7 is in
 the [0.8 migration guide](docs/migration-0.8.md), and moving to the intents of
 0.12 in the [0.12 migration guide](docs/migration-0.12.md). The 0.13 and 0.14
 guides cover the button width change and the new command and menu APIs
@@ -11,27 +11,27 @@ guides cover the button width change and the new command and menu APIs
 | Package | Purpose |
 | --- | --- |
 | `packages/bb_tokens` | Colours, typography, spacing, radii, motion and themes |
-| `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, and editor controls |
+| `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, editor controls, and the agent kit's chat model, widgets and BubblePaw adapter |
 | `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)), held to the Flutter kit by [parity checks](parity/README.md) |
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, and the 0.8 migrate tool |
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
-| `packages/agent_kit` | Flutter widgets for agent chats: transcript, composer, session rail, context and history panes ([docs](docs/agent-kit/README.md)) |
-| `packages/agent_kit_core` | Pure Dart chat view models, the backend port, the event reducer and a scripted fake backend |
-| `packages/agent_kit_bubblepaw` | Pure Dart BubblePaw stdio JSON-RPC backend for the agent kit |
 | `apps/agent_gallery` | The agent kit's gallery on the scripted fake backend |
 | `apps/gallery` | The component catalog (every widget, live) and Linux golden tests |
 
-The packages retain their existing APIs and directory names after extraction
-from `BubbleBuffer/agent-kit`. The agent-specific gallery remains in agent-kit.
-The palette still records its original `agent-kit` design profile; extraction
-does not silently change that profile or its generated values.
+The agent kit (pure Dart chat model, Flutter chat widgets and BubblePaw
+adapter) lives inside `packages/bb_ui`; see [the agent-kit docs](docs/agent-kit/README.md)
+and the [0.26 migration guide](docs/migration-0.26.md). The agent-specific
+gallery is `apps/agent_gallery`. The palette still records its original
+`agent-kit` design profile; the move does not silently change that profile or
+its generated values.
 
 ## Consume
 
 Pin a reviewed commit or release tag. `bb_ui` resolves its sibling `bb_tokens`
 through its relative package dependency; consumers do not need a local design
-repository.
+repository. The chat libraries are inside the same `bb_ui` dependency; a
+consumer that uses them names only `bb_ui`.
 
 ```yaml
 dependencies:

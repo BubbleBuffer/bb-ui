@@ -3,7 +3,7 @@
 The providers section of a host's settings, with the default model, each provider's key status and models, and Make default: `ProviderList` draws a `ProviderSetup`, and `ProviderSettings` loads it from an `AgentBackend` and runs Make default.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -77,6 +77,6 @@ Neither widget reads the size class. The width comes from the host. The base URL
 - Shots: `apps/agent_gallery/test/component_shots_test.dart:127-129` crops the three `ProviderList` specimens from the Components sheet (rendered 1100 px wide, `:49`), light and dark, to `goldens/shots/`. The shots `provider_list`, `provider_list_restart` and `provider_list_phone` are copies of those.
 - Whole sheet: `apps/agent_gallery/test/scenes_golden_test.dart` covers the Components sheet at 1000 px (`components_1000_<theme>.png`).
 - Other tests:
-  - `packages/agent_kit/test/providers/provider_settings_test.dart`. `ProviderList`: names providers, keys and the default; a provider without a key requirement is usable; Make default is off for a missing key; no setter means no buttons; a pending change says what is saved; an empty host says how to add a provider; the busy model says so. `ProviderSettings`: loads the providers and makes a model the default; a refused change says why; a failed load can be tried again; without `defaultModel` the list is read-only; without `providers` nothing shows.
-  - `packages/agent_kit/test/providers/provider_golden_test.dart`: `ProviderList` at 680 px and 390 px, light and dark, against `packages/agent_kit/test/goldens/provider_settings_680_<theme>.png` and `provider_settings_390_<theme>.png`.
-  - `packages/agent_kit/test/providers/provider_samples.dart`: the shared sample setup for those tests.
+  - `packages/bb_ui/test/chat/providers/provider_settings_test.dart`. `ProviderList`: names providers, keys and the default; a provider without a key requirement is usable; Make default is off for a missing key; no setter means no buttons; a pending change says what is saved; an empty host says how to add a provider; the busy model says so. `ProviderSettings`: loads the providers and makes a model the default; a refused change says why; a failed load can be tried again; without `defaultModel` the list is read-only; without `providers` nothing shows.
+  - `packages/bb_ui/test/chat/providers/provider_golden_test.dart`: `ProviderList` at 680 px and 390 px, light and dark, against `packages/bb_ui/test/chat/goldens/provider_settings_680_<theme>.png` and `provider_settings_390_<theme>.png`.
+  - `packages/bb_ui/test/chat/providers/provider_samples.dart`: the shared sample setup for those tests.

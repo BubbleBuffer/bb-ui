@@ -3,7 +3,7 @@
 The assistant's message text, drawn by a `MarkdownRenderer`. The default renderer is `LeanMarkdownRenderer` (in `markdown.dart`); its inline text is drawn by `MarkdownText`. This sheet covers `AssistantProse`, `MarkdownText`, `MarkdownRenderer` and `LeanMarkdownRenderer`.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -52,8 +52,8 @@ None in the code. Links are tappable text spans (`TapGestureRecognizer`) with no
 
 - Gallery scene: Components. Specimen "Assistant prose (default markdown renderer)" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`).
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `assistant_prose`, which takes the second `AssistantProse` in the scene (light and dark).
-- Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
+- Other tests, in `packages/bb_ui/test/chat/transcript/transcript_test.dart`:
   - "splits blocks" (line 25), "an open fence runs to the end" (37), "numbered lists, headings and quotes" (42), and "inline runs" (49), which test the parser;
   - "the default renderer draws prose and a code block" (58);
   - "a link calls back" (73).
-- Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.
+- Transcript goldens in `packages/bb_ui/test/chat/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

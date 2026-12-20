@@ -3,7 +3,7 @@
 The session list: the workspace header, the chats grouped under labelled headings, and a footer. This sheet also covers SessionRow (one chat in the list) and SessionGroup (the labelled run of chats in `rail_model.dart`).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -89,7 +89,7 @@ import 'package:agent_kit/agent_kit.dart';
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ChromeSpecimens` in `apps/agent_gallery/lib/components/chrome.dart` (the 240 px column is the first frame; the 390 px sliding screen is `_SlidingRail`).
 - Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `session_rail_column` (SessionRail 0) and `session_rail_compact` (SessionRail 1) to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/chrome/chrome_test.dart`, group `SessionRail`: groups, rows with status meta and the footer; the load-more row; "says it is loading and ignores presses meanwhile"; "after a failure the row offers another try"; and the compact sliding screen.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart`, group `SessionRail`: groups, rows with status meta and the footer; the load-more row; "says it is loading and ignores presses meanwhile"; "after a failure the row offers another try"; and the compact sliding screen.
 - `chrome_test.dart`, group `SessionRail search slot`: the host's field replaces the Search row, results replace the list and receive `select`, and an unset slot leaves the tap row and the list.
-- `packages/agent_kit/test/chrome/chrome_golden_test.dart`: `chrome_rail_<brightness>.png`, `chrome_rail_more_<brightness>.png` and `chrome_rail_compact_390_<brightness>.png` in `packages/agent_kit/test/goldens/`.
-- `packages/agent_kit/test/chrome/chrome_test.dart` (group `command key hints`) covers the hint text.
+- `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart`: `chrome_rail_<brightness>.png`, `chrome_rail_more_<brightness>.png` and `chrome_rail_compact_390_<brightness>.png` in `packages/bb_ui/test/chat/goldens/`.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart` (group `command key hints`) covers the hint text.

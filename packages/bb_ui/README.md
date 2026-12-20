@@ -1,7 +1,8 @@
 # bb_ui
 
-Flutter primitives without Material, using `bb_tokens`. Version 0.16.0 builds
-every component from token scales only, adapts by density and by its own
+Flutter primitives without Material, using `bb_tokens`, plus the agent kit's
+chat model, widgets and BubblePaw adapter. Version 0.16.0 builds every
+primitive from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
 [0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of
 0.12 is in the [0.12 guide](../../docs/migration-0.12.md), and the 0.13 and
@@ -34,6 +35,25 @@ presentation. Context accessors are `context.colors`, `context.type`,
 `context.metrics` (sizes that follow density), `context.density`,
 `context.touch`, `context.sizeClass` and `context.adaptive(compact: ...,
 medium: ..., expanded: ...)`.
+
+## Chat
+
+The agent kit lives in the same package:
+
+- `package:bb_ui/chat_model.dart` (pure Dart): chat view models, the
+  `AgentBackend` port, the event reducer (`reduce`) and `ChatFeed`. Nothing in
+  `lib/chat_model/` imports Flutter.
+- `package:bb_ui/chat.dart`: the Flutter chat widgets and compositions
+  (`AgentWorkbench`, `AgentChatPane`, composer, transcript, chrome, context,
+  history, outline, workspace, status and `BbTheme`), and it exports
+  `chat_model.dart`. `package:bb_ui/bb_ui.dart` exports it too.
+- `package:bb_ui/bubblepaw.dart`: the pure Dart BubblePaw stdio JSON-RPC
+  backend adapter. It uses `dart:io`, so it is not exported by `bb_ui.dart` or
+  `chat.dart`.
+
+`package:bb_ui/chat_fake.dart` is the scripted fake backend for galleries and
+tests, and `package:bb_ui/chat_testing.dart` loads the bundled fonts for
+golden tests.
 
 ## Intents and built-in behaviours
 

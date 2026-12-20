@@ -6,77 +6,76 @@ bb-ui packages, and ships with them under one version.
 ## Workspace
 
 The root `pubspec.yaml` lists every package and app as a pub workspace member
-with `resolution: workspace`. The agent kit's members are:
+with `resolution: workspace`. The agent kit lives inside `packages/bb_ui`:
 
 ```
 packages/
-  agent_kit_core/      pure Dart models, ChatReader and AgentBackend ports, capabilities, reducer, fake backend
-  agent_kit_bubblepaw/ pure Dart BubblePaw stdio JSON-RPC adapter
-  agent_kit/           Flutter agent widgets and compositions
+  bb_ui/
+    lib/chat_model/    pure Dart models, ChatReader and AgentBackend ports, capabilities, reducer, fake backend
+    lib/chat/          Flutter agent widgets and compositions
+    lib/bubblepaw/     pure Dart BubblePaw stdio JSON-RPC adapter
 apps/
   agent_gallery/       agent scenes, scripted and optional live backend
 ```
 
-`agent_kit` has one folder per widget group under `lib/src/` (see
-[agent_kit and the gallery](agent-kit.md#package-structure)). `outline/` holds the
+The chat library has one folder per widget group under `packages/bb_ui/lib/chat/` (see
+[chat and the gallery](agent-kit.md#package-structure)). `outline/` holds the
 chapter presentation of a long chat: chapter cards, headings and section
 dividers, the where-am-I strip, the contents and menus, and the
 `OutlineController` a host owns for fold state and jumps. It works over plain
 view models (`Outline`, `OutlineChapter`, `OutlineSection`) and host-supplied
-`OutlineAction`s, needs nothing in `agent_kit_core`, and is exported through the
-`agent_kit` barrel (README: `packages/agent_kit/lib/src/outline/README.md`).
+`OutlineAction`s, needs nothing in `chat_model`, and is exported through
+`lib/chat.dart` (README: `packages/bb_ui/lib/chat/outline/README.md`).
 
 Every package has the same version, `0.26.0-dev`. Members depend on each other
-by relative `path:`. The pure Dart packages have their own strict analysis
-options; the root Flutter lint rules, with the `bb_lints` plugin from
-`packages/bb_lints`, cover the widget package and the gallery. See
-[core](agent-kit-core.md), [widgets and gallery](agent-kit.md) and the
-[BubblePaw adapter](../../packages/agent_kit_bubblepaw/README.md).
+by relative `path:`. The pure Dart chat code (`lib/chat_model`, `lib/bubblepaw`
+and their tests and tool) keeps its strict analysis options in scoped
+`analysis_options.yaml` files; the root Flutter lint rules, with the `bb_lints`
+plugin from `packages/bb_lints`, cover the widget library and the gallery. See
+[chat_model](agent-kit-core.md), [chat and gallery](agent-kit.md) and the
+[BubblePaw adapter](bubblepaw.md).
 
 ## Shared UI dependency
 
-`agent_kit` and the agent gallery depend on `bb_ui` (and `agent_kit` on
-`bb_ui_testing` as a dev dependency) by path, in the same workspace. `bb_tokens`
-comes through `bb_ui`. Reach tokens through `package:bb_ui/tokens.dart` or its
-main barrel. A change in bb-ui and the agent widgets that use it lands in one
-pull request, and the agent goldens compare against the updated palette in the
-same CI run. Colour generation and its workflow are in the
-[bb_tokens README](../../packages/bb_tokens/README.md).
+The agent gallery depends on `bb_ui` by path, in the same workspace, and the
+chat libraries are part of `bb_ui` itself (whose tests use `bb_ui_testing` and
+`test` as dev dependencies). `bb_tokens` comes through `bb_ui`. Reach tokens
+through `package:bb_ui/tokens.dart` or its main barrel. A change in bb-ui and
+the agent widgets that use it lands in one pull request, and the agent goldens
+compare against the updated palette in the same CI run. Colour generation and
+its workflow are in the [bb_tokens README](../../packages/bb_tokens/README.md).
 
 ## Consuming the kit
 
-A host pins the repository by one full commit SHA for every package it takes:
+A host depends on `bb_ui` and pins one ref (a release tag or commit SHA):
 
 ```yaml
-  agent_kit:
-    git:
-      url: https://github.com/BubbleBuffer/bb-ui.git
-      ref: <full commit SHA>
-      path: packages/agent_kit
+dependencies:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui.git
-      ref: <the same SHA>
+      ref: <tag or commit SHA>
       path: packages/bb_ui
 ```
 
-For the adapter alone, use `path: packages/agent_kit_bubblepaw`; it brings core
-transitively. Pin by the commit, not a tag or branch name: `agent_kit` reaches
-`bb_ui` by a path dependency, which Pub resolves to the commit hash, and a named
-ref written beside it counts as a different source. Do not copy `bb_ui` sources
-into an application.
+The chat widgets (`package:bb_ui/chat.dart`, also exported by
+`package:bb_ui/bb_ui.dart`), the chat model (`package:bb_ui/chat_model.dart`)
+and the BubblePaw adapter (`package:bb_ui/bubblepaw.dart`) all come from that
+one package. A host that needs `bb_ui_testing` or `bb_lints` adds them as dev
+dependencies by the same ref. Do not copy `bb_ui` sources into an application.
 
-CI's `git dependency resolves` job resolves `agent_kit`, `bb_ui` and
-`bb_ui_testing` at the pushed commit and analyzes imports of the agent widgets
-and primitives.
+CI's `git dependency resolves` job resolves `bb_ui` and `bb_ui_testing` at the
+pushed commit and analyzes imports of the chat widgets, the BubblePaw adapter,
+the primitives and the tokens. The pins job checks a consumer naming `bb_ui`
+and its dev tools by one named ref.
 
 ## Fonts and goldens
 
 Hosts bundle Atkinson Hyperlegible Next, Fragment Mono and Bricolage Grotesque.
 The agent gallery keeps its own files and OFL licences in
-`apps/agent_gallery/assets/fonts`. `agent_kit/testing.dart` loads those files and the
+`apps/agent_gallery/assets/fonts`. `bb_ui/chat_testing.dart` loads those files and the
 Lucide icon fonts for the agent tests. The agent goldens are under
-`packages/agent_kit/test/goldens` and `apps/agent_gallery/test/goldens`; the
+`packages/bb_ui/test/chat/goldens` and `apps/agent_gallery/test/goldens`; the
 neutral gallery's goldens are under `apps/gallery/test/goldens`.
 
 ## Releasing
@@ -171,7 +170,7 @@ collapsed. They are `ProgressBar`s now and show the fill; the changed goldens
 
 ### 0.23.1: chat fixes
 
-- `agent_kit_bubblepaw` reads message and tool-result content that is a list of
+- The BubblePaw adapter reads message and tool-result content that is a list of
   blocks (host protocol 5 and later). Before, such a message ended the event
   stream with an error, so the chat showed "Something went wrong." and could
   miss live updates.
@@ -194,7 +193,7 @@ The kit moves to bb-ui `v0.14.0` (pinned by tag). bb-ui 0.12 controls take an
 `Intent` instead of a callback; the kit's public API and callbacks are
 unchanged, and each widget answers its own intents internally (see "Intents
 inside the widgets" in [agent-kit.md](agent-kit.md)). The goldens are
-unchanged. `bb_ui_testing` is a dev dependency of `agent_kit`, with a
+unchanged. `bb_ui_testing` is a dev dependency of the chat widget tests, with a
 control-inventory test.
 
 ### 0.21.1
@@ -228,7 +227,7 @@ A breaking release for hosts:
   pointer) instead of `formFactor:`; `BbTheme.spacing`, `sizeMedium` and
   `sizeExpanded` are gone (use `Space`, `SizeClass.mediumWidth` and
   `SizeClass.expandedWidth`). New getters: `metrics` and `touch`.
-- `SizeClass` and `SizeClassScope` are bb-ui's, re-exported by `agent_kit`.
+- `SizeClass` and `SizeClassScope` are bb-ui's, re-exported by `chat.dart`.
   `SizeClass.of`/`maybeOf` became `sizeClassOf(context)` (expanded without a
   builder); `isMedium` and `isExpanded` come from the `KitSizeClass` extension.
 - `KitIcon.size` is an `IconSize`; `RailShowButton.size` is a `ControlSize`.
@@ -246,10 +245,11 @@ workspace ignores its generated `pubspec.lock`.
 The workflows are the bb-ui repository's, in `.github/workflows`. `ci.yml` runs
 formatting (with a patch artifact on failure), `dart analyze --fatal-infos` at
 the workspace root (which also runs the `bb_lints` plugin; `flutter analyze` and
-`dart analyze` with sub-directory arguments skip it), the widget and gallery
-tests of `agent_kit` and `agent_gallery`, the agent goldens (`agent kit
-goldens`), strict analysis and tests of `agent_kit_core`, the raw-colour check
-(`agent kit no raw colours`) and the pins job. `bubblepaw.yml` analyzes and
-tests the adapter, verifies it against a pinned public BubblePaw host, and builds
-the agent gallery for web and Linux. `private-strings.yml` checks tracked files.
+`dart analyze` with sub-directory arguments skip it), the package and gallery
+tests (the `bb_ui` job includes `test/chat`, `test/chat_model` and
+`test/bubblepaw`), the agent goldens (`agent kit goldens`), the raw-colour
+check (`agent kit no raw colours`) and the pins job. `bubblepaw.yml` analyzes
+and tests the adapter in `packages/bb_ui`, verifies it against a pinned public
+BubblePaw host, and builds the agent gallery for web and Linux.
+`private-strings.yml` checks tracked files.
 All jobs run on GitHub-hosted runners.

@@ -2,6 +2,20 @@
 
 ## 0.26.0
 
+The agent kit packages `agent_kit`, `agent_kit_core` and `agent_kit_bubblepaw`
+are folded into `bb_ui`. Their code moves unchanged into `lib/chat_model`,
+`lib/chat` and `lib/bubblepaw`, and `bb_ui.dart` also exports `chat.dart`.
+See the [0.26 migration guide](../../docs/migration-0.26.md).
+
+| Old import | New import |
+| --- | --- |
+| `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` (or `package:bb_ui/bb_ui.dart`) |
+| `package:agent_kit_core/agent_kit_core.dart` | `package:bb_ui/chat_model.dart` |
+| `package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart` | `package:bb_ui/bubblepaw.dart` |
+
+`package:agent_kit_core/fake.dart` is now `package:bb_ui/chat_fake.dart` and
+`package:agent_kit/testing.dart` is now `package:bb_ui/chat_testing.dart`.
+
 Breaking for direct `Button` callers (`ButtonKind` and `danger` are removed);
 the forwards keep their looks except where noted under `OutlineButton` and
 `DialogButton`.

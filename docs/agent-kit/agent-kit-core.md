@@ -1,4 +1,4 @@
-# agent_kit_core
+# chat_model
 
 Pure Dart (no Flutter, no runtime dependencies): the view models of an
 agent chat, the `AgentBackend` port, a pure reducer that folds events into a
@@ -8,9 +8,9 @@ are the Dart mirror of the SDK's layer 2 client contract; see
 
 ## Libraries
 
-- `package:agent_kit_core/agent_kit_core.dart`: models, items, events,
+- `package:bb_ui/chat_model.dart`: models, items, events,
   snapshot, reducer, backend port, errors, `ChatFeed`.
-- `package:agent_kit_core/fake.dart`: `ScriptedBackend`, `ManualClock`,
+- `package:bb_ui/chat_fake.dart`: `ScriptedBackend`, `ManualClock`,
   `SystemClock` and the "Quota bar flickers on reconnect" script.
 
 ## Snapshot plus events
@@ -144,9 +144,9 @@ must split anything over 5 into several requests.
 - Like approvals, questions never expire on their own; `requestedAt` gives
   the age ("waiting 12m").
 
-`mixedQuestionScript()` (in `fake.dart`) ends a chat waiting on a request of
+`mixedQuestionScript()` (in `chat_fake.dart`) ends a chat waiting on a request of
 a pick-one item with descriptions and Other, a pick-any item and a text item.
-The widgets are `QuestionPrompt` and `QuestionAnswerLines` in `agent_kit`'s
+The widgets are `QuestionPrompt` and `QuestionAnswerLines` in the chat library's
 composer folder.
 
 ## Backend port
@@ -183,19 +183,19 @@ reconnecting sends a `gap`. `failNext` makes the next command fail;
 
 ## Tests
 
-- `test/golden_test.dart` replays each `test/fixtures/*.jsonl` and compares
+- `test/chat_model/golden_test.dart` replays each `test/chat_model/fixtures/*.jsonl` and compares
   the snapshot with `<name>.json`. The format is a shared contract, written
-  up in `test/fixtures/README.md`, so the SDK's layer 2 can replay the same
-  files. `UPDATE_GOLDENS=1 dart test` rewrites the expected files.
-- `test/question_test.dart`: the question model (every kind round-trips,
+  up in `test/chat_model/fixtures/README.md`, so the SDK's layer 2 can replay the same
+  files. `UPDATE_GOLDENS=1 dart test test/chat_model/golden_test.dart` rewrites the expected files.
+- `test/chat_model/question_test.dart`: the question model (every kind round-trips,
   0 and 6 items and an option-less pick item are rejected) and the mixed
   question scenario with `answerQuestion`.
-- `test/backend_test.dart`: the clock, the fake backend's commands and
+- `test/chat_model/backend_test.dart`: the clock, the fake backend's commands and
   errors, and the quota scenario end to end through a reconnect, checking
   the final snapshot holds every element of the mockup.
-- `test/context_test.dart`: the context models, the marker updated in place,
+- `test/chat_model/context_test.dart`: the context models, the marker updated in place,
   `interrupted.added`, `Question.answeredAt` and the three context reads.
-- `test/child_question_test.dart`: the child-question model, the reducer flow
+- `test/chat_model/child_question_test.dart`: the child-question model, the reducer flow
   (a child question never makes the chat `needsYou`), `answerChildQuestion`
   and the quota scenario's two child questions.
 - The quota scenario also carries the LCM history (two chapters, four

@@ -2,7 +2,6 @@
 // The gallery's toolbar: scene switcher, light/dark toggle, width slider and
 // the clock controls of the scripted backend.
 
-import 'package:agent_kit/agent_kit.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

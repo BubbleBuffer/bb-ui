@@ -1,7 +1,7 @@
 // The gallery runs on the scripted backend and its toolbar drives the scene,
 // the theme and the width.
 
-import 'package:agent_kit_core/agent_kit_core.dart' show ChatStatus;
+import 'package:bb_ui/chat_model.dart' show ChatStatus;
 import 'package:agent_kit_gallery/gallery.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

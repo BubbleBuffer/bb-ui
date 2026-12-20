@@ -25,12 +25,15 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Analyze the adapter
-        working-directory: packages/agent_kit_bubblepaw
-        run: dart analyze --fatal-infos
+        working-directory: packages/bb_ui
+        run: |
+          dart analyze --fatal-infos lib/bubblepaw
+          dart analyze --fatal-infos test/bubblepaw
+          dart analyze --fatal-infos tool
       - name: Adapter unit tests (local-host test skips without opt-in)
         if: ${{ !cancelled() }}
-        working-directory: packages/agent_kit_bubblepaw
-        run: dart test
+        working-directory: packages/bb_ui
+        run: dart test test/bubblepaw
       - name: Download and verify the pinned public host
         id: host
         if: ${{ !cancelled() }}
@@ -54,8 +57,8 @@ jobs:
           printf 'BP_TEST_BIN=%s\n' "$binary" >> "$GITHUB_ENV"
       - name: Real stdio demo and injected-gap recovery (offline provider)
         if: ${{ !cancelled() && steps.host.outcome == 'success' }}
-        working-directory: packages/agent_kit_bubblepaw
-        run: dart test test/local_transport_test.dart --reporter expanded
+        working-directory: packages/bb_ui
+        run: dart test test/bubblepaw/local_transport_test.dart --reporter expanded
       - name: Gallery tests (scripted mode preserved)
         if: ${{ !cancelled() }}
         working-directory: apps/agent_gallery

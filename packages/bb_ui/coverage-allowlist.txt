@@ -1,17 +1,11 @@
 # Widgets without build hits in the bb_ui test LCOV baseline.
-AdaptiveLayout
 DetailPanel
-FoldableStackCard
 InputBox
-MarkedList
-MenuSeparator
 MetricsPanel
 OneTimeCode
 PickerGroup
-PickerSheet
 QrFrame
 SectionHeader
 SectionLabel
-SheetHeader
 Sparkline
 SwatchGrid

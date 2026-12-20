@@ -1,27 +1,27 @@
-# agent_kit and the gallery
+# chat and the gallery
 
-`packages/agent_kit` is the Flutter widget package of the kit. It depends on
-`bb_ui` (primitives, which bring `bb_tokens`) from the same workspace, and `agent_kit_core` (chat view
-models and the backend port). `apps/agent_gallery` shows its widgets on
-`agent_kit_core`'s scripted fake backend. The look is the approved Scratch-skin
+`packages/bb_ui/lib/chat` is the Flutter widget library of the kit inside
+`bb_ui` (whose primitives bring `bb_tokens`), next to `lib/chat_model` (chat
+view models and the backend port). `apps/agent_gallery` shows its widgets on
+`chat_model`'s scripted fake backend. The look is the approved Scratch-skin
 mockup (`lab/design/scratch-skin/` in the agent GUI lab: `theme.css` for
 values, `app.css` and `app.js` for structure, `shots/` for the picture, and
 `NOTES.md` for the token mapping and departures). The mockup is the visual
 spec.
 
-`packages/agent_kit_bubblepaw` adds a pure Dart `AgentBackend` over an owned
+`packages/bb_ui/lib/bubblepaw` adds a pure Dart `AgentBackend` over an owned
 BubblePaw stdio JSON-RPC child. It pins protocol `0.1`, negotiates capabilities
 and recovers snapshots after event gaps. See its
-[README](../../packages/agent_kit_bubblepaw/README.md) for the v0.3.1 mapping and
+[documentation](bubblepaw.md) for the v0.3.1 mapping and
 limits. The gallery's optional desktop live mode uses `BP_BIN`, `BP_WORKSPACE`
 and `BP_DATA` Dart defines; with no defines the scripted gallery is unchanged.
 See [gallery usage](../../apps/agent_gallery/README.md).
 
 ## Package structure
 
-One folder per widget group under `packages/agent_kit/lib/src/`, so parallel
+One folder per widget group under `packages/bb_ui/lib/chat/`, so parallel
 work does not collide. Each has one barrel (`<folder>/<folder>.dart`)
-re-exported from `lib/agent_kit.dart`, and a `README.md` saying what goes
+re-exported from `lib/chat.dart`, and a `README.md` saying what goes
 there and which mockup parts it covers.
 
 | Folder | Holds |
@@ -107,15 +107,15 @@ settings section for providers and models: a read-only list, plus Make
 default with `defaultModel`. The composer's model pick, when `defaultModel` is
 on, is titled "Default model" because it sets the host default.
 
-Needs outside the kit: `agent_kit_core` has no interrupted transcript item (the
+Needs outside the kit: `chat_model` has no interrupted transcript item (the
 pane uses the run's outcome), no answered time or transcript position for a
 question (placed by request time), no older-history paging, and no per-model
 usage.
 
-`package:agent_kit/testing.dart` is not in the barrel: it loads the bundled
+`package:bb_ui/chat_testing.dart` is not in the barrel: it loads the bundled
 fonts (and the Lucide icon fonts, which `flutter test` does not load) for
 tests. The font files live in `apps/agent_gallery/assets/fonts/` with their OFL
-licences; the gallery bundles them and `agent_kit`'s tests read them from there.
+licences; the gallery bundles them and the chat tests read them from there.
 Hosts bundle the fonts themselves.
 
 No state-management package and no code generation: widgets take plain values
@@ -123,8 +123,9 @@ and `ChangeNotifier`/`ValueListenable`s around `ChatFeed`.
 
 ## Theme
 
-`BbTheme` is the one `ThemeExtension`, in `agent_kit` (not `bb_ui`, which is
-Material-free; only the `ThemeExtension` class is imported from Material).
+`BbTheme` is the one `ThemeExtension`, in the chat library (not the
+Material-free primitives; only the `ThemeExtension` class is imported from
+Material).
 `BbThemeScope(brightness:, density:)` installs it together with `bb_ui`'s
 `AppTheme`, so the primitives and the kit read the same palette. Read it with
 `BbTheme.of(context)` or `context.bb`. Widgets read roles, never raw colours.
@@ -155,7 +156,7 @@ Widgets write no number for spacing, size, type, stroke, opacity, colour or
 duration: they use `bb_tokens`' scales (`Space`, `ControlSize`, `IconSize`,
 `Stroke`, `Alpha`, `Radii`, `Motion`, the `TypeScale` roles) or
 `theme.metrics`. The few values particular to the kit (a column width, a menu
-width, a timeline's geometry) are named in `lib/src/theme/kit_tokens.dart`, and
+width, a timeline's geometry) are named in `lib/chat/theme/kit_tokens.dart`, and
 the gallery's specimen frames in `apps/agent_gallery/lib/src/gallery_tokens.dart`.
 bb-ui's `bb_lints` analyzer plugin enforces this; it is enabled in the root
 `analysis_options.yaml` and runs in `dart analyze` (not `flutter analyze`, which
@@ -187,7 +188,8 @@ The mockup's `theme.css` is generated from the same profile. Widgets use
 `kTransparent` for transparent paint and theme or palette roles for colours.
 
 Colour generation and its drift check run for `bb_tokens` in the same CI. Raw
-colours in `packages/agent_kit*` and `apps/agent_gallery` are caught by
+colours in `packages/bb_ui/lib/chat`, `lib/chat_model`, `lib/bubblepaw` and
+`apps/agent_gallery` are caught by
 `scripts/check-raw-colours.sh` in the `agent kit no raw colours` CI job, which
 first runs `scripts/test-check-raw-colours.sh`, a failing-case test of the script.
 To change the palette, follow the
@@ -200,7 +202,7 @@ local copy of the shared colours.
 Layout depends on the width of the widget's own container, never the window:
 bb-ui's `AdaptiveLayout` wraps a `LayoutBuilder` and picks `SizeClass.compact` (below
 600 px), `medium` (to below 1000 px) or `expanded`. `SizeClass` and
-`SizeClassScope` are bb-ui's (`bb_tokens`), re-exported by `agent_kit`.
+`SizeClassScope` are bb-ui's (`bb_tokens`), re-exported by `chat.dart`.
 Descendants read the class with `sizeClassOf(context)` (expanded when no builder
 is above) or bb-ui's `context.sizeClass` (the window's class when no scope is
 above); a nested builder (a pane inside a workbench) measures its own area. Do
@@ -256,7 +258,7 @@ cards over a boundary, plus Components, which
 lists each widget in each state), light or
 dark, and the width (a 360 to 1600 px slider that constrains the content, so
 size classes follow it). The chat is the "Quota bar flickers on reconnect"
-script of `agent_kit_core/fake.dart` on a `ScriptedBackend`, followed through a
+script of `chat_fake.dart` on a `ScriptedBackend`, followed through a
 `ChatFeed`. The default clock is a `ManualClock` played to the end, so scenes
 open on the mid-task state (waiting for approval); "+10 s", "Play" and "Replay"
 step it. Pass `GalleryController(clock: () => const SystemClock())` for real
@@ -264,15 +266,15 @@ time.
 
 ## Adding a widget
 
-1. Add the file under the widget's folder in `agent_kit/lib/src/`, read only
+1. Add the file under the widget's folder in `packages/bb_ui/lib/chat/`, read only
    `BbTheme` roles and `SizeClass`, and export it from the folder's barrel.
 2. Show it in each state in `apps/agent_gallery/lib/src/components_scene.dart`
    (and in the scene it belongs to once the composition exists).
-3. Add a widget test (`packages/agent_kit/test/`) and a golden: copy
+3. Add a widget test (`packages/bb_ui/test/chat/`) and a golden: copy
    `status_mark_golden_test.dart` (tag `golden`, `pumpKit` from
-   `test/harness.dart`, light and dark).
+   `test/chat/harness.dart`, light and dark).
 4. Render the golden (below), look at the PNG next to the mockup shot, and
-   commit it under `test/goldens/`.
+   commit it under `test/chat/goldens/`.
 5. Add a crop of the specimen to `apps/agent_gallery/test/component_shots_test.dart` (its type and position in the scene, see the file header), render it, and copy the PNGs to `docs/agent-kit/components/<folder>/shots/` as `<name>-light.png` and `<name>-dark.png`.
 6. Write the widget's sheet in `docs/agent-kit/components/<folder>/<Widget>.md` (copy a neighbour: demo, parameters, theme roles, size classes, accessibility, gallery and tests) and add it to the index in [README.md](README.md).
 7. Update the folder's `README.md` and the table above.
@@ -287,14 +289,14 @@ small private Intents (a `ValueIntent` when it carries a payload, so equal
 payloads are one action), places an `Actions` with `IntentAction`s that call
 the callbacks, and gives an Action `enabled:` where the callback is optional.
 Popover menus use `PickIntent`. A host does not need any `Actions` of its own.
-`test/control_inventory_test.dart` runs bb_ui_testing's control inventory over
+`test/chat/control_inventory_test.dart` runs bb_ui_testing's control inventory over
 the composer and an open outline card.
 
 ## Goldens and how to view the shots
 
 Golden tests are tagged `golden`; the normal test job excludes them and the
-`goldens` job runs them. They render `StatusMark` in `packages/agent_kit`
-(`test/goldens/status_mark_{light,dark}.png`) and every gallery scene in
+`goldens` job runs them. They render `StatusMark` in `packages/bb_ui`
+(`test/chat/goldens/status_mark_{light,dark}.png`) and every gallery scene in
 `apps/agent_gallery` (A at 1440 and 1000, C at 390, D at 1600 and 1000, F context and
 G outline at 1600 and 390, and the whole Components sheet at 1000 px, light and
 dark;
@@ -311,7 +313,7 @@ version this repo's CI pins (3.47.5); goldens rendered elsewhere will not match.
   `gh run download <run id> -n gallery-shots` gives `components/`,
   `scenes/` and `crops/` (the widget crops of the component sheets). Compare them with `lab/design/scratch-skin/shots/`.
 - To accept new renders, download the artifact from a manual run, copy
-  `components/*.png` to `packages/agent_kit/test/goldens/` and `scenes/*.png`
+`components/*.png` to `packages/bb_ui/test/chat/goldens/` and `scenes/*.png`
   to `apps/agent_gallery/test/goldens/` (`crops/*.png` to `goldens/shots/`, and copy them to `docs/agent-kit/components/<folder>/shots/` as in "Adding a widget"), and commit them.
 - Formatting is not run on the PC either: when the format job fails it uploads
   `format-patch`; `git apply format.patch` fixes it.

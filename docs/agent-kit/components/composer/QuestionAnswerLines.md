@@ -3,7 +3,7 @@
 The resolved question as it reads in the transcript: one line per question, with the answer or "Skipped". It also has the top-level function `answerSummary`.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -46,6 +46,6 @@ Does not read the size class. The text size is 14 px on touch and 13 px otherwis
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimen: the answered-lines frame in `ComposerSpecimens` (`apps/agent_gallery/lib/components/composer.dart`).
 - Golden shot: `apps/agent_gallery/test/component_shots_test.dart` writes `question_answer_lines` (`QuestionAnswerLines` index 0) to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/composer/question_answered_test.dart`: "one line per question: answer, skipped" and "answerSummary joins choices and typed text".
-- `packages/agent_kit/test/composer/question_golden_test.dart`: the question goldens.
-- `packages/agent_kit/test/compositions/agent_chat_pane_test.dart` mentions the lines.
+- `packages/bb_ui/test/chat/composer/question_answered_test.dart`: "one line per question: answer, skipped" and "answerSummary joins choices and typed text".
+- `packages/bb_ui/test/chat/composer/question_golden_test.dart`: the question goldens.
+- `packages/bb_ui/test/chat/compositions/agent_chat_pane_test.dart` mentions the lines.

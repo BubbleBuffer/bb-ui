@@ -3,7 +3,7 @@
 The closing line of a finished turn: "Worked 31s · 1 file +4 −0" under a hairline, with "Review changes" at the right. `TranscriptList` draws it after the last item of each turn (a turn runs from a user message to the next one) that took time or changed files.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Parameters

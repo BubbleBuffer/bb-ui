@@ -3,7 +3,7 @@
 A question a child agent asked its parent agent, shown as a quiet inline row with the child's suggested options, its status, and optionally a field for the user to answer it instead of the parent.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -100,7 +100,7 @@ The field holds at least two lines and at most six. "Send answer" sends `(childI
 
 - Gallery scene: Components. Specimens "Child questions" in `ContextSpecimens` (`apps/agent_gallery/lib/components/context.dart`, lines 189 to 271). Their order in the tree is pending (`k2`), composing (`k3`), no answer handler (`k4`), answered by the agent (`k1`), answered by you (`k5`) and cancelled (`k6`).
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `child_question_pending` (index 0), `child_question_composing` (1), `child_question_no_answer` (2), `child_question_answered` (3) and `child_question_cancelled` (5), light and dark. Index 4 (answered by you) has no shot.
-- Widget tests, in `packages/agent_kit/test/transcript/child_question_test.dart`:
+- Widget tests, in `packages/bb_ui/test/chat/transcript/child_question_test.dart`:
   - "pending: waits, offers Open child and Answer yourself" (line 61);
   - "Answer yourself is hidden without an answer handler" (line 85);
   - "composing sends (child, question, text)" (line 97);
@@ -108,4 +108,4 @@ The field holds at least two lines and at most six. "Send answer" sends `(childI
   - "the strip shows it, and it never reads as needs you" (line 158);
   - "Answer yourself reaches the backend" (line 203);
   - "without the capability there is no Answer yourself" (line 224).
-- Golden test: `packages/agent_kit/test/transcript/child_question_golden_test.dart` writes `packages/agent_kit/test/goldens/child_question_<width>_<theme>.png` for widths 390 and 1000 (line 113).
+- Golden test: `packages/bb_ui/test/chat/transcript/child_question_golden_test.dart` writes `packages/bb_ui/test/chat/goldens/child_question_<width>_<theme>.png` for widths 390 and 1000 (line 113).

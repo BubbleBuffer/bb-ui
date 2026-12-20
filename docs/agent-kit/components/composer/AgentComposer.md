@@ -3,7 +3,7 @@
 The message field and send bar at the foot of a chat. This sheet also covers its parts: ComposerModeToggle, ComposerRefChip and the mention source types (MentionSource, StaticMentionSource, MentionRowLook).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -129,7 +129,7 @@ One reference chip above the field.
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ComposerSpecimens` in `apps/agent_gallery/lib/components/composer.dart`.
 - Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `agent_composer_idle`, `_steer`, `_queue` and `_phone` to `apps/agent_gallery/test/goldens/shots/` (light and dark). `apps/agent_gallery/test/scenes_golden_test.dart` covers the whole sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/composer/agent_composer_test.dart`: the placeholder, Enter, Shift+Enter, running delivery, Stop, the compact layout, reference chips, the `@` menu, `No results`, and `onSubmit` returning false.
-- `packages/agent_kit/test/composer/composer_golden_test.dart`: `packages/agent_kit/test/goldens/composer_1000_*.png` and `composer_390_*.png`.
-- `packages/agent_kit/test/composer/composer_harness.dart`: the shared harness; it uses `StaticMentionSource`.
-- `packages/agent_kit/test/compositions/agent_chat_pane_test.dart`: mentions the composer.
+- `packages/bb_ui/test/chat/composer/agent_composer_test.dart`: the placeholder, Enter, Shift+Enter, running delivery, Stop, the compact layout, reference chips, the `@` menu, `No results`, and `onSubmit` returning false.
+- `packages/bb_ui/test/chat/composer/composer_golden_test.dart`: `packages/bb_ui/test/chat/goldens/composer_1000_*.png` and `composer_390_*.png`.
+- `packages/bb_ui/test/chat/composer/composer_harness.dart`: the shared harness; it uses `StaticMentionSource`.
+- `packages/bb_ui/test/chat/compositions/agent_chat_pane_test.dart`: mentions the composer.

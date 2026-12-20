@@ -3,7 +3,7 @@
 What the agent is doing now: one bordered line above the composer with a running mark and the current step, the elapsed time, output tokens and plan step in muted ink, and the Stop button at the right. `AgentChatPane` shows it while a turn runs.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Parameters

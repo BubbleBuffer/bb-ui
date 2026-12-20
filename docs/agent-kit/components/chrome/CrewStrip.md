@@ -3,7 +3,7 @@
 A horizontal strip of chips, one per child agent or background job, that opens them. It draws nothing when there are no agents or jobs.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -66,6 +66,6 @@ import 'package:agent_kit/agent_kit.dart';
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ChromeSpecimens` in `apps/agent_gallery/lib/components/chrome.dart` (1000 px and 390 px, with `agentTitle: 'Survey quota'` and `'Map transitions'`), and the asking-parent specimen in `apps/agent_gallery/lib/components/context.dart`.
 - Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `crew_strip_expanded` (CrewStrip 1), `crew_strip_compact` (CrewStrip 2) and `crew_strip_asking_parent` (CrewStrip 0 from the context specimens) to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/chrome/chrome_test.dart`: "the strip shows a chip per agent and job and opens them" and "the strip scrolls sideways when narrow".
-- `packages/agent_kit/test/chrome/chrome_golden_test.dart`: `chrome_crew_1000_<brightness>.png` and `chrome_crew_390_<brightness>.png` in `packages/agent_kit/test/goldens/`.
-- `packages/agent_kit/test/compositions/agent_workbench_test.dart` (crew group) and `packages/agent_kit/test/transcript/child_question_test.dart` (asking parent group) mention the strip.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart`: "the strip shows a chip per agent and job and opens them" and "the strip scrolls sideways when narrow".
+- `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart`: `chrome_crew_1000_<brightness>.png` and `chrome_crew_390_<brightness>.png` in `packages/bb_ui/test/chat/goldens/`.
+- `packages/bb_ui/test/chat/compositions/agent_workbench_test.dart` (crew group) and `packages/bb_ui/test/chat/transcript/child_question_test.dart` (asking parent group) mention the strip.

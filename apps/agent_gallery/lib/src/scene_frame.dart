@@ -1,7 +1,7 @@
 // Draws one scene at a given width, in a theme. The gallery's viewport and the
 // golden tests both use it, so a screenshot is exactly what the gallery shows.
 
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/tokens.dart';
 import 'package:flutter/widgets.dart';
 

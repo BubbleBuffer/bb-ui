@@ -1,8 +1,6 @@
 // The Components scene: each widget in each state. A widget joins the kit
-// with a specimen here (see docs/agent-kit.md).
+// with a specimen here (see docs/agent-kit/agent-kit.md).
 
-import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit_core/agent_kit_core.dart' show ChatStatus;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
