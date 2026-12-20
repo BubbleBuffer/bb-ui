@@ -9,17 +9,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../buttons.dart';
+import '../buttons/buttons.dart';
 import '../fields/fields.dart';
-import '../icons/icons.dart';
-import '../layout/lines.dart';
-import '../search/search_result.dart';
-import '../search/search_result_widgets.dart';
 import '../foundation/local_intent.dart';
-import '../tokens.dart';
-import '../search/fuzzy.dart';
-import '../search/palette_command.dart';
+import '../icons/icons.dart';
 import '../layout/layout.dart';
+import '../layout/lines.dart';
+import '../menus/keycap.dart';
+import '../tokens.dart';
+import 'fuzzy.dart';
+import 'palette_command.dart';
+import 'search_result.dart';
+import 'search_result_widgets.dart';
 
 /// A match only in a command's subtitle ranks below every title match.
 const _subtitlePenalty = 5000;
@@ -95,7 +96,7 @@ class CommandPalette extends StatefulWidget {
     required this.onRun,
     required this.onClose,
     this.initialQuery = '',
-    this.placeholder = 'Search commands…',
+    this.placeholder = 'Search commandsâ€¦',
     this.emptyNote = 'No matching commands',
     this.fieldKey,
     this.autofocus = true,
@@ -372,53 +373,6 @@ class _CommandPaletteState extends State<CommandPalette> {
             HLine(color: c.divider),
             if (full) Expanded(child: body) else Flexible(child: body),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A small key label in a box: a shortcut such as "Ctrl+N", or "Esc". A
-/// [raised] one is a single key of a chord: a filled chip with a heavier
-/// bottom edge, as in `KeyChord`.
-class Keycap extends StatelessWidget {
-  const Keycap(this.label, {super.key, this.color, this.raised = false});
-  final String label;
-  final Color? color;
-  final bool raised;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final fg = color ?? (raised ? c.textPrimary : c.textTertiary);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: raised ? c.bgTertiary : null,
-        border: Border.all(color: raised ? c.thread : c.border),
-        borderRadius: BorderRadius.circular(Radii.sm),
-        boxShadow: raised
-            ? [
-                BoxShadow(
-                  color: c.threadStrong,
-                  offset: const Offset(0, Stroke.regular),
-                ),
-              ]
-            : null,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.xs,
-          vertical: Space.hair,
-        ),
-        child: Text(
-          label,
-          maxLines: 1,
-          style: ts(
-            context.type.uiSmall,
-            fg,
-            weight: Weight.regular,
-            mono: true,
-          ),
         ),
       ),
     );

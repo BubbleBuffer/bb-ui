@@ -3,7 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../settings_controls.dart';
+import '../buttons/settings_buttons.dart';
 import '../tokens.dart';
 import 'code_field.dart';
 import '../layout/layout.dart';

@@ -2,7 +2,7 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../buttons.dart';
+import '../buttons/buttons.dart';
 import '../icons/icons.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';

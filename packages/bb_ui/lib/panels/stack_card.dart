@@ -4,11 +4,10 @@
 
 import 'package:flutter/widgets.dart';
 
-import 'actions.dart';
-import 'foundation/hover.dart';
-import 'icons/icons.dart';
-import 'tokens.dart';
-import 'layout/layout.dart';
+import '../foundation/hover.dart';
+import '../icons/icons.dart';
+import '../layout/layout.dart';
+import '../tokens.dart';
 
 /// A folding card. Folded it shows the label, title and [peek]; open it shows
 /// [body]. [footer] sits below either state (return null to show nothing).
@@ -251,48 +250,4 @@ class _PaperSheet extends StatelessWidget {
       border: Border.all(color: border),
     ),
   );
-}
-
-/// A quiet text action for a card's foot: a hairline frame, filled with the
-/// accent when [main]. With no enabled Action for [intent] it is inert.
-class FooterAction extends StatelessWidget {
-  const FooterAction({
-    super.key,
-    required this.label,
-    required this.intent,
-    this.main = false,
-  });
-  final String label;
-  final Intent intent;
-  final bool main;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final control = ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: intentHandler(context, intent) != null,
-      label: label,
-      child: Hover(
-        onTap: intentHandler(context, intent),
-        radius: Radii.md,
-        border: Border.all(color: main ? c.accent : c.borderSubtle),
-        background: main ? c.accent : null,
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.md,
-          vertical: Space.xxs,
-        ),
-        child: Text(
-          label,
-          style: ts(context.type.uiSmall, main ? c.accentInk : c.textPrimary),
-        ),
-      ),
-    );
-    return Opacity(
-      opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: control,
-    );
-  }
 }

@@ -5,7 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../fields/fields.dart';
-import '../modal.dart';
+import 'modal.dart';
 import 'sheet.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';

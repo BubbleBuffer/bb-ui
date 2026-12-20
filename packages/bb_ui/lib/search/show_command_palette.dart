@@ -11,7 +11,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../tokens.dart';
-import '../palette/command_palette.dart';
+import 'command_palette.dart';
 import 'palette_command.dart';
 
 /// Opens the palette on [context]'s navigator. Focus returns to what had it

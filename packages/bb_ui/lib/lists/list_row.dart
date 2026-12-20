@@ -4,8 +4,8 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/icons.dart';
 import '../layout/layout.dart';
-import '../modal.dart' show Spinner;
-import '../palette/command_palette.dart' show Keycap;
+import '../status/spinner.dart' show Spinner;
+import '../menus/keycap.dart' show Keycap;
 import '../foundation/pressable.dart';
 import '../tokens.dart';
 

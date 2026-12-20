@@ -2,7 +2,8 @@
 /// commands from a host-supplied source, over neutral view models.
 library;
 
-export 'palette/command_palette.dart';
+export 'menus/keycap.dart';
+export 'search/command_palette.dart';
 export 'search/fuzzy.dart';
 export 'search/palette_command.dart';
 export 'search/show_command_palette.dart';

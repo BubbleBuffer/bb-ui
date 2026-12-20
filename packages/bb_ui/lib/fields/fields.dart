@@ -3,7 +3,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../buttons.dart';
+import '../buttons/buttons.dart';
 import '../icons/icons.dart';
 import '../foundation/selection.dart';
 import '../foundation/local_intent.dart';
