@@ -31,6 +31,11 @@ workflow, then copy the new pictures and generated docs from the
 `primitive-golden-candidates` artifact and commit them; normal golden CI fails
 when a picture or a generated file is stale.
 
+Examples made with the `opener` helper are pictured in their opened state:
+the test taps the opener, waits for the route to settle and captures the whole
+800x600 test surface, then starts a fresh surface before the next example.
+Other examples keep their per-example crop.
+
 Without Flutter, `node scripts/gallery.mjs` at the repository root downloads the
 web build of the newest `ci` run on `main` (or `--run <id>`) and serves it on
 `http://127.0.0.1:8765/`. It needs Node 18 and a logged-in `gh`.

@@ -32,6 +32,9 @@ String _slug(String label) => label
     .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
     .replaceAll(RegExp(r'^-+|-+$'), '');
 
+String _picturePath(CatalogEntry entry, String label, Brightness brightness) =>
+    'goldens/components/${entry.name}/${_slug(label)}_${brightness.name}.png';
+
 List<String> _validateExamples(CatalogEntry entry, List<Example> examples) {
   final labels = [for (final example in examples) example.label];
   final seen = <String, String>{};
@@ -63,6 +66,7 @@ List<String> _validateExamples(CatalogEntry entry, List<Example> examples) {
 }
 
 Widget _recordHost(CatalogEntry entry, Brightness brightness) => WidgetsApp(
+  key: UniqueKey(),
   title: 'bb_ui component record',
   color: AppColors.light.desk,
   debugShowCheckedModeBanner: false,
@@ -202,6 +206,7 @@ void main() {
 
       List<String>? expectedLabels;
       for (final brightness in Brightness.values) {
+        tester.view.physicalSize = const Size(800, 1200);
         await tester.pumpWidget(_recordHost(entry, brightness));
         await tester.pumpAndSettle();
         expect(
@@ -226,13 +231,62 @@ void main() {
           );
         }
         if (entry.noPicture != null) continue;
+        final openers = [
+          for (var i = 0; i < labels.length; i++)
+            find
+                .descendant(
+                  of: find.byType(Example).at(i),
+                  matching: find.byType(Opener),
+                )
+                .evaluate()
+                .isNotEmpty,
+        ];
+        if (openers.contains(true)) {
+          // Opener pictures show the whole opened surface, not just the
+          // example's crop.
+          tester.view.physicalSize = const Size(800, 600);
+          await tester.pumpWidget(_recordHost(entry, brightness));
+          await tester.pumpAndSettle();
+          expect(
+            tester.takeException(),
+            isNull,
+            reason:
+                '${entry.name} threw while rendering in ${brightness.name}.',
+          );
+        }
         for (var i = 0; i < labels.length; i++) {
+          final picture = _picturePath(entry, labels[i], brightness);
+          if (!openers[i]) {
+            await expectLater(
+              find.byType(Example).at(i),
+              matchesGoldenFile(picture),
+            );
+            continue;
+          }
+          final example = find.byType(Example).at(i);
+          await tester.tap(
+            find.descendant(of: example, matching: find.byType(Button)).first,
+          );
+          await tester.pumpAndSettle();
+          expect(
+            tester.takeException(),
+            isNull,
+            reason:
+                '${entry.name} threw while opening "${labels[i]}" in '
+                '${brightness.name}.',
+          );
           await expectLater(
-            find.byType(Example).at(i),
-            matchesGoldenFile(
-              'goldens/components/${entry.name}/${_slug(labels[i])}_'
-              '${brightness.name}.png',
-            ),
+            find.byType(WidgetsApp),
+            matchesGoldenFile(picture),
+          );
+          await tester.pumpWidget(_recordHost(entry, brightness));
+          await tester.pumpAndSettle();
+          expect(
+            tester.takeException(),
+            isNull,
+            reason:
+                '${entry.name} threw while closing "${labels[i]}" in '
+                '${brightness.name}.',
           );
         }
       }
