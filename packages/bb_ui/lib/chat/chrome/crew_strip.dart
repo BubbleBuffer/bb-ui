@@ -3,14 +3,11 @@
 // sideways when they do not fit. Medium widths and the docked pane show it
 // instead of the ledger.
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
-import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'chrome_icons.dart';
 import 'crew_text.dart';
 

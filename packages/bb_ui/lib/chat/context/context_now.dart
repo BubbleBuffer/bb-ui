@@ -3,14 +3,11 @@
 // order the model receives them (`.cxr` in the mockup), and the summary
 // detail (`.cxd`). Not exported from the barrel.
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/run_intent.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import '../transcript/markdown.dart';
 import '../transcript/transcript_support.dart';
 import 'context_parts.dart';
 import 'context_support.dart';

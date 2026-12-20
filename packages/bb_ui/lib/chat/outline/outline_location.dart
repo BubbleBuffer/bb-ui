@@ -6,9 +6,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
-import 'outline_controller.dart';
-
 /// Where the reader is: the chapter and section at the top of the transcript.
 /// Tapping it opens the contents.
 class OutlineWhereStrip extends StatelessWidget {

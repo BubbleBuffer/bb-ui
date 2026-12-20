@@ -3,8 +3,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
-
 /// The decision line. [peek] keeps it to one clipped line (a folded face);
 /// [boxed] sets it on a quiet panel. The caller spaces it.
 class DecisionLine extends StatelessWidget {

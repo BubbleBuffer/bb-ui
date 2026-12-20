@@ -9,8 +9,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import 'code_block.dart';
 import 'transcript_support.dart';
 
 /// Turns markdown text into widgets (`.prose` in the mockup). The kit calls

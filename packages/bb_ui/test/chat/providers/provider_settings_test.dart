@@ -2,7 +2,6 @@
 // and the capability gates. The host only says whether a key was found.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/chat_fake.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

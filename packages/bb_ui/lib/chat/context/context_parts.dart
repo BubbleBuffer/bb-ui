@@ -9,7 +9,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 
 /// Paints a dashed outline of a rounded rectangle, or only a dashed vertical
 /// line down the left edge ([leftOnly]), inside the box it covers.

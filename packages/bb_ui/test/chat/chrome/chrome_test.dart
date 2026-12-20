@@ -1,6 +1,5 @@
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat/chrome/command_key.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

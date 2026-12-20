@@ -1,7 +1,6 @@
 import 'dart:async' show Completer;
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart' show KitChoice, KitRef;
 import 'package:bb_ui/bb_ui.dart' show Hover;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

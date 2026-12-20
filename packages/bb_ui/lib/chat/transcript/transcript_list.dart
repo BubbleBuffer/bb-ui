@@ -12,25 +12,11 @@
 
 import 'dart:math' as math;
 
-import '../../chat_model.dart'
-    show
-        ActivityGroup,
-        AssistantMessage,
-        FileEdit,
-        NoticeLine,
-        PlanItem,
-        TranscriptItem,
-        UserMessage;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
-import 'edits_card.dart';
-import 'plan_checklist.dart';
-import 'transcript_item.dart';
 import 'transcript_support.dart';
-import 'turn_end.dart';
 
 /// Where a transcript view was: the first visible item and how many px of it
 /// were scrolled above the top edge.

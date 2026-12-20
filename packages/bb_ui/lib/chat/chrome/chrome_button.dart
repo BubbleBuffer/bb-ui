@@ -4,7 +4,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
 import 'chrome_icons.dart';
 
 /// [child] with a tooltip, when there is an Overlay to draw it in (a bare

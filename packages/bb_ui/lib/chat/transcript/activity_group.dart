@@ -9,24 +9,10 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
-import '../../chat_model.dart'
-    show
-        ActivityGroup,
-        ActivityRow,
-        ChatStatus,
-        SpawnRow,
-        ThinkingRow,
-        ToolKind,
-        ToolRow,
-        WorkState;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../composer/composer_parts.dart' show shortenPath;
-import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import 'exec_output.dart';
 import 'transcript_support.dart';
 
 /// Builds the summary line of a group; see [activitySummary].

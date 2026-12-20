@@ -7,14 +7,12 @@
 
 import 'dart:math' as math;
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/run_intent.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import '../transcript/transcript_support.dart';
 import 'context_parts.dart';
 import 'context_support.dart';

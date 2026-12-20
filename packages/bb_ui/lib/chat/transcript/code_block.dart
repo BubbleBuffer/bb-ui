@@ -4,7 +4,6 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
 import 'transcript_support.dart';
 
 import 'package:bb_ui/bb_ui.dart';

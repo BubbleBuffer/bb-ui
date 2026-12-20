@@ -4,20 +4,10 @@
 
 import 'dart:math' as math;
 
-import '../../chat_model.dart'
-    show
-        AssistantMessage,
-        KitRef,
-        NoticeLine,
-        NoticeTone,
-        SystemLine,
-        UserMessage;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import 'markdown.dart';
 import 'transcript_support.dart';
 
 /// What the user sent: attached context as chips above, then the bubble,

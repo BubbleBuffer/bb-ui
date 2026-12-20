@@ -9,13 +9,8 @@
 
 import 'dart:async';
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
-
-import '../context/context_pane.dart';
-import '../theme/theme.dart';
-import '../transcript/markdown.dart';
 
 /// The Context pane for [chatId] on [backend], showing [view].
 class AgentContextPane extends StatefulWidget {

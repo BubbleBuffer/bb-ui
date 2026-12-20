@@ -5,13 +5,11 @@
 // shrink. The "Queued" label hides below the medium size (600 px). Edit turns
 // the row into an inline field: Enter saves, Esc cancels.
 
-import '../../chat_model.dart' show QueuedInput;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'composer_parts.dart';
 
 /// A queued message with its three actions.

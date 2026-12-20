@@ -11,6 +11,7 @@
 // the BbTheme in `ThemeData.extensions`.
 
 import '../../chat_model.dart' show ChatStatus;
+
 import 'package:bb_ui/tokens.dart';
 // BbTheme is a ThemeExtension so a host can also put it in ThemeData.
 // ignore: bb_lints/no_material

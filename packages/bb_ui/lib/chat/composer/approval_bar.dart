@@ -17,16 +17,12 @@
 
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
-import '../../chat_model.dart'
-    show Approval, ApprovalDecision, ChatStatus, FileDiff, ToolKind;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'composer_parts.dart';
 
 /// The approval bar for one pending [approval].

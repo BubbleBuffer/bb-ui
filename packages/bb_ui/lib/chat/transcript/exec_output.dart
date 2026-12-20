@@ -4,12 +4,10 @@
 // with the size, the exit status (in danger when it failed), "last N lines",
 // "Show all N lines" and "Open full output".
 
-import '../../chat_model.dart' show ToolOutput;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/run_intent.dart';
-import '../theme/theme.dart';
 import 'transcript_support.dart';
 
 final _badLine = RegExp(r'\bFAILED\b|^error\b|\bpanicked at\b');

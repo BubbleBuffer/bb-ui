@@ -13,10 +13,9 @@ part 'backend_v031_part.dart';
 
 void main() {
   test('attempt 5 preserves queued paragraphs across refresh replay', () async {
-    final captured = File('test/bubblepaw/fixtures/transport/attempt-5-events.jsonl')
-        .readAsLinesSync()
-        .map((line) => jsonDecode(line) as Json)
-        .toList();
+    final captured = File(
+      'test/bubblepaw/fixtures/transport/attempt-5-events.jsonl',
+    ).readAsLinesSync().map((line) => jsonDecode(line) as Json).toList();
     final source = [
       for (final entry in captured)
         (entry['record']! as Json)['params']! as Json,

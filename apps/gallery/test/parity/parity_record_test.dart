@@ -10,7 +10,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/bb_ui.dart' hide Json;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';

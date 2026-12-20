@@ -19,16 +19,11 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../chrome/chrome.dart';
-import '../composer/composer.dart';
 import '../composer/composer_parts.dart' show KitButton;
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import '../transcript/transcript.dart';
 
 /// Overrides which of the pane's actions work. Without an override, the pane
 /// derives these actions from the backend's [KitCapabilities]. A host that

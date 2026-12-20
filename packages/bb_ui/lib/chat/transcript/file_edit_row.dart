@@ -5,14 +5,11 @@
 
 import 'dart:async' show FutureOr;
 
-import '../../chat_model.dart' show FileChange, FileEdit;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/run_intent.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import 'diff_view.dart';
 import 'transcript_support.dart';
 
 class FileEditRow extends StatefulWidget {

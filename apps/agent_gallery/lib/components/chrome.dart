@@ -4,8 +4,6 @@
 // the ledger, the context meter and the usage view. The data is the mockup's
 // demo task ("Quota bar flickers on reconnect") with a fixed clock.
 
-import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

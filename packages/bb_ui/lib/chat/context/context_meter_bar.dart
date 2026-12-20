@@ -7,12 +7,10 @@
 // It is the header's `ContextMeter` grown up: the same fill idea, with
 // segments. A figure the host did not record is left out, never shown as 0.
 
-import '../../chat_model.dart' show ContextView;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'context_support.dart';
 
 /// One coloured part of the bar.

@@ -2,13 +2,8 @@
 // with one file row per edit, split by hairlines. The newest row's diff starts
 // open when [openLast] is set. A lone edit stays a [FileEditRow].
 
-import '../../chat_model.dart' show FileEdit;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
-
-import '../theme/theme.dart';
-import 'file_edit_row.dart';
-import 'transcript_item.dart';
 
 class EditsCard extends StatelessWidget {
   const EditsCard(

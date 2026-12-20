@@ -7,7 +7,6 @@ import 'package:flutter/widgets.dart';
 
 import '../shared/kit_icon.dart';
 import '../shared/path_segments.dart';
-import '../theme/theme.dart';
 
 final LucideGlyph glyphChevronDown = icoGlyphs[Ico.chevronDown]!;
 final LucideGlyph glyphChevronRight = icoGlyphs[Ico.chevronRight]!;

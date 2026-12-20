@@ -3,12 +3,8 @@
 // card. `chat_model`'s `Usage` is per chat, not per model, so the host
 // passes the per-model figures as [ModelUsage] values.
 
-import '../../chat_model.dart' show Usage;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
-
-import '../theme/theme.dart';
-import 'chrome_format.dart';
 
 /// Tokens used on one model.
 @immutable

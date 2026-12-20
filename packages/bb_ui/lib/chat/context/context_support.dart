@@ -4,6 +4,7 @@
 // barrel.
 
 import '../../chat_model.dart';
+
 import 'package:bb_ui/bb_ui.dart' show Ico, LucideGlyph, icoGlyphs;
 import 'package:flutter/widgets.dart';
 

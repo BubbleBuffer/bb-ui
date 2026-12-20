@@ -12,16 +12,12 @@
 
 import 'dart:async';
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
-import '../transcript/markdown.dart';
 import 'context_history.dart';
-import 'context_meter_bar.dart';
 import 'context_now.dart';
 import 'context_timeline.dart';
 

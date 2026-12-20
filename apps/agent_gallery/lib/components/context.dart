@@ -4,8 +4,6 @@
 // each tab, and the child question row in each state, on hand-built
 // `chat_model` values (the "Quota bar flickers on reconnect" chat).
 
-import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/chat_fake.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';

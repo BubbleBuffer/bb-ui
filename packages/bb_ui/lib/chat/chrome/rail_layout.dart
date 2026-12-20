@@ -10,11 +10,9 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
 import 'chrome_button.dart';
 import 'command_key.dart';
 import 'chrome_icons.dart';
-import 'rail_model.dart';
 
 /// Lays out [rail] (a `SessionRail`) and [child] by the width of its own
 /// area, and shows or hides the rail as [controller] says.

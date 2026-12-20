@@ -3,8 +3,6 @@
 // each of its states, on hand-built `chat_model` items (the "Quota bar
 // flickers on reconnect" turn of the mockup).
 
-import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

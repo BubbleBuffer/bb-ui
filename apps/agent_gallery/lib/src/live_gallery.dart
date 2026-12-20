@@ -4,7 +4,6 @@ import 'dart:ui' show AppExitResponse;
 
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/bubblepaw.dart';
-import 'package:bb_ui/chat_model.dart' show ChatSummary;
 import 'package:bb_ui/bb_ui.dart' show AppColors, Gap, Space, Weight, ts;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';

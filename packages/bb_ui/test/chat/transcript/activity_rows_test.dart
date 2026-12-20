@@ -4,7 +4,6 @@
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat/transcript/transcript_support.dart'
     show DisclosureChevron;
-import 'package:bb_ui/chat_model.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

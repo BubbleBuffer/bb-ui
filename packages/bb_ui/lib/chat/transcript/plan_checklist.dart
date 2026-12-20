@@ -2,14 +2,9 @@
 // opens into the steps. Done steps are checked and muted, the current step is
 // bold with the running mark, the rest hold a hollow ring.
 
-import '../../chat_model.dart'
-    show ChatStatus, PlanItem, PlanItemState;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../status/status.dart';
-import '../theme/theme.dart';
-import 'markdown.dart';
 import 'transcript_support.dart';
 
 class PlanChecklist extends StatefulWidget {

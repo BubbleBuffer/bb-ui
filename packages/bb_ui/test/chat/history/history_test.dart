@@ -3,8 +3,7 @@
 // the date and marker helpers.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat/history/history_cards.dart'
-    show historyActionsShown;
+import 'package:bb_ui/chat/history/history_cards.dart' show historyActionsShown;
 import 'package:bb_ui/chat/history/history_model.dart'
     show HistoryMarkerTone, historyClock, historyMarkerRuns, historyWhen;
 import 'package:bb_ui/bb_ui.dart' show AdaptiveLayout;

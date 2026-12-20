@@ -6,15 +6,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import 'anchored_list.dart';
-import 'outline_chapter_widgets.dart';
-import 'outline_contents.dart';
-import 'outline_controller.dart';
-import 'outline_fold.dart';
-import 'outline_layout.dart';
-import 'outline_location.dart';
-import 'outline_model.dart';
-
 /// The chapter and section colours the strip and rows use: one per chapter,
 /// by chapter id.
 Map<String, Color> outlineStripColors(

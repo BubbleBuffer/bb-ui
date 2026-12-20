@@ -3,7 +3,6 @@
 // crew chips.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/tokens.dart' show Density;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

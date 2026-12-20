@@ -16,7 +16,6 @@ import 'package:flutter/widgets.dart';
 import '../shared/kit_icon.dart';
 import '../shared/path_segments.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 
 export '../shared/kit_icon.dart' show KitIcon;
 

@@ -5,7 +5,6 @@
 import 'dart:async';
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/chat_fake.dart';
 import 'package:bb_ui/bb_ui.dart' show IconBtn;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;

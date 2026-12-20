@@ -7,8 +7,6 @@
 library;
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart'
-    show Question, QuestionAnswer, QuestionState;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

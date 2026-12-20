@@ -6,7 +6,6 @@ import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat/context/context_history.dart';
 import 'package:bb_ui/chat/context/context_now.dart';
 import 'package:bb_ui/chat/context/context_timeline.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/chat_fake.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

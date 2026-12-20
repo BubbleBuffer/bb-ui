@@ -22,21 +22,10 @@
 // nothing. It never calls the backend: [QuestionPrompt.onAnswer] gets the map
 // for `answerQuestion`, with an entry for every item.
 
-import '../../chat_model.dart'
-    show
-        ChatStatus,
-        Question,
-        QuestionAnswer,
-        QuestionItem,
-        QuestionKind,
-        QuestionOption;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../status/status.dart';
-import '../theme/theme.dart';
-import '../transcript/markdown.dart';
 import 'composer_parts.dart';
 
 /// A pending [question] request and its answers.

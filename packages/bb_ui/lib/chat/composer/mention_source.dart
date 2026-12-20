@@ -2,6 +2,7 @@
 // never knows what a file, page or person is; the host answers with KitRefs.
 
 import '../../chat_model.dart' show KitRef;
+
 import 'package:flutter/widgets.dart' show Widget;
 
 /// Where the composer gets its `@` mentions from.

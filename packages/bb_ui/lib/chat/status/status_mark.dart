@@ -10,13 +10,11 @@
 //   idle         a hollow ring, muted text
 //   interrupted  the idle ring with a dot inside (not in the mockup)
 
-import '../../chat_model.dart' show ChatStatus, WorkState;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 
 /// The default label of [status].
 String statusLabel(ChatStatus status) => switch (status) {

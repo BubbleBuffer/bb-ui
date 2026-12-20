@@ -1,6 +1,7 @@
 // The rail's data and its hidden state.
 
 import '../../chat_model.dart' show ChatSummary;
+
 import 'package:flutter/widgets.dart';
 
 import '../theme/theme.dart';

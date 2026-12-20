@@ -2,14 +2,10 @@
 // +4 −0" with "Review changes" at the right, under a hairline. It shows after
 // the last item of a finished turn that did work or changed files.
 
-import '../../chat_model.dart'
-    show ActivityGroup, FileEdit, TranscriptItem, UserMessage;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/run_intent.dart';
-import '../theme/theme.dart';
-import 'activity_group.dart';
 import 'transcript_support.dart';
 
 /// What a finished turn did: the time its activity groups took and the files

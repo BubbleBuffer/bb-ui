@@ -1,7 +1,5 @@
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat/composer/composer_parts.dart' show KitButton;
-import 'package:bb_ui/chat_model.dart'
-    show Approval, ApprovalChoice, ApprovalDecision, ToolKind;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

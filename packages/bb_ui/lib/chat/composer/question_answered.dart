@@ -6,12 +6,9 @@
 // none), so this lives with the prompt. A host places it where the resolved
 // request belongs; the transcript owner can move it.
 
-import '../../chat_model.dart'
-    show Question, QuestionAnswer, QuestionItem, QuestionState;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
 import 'composer_parts.dart';
 
 /// What to show for [answer] to [item]: the chosen labels and the typed text,

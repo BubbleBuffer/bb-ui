@@ -2,7 +2,6 @@
 // way the header meter and the marker open the Context pane in a workbench.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/chat_fake.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

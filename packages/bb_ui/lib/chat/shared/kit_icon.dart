@@ -5,8 +5,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../theme/theme.dart';
-
 /// The visual stroke of the kit's icons, in logical pixels.
 const double kKitIconStroke = 1.5;
 

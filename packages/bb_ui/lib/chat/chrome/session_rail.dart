@@ -3,18 +3,13 @@
 // the theme: light in light mode, dark in dark mode (NOTES.md, departure 2).
 // Showing and hiding it is RailLayout's job; the rail only draws itself.
 
-import '../../chat_model.dart' show ChatSummary;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'chrome_button.dart';
-import 'chrome_format.dart';
 import 'chrome_icons.dart';
 import 'command_key.dart';
-import 'rail_model.dart';
 
 /// Builds what the rail shows where the session list goes. [sessions] is the
 /// list itself: return it to leave the rail as it is, or the host's own

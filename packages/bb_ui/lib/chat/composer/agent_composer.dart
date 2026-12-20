@@ -18,14 +18,11 @@
 import 'dart:async' show FutureOr;
 import 'dart:math' as math;
 
-import '../../chat_model.dart' show KitChoice, KitRef;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import 'mention_source.dart';
 
 // The composer's own commands. Each control below sends one of these and the
 // composer answers it from its callbacks (see `_bar`); a callback that is null

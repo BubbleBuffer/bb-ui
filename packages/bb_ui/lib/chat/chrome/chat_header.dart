@@ -7,18 +7,12 @@
 
 import 'dart:math' as math;
 
-import '../../chat_model.dart'
-    show ChatStatus, ChatSummary, Usage;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'chrome_button.dart';
-import 'chrome_format.dart';
 import 'chrome_icons.dart';
-import 'rail_layout.dart';
 
 /// One entry of the session menu.
 @immutable

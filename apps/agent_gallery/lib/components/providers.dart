@@ -2,8 +2,6 @@
 // Gallery entries of the providers group: the provider list as the settings
 // section draws it, with a restart pending and without.
 
-import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

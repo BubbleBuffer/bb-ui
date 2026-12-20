@@ -5,7 +5,6 @@
 
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat/composer/composer_parts.dart' show KitButton;
-import 'package:bb_ui/chat_model.dart';
 import 'package:bb_ui/bb_ui.dart' show TouchArea;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';

@@ -3,21 +3,6 @@
 // implies (touch for a compact, phone-sized window); and the fixtures.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart'
-    show
-        Approval,
-        DiffHunk,
-        DiffLine,
-        DiffOp,
-        FileDiff,
-        KitChoice,
-        KitRef,
-        Question,
-        QuestionItem,
-        QuestionKind,
-        QuestionOption,
-        QueuedInput,
-        ToolKind;
 import 'package:bb_ui/tokens.dart' show Density;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

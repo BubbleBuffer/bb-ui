@@ -5,11 +5,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'decision_line.dart';
 import 'outline_chapter_widgets.dart';
-import 'outline_controller.dart';
-import 'outline_model.dart';
 
 class _OpenChapterIntent extends ValueIntent {
   const _OpenChapterIntent(this.chapter);

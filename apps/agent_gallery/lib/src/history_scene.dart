@@ -8,8 +8,6 @@
 // original messages), a split chapter in two parts, and the current chapter.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart'
-    show AssistantMessage, TranscriptItem, UserMessage;
 import 'package:bb_ui/bb_ui.dart' show Gap, Space;
 import 'package:flutter/widgets.dart';
 

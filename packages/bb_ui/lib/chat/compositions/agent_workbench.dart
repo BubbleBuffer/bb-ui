@@ -17,20 +17,11 @@
 
 import 'dart:math' as math;
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../chrome/chrome.dart';
-import '../composer/composer.dart';
 import '../composer/composer_parts.dart' show KitButton;
-import '../context/context_pane.dart' show ContextPaneController;
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
-import '../transcript/transcript.dart';
-import '../workspace/workspace.dart';
-import 'agent_chat_pane.dart';
-import 'agent_context_pane.dart';
 
 /// The agent app: rail, chat, crew and workspace on one [backend].
 class AgentWorkbench extends StatefulWidget {

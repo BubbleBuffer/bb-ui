@@ -5,14 +5,11 @@
 // (terminal icon, mono command, detail line, status line; a danger edge bar
 // when it failed).
 
-import '../../chat_model.dart';
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
-import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import 'chrome_button.dart' show chromeTooltip;
 import 'chrome_format.dart';
 import 'chrome_icons.dart';

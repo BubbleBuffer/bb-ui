@@ -2,14 +2,10 @@
 // Lines that close a stretch of work: a child agent's return line
 // (`.return-line` in the mockup) and the interrupted notice with Resume.
 
-import '../../chat_model.dart'
-    show ChatStatus, ChildResult, WorkState;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/run_intent.dart';
-import '../status/status.dart';
-import '../theme/theme.dart';
 import 'transcript_support.dart';
 
 /// "Map UsageState transitions returned", with the result's state as a pill

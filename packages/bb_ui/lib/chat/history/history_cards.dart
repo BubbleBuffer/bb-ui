@@ -10,12 +10,9 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../context/context_support.dart' show glyphCtxMessage;
-import '../outline/outline_chapter_widgets.dart' show outlineColor;
 import '../shared/run_intent.dart';
 import '../theme/kit_tokens.dart';
-import '../theme/theme.dart';
 import '../transcript/transcript_support.dart';
-import 'history_controller.dart';
 import 'history_model.dart';
 
 /// Builds the original messages of [episode] for its card (the host's

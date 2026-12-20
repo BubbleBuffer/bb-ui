@@ -3,8 +3,6 @@
 // C phone, D workspace) as placeholders that fill in as the compositions are
 // built, and a Components scene listing each widget in each state.
 
-import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart' show ChatSnapshot;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 

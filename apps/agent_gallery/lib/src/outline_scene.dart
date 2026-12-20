@@ -7,8 +7,6 @@
 // for the contents and the dots for a chapter's menu.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat_model.dart'
-    show AssistantMessage, TranscriptItem, UserMessage;
 import 'package:bb_ui/bb_ui.dart' show AdaptiveLayout, Ico, Space;
 import 'package:flutter/widgets.dart';
 
