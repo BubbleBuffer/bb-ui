@@ -183,7 +183,7 @@ class ConfirmBox extends StatelessWidget {
     final ok = DialogButton(
       key: const ValueKey('confirm-ok'),
       label: confirmLabel,
-      color: danger ? c.inlineCodeText : c.accent,
+      color: danger ? c.inlineCodeText : null,
       filled: true,
       intent: LocalIntent(() => onDone(true)),
     );
@@ -252,7 +252,9 @@ class ConfirmBox extends StatelessWidget {
   }
 }
 
-/// A full-width dialog button: [filled] in [color], or outlined.
+/// A full-width dialog button forwarding to [Button]: [filled] without a
+/// [color] is [Button.primary], [filled] with a [color] is
+/// [Button.destructive] and an outlined button is [Button.secondary].
 class DialogButton extends StatelessWidget {
   const DialogButton({
     super.key,
@@ -264,57 +266,65 @@ class DialogButton extends StatelessWidget {
   });
   final String label;
   final Intent intent;
+
+  /// Any colour now means the destructive look; the value itself is no longer
+  /// used.
   final Color? color;
   final bool filled;
+
+  /// The minimum height; null uses the theme's control size. A value is mapped
+  /// to the nearest `ControlSize` (a tie takes the smaller).
   final double? height;
+
+  static ControlSize _nearestControlSize(double height) {
+    var nearest = ControlSize.values.first;
+    var distance = (nearest.height - height).abs();
+    for (final candidate in ControlSize.values.skip(1)) {
+      final next = (candidate.height - height).abs();
+      if (next < distance) {
+        nearest = candidate;
+        distance = next;
+      }
+    }
+    return nearest;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    final base = color ?? c.accent;
-    final onTap = intentHandler(context, intent);
-    final enabled = onTap != null;
-    return ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: enabled,
+    final requested = height;
+    final controlSize = requested == null
+        ? context.metrics.control
+        : _nearestControlSize(requested);
+    if (!filled) {
+      return Button.secondary(
+        label: label,
+        intent: intent,
+        size: controlSize,
+        expand: true,
+        touchTarget: false,
+        markAs: DialogButton,
+        controlKey: key,
+      );
+    }
+    if (color == null) {
+      return Button.primary(
+        label: label,
+        intent: intent,
+        size: controlSize,
+        expand: true,
+        touchTarget: false,
+        markAs: DialogButton,
+        controlKey: key,
+      );
+    }
+    return Button.destructive(
       label: label,
-      child: Semantics(
-        button: true,
-        enabled: enabled,
-        child: Hover(
-          onTap: onTap,
-          borderRadius: context.shape.ctl,
-          background: filled ? (enabled ? base : c.bgTertiary) : c.bgPrimary,
-          hoverBackground: filled
-              ? (base == c.accent
-                    ? c.accentHover
-                    : base.withValues(alpha: Alpha.strong))
-              : c.bgHover,
-          pressedBackground: filled ? base : c.bgPressed,
-          border: filled ? null : Border.all(color: c.thread),
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: height ?? context.metrics.control.height,
-            ),
-            child: Center(
-              child: Text(
-                label,
-                style: ts(
-                  context.type.ui,
-                  !enabled
-                      ? c.textDisabled
-                      : filled
-                      ? (base == c.accent || c.dark ? c.accentInk : c.bgPrimary)
-                      : c.textPrimary,
-                  weight: filled ? Weight.strong : Weight.strong,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      intent: intent,
+      size: controlSize,
+      expand: true,
+      touchTarget: false,
+      markAs: DialogButton,
+      controlKey: key,
     );
   }
 }

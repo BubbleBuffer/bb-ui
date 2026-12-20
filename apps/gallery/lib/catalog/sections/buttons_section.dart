@@ -259,33 +259,21 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
     'Button',
     (context, _) => Examples([
+      Example('Primary', Button.primary(label: 'Save', intent: pressed)),
+      Example('Secondary', Button.secondary(label: 'Cancel', intent: pressed)),
+      Example('Quiet', Button.quiet(label: 'Share', intent: pressed)),
+      Example('Danger', Button.danger(label: 'Delete', intent: pressed)),
       Example(
-        'Primary',
-        Button(label: 'Save', kind: ButtonKind.primary, intent: pressed),
+        'Destructive',
+        Button.destructive(label: 'Delete', intent: pressed),
       ),
-      Example('Secondary', Button(label: 'Cancel', intent: pressed)),
-      Example(
-        'Quiet',
-        Button(label: 'Share', kind: ButtonKind.quiet, intent: pressed),
-      ),
-      Example('Danger', Button(label: 'Delete', danger: true, intent: pressed)),
       Example(
         'With icon',
-        Button(
-          label: 'Add',
-          icon: Ico.plus,
-          kind: ButtonKind.primary,
-          intent: pressed,
-        ),
+        Button.primary(label: 'Add', icon: Ico.plus, intent: pressed),
       ),
       Example(
         'With key hint',
-        Button(
-          label: 'Save',
-          keyHint: 'Ctrl+S',
-          kind: ButtonKind.primary,
-          intent: pressed,
-        ),
+        Button.primary(label: 'Save', keyHint: 'Ctrl+S', intent: pressed),
       ),
       Example(
         'Icon only',
@@ -302,23 +290,19 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
       ),
       const Example(
         'No Action answers',
-        Button(label: 'Save', kind: ButtonKind.primary, intent: _unavailable),
+        Button.primary(label: 'Save', intent: _unavailable),
       ),
       Example(
         'Busy',
         TickerMode(
           enabled: false,
-          child: Button(
-            label: 'Save',
-            kind: ButtonKind.primary,
-            intent: pressed,
-            busy: true,
-          ),
+          child: Button.primary(label: 'Save', intent: pressed, busy: true),
         ),
       ),
     ]),
     summary:
-        'The one button widget: primary, secondary and quiet kinds, plus '
-        'icon-only, with busy and danger states.',
+        'The one button widget: tone, fill and outline properties with '
+        'primary, secondary, quiet, danger and destructive presets, plus '
+        'icon-only.',
   ),
 ]);

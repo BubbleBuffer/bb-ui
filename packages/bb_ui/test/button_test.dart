@@ -18,14 +18,23 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
 }
 
 void main() {
-  testWidgets('every kind and icon-only invoke their Action and are '
+  testWidgets('every preset and icon-only invoke their Action and are '
       'disabled without one', (t) async {
     final buttons = <(String, Widget Function(Intent))>[
-      for (final kind in ButtonKind.values)
-        (
-          kind.name,
-          (intent) => Button(label: 'Go', intent: intent, kind: kind),
-        ),
+      (
+        'Button.primary',
+        (intent) => Button.primary(label: 'Go', intent: intent),
+      ),
+      (
+        'Button.secondary',
+        (intent) => Button.secondary(label: 'Go', intent: intent),
+      ),
+      ('Button.quiet', (intent) => Button.quiet(label: 'Go', intent: intent)),
+      ('Button.danger', (intent) => Button.danger(label: 'Go', intent: intent)),
+      (
+        'Button.destructive',
+        (intent) => Button.destructive(label: 'Go', intent: intent),
+      ),
       (
         'Button.icon',
         (intent) => Button.icon(Ico.plus, intent: intent, semanticLabel: 'Go'),
@@ -56,12 +65,7 @@ void main() {
       t,
       Answer(
         onPing: (_) => runs++,
-        child: const Button(
-          label: 'Save',
-          intent: Ping(),
-          kind: ButtonKind.primary,
-          busy: true,
-        ),
+        child: const Button.primary(label: 'Save', intent: Ping(), busy: true),
       ),
     );
     expect(find.byType(Spinner), findsOneWidget);
@@ -84,11 +88,21 @@ void main() {
         const SecondaryButton(label: 'Go', intent: Ping()),
         SecondaryButton,
       ),
+      (
+        'OutlineButton',
+        const OutlineButton(label: 'Go', intent: Ping()),
+        OutlineButton,
+      ),
       ('TextBtn', const TextBtn('Go', intent: Ping()), TextBtn),
       (
         'IconBtn',
         const IconBtn(Ico.plus, intent: Ping(), semanticLabel: 'Go'),
         IconBtn,
+      ),
+      (
+        'DialogButton',
+        const DialogButton(label: 'Go', intent: Ping()),
+        DialogButton,
       ),
       ('Button', const Button(label: 'Go', intent: Ping()), Button),
       (

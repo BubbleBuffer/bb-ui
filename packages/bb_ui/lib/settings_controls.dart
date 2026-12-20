@@ -723,6 +723,8 @@ class _SettingsFieldState extends State<SettingsField> {
 }
 
 /// A secondary button: 1 px border, text in the primary colour.
+/// Forwards to [Button.secondary], or [Button.danger] when [danger], at
+/// `ControlSize.md`; kept until apps have moved.
 class OutlineButton extends StatelessWidget {
   const OutlineButton({
     super.key,
@@ -744,48 +746,27 @@ class OutlineButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    final onTap = intentHandler(context, intent);
-    final color = onTap == null
-        ? c.textDisabled
-        : (danger ? c.inlineCodeText : c.textPrimary);
-    return ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: onTap != null,
+    if (danger) {
+      return Button.danger(
+        label: label,
+        intent: intent,
+        size: ControlSize.md,
+        icon: icon,
+        keyHint: keyHint,
+        touchTarget: false,
+        markAs: OutlineButton,
+        controlKey: key,
+      );
+    }
+    return Button.secondary(
       label: label,
-      child: Hover(
-        onTap: onTap,
-        radius: Radii.md,
-        child: Container(
-          height: ControlSize.md.height,
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          decoration: BoxDecoration(
-            color: c.bgPrimary,
-            borderRadius: context.shape.ctl,
-            border: Border.all(
-              color: danger
-                  ? c.inlineCodeText.withValues(alpha: Alpha.muted)
-                  : c.thread,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon20(icon!, size: IconSize.md, color: color),
-                const Gap(Space.xs),
-              ],
-              Text(label, style: ts(context.type.ui, color)),
-              if (keyHint != null) ...[
-                const Gap(Space.xs),
-                Keycap(keyHint!, color: color),
-              ],
-            ],
-          ),
-        ),
-      ),
+      intent: intent,
+      size: ControlSize.md,
+      icon: icon,
+      keyHint: keyHint,
+      touchTarget: false,
+      markAs: OutlineButton,
+      controlKey: key,
     );
   }
 }
