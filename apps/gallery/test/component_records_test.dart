@@ -279,8 +279,13 @@ void main() {
             find.byType(WidgetsApp),
             matchesGoldenFile(picture),
           );
-          FocusManager.instance.primaryFocus?.unfocus();
-          await tester.pump();
+          // Close the opened surface before replacing the host, so a route
+          // that focused a field releases its focus scope cleanly.
+          final navigator = tester.state<NavigatorState>(
+            find.byType(Navigator).first,
+          );
+          if (navigator.canPop()) await navigator.maybePop();
+          await tester.pumpAndSettle();
           await tester.pumpWidget(_recordHost(entry, brightness));
           await tester.pumpAndSettle();
           expect(
