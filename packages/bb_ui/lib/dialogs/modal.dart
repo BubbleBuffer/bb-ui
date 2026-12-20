@@ -183,7 +183,7 @@ class ConfirmBox extends StatelessWidget {
     final ok = DialogButton(
       key: const ValueKey('confirm-ok'),
       label: confirmLabel,
-      color: danger ? c.inlineCodeText : null,
+      color: danger ? c.palette.dangerInk : null,
       filled: true,
       intent: LocalIntent(() => onDone(true)),
     );

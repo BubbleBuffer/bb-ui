@@ -2,6 +2,8 @@
 
 ## 0.26.0
 
+`Button.destructive` now fills with the danger ink colour instead of the inline-code text colour.
+
 The primitive library is sorted into one folder per component group under
 `lib/`, with the shared base in `lib/foundation/` and the public libraries at
 the root of `lib/`. No public names, looks or behaviour change. Import only
