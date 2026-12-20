@@ -3,7 +3,7 @@
 One file change: "Edited usage/mod.rs +N −N", with "Review diff", "Open" and "Undo" actions, and the diff opening under it. This sheet also covers `UndoRefused`, the exception an undo callback throws to show a message under the row.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -63,7 +63,7 @@ The name is 13/16 at weight 600 and the counts are 12/16 at weight 600, both fix
 
 - Gallery scene: Components. Specimens "Files / edit rows" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 97 to 107).
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `file_edit_row` from `FileEditRow` indices 2 to 4, light and dark. Indices 0 and 1 are the edit and the created file inside the transcript list.
-- Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
+- Other tests, in `packages/bb_ui/test/chat/transcript/transcript_test.dart`:
   - "counts, callbacks and the diff" (line 349);
   - "shows the last two segments of a Windows or a slash path" (377);
   - "a created file offers Open; an undone edit no Undo" (400);
@@ -71,4 +71,4 @@ The name is 13/16 at weight 600 and the counts are 12/16 at weight 600, both fix
   - "says Undo failed and allows another try" (732);
   - "a refusal shows its message instead of Undo failed" (755);
   - "a host label, and Open on every edit when asked" (774).
-- Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.
+- Transcript goldens in `packages/bb_ui/test/chat/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

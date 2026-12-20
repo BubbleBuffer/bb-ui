@@ -3,7 +3,7 @@
 The line that closes a child agent's work: "Map UsageState transitions returned", with a status pill and an Open action for the child's chat. This sheet also covers `InterruptedNotice`, the line that closes a run stopped by a host restart, with Resume.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -50,7 +50,7 @@ Verb and pill for each `WorkState`:
 | `text` | `String` | Default "Interrupted by a restart". Drawn beside the interrupted mark. |
 | `onResume` | `VoidCallback?` | "Resume", with a refresh glyph. Not drawn when null. |
 
-In the chat pane, `onResume` is set only when the backend has `KitCapability.resume` (`packages/agent_kit/lib/src/compositions/agent_chat_pane.dart`, lines 571 to 574). Without it the notice has no button.
+In the chat pane, `onResume` is set only when the backend has `KitCapability.resume` (`packages/bb_ui/lib/chat/compositions/agent_chat_pane.dart`, lines 571 to 574). Without it the notice has no button.
 
 ## Theme roles
 
@@ -75,7 +75,7 @@ The text is 13/16 at weight 500, set from a fixed `TypeSpec` in the file, not fr
 
 - Gallery scene: Components. Specimens "Return line and interrupted notice" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 114 to 119). The results are `_childResult` (done, task "Map UsageState transitions") and `_childFailed` (failed, task "Survey quota handling in Codex").
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `return_line` from `ReturnLine` indices 1 and 2, and `interrupted_notice` from `InterruptedNotice` index 1, light and dark. Index 0 of each is inside the transcript list.
-- Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
+- Other tests, in `packages/bb_ui/test/chat/transcript/transcript_test.dart`:
   - "a child result opens the child" (line 460);
   - "the interrupted notice resumes" (line 472).
-- Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.
+- Transcript goldens in `packages/bb_ui/test/chat/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

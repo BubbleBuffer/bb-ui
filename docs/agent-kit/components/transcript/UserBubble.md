@@ -3,7 +3,7 @@
 The user's message: context chips above a right-aligned text bubble, with an optional "Rewind from here" action.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -48,6 +48,6 @@ Does not read the size class. It reads the density (touch when `Density.touch`).
 - Gallery scene: Components. Specimen "User message, with context chips" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`). The rewind action has no specimen.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `user_bubble` (the first `UserBubble` in the scene), light and dark.
 - Other tests:
-  - `packages/agent_kit/test/transcript/transcript_test.dart`, "user bubble, chips and tap" (line 91).
-  - `packages/agent_kit/test/compositions/agent_chat_pane_test.dart`, '"Rewind from here" on a user message calls the backend' (line 213), and the case that expects no "Rewind from here" text (line 263). The chat pane passes `onRewind` only when the backend has `KitCapability.rewind` (`agent_chat_pane.dart:380`).
-  - Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.
+  - `packages/bb_ui/test/chat/transcript/transcript_test.dart`, "user bubble, chips and tap" (line 91).
+  - `packages/bb_ui/test/chat/compositions/agent_chat_pane_test.dart`, '"Rewind from here" on a user message calls the backend' (line 213), and the case that expects no "Rewind from here" text (line 263). The chat pane passes `onRewind` only when the backend has `KitCapability.rewind` (`agent_chat_pane.dart:380`).
+  - Transcript goldens in `packages/bb_ui/test/chat/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

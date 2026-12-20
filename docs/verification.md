@@ -14,7 +14,7 @@ the plugin through Git dependencies at the pushed commit.
 The primitive gallery is new. Its reference PNGs (`primitives_*`, `search_*`, `palette_*`, `devices_*` and `session_*`) must be rendered and
 reviewed before normal golden comparison can pass. Do not copy old agent-scene
 images, skip comparison, or manufacture screenshots. The old agent gallery
-and its references remain in agent-kit and the extracted history.
+and its references remain in `apps/agent_gallery` and the extracted history.
 
 1. After publishing the branch, manually run **ci** from Actions on that
    branch (`gh workflow run ci.yml --ref <branch>`). A manual run executes the

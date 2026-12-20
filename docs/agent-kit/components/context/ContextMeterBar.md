@@ -3,7 +3,7 @@
 The context meter of the Context pane: the token count against the window, a stacked bar of the context's parts, and a legend. The header's `ContextMeter` is a different widget.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -47,5 +47,5 @@ Does not read the size class. It reads its own width:
 - Gallery scene: Components (`GalleryScene.components`). Specimen: `ContextSpecimens` in `apps/agent_gallery/lib/components/context.dart`, the "Context meter with segments and the apply cap" and "Meter when the host records no block sizes" entries.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `context_meter_bar_light.png` and `_dark.png` (shot indices 0 and 1). The whole sheet is in `apps/agent_gallery/test/goldens/components_1000_<theme>.png`.
 - Other tests:
-  - `packages/agent_kit/test/context/context_golden_test.dart` (tag `golden`): the pane goldens that contain the bar.
-  - `packages/agent_kit/test/context/context_pane_test.dart`: "a view without block sizes shows no token figures", "a missing window, sizes and write time render as absent".
+  - `packages/bb_ui/test/chat/context/context_golden_test.dart` (tag `golden`): the pane goldens that contain the bar.
+  - `packages/bb_ui/test/chat/context/context_pane_test.dart`: "a view without block sizes shows no token figures", "a missing window, sizes and write time render as absent".

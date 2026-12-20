@@ -3,7 +3,7 @@
 The scrolling column of a chat's transcript. It follows the tail, restores an anchor, and draws each item with `TranscriptItemView`. This sheet also covers `TranscriptItemView` (the item dispatcher in `transcript_item.dart`), `TranscriptActions` (the host's callbacks) and `JumpToLatestButton`.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -108,15 +108,15 @@ import 'package:agent_kit/agent_kit.dart';
 
 - Gallery scene: Components (`GalleryScene.components`). Specimen: `TranscriptSpecimens` in `apps/agent_gallery/lib/components/transcript.dart` (the list and "Jump to latest"); mounted by `apps/agent_gallery/lib/src/components_scene.dart`.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `transcript_list` (the first `TranscriptList` in the scene) and `jump_to_latest_button` (the first `JumpToLatestButton`), light and dark. `apps/agent_gallery/test/scenes_golden_test.dart` covers the whole Components sheet (`components_1000_<theme>.png`).
-- Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
+- Other tests, in `packages/bb_ui/test/chat/transcript/transcript_test.dart`:
   - "follows the tail, lets go on scroll, jumps back" (line 500);
   - "restores an anchor" (539);
   - "the hosts scroll controller and viewport key are used" (590);
   - "grouped layout puts text, edits, then activity" (614);
   - "renders every item kind" (645);
   - "draws the plan, and inserts after their item" (671).
-- `packages/agent_kit/test/transcript/transcript_golden_test.dart` renders the "turn" and "states" sheets at 390 and 1000 px (`packages/agent_kit/test/goldens/transcript_turn_*.png`, `transcript_states_*.png`); the states sheet includes `JumpToLatestButton`.
-- `packages/agent_kit/test/compositions/agent_chat_pane_test.dart` drags a `TranscriptList` in the chat pane (lines 205, 219, 260).
+- `packages/bb_ui/test/chat/transcript/transcript_golden_test.dart` renders the "turn" and "states" sheets at 390 and 1000 px (`packages/bb_ui/test/chat/goldens/transcript_turn_*.png`, `transcript_states_*.png`); the states sheet includes `JumpToLatestButton`.
+- `packages/bb_ui/test/chat/compositions/agent_chat_pane_test.dart` drags a `TranscriptList` in the chat pane (lines 205, 219, 260).
 
 ## Sticky prompt
 

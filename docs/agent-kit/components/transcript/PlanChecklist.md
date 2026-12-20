@@ -3,7 +3,7 @@
 The agent's plan as one line, "Plan 2/5", that opens into its steps. Done steps are checked and muted, the step in progress is bold with the running mark, and the rest carry the idle mark.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -53,4 +53,4 @@ Does not read the size class. The header's minimum height is 40 px on touch and 
 
 - Gallery scene: Components. Specimens "Plan: collapsed and open" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 110 to 113), both built from the `_plan` fixture (five items: two done, one now, two to do).
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `plan_checklist` from `PlanChecklist` indices 0 and 1 together, light and dark. Index 0 is the collapsed one and index 1 the open one, so the picture has one of each.
-- Other tests: in `packages/agent_kit/test/transcript/transcript_test.dart`, "one line that opens" (line 442) and "draws the plan, and inserts after their item" (line 671). Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.
+- Other tests: in `packages/bb_ui/test/chat/transcript/transcript_test.dart`, "one line that opens" (line 442) and "draws the plan, and inserts after their item" (line 671). Transcript goldens in `packages/bb_ui/test/chat/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

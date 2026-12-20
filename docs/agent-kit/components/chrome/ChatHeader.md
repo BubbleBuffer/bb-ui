@@ -3,7 +3,7 @@
 The bar at the top of a chat: the session's tile and title, its status pill, the branch, the context meter, the workspace toggle and the session menu. This sheet also covers ChromeMenuItem (one entry of the session menu).
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -87,6 +87,6 @@ import 'package:agent_kit/agent_kit.dart';
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ChromeSpecimens` in `apps/agent_gallery/lib/components/chrome.dart`: ChatHeader at 1000 px (needs you, running, failed, done) and at 390 px.
 - Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `chat_header_needs_you`, `_running`, `_failed` and `_compact` to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/chrome/chrome_test.dart`: "wide: tile, title, pill, branch and the meter label", "narrow: drops the branch and the meter label", "a very long title truncates without overflowing", and "the workspace toggle and the session menu call back".
-- `packages/agent_kit/test/chrome/chrome_golden_test.dart`: `chrome_header_1000_<brightness>.png` and `chrome_header_390_<brightness>.png` in `packages/agent_kit/test/goldens/`.
-- `packages/agent_kit/test/context/context_pane_test.dart` mentions the meter.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart`: "wide: tile, title, pill, branch and the meter label", "narrow: drops the branch and the meter label", "a very long title truncates without overflowing", and "the workspace toggle and the session menu call back".
+- `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart`: `chrome_header_1000_<brightness>.png` and `chrome_header_390_<brightness>.png` in `packages/bb_ui/test/chat/goldens/`.
+- `packages/bb_ui/test/chat/context/context_pane_test.dart` mentions the meter.

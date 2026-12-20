@@ -3,7 +3,7 @@
 A bar and a percentage that show how much of the model's context window the chat uses. It is defined in `chat_header.dart` and is used inside ChatHeader.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -56,4 +56,4 @@ import 'package:agent_kit/agent_kit.dart';
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ContextSpecimens` in `apps/agent_gallery/lib/components/context.dart` (the header readout and button, indices 0 and 1), and `ChromeSpecimens` in `apps/agent_gallery/lib/components/chrome.dart` (the four states, 12%, 38%, 96%, 38% bar only).
 - Golden shots: `apps/agent_gallery/test/component_shots_test.dart` writes `context_meter_header` (ContextMeter 0 to 1) and `context_meter_states` (ContextMeter 12 to 15) to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/chrome/chrome_test.dart` and `packages/agent_kit/test/context/context_pane_test.dart` mention the meter. `chrome_golden_test.dart` covers it through the header goldens.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart` and `packages/bb_ui/test/chat/context/context_pane_test.dart` mention the meter. `chrome_golden_test.dart` covers it through the header goldens.

@@ -3,7 +3,7 @@
 A section's divider in the outline: a short coloured bar, the section title, a dashed rule and an optional menu button. It sits between the messages of a section.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -46,4 +46,4 @@ Does not read the size class. The title takes at most the space the dashed rule 
 
 - Gallery scene: Outline (`GalleryScene.outline`, `OutlineScene`). The dividers are the sections "Draft" and "Review" of "Release notes".
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `outline_section_divider` (index 0), `_light.png` and `_dark.png`. The scene is in `g_outline_1600_<theme>.png` and `g_outline_390_<theme>.png`.
-- Other tests, `packages/agent_kit/test/outline/outline_test.dart`: "a contents section jump reveals its divider and names it"; "chapter and section menus list the host actions"; "without host actions there is no menu button".
+- Other tests, `packages/bb_ui/test/chat/outline/outline_test.dart`: "a contents section jump reveals its divider and names it"; "chapter and section menus list the host actions"; "without host actions there is no menu button".

@@ -3,7 +3,7 @@
 The one `ThemeExtension` of the kit, with the semantic colour roles, status styles, type scale and layout tokens that widgets read through `BbTheme.of(context)` or `context.bb`, and that `BbThemeScope` installs for a subtree.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -89,7 +89,7 @@ Reading the theme: `BbTheme.of(context)` and `context.bb` assert that a `BbTheme
 
 ## Size classes
 
-`BbTheme` is not a layout widget and holds no thresholds: the size classes are bb-ui's `SizeClass` (compact below `SizeClass.mediumWidth`, 600 px; expanded from `SizeClass.expandedWidth`, 1000 px). `packages/agent_kit/test/bb_theme_test.dart` asserts these values.
+`BbTheme` is not a layout widget and holds no thresholds: the size classes are bb-ui's `SizeClass` (compact below `SizeClass.mediumWidth`, 600 px; expanded from `SizeClass.expandedWidth`, 1000 px). `packages/bb_ui/test/chat/bb_theme_test.dart` asserts these values.
 
 `density` is separate. It is set by the host (the gallery sets touch for a compact scene width, `apps/agent_gallery/lib/src/scene_frame.dart`), and it changes touch sizing and the type ramp only. It does not change the layout.
 
@@ -104,6 +104,6 @@ Reading the theme: `BbTheme.of(context)` and `context.bb` assert that a `BbTheme
 - Gallery: `SceneFrame.build` wraps each scene in a `BbThemeScope` with the scene's brightness and `Density.touch` for a compact width, else `Density.pointer` (`apps/agent_gallery/lib/src/scene_frame.dart`). The toolbar's Light and Dark button (`apps/agent_gallery/lib/src/toolbar.dart:50`) changes `controller.brightness`, which `apps/agent_gallery/lib/src/gallery_app.dart:62-72` passes to each `SceneFrame`. `apps/agent_gallery/lib/components/composer.dart:448` and `apps/agent_gallery/lib/src/live_gallery.dart:182` also wrap their content in a `BbThemeScope`.
 - Golden: no shot. The scene goldens (`apps/agent_gallery/test/scenes_golden_test.dart`) render every scene in light and dark through `SceneFrame`, so each one shows the roles.
 - Other tests:
-  - `packages/agent_kit/test/bb_theme_test.dart`: the light and dark roles match the mockup's token mapping; the status roles follow the status table; the size thresholds and pane tokens match `theme.css`; `BbThemeScope` gives a `BbTheme` and bb-ui's `AppTheme`.
-  - The test harnesses wrap widgets in `BbThemeScope`: `packages/agent_kit/test/harness.dart`, `packages/agent_kit/test/chrome/chrome_harness.dart`, `packages/agent_kit/test/composer/composer_harness.dart`, `packages/agent_kit/test/compositions/compositions_harness.dart`, `packages/agent_kit/test/outline/outline_harness.dart`, `packages/agent_kit/test/transcript/harness.dart`, and `packages/agent_kit/test/status_mark_test.dart`.
-  - `packages/agent_kit/test/transcript/transcript_test.dart` checks text colours against `BbTheme.light().dangerInk` and `constructiveInk` (`:259`, `:437`).
+  - `packages/bb_ui/test/chat/bb_theme_test.dart`: the light and dark roles match the mockup's token mapping; the status roles follow the status table; the size thresholds and pane tokens match `theme.css`; `BbThemeScope` gives a `BbTheme` and bb-ui's `AppTheme`.
+  - The test harnesses wrap widgets in `BbThemeScope`: `packages/bb_ui/test/chat/harness.dart`, `packages/bb_ui/test/chat/chrome/chrome_harness.dart`, `packages/bb_ui/test/chat/composer/composer_harness.dart`, `packages/bb_ui/test/chat/compositions/compositions_harness.dart`, `packages/bb_ui/test/chat/outline/outline_harness.dart`, `packages/bb_ui/test/chat/transcript/harness.dart`, and `packages/bb_ui/test/chat/status_mark_test.dart`.
+  - `packages/bb_ui/test/chat/transcript/transcript_test.dart` checks text colours against `BbTheme.light().dangerInk` and `constructiveInk` (`:259`, `:437`).

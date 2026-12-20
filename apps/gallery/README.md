@@ -73,6 +73,6 @@ pixels, four `search_*.png` specimens of the search page and four `palette_*.png
 specimens of the palette page at 1600 and 390, four `devices_*.png` and four
 `session_*.png` specimens at 1000 and 390, light and dark, with bundled fonts and device pixel ratio 1. The tall
 test windows capture the complete specimen sheet. These are new baselines;
-the old agent-scene references belong to agent-kit. Missing baselines fail the
+the old agent-scene references belong to the agent kit's gallery. Missing baselines fail the
 normal comparison job. Generate candidates on GitHub's pinned Linux runner
 and review them using [the verification guide](../../docs/verification.md).

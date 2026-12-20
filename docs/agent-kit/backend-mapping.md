@@ -2,7 +2,7 @@
 
 The kit's backend port is implemented by adapters. BubblePaw is the public
 [BubblePaw-Core v0.3.0](https://github.com/BubbleBuffer/BubblePaw-Core/tree/v0.3.0) (plus the v0.3.1 methods listed below, written against `origin/release`)
-runner over **stdio JSON-RPC 0.1**, through `agent_kit_bubblepaw`. There is no
+runner over **stdio JSON-RPC 0.1**, through `package:bb_ui/bubblepaw.dart`. There is no
 `client` Cargo feature or pre-existing layer that emits kit-shaped JSON.
 Scratch is the separate `NotesAgent` bridge; its column below preserves the
 existing bridge mapping and has not been requalified against a new release.
@@ -18,7 +18,7 @@ necessarily a stdio RPC. The stdio mapping below is deliberately transport-speci
 Missing capabilities are off: commands requiring them fail with `KitUnsupported`.
 Pane send, cancel and approval controls default to the corresponding
 capabilities. See the
-[adapter README](../../packages/agent_kit_bubblepaw/README.md) for lifecycle, errors,
+[adapter page](bubblepaw.md) for lifecycle, errors,
 verification levels and the complete list of desired port changes.
 
 ## Capabilities and constraints
@@ -147,4 +147,4 @@ a threshold; the window appears only when the session usage reports one at or
 above it). Worked around: host sequences are not dense, so `messageCount`
 is an upper bound, and `pendingEpisodeIds` is not derivable. The core also groups all context operations
 behind one capability, seals error subtypes, returns void from rewind and treats
-all tool boundaries as durable. These limits are recorded in the adapter README.
+all tool boundaries as durable. These limits are recorded in the [adapter page](bubblepaw.md).

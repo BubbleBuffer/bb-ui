@@ -1,0 +1,40 @@
+# Migrating to bb_ui 0.26
+
+The agent kit packages `agent_kit`, `agent_kit_core` and `agent_kit_bubblepaw`
+are folded into `bb_ui`. Their code now lives in the `chat`, `chat_model` and
+`bubblepaw` libraries of `bb_ui`, under `lib/chat`, `lib/chat_model` and
+`lib/bubblepaw`.
+
+Replace the imports:
+
+| Old import | New import |
+| --- | --- |
+| `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` (or `package:bb_ui/bb_ui.dart`) |
+| `package:agent_kit_core/agent_kit_core.dart` | `package:bb_ui/chat_model.dart` |
+| `package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart` | `package:bb_ui/bubblepaw.dart` |
+
+The scripted fake backend moves from `package:agent_kit_core/fake.dart` to
+`package:bb_ui/chat_fake.dart`, and the test font loader moves from
+`package:agent_kit/testing.dart` to `package:bb_ui/chat_testing.dart`.
+
+In `pubspec.yaml`, remove the three old dependencies and keep `bb_ui`:
+
+```diff
+ dependencies:
+-  agent_kit:
+-    git: ...
+-  agent_kit_core:
+-    git: ...
+-  agent_kit_bubblepaw:
+-    git: ...
+   bb_ui:
+     git:
+       url: https://github.com/BubbleBuffer/bb-ui.git
+       ref: <tag or commit>
+       path: packages/bb_ui
+```
+
+No public names changed. `package:bb_ui/bb_ui.dart` also exports
+`chat.dart`, so it brings the chat widgets and their models too.
+`package:bb_ui/bubblepaw.dart` stays a separate import because it uses
+`dart:io`.

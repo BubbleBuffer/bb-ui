@@ -1,11 +1,11 @@
-# agent_kit_bubblepaw
+# BubblePaw adapter
 
 A pure Dart `AgentBackend` for an application-owned BubblePaw child process.
 Licensed under the repository's AGPL-3.0 license. No HTTP server, token, provider
 SDK or Flutter dependency is introduced.
 
 ```dart
-import 'package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart';
+import 'package:bb_ui/bubblepaw.dart';
 
 final backend = await BubblePawBackend.start(
   binaryPath: binaryPath,
@@ -70,7 +70,7 @@ with `approvals`, steer with `steer`, questions with
 child answers with `question.answer_child`. Capabilities for queue
 editing/send-now, child cancel, jobs, archive, edit undo, fork, models,
 profiles, reasoning text and worktrees are absent. Widgets hide those
-controls. Direct calls to absent optional commands return the core's specific
+controls. Direct calls to absent optional commands return the chat model's specific
 `KitUnsupported(capability)`; no advertised capability relies on an unsupported
 RPC. Host slash commands are rejected before sending text because their results
 cannot be represented as `SendResult`.
@@ -83,7 +83,7 @@ or multi-question support. `BackendConstraints` exposes reference rejection,
 the supported question kinds, and whether `follow_up` was negotiated.
 
 `rewindToNewChat(chatId, messageId)` returns the new chat summary, and
-`createdChats` also emits it. The core's `rewind` delegates to this operation;
+`createdChats` also emits it. `chat_model`'s `rewind` delegates to this operation;
 applications needing navigation must use that result or stream. It never
 overwrites the source chat. BubblePaw's file restoration can report conflicts
 and is limited to checkpointed file-tool effects; it is not a universal undo.
@@ -224,9 +224,9 @@ All builds and tests run on GitHub-hosted CI.
    It is never run in CI and has no live acceptance result until a user runs it.
 
 ```sh
-cd packages/agent_kit_bubblepaw
-dart test
-BP_TEST_BIN=/path/to/bubblepaw dart test test/local_transport_test.dart
+cd packages/bb_ui
+dart test test/bubblepaw
+BP_TEST_BIN=/path/to/bubblepaw dart test test/bubblepaw/local_transport_test.dart
 ```
 
 ## Opt-in live model acceptance
@@ -239,7 +239,7 @@ resources outside its workspace. No live credentials belong in this repository
 or in command arguments.
 
 ```sh
-cd packages/agent_kit_bubblepaw
+cd packages/bb_ui
 dart run tool/live_check.dart \
   --binary /path/to/bubblepaw \
   --config /path/to/private-provider.toml \
@@ -268,14 +268,14 @@ Canonical history checks print separate rows once that stage is reached.
 The attempt-3 fixture preserves recorded durable ordering. Its content-bearing
 payloads were removed at capture time; the regression uses explicit synthetic
 replacements and cannot identify that historical run's exact failed check. See
-`test/fixtures/transport/attempt-3-README.md` for the evidence limits.
+`test/bubblepaw/fixtures/transport/attempt-3-README.md` for the evidence limits.
 
 The attempt-5 regression preserves all 47 captured event notifications, including
 transient text and all 15 durable sequences. It reproduces a confirming paragraph
 overtaken by approval replay during a usage refresh, then checks zero gaps through
 tools, approvals, steering, usage and completion. Content and snapshots are
 synthetic because the capture removed them. See
-`test/fixtures/transport/attempt-5-README.md` for the recorded boundaries and limits.
+`test/bubblepaw/fixtures/transport/attempt-5-README.md` for the recorded boundaries and limits.
 
 Workspace and data directories default to temporary directories that the script
 removes. Optional `--workspace` and `--data-dir` retain caller-supplied directories;

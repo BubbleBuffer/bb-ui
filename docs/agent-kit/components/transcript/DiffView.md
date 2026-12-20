@@ -3,7 +3,7 @@
 A file diff: one row per line, added lines on the constructive tint, removed lines on the danger tint with the text struck through, context on the surface-2 well. It is the body that a file edit row opens into.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -53,7 +53,7 @@ Does not read the size class. The diff lays out at the width its parent gives it
 
 - Gallery scene: Components. Specimen "Diff view" in `TranscriptSpecimens` (`apps/agent_gallery/lib/components/transcript.dart`, lines 108 to 109), built from `_modified().diff`.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `diff_view` from `DiffView` index 1, light and dark.
-- Other tests, in `packages/agent_kit/test/transcript/transcript_test.dart`:
+- Other tests, in `packages/bb_ui/test/chat/transcript/transcript_test.dart`:
   - "counts, callbacks and the diff" (line 349);
   - "the diff numbers lines and strikes removals" (line 420).
-- Transcript goldens in `packages/agent_kit/test/goldens/transcript_turn_*.png` and `transcript_states_*.png`.
+- Transcript goldens in `packages/bb_ui/test/chat/goldens/transcript_turn_*.png` and `transcript_states_*.png`.

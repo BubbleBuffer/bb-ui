@@ -3,7 +3,7 @@
 The Context pane of one chat, which loads the chat's context structure from the backend and shows it with `ContextPane` as the Context tab of the workspace that `AgentWorkbench` opens.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -43,10 +43,10 @@ None in the code. This file has no `Semantics`, labels or key handling. The `Con
 
 ## Gallery and tests
 
-- Gallery scene: F (Context) at 1600 px and 390 px. `buildScene` in `apps/agent_gallery/lib/src/scenes.dart:127-151` builds the workbench with `controller.contextWorkspaceController` as its workspace (`:136-139`). `AgentWorkbench._paneBuilder` (`packages/agent_kit/lib/src/compositions/agent_workbench.dart:305`) builds this pane for the Context tab.
+- Gallery scene: F (Context) at 1600 px and 390 px. `buildScene` in `apps/agent_gallery/lib/src/scenes.dart:127-151` builds the workbench with `controller.contextWorkspaceController` as its workspace (`:136-139`). `AgentWorkbench._paneBuilder` (`packages/bb_ui/lib/chat/compositions/agent_workbench.dart:305`) builds this pane for the Context tab.
 - Golden: the shot is a copy of `apps/agent_gallery/test/goldens/f_context_390_light.png` (and `_dark.png`). `apps/agent_gallery/test/scenes_golden_test.dart` writes it (scene context at 390 × 844), not `component_shots_test.dart`. The copies are byte-identical to the scene goldens.
 - Other tests:
-  - No test mounts `AgentContextPane` directly. Grep for `AgentContextPane` under `packages/agent_kit/test/` finds nothing.
-  - `packages/agent_kit/test/context/context_marker_test.dart` (group `AgentWorkbench`): the compaction marker's View and the header meter open the Context pane through the workbench.
-  - `packages/agent_kit/test/context/context_pane_test.dart` tests `ContextPane`, the widget this pane builds.
+  - No test mounts `AgentContextPane` directly. Grep for `AgentContextPane` under `packages/bb_ui/test/chat/` finds nothing.
+  - `packages/bb_ui/test/chat/context/context_marker_test.dart` (group `AgentWorkbench`): the compaction marker's View and the header meter open the Context pane through the workbench.
+  - `packages/bb_ui/test/chat/context/context_pane_test.dart` tests `ContextPane`, the widget this pane builds.
 - No package golden covers this pane.

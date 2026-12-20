@@ -3,7 +3,7 @@
 The one widget that draws a status: a small mark and a label, in a dot form for list rows and meta lines, or a pill form for headers. Every status surface puts one next to its text. Also documented here: `StatusMarkVariant`, `statusLabel` and `statusOfWork`.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -62,13 +62,13 @@ Does not read the size class. Both forms ellipsise on one line (`maxLines: 1`). 
 - Gallery scene: Components (`GalleryScene.components`). Specimen: `_StatusSpecimens` in `apps/agent_gallery/lib/src/components_scene.dart`. It builds `StatusMark(s)`, `StatusMark(s, detail: '3 agents')` and `StatusMark.pill(s)` for each `ChatStatus.values` entry.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `status_mark` (indices 0 to 17, `_light.png` and `_dark.png`). The whole sheet is in `apps/agent_gallery/test/goldens/components_1000_<theme>.png`.
 - Other tests:
-  - `packages/agent_kit/test/status_mark_test.dart`: "every status shows its label in both variants"; "a custom label and a detail replace the default" (the label replaces the default, the detail follows it); "work states map to statuses"; "the running mark breathes, and stops when motion is reduced".
-  - `packages/agent_kit/test/status_mark_golden_test.dart` (tag `golden`): "status marks, light" and "status marks, dark", writing `packages/agent_kit/test/goldens/status_mark_light.png` and `status_mark_dark.png`.
-  - `packages/agent_kit/test/transcript/transcript_test.dart` uses `StatusMark` (expects two in one view).
+  - `packages/bb_ui/test/chat/status_mark_test.dart`: "every status shows its label in both variants"; "a custom label and a detail replace the default" (the label replaces the default, the detail follows it); "work states map to statuses"; "the running mark breathes, and stops when motion is reduced".
+  - `packages/bb_ui/test/chat/status_mark_golden_test.dart` (tag `golden`): "status marks, light" and "status marks, dark", writing `packages/bb_ui/test/chat/goldens/status_mark_light.png` and `status_mark_dark.png`.
+  - `packages/bb_ui/test/chat/transcript/transcript_test.dart` uses `StatusMark` (expects two in one view).
 
 ## Related types
 
 - `StatusMarkVariant` (`dot`, `pill`).
 - `statusLabel(ChatStatus)`: the default labels: "Waiting for you", "Running", "Failed", "Done", "Idle", "Interrupted".
 - `statusOfWork(WorkState)`: see above.
-- `ChatStatus` and `WorkState` come from `agent_kit_core`.
+- `ChatStatus` and `WorkState` come from `chat_model`.

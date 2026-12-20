@@ -3,7 +3,7 @@
 A list of the models used in a chat, with each model's share of the tokens and a total. It also covers ModelUsage, one model and its token count.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -52,6 +52,6 @@ Does not read the size class. Models under 1% of the total fold into `Other`, sh
 
 - Gallery scene: the Components scene (`apps/agent_gallery/lib/src/components_scene.dart`). Specimens: `ChromeSpecimens` in `apps/agent_gallery/lib/components/chrome.dart` (UsageByModel at 252 px, with models flash 960000, sol 280000 and nano 4000).
 - Golden shot: `apps/agent_gallery/test/component_shots_test.dart` writes `usage_by_model` (UsageByModel 0) to `apps/agent_gallery/test/goldens/shots/`. `scenes_golden_test.dart` covers the sheet as `components_1000_light.png` and `components_1000_dark.png`.
-- `packages/agent_kit/test/chrome/chrome_test.dart`: "shares by model with the small ones folded" and "says so when there is no usage".
-- `packages/agent_kit/test/chrome/chrome_golden_test.dart`: the crew and header goldens include the strip; the usage view has no golden of its own.
-- `packages/agent_kit/test/compositions/agent_workbench_test.dart` mentions the view.
+- `packages/bb_ui/test/chat/chrome/chrome_test.dart`: "shares by model with the small ones folded" and "says so when there is no usage".
+- `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart`: the crew and header goldens include the strip; the usage view has no golden of its own.
+- `packages/bb_ui/test/chat/compositions/agent_workbench_test.dart` mentions the view.

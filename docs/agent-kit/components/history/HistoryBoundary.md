@@ -3,7 +3,7 @@
 The hairline where full messages begin, below the compacted history: an arrow, "Full messages from here" and the number of the first message shown in full.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -39,6 +39,6 @@ The widget reads `sizeClassOf(context).isCompact`. Compact widths leave out "mes
 
 - Gallery scene: History (`GalleryScene.history`, `HistoryScene`). It is the `boundary` entry of the scene's timeline, with `messageNumber: 132`, and it is the scene's initial anchor.
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `history_boundary` (index 0), `_light.png` and `_dark.png`. The whole scene is in `h_history_1600_<theme>.png` and `h_history_390_<theme>.png`.
-- Other tests, `packages/agent_kit/test/history/history_test.dart`:
+- Other tests, `packages/bb_ui/test/chat/history/history_test.dart`:
   - "names the first full message"
   - "leaves the number out when compact"

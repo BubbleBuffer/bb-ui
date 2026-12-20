@@ -9,4 +9,4 @@
     --axes wght=700,opsz=96 --text agent-kit --out docs/agent-kit/design/readme --name agent-kit
   ```
 
-- `docs/agent-kit/design/readme/shots/` holds copies of committed goldens (`apps/agent_gallery/test/goldens/a_workbench_1440_*`, `c_phone_390_*`; `packages/agent_kit/test/goldens/composer_1000_*` cropped to 690 px high, `context_now_680_*`). Refresh them from the goldens after a UI change.
+- `docs/agent-kit/design/readme/shots/` holds copies of committed goldens (`apps/agent_gallery/test/goldens/a_workbench_1440_*`, `c_phone_390_*`; `packages/bb_ui/test/chat/goldens/composer_1000_*` cropped to 690 px high, `context_now_680_*`). Refresh them from the goldens after a UI change.

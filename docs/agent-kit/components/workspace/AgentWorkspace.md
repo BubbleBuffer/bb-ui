@@ -3,7 +3,7 @@
 The tiling pane area beside the chat: a split tree of panes with dividers, tabs, maximise and close on each pane, collapse to edge tabs, drag to dock, and a single tabbed column or a full-screen sheet at the narrower size classes. The kit owns the layout and the chrome. The host supplies what each pane shows through `paneBuilder`. Also documented here: `WorkspaceController`, the layout model it holds, and the geometry that places it.
 
 ```dart
-import 'package:agent_kit/agent_kit.dart';
+import 'package:bb_ui/chat.dart';
 ```
 
 ## Demo
@@ -107,14 +107,14 @@ Expanded: tree. Medium: tabbed column. Compact: sheet. The class follows the nea
 
 - Gallery: Components (`GalleryScene.components`). `WorkspaceSpecimens` in `apps/agent_gallery/lib/components/workspace.dart` builds six stages: `_live` (1000 by 460), `_collapsed` (1000 by 360, the browser collapsed), `_maximised` (1000 by 300, the file pane maximised), `_medium` (700 by 340), `_compact` (390 by 480, sheet) and `_empty` (700 by 160). The pane contents come from `galleryPaneBuilder` (fake browser, terminal, file and activity panes).
 - Golden: `apps/agent_gallery/test/component_shots_test.dart` writes `agent_workspace_expanded`, `_collapsed`, `_maximised`, `_medium`, `_compact` (1 px padding) and `_empty`, each `_light.png` and `_dark.png`, into `docs/agent-kit/components/workspace/shots/`.
-- `packages/agent_kit/test/workspace/agent_workspace_test.dart`:
+- `packages/bb_ui/test/chat/workspace/agent_workspace_test.dart`:
   - Divider: "stops at the minimum, previews, then collapses past it"; "the other side collapses the same way"; "a drag inside the limits resizes without collapsing"; "double-clicking evens the split"; "arrow keys nudge a focused divider".
   - Edge tab: "restores the pane at its previous size"; "a collapsed pane keeps its state"; "a column collapses to a horizontal tab"; "an edge tab of an auto-folded pane unfolds it"; "a pane folds by itself when there is no room".
   - Dock by drag: one test per zone ("into the … zone of a pane") and per outer edge; "a short move is a click, not a drag"; "Escape cancels the drag"; "dropping a lone pane on itself shows no target".
   - Size class: "expanded is the tree, medium one tabbed column, compact a sheet"; "the class follows the container, not the window".
   - Pane chrome: "the + menu lists the host kinds and adds a pane"; "only the last pane that can split shows +"; "+ moves to the pane that still has room"; "a tap outside closes the menu"; "maximise fills the area and restores"; "close removes the pane"; "tabs of a group switch the pane that shows"; "an empty workspace offers the + menu".
-- `packages/agent_kit/test/workspace/workspace_model_test.dart`: groups "add and split", "close", "dock", "resize, even, collapse, maximise", "unfold", "JSON", "controller" and "geometry".
-- `packages/agent_kit/test/workspace/workspace_golden_test.dart` (tag `golden`): "tree", "collapsed browser", "dock drag", "divider snap", "add menu", "medium" and "compact", each in light and dark. They write `packages/agent_kit/test/goldens/workspace_{tree_1000, collapsed_1000, dock_1000, snap_1000, menu_1000, medium_700, compact_390}_{light,dark}.png`.
+- `packages/bb_ui/test/chat/workspace/workspace_model_test.dart`: groups "add and split", "close", "dock", "resize, even, collapse, maximise", "unfold", "JSON", "controller" and "geometry".
+- `packages/bb_ui/test/chat/workspace/workspace_golden_test.dart` (tag `golden`): "tree", "collapsed browser", "dock drag", "divider snap", "add menu", "medium" and "compact", each in light and dark. They write `packages/bb_ui/test/chat/goldens/workspace_{tree_1000, collapsed_1000, dock_1000, snap_1000, menu_1000, medium_700, compact_390}_{light,dark}.png`.
 
 ## Related types
 
