@@ -125,6 +125,80 @@ Also: TouchArea
   <img src="../apps/gallery/test/goldens/components/Pressable/busy_light.png" alt="Pressable, Busy">
 </picture>
 
+### Button
+
+The one button widget: primary, secondary and quiet kinds, plus icon-only, with busy and danger states.
+
+#### Primary
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/primary_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/primary_light.png" alt="Button, Primary">
+</picture>
+
+#### Secondary
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/secondary_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/secondary_light.png" alt="Button, Secondary">
+</picture>
+
+#### Quiet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/quiet_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/quiet_light.png" alt="Button, Quiet">
+</picture>
+
+#### Danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/danger_light.png" alt="Button, Danger">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/with-icon_light.png" alt="Button, With icon">
+</picture>
+
+#### With key hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/with-key-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/with-key-hint_light.png" alt="Button, With key hint">
+</picture>
+
+#### Icon only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only_light.png" alt="Button, Icon only">
+</picture>
+
+#### Icon only, selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only-selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only-selected_light.png" alt="Button, Icon only, selected">
+</picture>
+
+#### No Action answers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/no-action-answers_light.png" alt="Button, No Action answers">
+</picture>
+
+#### Busy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/busy_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/busy_light.png" alt="Button, Busy">
+</picture>
+
 ## Menus and popovers
 
 ### MenuItem

@@ -37,6 +37,25 @@
       ]
     },
     {
+      "name": "Button",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "The one button widget: primary, secondary and quiet kinds, plus icon-only, with busy and danger states.",
+      "also": [],
+      "examples": [
+        "Primary",
+        "Secondary",
+        "Quiet",
+        "Danger",
+        "With icon",
+        "With key hint",
+        "Icon only",
+        "Icon only, selected",
+        "No Action answers",
+        "Busy"
+      ]
+    },
+    {
       "name": "MenuItem",
       "group": "menus",
       "groupTitle": "Menus and popovers",

@@ -166,17 +166,14 @@ class Button extends StatelessWidget {
     // its builder, so the enabled look is resolved here for the parts that
     // change with it. Pressable still resolves the action a tap runs.
     final needsLook =
-        kind == ButtonKind.primary ||
-        (kind == ButtonKind.secondary && danger);
+        kind == ButtonKind.primary || (kind == ButtonKind.secondary && danger);
     final live = busy || (needsLook && intentHandler(context, intent) != null);
     return Pressable(
       intent: intent,
       control: markAs ?? Button,
       controlKey: controlKey ?? key,
       label: label,
-      semanticLabel: iconOnly
-          ? semanticLabel ?? tooltip ?? icon!.name
-          : null,
+      semanticLabel: iconOnly ? semanticLabel ?? tooltip ?? icon!.name : null,
       tooltip: iconOnly ? tooltip ?? semanticLabel : tooltip,
       command: command,
       icon: icon,

@@ -22,7 +22,10 @@ void main() {
       'disabled without one', (t) async {
     final buttons = <(String, Widget Function(Intent))>[
       for (final kind in ButtonKind.values)
-        (kind.name, (intent) => Button(label: 'Go', intent: intent, kind: kind)),
+        (
+          kind.name,
+          (intent) => Button(label: 'Go', intent: intent, kind: kind),
+        ),
       (
         'Button.icon',
         (intent) => Button.icon(Ico.plus, intent: intent, semanticLabel: 'Go'),
