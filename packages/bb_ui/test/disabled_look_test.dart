@@ -60,7 +60,6 @@ void main() {
         intent: Ping(),
       ),
     ),
-    'SheetItem': (SheetItem, const SheetItem(label: 'Move', intent: Ping())),
     'FooterAction': (
       FooterAction,
       const FooterAction(label: 'Open', intent: Ping()),
@@ -149,6 +148,16 @@ void main() {
       ),
       (t) => t.widget<Icon20>(find.byType(Icon20)).color,
       AppColors.light.inlineCodeText,
+    ),
+    'SheetItem': (
+      const SheetItem(label: 'Move', intent: Ping()),
+      (t) => t.widget<Text>(find.text('Move')).style!.color!,
+      AppColors.light.textPrimary,
+    ),
+    'SheetItem icon': (
+      const SheetItem(label: 'Move', icon: Ico.plus, intent: Ping()),
+      (t) => t.widget<Icon20>(find.byType(Icon20)).color,
+      AppColors.light.iconPrimary,
     ),
   };
 

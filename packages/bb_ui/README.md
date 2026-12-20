@@ -140,6 +140,28 @@ Button(
 )
 ```
 
+## ListRow
+
+`ListRow` is one list or menu row, built on `Pressable`. A normal row is the
+menu look; `tall: true` is the 48 px sheet look with gutter padding and a check
+mark when `selected`. `label` and `intent` are required; the slots are `icon`
+(an `Ico`) or `leading` (any widget), a `detail` second line, `trailing` and
+`shortcut` (a trailing `Keycap`, before `trailing`). `danger` colours it for a
+destructive step; `busy` shows a `Spinner` in the leading slot, disables the
+row and keeps the enabled colours. `MenuItem` and `SheetItem` forward to
+`ListRow`; kept until apps have moved.
+
+```dart
+ListRow(
+  label: 'Rename',
+  intent: const RenameIntent(),
+  icon: Ico.pencil,
+  detail: 'Edits the title and the notes',
+  shortcut: 'Ctrl+C',
+  selected: true,
+)
+```
+
 ## Layout and adapting
 
 - `Gap(Space.sm)` is space along its parent's axis; for equal gaps prefer a

@@ -82,6 +82,26 @@
         "Static",
         "Static, danger"
       ]
+    },
+    {
+      "name": "ListRow",
+      "group": "lists",
+      "groupTitle": "Lists and rows",
+      "summary": "One list or menu row built on Pressable, with icon, detail, shortcut, danger, busy and tall sheet forms.",
+      "also": [],
+      "examples": [
+        "Default",
+        "With icon",
+        "With detail",
+        "Selected",
+        "With shortcut",
+        "Danger",
+        "No Action answers",
+        "Busy",
+        "Tall",
+        "Tall, selected",
+        "Tall, no Action answers"
+      ]
     }
   ]
 }

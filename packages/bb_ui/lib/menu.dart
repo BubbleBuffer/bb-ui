@@ -7,11 +7,10 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
-import 'hover.dart';
 import 'icons.dart';
 import 'lines.dart';
 import 'tokens.dart';
-import 'layout.dart';
+import 'list_row.dart';
 
 /// Elevated menu surface: `bgElevated`, `shadowMenu`, radius.
 class MenuSurface extends StatelessWidget {
@@ -67,6 +66,7 @@ class MenuHeader extends StatelessWidget {
 
 /// One menu row: icon (an [Ico] or any [leading] widget), label, optional
 /// trailing widget. [danger] draws it in the destructive colour.
+/// Forwards to [ListRow]; kept until apps have moved.
 class MenuItem extends StatelessWidget {
   const MenuItem({
     super.key,
@@ -118,99 +118,32 @@ class MenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    final ty = context.type;
-    final m = context.metrics;
-    var tap = enabled ? intentHandler(context, intent) : null;
-    final run = tap;
-    if (run != null &&
-        closesMenu &&
+    VoidCallback Function(VoidCallback handler)? wrap;
+    if (closesMenu &&
         intent is! PickIntent<Object?> &&
         ModalRoute.of(context) is PopoverRoute) {
       final navigator = Navigator.of(context);
-      tap = () {
+      wrap = (handler) => () {
         navigator.pop();
-        run();
+        handler();
       };
     }
-    final on = tap != null;
-    // A row nothing answers, or the app disabled, is drawn disabled.
-    final color = !on
-        ? c.textDisabled
-        : danger
-        ? c.inlineCodeText
-        : null;
-    final lead =
-        leading ??
-        (icon == null
-            ? null
-            : Icon20(icon!, size: m.icon, color: color ?? c.iconPrimary));
-    Widget row = Hover(
-      onTap: tap,
-      selected: selected,
-      radius: Radii.md,
-      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: m.row.height),
-        child: Row(
-          children: [
-            if (lead != null) ...[lead, Gap(m.iconGap)],
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: detail == null ? 0 : Space.xs,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: firstLine
-                          ? ts(
-                              ty.item,
-                              on ? c.textTertiary : c.textDisabled,
-                              weight: Weight.regular,
-                            ).copyWith(fontStyle: FontStyle.italic)
-                          : ts(
-                              ty.item,
-                              color ?? c.textPrimary,
-                              weight: Weight.regular,
-                            ),
-                    ),
-                    if (detail != null)
-                      Text(
-                        detail!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: ts(
-                          ty.uiSmall,
-                          on ? c.textTertiary : c.textDisabled,
-                          weight: Weight.regular,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            ?trailing,
-          ],
-        ),
-      ),
-    );
-    if (onHover != null) {
-      row = MouseRegion(onEnter: (_) => onHover!(), child: row);
-    }
-    return ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: on,
+    return ListRow(
       label: label,
+      intent: intent,
       icon: icon,
-      child: Semantics(button: true, enabled: on, child: row),
+      leading: leading,
+      detail: detail,
+      trailing: trailing,
+      selected: selected,
+      danger: danger,
+      touchTarget: false,
+      markAs: MenuItem,
+      controlKey: key,
+      enabled: enabled,
+      firstLine: firstLine,
+      onHover: onHover,
+      wrapHandler: wrap,
     );
   }
 }
