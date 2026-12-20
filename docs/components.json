@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "name": "PrimaryButton",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "The primary action on a view, filled in the accent colour.",
+      "also": [],
+      "examples": [
+        "Default",
+        "With key hint",
+        "With icon",
+        "Disabled",
+        "size xs",
+        "size sm",
+        "size md",
+        "size dense",
+        "size lg",
+        "size xl",
+        "size standard",
+        "size xxl",
+        "Expand"
+      ]
+    },
+    {
+      "name": "MenuItem",
+      "group": "menus",
+      "groupTitle": "Menus and popovers",
+      "summary": "One command row inside a menu, with optional icon, shortcut and detail.",
+      "also": [],
+      "examples": [
+        "Rows",
+        "Pick rows",
+        "closesMenu"
+      ]
+    },
+    {
+      "name": "ConfirmBox",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A small dialog asking the user to confirm or cancel an action.",
+      "also": [
+        "showConfirm"
+      ],
+      "examples": [
+        "Confirm",
+        "Danger",
+        "Side by side",
+        "Static",
+        "Static, danger"
+      ]
+    }
+  ]
+}
