@@ -86,6 +86,7 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
           SecondaryButton(label: 'Cancel', size: size, intent: pressed),
         ),
     ]),
+    summary: 'A bordered button for a second action beside the main one.',
   ),
   CatalogEntry(
     'OutlineButton',
@@ -108,6 +109,7 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         OutlineButton(label: 'Manage', intent: _unavailable),
       ),
     ]),
+    summary: 'A secondary button with a thin outline and no fill.',
   ),
   CatalogEntry(
     'TextBtn',
@@ -133,6 +135,9 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
           TextBtn('Share', size: size, intent: pressed),
         ),
     ]),
+    summary:
+        'A button shown as plain text, with a hover background, for quiet '
+        'actions.',
   ),
   CatalogEntry(
     'IconBtn',
@@ -180,6 +185,7 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
           ),
         ),
     ]),
+    summary: 'A square button that shows only an icon, for compact actions.',
   ),
   CatalogEntry(
     'CopyButton',
@@ -187,6 +193,9 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
       const Example('Default', CopyButton('bb_ui')),
       const Example('size lg', CopyButton('bb_ui', size: ControlSize.lg)),
     ]),
+    summary:
+        'A small icon button that copies text and shows a tick for a '
+        'moment.',
   ),
   CatalogEntry(
     'FooterAction',
@@ -201,6 +210,9 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         FooterAction(label: 'Open', intent: _unavailable),
       ),
     ]),
+    summary:
+        'A quiet text action for the bottom of a card, filled when it is '
+        'the main one.',
   ),
   CatalogEntry(
     'Pressable',

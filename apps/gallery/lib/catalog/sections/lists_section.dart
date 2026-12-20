@@ -5,121 +5,133 @@ import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 
 final listsSection = CatalogSection('lists', 'Lists and rows', [
-  CatalogEntry('MarkedRow', (context, _) {
-    final c = context.colors;
-    return Examples([
-      Example(
-        'Default',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedRow(label: 'Write the draft', colour: c.accent),
-          ),
-        ),
-      ),
-      Example(
-        'Disabled',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedRow(
-              label: 'Write the draft',
-              colour: c.accent,
-              intent: const UnavailableIntent(),
+  CatalogEntry(
+    'MarkedRow',
+    (context, _) {
+      final c = context.colors;
+      return Examples([
+        Example(
+          'Default',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedRow(label: 'Write the draft', colour: c.accent),
             ),
           ),
         ),
-      ),
-      Example(
-        'Dot, small',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedRow(
-              label: 'Reviewed',
-              colour: c.okBg,
-              dot: true,
-              small: true,
-            ),
-          ),
-        ),
-      ),
-      Example(
-        'Detail and trailing',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedRow(
-              label: 'Send the file',
-              colour: c.attnBg,
-              detail: Text(
-                'Due tomorrow',
-                style: ts(context.type.caption, c.textSecondary),
+        Example(
+          'Disabled',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedRow(
+                label: 'Write the draft',
+                colour: c.accent,
+                intent: const UnavailableIntent(),
               ),
-              trailing: const Keycap('D'),
             ),
           ),
         ),
-      ),
-      Example(
-        'Tappable',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedRow(
-              label: 'Open it',
-              colour: c.infoBg,
-              oneLine: true,
-              intent: pressed,
+        Example(
+          'Dot, small',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedRow(
+                label: 'Reviewed',
+                colour: c.okBg,
+                dot: true,
+                small: true,
+              ),
             ),
           ),
         ),
-      ),
-    ]);
-  }),
-  CatalogEntry('MarkedList', (context, _) {
-    final c = context.colors;
-    return Examples([
-      Example(
-        'Plain',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedList(
-              rows: [
-                MarkedRow(label: 'First', colour: c.accent),
-                MarkedRow(label: 'Second', colour: c.okBg),
-                MarkedRow(label: 'Third', colour: c.dangerBg),
-              ],
+        Example(
+          'Detail and trailing',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedRow(
+                label: 'Send the file',
+                colour: c.attnBg,
+                detail: Text(
+                  'Due tomorrow',
+                  style: ts(context.type.caption, c.textSecondary),
+                ),
+                trailing: const Keycap('D'),
+              ),
             ),
           ),
         ),
-      ),
-      Example(
-        'Divided',
-        Stage(
-          width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: MarkedList(
-              divided: true,
-              rows: [
-                MarkedRow(label: 'First', colour: c.accent),
-                MarkedRow(label: 'Second', colour: c.okBg),
-                MarkedRow(label: 'Third', colour: c.dangerBg),
-              ],
+        Example(
+          'Tappable',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedRow(
+                label: 'Open it',
+                colour: c.infoBg,
+                oneLine: true,
+                intent: pressed,
+              ),
             ),
           ),
         ),
-      ),
-    ]);
-  }),
+      ]);
+    },
+    summary:
+        'One list row with a colour bar or dot marking its section or '
+        'chapter.',
+  ),
+  CatalogEntry(
+    'MarkedList',
+    (context, _) {
+      final c = context.colors;
+      return Examples([
+        Example(
+          'Plain',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedList(
+                rows: [
+                  MarkedRow(label: 'First', colour: c.accent),
+                  MarkedRow(label: 'Second', colour: c.okBg),
+                  MarkedRow(label: 'Third', colour: c.dangerBg),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Example(
+          'Divided',
+          Stage(
+            width: Widths.dialog,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: MarkedList(
+                divided: true,
+                rows: [
+                  MarkedRow(label: 'First', colour: c.accent),
+                  MarkedRow(label: 'Second', colour: c.okBg),
+                  MarkedRow(label: 'Third', colour: c.dangerBg),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ]);
+    },
+    summary:
+        'A column of colour-marked rows, optionally with hairlines between '
+        'them.',
+  ),
   CatalogEntry(
     'TreeRow',
     (context, _) => Examples([
@@ -194,29 +206,38 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
         ),
       ),
     ]),
+    summary:
+        'One row in a hierarchical tree, with indentation, expand chevron '
+        'and actions.',
   ),
-  CatalogEntry('ReferenceChip', (context, _) {
-    final c = context.colors;
-    return Examples([
-      Example('Label', ReferenceChip(label: 'Reference', colour: c.accent)),
-      Example(
-        'Other colour',
-        ReferenceChip(label: 'Collection', colour: c.pawBg),
-      ),
-      Example(
-        'Tappable',
-        ReferenceChip(label: 'Open', colour: c.infoBg, intent: pressed),
-      ),
-      Example(
-        'Disabled',
-        ReferenceChip(
-          label: 'Open',
-          colour: c.infoBg,
-          intent: const UnavailableIntent(),
+  CatalogEntry(
+    'ReferenceChip',
+    (context, _) {
+      final c = context.colors;
+      return Examples([
+        Example('Label', ReferenceChip(label: 'Reference', colour: c.accent)),
+        Example(
+          'Other colour',
+          ReferenceChip(label: 'Collection', colour: c.pawBg),
         ),
-      ),
-    ]);
-  }),
+        Example(
+          'Tappable',
+          ReferenceChip(label: 'Open', colour: c.infoBg, intent: pressed),
+        ),
+        Example(
+          'Disabled',
+          ReferenceChip(
+            label: 'Open',
+            colour: c.infoBg,
+            intent: const UnavailableIntent(),
+          ),
+        ),
+      ]);
+    },
+    summary:
+        'A small label with a colour dot that links to a place inside '
+        'running text.',
+  ),
   CatalogEntry(
     'ListRow',
     (context, _) => Examples([

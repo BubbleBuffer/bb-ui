@@ -92,6 +92,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'One row for a device in a list: its name, status, identifier and '
+        'action.',
   ),
   CatalogEntry(
     'DetailPanel',
@@ -115,6 +118,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'A panel of facts about the selected item: its name, identifier, '
+        'rows and actions.',
   ),
   CatalogEntry(
     'KeyValueRow',
@@ -158,6 +164,8 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'A labelled value on one line, for facts in a panel or on its own.',
   ),
   CatalogEntry(
     'CodeField',
@@ -191,6 +199,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary: 'A text field for a code or identifier, grouped and in capitals.',
   ),
   CatalogEntry(
     'CodeDisplay',
@@ -208,6 +217,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'A code or number shown in large grouped characters to type or '
+        'compare.',
   ),
   CatalogEntry(
     'OneTimeCode',
@@ -222,6 +234,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'A one-time code with a label, copy button and a caption saying '
+        'how long it lasts.',
   ),
   CatalogEntry(
     'ComparisonNumber',
@@ -235,6 +250,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'The number both devices show for the person to compare, with a '
+        'label and caption.',
   ),
   CatalogEntry(
     'QrFrame',
@@ -255,6 +273,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'A light square with the quiet zone around a QR code and an '
+        'optional caption.',
   ),
   CatalogEntry(
     'DisplayPicker',
@@ -273,6 +294,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
       ),
     ]),
     also: const ['DisplayInfo'],
+    summary:
+        'A map and list for picking which screen to show, with the chosen '
+        'one marked.',
   ),
   CatalogEntry(
     'EdgeTab',
@@ -305,6 +329,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
+    summary:
+        'A small tab at the top edge of a full screen showing the '
+        'connection.',
   ),
   CatalogEntry(
     'EdgeStrip',
@@ -362,6 +389,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
       ),
     ]),
     also: const ['EdgeStripButton'],
+    summary:
+        'The open strip of session controls at the top edge, grouped and '
+        'scrollable.',
   ),
   CatalogEntry(
     'MetricsPanel',
@@ -387,6 +417,9 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
       ),
     ]),
     also: const ['Metric'],
+    summary:
+        'A corner panel of live measurements with a title, trend line and '
+        'value rows.',
   ),
   CatalogEntry(
     'Sparkline',
@@ -396,5 +429,6 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         SizedBox(width: Widths.popover, child: Sparkline(Sample.sparkline)),
       ),
     ]),
+    summary: 'A small trend line through values, scaled to fit its box.',
   ),
 ]);

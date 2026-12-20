@@ -90,6 +90,9 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
         ),
       ),
     ]),
+    summary:
+        'A bordered single-line text field, with optional label, error '
+        'and trailing button.',
   ),
   CatalogEntry(
     'PlainField',
@@ -184,6 +187,9 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
       ),
     ]),
     also: const ['FieldFrame'],
+    summary:
+        'A plain text field that can wrap over several lines and a frame '
+        'that draws its border.',
   ),
   CatalogEntry(
     'SearchField',
@@ -217,6 +223,9 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
         ),
       ),
     ]),
+    summary:
+        'The search box with a magnifier before the text and a clear '
+        'button when it has text.',
   ),
   CatalogEntry(
     'ObscuredField',
@@ -241,6 +250,7 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
         ),
       ),
     ]),
+    summary: 'A field that hides what is typed, for entering a passphrase.',
   ),
   CatalogEntry(
     'CopyableText',
@@ -248,5 +258,8 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
       const Example('Block', CopyableText('bb_ui 0.17.0')),
       const Example('Inline', CopyableText('bb_ui 0.17.0', inline: true)),
     ]),
+    summary:
+        'Monospace text with a copy button, shown in a box or inline '
+        'after the text.',
   ),
 ]);

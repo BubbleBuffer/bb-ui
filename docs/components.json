@@ -23,6 +23,114 @@
       ]
     },
     {
+      "name": "SecondaryButton",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A bordered button for a second action beside the main one.",
+      "also": [],
+      "examples": [
+        "Default",
+        "With icon",
+        "Danger",
+        "With key hint",
+        "Disabled",
+        "size xs",
+        "size sm",
+        "size md",
+        "size dense",
+        "size lg",
+        "size xl",
+        "size standard",
+        "size xxl"
+      ]
+    },
+    {
+      "name": "OutlineButton",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A secondary button with a thin outline and no fill.",
+      "also": [],
+      "examples": [
+        "Default",
+        "With icon",
+        "Danger",
+        "With key hint",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "TextBtn",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A button shown as plain text, with a hover background, for quiet actions.",
+      "also": [],
+      "examples": [
+        "Default",
+        "With icon",
+        "With key hint",
+        "Colour",
+        "Disabled",
+        "size xs",
+        "size sm",
+        "size md",
+        "size dense",
+        "size lg",
+        "size xl",
+        "size standard",
+        "size xxl"
+      ]
+    },
+    {
+      "name": "IconBtn",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A square button that shows only an icon, for compact actions.",
+      "also": [],
+      "examples": [
+        "Default",
+        "Selected",
+        "Disabled",
+        "Tooltip",
+        "size xs",
+        "size sm",
+        "size md",
+        "size dense",
+        "size lg",
+        "size xl",
+        "size standard",
+        "size xxl",
+        "glyph xs",
+        "glyph sm",
+        "glyph md",
+        "glyph lg",
+        "glyph xl",
+        "glyph xxl"
+      ]
+    },
+    {
+      "name": "CopyButton",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A small icon button that copies text and shows a tick for a moment.",
+      "also": [],
+      "examples": [
+        "Default",
+        "size lg"
+      ]
+    },
+    {
+      "name": "FooterAction",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A quiet text action for the bottom of a card, filled when it is the main one.",
+      "also": [],
+      "examples": [
+        "Default",
+        "Main",
+        "Disabled"
+      ]
+    },
+    {
       "name": "Pressable",
       "group": "buttons",
       "groupTitle": "Buttons",
@@ -56,6 +164,155 @@
       ]
     },
     {
+      "name": "SettingsField",
+      "group": "fields",
+      "groupTitle": "Fields",
+      "summary": "A bordered single-line text field, with optional label, error and trailing button.",
+      "also": [],
+      "examples": [
+        "Empty",
+        "Filled",
+        "Mono",
+        "With label",
+        "With label and error",
+        "With trailing button",
+        "Read only"
+      ]
+    },
+    {
+      "name": "PlainField",
+      "group": "fields",
+      "groupTitle": "Fields",
+      "summary": "A plain text field that can wrap over several lines and a frame that draws its border.",
+      "also": [
+        "FieldFrame"
+      ],
+      "examples": [
+        "Empty, in a FieldFrame",
+        "With leading icon",
+        "Wrapping over three lines",
+        "Two to four lines",
+        "Read only"
+      ]
+    },
+    {
+      "name": "SearchField",
+      "group": "fields",
+      "groupTitle": "Fields",
+      "summary": "The search box with a magnifier before the text and a clear button when it has text.",
+      "also": [],
+      "examples": [
+        "Empty",
+        "With text"
+      ]
+    },
+    {
+      "name": "ObscuredField",
+      "group": "fields",
+      "groupTitle": "Fields",
+      "summary": "A field that hides what is typed, for entering a passphrase.",
+      "also": [],
+      "examples": [
+        "Empty",
+        "Typed"
+      ]
+    },
+    {
+      "name": "CopyableText",
+      "group": "fields",
+      "groupTitle": "Fields",
+      "summary": "Monospace text with a copy button, shown in a box or inline after the text.",
+      "also": [],
+      "examples": [
+        "Block",
+        "Inline"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "group": "choices",
+      "groupTitle": "Choices and values",
+      "summary": "A switch that turns one setting on or off, with an optional label.",
+      "also": [],
+      "examples": [
+        "Off and on",
+        "On",
+        "Disabled, off",
+        "Disabled, on",
+        "With label",
+        "Pending"
+      ]
+    },
+    {
+      "name": "StacksCheckbox",
+      "group": "choices",
+      "groupTitle": "Choices and values",
+      "summary": "A square checkbox that shows whether a task is checked, with read-only and disabled forms.",
+      "also": [],
+      "examples": [
+        "Unchecked",
+        "Checked",
+        "Disabled",
+        "Disabled, checked",
+        "Read-only",
+        "Size"
+      ]
+    },
+    {
+      "name": "Segmented",
+      "group": "choices",
+      "groupTitle": "Choices and values",
+      "summary": "A row of mutually exclusive options where one segment is selected.",
+      "also": [
+        "SegmentOption"
+      ],
+      "examples": [
+        "Text",
+        "Icons",
+        "Expand",
+        "Nothing selected",
+        "Selected segment answers again",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "SelectButton",
+      "group": "choices",
+      "groupTitle": "Choices and values",
+      "summary": "A value with a chevron that opens a menu of choices to pick from.",
+      "also": [],
+      "examples": [
+        "Menu or sheet",
+        "Placeholder",
+        "Header and details",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "SwatchGrid",
+      "group": "choices",
+      "groupTitle": "Choices and values",
+      "summary": "A wrapped grid of colour swatches with an optional \"none\" choice.",
+      "also": [],
+      "examples": [
+        "Selected",
+        "With none"
+      ]
+    },
+    {
+      "name": "SwatchButton",
+      "group": "choices",
+      "groupTitle": "Choices and values",
+      "summary": "A square colour swatch button that shows a colour or a \"none\" mark.",
+      "also": [],
+      "examples": [
+        "Default",
+        "Selected",
+        "Disabled",
+        "Display only"
+      ]
+    },
+    {
       "name": "MenuItem",
       "group": "menus",
       "groupTitle": "Menus and popovers",
@@ -65,6 +322,46 @@
         "Rows",
         "Pick rows",
         "closesMenu"
+      ]
+    },
+    {
+      "name": "MenuList",
+      "group": "menus",
+      "groupTitle": "Menus and popovers",
+      "summary": "A menu surface holding command rows and separators, with an optional header.",
+      "also": [
+        "MenuSurface",
+        "MenuHeader",
+        "MenuSeparator"
+      ],
+      "examples": [
+        "With header",
+        "On a bare surface"
+      ]
+    },
+    {
+      "name": "AppTooltip",
+      "group": "menus",
+      "groupTitle": "Menus and popovers",
+      "summary": "A small elevated label that names an icon-only button, with its shortcut.",
+      "also": [],
+      "examples": [
+        "Label (hover)",
+        "With shortcut (hover)"
+      ]
+    },
+    {
+      "name": "Keycap",
+      "group": "menus",
+      "groupTitle": "Menus and popovers",
+      "summary": "A small key label showing one shortcut key or a key chord.",
+      "also": [
+        "KeyChord"
+      ],
+      "examples": [
+        "Key",
+        "Raised",
+        "Chord"
       ]
     },
     {
@@ -81,6 +378,141 @@
         "Side by side",
         "Static",
         "Static, danger"
+      ]
+    },
+    {
+      "name": "DialogButton",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A wide button for the bottom of a dialog, filled or outlined.",
+      "also": [],
+      "examples": [
+        "Outlined",
+        "Filled",
+        "Filled, danger colour",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "InputBox",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A framed field that holds one line of text, such as a folder path in a dialog.",
+      "also": [],
+      "examples": [
+        "Path field"
+      ]
+    },
+    {
+      "name": "PanelRow",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A tappable row inside a panel list, with selected and unavailable looks.",
+      "also": [],
+      "examples": [
+        "Rows"
+      ]
+    },
+    {
+      "name": "ModalPanelRoute",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A centred panel shown over the dimmed page, closed with Escape or a tap outside.",
+      "also": [
+        "showModalPanel"
+      ],
+      "examples": [
+        "Panel"
+      ]
+    },
+    {
+      "name": "ScreenScaffold",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A full-screen page with a back button, a title and a body.",
+      "also": [
+        "pushScreen"
+      ],
+      "examples": [
+        "Full screen"
+      ]
+    },
+    {
+      "name": "SheetSurface",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "The rounded bottom sheet that rises from the lower edge and closes when dragged down.",
+      "also": [
+        "SheetHeader",
+        "SheetItem",
+        "showSheet"
+      ],
+      "examples": [
+        "Sheet",
+        "Static"
+      ]
+    },
+    {
+      "name": "PickerSheet",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A searchable picker of grouped rows, shown as a bottom sheet on a phone or a centred panel.",
+      "also": [
+        "PickerGroup",
+        "PickerSearch",
+        "showPickerSheet"
+      ],
+      "examples": [
+        "Picker"
+      ]
+    },
+    {
+      "name": "MarkedRow",
+      "group": "lists",
+      "groupTitle": "Lists and rows",
+      "summary": "One list row with a colour bar or dot marking its section or chapter.",
+      "also": [],
+      "examples": [
+        "Default",
+        "Disabled",
+        "Dot, small",
+        "Detail and trailing",
+        "Tappable"
+      ]
+    },
+    {
+      "name": "MarkedList",
+      "group": "lists",
+      "groupTitle": "Lists and rows",
+      "summary": "A column of colour-marked rows, optionally with hairlines between them.",
+      "also": [],
+      "examples": [
+        "Plain",
+        "Divided"
+      ]
+    },
+    {
+      "name": "TreeRow",
+      "group": "lists",
+      "groupTitle": "Lists and rows",
+      "summary": "One row in a hierarchical tree, with indentation, expand chevron and actions.",
+      "also": [],
+      "examples": [
+        "Tree",
+        "Trailing actions"
+      ]
+    },
+    {
+      "name": "ReferenceChip",
+      "group": "lists",
+      "groupTitle": "Lists and rows",
+      "summary": "A small label with a colour dot that links to a place inside running text.",
+      "also": [],
+      "examples": [
+        "Label",
+        "Other colour",
+        "Tappable",
+        "Disabled"
       ]
     },
     {
@@ -101,6 +533,741 @@
         "Tall",
         "Tall, selected",
         "Tall, no Action answers"
+      ]
+    },
+    {
+      "name": "SettingsRow",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "One setting with a label, optional description and its control on the right.",
+      "also": [],
+      "examples": [
+        "With a toggle",
+        "Label only",
+        "Stacked"
+      ]
+    },
+    {
+      "name": "SettingsHeading",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A section title with a hairline below and an optional action button.",
+      "also": [],
+      "examples": [
+        "Heading",
+        "Primary",
+        "With action"
+      ]
+    },
+    {
+      "name": "SectionHeader",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A screen section title with an optional subtitle and action.",
+      "also": [],
+      "examples": [
+        "Large",
+        "Small"
+      ]
+    },
+    {
+      "name": "SectionLabel",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A small label above a group of rows, with an optional icon.",
+      "also": [],
+      "examples": [
+        "Label",
+        "With icon"
+      ]
+    },
+    {
+      "name": "PropertySection",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A titled collapsible group of inspector rows for editing properties.",
+      "also": [
+        "PropertyRow"
+      ],
+      "examples": [
+        "With rows",
+        "Collapsed"
+      ]
+    },
+    {
+      "name": "FoldableStackCard",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A card that folds open to reveal its body and footer, optionally stacked.",
+      "also": [],
+      "examples": [
+        "Closed, stacked",
+        "With footer"
+      ]
+    },
+    {
+      "name": "NoticeBanner",
+      "group": "status",
+      "groupTitle": "Status and feedback",
+      "summary": "An inline message that says what happened, what is still true and the next step.",
+      "also": [
+        "DismissScope"
+      ],
+      "examples": [
+        "info",
+        "success",
+        "attention",
+        "danger",
+        "With actions",
+        "Message only",
+        "Compact",
+        "Dismissible"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "group": "status",
+      "groupTitle": "Status and feedback",
+      "summary": "What a list or screen shows when it has nothing yet, with a step to add something.",
+      "also": [],
+      "examples": [
+        "Message and action",
+        "Title only",
+        "Without icon"
+      ]
+    },
+    {
+      "name": "ToastCard",
+      "group": "status",
+      "groupTitle": "Status and feedback",
+      "summary": "A brief card shown over the page to confirm an action, with a line that counts down.",
+      "also": [
+        "showToast"
+      ],
+      "examples": [
+        "Toast",
+        "Static, with progress",
+        "With content"
+      ]
+    },
+    {
+      "name": "StatusPill",
+      "group": "status",
+      "groupTitle": "Status and feedback",
+      "summary": "A short word in a pill that shows the status of something, repeated by a mark or icon.",
+      "also": [],
+      "examples": [
+        "online",
+        "offline",
+        "active",
+        "attention",
+        "danger",
+        "positive",
+        "neutral",
+        "With icon"
+      ]
+    },
+    {
+      "name": "ProgressBar",
+      "group": "status",
+      "groupTitle": "Status and feedback",
+      "summary": "A thin bar that shows how much of a task is done, or that work is under way.",
+      "also": [],
+      "examples": [
+        "Value",
+        "Thick, square, own colours",
+        "Done",
+        "Unknown",
+        "Colour"
+      ]
+    },
+    {
+      "name": "Spinner",
+      "group": "status",
+      "groupTitle": "Status and feedback",
+      "summary": "A small rotating arc that shows the app is busy for a moment.",
+      "also": [],
+      "examples": [
+        "size xs",
+        "size sm",
+        "size md",
+        "size lg",
+        "size xl",
+        "size xxl"
+      ]
+    },
+    {
+      "name": "SearchPanel",
+      "group": "search",
+      "groupTitle": "Search",
+      "summary": "A search field with filter chips, grouped results and keyboard selection.",
+      "also": [],
+      "examples": [
+        "Live"
+      ]
+    },
+    {
+      "name": "SearchResultRow",
+      "group": "search",
+      "groupTitle": "Search",
+      "summary": "One search result showing its icon, marked title, snippet and type.",
+      "also": [],
+      "examples": [
+        "With type label",
+        "Disabled",
+        "Muted title",
+        "Stand-in title"
+      ]
+    },
+    {
+      "name": "SearchResultsList",
+      "group": "search",
+      "groupTitle": "Search",
+      "summary": "A grouped list of search results that reports the row the user picks.",
+      "also": [
+        "SearchGroupHeader"
+      ],
+      "examples": [
+        "Grouped"
+      ]
+    },
+    {
+      "name": "SearchTypeChips",
+      "group": "search",
+      "groupTitle": "Search",
+      "summary": "A row of filter chips for narrowing search results by kind.",
+      "also": [],
+      "examples": [
+        "Single choice",
+        "Disabled",
+        "Removable"
+      ]
+    },
+    {
+      "name": "HighlightedText",
+      "group": "search",
+      "groupTitle": "Search",
+      "summary": "Text with the matching parts of a search marked in colour.",
+      "also": [],
+      "examples": [
+        "Marked ranges"
+      ]
+    },
+    {
+      "name": "CommandPalette",
+      "group": "search",
+      "groupTitle": "Search",
+      "summary": "A searchable popup of commands, grouped and run from the keyboard.",
+      "also": [
+        "CommandPaletteActions",
+        "showCommandPalette"
+      ],
+      "examples": [
+        "Palette",
+        "Static",
+        "With a query",
+        "By Intent"
+      ]
+    },
+    {
+      "name": "DeviceRow",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "One row for a device in a list: its name, status, identifier and action.",
+      "also": [],
+      "examples": [
+        "Online, selectable",
+        "Hosting",
+        "No Action answers",
+        "Offline, unavailable"
+      ]
+    },
+    {
+      "name": "DetailPanel",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A panel of facts about the selected item: its name, identifier, rows and actions.",
+      "also": [],
+      "examples": [
+        "With rows and actions"
+      ]
+    },
+    {
+      "name": "KeyValueRow",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A labelled value on one line, for facts in a panel or on its own.",
+      "also": [],
+      "examples": [
+        "Plain",
+        "Mono",
+        "Copyable, mono",
+        "With trailing icon button"
+      ]
+    },
+    {
+      "name": "CodeField",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A text field for a code or identifier, grouped and in capitals.",
+      "also": [],
+      "examples": [
+        "Typing",
+        "Filled"
+      ]
+    },
+    {
+      "name": "CodeDisplay",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A code or number shown in large grouped characters to type or compare.",
+      "also": [],
+      "examples": [
+        "Medium",
+        "Large"
+      ]
+    },
+    {
+      "name": "OneTimeCode",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A one-time code with a label, copy button and a caption saying how long it lasts.",
+      "also": [],
+      "examples": [
+        "Caption and copy"
+      ]
+    },
+    {
+      "name": "ComparisonNumber",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "The number both devices show for the person to compare, with a label and caption.",
+      "also": [],
+      "examples": [
+        "Comparison"
+      ]
+    },
+    {
+      "name": "QrFrame",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A light square with the quiet zone around a QR code and an optional caption.",
+      "also": [],
+      "examples": [
+        "Quiet zone"
+      ]
+    },
+    {
+      "name": "DisplayPicker",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A map and list for picking which screen to show, with the chosen one marked.",
+      "also": [
+        "DisplayInfo"
+      ],
+      "examples": [
+        "Map and list"
+      ]
+    },
+    {
+      "name": "EdgeTab",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A small tab at the top edge of a full screen showing the connection.",
+      "also": [],
+      "examples": [
+        "Resting",
+        "Disabled",
+        "Opened"
+      ]
+    },
+    {
+      "name": "EdgeStrip",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "The open strip of session controls at the top edge, grouped and scrollable.",
+      "also": [
+        "EdgeStripButton"
+      ],
+      "examples": [
+        "Groups"
+      ]
+    },
+    {
+      "name": "MetricsPanel",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A corner panel of live measurements with a title, trend line and value rows.",
+      "also": [
+        "Metric"
+      ],
+      "examples": [
+        "With a trend",
+        "Metrics only"
+      ]
+    },
+    {
+      "name": "Sparkline",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A small trend line through values, scaled to fit its box.",
+      "also": [],
+      "examples": [
+        "Trend"
+      ]
+    },
+    {
+      "name": "ToolRail",
+      "group": "editor",
+      "groupTitle": "Editor controls",
+      "summary": "A vertical or horizontal strip of tool buttons for an editor bar.",
+      "also": [
+        "ToolButton",
+        "ToolRailSeparator"
+      ],
+      "examples": [
+        "Vertical",
+        "Horizontal"
+      ]
+    },
+    {
+      "name": "NumberField",
+      "group": "editor",
+      "groupTitle": "Editor controls",
+      "summary": "A small number field that can be typed in, scrubbed or stepped with arrow keys.",
+      "also": [],
+      "examples": [
+        "Scrub",
+        "Unit",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "BbSlider",
+      "group": "editor",
+      "groupTitle": "Editor controls",
+      "summary": "A horizontal slider for choosing a value, with optional steps and keyboard control.",
+      "also": [],
+      "examples": [
+        "Continuous",
+        "Steps",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "ColorPickerPanel",
+      "group": "editor",
+      "groupTitle": "Editor controls",
+      "summary": "A colour picker with a saturation area, hue and alpha sliders and a hex field.",
+      "also": [
+        "showColorPicker"
+      ],
+      "examples": [
+        "Panel",
+        "No alpha",
+        "Popover"
+      ]
+    },
+    {
+      "name": "BbCanvas",
+      "group": "canvas",
+      "groupTitle": "Canvas and viewport",
+      "summary": "A movable, zoomable surface that draws content and sends pointer input to a tool.",
+      "also": [
+        "BbViewportActions"
+      ],
+      "examples": [
+        "Grid with shapes"
+      ]
+    },
+    {
+      "name": "BbViewportTransform",
+      "group": "canvas",
+      "groupTitle": "Canvas and viewport",
+      "summary": "Lets a widget tree pan and zoom with the canvas, like a picture or video.",
+      "also": [],
+      "examples": [
+        "Widget tree"
+      ]
+    },
+    {
+      "name": "ZoomControl",
+      "group": "canvas",
+      "groupTitle": "Canvas and viewport",
+      "summary": "A compact strip of zoom out, percentage, zoom in and optional fit buttons.",
+      "also": [
+        "ZoomActions"
+      ],
+      "examples": [
+        "With fit",
+        "Without fit"
+      ]
+    },
+    {
+      "name": "Hover",
+      "group": "navigation",
+      "groupTitle": "Navigation and focus",
+      "summary": "Wraps any content with consistent hover, press and focus feedback.",
+      "also": [],
+      "examples": [
+        "Default",
+        "Selected",
+        "Lift and border",
+        "Not tappable"
+      ]
+    },
+    {
+      "name": "DpadScope",
+      "group": "navigation",
+      "groupTitle": "Navigation and focus",
+      "summary": "Lets a D-pad remote move focus with arrows, activate with OK and go back.",
+      "also": [
+        "DpadFocus"
+      ],
+      "examples": [
+        "Focus group"
+      ]
+    },
+    {
+      "name": "MobileNavigationGesture",
+      "group": "navigation",
+      "groupTitle": "Navigation and focus",
+      "summary": "Detects a sideways swipe for mobile back navigation without stealing inner scrolls.",
+      "also": [],
+      "examples": [
+        "Swipe"
+      ]
+    },
+    {
+      "name": "Gap",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "An empty space of a set size between items in a row, column or wrap.",
+      "also": [],
+      "examples": [
+        "Space 6.0",
+        "Space 12.0",
+        "Space 24.0"
+      ]
+    },
+    {
+      "name": "HLine",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "A thin horizontal divider line, optionally indented from the sides.",
+      "also": [],
+      "examples": [
+        "Rule",
+        "Indented"
+      ]
+    },
+    {
+      "name": "VLine",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "A thin vertical divider line, optionally given a height.",
+      "also": [],
+      "examples": [
+        "Rule",
+        "Height"
+      ]
+    },
+    {
+      "name": "AdaptiveLayout",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "Lays its content out as compact, medium or expanded based on its own width.",
+      "also": [],
+      "examples": [
+        "Frame 240",
+        "Frame 600",
+        "Frame 1000"
+      ]
+    },
+    {
+      "name": "InlineOrStacked",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "Puts an action beside text on one line, or below it when the space runs out.",
+      "also": [],
+      "examples": [
+        "Frame 240",
+        "Frame 560"
+      ]
+    },
+    {
+      "name": "SystemInsets",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "Pads content clear of the phone status bar, gesture bar and keyboard.",
+      "also": [],
+      "examples": [
+        "Pane"
+      ]
+    },
+    {
+      "name": "TabStrip",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "A row of tabs that chooses which view is shown in one pane.",
+      "also": [
+        "TabOption"
+      ],
+      "examples": [
+        "Tabs with counts"
+      ]
+    },
+    {
+      "name": "ResizeHandle",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "The thin line between two panes that the user drags to resize them.",
+      "also": [],
+      "examples": [
+        "Between two panes"
+      ]
+    },
+    {
+      "name": "Ico",
+      "group": "icons",
+      "groupTitle": "Icons",
+      "summary": "The set of named icons the app uses for buttons, fields and markers.",
+      "also": [],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "Icon20",
+      "group": "icons",
+      "groupTitle": "Icons",
+      "summary": "A named icon drawn at a chosen size and line weight.",
+      "also": [],
+      "examples": [
+        "size xs",
+        "size sm",
+        "size md",
+        "size lg",
+        "size xl",
+        "size xxl",
+        "Stroke hair",
+        "Stroke bold"
+      ]
+    },
+    {
+      "name": "LucideIcon",
+      "group": "icons",
+      "groupTitle": "Icons",
+      "summary": "A single Lucide glyph, optionally filled under its outline.",
+      "also": [],
+      "examples": [
+        "Outline",
+        "Filled"
+      ]
+    },
+    {
+      "name": "AppColors",
+      "group": "colours",
+      "groupTitle": "Colours",
+      "summary": "The named colours of a theme, one role for each part of the interface.",
+      "also": [
+        "KitInks"
+      ],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "ThemeProfile",
+      "group": "colours",
+      "groupTitle": "Colours",
+      "summary": "A whole look picked once at the root: colours per brightness, corner shapes and type.",
+      "also": [],
+      "examples": [
+        "Standard",
+        "Pawth"
+      ]
+    },
+    {
+      "name": "TypeScale",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The size, line height and weight of every text role, from page title to code.",
+      "also": [
+        "Weight",
+        "NumeralSize"
+      ],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "Space",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The spacing scale: every gap, padding, margin and inset in the kit.",
+      "also": [],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "Radii",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The corner shapes for controls, fields, panels and pills.",
+      "also": [
+        "Shapes"
+      ],
+      "examples": [
+        "sm",
+        "md",
+        "lg",
+        "sheet",
+        "ctl",
+        "field",
+        "panel",
+        "pill"
+      ]
+    },
+    {
+      "name": "ControlSize",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The standard heights for buttons, fields, rows and chips.",
+      "also": [],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "IconSize",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The set sizes for icons, each with a line weight that stays even.",
+      "also": [],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "Widths",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The set widths of floating, side and centred surfaces such as menus and dialogs.",
+      "also": [],
+      "examples": [
+        "Default"
+      ]
+    },
+    {
+      "name": "Motion",
+      "group": "type",
+      "groupTitle": "Type, spacing and radii",
+      "summary": "The timing steps for animations and delays, such as a toast or a tooltip.",
+      "also": [],
+      "examples": [
+        "Default"
       ]
     }
   ]

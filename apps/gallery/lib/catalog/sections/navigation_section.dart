@@ -44,31 +44,36 @@ class _SwipeState extends State<_Swipe> {
 }
 
 final navigationSection = CatalogSection('navigation', 'Navigation and focus', [
-  CatalogEntry('Hover', (context, _) {
-    final c = context.colors;
-    Widget label(String text) => Padding(
-      padding: const EdgeInsets.all(Space.md),
-      child: Text(text, style: ts(context.type.ui, c.textPrimary)),
-    );
-    return Examples([
-      Example('Default', Hover(onTap: _nothing, child: label('Hover me'))),
-      Example(
-        'Selected',
-        Hover(onTap: _nothing, selected: true, child: label('Selected')),
-      ),
-      Example(
-        'Lift and border',
-        Hover(
-          onTap: _nothing,
-          lift: Sample.lift,
-          background: c.bgElevated,
-          border: Border.all(color: c.border),
-          child: label('Raised'),
+  CatalogEntry(
+    'Hover',
+    (context, _) {
+      final c = context.colors;
+      Widget label(String text) => Padding(
+        padding: const EdgeInsets.all(Space.md),
+        child: Text(text, style: ts(context.type.ui, c.textPrimary)),
+      );
+      return Examples([
+        Example('Default', Hover(onTap: _nothing, child: label('Hover me'))),
+        Example(
+          'Selected',
+          Hover(onTap: _nothing, selected: true, child: label('Selected')),
         ),
-      ),
-      Example('Not tappable', Hover(child: label('Static'))),
-    ]);
-  }),
+        Example(
+          'Lift and border',
+          Hover(
+            onTap: _nothing,
+            lift: Sample.lift,
+            background: c.bgElevated,
+            border: Border.all(color: c.border),
+            child: label('Raised'),
+          ),
+        ),
+        Example('Not tappable', Hover(child: label('Static'))),
+      ]);
+    },
+    summary:
+        'Wraps any content with consistent hover, press and focus feedback.',
+  ),
   CatalogEntry(
     'DpadScope',
     (context, _) => Examples([
@@ -97,9 +102,15 @@ final navigationSection = CatalogSection('navigation', 'Navigation and focus', [
       ),
     ]),
     also: const ['DpadFocus'],
+    summary:
+        'Lets a D-pad remote move focus with arrows, activate with OK and '
+        'go back.',
   ),
   CatalogEntry(
     'MobileNavigationGesture',
     (context, _) => const Examples([Example('Swipe', _Swipe())]),
+    summary:
+        'Detects a sideways swipe for mobile back navigation without '
+        'stealing inner scrolls.',
   ),
 ]);

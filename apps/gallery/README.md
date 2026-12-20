@@ -21,7 +21,9 @@ are read from the token classes, so they cannot go stale.
 
 A component record is a catalog entry with a `summary` (one sentence saying
 what the component is for) and, when its examples cannot be pictured, a
-`noPicture` reason. [`test/component_records_test.dart`](test/component_records_test.dart)
+`noPicture` reason. Every catalog entry is a component record, and
+[`test/catalog_test.dart`](test/catalog_test.dart) enforces that each one has a
+summary. [`test/component_records_test.dart`](test/component_records_test.dart)
 renders the labelled `Example`s of every record in light and dark into
 [`test/goldens/components/`](test/goldens/components) and generates
 [`docs/components.md`](../../docs/components.md) and
