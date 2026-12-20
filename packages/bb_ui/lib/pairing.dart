@@ -2,5 +2,5 @@
 /// compare and the frame a QR code sits in.
 library;
 
-export 'pairing/code_display.dart';
-export 'pairing/code_field.dart';
+export 'devices/code_display.dart';
+export 'devices/code_field.dart';

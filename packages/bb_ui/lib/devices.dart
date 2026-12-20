@@ -3,4 +3,4 @@ library;
 
 export 'devices/detail_panel.dart';
 export 'devices/device_row.dart';
-export 'devices/status_pill.dart';
+export 'status/status_pill.dart';

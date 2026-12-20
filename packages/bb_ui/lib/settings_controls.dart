@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'bb_ui.dart';
-import 'src/local_intent.dart';
+import 'foundation/local_intent.dart';
 
 /// A section title ("Sync") with a hairline below. A [primary] heading
 /// names the whole section; on a compact screen the top bar shows that

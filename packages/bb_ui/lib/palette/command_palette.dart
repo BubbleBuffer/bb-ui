@@ -10,16 +10,16 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../buttons.dart';
-import '../fields.dart';
-import '../icons.dart';
-import '../lines.dart';
+import '../fields/fields.dart';
+import '../icons/icons.dart';
+import '../layout/lines.dart';
 import '../search/search_result.dart';
 import '../search/search_result_widgets.dart';
-import '../src/local_intent.dart';
+import '../foundation/local_intent.dart';
 import '../tokens.dart';
-import 'fuzzy.dart';
-import 'palette_command.dart';
-import '../layout.dart';
+import '../search/fuzzy.dart';
+import '../search/palette_command.dart';
+import '../layout/layout.dart';
 
 /// A match only in a command's subtitle ranks below every title match.
 const _subtitlePenalty = 5000;

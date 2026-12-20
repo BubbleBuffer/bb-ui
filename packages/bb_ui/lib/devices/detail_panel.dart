@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../settings_controls.dart';
 import '../tokens.dart';
-import '../layout.dart';
+import '../layout/layout.dart';
 
 /// One label and value pair in a [DetailPanel] or on its own. The label has a
 /// fixed column, so several rows line up. A [mono] value is for identifiers

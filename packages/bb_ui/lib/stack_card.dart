@@ -5,10 +5,10 @@
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
-import 'hover.dart';
-import 'icons.dart';
+import 'foundation/hover.dart';
+import 'icons/icons.dart';
 import 'tokens.dart';
-import 'layout.dart';
+import 'layout/layout.dart';
 
 /// A folding card. Folded it shows the label, title and [peek]; open it shows
 /// [body]. [footer] sits below either state (return null to show nothing).

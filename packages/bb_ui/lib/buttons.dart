@@ -3,13 +3,13 @@
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
-import 'hover.dart';
-import 'icons.dart';
+import 'foundation/hover.dart';
+import 'icons/icons.dart';
 import 'tokens.dart';
-import 'layout.dart';
+import 'layout/layout.dart';
 import 'modal.dart' show Spinner;
 import 'palette/command_palette.dart' show Keycap;
-import 'pressable.dart';
+import 'foundation/pressable.dart';
 
 /// The colour a [Button] draws its ink, border and fill with.
 enum ButtonTone {

@@ -10,14 +10,14 @@ import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
 import 'buttons.dart';
-import 'fields.dart';
-import 'icons.dart';
-import 'menu.dart';
-import 'pressable.dart';
-import 'routes.dart';
-import 'src/local_intent.dart';
+import 'fields/fields.dart';
+import 'icons/icons.dart';
+import 'menus/menu.dart';
+import 'foundation/pressable.dart';
+import 'dialogs/routes.dart';
+import 'foundation/local_intent.dart';
 import 'tokens.dart';
-import 'layout.dart';
+import 'layout/layout.dart';
 
 /// Shows [builder] in a centred panel, [width] x [height] at most (and a
 /// margin smaller than the window). A [shrink] panel is as tall as its content.

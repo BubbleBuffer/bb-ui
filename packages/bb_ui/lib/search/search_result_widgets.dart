@@ -4,12 +4,12 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../icons.dart';
-import '../pressable.dart';
-import '../src/local_intent.dart';
+import '../icons/icons.dart';
+import '../foundation/pressable.dart';
+import '../foundation/local_intent.dart';
 import '../tokens.dart';
 import 'search_result.dart';
-import '../layout.dart';
+import '../layout/layout.dart';
 
 /// [text] with the [highlights] ranges marked. Without ranges it is a plain
 /// [Text], so the text stays as given.

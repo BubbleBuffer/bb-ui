@@ -6,8 +6,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../fields.dart';
-import '../lines.dart';
+import '../fields/fields.dart';
+import '../layout/lines.dart';
 import '../tokens.dart';
 import 'search_result.dart';
 import 'search_result_widgets.dart';

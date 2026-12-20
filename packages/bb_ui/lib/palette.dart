@@ -3,6 +3,6 @@
 library;
 
 export 'palette/command_palette.dart';
-export 'palette/fuzzy.dart';
-export 'palette/palette_command.dart';
-export 'palette/show_command_palette.dart';
+export 'search/fuzzy.dart';
+export 'search/palette_command.dart';
+export 'search/show_command_palette.dart';

@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
-import 'fields.dart';
-import 'hover.dart';
-import 'lines.dart';
-import 'menu.dart';
-import 'src/local_intent.dart';
+import 'fields/fields.dart';
+import 'foundation/hover.dart';
+import 'layout/lines.dart';
+import 'menus/menu.dart';
+import 'foundation/local_intent.dart';
 import 'tokens.dart';
-import 'tooltip.dart';
+import 'menus/tooltip.dart';
 
 const _channelMax = 255.0;
 const _channelByteMax = 255;
