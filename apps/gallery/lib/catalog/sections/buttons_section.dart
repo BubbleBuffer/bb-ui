@@ -1,15 +1,12 @@
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 
 const _unavailable = UnavailableIntent();
 
-Widget _pressableLook(
-  BuildContext context,
-  PressableState state,
-  String text,
-) {
+Widget _pressableLook(BuildContext context, PressableState state, String text) {
   final c = context.colors;
   final fill = !state.enabled
       ? (state.busy ? c.bgHover : c.bgTertiary)
@@ -23,10 +20,7 @@ Widget _pressableLook(
       vertical: Space.sm,
     ),
     decoration: BoxDecoration(color: fill, borderRadius: context.shape.ctl),
-    child: Text(
-      text,
-      style: ts(context.type.ui, ink, weight: Weight.strong),
-    ),
+    child: Text(text, style: ts(context.type.ui, ink, weight: Weight.strong)),
   );
 }
 

@@ -1,6 +1,5 @@
 // Pressable: the one base for controls the person taps or presses.
 
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
@@ -142,8 +141,12 @@ class _PressableState extends State<Pressable> {
     final handler = intentHandler(context, widget.intent);
     final enabled = handler != null && !widget.busy;
     final tip = widget.tooltip;
+    // ControlMark's identifier already introduces the button's node when it
+    // has an id; a second container here would split the button into two.
+    final marked =
+        widget.intent != null || widget.controlKey is ValueKey<String>;
     final surface = Semantics(
-      container: true,
+      container: !marked,
       button: true,
       enabled: enabled,
       selected: widget.selected ? true : null,

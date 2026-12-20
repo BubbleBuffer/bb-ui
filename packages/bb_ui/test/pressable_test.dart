@@ -45,7 +45,6 @@ void main() {
     t,
   ) async {
     final semantics = t.ensureSemantics();
-    addTearDown(semantics.dispose);
     PressableState? seen;
     await _pump(
       t,
@@ -59,7 +58,7 @@ void main() {
         },
       ),
     );
-    await t.tap(find.byKey(const ValueKey('look')));
+    await t.tap(find.byType(Pressable));
     await t.pump();
     expect(seen, isNotNull);
     expect(seen!.enabled, isFalse);
@@ -75,13 +74,11 @@ void main() {
       ),
     );
     expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+    semantics.dispose();
   });
 
-  testWidgets('an enabled Action runs once on tap, Enter and Space', (
-    t,
-  ) async {
+  testWidgets('an enabled Action runs once on tap, Enter and Space', (t) async {
     final semantics = t.ensureSemantics();
-    addTearDown(semantics.dispose);
     var runs = 0;
     final focus = FocusNode();
     addTearDown(focus.dispose);
@@ -104,6 +101,14 @@ void main() {
         isEnabled: true,
       ),
     );
+    final buttonNodes = t.semantics.byPredicate(
+      (node) => node.flagsCollection.isButton,
+    );
+    expect(buttonNodes.evaluate(), hasLength(1));
+    expect(
+      t.semantics.byAction(SemanticsAction.tap).evaluate(),
+      hasLength(1),
+    );
     await t.tap(find.text('Go'));
     await t.pump();
     expect(runs, 1, reason: 'tap');
@@ -118,13 +123,13 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.space);
     await t.pump();
     expect(runs, 3, reason: 'Space');
+    semantics.dispose();
   });
 
   testWidgets('busy disables the control and does not run the Action', (
     t,
   ) async {
     final semantics = t.ensureSemantics();
-    addTearDown(semantics.dispose);
     var runs = 0;
     PressableState? seen;
     await _pump(
@@ -141,7 +146,7 @@ void main() {
       ),
       onPing: () => runs++,
     );
-    await t.tap(find.byKey(const ValueKey('look')));
+    await t.tap(find.byType(Pressable));
     await t.pump();
     expect(runs, 0);
     expect(seen!.busy, isTrue);
@@ -155,6 +160,7 @@ void main() {
         isEnabled: false,
       ),
     );
+    semantics.dispose();
   });
 
   testWidgets('touch density adds a target-sized hit box around the look', (
@@ -167,11 +173,8 @@ void main() {
         intent: const Ping(),
         control: Pressable,
         semanticLabel: 'Press',
-        builder: (context, state) => const SizedBox(
-          key: ValueKey('look'),
-          width: 20,
-          height: 10,
-        ),
+        builder: (context, state) =>
+            const SizedBox(key: ValueKey('look'), width: 20, height: 10),
       ),
       density: Density.touch,
       onPing: () => runs++,
@@ -193,11 +196,8 @@ void main() {
         intent: const Ping(),
         control: Pressable,
         semanticLabel: 'Press',
-        builder: (context, state) => const SizedBox(
-          key: ValueKey('look'),
-          width: 20,
-          height: 10,
-        ),
+        builder: (context, state) =>
+            const SizedBox(key: ValueKey('look'), width: 20, height: 10),
       ),
     );
     expect(find.byType(TouchArea), findsNothing);
@@ -219,11 +219,8 @@ void main() {
         semanticLabel: 'Save',
         tooltip: 'Save',
         shortcut: 'Ctrl+S',
-        builder: (context, state) => const SizedBox(
-          key: ValueKey('look'),
-          width: 40,
-          height: 20,
-        ),
+        builder: (context, state) =>
+            const SizedBox(key: ValueKey('look'), width: 40, height: 20),
       ),
       onPing: () {},
     );
