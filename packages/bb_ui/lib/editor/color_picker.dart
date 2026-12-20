@@ -728,9 +728,9 @@ class _HueBarState extends State<_HueBar> {
       slider: true,
       enabled: widget.enabled,
       label: 'Hue',
-      value: '${widget.hue.round()}Â°',
-      increasedValue: '${inc.round()}Â°',
-      decreasedValue: '${dec.round()}Â°',
+      value: '${widget.hue.round()}°',
+      increasedValue: '${inc.round()}°',
+      decreasedValue: '${dec.round()}°',
       onIncrease: widget.enabled ? () => widget.onDiscrete(inc) : null,
       onDecrease: widget.enabled ? () => widget.onDiscrete(dec) : null,
       child: Focus(

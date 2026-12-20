@@ -96,7 +96,7 @@ class CommandPalette extends StatefulWidget {
     required this.onRun,
     required this.onClose,
     this.initialQuery = '',
-    this.placeholder = 'Search commandsâ€¦',
+    this.placeholder = 'Search commands…',
     this.emptyNote = 'No matching commands',
     this.fieldKey,
     this.autofocus = true,
