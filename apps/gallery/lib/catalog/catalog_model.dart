@@ -251,32 +251,46 @@ Widget opener<T>(
   Ico? icon,
   String idle = 'Not opened',
   String Function(T result)? describe,
-}) => Live<String>(
-  initial: idle,
-  builder: (context, value, put) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: Space.sm,
-    children: [
-      Builder(
-        builder: (anchor) => SecondaryButton(
-          label: label,
-          icon: icon,
-          intent: RunIntent((ctx) async {
-            final result = await open(anchor);
-            if (result != null && ctx.mounted) {
-              Actions.maybeInvoke(
-                ctx,
-                put(describe == null ? '$result' : describe(result)),
-              );
-            }
-          }),
+}) => Opener(
+  child: Live<String>(
+    initial: idle,
+    builder: (context, value, put) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.sm,
+      children: [
+        Builder(
+          builder: (anchor) => SecondaryButton(
+            label: label,
+            icon: icon,
+            intent: RunIntent((ctx) async {
+              final result = await open(anchor);
+              if (result != null && ctx.mounted) {
+                Actions.maybeInvoke(
+                  ctx,
+                  put(describe == null ? '$result' : describe(result)),
+                );
+              }
+            }),
+          ),
         ),
-      ),
-      Text(
-        value,
-        style: ts(context.type.uiSmall, context.colors.textSecondary),
-      ),
-    ],
+        Text(
+          value,
+          style: ts(context.type.uiSmall, context.colors.textSecondary),
+        ),
+      ],
+    ),
   ),
 );
+
+/// Marks an example whose button opens something (a dialog, menu, sheet or
+/// popover). The component record test taps its button and pictures the
+/// opened state.
+class Opener extends StatelessWidget {
+  const Opener({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}
