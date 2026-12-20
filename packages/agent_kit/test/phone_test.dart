@@ -4,9 +4,9 @@
 // header drops what is decorative before the title or the status.
 
 import 'package:agent_kit/agent_kit.dart';
-import 'package:agent_kit/src/composer/composer_parts.dart'
-    show KitButton, TouchArea;
+import 'package:agent_kit/src/composer/composer_parts.dart' show KitButton;
 import 'package:agent_kit_core/agent_kit_core.dart';
+import 'package:bb_ui/bb_ui.dart' show TouchArea;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

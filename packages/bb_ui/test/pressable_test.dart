@@ -1,0 +1,250 @@
+// Pressable resolves its Intent, owns disabled and busy state, semantics,
+// tooltip, ControlMark and the touch target size, and leaves the look to its
+// builder.
+
+import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
+import 'package:flutter/rendering.dart' show SemanticsAction;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'ping_support.dart';
+
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Density density = Density.pointer,
+  VoidCallback? onPing,
+}) async {
+  await tester.pumpWidget(
+    AppTheme(
+      colors: AppColors.light,
+      density: density,
+      child: WidgetsApp(
+        color: const Color(0xFFFFFFFF),
+        builder: (context, _) => Overlay(
+          key: UniqueKey(),
+          initialEntries: [
+            OverlayEntry(
+              builder: (_) => Center(
+                child: onPing == null
+                    ? child
+                    : Answer(onPing: (_) => onPing(), child: child),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+void main() {
+  testWidgets('no Action for the intent leaves the control disabled', (
+    t,
+  ) async {
+    final semantics = t.ensureSemantics();
+    PressableState? seen;
+    await _pump(
+      t,
+      Pressable(
+        intent: const Ping(),
+        control: Pressable,
+        semanticLabel: 'Press',
+        builder: (context, state) {
+          seen = state;
+          return const SizedBox(key: ValueKey('look'), width: 40, height: 20);
+        },
+      ),
+    );
+    await t.tap(find.byType(Pressable));
+    await t.pump();
+    expect(seen, isNotNull);
+    expect(seen!.enabled, isFalse);
+    expect(seen!.busy, isFalse);
+    final node = t.getSemantics(find.bySemanticsLabel('Press'));
+    expect(
+      node,
+      isSemantics(
+        label: 'Press',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+      ),
+    );
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+    semantics.dispose();
+  });
+
+  testWidgets('an enabled Action runs once on tap, Enter and Space', (t) async {
+    final semantics = t.ensureSemantics();
+    var runs = 0;
+    final focus = FocusNode();
+    addTearDown(focus.dispose);
+    await _pump(
+      t,
+      Pressable(
+        intent: const Ping(),
+        control: Pressable,
+        focusNode: focus,
+        builder: (context, state) => const Text('Go'),
+      ),
+      onPing: () => runs++,
+    );
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Go')),
+      isSemantics(
+        label: 'Go',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: true,
+      ),
+    );
+    final buttonNodes = find.semantics.byPredicate(
+      (node) => node.flagsCollection.isButton,
+    );
+    expect(buttonNodes.evaluate(), hasLength(1));
+    expect(
+      find.semantics.byAction(SemanticsAction.tap).evaluate(),
+      hasLength(1),
+    );
+    await t.tap(find.text('Go'));
+    await t.pump();
+    expect(runs, 1, reason: 'tap');
+
+    focus.requestFocus();
+    await t.pump();
+    expect(focus.hasPrimaryFocus, isTrue);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump();
+    expect(runs, 2, reason: 'Enter');
+
+    await t.sendKeyEvent(LogicalKeyboardKey.space);
+    await t.pump();
+    expect(runs, 3, reason: 'Space');
+    semantics.dispose();
+  });
+
+  testWidgets('busy disables the control and does not run the Action', (
+    t,
+  ) async {
+    final semantics = t.ensureSemantics();
+    var runs = 0;
+    PressableState? seen;
+    await _pump(
+      t,
+      Pressable(
+        intent: const Ping(),
+        control: Pressable,
+        semanticLabel: 'Busy',
+        busy: true,
+        builder: (context, state) {
+          seen = state;
+          return const SizedBox(key: ValueKey('look'), width: 40, height: 20);
+        },
+      ),
+      onPing: () => runs++,
+    );
+    await t.tap(find.byType(Pressable));
+    await t.pump();
+    expect(runs, 0);
+    expect(seen!.busy, isTrue);
+    expect(seen!.enabled, isFalse);
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Busy')),
+      isSemantics(
+        label: 'Busy',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+      ),
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('touch density adds a target-sized hit box around the look', (
+    t,
+  ) async {
+    var runs = 0;
+    await _pump(
+      t,
+      Pressable(
+        intent: const Ping(),
+        control: Pressable,
+        semanticLabel: 'Press',
+        builder: (context, state) =>
+            const SizedBox(key: ValueKey('look'), width: 20, height: 10),
+      ),
+      density: Density.touch,
+      onPing: () => runs++,
+    );
+    final target = Metrics.touch.target.height;
+    final area = find.byType(TouchArea);
+    expect(area, findsOneWidget);
+    expect(t.getSize(area), Size(target, target));
+    expect(t.getSize(find.byKey(const ValueKey('look'))), const Size(20, 10));
+    await t.tapAt(t.getTopLeft(area) + const Offset(4, 4));
+    await t.pump();
+    expect(runs, 1, reason: 'a tap in the surplus reaches the pressable');
+  });
+
+  testWidgets('pointer density adds no extra size', (t) async {
+    await _pump(
+      t,
+      Pressable(
+        intent: const Ping(),
+        control: Pressable,
+        semanticLabel: 'Press',
+        builder: (context, state) =>
+            const SizedBox(key: ValueKey('look'), width: 20, height: 10),
+      ),
+    );
+    expect(find.byType(TouchArea), findsNothing);
+    expect(t.getSize(find.byType(Pressable)), const Size(20, 10));
+  });
+
+  testWidgets('ControlMark carries the intent, control and label; tooltip', (
+    t,
+  ) async {
+    const ping = Ping();
+    const tipKey = ValueKey('app-tooltip');
+    await _pump(
+      t,
+      Pressable(
+        intent: ping,
+        control: Pressable,
+        controlKey: const ValueKey('press'),
+        label: 'Save',
+        semanticLabel: 'Save',
+        tooltip: 'Save',
+        shortcut: 'Ctrl+S',
+        builder: (context, state) =>
+            const SizedBox(key: ValueKey('look'), width: 40, height: 20),
+      ),
+      onPing: () {},
+    );
+    final mark = t.widget<ControlMark>(find.byType(ControlMark));
+    expect(mark.intent, same(ping));
+    expect(mark.control, Pressable);
+    expect(mark.controlKey, const ValueKey<String>('press'));
+    expect(mark.label, 'Save');
+    expect(mark.enabled, isTrue);
+    expect(find.byKey(tipKey), findsNothing);
+
+    final mouse = await t.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(t.getCenter(find.byKey(const ValueKey('look'))));
+    await t.pump(AppTooltip.hoverDelay);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(tipKey), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(tipKey),
+        matching: find.textContaining('Save'),
+      ),
+      findsOneWidget,
+    );
+  });
+}

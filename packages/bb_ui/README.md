@@ -96,6 +96,28 @@ Behaviour a component can carry itself is on once the app places one wrapper:
   popover and palette routes and `ScreenScaffold`'s back button answer
   `DismissIntent` by closing the route.
 
+## Pressable
+
+`Pressable` is the base for controls the person taps or presses. It resolves
+its `intent` through `Actions`, owns disabled and busy state, the `Hover`
+surface (hover, press, focus and selected fill), the `ControlMark` tools read,
+the optional `AppTooltip`, one button `Semantics` node and, on touch, a
+`TouchArea` at the theme's target size. Its `builder` receives a
+`PressableState` and only decides the look.
+
+```dart
+Pressable(
+  intent: const SaveIntent(),
+  control: SaveButton,
+  label: 'Save',
+  tooltip: 'Save',
+  builder: (context, state) => DecoratedBox(
+    decoration: BoxDecoration(color: state.enabled ? context.colors.accent : context.colors.bgTertiary),
+    child: Padding(padding: const EdgeInsets.all(Space.sm), child: Text('Save')),
+  ),
+)
+```
+
 ## Layout and adapting
 
 - `Gap(Space.sm)` is space along its parent's axis; for equal gaps prefer a

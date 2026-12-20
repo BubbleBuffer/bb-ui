@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.26.0
+
+Additive; defaults look as before.
+
+- New `Pressable` base widget and `PressableState`: it resolves its `intent`,
+  owns disabled and busy state, the `Hover` surface, `ControlMark`, the optional
+  `AppTooltip`, one button semantics node and, on touch, the target-sized hit
+  area. Its `builder` receives the state and only decides the look. `TouchArea`
+  moves from agent_kit to bb_ui and is exported by `bb_ui.dart`.
+
 ## 0.19.1
 
 Additive; defaults look as before.

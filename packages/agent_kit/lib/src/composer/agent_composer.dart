@@ -25,7 +25,6 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
-import 'composer_parts.dart' show TouchArea;
 import 'mention_source.dart';
 
 // The composer's own commands. Each control below sends one of these and the
