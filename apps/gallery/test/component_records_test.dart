@@ -265,9 +265,7 @@ void main() {
           }
           final example = find.byType(Example).at(i);
           await tester.tap(
-            find
-                .descendant(of: example, matching: find.byType(Button))
-                .first,
+            find.descendant(of: example, matching: find.byType(Button)).first,
           );
           await tester.pumpAndSettle();
           expect(
