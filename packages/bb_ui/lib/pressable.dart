@@ -152,7 +152,9 @@ class _PressableState extends State<Pressable> {
       selected: widget.selected ? true : null,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
-      onTap: enabled ? handler : null,
+      // Hover already supplies the tap action when child semantics are kept;
+      // a second one would conflict and split the button into two nodes.
+      onTap: enabled && widget.semanticLabel != null ? handler : null,
       child: Hover(
         onTap: enabled ? handler : null,
         cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
