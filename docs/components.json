@@ -23,6 +23,20 @@
       ]
     },
     {
+      "name": "Pressable",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "The one base for pressable controls: state, semantics, tooltip and touch size.",
+      "also": [
+        "TouchArea"
+      ],
+      "examples": [
+        "Enabled",
+        "No Action answers",
+        "Busy"
+      ]
+    },
+    {
       "name": "MenuItem",
       "group": "menus",
       "groupTitle": "Menus and popovers",
