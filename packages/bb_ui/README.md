@@ -118,6 +118,28 @@ Pressable(
 )
 ```
 
+## Button
+
+`Button` is the one button widget, built on `Pressable`. `kind` picks the
+look: `ButtonKind.primary` (accent fill, default `ControlSize.xl`),
+`ButtonKind.secondary` (sheet fill and border, default xl; `danger` colours it
+for a destructive step) and `ButtonKind.quiet` (text only, default
+`ControlSize.sm`). `Button.icon` is the icon-only form (default
+`ControlSize.sm`, glyph `IconSize.lg`). `busy` shows a `Spinner` in the
+leading slot (or in place of the glyph) and disables the control while keeping
+its enabled colours. `PrimaryButton`, `SecondaryButton`, `TextBtn` and
+`IconBtn` forward to `Button`; kept until apps have moved.
+
+```dart
+Button(
+  label: 'Save',
+  intent: const SaveIntent(),
+  kind: ButtonKind.primary,
+  keyHint: 'Ctrl+S',
+  busy: saving,
+)
+```
+
 ## Layout and adapting
 
 - `Gap(Space.sm)` is space along its parent's axis; for equal gaps prefer a

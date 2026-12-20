@@ -48,6 +48,7 @@ class Pressable extends StatefulWidget {
     this.semanticLabel,
     this.tooltip,
     this.shortcut,
+    this.command,
     this.icon,
     this.isValue = false,
     this.selected = false,
@@ -93,6 +94,9 @@ class Pressable extends StatefulWidget {
 
   /// Shortcut hint shown in the tooltip.
   final String? shortcut;
+
+  /// The registered command the control runs; the tooltip shows its shortcut.
+  final String? command;
 
   /// The glyph for [ControlMark].
   final Ico? icon;
@@ -191,7 +195,12 @@ class _PressableState extends State<Pressable> {
         ? TouchArea(minHeight: target, minWidth: target, child: surface)
         : surface;
     final tipped = tip != null && Overlay.maybeOf(context) != null
-        ? AppTooltip(label: tip, shortcut: widget.shortcut, child: hit)
+        ? AppTooltip(
+            label: tip,
+            shortcut: widget.shortcut,
+            command: widget.command,
+            child: hit,
+          )
         : hit;
     return ControlMark(
       intent: widget.intent,
