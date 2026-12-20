@@ -330,19 +330,19 @@ class Button extends StatelessWidget {
   Color _fill(AppColors c) => switch (tone) {
     ButtonTone.neutral => c.bgPrimary,
     ButtonTone.accent => c.accent,
-    ButtonTone.danger => c.inlineCodeText,
+    ButtonTone.danger => c.palette.dangerInk,
   };
 
   Color _hover(AppColors c) => switch (tone) {
     ButtonTone.neutral => c.bgHover,
     ButtonTone.accent => c.accentHover,
-    ButtonTone.danger => c.inlineCodeText.withValues(alpha: Alpha.strong),
+    ButtonTone.danger => c.palette.dangerInk.withValues(alpha: Alpha.strong),
   };
 
   Color _pressed(AppColors c) => switch (tone) {
     ButtonTone.neutral => c.bgPressed,
     ButtonTone.accent => c.accentHover,
-    ButtonTone.danger => c.inlineCodeText,
+    ButtonTone.danger => c.palette.dangerInk,
   };
 
   Color _edge(AppColors c) => switch (tone) {
