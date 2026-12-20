@@ -1,5 +1,5 @@
 // Text inputs: a single-line field with a placeholder, the search pill and a
-// framed field for passphrases. Mirrors packages/bb_ui/lib/fields.dart.
+// framed field for passphrases. Mirrors packages/bb_ui/lib/fields/fields.dart.
 import { createSignal, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { localActions, localIntent } from '../behavior/intents.ts';

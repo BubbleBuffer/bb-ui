@@ -1,5 +1,5 @@
 // Buttons: square icon buttons, the accent button and plain text buttons.
-// Mirrors packages/bb_ui/lib/buttons.dart.
+// Mirrors packages/bb_ui/lib/buttons/buttons.dart.
 import { Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { intentHandler, type Intent } from '../behavior/intents.ts';

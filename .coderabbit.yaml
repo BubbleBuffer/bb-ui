@@ -24,7 +24,7 @@ reviews:
         from bb_ui.dart, and tokens.dart keeps re-exporting bb_tokens.
         Product data and actions stay in the host, passed via callbacks.
 
-    - path: "packages/bb_ui/lib/{search,palette}/**"
+    - path: "packages/bb_ui/lib/{search,menus}/**"
       instructions: >-
         Search: arrows wrap, Enter picks, field is focused on open,
         selectionResetKey changes reset to row 0, highlight terms are escaped

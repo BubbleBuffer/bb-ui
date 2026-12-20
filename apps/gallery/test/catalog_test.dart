@@ -115,8 +115,9 @@ void main() {
       );
       for (final widget in scan.widgets) {
         final path = widget.source.replaceAll(r'\', '/');
-        // src/ holds plumbing that bb_ui does not export.
-        if (!path.startsWith('src/') && !path.contains('/src/')) {
+        // foundation/local_intent.dart holds plumbing that bb_ui does not
+        // export.
+        if (path != 'foundation/local_intent.dart') {
           declared.add(widget.name);
         }
       }
