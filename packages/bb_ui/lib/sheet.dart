@@ -4,10 +4,10 @@
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
-import 'hover.dart';
 import 'icons.dart';
 import 'tokens.dart';
 import 'layout.dart';
+import 'list_row.dart';
 
 // Dragging a sheet: how far it follows the finger, and the distance or
 // downward speed (logical px per second) that dismisses it.
@@ -177,6 +177,7 @@ class SheetHeader extends StatelessWidget {
 }
 
 /// One 48 px sheet row: icon, label, a check when [selected].
+/// Forwards to [ListRow]; kept until apps have moved.
 class SheetItem extends StatelessWidget {
   const SheetItem({
     super.key,
@@ -201,67 +202,17 @@ class SheetItem extends StatelessWidget {
   final bool danger;
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final color = danger ? c.inlineCodeText : null;
-    final control = ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: intentHandler(context, intent) != null,
-      label: label,
-      icon: icon,
-      child: Hover(
-        onTap: intentHandler(context, intent),
-        borderRadius: context.shape.ctl,
-        selected: selected,
-        padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: ControlSize.xxl.height),
-          child: Row(
-            children: [
-              leading ??
-                  (icon == null
-                      ? SizedBox(width: IconSize.xl.px)
-                      : Icon20(
-                          icon!,
-                          size: IconSize.xl,
-                          color: color ?? c.iconPrimary,
-                        )),
-              const Gap(Space.lg),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: ts(context.type.body, color ?? c.textPrimary),
-                    ),
-                    if (detail != null && detail!.isNotEmpty)
-                      Text(
-                        detail!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: ts(
-                          context.type.uiSmall,
-                          c.textTertiary,
-                          weight: Weight.regular,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              if (selected)
-                Icon20(Ico.check, size: IconSize.md, color: c.accentText),
-            ],
-          ),
-        ),
-      ),
-    );
-    return Opacity(
-      opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
-      child: control,
-    );
-  }
+  Widget build(BuildContext context) => ListRow(
+    label: label,
+    intent: intent,
+    icon: icon,
+    leading: leading,
+    detail: detail,
+    selected: selected,
+    danger: danger,
+    tall: true,
+    touchTarget: false,
+    markAs: SheetItem,
+    controlKey: key,
+  );
 }

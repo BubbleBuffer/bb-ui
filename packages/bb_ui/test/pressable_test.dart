@@ -247,4 +247,51 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('enabled and wrapHandler gate and wrap the resolved handler', (
+    t,
+  ) async {
+    final order = <String>[];
+    final cases =
+        <(String, bool, VoidCallback Function(VoidCallback)?, List<String>)>[
+          ('enabled: false', false, null, const []),
+          (
+            'wrapHandler',
+            true,
+            (run) {
+              order.add('wrapped');
+              run();
+            },
+            const ['wrapped', 'run'],
+          ),
+        ];
+    for (final (name, enabled, wrap, expected) in cases) {
+      order.clear();
+      var runs = 0;
+      PressableState? seen;
+      await _pump(
+        t,
+        Pressable(
+          intent: const Ping(),
+          control: Pressable,
+          enabled: enabled,
+          wrapHandler: wrap,
+          semanticLabel: 'Go',
+          builder: (context, state) {
+            seen = state;
+            return const Text('Go');
+          },
+        ),
+        onPing: () {
+          runs++;
+          order.add('run');
+        },
+      );
+      await t.tap(find.byType(Pressable));
+      await t.pump();
+      expect(order, expected, reason: name);
+      expect(runs, expected.isEmpty ? 0 : 1, reason: name);
+      expect(seen!.enabled, expected.isNotEmpty, reason: name);
+    }
+  });
 }

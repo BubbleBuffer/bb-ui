@@ -54,6 +54,8 @@ class Pressable extends StatefulWidget {
     this.selected = false,
     this.busy = false,
     this.touchTarget = true,
+    this.enabled = true,
+    this.wrapHandler,
     this.radius = Radii.md,
     this.borderRadius,
     this.padding = EdgeInsets.zero,
@@ -114,6 +116,14 @@ class Pressable extends StatefulWidget {
   /// for rows that are already tall.
   final bool touchTarget;
 
+  /// Whether the control is enabled. When false the control is disabled even
+  /// if an Action answers [intent]. For the kit's own wrappers.
+  final bool enabled;
+
+  /// Turns the resolved handler into the one a tap runs. For the kit's own
+  /// wrappers: `MenuItem.closesMenu` closes the menu around the action.
+  final VoidCallback Function(VoidCallback handler)? wrapHandler;
+
   final double radius;
   final BorderRadius? borderRadius;
   final EdgeInsetsGeometry padding;
@@ -142,7 +152,10 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
-    final handler = intentHandler(context, widget.intent);
+    final lookup = widget.enabled ? intentHandler(context, widget.intent) : null;
+    final handler = lookup == null
+        ? null
+        : widget.wrapHandler?.call(lookup) ?? lookup;
     final enabled = handler != null && !widget.busy;
     final tip = widget.tooltip;
     // ControlMark's identifier already introduces the button's node when it

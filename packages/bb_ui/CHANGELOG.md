@@ -14,6 +14,14 @@ Additive; defaults look as before.
   hints, tooltips and the touch target. `PrimaryButton`, `SecondaryButton`,
   `TextBtn` and `IconBtn` forward to it and look and behave as before.
   `Pressable.command` passes a command id to its tooltip.
+- New `ListRow` widget built on `Pressable`: a menu row by default, or the
+  48 px sheet row with `tall: true`, with optional icon or leading widget,
+  detail, trailing, shortcut key cap, selected, danger and busy states.
+  `MenuItem` and `SheetItem` forward to it and look and behave as before, except
+  that a disabled tall row (a disabled `SheetItem`) now uses the
+  `MenuItem` disabled look: label and icon in `textDisabled`, with the danger
+  colour dropped, instead of `Alpha.muted` opacity. `Pressable` gains
+  `enabled` and `wrapHandler` for the kit's own wrappers.
 
 ## 0.19.1
 
