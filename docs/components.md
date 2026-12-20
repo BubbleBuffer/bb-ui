@@ -98,6 +98,408 @@ The primary action on a view, filled in the accent colour.
   <img src="../apps/gallery/test/goldens/components/PrimaryButton/expand_light.png" alt="PrimaryButton, Expand">
 </picture>
 
+### SecondaryButton
+
+A bordered button for a second action beside the main one.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/default_light.png" alt="SecondaryButton, Default">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/with-icon_light.png" alt="SecondaryButton, With icon">
+</picture>
+
+#### Danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/danger_light.png" alt="SecondaryButton, Danger">
+</picture>
+
+#### With key hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/with-key-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/with-key-hint_light.png" alt="SecondaryButton, With key hint">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/disabled_light.png" alt="SecondaryButton, Disabled">
+</picture>
+
+#### size xs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-xs_light.png" alt="SecondaryButton, size xs">
+</picture>
+
+#### size sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-sm_light.png" alt="SecondaryButton, size sm">
+</picture>
+
+#### size md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-md_light.png" alt="SecondaryButton, size md">
+</picture>
+
+#### size dense
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-dense_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-dense_light.png" alt="SecondaryButton, size dense">
+</picture>
+
+#### size lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-lg_light.png" alt="SecondaryButton, size lg">
+</picture>
+
+#### size xl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-xl_light.png" alt="SecondaryButton, size xl">
+</picture>
+
+#### size standard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-standard_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-standard_light.png" alt="SecondaryButton, size standard">
+</picture>
+
+#### size xxl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-xxl_light.png" alt="SecondaryButton, size xxl">
+</picture>
+
+### OutlineButton
+
+A secondary button with a thin outline and no fill.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/OutlineButton/default_light.png" alt="OutlineButton, Default">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/OutlineButton/with-icon_light.png" alt="OutlineButton, With icon">
+</picture>
+
+#### Danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/OutlineButton/danger_light.png" alt="OutlineButton, Danger">
+</picture>
+
+#### With key hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/with-key-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/OutlineButton/with-key-hint_light.png" alt="OutlineButton, With key hint">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/OutlineButton/disabled_light.png" alt="OutlineButton, Disabled">
+</picture>
+
+### TextBtn
+
+A button shown as plain text, with a hover background, for quiet actions.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/default_light.png" alt="TextBtn, Default">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/with-icon_light.png" alt="TextBtn, With icon">
+</picture>
+
+#### With key hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/with-key-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/with-key-hint_light.png" alt="TextBtn, With key hint">
+</picture>
+
+#### Colour
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/colour_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/colour_light.png" alt="TextBtn, Colour">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/disabled_light.png" alt="TextBtn, Disabled">
+</picture>
+
+#### size xs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-xs_light.png" alt="TextBtn, size xs">
+</picture>
+
+#### size sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-sm_light.png" alt="TextBtn, size sm">
+</picture>
+
+#### size md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-md_light.png" alt="TextBtn, size md">
+</picture>
+
+#### size dense
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-dense_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-dense_light.png" alt="TextBtn, size dense">
+</picture>
+
+#### size lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-lg_light.png" alt="TextBtn, size lg">
+</picture>
+
+#### size xl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-xl_light.png" alt="TextBtn, size xl">
+</picture>
+
+#### size standard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-standard_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-standard_light.png" alt="TextBtn, size standard">
+</picture>
+
+#### size xxl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextBtn/size-xxl_light.png" alt="TextBtn, size xxl">
+</picture>
+
+### IconBtn
+
+A square button that shows only an icon, for compact actions.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/default_light.png" alt="IconBtn, Default">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/selected_light.png" alt="IconBtn, Selected">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/disabled_light.png" alt="IconBtn, Disabled">
+</picture>
+
+#### Tooltip
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/tooltip_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/tooltip_light.png" alt="IconBtn, Tooltip">
+</picture>
+
+#### size xs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-xs_light.png" alt="IconBtn, size xs">
+</picture>
+
+#### size sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-sm_light.png" alt="IconBtn, size sm">
+</picture>
+
+#### size md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-md_light.png" alt="IconBtn, size md">
+</picture>
+
+#### size dense
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-dense_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-dense_light.png" alt="IconBtn, size dense">
+</picture>
+
+#### size lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-lg_light.png" alt="IconBtn, size lg">
+</picture>
+
+#### size xl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-xl_light.png" alt="IconBtn, size xl">
+</picture>
+
+#### size standard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-standard_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-standard_light.png" alt="IconBtn, size standard">
+</picture>
+
+#### size xxl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/size-xxl_light.png" alt="IconBtn, size xxl">
+</picture>
+
+#### glyph xs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-xs_light.png" alt="IconBtn, glyph xs">
+</picture>
+
+#### glyph sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-sm_light.png" alt="IconBtn, glyph sm">
+</picture>
+
+#### glyph md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-md_light.png" alt="IconBtn, glyph md">
+</picture>
+
+#### glyph lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-lg_light.png" alt="IconBtn, glyph lg">
+</picture>
+
+#### glyph xl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-xl_light.png" alt="IconBtn, glyph xl">
+</picture>
+
+#### glyph xxl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-xxl_light.png" alt="IconBtn, glyph xxl">
+</picture>
+
+### CopyButton
+
+A small icon button that copies text and shows a tick for a moment.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CopyButton/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CopyButton/default_light.png" alt="CopyButton, Default">
+</picture>
+
+#### size lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CopyButton/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CopyButton/size-lg_light.png" alt="CopyButton, size lg">
+</picture>
+
+### FooterAction
+
+A quiet text action for the bottom of a card, filled when it is the main one.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FooterAction/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FooterAction/default_light.png" alt="FooterAction, Default">
+</picture>
+
+#### Main
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FooterAction/main_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FooterAction/main_light.png" alt="FooterAction, Main">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FooterAction/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FooterAction/disabled_light.png" alt="FooterAction, Disabled">
+</picture>
+
 ### Pressable
 
 The one base for pressable controls: state, semantics, tooltip and touch size.
@@ -199,6 +601,380 @@ The one button widget: primary, secondary and quiet kinds, plus icon-only, with 
   <img src="../apps/gallery/test/goldens/components/Button/busy_light.png" alt="Button, Busy">
 </picture>
 
+## Fields
+
+### SettingsField
+
+A bordered single-line text field, with optional label, error and trailing button.
+
+#### Empty
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/empty_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/empty_light.png" alt="SettingsField, Empty">
+</picture>
+
+#### Filled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/filled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/filled_light.png" alt="SettingsField, Filled">
+</picture>
+
+#### Mono
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/mono_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/mono_light.png" alt="SettingsField, Mono">
+</picture>
+
+#### With label
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/with-label_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/with-label_light.png" alt="SettingsField, With label">
+</picture>
+
+#### With label and error
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/with-label-and-error_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/with-label-and-error_light.png" alt="SettingsField, With label and error">
+</picture>
+
+#### With trailing button
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/with-trailing-button_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/with-trailing-button_light.png" alt="SettingsField, With trailing button">
+</picture>
+
+#### Read only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/read-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsField/read-only_light.png" alt="SettingsField, Read only">
+</picture>
+
+### PlainField
+
+A plain text field that can wrap over several lines and a frame that draws its border.
+
+Also: FieldFrame
+
+#### Empty, in a FieldFrame
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PlainField/empty-in-a-fieldframe_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PlainField/empty-in-a-fieldframe_light.png" alt="PlainField, Empty, in a FieldFrame">
+</picture>
+
+#### With leading icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PlainField/with-leading-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PlainField/with-leading-icon_light.png" alt="PlainField, With leading icon">
+</picture>
+
+#### Wrapping over three lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PlainField/wrapping-over-three-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PlainField/wrapping-over-three-lines_light.png" alt="PlainField, Wrapping over three lines">
+</picture>
+
+#### Two to four lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PlainField/two-to-four-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PlainField/two-to-four-lines_light.png" alt="PlainField, Two to four lines">
+</picture>
+
+#### Read only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PlainField/read-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PlainField/read-only_light.png" alt="PlainField, Read only">
+</picture>
+
+### SearchField
+
+The search box with a magnifier before the text and a clear button when it has text.
+
+#### Empty
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchField/empty_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchField/empty_light.png" alt="SearchField, Empty">
+</picture>
+
+#### With text
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchField/with-text_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchField/with-text_light.png" alt="SearchField, With text">
+</picture>
+
+### ObscuredField
+
+A field that hides what is typed, for entering a passphrase.
+
+#### Empty
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ObscuredField/empty_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ObscuredField/empty_light.png" alt="ObscuredField, Empty">
+</picture>
+
+#### Typed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ObscuredField/typed_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ObscuredField/typed_light.png" alt="ObscuredField, Typed">
+</picture>
+
+### CopyableText
+
+Monospace text with a copy button, shown in a box or inline after the text.
+
+#### Block
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CopyableText/block_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CopyableText/block_light.png" alt="CopyableText, Block">
+</picture>
+
+#### Inline
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CopyableText/inline_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CopyableText/inline_light.png" alt="CopyableText, Inline">
+</picture>
+
+## Choices and values
+
+### Toggle
+
+A switch that turns one setting on or off, with an optional label.
+
+#### Off and on
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Toggle/off-and-on_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Toggle/off-and-on_light.png" alt="Toggle, Off and on">
+</picture>
+
+#### On
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Toggle/on_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Toggle/on_light.png" alt="Toggle, On">
+</picture>
+
+#### Disabled, off
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Toggle/disabled-off_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Toggle/disabled-off_light.png" alt="Toggle, Disabled, off">
+</picture>
+
+#### Disabled, on
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Toggle/disabled-on_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Toggle/disabled-on_light.png" alt="Toggle, Disabled, on">
+</picture>
+
+#### With label
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Toggle/with-label_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Toggle/with-label_light.png" alt="Toggle, With label">
+</picture>
+
+#### Pending
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Toggle/pending_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Toggle/pending_light.png" alt="Toggle, Pending">
+</picture>
+
+### StacksCheckbox
+
+A square checkbox that shows whether a task is checked, with read-only and disabled forms.
+
+#### Unchecked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StacksCheckbox/unchecked_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StacksCheckbox/unchecked_light.png" alt="StacksCheckbox, Unchecked">
+</picture>
+
+#### Checked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StacksCheckbox/checked_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StacksCheckbox/checked_light.png" alt="StacksCheckbox, Checked">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StacksCheckbox/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StacksCheckbox/disabled_light.png" alt="StacksCheckbox, Disabled">
+</picture>
+
+#### Disabled, checked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StacksCheckbox/disabled-checked_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StacksCheckbox/disabled-checked_light.png" alt="StacksCheckbox, Disabled, checked">
+</picture>
+
+#### Read-only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StacksCheckbox/read-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StacksCheckbox/read-only_light.png" alt="StacksCheckbox, Read-only">
+</picture>
+
+#### Size
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StacksCheckbox/size_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StacksCheckbox/size_light.png" alt="StacksCheckbox, Size">
+</picture>
+
+### Segmented
+
+A row of mutually exclusive options where one segment is selected.
+
+Also: SegmentOption
+
+#### Text
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Segmented/text_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Segmented/text_light.png" alt="Segmented, Text">
+</picture>
+
+#### Icons
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Segmented/icons_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Segmented/icons_light.png" alt="Segmented, Icons">
+</picture>
+
+#### Expand
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Segmented/expand_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Segmented/expand_light.png" alt="Segmented, Expand">
+</picture>
+
+#### Nothing selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Segmented/nothing-selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Segmented/nothing-selected_light.png" alt="Segmented, Nothing selected">
+</picture>
+
+#### Selected segment answers again
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Segmented/selected-segment-answers-again_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Segmented/selected-segment-answers-again_light.png" alt="Segmented, Selected segment answers again">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Segmented/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Segmented/disabled_light.png" alt="Segmented, Disabled">
+</picture>
+
+### SelectButton
+
+A value with a chevron that opens a menu of choices to pick from.
+
+#### Menu or sheet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SelectButton/menu-or-sheet_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SelectButton/menu-or-sheet_light.png" alt="SelectButton, Menu or sheet">
+</picture>
+
+#### Placeholder
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SelectButton/placeholder_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SelectButton/placeholder_light.png" alt="SelectButton, Placeholder">
+</picture>
+
+#### Header and details
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SelectButton/header-and-details_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SelectButton/header-and-details_light.png" alt="SelectButton, Header and details">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SelectButton/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SelectButton/disabled_light.png" alt="SelectButton, Disabled">
+</picture>
+
+### SwatchGrid
+
+A wrapped grid of colour swatches with an optional "none" choice.
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SwatchGrid/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SwatchGrid/selected_light.png" alt="SwatchGrid, Selected">
+</picture>
+
+#### With none
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SwatchGrid/with-none_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SwatchGrid/with-none_light.png" alt="SwatchGrid, With none">
+</picture>
+
+### SwatchButton
+
+A square colour swatch button that shows a colour or a "none" mark.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SwatchButton/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SwatchButton/default_light.png" alt="SwatchButton, Default">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SwatchButton/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SwatchButton/selected_light.png" alt="SwatchButton, Selected">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SwatchButton/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SwatchButton/disabled_light.png" alt="SwatchButton, Disabled">
+</picture>
+
+#### Display only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SwatchButton/display-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SwatchButton/display-only_light.png" alt="SwatchButton, Display only">
+</picture>
+
 ## Menus and popovers
 
 ### MenuItem
@@ -224,6 +1000,71 @@ One command row inside a menu, with optional icon, shortcut and detail.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MenuItem/closesmenu_dark.png">
   <img src="../apps/gallery/test/goldens/components/MenuItem/closesmenu_light.png" alt="MenuItem, closesMenu">
+</picture>
+
+### MenuList
+
+A menu surface holding command rows and separators, with an optional header.
+
+Also: MenuSurface, MenuHeader, MenuSeparator
+
+#### With header
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MenuList/with-header_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MenuList/with-header_light.png" alt="MenuList, With header">
+</picture>
+
+#### On a bare surface
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MenuList/on-a-bare-surface_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MenuList/on-a-bare-surface_light.png" alt="MenuList, On a bare surface">
+</picture>
+
+### AppTooltip
+
+A small elevated label that names an icon-only button, with its shortcut.
+
+#### Label (hover)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AppTooltip/label-hover_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AppTooltip/label-hover_light.png" alt="AppTooltip, Label (hover)">
+</picture>
+
+#### With shortcut (hover)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AppTooltip/with-shortcut-hover_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AppTooltip/with-shortcut-hover_light.png" alt="AppTooltip, With shortcut (hover)">
+</picture>
+
+### Keycap
+
+A small key label showing one shortcut key or a key chord.
+
+Also: KeyChord
+
+#### Key
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Keycap/key_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Keycap/key_light.png" alt="Keycap, Key">
+</picture>
+
+#### Raised
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Keycap/raised_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Keycap/raised_light.png" alt="Keycap, Raised">
+</picture>
+
+#### Chord
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Keycap/chord_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Keycap/chord_light.png" alt="Keycap, Chord">
 </picture>
 
 ## Dialogs and sheets
@@ -269,7 +1110,227 @@ Also: showConfirm
   <img src="../apps/gallery/test/goldens/components/ConfirmBox/static-danger_light.png" alt="ConfirmBox, Static, danger">
 </picture>
 
+### DialogButton
+
+A wide button for the bottom of a dialog, filled or outlined.
+
+#### Outlined
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/outlined_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButton/outlined_light.png" alt="DialogButton, Outlined">
+</picture>
+
+#### Filled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/filled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButton/filled_light.png" alt="DialogButton, Filled">
+</picture>
+
+#### Filled, danger colour
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/filled-danger-colour_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButton/filled-danger-colour_light.png" alt="DialogButton, Filled, danger colour">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButton/disabled_light.png" alt="DialogButton, Disabled">
+</picture>
+
+### InputBox
+
+A framed field that holds one line of text, such as a folder path in a dialog.
+
+#### Path field
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/InputBox/path-field_dark.png">
+  <img src="../apps/gallery/test/goldens/components/InputBox/path-field_light.png" alt="InputBox, Path field">
+</picture>
+
+### PanelRow
+
+A tappable row inside a panel list, with selected and unavailable looks.
+
+#### Rows
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PanelRow/rows_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PanelRow/rows_light.png" alt="PanelRow, Rows">
+</picture>
+
+### ModalPanelRoute
+
+A centred panel shown over the dimmed page, closed with Escape or a tap outside.
+
+Also: showModalPanel
+
+#### Panel
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ModalPanelRoute/panel_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ModalPanelRoute/panel_light.png" alt="ModalPanelRoute, Panel">
+</picture>
+
+### ScreenScaffold
+
+A full-screen page with a back button, a title and a body.
+
+Also: pushScreen
+
+#### Full screen
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ScreenScaffold/full-screen_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ScreenScaffold/full-screen_light.png" alt="ScreenScaffold, Full screen">
+</picture>
+
+### SheetSurface
+
+The rounded bottom sheet that rises from the lower edge and closes when dragged down.
+
+Also: SheetHeader, SheetItem, showSheet
+
+#### Sheet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SheetSurface/sheet_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SheetSurface/sheet_light.png" alt="SheetSurface, Sheet">
+</picture>
+
+#### Static
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SheetSurface/static_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SheetSurface/static_light.png" alt="SheetSurface, Static">
+</picture>
+
+### PickerSheet
+
+A searchable picker of grouped rows, shown as a bottom sheet on a phone or a centred panel.
+
+Also: PickerGroup, PickerSearch, showPickerSheet
+
+#### Picker
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PickerSheet/picker_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PickerSheet/picker_light.png" alt="PickerSheet, Picker">
+</picture>
+
 ## Lists and rows
+
+### MarkedRow
+
+One list row with a colour bar or dot marking its section or chapter.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedRow/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedRow/default_light.png" alt="MarkedRow, Default">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedRow/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedRow/disabled_light.png" alt="MarkedRow, Disabled">
+</picture>
+
+#### Dot, small
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedRow/dot-small_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedRow/dot-small_light.png" alt="MarkedRow, Dot, small">
+</picture>
+
+#### Detail and trailing
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedRow/detail-and-trailing_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedRow/detail-and-trailing_light.png" alt="MarkedRow, Detail and trailing">
+</picture>
+
+#### Tappable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedRow/tappable_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedRow/tappable_light.png" alt="MarkedRow, Tappable">
+</picture>
+
+### MarkedList
+
+A column of colour-marked rows, optionally with hairlines between them.
+
+#### Plain
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedList/plain_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedList/plain_light.png" alt="MarkedList, Plain">
+</picture>
+
+#### Divided
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MarkedList/divided_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MarkedList/divided_light.png" alt="MarkedList, Divided">
+</picture>
+
+### TreeRow
+
+One row in a hierarchical tree, with indentation, expand chevron and actions.
+
+#### Tree
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TreeRow/tree_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TreeRow/tree_light.png" alt="TreeRow, Tree">
+</picture>
+
+#### Trailing actions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TreeRow/trailing-actions_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TreeRow/trailing-actions_light.png" alt="TreeRow, Trailing actions">
+</picture>
+
+### ReferenceChip
+
+A small label with a colour dot that links to a place inside running text.
+
+#### Label
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ReferenceChip/label_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ReferenceChip/label_light.png" alt="ReferenceChip, Label">
+</picture>
+
+#### Other colour
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ReferenceChip/other-colour_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ReferenceChip/other-colour_light.png" alt="ReferenceChip, Other colour">
+</picture>
+
+#### Tappable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ReferenceChip/tappable_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ReferenceChip/tappable_light.png" alt="ReferenceChip, Tappable">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ReferenceChip/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ReferenceChip/disabled_light.png" alt="ReferenceChip, Disabled">
+</picture>
 
 ### ListRow
 
@@ -350,4 +1411,1347 @@ One list or menu row built on Pressable, with icon, detail, shortcut, danger, bu
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/tall-no-action-answers_dark.png">
   <img src="../apps/gallery/test/goldens/components/ListRow/tall-no-action-answers_light.png" alt="ListRow, Tall, no Action answers">
+</picture>
+
+## Panels and settings
+
+### SettingsRow
+
+One setting with a label, optional description and its control on the right.
+
+#### With a toggle
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsRow/with-a-toggle_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsRow/with-a-toggle_light.png" alt="SettingsRow, With a toggle">
+</picture>
+
+#### Label only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsRow/label-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsRow/label-only_light.png" alt="SettingsRow, Label only">
+</picture>
+
+#### Stacked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsRow/stacked_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsRow/stacked_light.png" alt="SettingsRow, Stacked">
+</picture>
+
+### SettingsHeading
+
+A section title with a hairline below and an optional action button.
+
+#### Heading
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsHeading/heading_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsHeading/heading_light.png" alt="SettingsHeading, Heading">
+</picture>
+
+#### Primary
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsHeading/primary_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsHeading/primary_light.png" alt="SettingsHeading, Primary">
+</picture>
+
+#### With action
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsHeading/with-action_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SettingsHeading/with-action_light.png" alt="SettingsHeading, With action">
+</picture>
+
+### SectionHeader
+
+A screen section title with an optional subtitle and action.
+
+#### Large
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SectionHeader/large_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SectionHeader/large_light.png" alt="SectionHeader, Large">
+</picture>
+
+#### Small
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SectionHeader/small_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SectionHeader/small_light.png" alt="SectionHeader, Small">
+</picture>
+
+### SectionLabel
+
+A small label above a group of rows, with an optional icon.
+
+#### Label
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SectionLabel/label_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SectionLabel/label_light.png" alt="SectionLabel, Label">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SectionLabel/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SectionLabel/with-icon_light.png" alt="SectionLabel, With icon">
+</picture>
+
+### PropertySection
+
+A titled collapsible group of inspector rows for editing properties.
+
+Also: PropertyRow
+
+#### With rows
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PropertySection/with-rows_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PropertySection/with-rows_light.png" alt="PropertySection, With rows">
+</picture>
+
+#### Collapsed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PropertySection/collapsed_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PropertySection/collapsed_light.png" alt="PropertySection, Collapsed">
+</picture>
+
+### FoldableStackCard
+
+A card that folds open to reveal its body and footer, optionally stacked.
+
+#### Closed, stacked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FoldableStackCard/closed-stacked_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FoldableStackCard/closed-stacked_light.png" alt="FoldableStackCard, Closed, stacked">
+</picture>
+
+#### With footer
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FoldableStackCard/with-footer_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FoldableStackCard/with-footer_light.png" alt="FoldableStackCard, With footer">
+</picture>
+
+## Status and feedback
+
+### NoticeBanner
+
+An inline message that says what happened, what is still true and the next step.
+
+Also: DismissScope
+
+#### info
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/info_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/info_light.png" alt="NoticeBanner, info">
+</picture>
+
+#### success
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/success_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/success_light.png" alt="NoticeBanner, success">
+</picture>
+
+#### attention
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/attention_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/attention_light.png" alt="NoticeBanner, attention">
+</picture>
+
+#### danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/danger_light.png" alt="NoticeBanner, danger">
+</picture>
+
+#### With actions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/with-actions_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/with-actions_light.png" alt="NoticeBanner, With actions">
+</picture>
+
+#### Message only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/message-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/message-only_light.png" alt="NoticeBanner, Message only">
+</picture>
+
+#### Compact
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/compact_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/compact_light.png" alt="NoticeBanner, Compact">
+</picture>
+
+#### Dismissible
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoticeBanner/dismissible_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoticeBanner/dismissible_light.png" alt="NoticeBanner, Dismissible">
+</picture>
+
+### EmptyState
+
+What a list or screen shows when it has nothing yet, with a step to add something.
+
+#### Message and action
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EmptyState/message-and-action_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EmptyState/message-and-action_light.png" alt="EmptyState, Message and action">
+</picture>
+
+#### Title only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EmptyState/title-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EmptyState/title-only_light.png" alt="EmptyState, Title only">
+</picture>
+
+#### Without icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EmptyState/without-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EmptyState/without-icon_light.png" alt="EmptyState, Without icon">
+</picture>
+
+### ToastCard
+
+A brief card shown over the page to confirm an action, with a line that counts down.
+
+Also: showToast
+
+#### Toast
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToastCard/toast_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ToastCard/toast_light.png" alt="ToastCard, Toast">
+</picture>
+
+#### Static, with progress
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToastCard/static-with-progress_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ToastCard/static-with-progress_light.png" alt="ToastCard, Static, with progress">
+</picture>
+
+#### With content
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToastCard/with-content_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ToastCard/with-content_light.png" alt="ToastCard, With content">
+</picture>
+
+### StatusPill
+
+A short word in a pill that shows the status of something, repeated by a mark or icon.
+
+#### online
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/online_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/online_light.png" alt="StatusPill, online">
+</picture>
+
+#### offline
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/offline_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/offline_light.png" alt="StatusPill, offline">
+</picture>
+
+#### active
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/active_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/active_light.png" alt="StatusPill, active">
+</picture>
+
+#### attention
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/attention_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/attention_light.png" alt="StatusPill, attention">
+</picture>
+
+#### danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/danger_light.png" alt="StatusPill, danger">
+</picture>
+
+#### positive
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/positive_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/positive_light.png" alt="StatusPill, positive">
+</picture>
+
+#### neutral
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/neutral_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/neutral_light.png" alt="StatusPill, neutral">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/with-icon_light.png" alt="StatusPill, With icon">
+</picture>
+
+### ProgressBar
+
+A thin bar that shows how much of a task is done, or that work is under way.
+
+#### Value
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProgressBar/value_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProgressBar/value_light.png" alt="ProgressBar, Value">
+</picture>
+
+#### Thick, square, own colours
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProgressBar/thick-square-own-colours_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProgressBar/thick-square-own-colours_light.png" alt="ProgressBar, Thick, square, own colours">
+</picture>
+
+#### Done
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProgressBar/done_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProgressBar/done_light.png" alt="ProgressBar, Done">
+</picture>
+
+#### Unknown
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProgressBar/unknown_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProgressBar/unknown_light.png" alt="ProgressBar, Unknown">
+</picture>
+
+#### Colour
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProgressBar/colour_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProgressBar/colour_light.png" alt="ProgressBar, Colour">
+</picture>
+
+### Spinner
+
+A small rotating arc that shows the app is busy for a moment.
+
+#### size xs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Spinner/size-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Spinner/size-xs_light.png" alt="Spinner, size xs">
+</picture>
+
+#### size sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Spinner/size-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Spinner/size-sm_light.png" alt="Spinner, size sm">
+</picture>
+
+#### size md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Spinner/size-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Spinner/size-md_light.png" alt="Spinner, size md">
+</picture>
+
+#### size lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Spinner/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Spinner/size-lg_light.png" alt="Spinner, size lg">
+</picture>
+
+#### size xl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Spinner/size-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Spinner/size-xl_light.png" alt="Spinner, size xl">
+</picture>
+
+#### size xxl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Spinner/size-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Spinner/size-xxl_light.png" alt="Spinner, size xxl">
+</picture>
+
+## Search
+
+### SearchPanel
+
+A search field with filter chips, grouped results and keyboard selection.
+
+#### Live
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchPanel/live_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchPanel/live_light.png" alt="SearchPanel, Live">
+</picture>
+
+### SearchResultRow
+
+One search result showing its icon, marked title, snippet and type.
+
+#### With type label
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchResultRow/with-type-label_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchResultRow/with-type-label_light.png" alt="SearchResultRow, With type label">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchResultRow/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchResultRow/disabled_light.png" alt="SearchResultRow, Disabled">
+</picture>
+
+#### Muted title
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchResultRow/muted-title_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchResultRow/muted-title_light.png" alt="SearchResultRow, Muted title">
+</picture>
+
+#### Stand-in title
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchResultRow/stand-in-title_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchResultRow/stand-in-title_light.png" alt="SearchResultRow, Stand-in title">
+</picture>
+
+### SearchResultsList
+
+A grouped list of search results that reports the row the user picks.
+
+Also: SearchGroupHeader
+
+#### Grouped
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchResultsList/grouped_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchResultsList/grouped_light.png" alt="SearchResultsList, Grouped">
+</picture>
+
+### SearchTypeChips
+
+A row of filter chips for narrowing search results by kind.
+
+#### Single choice
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchTypeChips/single-choice_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchTypeChips/single-choice_light.png" alt="SearchTypeChips, Single choice">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchTypeChips/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchTypeChips/disabled_light.png" alt="SearchTypeChips, Disabled">
+</picture>
+
+#### Removable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchTypeChips/removable_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SearchTypeChips/removable_light.png" alt="SearchTypeChips, Removable">
+</picture>
+
+### HighlightedText
+
+Text with the matching parts of a search marked in colour.
+
+#### Marked ranges
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/HighlightedText/marked-ranges_dark.png">
+  <img src="../apps/gallery/test/goldens/components/HighlightedText/marked-ranges_light.png" alt="HighlightedText, Marked ranges">
+</picture>
+
+### CommandPalette
+
+A searchable popup of commands, grouped and run from the keyboard.
+
+Also: CommandPaletteActions, showCommandPalette
+
+#### Palette
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CommandPalette/palette_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CommandPalette/palette_light.png" alt="CommandPalette, Palette">
+</picture>
+
+#### Static
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CommandPalette/static_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CommandPalette/static_light.png" alt="CommandPalette, Static">
+</picture>
+
+#### With a query
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CommandPalette/with-a-query_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CommandPalette/with-a-query_light.png" alt="CommandPalette, With a query">
+</picture>
+
+#### By Intent
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CommandPalette/by-intent_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CommandPalette/by-intent_light.png" alt="CommandPalette, By Intent">
+</picture>
+
+## Devices and session
+
+### DeviceRow
+
+One row for a device in a list: its name, status, identifier and action.
+
+#### Online, selectable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DeviceRow/online-selectable_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DeviceRow/online-selectable_light.png" alt="DeviceRow, Online, selectable">
+</picture>
+
+#### Hosting
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DeviceRow/hosting_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DeviceRow/hosting_light.png" alt="DeviceRow, Hosting">
+</picture>
+
+#### No Action answers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DeviceRow/no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DeviceRow/no-action-answers_light.png" alt="DeviceRow, No Action answers">
+</picture>
+
+#### Offline, unavailable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DeviceRow/offline-unavailable_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DeviceRow/offline-unavailable_light.png" alt="DeviceRow, Offline, unavailable">
+</picture>
+
+### DetailPanel
+
+A panel of facts about the selected item: its name, identifier, rows and actions.
+
+#### With rows and actions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DetailPanel/with-rows-and-actions_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DetailPanel/with-rows-and-actions_light.png" alt="DetailPanel, With rows and actions">
+</picture>
+
+### KeyValueRow
+
+A labelled value on one line, for facts in a panel or on its own.
+
+#### Plain
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyValueRow/plain_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyValueRow/plain_light.png" alt="KeyValueRow, Plain">
+</picture>
+
+#### Mono
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyValueRow/mono_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyValueRow/mono_light.png" alt="KeyValueRow, Mono">
+</picture>
+
+#### Copyable, mono
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyValueRow/copyable-mono_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyValueRow/copyable-mono_light.png" alt="KeyValueRow, Copyable, mono">
+</picture>
+
+#### With trailing icon button
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyValueRow/with-trailing-icon-button_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyValueRow/with-trailing-icon-button_light.png" alt="KeyValueRow, With trailing icon button">
+</picture>
+
+### CodeField
+
+A text field for a code or identifier, grouped and in capitals.
+
+#### Typing
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeField/typing_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeField/typing_light.png" alt="CodeField, Typing">
+</picture>
+
+#### Filled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeField/filled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeField/filled_light.png" alt="CodeField, Filled">
+</picture>
+
+### CodeDisplay
+
+A code or number shown in large grouped characters to type or compare.
+
+#### Medium
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeDisplay/medium_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeDisplay/medium_light.png" alt="CodeDisplay, Medium">
+</picture>
+
+#### Large
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeDisplay/large_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeDisplay/large_light.png" alt="CodeDisplay, Large">
+</picture>
+
+### OneTimeCode
+
+A one-time code with a label, copy button and a caption saying how long it lasts.
+
+#### Caption and copy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OneTimeCode/caption-and-copy_dark.png">
+  <img src="../apps/gallery/test/goldens/components/OneTimeCode/caption-and-copy_light.png" alt="OneTimeCode, Caption and copy">
+</picture>
+
+### ComparisonNumber
+
+The number both devices show for the person to compare, with a label and caption.
+
+#### Comparison
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ComparisonNumber/comparison_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ComparisonNumber/comparison_light.png" alt="ComparisonNumber, Comparison">
+</picture>
+
+### QrFrame
+
+A light square with the quiet zone around a QR code and an optional caption.
+
+#### Quiet zone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/QrFrame/quiet-zone_dark.png">
+  <img src="../apps/gallery/test/goldens/components/QrFrame/quiet-zone_light.png" alt="QrFrame, Quiet zone">
+</picture>
+
+### DisplayPicker
+
+A map and list for picking which screen to show, with the chosen one marked.
+
+Also: DisplayInfo
+
+#### Map and list
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DisplayPicker/map-and-list_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DisplayPicker/map-and-list_light.png" alt="DisplayPicker, Map and list">
+</picture>
+
+### EdgeTab
+
+A small tab at the top edge of a full screen showing the connection.
+
+#### Resting
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeTab/resting_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EdgeTab/resting_light.png" alt="EdgeTab, Resting">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeTab/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EdgeTab/disabled_light.png" alt="EdgeTab, Disabled">
+</picture>
+
+#### Opened
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeTab/opened_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EdgeTab/opened_light.png" alt="EdgeTab, Opened">
+</picture>
+
+### EdgeStrip
+
+The open strip of session controls at the top edge, grouped and scrollable.
+
+Also: EdgeStripButton
+
+#### Groups
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeStrip/groups_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EdgeStrip/groups_light.png" alt="EdgeStrip, Groups">
+</picture>
+
+### MetricsPanel
+
+A corner panel of live measurements with a title, trend line and value rows.
+
+Also: Metric
+
+#### With a trend
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MetricsPanel/with-a-trend_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MetricsPanel/with-a-trend_light.png" alt="MetricsPanel, With a trend">
+</picture>
+
+#### Metrics only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MetricsPanel/metrics-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MetricsPanel/metrics-only_light.png" alt="MetricsPanel, Metrics only">
+</picture>
+
+### Sparkline
+
+A small trend line through values, scaled to fit its box.
+
+#### Trend
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Sparkline/trend_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Sparkline/trend_light.png" alt="Sparkline, Trend">
+</picture>
+
+## Editor controls
+
+### ToolRail
+
+A vertical or horizontal strip of tool buttons for an editor bar.
+
+Also: ToolButton, ToolRailSeparator
+
+#### Vertical
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToolRail/vertical_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ToolRail/vertical_light.png" alt="ToolRail, Vertical">
+</picture>
+
+#### Horizontal
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToolRail/horizontal_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ToolRail/horizontal_light.png" alt="ToolRail, Horizontal">
+</picture>
+
+### NumberField
+
+A small number field that can be typed in, scrubbed or stepped with arrow keys.
+
+#### Scrub
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NumberField/scrub_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NumberField/scrub_light.png" alt="NumberField, Scrub">
+</picture>
+
+#### Unit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NumberField/unit_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NumberField/unit_light.png" alt="NumberField, Unit">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NumberField/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NumberField/disabled_light.png" alt="NumberField, Disabled">
+</picture>
+
+### BbSlider
+
+A horizontal slider for choosing a value, with optional steps and keyboard control.
+
+#### Continuous
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BbSlider/continuous_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BbSlider/continuous_light.png" alt="BbSlider, Continuous">
+</picture>
+
+#### Steps
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BbSlider/steps_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BbSlider/steps_light.png" alt="BbSlider, Steps">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BbSlider/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BbSlider/disabled_light.png" alt="BbSlider, Disabled">
+</picture>
+
+### ColorPickerPanel
+
+A colour picker with a saturation area, hue and alpha sliders and a hex field.
+
+Also: showColorPicker
+
+#### Panel
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ColorPickerPanel/panel_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ColorPickerPanel/panel_light.png" alt="ColorPickerPanel, Panel">
+</picture>
+
+#### No alpha
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ColorPickerPanel/no-alpha_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ColorPickerPanel/no-alpha_light.png" alt="ColorPickerPanel, No alpha">
+</picture>
+
+#### Popover
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ColorPickerPanel/popover_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ColorPickerPanel/popover_light.png" alt="ColorPickerPanel, Popover">
+</picture>
+
+## Canvas and viewport
+
+### BbCanvas
+
+A movable, zoomable surface that draws content and sends pointer input to a tool.
+
+Also: BbViewportActions
+
+#### Grid with shapes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BbCanvas/grid-with-shapes_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BbCanvas/grid-with-shapes_light.png" alt="BbCanvas, Grid with shapes">
+</picture>
+
+### BbViewportTransform
+
+Lets a widget tree pan and zoom with the canvas, like a picture or video.
+
+#### Widget tree
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BbViewportTransform/widget-tree_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BbViewportTransform/widget-tree_light.png" alt="BbViewportTransform, Widget tree">
+</picture>
+
+### ZoomControl
+
+A compact strip of zoom out, percentage, zoom in and optional fit buttons.
+
+Also: ZoomActions
+
+#### With fit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ZoomControl/with-fit_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ZoomControl/with-fit_light.png" alt="ZoomControl, With fit">
+</picture>
+
+#### Without fit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ZoomControl/without-fit_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ZoomControl/without-fit_light.png" alt="ZoomControl, Without fit">
+</picture>
+
+## Navigation and focus
+
+### Hover
+
+Wraps any content with consistent hover, press and focus feedback.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Hover/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Hover/default_light.png" alt="Hover, Default">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Hover/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Hover/selected_light.png" alt="Hover, Selected">
+</picture>
+
+#### Lift and border
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Hover/lift-and-border_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Hover/lift-and-border_light.png" alt="Hover, Lift and border">
+</picture>
+
+#### Not tappable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Hover/not-tappable_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Hover/not-tappable_light.png" alt="Hover, Not tappable">
+</picture>
+
+### DpadScope
+
+Lets a D-pad remote move focus with arrows, activate with OK and go back.
+
+Also: DpadFocus
+
+#### Focus group
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DpadScope/focus-group_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DpadScope/focus-group_light.png" alt="DpadScope, Focus group">
+</picture>
+
+### MobileNavigationGesture
+
+Detects a sideways swipe for mobile back navigation without stealing inner scrolls.
+
+#### Swipe
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MobileNavigationGesture/swipe_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MobileNavigationGesture/swipe_light.png" alt="MobileNavigationGesture, Swipe">
+</picture>
+
+## Text and layout
+
+### Gap
+
+An empty space of a set size between items in a row, column or wrap.
+
+#### Space 6.0
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Gap/space-6-0_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Gap/space-6-0_light.png" alt="Gap, Space 6.0">
+</picture>
+
+#### Space 12.0
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Gap/space-12-0_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Gap/space-12-0_light.png" alt="Gap, Space 12.0">
+</picture>
+
+#### Space 24.0
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Gap/space-24-0_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Gap/space-24-0_light.png" alt="Gap, Space 24.0">
+</picture>
+
+### HLine
+
+A thin horizontal divider line, optionally indented from the sides.
+
+#### Rule
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/HLine/rule_dark.png">
+  <img src="../apps/gallery/test/goldens/components/HLine/rule_light.png" alt="HLine, Rule">
+</picture>
+
+#### Indented
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/HLine/indented_dark.png">
+  <img src="../apps/gallery/test/goldens/components/HLine/indented_light.png" alt="HLine, Indented">
+</picture>
+
+### VLine
+
+A thin vertical divider line, optionally given a height.
+
+#### Rule
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/VLine/rule_dark.png">
+  <img src="../apps/gallery/test/goldens/components/VLine/rule_light.png" alt="VLine, Rule">
+</picture>
+
+#### Height
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/VLine/height_dark.png">
+  <img src="../apps/gallery/test/goldens/components/VLine/height_light.png" alt="VLine, Height">
+</picture>
+
+### AdaptiveLayout
+
+Lays its content out as compact, medium or expanded based on its own width.
+
+#### Frame 240
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AdaptiveLayout/frame-240_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AdaptiveLayout/frame-240_light.png" alt="AdaptiveLayout, Frame 240">
+</picture>
+
+#### Frame 600
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AdaptiveLayout/frame-600_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AdaptiveLayout/frame-600_light.png" alt="AdaptiveLayout, Frame 600">
+</picture>
+
+#### Frame 1000
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AdaptiveLayout/frame-1000_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AdaptiveLayout/frame-1000_light.png" alt="AdaptiveLayout, Frame 1000">
+</picture>
+
+### InlineOrStacked
+
+Puts an action beside text on one line, or below it when the space runs out.
+
+#### Frame 240
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/InlineOrStacked/frame-240_dark.png">
+  <img src="../apps/gallery/test/goldens/components/InlineOrStacked/frame-240_light.png" alt="InlineOrStacked, Frame 240">
+</picture>
+
+#### Frame 560
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/InlineOrStacked/frame-560_dark.png">
+  <img src="../apps/gallery/test/goldens/components/InlineOrStacked/frame-560_light.png" alt="InlineOrStacked, Frame 560">
+</picture>
+
+### SystemInsets
+
+Pads content clear of the phone status bar, gesture bar and keyboard.
+
+#### Pane
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SystemInsets/pane_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SystemInsets/pane_light.png" alt="SystemInsets, Pane">
+</picture>
+
+### TabStrip
+
+A row of tabs that chooses which view is shown in one pane.
+
+Also: TabOption
+
+#### Tabs with counts
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TabStrip/tabs-with-counts_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TabStrip/tabs-with-counts_light.png" alt="TabStrip, Tabs with counts">
+</picture>
+
+### ResizeHandle
+
+The thin line between two panes that the user drags to resize them.
+
+#### Between two panes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ResizeHandle/between-two-panes_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ResizeHandle/between-two-panes_light.png" alt="ResizeHandle, Between two panes">
+</picture>
+
+## Icons
+
+### Ico
+
+The set of named icons the app uses for buttons, fields and markers.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Ico/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Ico/default_light.png" alt="Ico, Default">
+</picture>
+
+### Icon20
+
+A named icon drawn at a chosen size and line weight.
+
+#### size xs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/size-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/size-xs_light.png" alt="Icon20, size xs">
+</picture>
+
+#### size sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/size-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/size-sm_light.png" alt="Icon20, size sm">
+</picture>
+
+#### size md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/size-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/size-md_light.png" alt="Icon20, size md">
+</picture>
+
+#### size lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/size-lg_light.png" alt="Icon20, size lg">
+</picture>
+
+#### size xl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/size-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/size-xl_light.png" alt="Icon20, size xl">
+</picture>
+
+#### size xxl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/size-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/size-xxl_light.png" alt="Icon20, size xxl">
+</picture>
+
+#### Stroke hair
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/stroke-hair_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/stroke-hair_light.png" alt="Icon20, Stroke hair">
+</picture>
+
+#### Stroke bold
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/stroke-bold_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/stroke-bold_light.png" alt="Icon20, Stroke bold">
+</picture>
+
+### LucideIcon
+
+A single Lucide glyph, optionally filled under its outline.
+
+#### Outline
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LucideIcon/outline_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LucideIcon/outline_light.png" alt="LucideIcon, Outline">
+</picture>
+
+#### Filled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LucideIcon/filled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LucideIcon/filled_light.png" alt="LucideIcon, Filled">
+</picture>
+
+## Colours
+
+### AppColors
+
+The named colours of a theme, one role for each part of the interface.
+
+Also: KitInks
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AppColors/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AppColors/default_light.png" alt="AppColors, Default">
+</picture>
+
+### ThemeProfile
+
+A whole look picked once at the root: colours per brightness, corner shapes and type.
+
+#### Standard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ThemeProfile/standard_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ThemeProfile/standard_light.png" alt="ThemeProfile, Standard">
+</picture>
+
+#### Pawth
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ThemeProfile/pawth_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ThemeProfile/pawth_light.png" alt="ThemeProfile, Pawth">
+</picture>
+
+## Type, spacing and radii
+
+### TypeScale
+
+The size, line height and weight of every text role, from page title to code.
+
+Also: Weight, NumeralSize
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TypeScale/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TypeScale/default_light.png" alt="TypeScale, Default">
+</picture>
+
+### Space
+
+The spacing scale: every gap, padding, margin and inset in the kit.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Space/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Space/default_light.png" alt="Space, Default">
+</picture>
+
+### Radii
+
+The corner shapes for controls, fields, panels and pills.
+
+Also: Shapes
+
+#### sm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/sm_light.png" alt="Radii, sm">
+</picture>
+
+#### md
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/md_light.png" alt="Radii, md">
+</picture>
+
+#### lg
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/lg_light.png" alt="Radii, lg">
+</picture>
+
+#### sheet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/sheet_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/sheet_light.png" alt="Radii, sheet">
+</picture>
+
+#### ctl
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/ctl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/ctl_light.png" alt="Radii, ctl">
+</picture>
+
+#### field
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/field_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/field_light.png" alt="Radii, field">
+</picture>
+
+#### panel
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/panel_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/panel_light.png" alt="Radii, panel">
+</picture>
+
+#### pill
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/pill_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/pill_light.png" alt="Radii, pill">
+</picture>
+
+### ControlSize
+
+The standard heights for buttons, fields, rows and chips.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ControlSize/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ControlSize/default_light.png" alt="ControlSize, Default">
+</picture>
+
+### IconSize
+
+The set sizes for icons, each with a line weight that stays even.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconSize/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/IconSize/default_light.png" alt="IconSize, Default">
+</picture>
+
+### Widths
+
+The set widths of floating, side and centred surfaces such as menus and dialogs.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Widths/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Widths/default_light.png" alt="Widths, Default">
+</picture>
+
+### Motion
+
+The timing steps for animations and delays, such as a toast or a tooltip.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Motion/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Motion/default_light.png" alt="Motion, Default">
 </picture>
