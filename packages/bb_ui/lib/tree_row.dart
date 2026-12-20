@@ -6,10 +6,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'layout.dart';
+import 'pressable.dart';
 import 'selection.dart';
 import 'tokens.dart';
 
@@ -111,23 +111,27 @@ class TreeRow extends StatefulWidget {
 
 /// State of a [TreeRow]; its [startRename] lets the app begin a rename.
 class TreeRowState extends State<TreeRow> {
-  bool _hovered = false;
   bool _focused = false;
   bool _renaming = false;
   bool _swallowTap = false;
   Duration? _lastDownAt;
   Offset? _lastDownPos;
+  Offset? _lastPointer;
   final TextEditingController _editor = TextEditingController();
   late final FocusNode _editFocus = FocusNode(onKeyEvent: _handleEditKey);
+  late final FocusNode _rowFocus = FocusNode(onKeyEvent: _handleKey);
 
   @override
   void initState() {
     super.initState();
     _editFocus.addListener(_onEditFocus);
+    _rowFocus.addListener(_onRowFocus);
   }
 
   @override
   void dispose() {
+    _rowFocus.removeListener(_onRowFocus);
+    _rowFocus.dispose();
     _editFocus.removeListener(_onEditFocus);
     _editFocus.dispose();
     _editor.dispose();
@@ -159,6 +163,11 @@ class TreeRowState extends State<TreeRow> {
 
   void _onEditFocus() {
     if (_renaming && !_editFocus.hasFocus) _endRename(commit: true);
+  }
+
+  void _onRowFocus() {
+    final focused = _rowFocus.hasFocus;
+    if (focused != _focused) setState(() => _focused = focused);
   }
 
   KeyEventResult _handleEditKey(FocusNode node, KeyEvent event) {
@@ -230,9 +239,6 @@ class TreeRowState extends State<TreeRow> {
     final c = context.colors;
     final ty = context.type;
     final m = context.metrics;
-    final showTrailing =
-        widget.trailing.isNotEmpty &&
-        (widget.trailingAlwaysVisible || _hovered || _focused || context.touch);
     final chevronDim = ControlSize.xs.height;
     final labelStyle = ts(
       ty.uiSmall,
@@ -308,89 +314,86 @@ class TreeRowState extends State<TreeRow> {
           );
 
     final secondary = widget.onSecondaryTap;
-    final intent = widget.intent;
-    final pressable =
-        intent != null &&
-        intentHandler(context, intent(const TreeRowPress())) != null;
-    return ControlMark(
-      intent: widget.intent?.call(const TreeRowPress()),
-      control: widget.runtimeType,
+    void reportSecondary() {
+      final at = _lastPointer;
+      if (at != null) secondary?.call(at);
+    }
+
+    final probe = widget.intent?.call(const TreeRowPress());
+    final press = Pressable(
+      intent: probe,
+      control: TreeRow,
       controlKey: widget.key,
       isValue: true,
-      enabled: pressable,
       label: widget.label,
       semanticLabel: widget.semanticLabel,
-      child: Semantics(
-        selected: widget.selected,
-        expanded: widget.expanded,
-        enabled: pressable,
-        label: widget.semanticLabel ?? widget.label,
-        child: Focus(
-          skipTraversal: true,
-          onFocusChange: (value) => setState(() => _focused = value),
-          onKeyEvent: _handleKey,
-          child: MouseRegion(
-            onEnter: (_) => setState(() => _hovered = true),
-            onExit: (_) => setState(() => _hovered = false),
-            child: GestureDetector(
-              onSecondaryTapUp: secondary == null
-                  ? null
-                  : (d) => secondary(d.globalPosition),
-              onLongPressStart: secondary == null
-                  ? null
-                  : (d) => secondary(d.globalPosition),
-              child: Stack(
+      selected: widget.selected,
+      selectedColor: c.bgSelectedBlock,
+      borderRadius: context.shape.ctl,
+      lift: 0,
+      focusNode: _rowFocus,
+      onSecondaryTap: secondary == null ? null : reportSecondary,
+      onLongPress: secondary == null ? null : reportSecondary,
+      wrapHandler: probe == null ? null : (_) => _press,
+      builder: (context, state) {
+        final showTrailing =
+            widget.trailing.isNotEmpty &&
+            (widget.trailingAlwaysVisible ||
+                state.hovered ||
+                _focused ||
+                context.touch);
+        return Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (e) => _lastPointer = e.position,
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: Space.xs + widget.depth * Space.lg,
+              right: Space.xs,
+            ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: m.row.height),
+              child: Row(
                 children: [
-                  Hover(
-                    onTap: pressable ? _press : null,
-                    selected: widget.selected,
-                    selectedColor: c.bgSelectedBlock,
-                    lift: 0,
-                    borderRadius: context.shape.ctl,
-                    padding: EdgeInsets.only(
-                      left: Space.xs + widget.depth * Space.lg,
-                      right: Space.xs,
+                  chevronSlot,
+                  if (lead != null) ...[const Gap(Space.hair), lead],
+                  const Gap(Space.xs),
+                  Expanded(child: labelWidget),
+                  if (showTrailing) ...[
+                    const Gap(Space.xs),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Space.hair,
+                      children: widget.trailing,
                     ),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: m.row.height),
-                      child: Row(
-                        children: [
-                          chevronSlot,
-                          if (lead != null) ...[const Gap(Space.hair), lead],
-                          const Gap(Space.xs),
-                          Expanded(child: labelWidget),
-                          if (showTrailing) ...[
-                            const Gap(Space.xs),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: Space.hair,
-                              children: widget.trailing,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (widget.selected)
-                    Positioned(
-                      left: 0,
-                      top: Space.xxs,
-                      bottom: Space.xxs,
-                      child: IgnorePointer(
-                        child: Container(
-                          width: Stroke.seam,
-                          decoration: BoxDecoration(
-                            color: c.accent,
-                            borderRadius: Radii.pill,
-                          ),
-                        ),
-                      ),
-                    ),
+                  ],
                 ],
               ),
             ),
           ),
-        ),
+        );
+      },
+    );
+    return Semantics(
+      expanded: widget.expanded,
+      child: Stack(
+        children: [
+          press,
+          if (widget.selected)
+            Positioned(
+              left: 0,
+              top: Space.xxs,
+              bottom: Space.xxs,
+              child: IgnorePointer(
+                child: Container(
+                  width: Stroke.seam,
+                  decoration: BoxDecoration(
+                    color: c.accent,
+                    borderRadius: Radii.pill,
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

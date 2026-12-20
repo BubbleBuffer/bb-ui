@@ -10,10 +10,10 @@ import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
 import 'buttons.dart';
-import 'hover.dart';
 import 'fields.dart';
 import 'icons.dart';
 import 'menu.dart';
+import 'pressable.dart';
 import 'routes.dart';
 import 'src/local_intent.dart';
 import 'tokens.dart';
@@ -513,24 +513,18 @@ class PanelRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onTap = intentHandler(context, intent);
-    return ControlMark(
+    return Pressable(
       intent: intent,
-      control: runtimeType,
+      control: PanelRow,
       controlKey: key,
-      enabled: onTap != null,
-      child: Opacity(
-        opacity: intent != null && onTap == null ? Alpha.muted : 1,
-        child: Hover(
-          onTap: onTap,
-          selected: selected,
-          selectedColor: context.colors.bgPressed,
-          borderRadius: context.shape.ctl,
-          padding:
-              padding ??
-              EdgeInsets.symmetric(horizontal: context.metrics.insetX),
-          child: child,
-        ),
+      selected: selected,
+      selectedColor: context.colors.bgPressed,
+      borderRadius: context.shape.ctl,
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: context.metrics.insetX),
+      builder: (context, state) => Opacity(
+        opacity: intent != null && !state.enabled ? Alpha.muted : 1,
+        child: child,
       ),
     );
   }

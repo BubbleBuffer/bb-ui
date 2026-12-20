@@ -3,11 +3,10 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../actions.dart';
-import '../hover.dart';
 import '../icons.dart';
 import '../tokens.dart';
 import '../layout.dart';
+import '../pressable.dart';
 
 /// A device or machine in a list.
 ///
@@ -96,26 +95,25 @@ class DeviceRow extends StatelessWidget {
         ],
       ],
     );
-    final control = ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: intentHandler(context, intent) != null,
-      label: title,
-      icon: icon,
-      child: Stack(
-        children: [
-          Hover(
-            onTap: intentHandler(context, intent),
-            selected: selected,
-            selectedColor: c.bgHover,
-            borderRadius: context.shape.ctl,
-            padding: const EdgeInsets.fromLTRB(
-              Space.lg,
-              Space.md,
-              Space.md,
-              Space.md,
-            ),
+    return Stack(
+      children: [
+        Pressable(
+          intent: intent,
+          control: DeviceRow,
+          controlKey: key,
+          label: title,
+          icon: icon,
+          selected: selected,
+          selectedColor: c.bgHover,
+          borderRadius: context.shape.ctl,
+          padding: const EdgeInsets.fromLTRB(
+            Space.lg,
+            Space.md,
+            Space.md,
+            Space.md,
+          ),
+          builder: (context, state) => Opacity(
+            opacity: intent != null && !state.enabled ? Alpha.muted : 1,
             // The action goes under the text only when the two no longer fit
             // side by side, at this width and text size.
             child: Row(
@@ -130,29 +128,23 @@ class DeviceRow extends StatelessWidget {
               ],
             ),
           ),
-          if (selected)
-            Positioned(
-              left: 0,
-              top: Space.sm,
-              bottom: Space.sm,
-              child: IgnorePointer(
-                child: Container(
-                  width: Stroke.seam,
-                  decoration: BoxDecoration(
-                    color: c.accent,
-                    borderRadius: Radii.pill,
-                  ),
+        ),
+        if (selected)
+          Positioned(
+            left: 0,
+            top: Space.sm,
+            bottom: Space.sm,
+            child: IgnorePointer(
+              child: Container(
+                width: Stroke.seam,
+                decoration: BoxDecoration(
+                  color: c.accent,
+                  borderRadius: Radii.pill,
                 ),
               ),
             ),
-        ],
-      ),
-    );
-    return Opacity(
-      opacity: intent != null && intentHandler(context, intent) == null
-          ? Alpha.muted
-          : 1,
-      child: control,
+          ),
+      ],
     );
   }
 }
