@@ -529,7 +529,7 @@ Also: TouchArea
 
 ### Button
 
-The one button widget: primary, secondary and quiet kinds, plus icon-only, with busy and danger states.
+The one button widget: tone, fill and outline properties with primary, secondary, quiet, danger and destructive presets, plus icon-only.
 
 #### Primary
 
@@ -557,6 +557,13 @@ The one button widget: primary, secondary and quiet kinds, plus icon-only, with 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/danger_dark.png">
   <img src="../apps/gallery/test/goldens/components/Button/danger_light.png" alt="Button, Danger">
+</picture>
+
+#### Destructive
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/destructive_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/destructive_light.png" alt="Button, Destructive">
 </picture>
 
 #### With icon

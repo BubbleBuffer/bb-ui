@@ -2,18 +2,34 @@
 
 ## 0.26.0
 
-Additive; defaults look as before.
+Breaking for direct `Button` callers (`ButtonKind` and `danger` are removed);
+the forwards keep their looks except where noted under `OutlineButton` and
+`DialogButton`.
 
 - New `Pressable` base widget and `PressableState`: it resolves its `intent`,
   owns disabled and busy state, the `Hover` surface, `ControlMark`, the optional
   `AppTooltip`, one button semantics node and, on touch, the target-sized hit
   area. Its `builder` receives the state and only decides the look. `TouchArea`
   moves from agent_kit to bb_ui and is exported by `bb_ui.dart`.
-- New `Button` widget built on `Pressable`: `primary`, `secondary` and
-  `quiet` kinds plus icon-only `Button.icon`, with `busy`, `danger`, key
-  hints, tooltips and the touch target. `PrimaryButton`, `SecondaryButton`,
-  `TextBtn` and `IconBtn` forward to it and look and behave as before.
+- New `Button` widget built on `Pressable`, described by three properties:
+  `tone` (`ButtonTone.neutral`, `accent` or `danger`), `fill` and `outline`,
+  with the presets `Button.primary`, `Button.secondary`, `Button.quiet`,
+  `Button.danger` and new `Button.destructive`, plus icon-only `Button.icon`,
+  with `busy`, key hints, tooltips and the touch target. `ButtonKind` and the
+  `danger` flag are removed; `color` overrides the ink on quiet and icon-only
+  buttons only. `PrimaryButton`, `SecondaryButton`, `TextBtn` and `IconBtn`
+  forward to the presets and look and behave as before.
   `Pressable.command` passes a command id to its tooltip.
+- `OutlineButton` forwards to `Button.secondary` or `Button.danger` at
+  `ControlSize.md` and gains button semantics through `Pressable`. Its label
+  weight follows `Button`, and a disabled danger outline drops its danger
+  tint for the `thread` border and `textDisabled` ink.
+- `DialogButton` forwards to `Button`: filled without a colour is
+  `Button.primary`, filled with any colour is `Button.destructive` (the
+  colour value is no longer used) and outlined is `Button.secondary`. `height`
+  maps to the nearest `ControlSize`, and null keeps the theme's control size
+  (pointer md, touch xl). `ConfirmBox` passes a colour only for its danger
+  confirm button. `DialogButton` keeps its full-width behaviour via `expand`.
 - New `ListRow` widget built on `Pressable`: a menu row by default, or the
   48 px sheet row with `tall: true`, with optional icon or leading widget,
   detail, trailing, shortcut key cap, selected, danger and busy states.

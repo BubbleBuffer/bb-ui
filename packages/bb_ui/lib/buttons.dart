@@ -11,46 +11,48 @@ import 'modal.dart' show Spinner;
 import 'palette/command_palette.dart' show Keycap;
 import 'pressable.dart';
 
-/// The look a [Button] draws.
-enum ButtonKind {
-  /// The accent-filled primary action on a view.
-  primary,
+/// The colour a [Button] draws its ink, border and fill with.
+enum ButtonTone {
+  /// Neutral ink and the thread border.
+  neutral,
 
-  /// A sheet-filled, bordered action; [Button.danger] colours it for a
-  /// destructive step.
-  secondary,
+  /// The accent colour.
+  accent,
 
-  /// Text only on a hover surface.
-  quiet,
+  /// The danger colour.
+  danger,
 }
 
-/// The one button widget, built on `Pressable`. [kind] picks the look:
-/// [ButtonKind.primary], [ButtonKind.secondary] or [ButtonKind.quiet];
-/// [Button.icon] is the icon-only form. [size] defaults to `ControlSize.xl`
-/// for primary and secondary, `ControlSize.sm` for quiet and icon-only.
+/// The one button widget, built on `Pressable`. [tone], [fill] and [outline]
+/// pick the look: [tone] picks the ink, border and fill colour, [fill] turns
+/// the fill on and [outline] turns the border on. The presets
+/// [Button.primary], [Button.secondary], [Button.quiet], [Button.danger] and
+/// [Button.destructive] cover the common looks; [Button.icon] is the
+/// icon-only form. [size] defaults to `ControlSize.xl` for a filled or
+/// outlined button and `ControlSize.sm` otherwise.
 ///
 /// [icon] is a leading icon, [keyHint] a trailing key cap and [expand] fills
-/// the available width. [danger] colours the label and border on secondary
-/// and the label on quiet; it is not supported on primary, which asserts.
-/// [color] overrides the ink on quiet and icon-only buttons only. [busy] shows
-/// a `Spinner` in place of the leading icon (or in a leading slot) and keeps
-/// the enabled colours while the control is disabled.
+/// the available width. [color] overrides the ink on quiet and icon-only
+/// buttons only. [busy] shows a `Spinner` in place of the leading icon (or in
+/// a leading slot) and keeps the enabled colours while the control is
+/// disabled.
 ///
 /// An icon-only button takes its semantics label as
 /// `semanticLabel ?? tooltip ?? icon.name` and shows `tooltip ?? semanticLabel`
 /// in its tooltip. [markAs] is for the kit's forwards only: it sets the type
 /// the control inventory sees, so `PrimaryButton`, `SecondaryButton`,
-/// `TextBtn` and `IconBtn` keep their old names. A direct [Button] marks as
-/// [Button].
+/// `TextBtn`, `IconBtn`, `OutlineButton` and `DialogButton` keep their old
+/// names. A direct [Button] marks as [Button].
 class Button extends StatelessWidget {
   const Button({
     super.key,
     required String this.label,
     required this.intent,
-    this.kind = ButtonKind.secondary,
+    this.tone = ButtonTone.neutral,
+    this.fill = false,
+    this.outline = true,
     this.size,
     this.icon,
-    this.danger = false,
     this.expand = false,
     this.keyHint,
     this.color,
@@ -64,11 +66,132 @@ class Button extends StatelessWidget {
        radius = null,
        width = null,
        semanticLabel = null,
-       command = null,
-       assert(
-         kind != ButtonKind.primary || !danger,
-         'Primary buttons do not take danger.',
-       );
+       command = null;
+
+  /// Accent fill: the primary action on a view.
+  const Button.primary({
+    super.key,
+    required String this.label,
+    required this.intent,
+    this.size,
+    this.icon,
+    this.expand = false,
+    this.keyHint,
+    this.tooltip,
+    this.busy = false,
+    this.selected = false,
+    this.touchTarget = true,
+    this.markAs,
+    this.controlKey,
+  }) : tone = ButtonTone.accent,
+       fill = true,
+       outline = false,
+       color = null,
+       glyph = null,
+       radius = null,
+       width = null,
+       semanticLabel = null,
+       command = null;
+
+  /// A sheet-filled, bordered second action.
+  const Button.secondary({
+    super.key,
+    required String this.label,
+    required this.intent,
+    this.size,
+    this.icon,
+    this.expand = false,
+    this.keyHint,
+    this.tooltip,
+    this.busy = false,
+    this.selected = false,
+    this.touchTarget = true,
+    this.markAs,
+    this.controlKey,
+  }) : tone = ButtonTone.neutral,
+       fill = false,
+       outline = true,
+       color = null,
+       glyph = null,
+       radius = null,
+       width = null,
+       semanticLabel = null,
+       command = null;
+
+  /// Text only on a hover surface.
+  const Button.quiet({
+    super.key,
+    required String this.label,
+    required this.intent,
+    this.size,
+    this.icon,
+    this.expand = false,
+    this.keyHint,
+    this.color,
+    this.tooltip,
+    this.busy = false,
+    this.selected = false,
+    this.touchTarget = true,
+    this.markAs,
+    this.controlKey,
+  }) : tone = ButtonTone.neutral,
+       fill = false,
+       outline = false,
+       glyph = null,
+       radius = null,
+       width = null,
+       semanticLabel = null,
+       command = null;
+
+  /// A bordered action coloured for a destructive step.
+  const Button.danger({
+    super.key,
+    required String this.label,
+    required this.intent,
+    this.size,
+    this.icon,
+    this.expand = false,
+    this.keyHint,
+    this.tooltip,
+    this.busy = false,
+    this.selected = false,
+    this.touchTarget = true,
+    this.markAs,
+    this.controlKey,
+  }) : tone = ButtonTone.danger,
+       fill = false,
+       outline = true,
+       color = null,
+       glyph = null,
+       radius = null,
+       width = null,
+       semanticLabel = null,
+       command = null;
+
+  /// A filled action coloured for a destructive step.
+  const Button.destructive({
+    super.key,
+    required String this.label,
+    required this.intent,
+    this.size,
+    this.icon,
+    this.expand = false,
+    this.keyHint,
+    this.tooltip,
+    this.busy = false,
+    this.selected = false,
+    this.touchTarget = true,
+    this.markAs,
+    this.controlKey,
+  }) : tone = ButtonTone.danger,
+       fill = true,
+       outline = false,
+       color = null,
+       glyph = null,
+       radius = null,
+       width = null,
+       semanticLabel = null,
+       command = null;
 
   /// Icon-only.
   const Button.icon(
@@ -89,8 +212,9 @@ class Button extends StatelessWidget {
     this.markAs,
     this.controlKey,
   }) : label = null,
-       kind = ButtonKind.quiet,
-       danger = false,
+       tone = ButtonTone.neutral,
+       fill = false,
+       outline = false,
        expand = false,
        keyHint = null;
 
@@ -100,17 +224,20 @@ class Button extends StatelessWidget {
   /// What a tap does. With no enabled Action for it the button is disabled.
   final Intent intent;
 
-  /// The look; [Button.icon] is always [ButtonKind.quiet].
-  final ButtonKind kind;
+  /// The colour the look draws its ink, border and fill with.
+  final ButtonTone tone;
 
-  /// The minimum height; null uses the kind's default.
+  /// Whether the button has a filled surface.
+  final bool fill;
+
+  /// Whether the button has a border.
+  final bool outline;
+
+  /// The minimum height; null uses the look's default.
   final ControlSize? size;
 
   /// A leading icon.
   final Ico? icon;
-
-  /// Whether a destructive step colours the secondary or quiet look.
-  final bool danger;
 
   /// Whether the button fills the available width.
   final bool expand;
@@ -165,9 +292,17 @@ class Button extends StatelessWidget {
     // Pressable takes its fill and border as widget fields rather than from
     // its builder, so the enabled look is resolved here for the parts that
     // change with it. Pressable still resolves the action a tap runs.
-    final needsLook =
-        kind == ButtonKind.primary || (kind == ButtonKind.secondary && danger);
+    final needsLook = fill || outline;
     final live = busy || (needsLook && intentHandler(context, intent) != null);
+    final quiet = !fill && !outline;
+    final background = fill
+        ? (live ? _fill(c) : c.bgTertiary)
+        : (outline ? c.bgPrimary : null);
+    final hoverBackground = fill ? _hover(c) : null;
+    final pressedBackground = fill ? _pressed(c) : null;
+    final border = outline
+        ? Border.all(color: live ? _edge(c) : c.thread)
+        : null;
     return Pressable(
       intent: intent,
       control: markAs ?? Button,
@@ -183,26 +318,53 @@ class Button extends StatelessWidget {
       radius: radius ?? Radii.md,
       padding: iconOnly
           ? EdgeInsets.zero
-          : EdgeInsets.symmetric(
-              horizontal: kind == ButtonKind.quiet ? Space.sm : Space.md,
-            ),
+          : EdgeInsets.symmetric(horizontal: quiet ? Space.sm : Space.md),
       selectedColor: iconOnly ? c.bgPressed : null,
-      background: kind == ButtonKind.primary
-          ? (live ? c.accent : c.bgTertiary)
-          : kind == ButtonKind.secondary
-          ? c.bgPrimary
-          : null,
-      hoverBackground: kind == ButtonKind.primary ? c.accentHover : null,
-      pressedBackground: kind == ButtonKind.primary ? c.accentHover : null,
-      border: kind == ButtonKind.secondary
-          ? Border.all(
-              color: danger && live
-                  ? c.inlineCodeText.withValues(alpha: Alpha.muted)
-                  : c.thread,
-            )
-          : null,
+      background: background,
+      hoverBackground: hoverBackground,
+      pressedBackground: pressedBackground,
+      border: border,
       builder: (lookContext, state) => _look(lookContext, state),
     );
+  }
+
+  Color _fill(AppColors c) => switch (tone) {
+    ButtonTone.neutral => c.bgPrimary,
+    ButtonTone.accent => c.accent,
+    ButtonTone.danger => c.inlineCodeText,
+  };
+
+  Color _hover(AppColors c) => switch (tone) {
+    ButtonTone.neutral => c.bgHover,
+    ButtonTone.accent => c.accentHover,
+    ButtonTone.danger => c.inlineCodeText.withValues(alpha: Alpha.strong),
+  };
+
+  Color _pressed(AppColors c) => switch (tone) {
+    ButtonTone.neutral => c.bgPressed,
+    ButtonTone.accent => c.accentHover,
+    ButtonTone.danger => c.inlineCodeText,
+  };
+
+  Color _edge(AppColors c) => switch (tone) {
+    ButtonTone.neutral => c.thread,
+    ButtonTone.accent => c.accent,
+    ButtonTone.danger => c.inlineCodeText.withValues(alpha: Alpha.muted),
+  };
+
+  Color _ink(AppColors c, {required bool filled}) {
+    if (filled) {
+      return switch (tone) {
+        ButtonTone.neutral => c.textPrimary,
+        ButtonTone.accent => c.accentInk,
+        ButtonTone.danger => c.dark ? c.accentInk : c.bgPrimary,
+      };
+    }
+    return switch (tone) {
+      ButtonTone.neutral => c.textPrimary,
+      ButtonTone.accent => c.accentText,
+      ButtonTone.danger => c.inlineCodeText,
+    };
   }
 
   Widget _look(BuildContext context, PressableState state) {
@@ -233,66 +395,61 @@ class Button extends StatelessWidget {
   Widget _labelLook(BuildContext context, bool on) {
     final c = context.colors;
     final controlSize =
-        size ?? (kind == ButtonKind.quiet ? ControlSize.sm : ControlSize.xl);
-    switch (kind) {
-      case ButtonKind.primary:
-        final ink = on ? c.accentInk : c.textDisabled;
-        return _standardRow(context, ink, controlSize);
-      case ButtonKind.secondary:
-        final ink = !on
-            ? c.textDisabled
-            : danger
-            ? c.inlineCodeText
-            : c.textPrimary;
-        return _standardRow(context, ink, controlSize);
-      case ButtonKind.quiet:
-        final compact = controlSize == ControlSize.xs;
-        final labelStyle = compact ? context.type.uiSmall : context.type.ui;
-        final ink = !on
-            ? c.textDisabled
-            : color == c.accent
-            ? c.accentText
-            : (color ?? (danger ? c.inlineCodeText : c.textPrimary));
-        final leadingSize = compact ? IconSize.xs : IconSize.md;
-        return ConstrainedBox(
-          constraints: BoxConstraints(minHeight: controlSize.height),
-          child: Center(
-            widthFactor: expand ? null : 1,
-            heightFactor: 1,
-            child: icon == null && keyHint == null && !busy
-                ? Text(
-                    label!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ts(labelStyle, ink),
-                  )
-                : Row(
-                    mainAxisAlignment: expand
-                        ? MainAxisAlignment.center
-                        : MainAxisAlignment.start,
-                    mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-                    children: [
-                      if (icon != null || busy) ...[
-                        _leading(ink, leadingSize),
-                        Gap(compact ? Space.xxs : Space.xs),
-                      ],
-                      Flexible(
-                        child: Text(
-                          label!,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: ts(labelStyle, ink),
-                        ),
-                      ),
-                      if (keyHint != null) ...[
-                        const Gap(Space.xs),
-                        Keycap(keyHint!, color: ink),
-                      ],
-                    ],
-                  ),
-          ),
-        );
+        size ?? ((fill || outline) ? ControlSize.xl : ControlSize.sm);
+    if (fill || outline) {
+      final ink = on ? _ink(c, filled: fill) : c.textDisabled;
+      return _standardRow(context, ink, controlSize);
     }
+    final compact = controlSize == ControlSize.xs;
+    final labelStyle = compact ? context.type.uiSmall : context.type.ui;
+    final inkOverride = color;
+    final Color ink;
+    if (!on) {
+      ink = c.textDisabled;
+    } else if (inkOverride != null) {
+      ink = inkOverride == c.accent ? c.accentText : inkOverride;
+    } else {
+      ink = _ink(c, filled: false);
+    }
+    final leadingSize = compact ? IconSize.xs : IconSize.md;
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: controlSize.height),
+      child: Center(
+        widthFactor: expand ? null : 1,
+        heightFactor: 1,
+        child: icon == null && keyHint == null && !busy
+            ? Text(
+                label!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ts(labelStyle, ink),
+              )
+            : Row(
+                mainAxisAlignment: expand
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.start,
+                mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+                children: [
+                  if (icon != null || busy) ...[
+                    _leading(ink, leadingSize),
+                    Gap(compact ? Space.xxs : Space.xs),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: ts(labelStyle, ink),
+                    ),
+                  ),
+                  if (keyHint != null) ...[
+                    const Gap(Space.xs),
+                    Keycap(keyHint!, color: ink),
+                  ],
+                ],
+              ),
+      ),
+    );
   }
 
   Widget _standardRow(
@@ -406,12 +563,11 @@ class PrimaryButton extends StatelessWidget {
   /// The shortcut that does the same, shown after the label as a key cap.
   final String? keyHint;
   @override
-  Widget build(BuildContext context) => Button(
+  Widget build(BuildContext context) => Button.primary(
     label: label,
     intent: intent,
     markAs: PrimaryButton,
     controlKey: key,
-    kind: ButtonKind.primary,
     size: size,
     icon: icon,
     expand: expand,
@@ -446,19 +602,32 @@ class SecondaryButton extends StatelessWidget {
   /// The shortcut that does the same, shown after the label as a key cap.
   final String? keyHint;
   @override
-  Widget build(BuildContext context) => Button(
-    label: label,
-    intent: intent,
-    markAs: SecondaryButton,
-    controlKey: key,
-    kind: ButtonKind.secondary,
-    size: size,
-    icon: icon,
-    danger: danger,
-    expand: expand,
-    keyHint: keyHint,
-    touchTarget: false,
-  );
+  Widget build(BuildContext context) {
+    if (danger) {
+      return Button.danger(
+        label: label,
+        intent: intent,
+        markAs: SecondaryButton,
+        controlKey: key,
+        size: size,
+        icon: icon,
+        expand: expand,
+        keyHint: keyHint,
+        touchTarget: false,
+      );
+    }
+    return Button.secondary(
+      label: label,
+      intent: intent,
+      markAs: SecondaryButton,
+      controlKey: key,
+      size: size,
+      icon: icon,
+      expand: expand,
+      keyHint: keyHint,
+      touchTarget: false,
+    );
+  }
 }
 
 /// The shared task box used by Today, the editor and database cells.
@@ -552,12 +721,11 @@ class TextBtn extends StatelessWidget {
   final String? keyHint;
 
   @override
-  Widget build(BuildContext context) => Button(
+  Widget build(BuildContext context) => Button.quiet(
     label: label,
     intent: intent,
     markAs: TextBtn,
     controlKey: key,
-    kind: ButtonKind.quiet,
     size: size,
     icon: icon,
     keyHint: keyHint,
