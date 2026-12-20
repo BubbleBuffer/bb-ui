@@ -4,7 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../icons.dart';
+import '../icons/icons.dart';
 
 /// How a result's title reads: as a name, as a name that is missing, or as a
 /// stand-in for one (the first line of an untitled page, say).

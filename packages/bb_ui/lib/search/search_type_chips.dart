@@ -4,10 +4,10 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../icons.dart';
+import '../icons/icons.dart';
 import '../tokens.dart';
 import 'search_result.dart';
-import '../layout.dart';
+import '../layout/layout.dart';
 
 /// A wrapped row of [chips]. Each is keyed `search-type-<id>`.
 class SearchTypeChips extends StatelessWidget {

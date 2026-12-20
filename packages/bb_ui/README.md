@@ -36,6 +36,21 @@ presentation. Context accessors are `context.colors`, `context.type`,
 `context.touch`, `context.sizeClass` and `context.adaptive(compact: ...,
 medium: ..., expanded: ...)`.
 
+## Layout
+
+`lib/` has one folder per component group (`buttons/`, `choices/`, `canvas/`,
+`devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `icons/`,
+`layout/`, `lists/`, `menus/`, `navigation/`, `panels/`, `search/` and
+`status/`). `foundation/` holds the shared base every group builds on:
+`Hover`, `Pressable`, `TouchArea`, `selection` and the local intents.
+
+The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
+`tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
+`chat_testing.dart`, `bubblepaw.dart`, `search.dart`, `palette.dart`,
+`actions.dart`, `canvas.dart`, `viewport.dart`, `devices.dart`, `pairing.dart`
+and `session.dart`. Apps import only those public libraries, never a file
+inside a group folder; files inside `lib/<group>/` may move between releases.
+
 ## Chat
 
 The agent kit lives in the same package:

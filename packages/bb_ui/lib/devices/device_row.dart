@@ -3,10 +3,10 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../icons.dart';
+import '../icons/icons.dart';
 import '../tokens.dart';
-import '../layout.dart';
-import '../pressable.dart';
+import '../layout/layout.dart';
+import '../foundation/pressable.dart';
 
 /// A device or machine in a list.
 ///

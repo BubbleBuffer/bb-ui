@@ -4,11 +4,10 @@
 
 import 'dart:async' show Completer;
 
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:bb_ui/hover.dart';
+import 'package:bb_ui/bb_ui.dart';
 
 import 'fixtures.dart';
 import 'harness.dart';

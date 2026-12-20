@@ -1,11 +1,12 @@
 // Generates src/generated/icons.ts: the Lucide svg nodes of every Ico of the
-// Flutter kit (packages/bb_ui/lib/icons.dart names each one in a comment).
+// Flutter kit (packages/bb_ui/lib/icons/icons.dart names each one in a
+// comment).
 //
 //   node scripts/icons.mjs [--check]
 //
 // Source: the npm package lucide-static, version 1.55.0, the Lucide release
 // that lucide_icons_flutter 3.1.25 (the version in bb_ui's pubspec) bundles.
-// Never draw a path by hand: change icons.dart and run this again.
+// Never draw a path by hand: change icons/icons.dart and run this again.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pkg = path.resolve(here, '..');
 const check = process.argv.includes('--check');
-const dart = fs.readFileSync(path.resolve(pkg, '../bb_ui/lib/icons.dart'), 'utf8').replaceAll('\r\n', '\n');
+const dart = fs.readFileSync(path.resolve(pkg, '../bb_ui/lib/icons/icons.dart'), 'utf8').replaceAll('\r\n', '\n');
 const lucideDir = path.join(pkg, 'node_modules/lucide-static');
 const lucide = JSON.parse(fs.readFileSync(path.join(lucideDir, 'package.json'), 'utf8'));
 
@@ -26,7 +27,7 @@ const lucideOf = new Map(
 const nodes = {};
 for (const name of names) {
   const raw = lucideOf.get(name);
-  if (!raw) throw new Error(`Ico.${name} has no Lucide name in icons.dart`);
+  if (!raw) throw new Error(`Ico.${name} has no Lucide name in icons/icons.dart`);
   // Some comments are camelCase (chevronUp): the file name is the kebab form.
   const kebab = raw.replace(/([a-z])([A-Z0-9])/g, '$1-$2').replace(/([0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const lname = [raw, kebab].find((n) => fs.existsSync(path.join(lucideDir, 'icons', `${n}.svg`)));

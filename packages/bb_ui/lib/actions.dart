@@ -11,9 +11,9 @@ import 'package:flutter/foundation.dart'
     show DiagnosticPropertiesBuilder, IterableProperty, listEquals;
 import 'package:flutter/widgets.dart';
 
-import 'icons.dart';
-import 'palette/palette_command.dart';
-import 'palette/show_command_palette.dart';
+import 'icons/icons.dart';
+import 'search/palette_command.dart';
+import 'search/show_command_palette.dart';
 
 const _defaultMinZoom = 0.1;
 const _defaultMaxZoom = 16.0;

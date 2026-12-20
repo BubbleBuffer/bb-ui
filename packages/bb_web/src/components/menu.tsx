@@ -1,5 +1,5 @@
 // Menus: the elevated surface, header, item and separator rows.
-// Mirrors packages/bb_ui/lib/menu.dart.
+// Mirrors packages/bb_ui/lib/menus/menu.dart.
 import { Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { intentHandler, type Intent } from '../behavior/intents.ts';

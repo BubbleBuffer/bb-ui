@@ -1,6 +1,6 @@
 // A strip of tabs: an underline marks the selected one, an optional count
 // follows the label, and the arrow keys move between tabs.
-// Mirrors packages/bb_ui/lib/tab_strip.dart.
+// Mirrors packages/bb_ui/lib/layout/tab_strip.dart.
 import type { JSX } from '@solidjs/web';
 import { intentHandler, type Intent } from '../behavior/intents.ts';
 import type { Ico } from '../generated/icons.ts';

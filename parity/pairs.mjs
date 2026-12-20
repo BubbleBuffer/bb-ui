@@ -291,7 +291,9 @@ export function load(root) {
   const read = (files) => files.map((file) => [path.relative(root, file).replaceAll("\\", "/"), readFileSync(file, "utf8").replaceAll("\r\n", "\n")]);
   const list = (name) => JSON.parse(readFileSync(path.join(root, "parity", name), "utf8"));
   const kit = path.join(root, "packages/bb_ui/lib");
-  const widgets = read(walk(kit, [".dart"])).filter(([file]) => !file.includes("/lib/src/"));
+  const widgets = read(walk(kit, [".dart"])).filter(
+    ([file]) => !file.endsWith("/lib/foundation/local_intent.dart"),
+  );
   // The tokens package has the enums (ControlSize, IconSize) but no components.
   const { enums } = readDart(read(walk(path.join(root, "packages/bb_tokens/lib"), [".dart"])));
   const dart = readDart(widgets);

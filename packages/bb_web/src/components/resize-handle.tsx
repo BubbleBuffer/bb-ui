@@ -1,5 +1,6 @@
 // A handle between two panes: drag it, double-click to even the panes out,
-// or nudge it with the arrow keys. Mirrors packages/bb_ui/lib/resize_handle.dart.
+// or nudge it with the arrow keys. Mirrors
+// packages/bb_ui/lib/layout/resize_handle.dart.
 import { createSignal } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { listen } from './dom.ts';

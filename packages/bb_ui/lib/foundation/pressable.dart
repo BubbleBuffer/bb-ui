@@ -1,0 +1,233 @@
+// Pressable: the one base for controls the person taps or presses.
+
+import 'package:flutter/widgets.dart';
+
+import '../actions.dart';
+import 'hover.dart';
+import '../icons/icons.dart';
+import '../tokens.dart';
+import '../menus/tooltip.dart';
+import 'touch_area.dart';
+
+/// The state a [Pressable] hands its builder.
+class PressableState {
+  const PressableState({
+    required this.enabled,
+    required this.hovered,
+    required this.selected,
+    required this.busy,
+  });
+
+  /// Whether an enabled Action answers the intent and the control is not
+  /// busy.
+  final bool enabled;
+
+  /// Whether a pointer is over the control.
+  final bool hovered;
+
+  /// Whether the control is selected.
+  final bool selected;
+
+  /// Whether the control is busy.
+  final bool busy;
+}
+
+/// The one base for a control the person taps or presses. It resolves [intent]
+/// through `Actions`, owns disabled and busy state, the [Hover] surface, the
+/// [ControlMark] tools read, the optional [AppTooltip], the single button
+/// [Semantics] node and, on touch, the [TouchArea] target size. Its [builder]
+/// receives the resolved [PressableState] and only decides the look.
+class Pressable extends StatefulWidget {
+  const Pressable({
+    super.key,
+    required this.intent,
+    required this.control,
+    required this.builder,
+    this.controlKey,
+    this.label,
+    this.semanticLabel,
+    this.tooltip,
+    this.shortcut,
+    this.command,
+    this.icon,
+    this.isValue = false,
+    this.selected = false,
+    this.busy = false,
+    this.touchTarget = true,
+    this.enabled = true,
+    this.wrapHandler,
+    this.radius = Radii.md,
+    this.borderRadius,
+    this.padding = EdgeInsets.zero,
+    this.selectedColor,
+    this.hoverColor,
+    this.background,
+    this.hoverBackground,
+    this.pressedBackground,
+    this.border,
+    this.shadow,
+    this.hoverShadow,
+    this.lift = 1,
+    this.focusNode,
+    this.onLongPress,
+    this.onSecondaryTap,
+  });
+
+  /// What a tap does. Null is read-only and never enabled.
+  final Intent? intent;
+
+  /// The public widget drawing this control, for [ControlMark].
+  final Type control;
+
+  /// Builds the look from the resolved [PressableState].
+  final Widget Function(BuildContext, PressableState) builder;
+
+  /// Forwarded to [ControlMark] as the control's key.
+  final Key? controlKey;
+
+  /// Visible label, for [ControlMark].
+  final String? label;
+
+  /// Replaces the child's semantics when set.
+  final String? semanticLabel;
+
+  /// Tooltip text.
+  final String? tooltip;
+
+  /// Shortcut hint shown in the tooltip.
+  final String? shortcut;
+
+  /// The registered command the control runs; the tooltip shows its shortcut.
+  final String? command;
+
+  /// The glyph for [ControlMark].
+  final Ico? icon;
+
+  /// Whether the control shows a value, for [ControlMark].
+  final bool isValue;
+
+  /// Whether the control is selected.
+  final bool selected;
+
+  /// Whether the control is busy; a busy control is disabled.
+  final bool busy;
+
+  /// Whether touch density gives the control a target-sized hit area. False
+  /// for rows that are already tall.
+  final bool touchTarget;
+
+  /// Whether the control is enabled. When false the control is disabled even
+  /// if an Action answers [intent]. For the kit's own wrappers.
+  final bool enabled;
+
+  /// Turns the resolved handler into the one a tap runs. For the kit's own
+  /// wrappers: `MenuItem.closesMenu` closes the menu around the action.
+  final VoidCallback Function(VoidCallback handler)? wrapHandler;
+
+  final double radius;
+  final BorderRadius? borderRadius;
+  final EdgeInsetsGeometry padding;
+  final Color? selectedColor,
+      hoverColor,
+      background,
+      hoverBackground,
+      pressedBackground;
+  final BoxBorder? border;
+  final List<BoxShadow>? shadow, hoverShadow;
+  final double lift;
+  final FocusNode? focusNode;
+  final VoidCallback? onLongPress, onSecondaryTap;
+
+  @override
+  State<Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<Pressable> {
+  bool _hovered = false;
+
+  void _setHovered(bool hovered) {
+    if (hovered == _hovered) return;
+    setState(() => _hovered = hovered);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lookup = widget.enabled
+        ? intentHandler(context, widget.intent)
+        : null;
+    final handler = lookup == null
+        ? null
+        : widget.wrapHandler?.call(lookup) ?? lookup;
+    final enabled = handler != null && !widget.busy;
+    final tip = widget.tooltip;
+    // ControlMark's identifier already introduces the button's node when it
+    // has an id; a second container here would split the button into two.
+    final marked =
+        widget.intent != null || widget.controlKey is ValueKey<String>;
+    final surface = Semantics(
+      container: !marked,
+      button: true,
+      enabled: enabled,
+      selected: widget.selected ? true : null,
+      label: widget.semanticLabel,
+      excludeSemantics: widget.semanticLabel != null,
+      // Hover already supplies the tap action when child semantics are kept;
+      // a second one would conflict and split the button into two nodes.
+      onTap: enabled && widget.semanticLabel != null ? handler : null,
+      child: Hover(
+        onTap: enabled ? handler : null,
+        cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        selected: widget.selected,
+        onHoverChanged: _setHovered,
+        radius: widget.radius,
+        borderRadius: widget.borderRadius,
+        padding: widget.padding,
+        selectedColor: widget.selectedColor,
+        hoverColor: widget.hoverColor,
+        background: widget.background,
+        hoverBackground: widget.hoverBackground,
+        pressedBackground: widget.pressedBackground,
+        border: widget.border,
+        shadow: widget.shadow,
+        hoverShadow: widget.hoverShadow,
+        lift: widget.lift,
+        focusNode: widget.focusNode,
+        onLongPress: enabled ? widget.onLongPress : null,
+        onSecondaryTap: enabled ? widget.onSecondaryTap : null,
+        child: widget.builder(
+          context,
+          PressableState(
+            enabled: enabled,
+            hovered: _hovered,
+            selected: widget.selected,
+            busy: widget.busy,
+          ),
+        ),
+      ),
+    );
+    final target = context.metrics.target.height;
+    final hit = widget.touchTarget && context.touch
+        ? TouchArea(minHeight: target, minWidth: target, child: surface)
+        : surface;
+    final tipped = tip != null && Overlay.maybeOf(context) != null
+        ? AppTooltip(
+            label: tip,
+            shortcut: widget.shortcut,
+            command: widget.command,
+            child: hit,
+          )
+        : hit;
+    return ControlMark(
+      intent: widget.intent,
+      control: widget.control,
+      controlKey: widget.controlKey,
+      isValue: widget.isValue,
+      enabled: enabled,
+      label: widget.label,
+      tooltip: widget.tooltip,
+      semanticLabel: widget.semanticLabel,
+      icon: widget.icon,
+      child: tipped,
+    );
+  }
+}

@@ -2,6 +2,6 @@
 /// and a display picker.
 library;
 
-export 'session/display_picker.dart';
-export 'session/edge_strip.dart';
-export 'session/metrics_panel.dart';
+export 'devices/display_picker.dart';
+export 'devices/edge_strip.dart';
+export 'devices/metrics_panel.dart';

@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'actions.dart';
-import 'parts.dart';
+import 'canvas/parts.dart';
 import 'viewport.dart';
 
 export 'viewport.dart';

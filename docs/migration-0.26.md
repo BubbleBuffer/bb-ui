@@ -38,3 +38,16 @@ No public names changed. `package:bb_ui/bb_ui.dart` also exports
 `chat.dart`, so it brings the chat widgets and their models too.
 `package:bb_ui/bubblepaw.dart` stays a separate import because it uses
 `dart:io`.
+
+## Library layout
+
+`lib/` is sorted into one folder per component group, with the shared base in
+`lib/foundation/`. Import only the public libraries; files inside
+`lib/<group>/` may move. The public libraries are the files at the root of
+`lib/`: `bb_ui.dart`, `tokens.dart`, `chat.dart`, `chat_model.dart`,
+`chat_fake.dart`, `chat_testing.dart`, `bubblepaw.dart`, `search.dart`,
+`palette.dart`, `actions.dart`, `canvas.dart`, `viewport.dart`, `devices.dart`,
+`pairing.dart` and `session.dart`.
+
+The `hover.dart` root library is gone; `package:bb_ui/bb_ui.dart` still
+exports `Hover`. No other public names changed.
