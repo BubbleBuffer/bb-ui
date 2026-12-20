@@ -9,6 +9,11 @@ Additive; defaults look as before.
   `AppTooltip`, one button semantics node and, on touch, the target-sized hit
   area. Its `builder` receives the state and only decides the look. `TouchArea`
   moves from agent_kit to bb_ui and is exported by `bb_ui.dart`.
+- New `Button` widget built on `Pressable`: `primary`, `secondary` and
+  `quiet` kinds plus icon-only `Button.icon`, with `busy`, `danger`, key
+  hints, tooltips and the touch target. `PrimaryButton`, `SecondaryButton`,
+  `TextBtn` and `IconBtn` forward to it and look and behave as before.
+  `Pressable.command` passes a command id to its tooltip.
 
 ## 0.19.1
 

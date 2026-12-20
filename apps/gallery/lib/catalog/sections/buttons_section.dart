@@ -244,4 +244,69 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         'The one base for pressable controls: state, semantics, tooltip and '
         'touch size.',
   ),
+  CatalogEntry(
+    'Button',
+    (context, _) => Examples([
+      Example(
+        'Primary',
+        Button(label: 'Save', kind: ButtonKind.primary, intent: pressed),
+      ),
+      Example('Secondary', Button(label: 'Cancel', intent: pressed)),
+      Example(
+        'Quiet',
+        Button(label: 'Share', kind: ButtonKind.quiet, intent: pressed),
+      ),
+      Example('Danger', Button(label: 'Delete', danger: true, intent: pressed)),
+      Example(
+        'With icon',
+        Button(
+          label: 'Add',
+          icon: Ico.plus,
+          kind: ButtonKind.primary,
+          intent: pressed,
+        ),
+      ),
+      Example(
+        'With key hint',
+        Button(
+          label: 'Save',
+          keyHint: 'Ctrl+S',
+          kind: ButtonKind.primary,
+          intent: pressed,
+        ),
+      ),
+      Example(
+        'Icon only',
+        Button.icon(Ico.settings, semanticLabel: 'Settings', intent: pressed),
+      ),
+      Example(
+        'Icon only, selected',
+        Button.icon(
+          Ico.star,
+          selected: true,
+          semanticLabel: 'Starred',
+          intent: pressed,
+        ),
+      ),
+      const Example(
+        'No Action answers',
+        Button(label: 'Save', kind: ButtonKind.primary, intent: _unavailable),
+      ),
+      Example(
+        'Busy',
+        TickerMode(
+          enabled: false,
+          child: Button(
+            label: 'Save',
+            kind: ButtonKind.primary,
+            intent: pressed,
+            busy: true,
+          ),
+        ),
+      ),
+    ]),
+    summary:
+        'The one button widget: primary, secondary and quiet kinds, plus '
+        'icon-only, with busy and danger states.',
+  ),
 ]);
