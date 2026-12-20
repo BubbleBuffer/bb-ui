@@ -517,6 +517,7 @@ class PanelRow extends StatelessWidget {
       intent: intent,
       control: PanelRow,
       controlKey: key,
+      touchTarget: false,
       selected: selected,
       selectedColor: context.colors.bgPressed,
       borderRadius: context.shape.ctl,

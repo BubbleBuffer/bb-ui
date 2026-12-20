@@ -102,6 +102,7 @@ class SearchResultRow extends StatelessWidget {
       intent: intent,
       control: SearchResultRow,
       controlKey: result.rowKey,
+      touchTarget: false,
       label: result.title,
       icon: result.icon,
       // By touch, rows run edge to edge.

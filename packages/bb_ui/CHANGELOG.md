@@ -53,10 +53,10 @@ the forwards keep their looks except where noted under `OutlineButton` and
   colour dropped, instead of `Alpha.muted` opacity. `Pressable` gains
   `enabled` and `wrapHandler` for the kit's own wrappers.
 - `TreeRow`, `MarkedRow`, `PanelRow`, `DeviceRow` and `SearchResultRow` are
-  built on `Pressable`. They gain one enabled/selected button semantics node
-  and, on touch, a target-sized hit area; their layouts, looks and public
-  constructors are unchanged. `TreeRow` keeps its modifier `intent` callback
-  and its secondary-tap and long-press callbacks, now run through `Pressable`.
+  built on `Pressable`. They gain one enabled/selected button semantics node;
+  their layouts, looks and public constructors are unchanged. `TreeRow` keeps
+  its modifier `intent` callback and its secondary-tap and long-press
+  callbacks, which still work without an enabled tap Action.
 
 ## 0.19.1
 

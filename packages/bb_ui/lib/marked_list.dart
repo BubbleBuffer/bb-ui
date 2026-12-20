@@ -101,6 +101,7 @@ class MarkedRow extends StatelessWidget {
       intent: intent,
       control: MarkedRow,
       controlKey: key,
+      touchTarget: false,
       label: label,
       radius: Radii.md,
       padding: padding,

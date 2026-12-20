@@ -101,6 +101,7 @@ class DeviceRow extends StatelessWidget {
           intent: intent,
           control: DeviceRow,
           controlKey: key,
+          touchTarget: false,
           label: title,
           icon: icon,
           selected: selected,

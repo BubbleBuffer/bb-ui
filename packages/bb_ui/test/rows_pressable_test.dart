@@ -2,6 +2,7 @@
 // button to semantics and runs its Action on tap and on Enter when focused.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,5 +89,19 @@ void main() {
       expect(runs, 2, reason: '$name Enter');
     }
     semantics.dispose();
+  });
+
+  testWidgets('a TreeRow without an intent still reports a secondary tap', (
+    t,
+  ) async {
+    Offset? at;
+    await _pump(
+      t,
+      TreeRow(label: 'Layer', onSecondaryTap: (position) => at = position),
+    );
+    final target = t.getCenter(find.text('Layer'));
+    await t.tapAt(target, buttons: kSecondaryButton);
+    await t.pump();
+    expect(at, target);
   });
 }

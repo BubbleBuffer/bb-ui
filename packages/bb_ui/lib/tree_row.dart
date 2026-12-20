@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'actions.dart';
 import 'hover.dart';
 import 'icons.dart';
 import 'layout.dart';
@@ -320,10 +321,12 @@ class TreeRowState extends State<TreeRow> {
     }
 
     final probe = widget.intent?.call(const TreeRowPress());
+    final pressable = probe != null && intentHandler(context, probe) != null;
     final press = Pressable(
       intent: probe,
       control: TreeRow,
       controlKey: widget.key,
+      touchTarget: false,
       isValue: true,
       label: widget.label,
       semanticLabel: widget.semanticLabel,
@@ -373,11 +376,18 @@ class TreeRowState extends State<TreeRow> {
         );
       },
     );
+    final row = !pressable && secondary != null
+        ? GestureDetector(
+            onSecondaryTapUp: (d) => secondary(d.globalPosition),
+            onLongPressStart: (d) => secondary(d.globalPosition),
+            child: press,
+          )
+        : press;
     return Semantics(
       expanded: widget.expanded,
       child: Stack(
         children: [
-          press,
+          row,
           if (widget.selected)
             Positioned(
               left: 0,
