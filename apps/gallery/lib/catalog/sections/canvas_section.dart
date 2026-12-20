@@ -254,10 +254,16 @@ final canvasSection = CatalogSection('canvas', 'Canvas and viewport', [
     'BbCanvas',
     (context, _) => const Examples([Example('Grid with shapes', _BoardDemo())]),
     also: const ['BbViewportActions'],
+    summary:
+        'A movable, zoomable surface that draws content and sends pointer '
+        'input to a tool.',
   ),
   CatalogEntry(
     'BbViewportTransform',
     (context, _) => const Examples([Example('Widget tree', _TransformDemo())]),
+    summary:
+        'Lets a widget tree pan and zoom with the canvas, like a picture '
+        'or video.',
   ),
   CatalogEntry(
     'ZoomControl',
@@ -266,6 +272,9 @@ final canvasSection = CatalogSection('canvas', 'Canvas and viewport', [
       Example('Without fit', _ZoomDemo()),
     ]),
     also: const ['ZoomActions'],
+    summary:
+        'A compact strip of zoom out, percentage, zoom in and optional '
+        'fit buttons.',
   ),
 ]);
 

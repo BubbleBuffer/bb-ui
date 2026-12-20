@@ -55,8 +55,20 @@ class _IconGrid extends StatelessWidget {
 final iconsSection = CatalogSection('icons', 'Icons', [
   CatalogEntry(
     'Ico',
-    (context, query) => _IconGrid(query),
+    (context, query) => Example(
+      'Default',
+      SizedBox(
+        width: 720,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 580),
+          child: SingleChildScrollView(primary: false, child: _IconGrid(query)),
+        ),
+      ),
+    ),
     searchNames: () => [for (final icon in Ico.values) icon.name],
+    summary:
+        'The set of named icons the app uses for buttons, fields and '
+        'markers.',
   ),
   CatalogEntry(
     'Icon20',
@@ -85,6 +97,7 @@ final iconsSection = CatalogSection('icons', 'Icons', [
         ),
       ),
     ]),
+    summary: 'A named icon drawn at a chosen size and line weight.',
   ),
   CatalogEntry(
     'LucideIcon',
@@ -107,5 +120,6 @@ final iconsSection = CatalogSection('icons', 'Icons', [
         ),
       ),
     ]),
+    summary: 'A single Lucide glyph, optionally filled under its outline.',
   ),
 ]);

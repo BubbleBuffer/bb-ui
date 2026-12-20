@@ -203,6 +203,9 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
       ),
     ]),
     also: const ['MenuSurface', 'MenuHeader', 'MenuSeparator'],
+    summary:
+        'A menu surface holding command rows and separators, with an '
+        'optional header.',
   ),
   CatalogEntry(
     'AppTooltip',
@@ -223,6 +226,9 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
         ),
       ),
     ]),
+    summary:
+        'A small elevated label that names an icon-only button, with its '
+        'shortcut.',
   ),
   CatalogEntry(
     'Keycap',
@@ -232,5 +238,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
       Example('Chord', KeyChord(['Ctrl', 'Shift', 'P'])),
     ]),
     also: const ['KeyChord'],
+    summary:
+        'A small key label showing one shortcut key or a key chord.',
   ),
 ]);

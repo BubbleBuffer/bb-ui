@@ -72,6 +72,9 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         ),
       ),
     ]),
+    summary:
+        'One setting with a label, optional description and its control on '
+        'the right.',
   ),
   CatalogEntry(
     'SettingsHeading',
@@ -98,6 +101,9 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         ),
       ),
     ]),
+    summary:
+        'A section title with a hairline below and an optional action '
+        'button.',
   ),
   CatalogEntry(
     'SectionHeader',
@@ -121,6 +127,8 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         ),
       ),
     ]),
+    summary:
+        'A screen section title with an optional subtitle and action.',
   ),
   CatalogEntry(
     'SectionLabel',
@@ -128,6 +136,7 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
       Example('Label', SectionLabel('This PC')),
       Example('With icon', SectionLabel('Selected', icon: Ico.check)),
     ]),
+    summary: 'A small label above a group of rows, with an optional icon.',
   ),
   CatalogEntry(
     'PropertySection',
@@ -178,45 +187,54 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
       ),
     ]),
     also: const ['PropertyRow'],
+    summary:
+        'A titled collapsible group of inspector rows for editing '
+        'properties.',
   ),
-  CatalogEntry('FoldableStackCard', (context, _) {
-    final c = context.colors;
-    Widget text(String s) =>
-        Text(s, style: ts(context.type.uiSmall, c.textSecondary));
-    return Examples([
-      Example(
-        'Closed, stacked',
-        SizedBox(
-          width: Widths.form,
-          child: FoldableStackCard(
-            edge: c.accent,
-            label: 'Three items',
-            title: 'Sample stack',
-            stacked: true,
-            peek: text('Open to see the contents.'),
-            body: text('A stack keeps related items together.'),
-          ),
-        ),
-      ),
-      Example(
-        'With footer',
-        SizedBox(
-          width: Widths.form,
-          child: FoldableStackCard(
-            edge: c.okBg,
-            title: 'Single card',
-            initiallyOpen: true,
-            body: text('The body.'),
-            footer: (open) => Row(
-              spacing: Space.sm,
-              children: [
-                FooterAction(label: 'Open', main: true, intent: pressed),
-                FooterAction(label: 'Later', intent: pressed),
-              ],
+  CatalogEntry(
+    'FoldableStackCard',
+    (context, _) {
+      final c = context.colors;
+      Widget text(String s) =>
+          Text(s, style: ts(context.type.uiSmall, c.textSecondary));
+      return Examples([
+        Example(
+          'Closed, stacked',
+          SizedBox(
+            width: Widths.form,
+            child: FoldableStackCard(
+              edge: c.accent,
+              label: 'Three items',
+              title: 'Sample stack',
+              stacked: true,
+              peek: text('Open to see the contents.'),
+              body: text('A stack keeps related items together.'),
             ),
           ),
         ),
-      ),
-    ]);
-  }),
+        Example(
+          'With footer',
+          SizedBox(
+            width: Widths.form,
+            child: FoldableStackCard(
+              edge: c.okBg,
+              title: 'Single card',
+              initiallyOpen: true,
+              body: text('The body.'),
+              footer: (open) => Row(
+                spacing: Space.sm,
+                children: [
+                  FooterAction(label: 'Open', main: true, intent: pressed),
+                  FooterAction(label: 'Later', intent: pressed),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ]);
+    },
+    summary:
+        'A card that folds open to reveal its body and footer, optionally '
+        'stacked.',
+  ),
 ]);

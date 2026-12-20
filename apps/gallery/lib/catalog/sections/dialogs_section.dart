@@ -118,6 +118,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
     ]),
+    summary: 'A wide button for the bottom of a dialog, filled or outlined.',
   ),
   CatalogEntry(
     'InputBox',
@@ -144,6 +145,9 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
     ]),
+    summary:
+        'A framed field that holds one line of text, such as a folder '
+        'path in a dialog.',
   ),
   CatalogEntry(
     'PanelRow',
@@ -178,6 +182,9 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
     ]),
+    summary:
+        'A tappable row inside a panel list, with selected and '
+        'unavailable looks.',
   ),
   CatalogEntry(
     'ModalPanelRoute',
@@ -212,6 +219,9 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
       ),
     ]),
     also: const ['showModalPanel'],
+    summary:
+        'A centred panel shown over the dimmed page, closed with Escape '
+        'or a tap outside.',
   ),
   CatalogEntry(
     'ScreenScaffold',
@@ -240,6 +250,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
       ),
     ]),
     also: const ['pushScreen'],
+    summary: 'A full-screen page with a back button, a title and a body.',
   ),
   CatalogEntry(
     'SheetSurface',
@@ -300,6 +311,9 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
       ),
     ]),
     also: const ['SheetHeader', 'SheetItem', 'showSheet'],
+    summary:
+        'The rounded bottom sheet that rises from the lower edge and '
+        'closes when dragged down.',
   ),
   CatalogEntry(
     'PickerSheet',
@@ -313,6 +327,9 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
       ),
     ]),
     also: const ['PickerGroup', 'PickerSearch', 'showPickerSheet'],
+    summary:
+        'A searchable picker of grouped rows, shown as a bottom sheet on '
+        'a phone or a centred panel.',
   ),
 ]);
 

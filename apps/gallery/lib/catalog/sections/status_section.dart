@@ -97,6 +97,9 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
       ),
     ]),
     also: const ['DismissScope'],
+    summary:
+        'An inline message that says what happened, what is still true and '
+        'the next step.',
   ),
   CatalogEntry(
     'EmptyState',
@@ -128,6 +131,9 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
         ),
       ),
     ]),
+    summary:
+        'What a list or screen shows when it has nothing yet, with a step to '
+        'add something.',
   ),
   CatalogEntry(
     'ToastCard',
@@ -168,6 +174,9 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
       ),
     ]),
     also: const ['showToast'],
+    summary:
+        'A brief card shown over the page to confirm an action, with a line '
+        'that counts down.',
   ),
   CatalogEntry(
     'StatusPill',
@@ -179,6 +188,9 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
         StatusPill('Hosting', kind: StatusKind.active, icon: Ico.server),
       ),
     ]),
+    summary:
+        'A short word in a pill that shows the status of something, repeated '
+        'by a mark or icon.',
   ),
   CatalogEntry(
     'ProgressBar',
@@ -213,7 +225,10 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
       ),
       const Example(
         'Unknown',
-        SizedBox(width: Widths.panel, child: ProgressBar()),
+        TickerMode(
+          enabled: false,
+          child: SizedBox(width: Widths.panel, child: ProgressBar()),
+        ),
       ),
       Example(
         'Colour',
@@ -226,13 +241,20 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
         ),
       ),
     ]),
+    summary:
+        'A thin bar that shows how much of a task is done, or that work is '
+        'under way.',
   ),
   CatalogEntry(
     'Spinner',
     (context, _) => Examples([
       for (final size in IconSize.values)
-        Example('size ${size.name}', Spinner(size: size)),
+        Example(
+          'size ${size.name}',
+          TickerMode(enabled: false, child: Spinner(size: size)),
+        ),
     ]),
+    summary: 'A small rotating arc that shows the app is busy for a moment.',
   ),
 ]);
 

@@ -45,13 +45,18 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
       ),
       Example(
         'Pending',
-        Live<bool>(
-          initial: true,
-          builder: (context, value, put) =>
-              Toggle(value: value, label: 'On', pending: true, intent: put),
+        TickerMode(
+          enabled: false,
+          child: Live<bool>(
+            initial: true,
+            builder: (context, value, put) =>
+                Toggle(value: value, label: 'On', pending: true, intent: put),
+          ),
         ),
       ),
     ]),
+    summary:
+        'A switch that turns one setting on or off, with an optional label.',
   ),
   CatalogEntry(
     'StacksCheckbox',
@@ -90,6 +95,9 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         ),
       ),
     ]),
+    summary:
+        'A square checkbox that shows whether a task is checked, with '
+        'read-only and disabled forms.',
   ),
   CatalogEntry(
     'Segmented',
@@ -193,6 +201,8 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
       ),
     ]),
     also: const ['SegmentOption'],
+    summary:
+        'A row of mutually exclusive options where one segment is selected.',
   ),
   CatalogEntry(
     'SelectButton',
@@ -247,58 +257,77 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         ),
       ),
     ]),
+    summary:
+        'A value with a chevron that opens a menu of choices to pick from.',
   ),
-  CatalogEntry('SwatchGrid', (context, _) {
-    final c = context.colors;
-    final colours = [c.accent, c.okBg, c.infoBg, c.attnBg, c.dangerBg, c.pawBg];
-    return Examples([
-      Example(
-        'Selected',
-        Stage(
-          width: Widths.menu,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: Live<Color?>(
-              initial: colours[1],
-              builder: (context, value, put) =>
-                  SwatchGrid(colors: colours, selected: value, intent: put),
-            ),
-          ),
-        ),
-      ),
-      Example(
-        'With none',
-        Stage(
-          width: Widths.menu,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: Live<Color?>(
-              initial: null,
-              builder: (context, value, put) => SwatchGrid(
-                colors: colours,
-                selected: value,
-                allowNone: true,
-                intent: put,
+  CatalogEntry(
+    'SwatchGrid',
+    (context, _) {
+      final c = context.colors;
+      final colours = [
+        c.accent,
+        c.okBg,
+        c.infoBg,
+        c.attnBg,
+        c.dangerBg,
+        c.pawBg,
+      ];
+      return Examples([
+        Example(
+          'Selected',
+          Stage(
+            width: Widths.menu,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: Live<Color?>(
+                initial: colours[1],
+                builder: (context, value, put) =>
+                    SwatchGrid(colors: colours, selected: value, intent: put),
               ),
             ),
           ),
         ),
-      ),
-    ]);
-  }),
-  CatalogEntry('SwatchButton', (context, _) {
-    final c = context.colors;
-    return Examples([
-      Example('Default', SwatchButton(color: c.accent, intent: pressed)),
-      Example(
-        'Selected',
-        SwatchButton(color: c.accent, selected: true, intent: pressed),
-      ),
-      Example(
-        'Disabled',
-        SwatchButton(color: c.accent, intent: const UnavailableIntent()),
-      ),
-      Example('Display only', SwatchButton(color: c.accent)),
-    ]);
-  }),
+        Example(
+          'With none',
+          Stage(
+            width: Widths.menu,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: Live<Color?>(
+                initial: null,
+                builder: (context, value, put) => SwatchGrid(
+                  colors: colours,
+                  selected: value,
+                  allowNone: true,
+                  intent: put,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ]);
+    },
+    summary:
+        'A wrapped grid of colour swatches with an optional "none" choice.',
+  ),
+  CatalogEntry(
+    'SwatchButton',
+    (context, _) {
+      final c = context.colors;
+      return Examples([
+        Example('Default', SwatchButton(color: c.accent, intent: pressed)),
+        Example(
+          'Selected',
+          SwatchButton(color: c.accent, selected: true, intent: pressed),
+        ),
+        Example(
+          'Disabled',
+          SwatchButton(color: c.accent, intent: const UnavailableIntent()),
+        ),
+        Example('Display only', SwatchButton(color: c.accent)),
+      ]);
+    },
+    summary:
+        'A square colour swatch button that shows a colour or a "none" mark.',
+  ),
 ]);

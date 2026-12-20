@@ -69,6 +69,9 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
           ),
         ),
     ]),
+    summary:
+        'An empty space of a set size between items in a row, column or '
+        'wrap.',
   ),
   CatalogEntry(
     'HLine',
@@ -82,6 +85,9 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
         ),
       ),
     ]),
+    summary:
+        'A thin horizontal divider line, optionally indented from the '
+        'sides.',
   ),
   CatalogEntry(
     'VLine',
@@ -89,6 +95,7 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
       Example('Rule', VLine()),
       Example('Height', VLine(height: Sample.colourChip)),
     ]),
+    summary: 'A thin vertical divider line, optionally given a height.',
   ),
   CatalogEntry(
     'AdaptiveLayout',
@@ -137,6 +144,9 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
           ),
         ),
     ]),
+    summary:
+        'Lays its content out as compact, medium or expanded based on '
+        'its own width.',
   ),
   CatalogEntry(
     'InlineOrStacked',
@@ -156,6 +166,9 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
           ),
         ),
     ]),
+    summary:
+        'Puts an action beside text on one line, or below it when the '
+        'space runs out.',
   ),
   CatalogEntry(
     'SystemInsets',
@@ -172,9 +185,12 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
               child: sample(context, 'Content clear of the system bars'),
             ),
           ),
+          ),
         ),
-      ),
     ]),
+    summary:
+        'Pads content clear of the phone status bar, gesture bar and '
+        'keyboard.',
   ),
   CatalogEntry(
     'TabStrip',
@@ -195,14 +211,18 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
               ],
             ),
           ),
+          ),
         ),
-      ),
     ]),
     also: const ['TabOption'],
+    summary: 'A row of tabs that chooses which view is shown in one pane.',
   ),
   CatalogEntry(
     'ResizeHandle',
     (context, _) =>
         const Examples([Example('Between two panes', _SplitDemo())]),
+    summary:
+        'The thin line between two panes that the user drags to resize '
+        'them.',
   ),
 ]);

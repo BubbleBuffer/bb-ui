@@ -51,6 +51,9 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
       ),
     ]),
     also: const ['ToolButton', 'ToolRailSeparator'],
+    summary:
+        'A vertical or horizontal strip of tool buttons for an editor '
+        'bar.',
   ),
   CatalogEntry(
     'NumberField',
@@ -94,6 +97,9 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
         ),
       ),
     ]),
+    summary:
+        'A small number field that can be typed in, scrubbed or stepped '
+        'with arrow keys.',
   ),
   CatalogEntry(
     'BbSlider',
@@ -131,55 +137,68 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
         ),
       ),
     ]),
+    summary:
+        'A horizontal slider for choosing a value, with optional steps '
+        'and keyboard control.',
   ),
-  CatalogEntry('ColorPickerPanel', (context, _) {
-    final c = context.colors;
-    final swatches = [c.accent, c.okBg, c.infoBg, c.attnBg, c.dangerBg];
-    return Examples([
-      Example(
-        'Panel',
-        Live<Color?>(
-          initial: c.accent,
-          builder: (context, value, put) => ColorPickerPanel(
-            color: value,
-            swatches: swatches,
-            onChanged: (colour) => Actions.maybeInvoke(context, put(colour)),
+  CatalogEntry(
+    'ColorPickerPanel',
+    (context, _) {
+      final c = context.colors;
+      final swatches = [c.accent, c.okBg, c.infoBg, c.attnBg, c.dangerBg];
+      return Examples([
+        Example(
+          'Panel',
+          Live<Color?>(
+            initial: c.accent,
+            builder: (context, value, put) => ColorPickerPanel(
+              color: value,
+              swatches: swatches,
+              onChanged: (colour) =>
+                  Actions.maybeInvoke(context, put(colour)),
+            ),
           ),
         ),
-      ),
-      Example(
-        'No alpha',
-        Live<Color?>(
-          initial: c.okBg,
-          builder: (context, value, put) => ColorPickerPanel(
-            color: value,
-            showAlpha: false,
-            allowNone: false,
-            onChanged: (colour) => Actions.maybeInvoke(context, put(colour)),
+        Example(
+          'No alpha',
+          Live<Color?>(
+            initial: c.okBg,
+            builder: (context, value, put) => ColorPickerPanel(
+              color: value,
+              showAlpha: false,
+              allowNone: false,
+              onChanged: (colour) =>
+                  Actions.maybeInvoke(context, put(colour)),
+            ),
           ),
         ),
-      ),
-      Example(
-        'Popover',
-        Live<Color?>(
-          initial: c.accent,
-          builder: (context, value, put) => Builder(
-            builder: (anchor) => SecondaryButton(
-              label: 'Colour',
-              icon: Ico.palette,
-              intent: RunIntent(
-                (ctx) => showColorPicker(
-                  anchor,
-                  anchor: globalRectOf(anchor),
-                  color: value,
-                  swatches: swatches,
-                  onChanged: (colour) => Actions.maybeInvoke(ctx, put(colour)),
+        Example(
+          'Popover',
+          Live<Color?>(
+            initial: c.accent,
+            builder: (context, value, put) => Builder(
+              builder: (anchor) => SecondaryButton(
+                label: 'Colour',
+                icon: Ico.palette,
+                intent: RunIntent(
+                  (ctx) => showColorPicker(
+                    anchor,
+                    anchor: globalRectOf(anchor),
+                    color: value,
+                    swatches: swatches,
+                    onChanged: (colour) =>
+                        Actions.maybeInvoke(ctx, put(colour)),
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-    ]);
-  }, also: const ['showColorPicker']),
+      ]);
+    },
+    also: const ['showColorPicker'],
+    summary:
+        'A colour picker with a saturation area, hue and alpha sliders '
+        'and a hex field.',
+  ),
 ]);

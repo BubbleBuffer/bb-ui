@@ -170,15 +170,21 @@ const _widths = [
 final tokensSection = CatalogSection('colours', 'Colours', [
   CatalogEntry(
     'AppColors',
-    (context, _) => Wrap(
-      spacing: Space.lg,
-      runSpacing: Space.md,
-      children: [
-        for (final (name, colour) in _roles(context.colors))
-          _Swatch(name, colour),
-      ],
+    (context, _) => Example(
+      'Default',
+      Wrap(
+        spacing: Space.lg,
+        runSpacing: Space.md,
+        children: [
+          for (final (name, colour) in _roles(context.colors))
+            _Swatch(name, colour),
+        ],
+      ),
     ),
     also: const ['KitInks'],
+    summary:
+        'The named colours of a theme, one role for each part of the '
+        'interface.',
   ),
   CatalogEntry(
     'ThemeProfile',
@@ -210,177 +216,222 @@ final tokensSection = CatalogSection('colours', 'Colours', [
           ),
         ),
     ]),
+    summary:
+        'A whole look picked once at the root: colours per brightness, corner '
+        'shapes and type.',
   ),
 ]);
 
 final typeSection = CatalogSection('type', 'Type, spacing and radii', [
-  CatalogEntry('TypeScale', (context, _) {
-    final c = context.colors;
-    final t = context.type;
-    final specs = <(String, TypeSpec, bool)>[
-      ('pageTitle', t.pageTitle, true),
-      ('display', t.display, true),
-      ('h1', t.h1, true),
-      ('h2', t.h2, true),
-      ('h3', t.h3, true),
-      ('title', t.title, false),
-      ('body', t.body, false),
-      ('item', t.item, false),
-      ('ui', t.ui, false),
-      ('uiSmall', t.uiSmall, false),
-      ('caption', t.caption, false),
-      ('micro', t.micro, false),
-      ('code', t.code, false),
-      ('codeSmall', t.codeSmall, false),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.md,
-      children: [
-        for (final (name, spec, display) in specs)
-          _Row(
-            name,
-            '${spec.size.round()} / ${spec.line.round()} ${spec.weight.name}',
-            Text(
-              'Quick brown fox',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: display
-                  ? tsDisplay(spec, c.textPrimary)
-                  : ts(spec, c.textPrimary, mono: name.startsWith('code')),
-            ),
-          ),
-        for (final size in NumeralSize.values)
-          _Row(
-            'numeral ${size.name}',
-            '${size.spec.size.round()} / ${size.spec.line.round()}',
-            Text('0123 4567', style: tsNumeral(size, c.textPrimary)),
-          ),
-      ],
-    );
-  }, also: const ['Weight', 'NumeralSize']),
+  CatalogEntry(
+    'TypeScale',
+    (context, _) {
+      final c = context.colors;
+      final t = context.type;
+      final specs = <(String, TypeSpec, bool)>[
+        ('pageTitle', t.pageTitle, true),
+        ('display', t.display, true),
+        ('h1', t.h1, true),
+        ('h2', t.h2, true),
+        ('h3', t.h3, true),
+        ('title', t.title, false),
+        ('body', t.body, false),
+        ('item', t.item, false),
+        ('ui', t.ui, false),
+        ('uiSmall', t.uiSmall, false),
+        ('caption', t.caption, false),
+        ('micro', t.micro, false),
+        ('code', t.code, false),
+        ('codeSmall', t.codeSmall, false),
+      ];
+      return Example(
+        'Default',
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.md,
+          children: [
+            for (final (name, spec, display) in specs)
+              _Row(
+                name,
+                '${spec.size.round()} / ${spec.line.round()} '
+                '${spec.weight.name}',
+                Text(
+                  'Quick brown fox',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: display
+                      ? tsDisplay(spec, c.textPrimary)
+                      : ts(spec, c.textPrimary, mono: name.startsWith('code')),
+                ),
+              ),
+            for (final size in NumeralSize.values)
+              _Row(
+                'numeral ${size.name}',
+                '${size.spec.size.round()} / ${size.spec.line.round()}',
+                Text('0123 4567', style: tsNumeral(size, c.textPrimary)),
+              ),
+          ],
+        ),
+      );
+    },
+    also: const ['Weight', 'NumeralSize'],
+    summary:
+        'The size, line height and weight of every text role, from page '
+        'title to code.',
+  ),
   CatalogEntry(
     'Space',
-    (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.sm,
-      children: [
-        for (var i = 0; i < Space.steps.length; i++)
-          _Row(
-            _spaceNames[i],
-            '${Space.steps[i].round()}',
-            Align(
-              alignment: Alignment.centerLeft,
-              child: _bar(context, Space.steps[i]),
+    (context, _) => Example(
+      'Default',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.sm,
+        children: [
+          for (var i = 0; i < Space.steps.length; i++)
+            _Row(
+              _spaceNames[i],
+              '${Space.steps[i].round()}',
+              Align(
+                alignment: Alignment.centerLeft,
+                child: _bar(context, Space.steps[i]),
+              ),
             ),
-          ),
-      ],
-    ),
-  ),
-  CatalogEntry('Radii', (context, _) {
-    final c = context.colors;
-    Widget box(BorderRadius radius) => SizedBox.square(
-      dimension: Sample.radiusSample,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.bgHover,
-          border: Border.all(color: c.borderStrong),
-          borderRadius: radius,
-        ),
+        ],
       ),
-    );
-    return Examples([
-      Example('sm', box(Radii.all(Radii.sm))),
-      Example('md', box(Radii.all(Radii.md))),
-      Example('lg', box(Radii.all(Radii.lg))),
-      Example('sheet', box(Radii.all(Radii.sheet))),
-      Example('ctl', box(context.shape.ctl)),
-      Example('field', box(context.shape.field)),
-      Example('panel', box(context.shape.panel)),
-      Example('pill', box(Radii.pill)),
-    ]);
-  }, also: const ['Shapes']),
+    ),
+    summary:
+        'The spacing scale: every gap, padding, margin and inset in the kit.',
+  ),
+  CatalogEntry(
+    'Radii',
+    (context, _) {
+      final c = context.colors;
+      Widget box(BorderRadius radius) => SizedBox.square(
+        dimension: Sample.radiusSample,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.bgHover,
+            border: Border.all(color: c.borderStrong),
+            borderRadius: radius,
+          ),
+        ),
+      );
+      return Examples([
+        Example('sm', box(Radii.all(Radii.sm))),
+        Example('md', box(Radii.all(Radii.md))),
+        Example('lg', box(Radii.all(Radii.lg))),
+        Example('sheet', box(Radii.all(Radii.sheet))),
+        Example('ctl', box(context.shape.ctl)),
+        Example('field', box(context.shape.field)),
+        Example('panel', box(context.shape.panel)),
+        Example('pill', box(Radii.pill)),
+      ]);
+    },
+    also: const ['Shapes'],
+    summary: 'The corner shapes for controls, fields, panels and pills.',
+  ),
   CatalogEntry(
     'ControlSize',
-    (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.sm,
-      children: [
-        for (final size in ControlSize.values)
-          _Row(
-            size.name,
-            '${size.height.round()}',
-            Align(
-              alignment: Alignment.centerLeft,
-              child: _bar(context, Chrome.iconCell, size.height),
+    (context, _) => Example(
+      'Default',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.sm,
+        children: [
+          for (final size in ControlSize.values)
+            _Row(
+              size.name,
+              '${size.height.round()}',
+              Align(
+                alignment: Alignment.centerLeft,
+                child: _bar(context, Chrome.iconCell, size.height),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
+    summary: 'The standard heights for buttons, fields, rows and chips.',
   ),
   CatalogEntry(
     'IconSize',
-    (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.sm,
-      children: [
-        for (final size in IconSize.values)
-          _Row(
-            size.name,
-            '${size.px.round()}',
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Icon20(
-                Ico.star,
-                size: size,
-                color: context.colors.textPrimary,
+    (context, _) => Example(
+      'Default',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.sm,
+        children: [
+          for (final size in IconSize.values)
+            _Row(
+              size.name,
+              '${size.px.round()}',
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Icon20(
+                  Ico.star,
+                  size: size,
+                  color: context.colors.textPrimary,
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
+    summary:
+        'The set sizes for icons, each with a line weight that stays even.',
   ),
   CatalogEntry(
     'Widths',
-    (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.sm,
-      children: [
-        for (final (name, width) in _widths)
-          _Row(
-            name,
-            '${width.round()}',
-            Align(
-              alignment: Alignment.centerLeft,
-              child: _bar(context, width * Sample.widthScale),
+    (context, _) => Example(
+      'Default',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.sm,
+        children: [
+          for (final (name, width) in _widths)
+            _Row(
+              name,
+              '${width.round()}',
+              Align(
+                alignment: Alignment.centerLeft,
+                child: _bar(context, width * Sample.widthScale),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
+    summary:
+        'The set widths of floating, side and centred surfaces such as menus '
+        'and dialogs.',
   ),
   CatalogEntry(
     'Motion',
-    (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.sm,
-      children: [
-        for (final (name, duration) in const [
-          ('fast', Motion.fast),
-          ('standard', Motion.standard),
-          ('sheet', Motion.sheet),
-          ('wiggle', Motion.wiggle),
-          ('warm', Motion.warm),
-          ('toast', Motion.toast),
-        ])
-          _Row(
-            name,
-            '${duration.inMilliseconds} ms',
-            Align(
-              alignment: Alignment.centerLeft,
-              child: _bar(context, duration.inMilliseconds * Sample.msScale),
+    (context, _) => Example(
+      'Default',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.sm,
+        children: [
+          for (final (name, duration) in const [
+            ('fast', Motion.fast),
+            ('standard', Motion.standard),
+            ('sheet', Motion.sheet),
+            ('wiggle', Motion.wiggle),
+            ('warm', Motion.warm),
+            ('toast', Motion.toast),
+          ])
+            _Row(
+              name,
+              '${duration.inMilliseconds} ms',
+              Align(
+                alignment: Alignment.centerLeft,
+                child: _bar(context, duration.inMilliseconds * Sample.msScale),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
+    summary:
+        'The timing steps for animations and delays, such as a toast or a '
+        'tooltip.',
   ),
 ]);

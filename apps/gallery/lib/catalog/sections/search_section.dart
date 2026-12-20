@@ -139,6 +139,9 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
     ]),
+    summary:
+        'A search field with filter chips, grouped results and keyboard '
+        'selection.',
   ),
   CatalogEntry(
     'SearchResultRow',
@@ -195,6 +198,8 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
     ]),
+    summary:
+        'One search result showing its icon, marked title, snippet and type.',
   ),
   CatalogEntry(
     'SearchResultsList',
@@ -209,6 +214,9 @@ final searchSection = CatalogSection('search', 'Search', [
       ),
     ]),
     also: const ['SearchGroupHeader'],
+    summary:
+        'A grouped list of search results that reports the row the user '
+        'picks.',
   ),
   CatalogEntry(
     'SearchTypeChips',
@@ -258,6 +266,8 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
     ]),
+    summary:
+        'A row of filter chips for narrowing search results by kind.',
   ),
   CatalogEntry(
     'HighlightedText',
@@ -271,6 +281,8 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
     ]),
+    summary:
+        'Text with the matching parts of a search marked in colour.',
   ),
   CatalogEntry(
     'CommandPalette',
@@ -345,5 +357,7 @@ final searchSection = CatalogSection('search', 'Search', [
       ),
     ]),
     also: const ['CommandPaletteActions', 'showCommandPalette'],
+    summary:
+        'A searchable popup of commands, grouped and run from the keyboard.',
   ),
 ]);
