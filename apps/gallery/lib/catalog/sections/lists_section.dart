@@ -231,11 +231,7 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
         'With icon',
         SizedBox(
           width: Widths.menu,
-          child: ListRow(
-            label: 'With icon',
-            icon: Ico.pencil,
-            intent: pressed,
-          ),
+          child: ListRow(label: 'With icon', icon: Ico.pencil, intent: pressed),
         ),
       ),
       Example(

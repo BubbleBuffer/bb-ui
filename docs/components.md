@@ -268,3 +268,86 @@ Also: showConfirm
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ConfirmBox/static-danger_dark.png">
   <img src="../apps/gallery/test/goldens/components/ConfirmBox/static-danger_light.png" alt="ConfirmBox, Static, danger">
 </picture>
+
+## Lists and rows
+
+### ListRow
+
+One list or menu row built on Pressable, with icon, detail, shortcut, danger, busy and tall sheet forms.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/default_light.png" alt="ListRow, Default">
+</picture>
+
+#### With icon
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/with-icon_light.png" alt="ListRow, With icon">
+</picture>
+
+#### With detail
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/with-detail_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/with-detail_light.png" alt="ListRow, With detail">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/selected_light.png" alt="ListRow, Selected">
+</picture>
+
+#### With shortcut
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/with-shortcut_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/with-shortcut_light.png" alt="ListRow, With shortcut">
+</picture>
+
+#### Danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/danger_light.png" alt="ListRow, Danger">
+</picture>
+
+#### No Action answers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/no-action-answers_light.png" alt="ListRow, No Action answers">
+</picture>
+
+#### Busy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/busy_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/busy_light.png" alt="ListRow, Busy">
+</picture>
+
+#### Tall
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/tall_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/tall_light.png" alt="ListRow, Tall">
+</picture>
+
+#### Tall, selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/tall-selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/tall-selected_light.png" alt="ListRow, Tall, selected">
+</picture>
+
+#### Tall, no Action answers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ListRow/tall-no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ListRow/tall-no-action-answers_light.png" alt="ListRow, Tall, no Action answers">
+</picture>

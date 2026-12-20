@@ -152,7 +152,9 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
-    final lookup = widget.enabled ? intentHandler(context, widget.intent) : null;
+    final lookup = widget.enabled
+        ? intentHandler(context, widget.intent)
+        : null;
     final handler = lookup == null
         ? null
         : widget.wrapHandler?.call(lookup) ?? lookup;

@@ -2,7 +2,6 @@
 
 import 'package:flutter/widgets.dart';
 
-import 'actions.dart';
 import 'icons.dart';
 import 'layout.dart';
 import 'modal.dart' show Spinner;
@@ -221,7 +220,11 @@ class ListRow extends StatelessWidget {
         : leading ??
               (icon == null
                   ? SizedBox(width: IconSize.xl.px)
-                  : Icon20(icon!, size: IconSize.xl, color: color ?? c.iconPrimary));
+                  : Icon20(
+                      icon!,
+                      size: IconSize.xl,
+                      color: color ?? c.iconPrimary,
+                    ));
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: ControlSize.xxl.height),
       child: Row(
@@ -233,7 +236,10 @@ class ListRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(label, style: ts(context.type.body, color ?? c.textPrimary)),
+                Text(
+                  label,
+                  style: ts(context.type.body, color ?? c.textPrimary),
+                ),
                 if (detail != null && detail!.isNotEmpty)
                   Text(
                     detail!,

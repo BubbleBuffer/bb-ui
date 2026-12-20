@@ -258,7 +258,7 @@ void main() {
           (
             'wrapHandler',
             true,
-            (run) {
+            (run) => () {
               order.add('wrapped');
               run();
             },
