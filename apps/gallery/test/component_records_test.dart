@@ -279,6 +279,8 @@ void main() {
             find.byType(WidgetsApp),
             matchesGoldenFile(picture),
           );
+          FocusManager.instance.primaryFocus?.unfocus();
+          await tester.pump();
           await tester.pumpWidget(_recordHost(entry, brightness));
           await tester.pumpAndSettle();
           expect(
