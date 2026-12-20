@@ -2,10 +2,9 @@
 // closure the widget already holds (a callback it was given). The widget
 // places RunActions around the control to answer it.
 
-import 'package:bb_ui/bb_ui.dart' show ControlSize, IntentAction;
+import 'package:bb_ui/bb_ui.dart' show ControlSize, IntentAction, TouchArea;
 import 'package:flutter/widgets.dart';
 
-import '../composer/composer_parts.dart' show TouchArea;
 import '../theme/theme.dart';
 
 /// An Intent that carries the closure [RunActions] runs.

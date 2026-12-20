@@ -5,6 +5,31 @@ import '../catalog_model.dart';
 
 const _unavailable = UnavailableIntent();
 
+Widget _pressableLook(
+  BuildContext context,
+  PressableState state,
+  String text,
+) {
+  final c = context.colors;
+  final fill = !state.enabled
+      ? (state.busy ? c.bgHover : c.bgTertiary)
+      : state.hovered
+      ? c.accentHover
+      : c.accent;
+  final ink = state.enabled ? c.accentInk : c.textDisabled;
+  return Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: Space.md,
+      vertical: Space.sm,
+    ),
+    decoration: BoxDecoration(color: fill, borderRadius: context.shape.ctl),
+    child: Text(
+      text,
+      style: ts(context.type.ui, ink, weight: Weight.strong),
+    ),
+  );
+}
+
 final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
     'PrimaryButton',
@@ -182,5 +207,47 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         FooterAction(label: 'Open', intent: _unavailable),
       ),
     ]),
+  ),
+  CatalogEntry(
+    'Pressable',
+    (context, _) => Examples([
+      Example(
+        'Enabled',
+        Pressable(
+          intent: pressed,
+          control: Pressable,
+          label: 'Enabled',
+          semanticLabel: 'Enabled',
+          builder: (context, state) =>
+              _pressableLook(context, state, 'Enabled'),
+        ),
+      ),
+      Example(
+        'No Action answers',
+        Pressable(
+          intent: _unavailable,
+          control: Pressable,
+          label: 'No Action answers',
+          semanticLabel: 'No Action answers',
+          builder: (context, state) =>
+              _pressableLook(context, state, 'Disabled'),
+        ),
+      ),
+      Example(
+        'Busy',
+        Pressable(
+          intent: pressed,
+          control: Pressable,
+          label: 'Busy',
+          semanticLabel: 'Busy',
+          busy: true,
+          builder: (context, state) => _pressableLook(context, state, 'Busy'),
+        ),
+      ),
+    ]),
+    also: const ['TouchArea'],
+    summary:
+        'The one base for pressable controls: state, semantics, tooltip and '
+        'touch size.',
   ),
 ]);

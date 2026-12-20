@@ -25,7 +25,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
-import '../composer/composer_parts.dart' show TouchArea;
 import '../theme/theme.dart';
 import 'edits_card.dart';
 import 'plan_checklist.dart';
