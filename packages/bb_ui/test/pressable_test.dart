@@ -101,12 +101,12 @@ void main() {
         isEnabled: true,
       ),
     );
-    final buttonNodes = t.semantics.byPredicate(
+    final buttonNodes = find.semantics.byPredicate(
       (node) => node.flagsCollection.isButton,
     );
     expect(buttonNodes.evaluate(), hasLength(1));
     expect(
-      t.semantics.byAction(SemanticsAction.tap).evaluate(),
+      find.semantics.byAction(SemanticsAction.tap).evaluate(),
       hasLength(1),
     );
     await t.tap(find.text('Go'));
