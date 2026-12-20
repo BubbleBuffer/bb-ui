@@ -168,6 +168,9 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
         ),
       ),
     ]),
+    summary:
+        'One command row inside a menu, with optional icon, shortcut and '
+        'detail.',
   ),
   CatalogEntry(
     'MenuList',
