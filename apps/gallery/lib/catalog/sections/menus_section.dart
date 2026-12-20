@@ -238,7 +238,6 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
       Example('Chord', KeyChord(['Ctrl', 'Shift', 'P'])),
     ]),
     also: const ['KeyChord'],
-    summary:
-        'A small key label showing one shortcut key or a key chord.',
+    summary: 'A small key label showing one shortcut key or a key chord.',
   ),
 ]);

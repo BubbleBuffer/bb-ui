@@ -58,9 +58,9 @@ final iconsSection = CatalogSection('icons', 'Icons', [
     (context, query) => Example(
       'Default',
       SizedBox(
-        width: 720,
+        width: Widths.content,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 580),
+          constraints: const BoxConstraints(maxHeight: Heights.list),
           child: SingleChildScrollView(primary: false, child: _IconGrid(query)),
         ),
       ),

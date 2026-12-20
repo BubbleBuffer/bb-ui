@@ -154,8 +154,7 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
             builder: (context, value, put) => ColorPickerPanel(
               color: value,
               swatches: swatches,
-              onChanged: (colour) =>
-                  Actions.maybeInvoke(context, put(colour)),
+              onChanged: (colour) => Actions.maybeInvoke(context, put(colour)),
             ),
           ),
         ),
@@ -167,8 +166,7 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
               color: value,
               showAlpha: false,
               allowNone: false,
-              onChanged: (colour) =>
-                  Actions.maybeInvoke(context, put(colour)),
+              onChanged: (colour) => Actions.maybeInvoke(context, put(colour)),
             ),
           ),
         ),

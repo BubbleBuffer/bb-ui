@@ -368,15 +368,11 @@ class _PickerState extends State<_Picker> {
         onChanged: (_) => setState(() {}),
       ),
       listHeight: Sample.sheetList,
-      list: ListView(
+      list: PickerGroup(
+        label: 'Space colours',
         children: [
-          PickerGroup(
-            label: 'Space colours',
-            children: [
-              for (final name in shown)
-                SheetItem(label: name, intent: PickIntent('Picked $name')),
-            ],
-          ),
+          for (final name in shown)
+            SheetItem(label: name, intent: PickIntent('Picked $name')),
         ],
       ),
     );

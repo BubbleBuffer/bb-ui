@@ -185,8 +185,8 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
               child: sample(context, 'Content clear of the system bars'),
             ),
           ),
-          ),
         ),
+      ),
     ]),
     summary:
         'Pads content clear of the phone status bar, gesture bar and '
@@ -211,8 +211,8 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
               ],
             ),
           ),
-          ),
         ),
+      ),
     ]),
     also: const ['TabOption'],
     summary: 'A row of tabs that chooses which view is shown in one pane.',

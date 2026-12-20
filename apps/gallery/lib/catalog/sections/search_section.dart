@@ -266,8 +266,7 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
     ]),
-    summary:
-        'A row of filter chips for narrowing search results by kind.',
+    summary: 'A row of filter chips for narrowing search results by kind.',
   ),
   CatalogEntry(
     'HighlightedText',
@@ -281,8 +280,7 @@ final searchSection = CatalogSection('search', 'Search', [
         ),
       ),
     ]),
-    summary:
-        'Text with the matching parts of a search marked in colour.',
+    summary: 'Text with the matching parts of a search marked in colour.',
   ),
   CatalogEntry(
     'CommandPalette',

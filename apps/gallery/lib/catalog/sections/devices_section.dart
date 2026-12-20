@@ -199,8 +199,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
     ]),
-    summary:
-        'A text field for a code or identifier, grouped and in capitals.',
+    summary: 'A text field for a code or identifier, grouped and in capitals.',
   ),
   CatalogEntry(
     'CodeDisplay',

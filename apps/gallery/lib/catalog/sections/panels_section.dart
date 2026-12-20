@@ -127,8 +127,7 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         ),
       ),
     ]),
-    summary:
-        'A screen section title with an optional subtitle and action.',
+    summary: 'A screen section title with an optional subtitle and action.',
   ),
   CatalogEntry(
     'SectionLabel',
