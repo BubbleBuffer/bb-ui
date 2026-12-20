@@ -58,10 +58,10 @@ void main() {
     for (final section in sections) {
       for (final entry in section.entries) {
         final summary = entry.summary;
-        if (summary == null) continue;
+        expect(summary, isNotNull, reason: '${entry.name} summary');
         expect(summary, endsWith('.'), reason: '${entry.name} summary');
         expect(
-          summary.length,
+          summary!.length,
           lessThanOrEqualTo(140),
           reason: '${entry.name} summary',
         );
