@@ -21,7 +21,7 @@ Color? _fill(WidgetTester tester) =>
         .color;
 
 void main() {
-  for (final colors in [AppColors.light, AppColors.dark]) {
+  for (final colors in [AppColors.light, AppColors.darkTheme]) {
     final mode = colors.dark ? 'dark' : 'light';
     final danger = colors.palette.dangerInk;
     final controls = <String, (Widget, Color, Color)>{
