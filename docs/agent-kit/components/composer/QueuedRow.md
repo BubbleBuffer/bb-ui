@@ -56,7 +56,7 @@ import 'package:bb_ui/chat.dart';
 ## Accessibility
 
 - The row has the semantics label `Queued message`.
-- Send now has the key hint tooltip `Deliver now as a steer` (`KitTip`).
+- Send now has the key hint tooltip `Deliver now as a steer` (`AppTooltip`).
 - The remove button's label is `Remove`.
 - The edit field has the semantics label `Edit queued message` and a `Message` placeholder.
 - Keys in the edit field: Enter saves; Esc cancels without reporting (`_editRow`).

@@ -23,7 +23,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
 final LucideGlyph _glyphBot = icoGlyphs[Ico.bot]!;
@@ -155,26 +156,26 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
     final canAnswer = widget.onAnswer != null;
     final actions = <Widget>[
       if (widget.onOpenChild != null)
-        RunActions(
+        TouchActions(
           tall: true,
           child: TextBtn(
             'Open child',
             icon: Ico.arrowRight,
             color: t.muted,
             size: ControlSize.xs,
-            intent: RunIntent(() => widget.onOpenChild!(q.childId)),
+            intent: LocalIntent(() => widget.onOpenChild!(q.childId)),
           ),
         ),
       if (canAnswer)
         _Expandable(
           expanded: _composing,
-          child: RunActions(
+          child: TouchActions(
             tall: true,
             child: TextBtn(
               'Answer yourself',
               color: t.muted,
               size: ControlSize.xs,
-              intent: RunIntent(_toggle),
+              intent: LocalIntent(_toggle),
             ),
           ),
         ),

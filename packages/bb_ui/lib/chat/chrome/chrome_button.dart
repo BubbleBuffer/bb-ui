@@ -6,17 +6,6 @@ import 'package:flutter/widgets.dart';
 
 import 'chrome_icons.dart';
 
-/// [child] with a tooltip, when there is an Overlay to draw it in (a bare
-/// preview or a golden without a Navigator has none).
-Widget chromeTooltip(
-  BuildContext context,
-  String label,
-  Widget child, {
-  String? shortcut,
-}) => Overlay.maybeOf(context) == null
-    ? child
-    : AppTooltip(label: label, shortcut: shortcut, child: child);
-
 /// A [size] square button with a [glyph]; hover tints it with [hoverColor]
 /// (the theme's hover by default) and [selected] with the pressed colour.
 class ChromeIconButton extends StatelessWidget {
@@ -80,6 +69,6 @@ class ChromeIconButton extends StatelessWidget {
         ),
       ),
     );
-    return chromeTooltip(context, label, button, shortcut: shortcut);
+    return AppTooltip(label: label, shortcut: shortcut, child: button);
   }
 }

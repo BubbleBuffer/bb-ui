@@ -132,8 +132,8 @@ class _QueuedRowState extends State<QueuedRow> {
             ),
             if (_show(widget.onSendNow)) ...[
               const Gap(Space.sm),
-              KitTip(
-                message: 'Deliver now as a steer',
+              AppTooltip(
+                label: 'Deliver now as a steer',
                 child: KitButton(
                   label: 'Send now',
                   kind: KitButtonKind.quiet,

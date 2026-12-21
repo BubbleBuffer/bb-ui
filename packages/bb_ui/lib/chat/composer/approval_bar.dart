@@ -603,8 +603,8 @@ class _WhatState extends State<_What> {
                 if (subject != null) ...[
                   const Gap(Space.xs),
                   Flexible(
-                    child: KitTip(
-                      message: subject,
+                    child: AppTooltip(
+                      label: subject,
                       child: Text(
                         isPath ? shortenPath(subject) : subject,
                         maxLines: 1,

@@ -264,10 +264,9 @@ class _Branch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    return chromeTooltip(
-      context,
-      worktree ?? branch,
-      Row(
+    return AppTooltip(
+      label: worktree ?? branch,
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           ChromeIcon(glyphGitBranch, size: IconSize.xs, color: theme.muted),
@@ -344,20 +343,18 @@ class ContextMeter extends StatelessWidget {
     );
     final tap = onTap;
     if (tap == null) {
-      return chromeTooltip(
-        context,
-        tip,
-        Semantics(
+      return AppTooltip(
+        label: tip,
+        child: Semantics(
           label: '$percent% context used',
           excludeSemantics: true,
           child: readout,
         ),
       );
     }
-    return chromeTooltip(
-      context,
-      tip,
-      Semantics(
+    return AppTooltip(
+      label: tip,
+      child: Semantics(
         button: true,
         label: '$percent% context used. Open the context view',
         excludeSemantics: true,
@@ -478,19 +475,15 @@ class _NarrowTitle extends StatelessWidget {
           return row(StatusMark.pill(chat.status, detail: statusDetail));
         }
         if (keepsLabel) {
-          return row(_described(context, whole, StatusMark.pill(chat.status)));
+          return row(_described(whole, StatusMark.pill(chat.status)));
         }
-        return row(
-          _described(context, whole, StatusMark.pill(chat.status, label: '')),
-        );
+        return row(_described(whole, StatusMark.pill(chat.status, label: '')));
       },
     );
   }
 
-  Widget _described(BuildContext context, String text, Widget child) =>
-      chromeTooltip(
-        context,
-        text,
-        Semantics(label: text, excludeSemantics: true, child: child),
-      );
+  Widget _described(String text, Widget child) => AppTooltip(
+    label: text,
+    child: Semantics(label: text, excludeSemantics: true, child: child),
+  );
 }

@@ -10,7 +10,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../context/context_support.dart' show glyphCtxMessage;
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import '../transcript/transcript_support.dart';
 import 'history_model.dart';
@@ -464,33 +465,33 @@ class HistoryEpisodeCard extends StatelessWidget {
         void show(HistoryEpisodeView v) => controller.setEpisodeView(id, v);
         Widget? footer;
         if (hasActions && view == HistoryEpisodeView.log && canMessages) {
-          footer = RunActions(
+          footer = TouchActions(
             child: TextBtn(
               'Show messages',
               key: ValueKey('history-episode-$id-messages'),
               color: t.muted,
               size: ControlSize.xs,
-              intent: RunIntent(() => show(HistoryEpisodeView.messages)),
+              intent: LocalIntent(() => show(HistoryEpisodeView.messages)),
             ),
           );
         } else if (hasActions && view == HistoryEpisodeView.messages) {
-          footer = RunActions(
+          footer = TouchActions(
             child: TextBtn(
               'Show action log',
               key: ValueKey('history-episode-$id-log'),
               color: t.muted,
               size: ControlSize.xs,
-              intent: RunIntent(() => show(HistoryEpisodeView.log)),
+              intent: LocalIntent(() => show(HistoryEpisodeView.log)),
             ),
           );
         } else if (!hasActions && !open && canMessages) {
-          footer = RunActions(
+          footer = TouchActions(
             child: TextBtn(
               'Show messages',
               key: ValueKey('history-episode-$id-messages'),
               color: t.muted,
               size: ControlSize.xs,
-              intent: RunIntent(() => show(HistoryEpisodeView.messages)),
+              intent: LocalIntent(() => show(HistoryEpisodeView.messages)),
             ),
           );
         }
@@ -639,13 +640,13 @@ class _ActionLog extends StatelessWidget {
             padding: EdgeInsets.only(left: Space.xxxl, top: Space.hair),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: RunActions(
+              child: TouchActions(
                 child: TextBtn(
                   '+$rest more',
                   key: ValueKey('history-episode-${episode.id}-more'),
                   color: t.muted,
                   size: ControlSize.xs,
-                  intent: RunIntent(() => controller.showMore(episode.id)),
+                  intent: LocalIntent(() => controller.showMore(episode.id)),
                 ),
               ),
             ),
