@@ -860,7 +860,9 @@ class _OptionRowState extends State<_OptionRow> {
                         padding: EdgeInsets.only(
                           top: o.description == null ? Space.hair : Space.sm,
                         ),
-                        child: ExcludeSemantics(child: Keycap(widget.keyHint!, color: t.ink)),
+                        child: ExcludeSemantics(
+                          child: Keycap(widget.keyHint!, color: t.ink),
+                        ),
                       ),
                     ],
                   ],
@@ -973,7 +975,9 @@ class _OtherRowState extends State<_OtherRow> {
                   ),
                   if (widget.keyHint != null) ...[
                     const Gap(Space.md),
-                    ExcludeSemantics(child: Keycap(widget.keyHint!, color: t.ink)),
+                    ExcludeSemantics(
+                      child: Keycap(widget.keyHint!, color: t.ink),
+                    ),
                   ],
                 ],
               ),
