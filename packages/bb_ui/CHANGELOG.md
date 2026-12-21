@@ -4,6 +4,8 @@
 
 `Button.destructive` now fills with the danger ink colour instead of the inline-code text colour. Outlined and text-only danger buttons draw their label and border from the danger ink colour too.
 
+`FooterAction` with `main` keeps its accent fill on hover and press, and `Button.destructive` changes its fill when pressed.
+
 The primitive library is sorted into one folder per component group under
 `lib/`, with the shared base in `lib/foundation/` and the public libraries at
 the root of `lib/`. No public names, looks or behaviour change. Import only
