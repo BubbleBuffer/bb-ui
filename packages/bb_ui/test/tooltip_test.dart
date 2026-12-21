@@ -111,6 +111,7 @@ void main() {
     await tester.pumpWidget(
       const AppTheme(
         colors: AppColors.light,
+        density: Density.pointer,
         child: Directionality(
           textDirection: TextDirection.ltr,
           child: AppTooltip(label: 'Hint', child: Text('Branch')),
