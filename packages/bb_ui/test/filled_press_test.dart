@@ -55,9 +55,7 @@ void main() {
         );
         expect(_fill(tester), rest);
 
-        final mouse = await tester.createGesture(
-          kind: PointerDeviceKind.mouse,
-        );
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
         await mouse.addPointer(location: Offset.zero);
         await mouse.moveTo(tester.getCenter(find.byType(Hover)));
         await tester.pump();
