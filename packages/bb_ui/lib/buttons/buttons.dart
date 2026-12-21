@@ -348,7 +348,7 @@ class Button extends StatelessWidget {
   Color _edge(AppColors c) => switch (tone) {
     ButtonTone.neutral => c.thread,
     ButtonTone.accent => c.accent,
-    ButtonTone.danger => c.inlineCodeText.withValues(alpha: Alpha.muted),
+    ButtonTone.danger => c.palette.dangerInk.withValues(alpha: Alpha.muted),
   };
 
   Color _ink(AppColors c, {required bool filled}) {
@@ -362,7 +362,7 @@ class Button extends StatelessWidget {
     return switch (tone) {
       ButtonTone.neutral => c.textPrimary,
       ButtonTone.accent => c.accentText,
-      ButtonTone.danger => c.inlineCodeText,
+      ButtonTone.danger => c.palette.dangerInk,
     };
   }
 

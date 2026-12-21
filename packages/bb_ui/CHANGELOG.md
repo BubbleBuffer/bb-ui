@@ -2,7 +2,7 @@
 
 ## 0.26.0
 
-`Button.destructive` now fills with the danger ink colour instead of the inline-code text colour.
+`Button.destructive` now fills with the danger ink colour instead of the inline-code text colour. Outlined and text-only danger buttons draw their label and border from the danger ink colour too.
 
 The primitive library is sorted into one folder per component group under
 `lib/`, with the shared base in `lib/foundation/` and the public libraries at
