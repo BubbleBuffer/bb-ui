@@ -5,7 +5,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
 /// What a finished turn did: the time its activity groups took and the files
@@ -107,13 +108,13 @@ class TurnEnd extends StatelessWidget {
                 child: Text.rich(TextSpan(children: parts), style: base),
               ),
               if (review != null && files > 0)
-                RunActions(
+                TouchActions(
                   tall: true,
                   child: TextBtn(
                     'Review changes',
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: RunIntent(() => review(summary.edits)),
+                    intent: LocalIntent(() => review(summary.edits)),
                   ),
                 ),
             ],

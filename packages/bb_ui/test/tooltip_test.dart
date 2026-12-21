@@ -105,6 +105,28 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('without an Overlay the child still draws, with no tooltip', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.pointer,
+        child: const Directionality(
+          textDirection: TextDirection.ltr,
+          child: AppTooltip(label: 'Hint', child: Text('Branch')),
+        ),
+      ),
+    );
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: tester.getCenter(find.text('Branch')));
+    await tester.pump(AppTooltip.hoverDelay);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Branch'), findsOneWidget);
+    expect(_tip, findsNothing);
+  });
+
   testWidgets('Escape hides it', (tester) async {
     await _pump(tester, onTap: () {}, dark: true);
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);

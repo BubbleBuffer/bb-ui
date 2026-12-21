@@ -7,7 +7,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import '../transcript/transcript_support.dart';
 import 'context_support.dart';
 
@@ -108,13 +109,13 @@ class CompactionMarker extends StatelessWidget {
               else
                 const Spacer(),
               if (onView != null && !running)
-                RunActions(
+                TouchActions(
                   tall: true,
                   child: TextBtn(
                     'View',
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: RunIntent(onView!),
+                    intent: LocalIntent(onView!),
                   ),
                 ),
             ],

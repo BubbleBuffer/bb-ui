@@ -7,7 +7,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
 final _badLine = RegExp(r'\bFAILED\b|^error\b|\bpanicked at\b');
@@ -131,27 +132,27 @@ class _ExecOutputState extends State<ExecOutput> {
         : 'Show all $total lines';
     final buttons = <Widget>[
       if (lines.isNotEmpty && (clamped || _expanded))
-        RunActions(
+        TouchActions(
           tall: true,
           child: TextBtn(
             showAllLabel,
             color: t.muted,
             size: ControlSize.xs,
-            intent: RunIntent(() {
+            intent: LocalIntent(() {
               setState(() => _expanded = !_expanded);
               if (_expanded) widget.onShowAll?.call();
             }),
           ),
         ),
       if (widget.onOpenFull != null)
-        RunActions(
+        TouchActions(
           tall: true,
           child: TextBtn(
             'Open full output',
             icon: Ico.terminal,
             color: t.muted,
             size: ControlSize.xs,
-            intent: RunIntent(widget.onOpenFull!),
+            intent: LocalIntent(widget.onOpenFull!),
           ),
         ),
     ];

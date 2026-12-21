@@ -10,7 +10,6 @@ import 'package:flutter/widgets.dart';
 
 import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
 import '../theme/kit_tokens.dart';
-import 'chrome_button.dart' show chromeTooltip;
 import 'chrome_format.dart';
 import 'chrome_icons.dart';
 import 'crew_text.dart';
@@ -217,10 +216,9 @@ class _LedgerRow extends StatelessWidget {
                       const Gap(Space.hair),
                       detailTip == null
                           ? _detailText(theme)
-                          : chromeTooltip(
-                              context,
-                              detailTip!,
-                              _detailText(theme),
+                          : AppTooltip(
+                              label: detailTip!,
+                              child: _detailText(theme),
                             ),
                     ],
                     const Gap(Space.hair),
@@ -274,10 +272,9 @@ class _CancelAgent extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => chromeTooltip(
-    context,
-    'Stops this agent and any agents it started',
-    KitButton(
+  Widget build(BuildContext context) => AppTooltip(
+    label: 'Stops this agent and any agents it started',
+    child: KitButton(
       label: cancelling ? 'Cancelling…' : 'Cancel',
       semanticLabel: cancelling ? 'Cancelling $task' : 'Cancel $task',
       kind: KitButtonKind.quiet,

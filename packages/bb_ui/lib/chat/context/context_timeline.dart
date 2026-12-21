@@ -8,7 +8,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import '../transcript/transcript_support.dart';
 import 'context_parts.dart';
@@ -217,13 +218,13 @@ class _EventRow extends StatelessWidget {
                         children: [
                           Expanded(child: Text(_title, style: name)),
                           if (e.summaryId != null)
-                            RunActions(
+                            TouchActions(
                               child: TextBtn(
                                 'Summary',
                                 icon: Ico.layers,
                                 color: t.ink,
                                 size: ControlSize.xs,
-                                intent: RunIntent(
+                                intent: LocalIntent(
                                   () => onGoSummary(e.summaryId!),
                                 ),
                               ),

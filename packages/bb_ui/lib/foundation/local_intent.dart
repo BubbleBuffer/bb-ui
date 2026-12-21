@@ -13,21 +13,33 @@ class LocalIntent extends Intent {
   final VoidCallback run;
 }
 
-/// Answers every [LocalIntent] below it by running its closure.
+/// Answers every [LocalIntent] below it by running its closure; with [enabled]
+/// false the controls below are drawn disabled.
 class LocalActions extends StatelessWidget {
-  const LocalActions({super.key, required this.child});
+  const LocalActions({super.key, this.enabled = true, required this.child});
+
+  final bool enabled;
   final Widget child;
 
-  static final Map<Type, Action<Intent>> _actions = {
-    LocalIntent: CallbackAction<LocalIntent>(
-      onInvoke: (intent) {
-        intent.run();
-        return null;
-      },
-    ),
-  };
+  static final Map<Type, Action<Intent>> _on = {LocalIntent: _RunLocal(true)};
+  static final Map<Type, Action<Intent>> _off = {LocalIntent: _RunLocal(false)};
 
   @override
   Widget build(BuildContext context) =>
-      Actions(actions: _actions, child: child);
+      Actions(actions: enabled ? _on : _off, child: child);
+}
+
+class _RunLocal extends Action<LocalIntent> {
+  _RunLocal(this._enabled);
+
+  final bool _enabled;
+
+  @override
+  bool isEnabled(LocalIntent intent) => _enabled;
+
+  @override
+  Object? invoke(LocalIntent intent) {
+    intent.run();
+    return null;
+  }
 }

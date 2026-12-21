@@ -1,31 +1,24 @@
-// The Intent a kit widget gives a bb_ui control when the control only runs a
-// closure the widget already holds (a callback it was given). The widget
-// places RunActions around the control to answer it.
+// How a chat widget places a control that only runs a closure it was given: a
+// LocalIntent, answered here, with room for a finger on touch.
 
-import 'package:bb_ui/bb_ui.dart' show ControlSize, IntentAction, TouchArea;
+import 'package:bb_ui/bb_ui.dart' show ControlSize, TouchArea;
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../theme/theme.dart';
 
-/// An Intent that carries the closure [RunActions] runs.
-class RunIntent extends Intent {
-  const RunIntent(this.run);
-
-  final VoidCallback run;
-}
-
-/// Answers every [RunIntent] below it by running its closure; with [enabled]
-/// false the controls below are drawn disabled. By touch the child is at
+/// [LocalActions] around a control in the chat. By touch the child is at
 /// least `ControlSize.md` tall; with [tall] it keeps its drawn size and takes
 /// taps in an area `ControlSize.xl` tall around it.
-class RunActions extends StatelessWidget {
-  const RunActions({
+class TouchActions extends StatelessWidget {
+  const TouchActions({
     super.key,
     this.enabled = true,
     this.tall = false,
     required this.child,
   });
 
+  /// False draws the controls below disabled.
   final bool enabled;
 
   /// Whether the transcript's text actions take taps in a 44 dp area on touch.
@@ -36,13 +29,8 @@ class RunActions extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Actions(
-    actions: {
-      RunIntent: IntentAction<RunIntent>(
-        (i, _) => i.run(),
-        enabled: (_) => enabled,
-      ),
-    },
+  Widget build(BuildContext context) => LocalActions(
+    enabled: enabled,
     child: context.bb.touch
         ? (tall
               ? TouchArea(minHeight: ControlSize.xl.height, child: child)

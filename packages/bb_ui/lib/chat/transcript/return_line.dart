@@ -5,7 +5,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
 /// "Map UsageState transitions returned", with the result's state as a pill
@@ -89,13 +90,13 @@ class ReturnLine extends StatelessWidget {
               Expanded(child: line),
               if (!compact) ...[const Gap(Space.sm), pill],
               if (open != null)
-                RunActions(
+                TouchActions(
                   tall: true,
                   child: TextBtn(
                     'Open',
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: RunIntent(() => open(result.childId)),
+                    intent: LocalIntent(() => open(result.childId)),
                   ),
                 ),
             ],
@@ -148,14 +149,14 @@ class InterruptedNotice extends StatelessWidget {
                 ),
               ),
               if (onResume != null)
-                RunActions(
+                TouchActions(
                   tall: true,
                   child: TextBtn(
                     'Resume',
                     icon: Ico.refresh,
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: RunIntent(onResume!),
+                    intent: LocalIntent(onResume!),
                   ),
                 ),
             ],

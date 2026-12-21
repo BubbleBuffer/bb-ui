@@ -11,7 +11,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import '../transcript/transcript_support.dart';
 import 'context_parts.dart';
@@ -378,13 +379,13 @@ class _EpisodeBlock extends StatelessWidget {
                           ),
                         ),
                         if (sumId != null && onGoSummary != null)
-                          RunActions(
+                          TouchActions(
                             child: TextBtn(
                               'Summary',
                               icon: Ico.layers,
                               color: t.ink,
                               size: ControlSize.xs,
-                              intent: RunIntent(() => onGoSummary!(sumId)),
+                              intent: LocalIntent(() => onGoSummary!(sumId)),
                             ),
                           ),
                       ],

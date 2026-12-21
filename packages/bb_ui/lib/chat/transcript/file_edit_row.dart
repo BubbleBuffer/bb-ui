@@ -8,7 +8,8 @@ import 'dart:async' show FutureOr;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
 
@@ -113,24 +114,24 @@ class _FileEditRowState extends State<FileEditRow> {
         );
     final openButton = widget.onOpen == null
         ? null
-        : RunActions(
+        : TouchActions(
             tall: true,
             child: TextBtn(
               'Open',
               color: t.ink,
               size: ControlSize.xs,
-              intent: RunIntent(widget.onOpen!),
+              intent: LocalIntent(widget.onOpen!),
             ),
           );
     final reviewButton = widget.onReviewDiff == null
         ? null
-        : RunActions(
+        : TouchActions(
             tall: true,
             child: TextBtn(
               'Review diff',
               color: t.ink,
               size: ControlSize.xs,
-              intent: RunIntent(widget.onReviewDiff!),
+              intent: LocalIntent(widget.onReviewDiff!),
             ),
           );
     final primary = created
@@ -255,14 +256,14 @@ class _FileEditRowState extends State<FileEditRow> {
                           'Undo failed',
                           style: ts(t.typeScale.uiSmall, t.dangerInk),
                         ),
-                      RunActions(
+                      TouchActions(
                         tall: true,
                         enabled: !_undoing,
                         child: TextBtn(
                           _undoing ? 'Undoing…' : 'Undo',
                           color: t.ink,
                           size: ControlSize.xs,
-                          intent: RunIntent(_undo),
+                          intent: LocalIntent(_undo),
                         ),
                       ),
                     ],
@@ -297,13 +298,15 @@ class _FileEditRowState extends State<FileEditRow> {
                   if (!identical(shown, diff))
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: RunActions(
+                      child: TouchActions(
                         tall: true,
                         child: TextBtn(
                           'Show full diff',
                           color: t.muted,
                           size: ControlSize.xs,
-                          intent: RunIntent(() => setState(() => _full = true)),
+                          intent: LocalIntent(
+                            () => setState(() => _full = true),
+                          ),
                         ),
                       ),
                     ),

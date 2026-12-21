@@ -281,21 +281,6 @@ class KitIconButton extends StatelessWidget {
   }
 }
 
-/// Wraps [child] in an [AppTooltip] when an [Overlay] is available.
-class KitTip extends StatelessWidget {
-  const KitTip({super.key, required this.message, required this.child});
-
-  final String? message;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = message;
-    if (m == null || Overlay.maybeOf(context) == null) return child;
-    return AppTooltip(label: m, child: child);
-  }
-}
-
 /// The surface of the approval and question bars: the `ApprovalCard` look
 /// (surface, thread outline, panel radius, hairline shadow).
 class BarSurface extends StatelessWidget {
@@ -445,8 +430,8 @@ class _WaitingLabelState extends State<WaitingLabel> {
     final t = context.bb;
     final now = widget.now ?? DateTime.now();
     final text = formatWaiting(widget.requestedAt, now);
-    return KitTip(
-      message: 'Requested ${text.substring('waiting '.length)} ago',
+    return AppTooltip(
+      label: 'Requested ${text.substring('waiting '.length)} ago',
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

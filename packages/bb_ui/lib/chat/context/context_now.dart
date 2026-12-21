@@ -6,7 +6,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/run_intent.dart';
+import '../../foundation/local_intent.dart';
+import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import '../transcript/transcript_support.dart';
 import 'context_parts.dart';
@@ -583,13 +584,13 @@ class ContextDetail extends StatelessWidget {
               padding: const EdgeInsets.only(top: Space.lg),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: RunActions(
+                child: TouchActions(
                   child: TextBtn(
                     'Show the original messages',
                     icon: Ico.history,
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: RunIntent(() => onGoEpisode(episodes.first.id)),
+                    intent: LocalIntent(() => onGoEpisode(episodes.first.id)),
                   ),
                 ),
               ),
