@@ -109,10 +109,10 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const AppTheme(
+      AppTheme(
         colors: AppColors.light,
         density: Density.pointer,
-        child: Directionality(
+        child: const Directionality(
           textDirection: TextDirection.ltr,
           child: AppTooltip(label: 'Hint', child: Text('Branch')),
         ),
