@@ -229,7 +229,6 @@ class _Model extends StatelessWidget {
             label: making ? 'Making default…' : 'Make default',
             semanticLabel: 'Make $id the default model',
             height: ControlSize.sm,
-            type: theme.typeScale.uiSmall,
             onTap: !usable || busy ? null : () => onMakeDefault!(id),
           );
     return Padding(

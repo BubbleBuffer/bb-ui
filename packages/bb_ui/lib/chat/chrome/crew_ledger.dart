@@ -278,10 +278,8 @@ class _CancelAgent extends StatelessWidget {
       label: cancelling ? 'Cancelling…' : 'Cancel',
       semanticLabel: cancelling ? 'Cancelling $task' : 'Cancel $task',
       kind: KitButtonKind.quiet,
-      icon: cancelling ? null : glyphX,
-      iconSize: IconSize.xs,
+      icon: cancelling ? null : Ico.close,
       height: ControlSize.xs,
-      type: context.bb.typeScale.uiSmall,
       onTap: cancelling ? null : onTap,
     ),
   );

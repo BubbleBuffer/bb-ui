@@ -17,10 +17,6 @@ abstract final class KitAlpha {
   /// The rail's selected row over the dark rail.
   static const double railSelected = .10;
 
-  /// The ink wash over a secondary button on hover, and the danger ink's
-  /// over a danger button.
-  static const double hover = .05, dangerHover = .08;
-
   /// The workspace's dock preview over the pane it would split.
   static const double dockPreview = .72;
 }
@@ -39,9 +35,6 @@ abstract final class KitSizes {
   /// A header on a compact screen: the chat header and the workspace sheet's
   /// tab bar.
   static const double compactHeader = 52;
-
-  /// A key hint's outlined cap (`.kc`), at least this wide and tall.
-  static const double keyCap = 18;
 
   /// The session's icon tile beside the chat title.
   static const double sessionTile = 22;

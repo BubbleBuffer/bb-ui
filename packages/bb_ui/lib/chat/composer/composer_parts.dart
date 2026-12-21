@@ -13,9 +13,9 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../shared/kit_icon.dart';
 import '../shared/path_segments.dart';
-import '../theme/kit_tokens.dart';
 
 export '../shared/kit_icon.dart' show KitIcon;
 
@@ -25,10 +25,8 @@ abstract final class ComposerGlyphs {
   static final LucideGlyph square = icoGlyphs[Ico.square]!;
   static final LucideGlyph arrowUp = icoGlyphs[Ico.arrowUp]!;
   static final LucideGlyph arrowDown = icoGlyphs[Ico.arrowDown]!;
-  static final LucideGlyph sendHorizontal = icoGlyphs[Ico.sendHorizontal]!;
   static final LucideGlyph chevronDown = icoGlyphs[Ico.chevronDown]!;
   static final LucideGlyph clock = icoGlyphs[Ico.clock]!;
-  static final LucideGlyph x = icoGlyphs[Ico.close]!;
   static final LucideGlyph fileText = icoGlyphs[Ico.page]!;
   static final LucideGlyph filePen = icoGlyphs[Ico.filePen]!;
   static final LucideGlyph terminal = icoGlyphs[Ico.terminal]!;
@@ -49,41 +47,6 @@ bool isTouch(BbTheme t) => t.touch;
 double controlHeight(BbTheme t) =>
     isTouch(t) ? ControlSize.xxl.height : t.layout.controlHeight;
 
-/// A shortcut hint: a small outlined mono label (`.kc`).
-class KeyCap extends StatelessWidget {
-  const KeyCap(this.label, {super.key, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.bb;
-    return ExcludeSemantics(
-      child: Opacity(
-        opacity: Alpha.strong,
-        child: Container(
-          constraints: const BoxConstraints(
-            minWidth: KitSizes.keyCap,
-            minHeight: KitSizes.keyCap,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: Space.xxs),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Radii.sm),
-            border: Border.all(color: color.withValues(alpha: Alpha.wash)),
-          ),
-          child: Text(
-            label,
-            maxLines: 1,
-            style: ts(t.typeScale.caption, color, mono: true),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// How a [KitButton] looks.
 enum KitButtonKind {
   /// The solid accent button (Approve, Send).
@@ -99,8 +62,8 @@ enum KitButtonKind {
   danger,
 }
 
-/// The kit's button. [iconOnly] keeps a square [height] by [height] hit area
-/// and the label as the semantics label.
+/// The kit's button. [iconOnly] uses the kit's icon-only button with the label
+/// as its semantics label.
 class KitButton extends StatelessWidget {
   const KitButton({
     super.key,
@@ -108,132 +71,90 @@ class KitButton extends StatelessWidget {
     required this.onTap,
     this.kind = KitButtonKind.secondary,
     this.icon,
-    this.iconSize = IconSize.xs,
     this.keyHint,
     this.iconOnly = false,
     this.height,
-    this.type,
-    this.hoverBackground,
     this.semanticLabel,
   });
 
   final String label;
 
-  /// Null disables the button (drawn at 45%).
+  /// Null disables the button.
   final VoidCallback? onTap;
   final KitButtonKind kind;
-  final LucideGlyph? icon;
-  final IconSize iconSize;
+  final Ico? icon;
 
   /// A key hint such as `1`; hidden on touch.
   final String? keyHint;
   final bool iconOnly;
 
-  /// Defaults to the control height, or [ControlSize.sm] ([ControlSize.xl]
-  /// on touch) for [quiet].
+  /// Defaults to [ControlSize.md] for bordered and filled buttons and
+  /// [ControlSize.sm] for quiet and icon-only ones; [ControlSize.xxl] and
+  /// [ControlSize.xl] on touch.
   final ControlSize? height;
 
-  /// The label's type role; defaults to `ui`.
-  final TypeSpec? type;
-
-  /// A tint for hover and focus, for the Send now button.
-  final Color? hoverBackground;
   final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    final t = context.bb;
+    final touch = context.bb.touch;
     final quiet = kind == KitButtonKind.quiet;
-    final h =
-        height?.height ??
-        (quiet
-            ? (isTouch(t) ? ControlSize.xl : ControlSize.sm).height
-            : controlHeight(t));
-    final fg = switch (kind) {
-      KitButtonKind.primary => t.onAccent,
-      KitButtonKind.danger => t.dangerInk,
-      _ => t.ink,
-    };
-    final style = ts(
-      type ?? t.typeScale.ui,
-      fg,
-      weight: kind == KitButtonKind.primary ? Weight.strong : Weight.strong,
-    );
-    final hint = keyHint;
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (icon != null) KitIcon(icon!, size: iconSize, color: fg),
-        if (!iconOnly && label.isNotEmpty) ...[
-          if (icon != null) const Gap(Space.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: style,
-            ),
-          ),
-        ],
-        if (!iconOnly && hint != null && !isTouch(t)) ...[
-          const Gap(Space.sm),
-          KeyCap(hint, color: fg),
-        ],
-      ],
-    );
-    final background = switch (kind) {
-      KitButtonKind.primary => t.accent,
-      KitButtonKind.quiet => null,
-      _ => t.surface,
-    };
-    final hoverBg =
-        hoverBackground ??
-        switch (kind) {
-          KitButtonKind.primary => t.accentHover,
-          KitButtonKind.quiet => t.hover,
-          KitButtonKind.danger => Color.alphaBlend(
-            t.dangerInk.withValues(alpha: KitAlpha.dangerHover),
-            t.surface,
-          ),
-          KitButtonKind.secondary => Color.alphaBlend(
-            t.ink.withValues(alpha: KitAlpha.hover),
-            t.surface,
-          ),
-        };
-    final button = Semantics(
-      button: true,
-      enabled: onTap != null,
-      label: semanticLabel ?? label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        onTap: onTap,
-        borderRadius: quiet ? BorderRadius.circular(Radii.md) : Radii.ctl,
-        background: background,
-        hoverBackground: hoverBg,
-        pressedBackground: kind == KitButtonKind.primary
-            ? t.accentHover
-            : t.pressed,
-        border: switch (kind) {
-          KitButtonKind.secondary ||
-          KitButtonKind.danger => Border.all(color: t.thread),
-          _ => null,
-        },
-        padding: iconOnly
-            ? EdgeInsets.zero
-            : EdgeInsets.symmetric(horizontal: quiet ? Space.sm : Space.md),
-        // A minimum, so the label grows with the text size.
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: h, minWidth: iconOnly ? h : 0),
-          child: Center(widthFactor: 1, heightFactor: 1, child: content),
+    final intent = LocalIntent(onTap ?? () {});
+    final hint = touch ? null : keyHint;
+    final Widget button;
+    if (iconOnly && icon != null) {
+      button = Button.icon(
+        icon!,
+        intent: intent,
+        size: height ?? (touch ? ControlSize.xl : ControlSize.sm),
+        glyph: IconSize.xs,
+        semanticLabel: semanticLabel ?? label,
+      );
+    } else {
+      final size =
+          height ??
+          switch ((touch, quiet)) {
+            (true, true) => ControlSize.xl,
+            (true, false) => ControlSize.xxl,
+            (false, true) => ControlSize.sm,
+            (false, false) => ControlSize.md,
+          };
+      button = switch (kind) {
+        KitButtonKind.primary => Button.primary(
+          label: label,
+          intent: intent,
+          size: size,
+          icon: icon,
+          keyHint: hint,
+          semanticLabel: semanticLabel,
         ),
-      ),
-    );
-    return onTap == null
-        ? Opacity(opacity: Alpha.muted, child: button)
-        : button;
+        KitButtonKind.secondary => Button.secondary(
+          label: label,
+          intent: intent,
+          size: size,
+          icon: icon,
+          keyHint: hint,
+          semanticLabel: semanticLabel,
+        ),
+        KitButtonKind.quiet => Button.quiet(
+          label: label,
+          intent: intent,
+          size: size,
+          icon: icon,
+          keyHint: hint,
+          semanticLabel: semanticLabel,
+        ),
+        KitButtonKind.danger => Button.danger(
+          label: label,
+          intent: intent,
+          size: size,
+          icon: icon,
+          keyHint: hint,
+          semanticLabel: semanticLabel,
+        ),
+      };
+    }
+    return LocalActions(enabled: onTap != null, child: button);
   }
 }
 
@@ -245,10 +166,9 @@ class KitIconButton extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.size,
-    this.iconSize = IconSize.xs,
   });
 
-  final LucideGlyph glyph;
+  final Ico glyph;
 
   /// The semantics label.
   final String label;
@@ -256,26 +176,18 @@ class KitIconButton extends StatelessWidget {
 
   /// Defaults to [ControlSize.sm], or [ControlSize.xl] on touch.
   final ControlSize? size;
-  final IconSize iconSize;
 
   @override
   Widget build(BuildContext context) {
-    final t = context.bb;
-    final s = (size ?? (isTouch(t) ? ControlSize.xl : ControlSize.sm)).height;
-    return Semantics(
-      button: true,
+    final touch = context.bb.touch;
+    return LocalActions(
       enabled: onTap != null,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(Radii.md),
-        child: SizedBox(
-          width: s,
-          height: s,
-          child: Center(child: KitIcon(glyph, size: iconSize)),
-        ),
+      child: Button.icon(
+        glyph,
+        intent: LocalIntent(onTap ?? () {}),
+        size: size ?? (touch ? ControlSize.xl : ControlSize.sm),
+        glyph: IconSize.xs,
+        semanticLabel: label,
       ),
     );
   }

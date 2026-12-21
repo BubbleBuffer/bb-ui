@@ -59,7 +59,6 @@ const _allowlist = {
   'HistoryLegacyCard': 'chat widget shown in the agent gallery app',
   'InterruptedNotice': 'chat widget shown in the agent gallery app',
   'JumpToLatestButton': 'chat widget shown in the agent gallery app',
-  'KeyCap': 'chat widget shown in the agent gallery app',
   'KitButton': 'chat widget shown in the agent gallery app',
   'KitIcon': 'chat widget shown in the agent gallery app',
   'KitIconButton': 'chat widget shown in the agent gallery app',
