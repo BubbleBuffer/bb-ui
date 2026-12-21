@@ -31,6 +31,8 @@ class FooterAction extends StatelessWidget {
         radius: Radii.md,
         border: Border.all(color: main ? c.accent : c.borderSubtle),
         background: main ? c.accent : null,
+        hoverBackground: main ? c.accentHover : null,
+        pressedBackground: main ? c.accentHover : null,
         padding: const EdgeInsets.symmetric(
           horizontal: Space.md,
           vertical: Space.xxs,
