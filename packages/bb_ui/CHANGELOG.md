@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.1
+
+A `Button` with `expand` (and `DialogButton`, which always expands) takes its
+label's width in a plain `Row` again, instead of failing to lay out. In a
+bounded width it fills it as before.
+
 ## 0.26.0
 
 `Button.destructive` now fills with the danger ink colour instead of the inline-code text colour. Outlined and text-only danger buttons draw their label and border from the danger ink colour too.

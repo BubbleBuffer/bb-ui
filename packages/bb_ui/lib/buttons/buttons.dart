@@ -427,10 +427,7 @@ class Button extends StatelessWidget {
                 style: ts(labelStyle, ink),
               )
             : Row(
-                mainAxisAlignment: expand
-                    ? MainAxisAlignment.center
-                    : MainAxisAlignment.start,
-                mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null || busy) ...[
                     _leading(ink, leadingSize),
@@ -458,11 +455,10 @@ class Button extends StatelessWidget {
     BuildContext context,
     Color ink,
     ControlSize controlSize,
-  ) => ConstrainedBox(
-    constraints: BoxConstraints(minHeight: controlSize.height),
-    child: Row(
+  ) {
+    final row = Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (icon != null || busy) ...[
           _leading(ink, IconSize.md),
@@ -481,8 +477,14 @@ class Button extends StatelessWidget {
           ExcludeSemantics(child: Keycap(keyHint!, color: ink)),
         ],
       ],
-    ),
-  );
+    );
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: controlSize.height),
+      // Center fills a bounded width and shrinks to the row in an unbounded
+      // one, so an expanded button also works in a plain Row.
+      child: expand ? Center(heightFactor: 1, child: row) : row,
+    );
+  }
 }
 
 /// A square icon button: a [size] hit area with a [glyph]-sized icon.
