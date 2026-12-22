@@ -213,7 +213,7 @@ class ChatHeader extends StatelessWidget {
                       item.glyph!,
                       size: IconSize.md,
                       color: item.danger
-                          ? menuContext.colors.inlineCodeText
+                          ? menuContext.colors.palette.dangerInk
                           : menuContext.colors.iconPrimary,
                     ),
               intent: PickIntent<int>(i),

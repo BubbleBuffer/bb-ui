@@ -145,7 +145,7 @@ class ListRow extends StatelessWidget {
     final color = !on
         ? c.textDisabled
         : danger
-        ? c.inlineCodeText
+        ? c.palette.dangerInk
         : null;
     final lead = busy
         ? Spinner(size: m.icon, color: color ?? c.iconPrimary)
@@ -213,7 +213,7 @@ class ListRow extends StatelessWidget {
     final color = !on
         ? c.textDisabled
         : danger
-        ? c.inlineCodeText
+        ? c.palette.dangerInk
         : null;
     final lead = busy
         ? Spinner(size: IconSize.xl, color: color ?? c.iconPrimary)
