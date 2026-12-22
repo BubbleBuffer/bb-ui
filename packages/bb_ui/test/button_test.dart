@@ -59,6 +59,25 @@ void main() {
     }
   });
 
+  testWidgets('an expanded button fills a bounded width and fits its label in '
+      'a plain Row', (t) async {
+    final buttons = <String, Widget Function({bool expand})>{
+      'outlined': ({expand = false}) =>
+          Button.secondary(label: 'Go', intent: const Ping(), expand: expand),
+      'quiet': ({expand = false}) =>
+          Button.quiet(label: 'Go', intent: const Ping(), expand: expand),
+    };
+    for (final MapEntry(key: name, value: build) in buttons.entries) {
+      Size size() => t.getSize(find.byType(Hover));
+      await _pump(t, Row(children: [build()]));
+      final fitted = size();
+      await _pump(t, Row(children: [build(expand: true)]));
+      expect(size(), fitted, reason: name);
+      await _pump(t, SizedBox(width: 300, child: build(expand: true)));
+      expect(size(), Size(300, fitted.height), reason: name);
+    }
+  });
+
   testWidgets('busy shows a Spinner and does not invoke', (t) async {
     var runs = 0;
     await _pump(
