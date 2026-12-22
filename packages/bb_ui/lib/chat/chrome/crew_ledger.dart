@@ -8,6 +8,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
 import '../theme/kit_tokens.dart';
 import 'chrome_format.dart';
@@ -178,19 +180,22 @@ class _LedgerRow extends StatelessWidget {
         : ts(theme.typeScale.ui, theme.ink, weight: Weight.strong);
     return Stack(
       children: [
-        Hover(
-          onTap: onTap,
-          borderRadius: Radii.field,
-          hoverBackground: theme.hover,
-          pressedBackground: theme.pressed,
-          lift: 0,
-          padding: const EdgeInsets.fromLTRB(
-            Space.sm,
-            Space.sm,
-            Space.sm,
-            Space.sm,
-          ),
-          child: Row(
+        LocalActions(
+          enabled: onTap != null,
+          child: Pressable(
+            intent: LocalIntent(onTap ?? () {}),
+            control: _LedgerRow,
+            borderRadius: Radii.field,
+            hoverBackground: theme.hover,
+            pressedBackground: theme.pressed,
+            lift: 0,
+            padding: const EdgeInsets.fromLTRB(
+              Space.sm,
+              Space.sm,
+              Space.sm,
+              Space.sm,
+            ),
+            builder: (context, state) => Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
@@ -235,6 +240,7 @@ class _LedgerRow extends StatelessWidget {
                 ),
               ),
             ],
+          ),
           ),
         ),
         if (failed)

@@ -4,6 +4,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import 'chrome_icons.dart';
 
 /// A [size] square button with a [glyph]; hover tints it with [hoverColor]
@@ -42,21 +44,23 @@ class ChromeIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    final button = Semantics(
-      button: true,
-      toggled: toggled,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        onTap: onTap,
+    return LocalActions(
+      enabled: onTap != null,
+      child: Pressable(
+        intent: LocalIntent(onTap ?? () {}),
+        control: ChromeIconButton,
+        controlKey: key,
+        semanticLabel: label,
+        tooltip: label,
+        shortcut: shortcut,
+        toggled: toggled,
         borderRadius: Radii.ctl,
         selected: selected,
         selectedColor: theme.pressed,
         hoverBackground: hoverColor ?? theme.hover,
         pressedBackground: theme.pressed,
         lift: 0,
-        child: SizedBox(
+        builder: (context, state) => SizedBox(
           width: size.height,
           height: size.height,
           child: Center(
@@ -69,6 +73,5 @@ class ChromeIconButton extends StatelessWidget {
         ),
       ),
     );
-    return AppTooltip(label: label, shortcut: shortcut, child: button);
   }
 }
