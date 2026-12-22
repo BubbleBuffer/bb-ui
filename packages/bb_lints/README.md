@@ -132,7 +132,19 @@ Controls take an `Intent` instead of a callback in 0.12. The step rewrites
 nothing; it puts a `// TODO(bb_ui 0.12)` above each call under `lib/` and
 `test/` that still passes a removed callback (and each `PaletteCommand`
 without `intent`), once. See [the 0.12 guide](../../docs/migration-0.12.md).
-`--only tokens` runs just the 0.8 rewrites above; without `--only` both run.
+`--only tokens` runs just the 0.8 rewrites above; without `--only` every step
+runs.
+
+## Migrate a package to bb_ui 0.26
+
+```sh
+dart run bb_lints:migrate /path/to/app --only imports
+```
+
+Points every import and export of an agent kit package, or of a `bb_ui`
+library that left the root of `lib/`, at the library that has its names now,
+and removes a line that would repeat another. See
+[the 0.26 guide](../../docs/migration-0.26.md).
 
 ## Develop
 

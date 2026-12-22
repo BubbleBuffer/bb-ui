@@ -5,11 +5,18 @@ are folded into `bb_ui`. Their code now lives in the `chat`, `chat_model` and
 `bubblepaw` libraries of `bb_ui`, under `lib/chat`, `lib/chat_model` and
 `lib/bubblepaw`.
 
-Replace the imports:
+The migrate tool rewrites the imports, these and the ones under "Library
+layout":
+
+```sh
+dart run bb_lints:migrate /path/to/app --only imports
+```
+
+It makes these replacements:
 
 | Old import | New import |
 | --- | --- |
-| `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` (or `package:bb_ui/bb_ui.dart`) |
+| `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` |
 | `package:agent_kit_core/agent_kit_core.dart` | `package:bb_ui/chat_model.dart` |
 | `package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart` | `package:bb_ui/bubblepaw.dart` |
 
@@ -34,10 +41,15 @@ In `pubspec.yaml`, remove the three old dependencies and keep `bb_ui`:
        path: packages/bb_ui
 ```
 
-No public names changed. `package:bb_ui/bb_ui.dart` also exports
-`chat.dart`, so it brings the chat widgets and their models too.
-`package:bb_ui/bubblepaw.dart` stays a separate import because it uses
-`dart:io`.
+One public name is gone: `chromeTooltip`; use `AppTooltip`. All others are the
+same. `chat.dart` also exports the models of `chat_model.dart`, which
+`agent_kit.dart` did not, so a name an app shares with them can become
+ambiguous: hide it in one of the two imports.
+
+`package:bb_ui/bb_ui.dart` has the components only. The chat stays its own
+import, so its many general names (`Question`, `Usage`, `Outline`) don't reach
+apps without a chat. `package:bb_ui/bubblepaw.dart` is separate because it
+uses `dart:io`.
 
 ## Library layout
 
@@ -49,8 +61,11 @@ No public names changed. `package:bb_ui/bb_ui.dart` also exports
 `palette.dart`, `actions.dart`, `canvas.dart`, `viewport.dart`, `devices.dart`,
 `pairing.dart` and `session.dart`.
 
-The `hover.dart` root library is gone; `package:bb_ui/bb_ui.dart` still
-exports `Hover`. No other public names changed.
+The single-component libraries that used to be at the root (`buttons.dart`,
+`menu.dart`, `hover.dart` and so on) are gone; import
+`package:bb_ui/bb_ui.dart`, which exports the same names. An app library that
+re-exported one of them now passes on all of `bb_ui.dart`: `hide` the names the
+app defines itself, or list what it needs with `show`.
 
 ## Looks that changed
 

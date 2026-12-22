@@ -4,6 +4,7 @@
 // The host decides what its own actions do and passes them in.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 /// The chapter and section colours the strip and rows use: one per chapter,

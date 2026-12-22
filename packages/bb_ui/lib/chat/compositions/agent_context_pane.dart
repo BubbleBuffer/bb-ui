@@ -10,6 +10,7 @@
 import 'dart:async';
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 /// The Context pane for [chatId] on [backend], showing [view].

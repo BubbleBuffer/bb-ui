@@ -3,6 +3,7 @@
 // open when [openLast] is set. A lone edit stays a [FileEditRow].
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 class EditsCard extends StatelessWidget {

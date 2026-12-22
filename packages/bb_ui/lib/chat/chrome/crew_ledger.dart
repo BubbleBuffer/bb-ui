@@ -6,6 +6,7 @@
 // when it failed).
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';

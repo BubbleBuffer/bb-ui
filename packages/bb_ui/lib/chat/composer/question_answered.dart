@@ -7,6 +7,7 @@
 // request belongs; the transcript owner can move it.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import 'composer_parts.dart';

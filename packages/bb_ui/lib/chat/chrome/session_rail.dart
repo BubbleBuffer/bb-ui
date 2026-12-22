@@ -4,6 +4,7 @@
 // Showing and hiding it is RailLayout's job; the rail only draws itself.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';

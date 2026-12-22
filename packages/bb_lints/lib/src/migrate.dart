@@ -12,6 +12,7 @@ import 'package:analyzer/dart/element/type.dart';
 
 import 'fixes.dart' show gapSource;
 import 'mapping.dart';
+import 'migrate_imports.dart';
 import 'migrate_intents.dart';
 import 'rules.dart' show isSpacerBox;
 import 'style.dart';
@@ -32,6 +33,7 @@ class MigrateOptions {
     this.dryRun = false,
     this.tokens = true,
     this.intents = true,
+    this.imports = true,
   });
 
   /// The expression type roles are read from, for example `context.type`.
@@ -47,6 +49,10 @@ class MigrateOptions {
   /// Run the 0.12 step: TODOs above calls that pass removed callbacks. Under
   /// `lib/` and `test/`.
   final bool intents;
+
+  /// Run the 0.26 step: imports and exports of moved libraries. In every
+  /// folder.
+  final bool imports;
 }
 
 /// Rewrites every library under [root]; returns the changed paths.
@@ -65,7 +71,7 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
       final slashed = path.replaceAll(r'\', '/');
       final inLib = slashed.contains('/lib/');
       final inTest = slashed.contains('/test/');
-      if (!path.endsWith('.dart') || !(inLib || inTest)) continue;
+      if (!path.endsWith('.dart')) continue;
       if (isGenerated(path)) continue;
       final result = await context.currentSession.getResolvedUnit(path);
       if (result is! ResolvedUnitResult) continue;
@@ -73,11 +79,17 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
       if (uri != null && isTokenSource(uri)) continue;
       final edits = resolveOverlaps([
         if (options.tokens && inLib) ...collectEdits(result.unit, options),
-        if (options.intents) ...collectIntentEdits(result.unit, result.content),
+        if (options.intents && (inLib || inTest))
+          ...collectIntentEdits(result.unit, result.content),
       ]);
-      if (edits.isEmpty) continue;
-      var source = applyEdits(result.content, edits);
-      source = _ensureImport(source, result.unit, options);
+      var source = result.content;
+      if (edits.isNotEmpty) {
+        source = applyEdits(source, edits);
+        if (options.tokens) source = _ensureImport(source, result.unit, options);
+      }
+      // On the edited text, so the line added above counts as well.
+      if (options.imports) source = migrateImports(source);
+      if (source == result.content) continue;
       if (!options.dryRun) File(path).writeAsStringSync(source);
       changed.add(path);
     }

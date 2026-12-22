@@ -2,6 +2,7 @@
 // with a specimen here (see docs/agent-kit/agent-kit.md).
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../components/chrome.dart';

@@ -11,6 +11,7 @@
 //   interrupted  the idle ring with a dot inside (not in the mockup)
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
