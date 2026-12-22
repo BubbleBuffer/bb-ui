@@ -545,6 +545,30 @@ void main() {
       expect(pillFade, findsNothing);
     });
 
+    testWidgets('the pill counts only rows that arrive below', (tester) async {
+      final controller = TranscriptController();
+      addTearDown(controller.dispose);
+      final all = longTranscript(30);
+      final anchor = TranscriptAnchor(all[20].id);
+      Future<void> show(int from, int to) async {
+        await pumpTranscript(
+          tester,
+          list(all.sublist(from, to), controller, anchor: anchor),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      // Opened partway up: nothing in it is new.
+      await show(10, 50);
+      expect(controller.following, isFalse);
+      expect(find.text('Jump to latest'), findsOneWidget);
+      // Older rows load above.
+      await show(0, 50);
+      expect(find.text('Jump to latest'), findsOneWidget);
+      await show(0, 52);
+      expect(find.text('Jump to latest · 2 new'), findsOneWidget);
+    });
+
     testWidgets('opens on its last row when the rows above are taller', (
       tester,
     ) async {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.2
+
+"Jump to latest" counts only rows that arrived below since the view left the
+end. A chat opened partway up no longer calls all its rows new, and older rows
+loaded above no longer count.
+
 ## 0.26.1
 
 A `Button` with `expand` (and `DialogButton`, which always expands) takes its
