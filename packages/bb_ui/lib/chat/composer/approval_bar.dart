@@ -15,6 +15,8 @@
 // wide, the actions under the request when it is narrower, and three equal
 // buttons across a compact (< 600 px) bar. Key hints hide on touch.
 
+import 'dart:math' as math;
+
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
 import 'package:bb_ui/bb_ui.dart';
@@ -312,11 +314,13 @@ class _ApprovalBarState extends State<ApprovalBar> {
         label: 'Approve',
         kind: KitButtonKind.primary,
         keyHint: size.isCompact ? null : '1',
+        expand: size.isCompact,
         onTap: widget.enabled ? _approve : null,
       ),
       KitButton(
         label: 'For session',
         keyHint: size.isCompact ? null : '2',
+        expand: size.isCompact,
         onTap: widget.enabled ? _forSession : null,
       ),
       Focus(
@@ -324,6 +328,7 @@ class _ApprovalBarState extends State<ApprovalBar> {
         child: KitButton(
           label: 'Deny',
           keyHint: size.isCompact ? null : '3',
+          expand: size.isCompact,
           onTap: widget.enabled ? _openDeny : null,
         ),
       ),
@@ -863,8 +868,9 @@ class _RenderActionRow extends RenderBox
     final kids = _kids;
     if (kids.isEmpty) return (size: c.constrain(Size.zero), slots: const []);
     final natural = [
+      // Not a trial layout: an expanding button would answer the full width.
       for (final k in kids)
-        layout(k, BoxConstraints(maxWidth: c.maxWidth)).width,
+        math.min(k.getMaxIntrinsicWidth(double.infinity), c.maxWidth),
     ];
     final s = _spacing;
     final width = c.hasBoundedWidth

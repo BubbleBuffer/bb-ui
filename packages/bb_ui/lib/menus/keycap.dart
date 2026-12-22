@@ -14,11 +14,17 @@ class Keycap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final ink = color;
+    // On a fill or a tinted row the box follows the label's ink, so it stays
+    // visible in both themes.
+    final edge = raised || ink == null
+        ? c.thread
+        : ink.withValues(alpha: Alpha.wash);
     final fg = color ?? (raised ? c.textPrimary : c.textTertiary);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: raised ? c.bgTertiary : null,
-        border: Border.all(color: raised ? c.thread : c.border),
+        border: Border.all(color: edge),
         borderRadius: BorderRadius.circular(Radii.sm),
         boxShadow: raised
             ? [

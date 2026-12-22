@@ -39,5 +39,3 @@ class ChromeIcon extends StatelessWidget {
   Widget build(BuildContext context) =>
       kitIcon(glyph, size: size.px, color: color);
 }
-
-final LucideGlyph glyphX = icoGlyphs[Ico.close]!;

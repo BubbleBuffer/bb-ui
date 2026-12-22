@@ -137,11 +137,10 @@ class _QueuedRowState extends State<QueuedRow> {
                 child: KitButton(
                   label: 'Send now',
                   kind: KitButtonKind.quiet,
-                  icon: ComposerGlyphs.sendHorizontal,
+                  icon: Ico.sendHorizontal,
                   // Very narrow: the icon alone, so the message keeps room.
                   iconOnly: box.maxWidth < KitSizes.queuedRowLabels,
                   height: buttonHeight,
-                  hoverBackground: t.colors.bgSelectedBlock,
                   onTap: widget.onSendNow == null
                       ? null
                       : () => widget.onSendNow!(widget.input),
@@ -160,7 +159,7 @@ class _QueuedRowState extends State<QueuedRow> {
             if (_show(widget.onRemove)) ...[
               const Gap(Space.sm),
               KitIconButton(
-                ComposerGlyphs.x,
+                Ico.close,
                 label: 'Remove',
                 size: buttonHeight,
                 onTap: widget.onRemove == null
@@ -224,7 +223,7 @@ class _QueuedRowState extends State<QueuedRow> {
         ),
         const Gap(Space.sm),
         KitIconButton(
-          ComposerGlyphs.x,
+          Ico.close,
           label: 'Cancel edit',
           size: touch ? ControlSize.xl : ControlSize.xs,
           onTap: _cancel,

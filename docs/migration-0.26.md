@@ -51,3 +51,10 @@ No public names changed. `package:bb_ui/bb_ui.dart` also exports
 
 The `hover.dart` root library is gone; `package:bb_ui/bb_ui.dart` still
 exports `Hover`. No other public names changed.
+
+## Looks that changed
+
+- Danger rows (`MenuItem`, `ListRow`, `SheetItem`) use the danger ink instead of the inline-code colour.
+- A `Keycap` with a `color` draws its box in that colour; a plain one uses the thread colour, so it stays visible in dark.
+- `Button` keeps its key hint out of the screen-reader label: "Approve", not "Approve 1".
+- The chat's buttons are the kit's `Button`, at the sizes they had.

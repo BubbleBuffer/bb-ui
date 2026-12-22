@@ -38,10 +38,11 @@ enum ButtonTone {
 ///
 /// An icon-only button takes its semantics label as
 /// `semanticLabel ?? tooltip ?? icon.name` and shows `tooltip ?? semanticLabel`
-/// in its tooltip. [markAs] is for the kit's forwards only: it sets the type
-/// the control inventory sees, so `PrimaryButton`, `SecondaryButton`,
-/// `TextBtn`, `IconBtn`, `OutlineButton` and `DialogButton` keep their old
-/// names. A direct [Button] marks as [Button].
+/// in its tooltip. On a labelled button [semanticLabel] is read instead of the
+/// label. [markAs] is for the kit's forwards only: it sets the type the control
+/// inventory sees, so `PrimaryButton`, `SecondaryButton`, `TextBtn`, `IconBtn`,
+/// `OutlineButton` and `DialogButton` keep their old names. A direct [Button]
+/// marks as [Button].
 class Button extends StatelessWidget {
   const Button({
     super.key,
@@ -59,12 +60,12 @@ class Button extends StatelessWidget {
     this.busy = false,
     this.selected = false,
     this.touchTarget = true,
+    this.semanticLabel,
     this.markAs,
     this.controlKey,
   }) : glyph = null,
        radius = null,
        width = null,
-       semanticLabel = null,
        command = null;
 
   /// Accent fill: the primary action on a view.
@@ -80,6 +81,7 @@ class Button extends StatelessWidget {
     this.busy = false,
     this.selected = false,
     this.touchTarget = true,
+    this.semanticLabel,
     this.markAs,
     this.controlKey,
   }) : tone = ButtonTone.accent,
@@ -89,7 +91,6 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       semanticLabel = null,
        command = null;
 
   /// A sheet-filled, bordered second action.
@@ -105,6 +106,7 @@ class Button extends StatelessWidget {
     this.busy = false,
     this.selected = false,
     this.touchTarget = true,
+    this.semanticLabel,
     this.markAs,
     this.controlKey,
   }) : tone = ButtonTone.neutral,
@@ -114,7 +116,6 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       semanticLabel = null,
        command = null;
 
   /// Text only on a hover surface.
@@ -131,6 +132,7 @@ class Button extends StatelessWidget {
     this.busy = false,
     this.selected = false,
     this.touchTarget = true,
+    this.semanticLabel,
     this.markAs,
     this.controlKey,
   }) : tone = ButtonTone.neutral,
@@ -139,7 +141,6 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       semanticLabel = null,
        command = null;
 
   /// A bordered action coloured for a destructive step.
@@ -155,6 +156,7 @@ class Button extends StatelessWidget {
     this.busy = false,
     this.selected = false,
     this.touchTarget = true,
+    this.semanticLabel,
     this.markAs,
     this.controlKey,
   }) : tone = ButtonTone.danger,
@@ -164,7 +166,6 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       semanticLabel = null,
        command = null;
 
   /// A filled action coloured for a destructive step.
@@ -180,6 +181,7 @@ class Button extends StatelessWidget {
     this.busy = false,
     this.selected = false,
     this.touchTarget = true,
+    this.semanticLabel,
     this.markAs,
     this.controlKey,
   }) : tone = ButtonTone.danger,
@@ -189,7 +191,6 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       semanticLabel = null,
        command = null;
 
   /// Icon-only.
@@ -269,8 +270,8 @@ class Button extends StatelessWidget {
   /// beside it.
   final double? width;
 
-  /// Replaces the icon-only semantics label; null falls back to [tooltip] or
-  /// the icon name.
+  /// Read instead of the label, when the label alone is not enough. On an
+  /// icon-only button, null falls back to [tooltip] or the icon name.
   final String? semanticLabel;
 
   /// The registered command an icon-only button runs; the tooltip shows its
@@ -307,7 +308,9 @@ class Button extends StatelessWidget {
       control: markAs ?? Button,
       controlKey: controlKey ?? key,
       label: label,
-      semanticLabel: iconOnly ? semanticLabel ?? tooltip ?? icon!.name : null,
+      semanticLabel: iconOnly
+          ? semanticLabel ?? tooltip ?? icon!.name
+          : semanticLabel,
       tooltip: iconOnly ? tooltip ?? semanticLabel : tooltip,
       command: command,
       icon: icon,
@@ -443,7 +446,7 @@ class Button extends StatelessWidget {
                   ),
                   if (keyHint != null) ...[
                     const Gap(Space.xs),
-                    Keycap(keyHint!, color: ink),
+                    ExcludeSemantics(child: Keycap(keyHint!, color: ink)),
                   ],
                 ],
               ),
@@ -475,7 +478,7 @@ class Button extends StatelessWidget {
         ),
         if (keyHint != null) ...[
           const Gap(Space.xs),
-          Keycap(keyHint!, color: ink),
+          ExcludeSemantics(child: Keycap(keyHint!, color: ink)),
         ],
       ],
     ),
