@@ -1,9 +1,9 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Small pieces the context widgets share: glyphs, number and time text, and
 // the words for a block, an episode and an event. Not exported from the
 // barrel.
 
 import '../../chat_model.dart';
+import '../shared/format.dart';
 
 import 'package:bb_ui/bb_ui.dart' show Ico, LucideGlyph, icoGlyphs;
 import 'package:flutter/widgets.dart';
@@ -21,15 +21,15 @@ final LucideGlyph glyphCtxEllipsis = icoGlyphs[Ico.more]!;
 /// them: `6.1k`, `9.0k`, `48.6k`; `812` below. A hundred thousand and more
 /// drop the decimal (`128k`).
 String ctxTokens(int n) {
-  if (n >= 100000) return '${(n / 1000).round()}k';
-  if (n >= 1000) return '${(n / 1000).toStringAsFixed(1)}k';
+  if (n >= wholeThousands) return '${(n / thousand).round()}k';
+  if (n >= thousand) return '${(n / thousand).toStringAsFixed(1)}k';
   return '$n';
 }
 
 /// A window or a cap: whole thousands without a decimal (`128k`, `84k`),
 /// otherwise as [ctxTokens].
 String ctxLimit(int n) =>
-    n >= 1000 && n % 1000 == 0 ? '${n ~/ 1000}k' : ctxTokens(n);
+    n >= thousand && n % thousand == 0 ? '${n ~/ thousand}k' : ctxTokens(n);
 
 /// `31–58` (an en dash), or `31` for one message.
 String seqRange(int first, int last) =>
@@ -54,11 +54,7 @@ const _months = [
 ];
 
 /// `12:48`.
-String clockText(DateTime at) {
-  final t = at.toLocal();
-  return '${t.hour.toString().padLeft(2, '0')}:'
-      '${t.minute.toString().padLeft(2, '0')}';
-}
+String clockText(DateTime at) => clockTime(at);
 
 /// `Today 11:41`, or `Dec 28 11:41` when [at] is not on [now]'s day.
 String whenText(DateTime at, DateTime now) {

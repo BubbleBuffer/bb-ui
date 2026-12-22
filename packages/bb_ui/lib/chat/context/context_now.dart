@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The Now tab of the Context pane: the serving view as a stack of rows in the
 // order the model receives them (`.cxr` in the mockup), and the summary
 // detail (`.cxd`). Not exported from the barrel.
@@ -7,6 +6,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../shared/format.dart';
 import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import '../transcript/transcript_support.dart';
@@ -460,7 +460,7 @@ class ContextDetail extends StatelessWidget {
     ];
     final pct = s.sourceTokens <= 0
         ? 0
-        : (s.savedTokens * 100 / s.sourceTokens).round();
+        : percentOf(s.savedTokens, s.sourceTokens);
     final ratio = s.sourceTokens <= 0
         ? 0.0
         : (s.summaryTokens / s.sourceTokens).clamp(0.0, 1.0);
@@ -620,6 +620,9 @@ class _H extends StatelessWidget {
   }
 }
 
+/// The smallest share a token bar draws, so a non-zero share stays visible.
+const _minFraction = .005;
+
 class _TokenBar extends StatelessWidget {
   const _TokenBar(this.label, this.tokens, this.fraction, this.color);
 
@@ -639,7 +642,7 @@ class _TokenBar extends StatelessWidget {
         ),
         Expanded(
           child: ProgressBar(
-            value: fraction.clamp(0.005, 1.0),
+            value: fraction.clamp(_minFraction, 1.0),
             color: color,
             trackColor: t.seam,
             height: KitSizes.shareBar,

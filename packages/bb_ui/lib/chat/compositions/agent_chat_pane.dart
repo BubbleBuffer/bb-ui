@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // AgentChatPane: one chat, fed by an AgentBackend.
 //
 // It owns a ChatFeed for [AgentChatPane.chatId] and closes it on dispose; when
@@ -23,6 +22,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../composer/composer_parts.dart' show KitButton;
+import '../shared/format.dart';
 import '../theme/kit_tokens.dart';
 
 /// Overrides which of the pane's actions work. Without an override, the pane
@@ -73,12 +73,12 @@ class AgentPaneActions {
 class PaneMetrics {
   /// Creates metrics; every field defaults to the kit's value.
   const PaneMetrics({
-    this.gutter = 16,
-    this.rowGap = 14,
+    this.gutter = Space.lg,
+    this.rowGap = KitSizes.transcriptRowGap,
     this.listPadding,
     this.gapBefore,
     this.dockPadding = const EdgeInsets.only(top: Space.md, bottom: Space.lg),
-    this.dockGutter = 16,
+    this.dockGutter = Space.lg,
   });
 
   /// The space left and right of the transcript column, inside the content
@@ -238,7 +238,7 @@ class AgentChatPane extends StatefulWidget {
     this.onOpenAgent,
     this.onOpenJob,
     this.onOpenContext,
-    this.contentWidth = 720,
+    this.contentWidth = Widths.content,
     this.turnLayout = TurnLayout.chronological,
     this.metrics = const PaneMetrics(),
     this.showHeader = true,
@@ -386,6 +386,7 @@ class _DismissErrorIntent extends Intent {
 class _AgentChatPaneState extends State<AgentChatPane> {
   static const _gap = KitSizes.chatGridGap;
   static const _sideWidth = KitSizes.chatSide;
+  static const _gridGaps = 3;
 
   ChatFeed? _feed;
   StreamSubscription<ChatSnapshot>? _sub;
@@ -536,9 +537,11 @@ class _AgentChatPaneState extends State<AgentChatPane> {
 
   // ------------------------------------------------------------- commands
 
+  static const _titleLength = 60;
+
   static String _firstLine(String text) {
     final first = text.split('\n').first.trim();
-    return first.length > 60 ? '${first.substring(0, 60)}…' : first;
+    return clip(first, _titleLength);
   }
 
   Future<bool> _submit(ComposerSubmission s) {
@@ -753,12 +756,12 @@ class _AgentChatPaneState extends State<AgentChatPane> {
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
-        final room = w - 3 * _gap - _sideWidth - Space.lg;
+        final room = w - _gridGaps * _gap - _sideWidth - Space.lg;
         if (!box.hasBoundedWidth || room < KitSizes.chatGridMinContent) {
           return _main(context, snap, running, widget.contentWidth);
         }
         final content = math.min(widget.contentWidth, room);
-        final free = w - 3 * _gap - _sideWidth - content;
+        final free = w - _gridGaps * _gap - _sideWidth - content;
         final left = math.max(Space.lg, free * KitSizes.chatGridLeftShare);
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -242,6 +242,26 @@ String? _argNameOf(Expression node) {
   return p is NamedArgument ? p.name.lexeme : null;
 }
 
+/// Whether [literal] counts lines, flex shares, digits, items or regex groups:
+/// the argument it is passed to already says what it is.
+bool isPlainCount(Expression literal) {
+  if (const {'maxLines', 'minLines', 'flex'}.contains(_argNameOf(literal))) {
+    return true;
+  }
+  final list = literal.parent;
+  final call = list?.parent;
+  return list is ArgumentList &&
+      call is MethodInvocation &&
+      const {
+        'group',
+        'padLeft',
+        'padRight',
+        'take',
+        'skip',
+        'toStringAsFixed',
+      }.contains(call.methodName.name);
+}
+
 /// Whether [literal] sits in a named constant's initializer
 /// (`const x = ...`, `static const x = ...`), in an annotation or as an
 /// index.

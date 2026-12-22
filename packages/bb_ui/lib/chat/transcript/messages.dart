@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Messages and lines: the user's bubble, the assistant's prose, system and
 // notice lines (`.turn-user`, `.bubble`, `.prose` in the mockup).
 
@@ -33,6 +32,9 @@ class UserBubble extends StatefulWidget {
 
 /// The width the action needs beside the bubble.
 const _rewindRoom = 130.0;
+
+/// The gap between the rewind action and the bubble.
+const _rewindGap = 6.0;
 
 /// A prompt longer than this many lines is folded to this many, with "Show
 /// more".
@@ -183,7 +185,7 @@ class _UserBubbleState extends State<UserBubble> {
               final beside =
                   !touch &&
                   constraints.hasBoundedWidth &&
-                  width - max - 6 >= _rewindRoom;
+                  width - max - _rewindGap >= _rewindRoom;
               if (beside) {
                 return Row(
                   children: [

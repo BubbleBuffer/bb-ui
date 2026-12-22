@@ -136,6 +136,7 @@ class _MagicVisitor extends SimpleAstVisitor<void> {
     if (skipFile(node) || isNeutral(node)) return;
     // One is a count, a step or a whole, never a design decision.
     if (numericValue(node as Expression) == 1) return;
+    if (isPlainCount(node)) return;
     if (isNamedConstant(node)) return;
     // tokens_only reports these with a better message.
     if (inStylePosition(node)) return;

@@ -185,6 +185,16 @@ int f(int x) => x * _retries;
 ''');
   }
 
+  Future<void> test_plainCounts() async {
+    await assertNoDiagnostics(r'''
+class Rows {
+  Rows take(int n) => this;
+  void show({int maxLines = 1}) {}
+}
+void f(int n, Rows rows) => rows.take(3).show(maxLines: n > 0 ? 4 : 6);
+''');
+  }
+
   Future<void> test_neutral() async {
     await assertNoDiagnostics(r'''
 int f(int x) => (x + 1) ~/ 2 - 0;
