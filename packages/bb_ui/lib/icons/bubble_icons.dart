@@ -209,6 +209,10 @@ Color? beanColor(AppColors c, Color color) =>
 const _grid = 24.0;
 final _paths = <String, Path>{};
 
+/// Facets stay crisp: corners up to about 74 degrees keep their point, wider
+/// ones are cut flat.
+const double _miterLimit = 1.25;
+
 /// Paints [icon] into the square [rect], for painters that draw icons inline.
 /// With [bean] (see [beanColor]) and at [IconSize.lg] or more its details take
 /// that colour; otherwise the icon is drawn in one colour, with a wider gap in
@@ -242,9 +246,8 @@ void paintIco(
     final paint = Paint()
       ..color = isBean ? bean! : ink
       ..strokeCap = StrokeCap.round
-      // Facets stay crisp: only sharp corners keep their point.
       ..strokeJoin = StrokeJoin.miter
-      ..strokeMiterLimit = 1.25
+      ..strokeMiterLimit = _miterLimit
       ..strokeWidth = width;
     if (filled || width == 0) canvas.drawPath(path, paint);
     if (width > 0) {

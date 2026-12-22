@@ -342,11 +342,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
             MenuItem(
               key: ValueKey('wp-menu-${k.id}'),
               label: k.label,
-              leading: Icon20(
-                k.icon,
-                size: IconSize.sm,
-                color: menu.bb.muted,
-              ),
+              leading: Icon20(k.icon, size: IconSize.sm, color: menu.bb.muted),
               intent: PickIntent<WorkspaceKind>(k),
             ),
         ],

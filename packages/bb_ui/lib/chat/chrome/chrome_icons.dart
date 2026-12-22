@@ -33,6 +33,5 @@ class ChromeIcon extends StatelessWidget {
   final IconSize size;
 
   @override
-  Widget build(BuildContext context) =>
-      Icon20(glyph, size: size, color: color);
+  Widget build(BuildContext context) => Icon20(glyph, size: size, color: color);
 }

@@ -15,7 +15,6 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
 
-
 /// The breathing mark's smallest scale, and how much one breath adds.
 const _scaleStart = .8, _scaleRange = .2;
 
@@ -129,10 +128,7 @@ class StatusMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (_asking)
-          _icon(
-            Ico.messageCircleQuestion,
-            style.ink,
-          )
+          _icon(Ico.messageCircleQuestion, style.ink)
         else
           _Glyph(status: status, style: style, animate: animate),
         const Gap(Space.xs),
@@ -191,19 +187,10 @@ class StatusMark extends StatelessWidget {
       );
     }
     final icon = _asking
-        ? _icon(
-            Ico.messageCircleQuestion,
-            style.ink,
-          )
+        ? _icon(Ico.messageCircleQuestion, style.ink)
         : switch (status) {
-            ChatStatus.done => _icon(
-              Ico.circleCheck,
-              style.ink,
-            ),
-            ChatStatus.failed => _icon(
-              Ico.circleX,
-              style.ink,
-            ),
+            ChatStatus.done => _icon(Ico.circleCheck, style.ink),
+            ChatStatus.failed => _icon(Ico.circleX, style.ink),
             _ => Padding(
               padding: const EdgeInsets.all(Space.hair),
               child: _Glyph(status: status, style: style, animate: animate),

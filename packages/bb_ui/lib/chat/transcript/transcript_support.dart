@@ -82,11 +82,7 @@ class DisclosureChevron extends StatelessWidget {
       turns: open ? 0 : _closedChevronTurns,
       duration: Motion.of(context).fast,
       curve: Motion.ease,
-      child: Icon20(
-        glyphChevronDown,
-        size: size,
-        color: t.colors.iconTertiary,
-      ),
+      child: Icon20(glyphChevronDown, size: size, color: t.colors.iconTertiary),
     );
   }
 }
