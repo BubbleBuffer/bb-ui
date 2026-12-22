@@ -10,17 +10,18 @@ The primitive library is sorted into one folder per component group under
 `lib/`, with the shared base in `lib/foundation/` and the public libraries at
 the root of `lib/`. No public names, looks or behaviour change. Import only
 the public libraries; files inside `lib/<group>/` may move.
-`package:bb_ui/hover.dart` is no longer a root library; `bb_ui.dart` still
-exports `Hover`.
+The single-component libraries (`hover.dart`, `buttons.dart` and so on) are
+gone; `bb_ui.dart` exports the same names.
 
 The agent kit packages `agent_kit`, `agent_kit_core` and `agent_kit_bubblepaw`
 are folded into `bb_ui`. Their code moves unchanged into `lib/chat_model`,
-`lib/chat` and `lib/bubblepaw`, and `bb_ui.dart` also exports `chat.dart`.
+`lib/chat` and `lib/bubblepaw`. `bb_ui.dart` holds the components only; import
+`chat.dart` for the chat.
 See the [0.26 migration guide](../../docs/migration-0.26.md).
 
 | Old import | New import |
 | --- | --- |
-| `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` (or `package:bb_ui/bb_ui.dart`) |
+| `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` |
 | `package:agent_kit_core/agent_kit_core.dart` | `package:bb_ui/chat_model.dart` |
 | `package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart` | `package:bb_ui/bubblepaw.dart` |
 

@@ -1,6 +1,6 @@
 name: bb_release
 description: Per-version change history, release notes and downstream pin checks for BubbleBuffer repositories.
-version: 0.26.0-dev
+version: 0.26.0
 publish_to: none
 
 environment:

@@ -75,3 +75,7 @@ app defines itself, or list what it needs with `show`.
 - The chat's buttons are the kit's `Button`, at the sizes they had.
 - A `Pressable` without an intent is plain content to a screen reader, not a disabled button. `expanded` and `toggled` report those states.
 - The chat's tappable areas are `Pressable`s, so each one is a button to a screen reader.
+
+A control inventory of a chat view may report `look-alike` for buttons the chat
+repeats per item, such as "Cancel" on each running agent. Allowlist them by
+label (`look-alike Cancel`) and drop an old `identity-intent RunIntent` entry.
