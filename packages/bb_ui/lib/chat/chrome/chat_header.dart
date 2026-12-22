@@ -367,11 +367,9 @@ class ContextMeter extends StatelessWidget {
         pressedBackground: theme.pressed,
         lift: 0,
         builder: (context, state) => ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: theme.metrics.control.height,
-            ),
-            child: Center(heightFactor: 1, child: readout),
-          ),
+          constraints: BoxConstraints(minHeight: theme.metrics.control.height),
+          child: Center(heightFactor: 1, child: readout),
+        ),
       ),
     );
   }

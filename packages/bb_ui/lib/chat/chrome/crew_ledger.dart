@@ -195,51 +195,51 @@ class _LedgerRow extends StatelessWidget {
               Space.sm,
             ),
             builder: (context, state) => Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: KitSizes.leadSlot,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: Space.hair),
-                  child: ChromeIcon(glyph, color: theme.colors.iconSecondary),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: KitSizes.leadSlot,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Space.hair),
+                    child: ChromeIcon(glyph, color: theme.colors.iconSecondary),
+                  ),
                 ),
-              ),
-              const Gap(Space.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      style: titleStyle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (detail != null) ...[
-                      const Gap(Space.hair),
-                      detailTip == null
-                          ? _detailText(theme)
-                          : AppTooltip(
-                              label: detailTip!,
-                              child: _detailText(theme),
-                            ),
-                    ],
-                    const Gap(Space.hair),
-                    if (action == null)
-                      status
-                    else
-                      Wrap(
-                        spacing: Space.sm,
-                        runSpacing: Space.hair,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [status, action!],
+                const Gap(Space.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        style: titleStyle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                  ],
+                      if (detail != null) ...[
+                        const Gap(Space.hair),
+                        detailTip == null
+                            ? _detailText(theme)
+                            : AppTooltip(
+                                label: detailTip!,
+                                child: _detailText(theme),
+                              ),
+                      ],
+                      const Gap(Space.hair),
+                      if (action == null)
+                        status
+                      else
+                        Wrap(
+                          spacing: Space.sm,
+                          runSpacing: Space.hair,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [status, action!],
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           ),
         ),
         if (failed)

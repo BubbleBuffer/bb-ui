@@ -129,37 +129,39 @@ class _CrewChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Space.md),
         // Inside the hairline border; grows with the text size.
         builder: (context, state) => ConstrainedBox(
-        constraints: BoxConstraints(minHeight: height.height - 2 * Stroke.hair),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ChromeIcon(
-              glyph,
-              size: IconSize.xs,
-              color: theme.colors.iconSecondary,
-            ),
-            const Gap(Space.xs),
-            ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: KitSizes.crewChipTitle,
+          constraints: BoxConstraints(
+            minHeight: height.height - 2 * Stroke.hair,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ChromeIcon(
+                glyph,
+                size: IconSize.xs,
+                color: theme.colors.iconSecondary,
               ),
-              child: Text(
-                title,
-                style: ts(theme.typeScale.uiSmall, theme.ink),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              const Gap(Space.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KitSizes.crewChipTitle,
+                ),
+                child: Text(
+                  title,
+                  style: ts(theme.typeScale.uiSmall, theme.ink),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-            ),
-            const Gap(Space.xs),
-            ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: KitSizes.crewChipMark,
+              const Gap(Space.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KitSizes.crewChipMark,
+                ),
+                child: mark,
               ),
-              child: mark,
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
     if (!theme.touch) return chip;

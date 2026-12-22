@@ -108,9 +108,7 @@ class _UserBubbleState extends State<UserBubble> {
           child: LocalActions(
             enabled: true,
             child: Pressable(
-              intent: LocalIntent(
-                () => setState(() => _expanded = !_expanded),
-              ),
+              intent: LocalIntent(() => setState(() => _expanded = !_expanded)),
               control: UserBubble,
               touchTarget: false,
               lift: 0,

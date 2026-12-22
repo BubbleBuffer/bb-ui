@@ -77,6 +77,26 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('without an intent it is plain content, not a disabled button', (
+    t,
+  ) async {
+    final semantics = t.ensureSemantics();
+    await _pump(
+      t,
+      Pressable(
+        intent: null,
+        control: Pressable,
+        semanticLabel: 'Row',
+        builder: (_, _) => const SizedBox.square(dimension: 10),
+      ),
+    );
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Row')),
+      isSemantics(isButton: false, hasEnabledState: false),
+    );
+    semantics.dispose();
+  });
+
   testWidgets('an enabled Action runs once on tap, Enter and Space', (t) async {
     final semantics = t.ensureSemantics();
     var runs = 0;

@@ -150,6 +150,7 @@ class _ContextRowState extends State<ContextRow> {
         child: body,
       );
     }
+
     Widget row = button
         ? LocalActions(
             enabled: widget.onTap != null,

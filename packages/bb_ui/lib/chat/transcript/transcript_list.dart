@@ -17,7 +17,6 @@ import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import 'transcript_support.dart';
 
 /// Where a transcript view was: the first visible item and how many px of it

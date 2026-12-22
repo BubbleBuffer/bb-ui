@@ -58,3 +58,5 @@ exports `Hover`. No other public names changed.
 - A `Keycap` with a `color` draws its box in that colour; a plain one uses the thread colour, so it stays visible in dark.
 - `Button` keeps its key hint out of the screen-reader label: "Approve", not "Approve 1".
 - The chat's buttons are the kit's `Button`, at the sizes they had.
+- A `Pressable` without an intent is plain content to a screen reader, not a disabled button. `expanded` and `toggled` report those states.
+- The chat's tappable areas are `Pressable`s, so each one is a button to a screen reader.
