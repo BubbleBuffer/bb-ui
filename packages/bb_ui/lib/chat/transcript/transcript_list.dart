@@ -9,8 +9,6 @@
 // The content column is centred at [TranscriptList.contentWidth] (the
 // mockup's `--content-width`) with a 16 px minimum gutter.
 
-import 'dart:math' as math;
-
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
@@ -227,8 +225,16 @@ class _TranscriptListState extends State<TranscriptList> {
   int _restoreTries = 0;
   Map<String, int> _indexById = const {};
 
-  // Items when the view left the tail, and now: the pill counts the new ones.
-  int _countAtLeave = 0, _count = 0;
+  // The rows that were there when the view left the tail (or when it opened
+  // away from it). The pill counts the rows after the last of them, so rows
+  // loaded above don't count as new.
+  Set<String> _seen = const {};
+
+  int get _newCount {
+    final ids = _indexById.keys.toList();
+    final last = ids.lastIndexWhere(_seen.contains);
+    return last < 0 ? 0 : ids.length - 1 - last;
+  }
 
   // The user messages and their list index, and the one scrolled off above
   // the view (the sticky prompt).
@@ -281,7 +287,7 @@ class _TranscriptListState extends State<TranscriptList> {
     }
     setState(() {
       _following = value;
-      if (!value) _countAtLeave = _count;
+      if (!value) _seen = _indexById.keys.toSet();
     });
     widget.controller?._changed();
   }
@@ -618,7 +624,6 @@ class _TranscriptListState extends State<TranscriptList> {
     ];
     final count = entries.length + (hasLeading ? 1 : 0) + (hasTrailing ? 1 : 0);
     _built = true;
-    _count = entries.length;
     _prompts = [
       for (var i = 0; i < entries.length; i++)
         if (entries[i].item?.item case final UserMessage m)
@@ -629,6 +634,8 @@ class _TranscriptListState extends State<TranscriptList> {
         (entries[i].item?.id ?? entries[i].insert!.id):
             i + (hasLeading ? 1 : 0),
     };
+    // Opened at an anchor: what is there first is not new.
+    if (!_following && _seen.isEmpty) _seen = _indexById.keys.toSet();
     return AdaptiveLayout(
       builder: (context, sizeClass) {
         final compact = sizeClass.isCompact;
@@ -759,7 +766,7 @@ class _TranscriptListState extends State<TranscriptList> {
                   child: JumpToLatestButton(
                     onTap: () => _jumpToLatest(),
                     color: t.surface,
-                    newCount: math.max(0, _count - _countAtLeave),
+                    newCount: _newCount,
                   ),
                 ),
               ),
