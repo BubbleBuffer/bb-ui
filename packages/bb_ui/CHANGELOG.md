@@ -7,8 +7,9 @@ plain JSON description (`Surface`), built from the kit's own components, and
 sends every user action back as one `SurfaceIntent`. The format is in
 `docs/surface.md`.
 
-By touch, each option of a `Segmented` is now as tall as a full tap target, so
-the control is taller on phones.
+By touch, a `Segmented` takes taps in a full tap target around it: a tap just
+above or below an option picks that option. It looks the same but is laid out
+at least that tall. `TouchArea` has an `inset` for controls with a frame.
 
 ## 0.26.2
 

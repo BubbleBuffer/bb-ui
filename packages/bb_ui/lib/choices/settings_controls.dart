@@ -11,6 +11,7 @@ import '../actions.dart';
 import '../dialogs/sheet.dart';
 import '../foundation/hover.dart';
 import '../foundation/local_intent.dart';
+import '../foundation/touch_area.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../menus/menu.dart';
@@ -377,9 +378,7 @@ class Segmented<T> extends StatelessWidget {
         : valueHandler<T>(context, intent, value ?? options.first.value);
     final enabled = change != null;
     final iconSize = context.touch ? IconSize.md : IconSize.sm;
-    // On touch every segment is as tall as a full tap target.
-    final padY = context.touch ? 0.0 : Space.xs;
-    final minHeight = context.touch ? context.metrics.target.height : 0.0;
+    final padY = context.touch ? Space.sm : Space.xs;
 
     Widget buildOption(SegmentOption<T> option) {
       final selected = option.value == value;
@@ -433,20 +432,17 @@ class Segmented<T> extends StatelessWidget {
             horizontal: option.label == null ? Space.sm : Space.md,
             vertical: padY,
           ),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: minHeight),
-            child: Row(
-              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (option.icon != null)
-                  Icon20(option.icon!, size: iconSize, color: fg),
-                if (option.icon != null && textWidget != null)
-                  const Gap(Space.xs),
-                if (textWidget != null)
-                  expand ? Flexible(child: textWidget) : textWidget,
-              ],
-            ),
+          child: Row(
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (option.icon != null)
+                Icon20(option.icon!, size: iconSize, color: fg),
+              if (option.icon != null && textWidget != null)
+                const Gap(Space.xs),
+              if (textWidget != null)
+                expand ? Flexible(child: textWidget) : textWidget,
+            ],
           ),
         ),
       );
@@ -469,7 +465,7 @@ class Segmented<T> extends StatelessWidget {
       return expand ? Expanded(child: segment) : segment;
     }
 
-    return Focus(
+    final track = Focus(
       skipTraversal: true,
       onKeyEvent: (node, event) => _handleKey(change, event),
       child: Container(
@@ -484,6 +480,14 @@ class Segmented<T> extends StatelessWidget {
           children: [for (final option in options) buildOption(option)],
         ),
       ),
+    );
+    if (!context.touch) return track;
+    return TouchArea(
+      minHeight: context.metrics.target.height,
+      // Padding and border, plus the line under the selected segment, which
+      // makes it taller than the others.
+      inset: Space.hair + Stroke.hair + Stroke.bold,
+      child: track,
     );
   }
 }

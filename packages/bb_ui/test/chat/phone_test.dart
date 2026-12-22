@@ -70,7 +70,9 @@ void main() {
         ),
         width: width,
       );
-      final areas = find.byType(TouchArea);
+      final areas = find.byWidgetPredicate(
+        (w) => w is TouchArea && w.minHeight == touchTarget,
+      );
       expect(areas, findsNWidgets(3), reason: '$width');
       final rects = [for (var i = 0; i < 3; i++) tester.getRect(areas.at(i))];
       for (final r in rects) {

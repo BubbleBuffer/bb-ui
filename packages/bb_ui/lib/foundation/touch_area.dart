@@ -16,25 +16,34 @@ class TouchArea extends SingleChildRenderObjectWidget {
     super.key,
     required this.minHeight,
     this.minWidth = 0,
+    this.inset = 0,
     super.child,
   });
 
   final double minHeight;
   final double minWidth;
 
+  /// How far inside the child's edge a tap from outside lands: the width of a
+  /// frame around the child's own tappable parts.
+  final double inset;
+
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderTouchArea(minHeight, minWidth);
+      _RenderTouchArea(minHeight, minWidth, inset);
 
   @override
   void updateRenderObject(BuildContext context, RenderObject renderObject) =>
       (renderObject as _RenderTouchArea)
         ..minHeight = minHeight
-        ..minWidth = minWidth;
+        ..minWidth = minWidth
+        ..inset = inset;
 }
 
 class _RenderTouchArea extends RenderShiftedBox {
-  _RenderTouchArea(this._minHeight, this._minWidth) : super(null);
+  _RenderTouchArea(this._minHeight, this._minWidth, this.inset) : super(null);
+
+  // Read by hit tests only, so a change needs no layout.
+  double inset;
 
   double _minHeight;
   set minHeight(double value) {
@@ -81,6 +90,11 @@ class _RenderTouchArea extends RenderShiftedBox {
     );
   }
 
+  double _onto(double at, double start, double length) {
+    final edge = inset * 2 < length ? inset : 0.0;
+    return at.clamp(start + edge, start + length - edge - _hitEpsilon);
+  }
+
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
     final c = child;
@@ -88,8 +102,8 @@ class _RenderTouchArea extends RenderShiftedBox {
     final data = c.parentData! as BoxParentData;
     final left = data.offset.dx, top = data.offset.dy;
     // A tap beside, above or below the child lands on its nearest edge.
-    final x = position.dx.clamp(left, left + c.size.width - _hitEpsilon);
-    final y = position.dy.clamp(top, top + c.size.height - _hitEpsilon);
+    final x = _onto(position.dx, left, c.size.width);
+    final y = _onto(position.dy, top, c.size.height);
     return result.addWithPaintOffset(
       offset: Offset(left, top),
       position: Offset(x, y),

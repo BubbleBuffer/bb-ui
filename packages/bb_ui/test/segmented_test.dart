@@ -92,11 +92,14 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('by touch every segment is a full tap target', (t) async {
+  testWidgets('by touch a tap just above or below an option still picks it', (
+    t,
+  ) async {
+    final picked = <Object?>[];
     await _pump(
       t,
       Answer(
-        onPing: (_) {},
+        onPing: (ping) => picked.add(ping.tag),
         child: Segmented<String>(
           value: 'a',
           options: const [
@@ -108,12 +111,13 @@ void main() {
       ),
       density: Density.touch,
     );
-    for (final key in ['a', 'b']) {
-      final segment = find.byKey(ValueKey(key));
-      expect(
-        t.getSize(segment).height,
-        greaterThanOrEqualTo(t.element(segment).metrics.target.height),
-      );
-    }
+    final area = t.getRect(find.byType(Segmented<String>));
+    final option = t.getRect(find.byKey(const ValueKey('b')));
+    final context = t.element(find.byKey(const ValueKey('b')));
+    expect(area.height, context.metrics.target.height);
+    expect(option.top, greaterThan(area.top + 1));
+    await t.tapAt(Offset(option.center.dx, area.top + 1));
+    await t.tapAt(Offset(option.center.dx, area.bottom - 1));
+    expect(picked, ['b', 'b']);
   });
 }
