@@ -43,7 +43,7 @@ function Save() {
 ## Layout
 
 - `src/behavior/` is plain TypeScript with no Solid: intents and action
-  scopes, popover placement, icon stroke weights, command shortcuts.
+  scopes, popover placement, command shortcuts.
 - `src/components/` holds the components, one `export function Name(props: NameProps)`
   and `export interface NameProps` each, one property per line.
 - `src/internal/` holds helpers the components share.
@@ -71,7 +71,7 @@ function Save() {
   `role="dialog"` and its name. Where Flutter describes a control worse, fix
   Flutter or normalise in `parity/compare.mjs` (with a comment), never degrade
   the markup.
-- Icons are Lucide (ISC), generated from `lucide-static`.
+- Icons are the Flutter kit's own, generated from `packages/bb_ui/lib/icons`.
 
 `npm run lint` checks the rules on `src/components`.
 

@@ -31,7 +31,7 @@ class ContextRow extends StatefulWidget {
     this.flashToken = 0,
   });
 
-  final LucideGlyph glyph;
+  final Ico glyph;
   final String name;
   final String? sub;
 
@@ -74,9 +74,9 @@ class _ContextRowState extends State<ContextRow> {
           children: [
             Padding(
               padding: const EdgeInsets.only(top: Space.hair),
-              child: glyphIcon(
+              child: Icon20(
                 widget.glyph,
-                size: IconSize.sm.px,
+                size: IconSize.sm,
                 color: button ? t.colors.iconPrimary : t.colors.iconSecondary,
               ),
             ),
@@ -133,9 +133,9 @@ class _ContextRowState extends State<ContextRow> {
                     opacity: hovered || _focused || widget.selected
                         ? KitAlpha.opaque
                         : 0,
-                    child: glyphIcon(
+                    child: Icon20(
                       glyphChevronRight,
-                      size: IconSize.xs.px,
+                      size: IconSize.xs,
                       color: t.colors.iconTertiary,
                     ),
                   ),
@@ -483,9 +483,9 @@ class ContextDetail extends StatelessWidget {
                   padding: const EdgeInsets.only(right: Space.xs),
                   child: _BackButton(onBack!),
                 ),
-              glyphIcon(
+              Icon20(
                 glyphLayers,
-                size: IconSize.xs.px,
+                size: IconSize.xs,
                 color: t.colors.iconSecondary,
               ),
             ],
@@ -498,9 +498,9 @@ class ContextDetail extends StatelessWidget {
           const Gap(Space.xs),
           Row(
             children: [
-              glyphIcon(
+              Icon20(
                 s.applied ? glyphCheck : glyphHourglass,
-                size: IconSize.xs.px,
+                size: IconSize.xs,
                 color: s.applied ? done : t.muted,
               ),
               const Gap(Space.xs),
@@ -716,9 +716,9 @@ class _Covered extends StatelessWidget {
             const Gap(Space.sm),
             Text(ctxTokens(episode.sourceTokens), style: tabular(small)),
             const Gap(Space.xs),
-            glyphIcon(
+            Icon20(
               glyphChevronRight,
-              size: IconSize.xs.px,
+              size: IconSize.xs,
               color: t.colors.iconTertiary,
             ),
           ],
@@ -750,9 +750,9 @@ class _BackButton extends StatelessWidget {
         builder: (context, state) => SizedBox.square(
           dimension: t.metrics.row.height,
           child: Center(
-            child: glyphIcon(
+            child: Icon20(
               glyphChevronLeft,
-              size: IconSize.md.px,
+              size: IconSize.md,
               color: t.colors.iconSecondary,
             ),
           ),

@@ -20,10 +20,10 @@ import 'package:bb_ui/bb_ui.dart'
         ControlSize,
         Gap,
         Ico,
+        Icon20,
         IconBtn,
         IconSize,
         IntentAction,
-        LucideIcon,
         MenuItem,
         MenuList,
         Motion,
@@ -40,7 +40,6 @@ import 'package:bb_ui/bb_ui.dart'
         ts;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../foundation/local_intent.dart';
 import '../../foundation/pressable.dart';
@@ -62,28 +61,28 @@ class WorkspaceKind {
 
   final String id;
   final String label;
-  final IconData icon;
+  final Ico icon;
 
   /// The mockup's four kinds (the + menu of scene D).
   static const browser = WorkspaceKind(
     id: 'browser',
     label: 'Browser',
-    icon: WorkspaceIcons.globe,
+    icon: Ico.globe,
   );
   static const terminal = WorkspaceKind(
     id: 'terminal',
     label: 'Terminal',
-    icon: WorkspaceIcons.terminal,
+    icon: Ico.terminal,
   );
   static const file = WorkspaceKind(
     id: 'file',
     label: 'File',
-    icon: WorkspaceIcons.fileCode,
+    icon: Ico.fileCode,
   );
   static const activity = WorkspaceKind(
     id: 'activity',
     label: 'Activity',
-    icon: WorkspaceIcons.activity,
+    icon: Ico.activity,
   );
 
   /// What the agent remembers and what was compacted. The workbench adds it
@@ -91,25 +90,11 @@ class WorkspaceKind {
   static const context = WorkspaceKind(
     id: 'context',
     label: 'Context',
-    icon: WorkspaceIcons.layers,
+    icon: Ico.layers,
   );
 
   /// Browser, Terminal, File and Activity, in the order of the mockup's menu.
   static const standard = [browser, terminal, file, activity];
-}
-
-/// Lucide glyphs the workspace and its host panes use that `bb_ui`'s `Ico`
-/// does not have.
-abstract final class WorkspaceIcons {
-  static const IconData globe = LucideIcons.globe;
-  static const IconData terminal = LucideIcons.terminal;
-  static const IconData fileCode = LucideIcons.fileCode;
-  static const IconData activity = LucideIcons.activity;
-  static const IconData layers = LucideIcons.layers;
-  static const IconData arrowLeft = LucideIcons.arrowLeft;
-  static const IconData arrowRight = LucideIcons.arrowRight;
-  static const IconData rotateCw = LucideIcons.rotateCw;
-  static const IconData clock = LucideIcons.clock;
 }
 
 /// Builds what a pane shows. [tab] carries the pane [WorkspaceTab.kind] and
@@ -284,7 +269,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     for (final k in widget.kinds) {
       if (k.id == id) return k;
     }
-    return WorkspaceKind(id: id, label: id, icon: LucideIcons.panelLeft);
+    return WorkspaceKind(id: id, label: id, icon: Ico.sidebar);
   }
 
   String _tabLabel(WorkspaceTab tab) => tab.title ?? _kind(tab.kind).label;
@@ -294,7 +279,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     return leaves.map((l) => _tabLabel(l.activeTab)).join(' · ');
   }
 
-  IconData _nodeIcon(WorkspaceNode node) =>
+  Ico _nodeIcon(WorkspaceNode node) =>
       _kind(_leafList(node).first.activeTab.kind).icon;
 
   static List<WorkspaceLeaf> _leafList(WorkspaceNode n) => switch (n) {
@@ -357,9 +342,9 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
             MenuItem(
               key: ValueKey('wp-menu-${k.id}'),
               label: k.label,
-              leading: LucideIcon(
+              leading: Icon20(
                 k.icon,
-                size: IconSize.sm.px,
+                size: IconSize.sm,
                 color: menu.bb.muted,
               ),
               intent: PickIntent<WorkspaceKind>(k),
@@ -1126,7 +1111,7 @@ class _TabChip extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Ico icon;
   final bool selected;
   final VoidCallback onTap;
   final ControlSize height;
@@ -1150,7 +1135,7 @@ class _TabChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              LucideIcon(icon, size: IconSize.xs.px, color: t.faint),
+              Icon20(icon, size: IconSize.xs, color: t.faint),
               const Gap(Space.xs),
               Flexible(
                 child: Text(
@@ -1184,7 +1169,7 @@ class _Pill extends StatelessWidget {
   });
 
   final String text;
-  final IconData? icon;
+  final Ico? icon;
   final bool inverse;
   final bool ghost;
 
@@ -1208,7 +1193,7 @@ class _Pill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              LucideIcon(icon!, size: IconSize.xs.px, color: t.faint),
+              Icon20(icon!, size: IconSize.xs, color: t.faint),
               const Gap(Space.xs),
             ],
             Flexible(
@@ -1235,7 +1220,7 @@ class _EdgeTab extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Ico icon;
 
   /// A tab on the side of a row split reads top to bottom.
   final bool vertical;
@@ -1252,7 +1237,7 @@ class _EdgeTab extends StatelessWidget {
       softWrap: false,
       style: ts(t.typeScale.uiSmall, t.muted, weight: Weight.strong),
     );
-    final glyph = LucideIcon(icon, size: IconSize.xs.px, color: t.faint);
+    final glyph = Icon20(icon, size: IconSize.xs, color: t.faint);
     return LocalActions(
       enabled: enabled,
       child: Pressable(

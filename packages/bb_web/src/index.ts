@@ -25,7 +25,6 @@ export type {
 export * from './behavior/intents.ts';
 export * from './behavior/placement.ts';
 export * from './behavior/shortcuts.ts';
-export { lucideWeight } from './behavior/icons.ts';
 export { ActionsContext, createActionScope } from './internal/scope.ts';
 export type { ControlSizeName, IconSizeName, TypeRole } from './internal/names.ts';
 export type { Ico } from './generated/icons.ts';

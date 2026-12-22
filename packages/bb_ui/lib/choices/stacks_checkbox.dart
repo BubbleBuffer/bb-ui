@@ -58,6 +58,7 @@ class StacksCheckbox extends StatelessWidget {
                       Ico.check,
                       size: IconSize.sm,
                       color: ink ?? c.accentInk,
+                      mono: true,
                     )
                   : null,
             ),

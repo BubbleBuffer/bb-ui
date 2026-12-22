@@ -113,8 +113,7 @@ question (placed by request time), no older-history paging, and no per-model
 usage.
 
 `package:bb_ui/chat_testing.dart` is not in the barrel: it loads the bundled
-fonts (and the Lucide icon fonts, which `flutter test` does not load) for
-tests. The font files live in `apps/agent_gallery/assets/fonts/` with their OFL
+fonts for tests. The font files live in `apps/agent_gallery/assets/fonts/` with their OFL
 licences; the gallery bundles them and the chat tests read them from there.
 Hosts bundle the fonts themselves.
 

@@ -12,12 +12,9 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/kit_tokens.dart';
 
-/// The size the pill glyph's stroke weight is chosen for.
-const _glyphWeightSize = 12.0;
 
 /// The breathing mark's smallest scale, and how much one breath adds.
 const _scaleStart = .8, _scaleRange = .2;
@@ -133,9 +130,7 @@ class StatusMark extends StatelessWidget {
       children: [
         if (_asking)
           _icon(
-            LucideIcons.messageCircleQuestion300,
-            LucideIcons.messageCircleQuestion,
-            LucideIcons.messageCircleQuestion500,
+            Ico.messageCircleQuestion,
             style.ink,
           )
         else
@@ -197,22 +192,16 @@ class StatusMark extends StatelessWidget {
     }
     final icon = _asking
         ? _icon(
-            LucideIcons.messageCircleQuestion300,
-            LucideIcons.messageCircleQuestion,
-            LucideIcons.messageCircleQuestion500,
+            Ico.messageCircleQuestion,
             style.ink,
           )
         : switch (status) {
             ChatStatus.done => _icon(
-              LucideIcons.circleCheck300,
-              LucideIcons.circleCheck,
-              LucideIcons.circleCheck500,
+              Ico.circleCheck,
               style.ink,
             ),
             ChatStatus.failed => _icon(
-              LucideIcons.circleX300,
-              LucideIcons.circleX,
-              LucideIcons.circleX500,
+              Ico.circleX,
               style.ink,
             ),
             _ => Padding(
@@ -230,18 +219,8 @@ class StatusMark extends StatelessWidget {
     );
   }
 
-  static Widget _icon(
-    IconData light,
-    IconData regular,
-    IconData bold,
-    Color c,
-  ) {
-    return LucideIcon(
-      lucideWeight((light, regular, bold), _glyphWeightSize, Stroke.regular),
-      size: IconSize.xs.px,
-      color: c,
-    );
-  }
+  static Widget _icon(Ico icon, Color c) =>
+      Icon20(icon, size: IconSize.xs, color: c);
 }
 
 /// The 8 px mark: a dot, a breathing square or a ring.

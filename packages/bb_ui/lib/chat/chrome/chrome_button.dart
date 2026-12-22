@@ -25,7 +25,7 @@ class ChromeIconButton extends StatelessWidget {
     this.shortcut,
   });
 
-  final LucideGlyph glyph;
+  final Ico glyph;
 
   /// The semantics label and the tooltip.
   final String label;

@@ -1,4 +1,4 @@
-// Small pieces the composer widgets share: Lucide glyphs, the kit's buttons
+// Small pieces the composer widgets share: icons, the kit's buttons
 // (the mockup's .btn, .btn-text and .btn-icon), the key hint, a dashed outline
 // and the "waiting 12m" label.
 //
@@ -22,24 +22,22 @@ export '../shared/kit_icon.dart' show KitIcon;
 
 const _waitRefresh = Duration(seconds: 30);
 
-/// The Lucide glyphs the composer widgets draw (all three stroke weights): bb_ui's
-/// [Ico] glyphs where it has them.
+/// The icons the composer widgets draw.
 abstract final class ComposerGlyphs {
-  static final LucideGlyph square = icoGlyphs[Ico.square]!;
-  static final LucideGlyph arrowUp = icoGlyphs[Ico.arrowUp]!;
-  static final LucideGlyph arrowDown = icoGlyphs[Ico.arrowDown]!;
-  static final LucideGlyph chevronDown = icoGlyphs[Ico.chevronDown]!;
-  static final LucideGlyph clock = icoGlyphs[Ico.clock]!;
-  static final LucideGlyph fileText = icoGlyphs[Ico.page]!;
-  static final LucideGlyph filePen = icoGlyphs[Ico.filePen]!;
-  static final LucideGlyph terminal = icoGlyphs[Ico.terminal]!;
-  static final LucideGlyph globe = icoGlyphs[Ico.globe]!;
-  static final LucideGlyph search = icoGlyphs[Ico.search]!;
-  static final LucideGlyph wrench = icoGlyphs[Ico.wrench]!;
-  static final LucideGlyph check = icoGlyphs[Ico.check]!;
-  static final LucideGlyph messageSquare = icoGlyphs[Ico.comment]!;
-  static final LucideGlyph messageCircleQuestion =
-      icoGlyphs[Ico.messageCircleQuestion]!;
+  static const Ico square = Ico.square;
+  static const Ico arrowUp = Ico.arrowUp;
+  static const Ico arrowDown = Ico.arrowDown;
+  static const Ico chevronDown = Ico.chevronDown;
+  static const Ico clock = Ico.clock;
+  static const Ico fileText = Ico.page;
+  static const Ico filePen = Ico.filePen;
+  static const Ico terminal = Ico.terminal;
+  static const Ico globe = Ico.globe;
+  static const Ico search = Ico.search;
+  static const Ico wrench = Ico.wrench;
+  static const Ico check = Ico.check;
+  static const Ico messageSquare = Ico.comment;
+  static const Ico messageCircleQuestion = Ico.messageCircleQuestion;
 }
 
 /// Whether the user points by touch: touch controls, no key hints.

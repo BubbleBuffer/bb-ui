@@ -136,8 +136,7 @@ One frame per theme, named `start`, then one per step, named `<n>:<step name>`:
   - `text`: one entry per paragraph or field. `rect` bounds the glyph boxes
     (font ascent to descent, not the line box), clipped to what is visible.
     `weight` is the `wght` axis where there is one.
-  - `icon`: `name` (the `Ico`), `rect` (its square), `color`, `stroke` in
-    Lucide's 24-unit grid (1.55, 2 or 2.5).
+  - `icon`: `name` (the `Ico`), `rect` (its square), `color`.
 - Text cursors and selections are not recorded.
 
 ## Recorder notes (Flutter side)

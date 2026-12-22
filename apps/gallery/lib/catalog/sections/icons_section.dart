@@ -79,47 +79,31 @@ final iconsSection = CatalogSection('icons', 'Icons', [
           Icon20(Ico.star, size: size, color: context.colors.textPrimary),
         ),
       Example(
-        'Stroke hair',
-        Icon20(
-          Ico.star,
-          size: IconSize.xxl,
-          stroke: Stroke.hair,
-          color: context.colors.textPrimary,
-        ),
-      ),
-      Example(
-        'Stroke bold',
-        Icon20(
-          Ico.star,
-          size: IconSize.xxl,
-          stroke: Stroke.bold,
-          color: context.colors.textPrimary,
-        ),
-      ),
-    ]),
-    summary: 'A named icon drawn at a chosen size and line weight.',
-  ),
-  CatalogEntry(
-    'LucideIcon',
-    (context, _) => Examples([
-      Example(
-        'Outline',
-        LucideIcon(
-          icoGlyphs[Ico.star]!.$2,
-          size: IconSize.xxl.px,
-          color: context.colors.textPrimary,
-        ),
-      ),
-      Example(
         'Filled',
-        LucideIcon(
-          icoGlyphs[Ico.star]!.$2,
-          size: IconSize.xxl.px,
+        Icon20(
+          Ico.star,
+          size: IconSize.xxl,
           color: context.colors.accent,
-          fill: lucideStarFill,
+          filled: true,
+        ),
+      ),
+      Example(
+        'On an accent and disabled',
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.sm,
+          children: [
+            for (final color in [
+              context.colors.accentText,
+              context.colors.textDisabled,
+            ])
+              Icon20(Ico.lock, size: IconSize.xl, color: color),
+          ],
         ),
       ),
     ]),
-    summary: 'A single Lucide glyph, optionally filled under its outline.',
+    summary:
+        'A named icon at a chosen size, with apricot details in plain ink '
+        'from 20 px up.',
   ),
 ]);

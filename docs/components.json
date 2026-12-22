@@ -1156,7 +1156,7 @@
       "name": "Icon20",
       "group": "icons",
       "groupTitle": "Icons",
-      "summary": "A named icon drawn at a chosen size and line weight.",
+      "summary": "A named icon at a chosen size, with apricot details in plain ink from 20 px up.",
       "also": [],
       "examples": [
         "size xs",
@@ -1165,19 +1165,8 @@
         "size lg",
         "size xl",
         "size xxl",
-        "Stroke hair",
-        "Stroke bold"
-      ]
-    },
-    {
-      "name": "LucideIcon",
-      "group": "icons",
-      "groupTitle": "Icons",
-      "summary": "A single Lucide glyph, optionally filled under its outline.",
-      "also": [],
-      "examples": [
-        "Outline",
-        "Filled"
+        "Filled",
+        "On an accent and disabled"
       ]
     },
     {

@@ -44,7 +44,7 @@ reviews:
         light and dark at a desktop and a phone width. A new golden file
         prefix must also be added to the candidate copy step in ci.yml and to
         docs/verification.md. Font loading must keep failing loudly when a
-        bundled or Lucide font is missing.
+        bundled font is missing.
 
     - path: "{.github/workflows/**,docs/verification.md}"
       instructions: >-

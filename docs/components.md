@@ -2563,7 +2563,7 @@ The set of named icons the app uses for buttons, fields and markers.
 
 ### Icon20
 
-A named icon drawn at a chosen size and line weight.
+A named icon at a chosen size, with apricot details in plain ink from 20 px up.
 
 #### size xs
 
@@ -2607,36 +2607,18 @@ A named icon drawn at a chosen size and line weight.
   <img src="../apps/gallery/test/goldens/components/Icon20/size-xxl_light.png" alt="Icon20, size xxl">
 </picture>
 
-#### Stroke hair
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/stroke-hair_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Icon20/stroke-hair_light.png" alt="Icon20, Stroke hair">
-</picture>
-
-#### Stroke bold
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/stroke-bold_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Icon20/stroke-bold_light.png" alt="Icon20, Stroke bold">
-</picture>
-
-### LucideIcon
-
-A single Lucide glyph, optionally filled under its outline.
-
-#### Outline
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LucideIcon/outline_dark.png">
-  <img src="../apps/gallery/test/goldens/components/LucideIcon/outline_light.png" alt="LucideIcon, Outline">
-</picture>
-
 #### Filled
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LucideIcon/filled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/LucideIcon/filled_light.png" alt="LucideIcon, Filled">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/filled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/filled_light.png" alt="Icon20, Filled">
+</picture>
+
+#### On an accent and disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Icon20/on-an-accent-and-disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Icon20/on-an-accent-and-disabled_light.png" alt="Icon20, On an accent and disabled">
 </picture>
 
 ## Colours

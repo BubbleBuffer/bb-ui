@@ -82,7 +82,7 @@ The other five shots show the same layout at other sizes and states.
 
 ## Theme roles
 
-Surfaces and borders: `surface`, `seam`, `radii.panel`, `colors.seamHover` (shadow of a maximised pane). Text: `muted` (the empty-state line) and `typeScale.ui` for it. Motion: `motion.sheet` (compact slide), `motion.ease` (its curve). Layout: `layout.paneMinWidth`, `layout.paneMinHeight` and `layout.edgeTab` set the minimums and edge tab size (these values come from `bb_ui`'s `KitLayout` and are not defined in this repository). Icons: `WorkspaceIcons` (Lucide globe, terminal, file-code, activity, layers, plus, chevron down and the maximise pair).
+Surfaces and borders: `surface`, `seam`, `radii.panel`, `colors.seamHover` (shadow of a maximised pane). Text: `muted` (the empty-state line) and `typeScale.ui` for it. Motion: `motion.sheet` (compact slide), `motion.ease` (its curve). Layout: `layout.paneMinWidth`, `layout.paneMinHeight` and `layout.edgeTab` set the minimums and edge tab size (these values come from `bb_ui`'s `KitLayout` and are not defined in this repository). Icons: each `WorkspaceKind` names an `Ico`.
 
 ## Size classes
 

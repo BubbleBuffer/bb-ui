@@ -888,7 +888,7 @@ class JumpToLatestButton extends StatelessWidget {
           builder: (context, state) => Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              glyphIcon(glyphArrowDown, size: IconSize.xs.px, color: t.ink),
+              Icon20(glyphArrowDown, size: IconSize.xs, color: t.ink),
               const Gap(Space.xs),
               Text(
                 shown,

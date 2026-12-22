@@ -16,7 +16,6 @@ const option = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const only = option('--only');
-const ignoreStroke = args.includes('--ignore-stroke');
 const referenceDir = path.resolve(option('--reference') ?? path.join(root, '../../parity/reference'));
 const recordingDir = path.resolve(option('--recording') ?? path.join(root, 'build/parity'));
 const toleranceFile = option('--tolerance') ?? path.join(root, '../../parity/tolerance.json');
@@ -123,7 +122,7 @@ function compareFrame(ctx, ref, got, report) {
   // Paint entries are matched by kind and text or icon name, then by the nearest rectangle.
   const used = new Set();
   const centre = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2];
-  // Two Ico names that share one glyph in the Lucide set are the same icon.
+  // Two Ico names that share one drawing are the same icon.
   const iconName = (n) => (n === 'copy' ? 'duplicate' : n);
   for (const r of ref.paint) {
     let best = -1;
@@ -150,7 +149,7 @@ function compareFrame(ctx, ref, got, report) {
       if (r[key] !== undefined || g[key] !== undefined) exact(`${at} ${key}`, r[key], g[key], r[key] ? roleNames(ref.theme, r[key]) : '');
     }
     if (r.kind === 'icon' && iconName(r.name) === iconName(g.name)) g.name = r.name;
-    for (const key of ['text', 'family', 'size', 'weight', 'line', 'name', ...(ignoreStroke ? [] : ['stroke']), 'width']) {
+    for (const key of ['text', 'family', 'size', 'weight', 'line', 'name', 'width']) {
       if (r[key] !== undefined || g[key] !== undefined) exact(`${at} ${key}`, r[key], g[key]);
     }
     if (r.radius || g.radius) {

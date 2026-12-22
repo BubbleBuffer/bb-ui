@@ -81,9 +81,9 @@ class ReturnLine extends StatelessWidget {
           ),
           child: Row(
             children: [
-              glyphIcon(
+              Icon20(
                 glyphEye,
-                size: IconSize.xs.px,
+                size: IconSize.xs,
                 color: t.colors.iconSecondary,
               ),
               const Gap(Space.sm),

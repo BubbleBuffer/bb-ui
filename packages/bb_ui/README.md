@@ -343,11 +343,21 @@ everything else, so the dark theme is the whole of a dark-first product.
   shows live numbers; `DisplayPicker` draws the screens of a machine to scale
   as a map and a list, and the number keys 1 to 9 pick one.
 
-Icons come from `Ico`, which maps to Lucide. This version adds `monitor`,
-`monitorPlay`, `laptop`, `server`, `copy`, `pencil`, `refresh`, `info`,
-`circleCheck`, `circleAlert`, `triangleAlert`, `pointer`, `pointerClick`,
-`activity`, `gauge`, `volume`, `logOut`, `gamepad`, `qrCode`, `globe`,
-`radio`, `arrowRight`, `lock`, `userCheck`, `keyboard` and `chevronUp`.
+### Icons
+
+Icons come from `Ico` alone: BubbleBuffer's own set, finely faceted outlines with toe
+beans and a cat where the shape allows one. `Icon20(Ico.home, color: ...)`
+draws one; most controls take an `Ico` themselves.
+
+- From 20 px on, an icon in plain ink (`textPrimary`, `textSecondary`,
+  `iconPrimary`, `iconSecondary`) has apricot details. Below 20 px and in any
+  other colour it is drawn in one colour.
+- `filled` fills the outline (a filled star). `mono` keeps one colour, for an
+  icon on an accent fill, whose ink can be the text colour.
+- A painter uses `paintIco`, with `bean: beanColor(context.colors, color)`.
+- The drawings come from the design repository through
+  `tool/bubble_icons.py`; never edit `bubble_paths.g.dart`. An app that needs
+  an icon the set lacks asks for a drawing there.
 
 ## Editor controls (0.10.0)
 

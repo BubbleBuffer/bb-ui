@@ -266,7 +266,6 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
             child: Icon20(
               Ico.qrCode,
               size: IconSize.xxl,
-              stroke: Stroke.hair,
               color: QrFrame.ink,
             ),
           ),

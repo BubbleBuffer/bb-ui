@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.28.0
+
+Breaking: the kit draws only BubbleBuffer's own icons. Lucide, its fonts and
+the `lucide_icons_flutter` dependency are gone. `docs/migration-0.28.md` lists
+the removed names and what replaces them.
+
+New `Ico` names: `attach`, `bell`, `bellOff`, `bookmark`, `calendar`, `heart`,
+`help`, `layoutGrid`, `mail`, `mapPin`, `mic`, `paw`, `shield`, `smile`,
+`stop`, `tag`, `unlock`, `user`, `users` and `wifi`. A `switch` over every `Ico` needs them.
+
 ## 0.27.0
 
 New library `package:bb_ui/surface.dart`: `SurfaceView` draws a page from a

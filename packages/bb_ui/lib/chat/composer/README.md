@@ -12,7 +12,7 @@ The bottom of a chat.
 | `QueuedRow` | `queued_row.dart` | A dashed row for one queued message: Send now, Edit (inline field) and ×. |
 | `QuestionPrompt` | `question_prompt.dart` | A request of 1 to 5 questions (pick one, pick any, text only; scene E): vertical option rows with number keys, the Other row, tabs and "N of M" for several, Skip, Back, Next and Answer. Reports `Map<String, QuestionAnswer>`. |
 | `QuestionAnswerLines` | `question_answered.dart` | An answered request, one transcript line per question: the question muted, the answer bold or "Skipped" in italics. The transcript folder has no question row, so it lives here. |
-| `composer_parts.dart` | | Internal: Lucide glyphs, `KitButton`, key hints, the dashed outline, `WaitingLabel`. Only `formatWaiting` and `shortenPath` are public. |
+| `composer_parts.dart` | | Internal: icons, `KitButton`, key hints, the dashed outline, `WaitingLabel`. Only `formatWaiting` and `shortenPath` are public. |
 
 Mockup parts: `.approval`, `.queue`, `.composer`, `.cmp-chip`, `.seg` and the
 `.btn*` primitives in `app.css`; keys from SPEC.md section 10 (10, 7.8, 7.10).

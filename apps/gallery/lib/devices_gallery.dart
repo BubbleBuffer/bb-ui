@@ -421,12 +421,11 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                             size: Specimen.qr,
                             caption: 'Scan with the phone camera',
                             // A stand-in for a real code: the glyph scaled up to
-                            // fill the frame, with its light stroke.
+                            // fill the frame.
                             child: FittedBox(
                               child: Icon20(
                                 Ico.qrCode,
                                 size: IconSize.xxl,
-                                stroke: Stroke.hair,
                                 color: QrFrame.ink,
                               ),
                             ),

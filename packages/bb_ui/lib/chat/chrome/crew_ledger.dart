@@ -150,7 +150,7 @@ class _LedgerRow extends StatelessWidget {
     this.failed = false,
   });
 
-  final LucideGlyph glyph;
+  final Ico glyph;
   final String title;
   final String? detail;
 

@@ -247,7 +247,7 @@ class _ContextChip extends StatelessWidget {
         builder: (context, state) => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            glyphIcon(glyphFileText, size: IconSize.xs.px, color: t.muted),
+            Icon20(glyphFileText, size: IconSize.xs, color: t.muted),
             const Gap(Space.xxs),
             Flexible(
               child: Text(
@@ -344,7 +344,7 @@ class NoticeLineView extends StatelessWidget {
           if (glyph != null)
             Padding(
               padding: const EdgeInsets.only(top: Space.hair, right: Space.xs),
-              child: glyphIcon(glyph, size: IconSize.xs.px, color: ink),
+              child: Icon20(glyph, size: IconSize.xs, color: ink),
             ),
           Expanded(
             child: Text(
