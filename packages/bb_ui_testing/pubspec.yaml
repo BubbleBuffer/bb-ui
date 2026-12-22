@@ -1,6 +1,6 @@
 name: bb_ui_testing
 description: Widget coverage checks, control inventory and step-driven journeys for Flutter tests.
-version: 0.26.2
+version: 0.27.0
 publish_to: none
 resolution: workspace
 

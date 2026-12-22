@@ -377,7 +377,9 @@ class Segmented<T> extends StatelessWidget {
         : valueHandler<T>(context, intent, value ?? options.first.value);
     final enabled = change != null;
     final iconSize = context.touch ? IconSize.md : IconSize.sm;
-    final padY = context.touch ? Space.sm : Space.xs;
+    // On touch every segment is as tall as a full tap target.
+    final padY = context.touch ? 0.0 : Space.xs;
+    final minHeight = context.touch ? context.metrics.target.height : 0.0;
 
     Widget buildOption(SegmentOption<T> option) {
       final selected = option.value == value;
@@ -431,17 +433,20 @@ class Segmented<T> extends StatelessWidget {
             horizontal: option.label == null ? Space.sm : Space.md,
             vertical: padY,
           ),
-          child: Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (option.icon != null)
-                Icon20(option.icon!, size: iconSize, color: fg),
-              if (option.icon != null && textWidget != null)
-                const Gap(Space.xs),
-              if (textWidget != null)
-                expand ? Flexible(child: textWidget) : textWidget,
-            ],
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: minHeight),
+            child: Row(
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (option.icon != null)
+                  Icon20(option.icon!, size: iconSize, color: fg),
+                if (option.icon != null && textWidget != null)
+                  const Gap(Space.xs),
+                if (textWidget != null)
+                  expand ? Flexible(child: textWidget) : textWidget,
+              ],
+            ),
           ),
         ),
       );

@@ -46,19 +46,11 @@ class SurfaceView extends StatelessWidget {
   final Surface surface;
 
   @override
-  Widget build(BuildContext context) {
-    final children = <Widget>[];
-    var first = true;
-    for (final child in surface.children) {
-      children.add(_buildNode(context, child, firstOfSurface: first));
-      first = false;
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: children,
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: _stack(context, surface.children, surface: true),
+  );
 }
 
 // Keeps a control's key off the list it sits in, so a description that uses
@@ -98,6 +90,19 @@ Widget _buildNode(
   return _unknown(context, node);
 }
 
+// Nodes below each other. Rows and sections bring their own space; anything
+// else gets a gap from what is above it.
+List<Widget> _stack(
+  BuildContext context,
+  List<SurfaceNode> nodes, {
+  bool surface = false,
+}) => [
+  for (final (i, node) in nodes.indexed) ...[
+    if (i > 0 && node is! RowNode && node is! SectionNode) const Gap(Space.md),
+    _buildNode(context, node, firstOfSurface: surface && i == 0),
+  ],
+];
+
 Widget _section(BuildContext context, SectionNode node, bool first) {
   final children = <Widget>[
     SettingsHeading(
@@ -105,7 +110,7 @@ Widget _section(BuildContext context, SectionNode node, bool first) {
       top: first ? 0 : Space.xl,
       action: node.action == null ? null : _button(context, node.action!),
     ),
-    for (final child in node.children) _buildNode(context, child),
+    ..._stack(context, node.children),
   ];
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,6 +284,7 @@ Widget _listItemContent(BuildContext context, ListItem item) {
   final hasActions = item.actions.isNotEmpty;
   if (!hasStatus && !hasActions) return main;
   final trailing = Wrap(
+    alignment: WrapAlignment.end,
     crossAxisAlignment: WrapCrossAlignment.center,
     spacing: Space.xxs,
     runSpacing: Space.xxs,

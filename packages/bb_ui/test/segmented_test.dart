@@ -6,11 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'ping_support.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Density density = Density.pointer,
+}) async {
   await tester.pumpWidget(
     AppTheme(
       colors: AppColors.light,
-      density: Density.pointer,
+      density: density,
       child: WidgetsApp(
         color: const Color(0xFFFFFFFF),
         pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
@@ -86,5 +90,30 @@ void main() {
       Tristate.isTrue,
     );
     handle.dispose();
+  });
+
+  testWidgets('by touch every segment is a full tap target', (t) async {
+    await _pump(
+      t,
+      Answer(
+        onPing: (_) {},
+        child: Segmented<String>(
+          value: 'a',
+          options: const [
+            SegmentOption(value: 'a', label: 'A', key: ValueKey('a')),
+            SegmentOption(value: 'b', label: 'B', key: ValueKey('b')),
+          ],
+          intent: Ping.new,
+        ),
+      ),
+      density: Density.touch,
+    );
+    for (final key in ['a', 'b']) {
+      final segment = find.byKey(ValueKey(key));
+      expect(
+        t.getSize(segment).height,
+        greaterThanOrEqualTo(t.element(segment).metrics.target.height),
+      );
+    }
   });
 }

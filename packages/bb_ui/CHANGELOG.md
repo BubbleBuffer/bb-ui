@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.27.0
+
+New library `package:bb_ui/surface.dart`: `SurfaceView` draws a page from a
+plain JSON description (`Surface`), built from the kit's own components, and
+sends every user action back as one `SurfaceIntent`. The format is in
+`docs/surface.md`.
+
+By touch, each option of a `Segmented` is now as tall as a full tap target, so
+the control is taller on phones.
+
 ## 0.26.2
 
 "Jump to latest" counts only rows that arrived below since the view left the

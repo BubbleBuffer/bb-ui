@@ -27,7 +27,7 @@ view models (`Outline`, `OutlineChapter`, `OutlineSection`) and host-supplied
 `OutlineAction`s, needs nothing in `chat_model`, and is exported through
 `lib/chat.dart` (README: `packages/bb_ui/lib/chat/outline/README.md`).
 
-Every package has the same version, `0.26.2`. Members depend on each other
+Every package has the same version, `0.27.0`. Members depend on each other
 by relative `path:`. The pure Dart chat code (`lib/chat_model`, `lib/bubblepaw`
 and their tests and tool) keeps its strict analysis options in scoped
 `analysis_options.yaml` files; the root Flutter lint rules, with the `bb_lints`
@@ -80,7 +80,7 @@ neutral gallery's goldens are under `apps/gallery/test/goldens`.
 ## Releasing
 
 The repository has one version, set in every package's `pubspec.yaml` (the
-current value is `0.26.2`). A release bumps all of them together and tags
+current value is `0.27.0`). A release bumps all of them together and tags
 the green commit on `main`. [Release history, notes and
 consumers](../release.md) describes the tooling.
 

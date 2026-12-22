@@ -68,7 +68,8 @@ tappable row reuses `Pressable`.
 
 `SurfaceView` is a `Column` (`crossAxisAlignment.stretch`,
 `mainAxisSize.min`), does not scroll and does not draw `title`; the page
-around it does that. A control's `id` is the key tests and agents address:
+around it does that. Rows and sections bring their own space; every other node
+gets a `Space.md` gap above it unless it comes first. A control's `id` is the key tests and agents address:
 
 - `ValueKey('<id>')` on a toggle, menu choice, button, field input
   (`fieldKey`) and list item.
