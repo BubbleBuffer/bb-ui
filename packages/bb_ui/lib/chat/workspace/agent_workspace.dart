@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // AgentWorkspace: the tiling pane area beside the chat (mockup scene D).
 //
 // The kit owns the split tree, the dividers, the pane chrome (tabs, maximise,
@@ -133,6 +132,15 @@ const double _edgeZone = 22;
 
 /// Fraction of a pane (from an edge) where a drop docks rather than adds a tab.
 const double _zoneFraction = 0.28;
+
+/// How far a pointer moves before a header press becomes a drag.
+const double _dragSlop = 6;
+
+/// How many parts the outer dock preview splits the workspace into.
+const int _dockParts = 3;
+
+/// How far the centre dock preview is inset from the pane it covers.
+const double _dockPreviewInset = 6;
 
 class AgentWorkspace extends StatefulWidget {
   const AgentWorkspace({
@@ -378,7 +386,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     final p = _pending;
     if (p == null || p.pointer != e.pointer) return;
     if (_drag == null) {
-      if ((e.position - p.start).distance < 6) return;
+      if ((e.position - p.start).distance < _dragSlop) return;
       _focus.requestFocus();
       _drag = _DockDrag(
         tabId: p.tabId,
@@ -1054,16 +1062,21 @@ Rect? dockPreviewRect(DockTarget target, WorkspaceGeometry geo) {
     final w = b.width;
     final h = b.height;
     return switch (target.edge!) {
-      DockSide.left => Rect.fromLTWH(0, 0, w / 3, h),
-      DockSide.right => Rect.fromLTWH(w * 2 / 3, 0, w / 3, h),
-      DockSide.top => Rect.fromLTWH(0, 0, w, h / 3),
-      DockSide.bottom => Rect.fromLTWH(0, h * 2 / 3, w, h / 3),
+      DockSide.left => Rect.fromLTWH(0, 0, w / _dockParts, h),
+      DockSide.right => Rect.fromLTWH(w * 2 / _dockParts, 0, w / _dockParts, h),
+      DockSide.top => Rect.fromLTWH(0, 0, w, h / _dockParts),
+      DockSide.bottom => Rect.fromLTWH(
+        0,
+        h * 2 / _dockParts,
+        w,
+        h / _dockParts,
+      ),
     };
   }
   final r = geo.leaves[target.leafId];
   if (r == null) return null;
   return switch (target.zone!) {
-    DockZone.center => r.deflate(6),
+    DockZone.center => r.deflate(_dockPreviewInset),
     DockZone.left => Rect.fromLTWH(r.left, r.top, r.width / 2, r.height),
     DockZone.right => Rect.fromLTWH(
       r.left + r.width / 2,

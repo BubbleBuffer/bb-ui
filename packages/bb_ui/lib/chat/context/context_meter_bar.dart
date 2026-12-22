@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The Context pane's meter (`.cx-meter` in the mockup): "48.6k of 128k
 // tokens", the percent, a bar stacked from the fixed opening, the compacted
 // memory and the live messages with a tick at the apply cap, and a legend
@@ -10,6 +9,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../shared/format.dart';
 import '../theme/kit_tokens.dart';
 import 'context_support.dart';
 
@@ -52,7 +52,7 @@ class ContextMeterBar extends StatelessWidget {
     final base = window ?? view.applyCap;
     final percent = total == null || window == null || window <= 0
         ? null
-        : (total * 100 / window).round();
+        : percentOf(total, window);
     final cap = view.applyCap;
     final known = segments.fold<int>(0, (a, s) => a + s.tokens);
     final label = StringBuffer();
@@ -193,7 +193,7 @@ class ContextMeterBar extends StatelessWidget {
             final legend = [for (final s in segments) _Legend(s)];
             // Room for it: the cap label sits at the right of the legend;
             // otherwise it wraps in with the legend.
-            if (capLabel == null || box.maxWidth < 440) {
+            if (capLabel == null || box.maxWidth < KitSizes.meterLabels) {
               return Wrap(
                 spacing: Space.lg,
                 runSpacing: Space.hair,

@@ -1,10 +1,11 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // A small usage view: tokens by model, as the browser mock's "By model"
 // card. `chat_model`'s `Usage` is per chat, not per model, so the host
 // passes the per-model figures as [ModelUsage] values.
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
+
+import '../shared/format.dart';
 
 /// Tokens used on one model.
 @immutable
@@ -38,7 +39,7 @@ class UsageByModel extends StatelessWidget {
     final shown = <ModelUsage>[];
     var other = 0;
     for (final m in sorted) {
-      if (total > 0 && m.tokens * 100 < total) {
+      if (total > 0 && m.tokens * percent < total) {
         other += m.tokens;
       } else {
         shown.add(m);
@@ -95,7 +96,7 @@ class UsageByModel extends StatelessWidget {
                     padding: const EdgeInsets.only(top: Space.xs),
                     child: row(
                       m.model,
-                      '${(m.tokens * 100 / total).round()}%',
+                      '${percentOf(m.tokens, total)}%',
                       label,
                       figure,
                     ),

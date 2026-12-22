@@ -1,12 +1,13 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Small text helpers of the chrome: ages, durations, token counts and the
 // default rail grouping and meta text.
 
 import '../../chat_model.dart';
 
+import '../shared/format.dart';
 import 'rail_model.dart';
 
 const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const _singleDigitMinutes = 10;
 const _months = [
   'Jan',
   'Feb',
@@ -29,20 +30,23 @@ String plural(int n, String noun) => '$n ${n == 1 ? noun : '${noun}s'}';
 /// `1h 05m`.
 String formatElapsed(Duration d) {
   final s = d.inSeconds < 0 ? 0 : d.inSeconds;
-  if (s < 60) return '${s}s';
-  final m = s ~/ 60;
-  if (m < 10) return '${m}m ${(s % 60).toString().padLeft(2, '0')}s';
-  if (m < 60) return '${m}m';
-  return '${m ~/ 60}h ${(m % 60).toString().padLeft(2, '0')}m';
+  if (s < secondsPerMinute) return '${s}s';
+  final m = s ~/ secondsPerMinute;
+  if (m < _singleDigitMinutes) {
+    return '${m}m ${twoDigits(s % secondsPerMinute)}s';
+  }
+  if (m < minutesPerHour) return '${m}m';
+  return '${m ~/ minutesPerHour}h ${twoDigits(m % minutesPerHour)}m';
 }
 
 /// A token count: `812`, `48.2k`, `1.24M`.
 String formatTokens(int n) {
-  if (n >= 1000000) {
-    return '${_trim((n / 1000000).toStringAsFixed(2))}M';
+  if (n >= million) {
+    return '${_trim((n / million).toStringAsFixed(2))}M';
   }
-  if (n >= 1000) {
-    return '${_trim((n / 1000).toStringAsFixed(n >= 100000 ? 0 : 1))}k';
+  if (n >= thousand) {
+    final decimals = n >= wholeThousands ? 0 : 1;
+    return '${_trim((n / thousand).toStringAsFixed(decimals))}k';
   }
   return '$n';
 }
@@ -63,7 +67,7 @@ String chatAge(DateTime? at, DateTime now) {
   final days = today.difference(day).inDays;
   if (days <= 0) return '${d.inHours}h';
   if (days == 1) return 'Yesterday';
-  if (days < 7) return _days[at.weekday - 1];
+  if (days < daysPerWeek) return _days[at.weekday - 1];
   return '${_months[at.month - 1]} ${at.day}';
 }
 

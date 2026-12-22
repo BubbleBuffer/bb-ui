@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Tool output (`.out` in the mockup): the command after a `$`, then the last
 // lines of the output (the end of a log is where a failure shows), a footer
 // with the size, the exit status (in danger when it failed), "last N lines",
@@ -11,6 +10,9 @@ import '../../foundation/local_intent.dart';
 import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
+/// The default number of output lines shown before "Show all".
+const _defaultClampLines = 5;
+
 final _badLine = RegExp(r'\bFAILED\b|^error\b|\bpanicked at\b');
 
 class ExecOutput extends StatefulWidget {
@@ -19,7 +21,7 @@ class ExecOutput extends StatefulWidget {
     required this.output,
     this.exitCode,
     this.command,
-    this.clampLines = 5,
+    this.clampLines = _defaultClampLines,
     this.onShowAll,
     this.onOpenFull,
   });

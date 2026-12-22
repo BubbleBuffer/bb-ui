@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // QuestionPrompt: a request from the agent with 1 to 5 questions, one card
 // (mockup scene E, NOTES.md "Questions").
 //
@@ -28,6 +27,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
 import 'composer_parts.dart';
+
+/// How many options get a number key hint (1 to 9).
+const _keyedOptions = 9;
 
 /// A pending [question] request and its answers.
 class QuestionPrompt extends StatefulWidget {
@@ -524,7 +526,7 @@ class _QuestionPromptState extends State<QuestionPrompt> {
 
   Widget _options(BbTheme t, QuestionItem item, _Draft d, bool hideKeys) {
     final one = item.kind == QuestionKind.pickOne;
-    String? keyFor(int i) => hideKeys || i >= 9 ? null : '${i + 1}';
+    String? keyFor(int i) => hideKeys || i >= _keyedOptions ? null : '${i + 1}';
     final rows = <Widget>[
       for (var i = 0; i < item.options.length; i++)
         _OptionRow(

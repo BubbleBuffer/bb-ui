@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The activity group (`.activity` in the mockup): one summary line
 // ("Worked 48s · thought 6s · 7 tool calls") that opens into evidence rows
 // (think, read, grep, exec, spawn), each with a right-aligned meta. One row is
@@ -124,6 +123,9 @@ class ActivityGroupView extends StatefulWidget {
   State<ActivityGroupView> createState() => _ActivityGroupViewState();
 }
 
+/// How far the summary row shifts left to line up with the transcript.
+const _summaryNudge = -6.0;
+
 class _ActivityGroupViewState extends State<ActivityGroupView> {
   /// What the person chose by tapping the summary; null until they do.
   bool? _toggled;
@@ -165,7 +167,7 @@ class _ActivityGroupViewState extends State<ActivityGroupView> {
           Align(
             alignment: Alignment.centerLeft,
             child: Transform.translate(
-              offset: const Offset(-6, 0),
+              offset: const Offset(_summaryNudge, 0),
               child: TouchArea(
                 minHeight: isTouch(context) ? ControlSize.xl.height : 0,
                 child: LocalActions(
@@ -652,8 +654,11 @@ class EvidenceRow extends StatelessWidget {
     return line.trim();
   }
 
+  static const _idMaxLength = 6;
+  static const _idTailLength = 4;
+
   static String _shortId(String id) =>
-      id.length <= 6 ? id : id.substring(id.length - 4);
+      id.length <= _idMaxLength ? id : id.substring(id.length - _idTailLength);
 }
 
 class _RowSpec {
@@ -757,9 +762,12 @@ String _normal(String key) => key.toLowerCase().replaceAll(RegExp(r'[_-]'), '');
 
 String _oneLine(String text) => text.trim().replaceAll(RegExp(r'\s+'), ' ');
 
+const _clipMaxLength = 32;
+
 /// A value of a key and value pair, cut to a few words.
-String _clip(String text) =>
-    text.length <= 32 ? text : '${text.substring(0, 31)}…';
+String _clip(String text) => text.length <= _clipMaxLength
+    ? text
+    : '${text.substring(0, _clipMaxLength - 1)}…';
 
 /// Reads the arguments string of a tool row; null when there are none.
 _ToolArguments? _toolArguments(String? raw) {

@@ -122,6 +122,16 @@ abstract final class KitSizes {
   /// maximum.
   static const userBubble = (max: 560.0, share: .85);
 
+  /// The gap above every transcript row after the first.
+  static const double transcriptRowGap = 14;
+
+  /// Below this width the context meter drops its compaction cap label.
+  static const double meterLabels = 440;
+
+  /// The Context pane's summary detail beside the list: a share of the width
+  /// between a minimum and a maximum.
+  static const contextDetail = (min: 300.0, max: 440.0, share: .46);
+
   /// A markdown list's marker column.
   static const double listMarker = 16;
 
@@ -149,6 +159,18 @@ abstract final class KitTimeline {
   /// The widest the before and after bars run, for an applied compaction and
   /// for the others.
   static const double barsApplied = 420, barsPending = 260;
+}
+
+/// Dash patterns for the kit's dashed strokes.
+abstract final class KitDash {
+  /// The History tab's ready-episode gutter: stroke width, dash and gap.
+  static const double historyWidth = 3, historyDash = 5, historyGap = 3;
+
+  /// The dashed outline and pending row: dash and gap.
+  static const double outlineDash = 4, outlineGap = 3;
+
+  /// The chapter divider's dashed line: dash and step (dash plus gap).
+  static const double chapterDash = 4, chapterStep = 7;
 }
 
 /// Corners of the kit's marks beyond bb-ui's `Radii`.

@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The chat header (`.hdr` in the mockup's app.css): a neutral session tile,
 // the title, the status pill, the branch, the context meter, the workspace
 // layout toggle and the session menu. Narrow widths drop the tile, the branch
@@ -11,6 +10,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../shared/format.dart';
 import '../theme/kit_tokens.dart';
 import 'chrome_button.dart';
 import 'chrome_icons.dart';
@@ -312,7 +312,7 @@ class ContextMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    final percent = (fraction * 100).round();
+    final percent = percentOf(fraction, 1);
     final tip = contextLimit == null
         ? 'Context: $percent%'
         : 'Context: $percent% of ${formatTokens(contextLimit!)}';
@@ -427,7 +427,7 @@ class _NarrowTitle extends StatelessWidget {
         (chat.status == ChatStatus.needsYou
             ? 2 * Space.sm + 2
             : IconSize.xs.px + Space.xxs) +
-        8;
+        Space.sm;
     final title = Text(
       chat.title,
       style: titleStyle,

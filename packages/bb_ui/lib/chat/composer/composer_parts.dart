@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Small pieces the composer widgets share: Lucide glyphs, the kit's buttons
 // (the mockup's .btn, .btn-text and .btn-icon), the key hint, a dashed outline
 // and the "waiting 12m" label.
@@ -14,10 +13,13 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../shared/format.dart';
 import '../shared/kit_icon.dart';
 import '../shared/path_segments.dart';
 
 export '../shared/kit_icon.dart' show KitIcon;
+
+const _waitRefresh = Duration(seconds: 30);
 
 /// The Lucide glyphs the composer widgets draw (all three stroke weights): bb_ui's
 /// [Ico] glyphs where it has them.
@@ -250,12 +252,12 @@ class _DashedPainter extends CustomPainter {
   final Color color;
   final BorderRadius radius;
 
-  static const _dash = 4.0, _gap = 3.0;
+  static const _dash = 4.0, _gap = 3.0, _inset = .5;
 
   @override
   void paint(Canvas canvas, Size size) {
     final path = Path()
-      ..addRRect(radius.toRRect((Offset.zero & size).deflate(.5)));
+      ..addRRect(radius.toRRect((Offset.zero & size).deflate(_inset)));
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
@@ -282,9 +284,9 @@ class _DashedPainter extends CustomPainter {
 String formatWaiting(DateTime requestedAt, DateTime now) {
   final d = now.difference(requestedAt);
   if (d.inMinutes < 1) return 'waiting <1m';
-  if (d.inMinutes < 60) return 'waiting ${d.inMinutes}m';
-  if (d.inHours < 24) {
-    final m = d.inMinutes % 60;
+  if (d.inMinutes < minutesPerHour) return 'waiting ${d.inMinutes}m';
+  if (d.inHours < hoursPerDay) {
+    final m = d.inMinutes % minutesPerHour;
     return m == 0 ? 'waiting ${d.inHours}h' : 'waiting ${d.inHours}h ${m}m';
   }
   return 'waiting ${d.inDays}d';
@@ -330,7 +332,7 @@ class _WaitingLabelState extends State<WaitingLabel> {
 
   void _sync() {
     if (widget.now == null && _timer == null) {
-      _timer = Timer.periodic(const Duration(seconds: 30), (_) {
+      _timer = Timer.periodic(_waitRefresh, (_) {
         if (mounted) setState(() {});
       });
     } else if (widget.now != null) {

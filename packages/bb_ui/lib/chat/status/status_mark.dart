@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // StatusMark: the only widget that draws a status. Every status surface
 // (rail row, header pill, crew strip, ledger, approval bar) puts one next to
 // its text. The look follows NOTES.md's status table:
@@ -15,6 +14,12 @@ import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/kit_tokens.dart';
+
+/// The size the pill glyph's stroke weight is chosen for.
+const _glyphWeightSize = 12.0;
+
+/// The breathing mark's smallest scale, and how much one breath adds.
+const _scaleStart = .8, _scaleRange = .2;
 
 /// The default label of [status].
 String statusLabel(ChatStatus status) => switch (status) {
@@ -231,7 +236,7 @@ class StatusMark extends StatelessWidget {
     Color c,
   ) {
     return LucideIcon(
-      lucideWeight((light, regular, bold), 12, 1.5),
+      lucideWeight((light, regular, bold), _glyphWeightSize, Stroke.regular),
       size: IconSize.xs.px,
       color: c,
     );
@@ -367,7 +372,10 @@ class _BreathingState extends State<_Breathing>
         final v = curve.value;
         return Opacity(
           opacity: Alpha.wash + (1 - Alpha.wash) * v,
-          child: Transform.scale(scale: .8 + .2 * v, child: child),
+          child: Transform.scale(
+            scale: _scaleStart + _scaleRange * v,
+            child: child,
+          ),
         );
       },
     );

@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The transcript list: a lazy, scrolling column of items that
 //
 //  * follows the tail: while the view is at the bottom it stays there as
@@ -17,7 +16,27 @@ import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
+
+/// How near the bottom (px) still counts as following the tail.
+const _followThreshold = 24.0;
+
+/// How far one restore step scrolls, as a share of the viewport.
+const _restoreStepShare = .8;
+
+/// How many restore steps are tried before giving up.
+const _maxRestoreTries = 16;
+
+/// How far the scroll may be off the end before it is corrected.
+const _scrollEpsilon = .5;
+
+/// The jump-to-latest pill's clearance above the bottom edge by touch and
+/// with a pointer.
+const _pillTouchClearance = 38.0, _pillPointerClearance = 30.0;
+
+/// Turn order ranks in the grouped layout.
+const _activityRank = 2, _noticeRank = 3;
 
 /// Where a transcript view was: the first visible item and how many px of it
 /// were scrolled above the top edge.
@@ -116,13 +135,13 @@ class TranscriptList extends StatefulWidget {
     this.inserts = const [],
     this.leading,
     this.trailing,
-    this.contentWidth = 720,
-    this.followThreshold = 24,
+    this.contentWidth = Widths.content,
+    this.followThreshold = _followThreshold,
     this.layout = TurnLayout.chronological,
     this.running = false,
-    this.rowGap = 14,
+    this.rowGap = KitSizes.transcriptRowGap,
     this.gapBefore,
-    this.gutter = 16,
+    this.gutter = Space.lg,
     this.padding,
     this.scroll,
     this.viewportKey,
@@ -293,7 +312,7 @@ class _TranscriptListState extends State<TranscriptList> {
       final p = _scroll.position;
       // The end is an estimate until the last rows are laid out, so the first
       // jump can land past it, on an empty view. Correct both ways.
-      if ((p.pixels - p.maxScrollExtent).abs() > .5) {
+      if ((p.pixels - p.maxScrollExtent).abs() > _scrollEpsilon) {
         _scroll.jumpTo(p.maxScrollExtent);
       }
     });
@@ -419,7 +438,7 @@ class _TranscriptListState extends State<TranscriptList> {
   void _restoreStep() {
     final anchor = _pending;
     if (anchor == null || !mounted) return;
-    if (!_scroll.hasClients || ++_restoreTries > 16) {
+    if (!_scroll.hasClients || ++_restoreTries > _maxRestoreTries) {
       _pending = null;
       return;
     }
@@ -442,7 +461,7 @@ class _TranscriptListState extends State<TranscriptList> {
         _pending = null; // the item is gone
         return;
       }
-      final step = p.viewportDimension * .8;
+      final step = p.viewportDimension * _restoreStepShare;
       final down = index > slots.first.index;
       _scroll.jumpTo(
         (p.pixels + (down ? step : -step)).clamp(
@@ -464,8 +483,8 @@ class _TranscriptListState extends State<TranscriptList> {
     int rank(TranscriptItem i) => switch (i) {
       AssistantMessage() => 0,
       FileEdit() => 1,
-      ActivityGroup() => 2,
-      NoticeLine() => 3,
+      ActivityGroup() => _activityRank,
+      NoticeLine() => _noticeRank,
       _ => -1,
     };
     final out = <TranscriptItem>[];
@@ -633,7 +652,9 @@ class _TranscriptListState extends State<TranscriptList> {
             ),
           ),
         );
-        final pillZone = _pillBottom + (isTouch(context) ? 38.0 : 30.0);
+        final pillZone =
+            _pillBottom +
+            (isTouch(context) ? _pillTouchClearance : _pillPointerClearance);
         final list = NotificationListener<Notification>(
           onNotification: _onNotification,
           child: ListView.builder(

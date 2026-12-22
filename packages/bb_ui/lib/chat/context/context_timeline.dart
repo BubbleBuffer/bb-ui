@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The Compactions tab of the Context pane: events over time, newest first
 // (`.evt` in the mockup). Gathering and applying are separate: "Context
 // compacted" changed the model's view, "Summary written" and "Chapter closed"
@@ -9,6 +8,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../shared/format.dart';
 import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import '../transcript/transcript_support.dart';
@@ -139,8 +139,10 @@ class _EventRow extends StatelessWidget {
         e.inputAfter != null &&
         view.window != null;
     final saved = sized ? before - after : 0;
-    final pct = !sized || before <= 0 ? 0 : (saved * 100 / before).round();
-    final scale = inputKnown ? view.window!.toDouble() : (before ?? 1) * 1.08;
+    final pct = !sized || before <= 0 ? 0 : percentOf(saved, before);
+    final scale = inputKnown
+        ? view.window!.toDouble()
+        : (before ?? 1) * _scaleHeadroom;
     final saveText = applied
         ? 'saved ${ctxTokens(saved)} · −$pct%'
         : 'would save ${ctxTokens(saved)}';
@@ -302,6 +304,19 @@ class _EventRow extends StatelessWidget {
   }
 }
 
+/// Extra width given to the timeline bars when the window is unknown.
+const _scaleHeadroom = 1.08;
+
+/// The smallest share a bar draws, so a non-zero share stays visible.
+const _barFloor = .004;
+
+/// The gap between a timeline dot and its ring.
+const _ringInset = .75;
+
+/// The number of dashes around a dashed timeline dot, and each one's angle
+/// and sweep.
+const _dashCount = 6, _dashAngleStep = 1.0472, _dashSweep = .52;
+
 class _EventBars extends StatelessWidget {
   const _EventBars({required this.a, required this.b, this.cap});
 
@@ -312,7 +327,7 @@ class _EventBars extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     Widget bar(double f, Color c) => ProgressBar(
-      value: f.clamp(0.004, 1.0),
+      value: f.clamp(_barFloor, 1.0),
       color: c,
       trackColor: t.colors.borderSubtle,
       height: KitSizes.shareBar,
@@ -372,18 +387,18 @@ class _DotPainter extends CustomPainter {
       canvas.drawCircle(c, r, Paint()..color = color);
       return;
     }
-    canvas.drawCircle(c, r - .75, Paint()..color = fill);
+    canvas.drawCircle(c, r - _ringInset, Paint()..color = fill);
     final stroke = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = Stroke.regular;
     if (!dashed) {
-      canvas.drawCircle(c, r - .75, stroke);
+      canvas.drawCircle(c, r - _ringInset, stroke);
       return;
     }
-    final oval = Rect.fromCircle(center: c, radius: r - .75);
-    for (var i = 0; i < 6; i++) {
-      canvas.drawArc(oval, i * 1.0472, .52, false, stroke);
+    final oval = Rect.fromCircle(center: c, radius: r - _ringInset);
+    for (var i = 0; i < _dashCount; i++) {
+      canvas.drawArc(oval, i * _dashAngleStep, _dashSweep, false, stroke);
     }
   }
 

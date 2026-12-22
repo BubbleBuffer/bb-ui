@@ -48,7 +48,7 @@ Dart 3.10 or later (bb-ui uses 3.13). Inside bb-ui the plugin is referenced by
 | `no_raw_text_style` | on | `TextStyle` / `StrutStyle` that set size, weight, line height, family or tracking; `FontWeight.*`; `copyWith(fontSize: ...)` and friends. A style that only colours, highlights or italicises a span is fine. |
 | `use_gap` | on | `SizedBox(width: x)` / `SizedBox(height: x)` used as a spacer in a `children:` list. Use `Gap(Space.x)` or the parent's `spacing:`. |
 | `no_material` | on | Importing `material.dart` or `cupertino.dart`. |
-| `no_magic_numbers` | opt-in | Any other number that is not a named constant. `0` and `1` are always allowed, `2` as an operand (`width / 2`). |
+| `no_magic_numbers` | opt-in | Any other number that is not a named constant. `0` and `1` are always allowed, `2` as an operand (`width / 2`), and plain counts: `maxLines`, `minLines`, `flex`, and the arguments of `group`, `padLeft`, `take`, `toStringAsFixed` and the like. |
 | `no_window_size` | opt-in | `MediaQuery.sizeOf` or `MediaQuery.of(...).size` in a component. Lay out by your own constraints: `context.sizeClass`, `AdaptiveLayout`, `LayoutBuilder`. |
 
 What counts as a token: anything declared in `package:bb_tokens`, or in an
