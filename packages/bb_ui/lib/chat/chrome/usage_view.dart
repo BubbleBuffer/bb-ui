@@ -3,6 +3,7 @@
 // passes the per-model figures as [ModelUsage] values.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/format.dart';

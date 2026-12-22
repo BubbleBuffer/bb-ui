@@ -3,6 +3,7 @@
 // (default colour, semantics, hit area); only the drawing is shared.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 /// The visual stroke of the kit's icons, in logical pixels.

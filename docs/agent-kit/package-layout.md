@@ -58,9 +58,8 @@ dependencies:
       path: packages/bb_ui
 ```
 
-The chat widgets (`package:bb_ui/chat.dart`, also exported by
-`package:bb_ui/bb_ui.dart`), the chat model (`package:bb_ui/chat_model.dart`)
-and the BubblePaw adapter (`package:bb_ui/bubblepaw.dart`) all come from that
+The chat widgets (`package:bb_ui/chat.dart`), the chat model
+(`package:bb_ui/chat_model.dart`) and the BubblePaw adapter (`package:bb_ui/bubblepaw.dart`) all come from that
 one package. A host that needs `bb_ui_testing` or `bb_lints` adds them as dev
 dependencies by the same ref. Do not copy `bb_ui` sources into an application.
 

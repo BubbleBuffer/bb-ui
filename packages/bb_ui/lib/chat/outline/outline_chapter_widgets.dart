@@ -4,6 +4,7 @@
 // its own actions do; the kit renders them and never knows what they are.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';

@@ -3,6 +3,7 @@
 // section draws it, with a restart pending and without.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 ProviderSetup _setup({required bool reload}) => ProviderSetup(

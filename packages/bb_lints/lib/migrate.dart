@@ -3,4 +3,5 @@ library;
 
 export 'src/migrate.dart'
     show MigrateOptions, applyEdits, migrate, roleFor, weightFor;
+export 'src/migrate_imports.dart' show migrateImports;
 export 'src/migrate_intents.dart' show collectIntentEdits;

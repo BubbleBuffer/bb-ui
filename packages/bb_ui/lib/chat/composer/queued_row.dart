@@ -6,6 +6,7 @@
 // the row into an inline field: Enter saves, Esc cancels.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 

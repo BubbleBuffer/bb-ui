@@ -7,6 +7,7 @@
 // over it. Ctrl+B (Cmd+B) toggles it whenever focus is inside.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 

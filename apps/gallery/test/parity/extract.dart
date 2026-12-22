@@ -6,7 +6,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui show Tristate;
 
-import 'package:bb_ui/bb_ui.dart' hide Json;
+import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 

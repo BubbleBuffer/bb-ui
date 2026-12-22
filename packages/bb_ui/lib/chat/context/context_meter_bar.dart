@@ -7,6 +7,7 @@
 // segments. A figure the host did not record is left out, never shown as 0.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/format.dart';

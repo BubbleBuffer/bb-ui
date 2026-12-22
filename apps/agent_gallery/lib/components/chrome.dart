@@ -5,6 +5,7 @@
 // demo task ("Quota bar flickers on reconnect") with a fixed clock.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../src/gallery_tokens.dart';

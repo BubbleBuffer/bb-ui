@@ -7,6 +7,7 @@
 // the outline's chapter card.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../context/context_support.dart' show glyphCtxMessage;

@@ -1,10 +1,10 @@
-/// BubbleBuffer UI primitives, without Material.
+/// BubbleBuffer UI primitives, without Material. The agent chat is its own
+/// library, `chat.dart`.
 library;
 
 export 'actions.dart';
 export 'buttons/buttons.dart';
 export 'canvas.dart';
-export 'chat.dart';
 export 'choices/color_swatches.dart';
 export 'choices/stacks_checkbox.dart';
 export 'devices.dart';

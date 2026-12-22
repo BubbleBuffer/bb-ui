@@ -6,6 +6,7 @@
 // would give them (touch sizes, no key hints).
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 /// The specimens, one section per widget.

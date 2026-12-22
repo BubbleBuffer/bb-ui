@@ -20,6 +20,7 @@ import 'dart:math' as math;
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/chat.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
