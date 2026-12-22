@@ -48,7 +48,6 @@ class ContextRow extends StatefulWidget {
 }
 
 class _ContextRowState extends State<ContextRow> {
-  bool _hover = false;
   bool _focused = false;
 
   @override
@@ -61,112 +60,114 @@ class _ContextRowState extends State<ContextRow> {
         : Border.all(
             color: widget.selected ? t.seam : t.surface.withValues(alpha: 0),
           );
-    final body = Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.md,
-        Space.sm,
-        Space.md,
-        Space.sm,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: Space.hair),
-            child: glyphIcon(
-              widget.glyph,
-              size: IconSize.sm.px,
-              color: button ? t.colors.iconPrimary : t.colors.iconSecondary,
+    Widget box(bool hovered) {
+      final body = Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.md,
+          Space.sm,
+          Space.md,
+          Space.sm,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: Space.hair),
+              child: glyphIcon(
+                widget.glyph,
+                size: IconSize.sm.px,
+                color: button ? t.colors.iconPrimary : t.colors.iconSecondary,
+              ),
             ),
-          ),
-          const Gap(Space.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  widget.name,
-                  style: ts(t.typeScale.ui, t.ink, weight: Weight.strong),
-                ),
-                if (widget.sub != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: Space.hair),
-                    child: Text(
-                      widget.sub!,
-                      style: ts(
-                        t.typeScale.uiSmall,
-                        t.muted,
-                        weight: Weight.regular,
+            const Gap(Space.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.name,
+                    style: ts(t.typeScale.ui, t.ink, weight: Weight.strong),
+                  ),
+                  if (widget.sub != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: Space.hair),
+                      child: Text(
+                        widget.sub!,
+                        style: ts(
+                          t.typeScale.uiSmall,
+                          t.muted,
+                          weight: Weight.regular,
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const Gap(Space.md),
-          if (widget.tokens != null)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  widget.tokens!,
-                  style: tabular(
-                    ts(t.typeScale.ui, t.ink, weight: Weight.strong),
-                  ),
-                ),
-                if (widget.from != null)
+            const Gap(Space.md),
+            if (widget.tokens != null)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   Text(
-                    'from ${widget.from}',
-                    style: tabular(ts(t.typeScale.uiSmall, t.faint)),
+                    widget.tokens!,
+                    style: tabular(
+                      ts(t.typeScale.ui, t.ink, weight: Weight.strong),
+                    ),
                   ),
-              ],
-            ),
-          if (button)
-            SizedBox(
-              width: IconSize.md.px,
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Opacity(
-                  opacity: _hover || _focused || widget.selected
-                      ? KitAlpha.opaque
-                      : 0,
-                  child: glyphIcon(
-                    glyphChevronRight,
-                    size: IconSize.xs.px,
-                    color: t.colors.iconTertiary,
+                  if (widget.from != null)
+                    Text(
+                      'from ${widget.from}',
+                      style: tabular(ts(t.typeScale.uiSmall, t.faint)),
+                    ),
+                ],
+              ),
+            if (button)
+              SizedBox(
+                width: IconSize.md.px,
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Opacity(
+                    opacity: hovered || _focused || widget.selected
+                        ? KitAlpha.opaque
+                        : 0,
+                    child: glyphIcon(
+                      glyphChevronRight,
+                      size: IconSize.xs.px,
+                      color: t.colors.iconTertiary,
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
-      ),
-    );
-    final box = CustomPaint(
-      foregroundPainter: widget.dashed
-          ? DashedPainter(color: t.thread, radius: radius)
-          : null,
-      child: body,
-    );
+          ],
+        ),
+      );
+      return CustomPaint(
+        foregroundPainter: widget.dashed
+            ? DashedPainter(color: t.thread, radius: radius)
+            : null,
+        child: body,
+      );
+    }
+
     Widget row = button
-        ? Semantics(
-            button: true,
-            selected: widget.selected,
-            label: [
-              widget.name,
-              if (widget.sub != null) widget.sub!,
-              if (widget.tokens != null) '${widget.tokens} tokens',
-              if (widget.from != null) 'from ${widget.from}',
-            ].join(', '),
-            excludeSemantics: true,
-            onTap: widget.onTap,
+        ? LocalActions(
+            enabled: widget.onTap != null,
             child: Focus(
               canRequestFocus: false,
               skipTraversal: true,
               onFocusChange: (v) => setState(() => _focused = v),
-              child: Hover(
-                onTap: widget.onTap,
+              child: Pressable(
+                intent: LocalIntent(widget.onTap ?? () {}),
+                control: ContextRow,
+                touchTarget: false,
+                semanticLabel: [
+                  widget.name,
+                  if (widget.sub != null) widget.sub!,
+                  if (widget.tokens != null) '${widget.tokens} tokens',
+                  if (widget.from != null) 'from ${widget.from}',
+                ].join(', '),
                 borderRadius: radius,
                 selected: widget.selected,
                 selectedColor: t.colors.bgSelectedBlock,
@@ -174,8 +175,7 @@ class _ContextRowState extends State<ContextRow> {
                 pressedBackground: t.pressed,
                 border: border,
                 lift: 0,
-                onHoverChanged: (v) => setState(() => _hover = v),
-                child: box,
+                builder: (context, state) => box(state.hovered),
               ),
             ),
           )
@@ -187,7 +187,7 @@ class _ContextRowState extends State<ContextRow> {
               if (widget.tokens != null) '${widget.tokens} tokens',
             ].join(', '),
             excludeSemantics: true,
-            child: box,
+            child: box(false),
           );
     row = CxFlash(
       active: widget.flash,
@@ -671,15 +671,15 @@ class _Covered extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final small = ts(t.typeScale.ui, t.muted, weight: Weight.regular);
-    return Semantics(
-      button: true,
-      label:
-          '${episodeTag(episode)} ${episode.title}, messages '
-          '${seqRange(episode.firstSeq, episode.lastSeq)}. Show in history.',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        onTap: onTap,
+    return LocalActions(
+      enabled: true,
+      child: Pressable(
+        intent: LocalIntent(onTap),
+        control: _Covered,
+        touchTarget: false,
+        semanticLabel:
+            '${episodeTag(episode)} ${episode.title}, messages '
+            '${seqRange(episode.firstSeq, episode.lastSeq)}. Show in history.',
         radius: Radii.md,
         hoverBackground: t.hover,
         pressedBackground: t.pressed,
@@ -688,7 +688,7 @@ class _Covered extends StatelessWidget {
           horizontal: Space.sm,
           vertical: Space.xs,
         ),
-        child: Row(
+        builder: (context, state) => Row(
           children: [
             CxTag(episodeTag(episode)),
             const Gap(Space.sm),
@@ -732,18 +732,18 @@ class _BackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return Semantics(
-      button: true,
-      label: 'Back to the list',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        onTap: onTap,
+    return LocalActions(
+      enabled: true,
+      child: Pressable(
+        intent: LocalIntent(onTap),
+        control: _BackButton,
+        touchTarget: false,
+        semanticLabel: 'Back to the list',
         borderRadius: Radii.ctl,
         hoverBackground: t.hover,
         pressedBackground: t.pressed,
         lift: 0,
-        child: SizedBox.square(
+        builder: (context, state) => SizedBox.square(
           dimension: t.metrics.row.height,
           child: Center(
             child: glyphIcon(

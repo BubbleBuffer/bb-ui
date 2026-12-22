@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import 'chrome_button.dart';
 import 'chrome_icons.dart';
@@ -352,26 +353,22 @@ class ContextMeter extends StatelessWidget {
         ),
       );
     }
-    return AppTooltip(
-      label: tip,
-      child: Semantics(
-        button: true,
-        label: '$percent% context used. Open the context view',
-        excludeSemantics: true,
-        onTap: tap,
-        child: Hover(
-          key: const ValueKey('header-context'),
-          onTap: tap,
-          borderRadius: Radii.ctl,
-          hoverBackground: theme.hover,
-          pressedBackground: theme.pressed,
-          lift: 0,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: theme.metrics.control.height,
-            ),
-            child: Center(heightFactor: 1, child: readout),
-          ),
+    return LocalActions(
+      key: const ValueKey('header-context'),
+      enabled: true,
+      child: Pressable(
+        controlKey: const ValueKey('header-context'),
+        intent: LocalIntent(tap),
+        control: ContextMeter,
+        semanticLabel: '$percent% context used. Open the context view',
+        tooltip: tip,
+        borderRadius: Radii.ctl,
+        hoverBackground: theme.hover,
+        pressedBackground: theme.pressed,
+        lift: 0,
+        builder: (context, state) => ConstrainedBox(
+          constraints: BoxConstraints(minHeight: theme.metrics.control.height),
+          child: Center(heightFactor: 1, child: readout),
         ),
       ),
     );

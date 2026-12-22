@@ -52,6 +52,8 @@ class Pressable extends StatefulWidget {
     this.icon,
     this.isValue = false,
     this.selected = false,
+    this.expanded,
+    this.toggled,
     this.busy = false,
     this.touchTarget = true,
     this.enabled = true,
@@ -73,7 +75,8 @@ class Pressable extends StatefulWidget {
     this.onSecondaryTap,
   });
 
-  /// What a tap does. Null is read-only and never enabled.
+  /// What a tap does. Null is read-only: never enabled, and plain content to
+  /// a screen reader.
   final Intent? intent;
 
   /// The public widget drawing this control, for [ControlMark].
@@ -108,6 +111,14 @@ class Pressable extends StatefulWidget {
 
   /// Whether the control is selected.
   final bool selected;
+
+  /// For a control that opens and closes something: whether it is open now,
+  /// for semantics.
+  final bool? expanded;
+
+  /// For a control that switches something on and off: whether it is on now,
+  /// for semantics.
+  final bool? toggled;
 
   /// Whether the control is busy; a busy control is disabled.
   final bool busy;
@@ -166,9 +177,12 @@ class _PressableState extends State<Pressable> {
         widget.intent != null || widget.controlKey is ValueKey<String>;
     final surface = Semantics(
       container: !marked,
-      button: true,
-      enabled: enabled,
+      // Read-only content is not a disabled button.
+      button: widget.intent != null,
+      enabled: widget.intent != null ? enabled : null,
       selected: widget.selected ? true : null,
+      expanded: widget.expanded,
+      toggled: widget.toggled,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
       // Hover already supplies the tap action when child semantics are kept;

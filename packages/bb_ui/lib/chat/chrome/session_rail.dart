@@ -6,6 +6,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import 'chrome_button.dart';
 import 'chrome_icons.dart';
@@ -269,15 +270,16 @@ class SessionRow extends StatelessWidget {
       ),
       weight: selected ? Weight.strong : Weight.strong,
     );
-    return Semantics(
-      selected: selected,
-      child: Stack(
-        fit: StackFit.passthrough,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-            child: Hover(
-              onTap: onTap,
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+          child: LocalActions(
+            enabled: onTap != null,
+            child: Pressable(
+              intent: LocalIntent(onTap ?? () {}),
+              control: SessionRow,
               borderRadius: Radii.ctl,
               selected: selected,
               selectedColor: theme.railSelected,
@@ -290,7 +292,7 @@ class SessionRow extends StatelessWidget {
                 Space.sm,
                 Space.xs,
               ),
-              child: Column(
+              builder: (context, state) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -306,23 +308,23 @@ class SessionRow extends StatelessWidget {
               ),
             ),
           ),
-          if (selected)
-            Positioned(
-              left: 0,
-              top: 0,
-              bottom: 0,
-              width: Stroke.seam,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: theme.railInk,
-                  borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(Radii.sm),
-                  ),
+        ),
+        if (selected)
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: Stroke.seam,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: theme.railInk,
+                borderRadius: const BorderRadius.horizontal(
+                  right: Radius.circular(Radii.sm),
                 ),
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -350,23 +352,22 @@ class _LoadMoreRow extends StatelessWidget {
         ? 'Could not load older sessions. Try again'
         : 'Show older sessions';
     final enabled = !loading && onTap != null;
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      label: label,
-      excludeSemantics: true,
-      onTap: enabled ? onTap : null,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.sm, Space.xxs, Space.sm, 0),
-        child: Hover(
-          key: const ValueKey('rail-load-more'),
-          onTap: enabled ? onTap : null,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.sm, Space.xxs, Space.sm, 0),
+      child: LocalActions(
+        key: const ValueKey('rail-load-more'),
+        enabled: enabled,
+        child: Pressable(
+          controlKey: const ValueKey('rail-load-more'),
+          intent: LocalIntent(onTap ?? () {}),
+          control: _LoadMoreRow,
+          semanticLabel: label,
           borderRadius: Radii.ctl,
           hoverBackground: theme.railHover,
           pressedBackground: theme.railSelected,
           lift: 0,
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          child: ConstrainedBox(
+          builder: (context, state) => ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: theme.metrics.control.height,
             ),
@@ -431,20 +432,20 @@ class _WorkspaceButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    return Semantics(
-      button: true,
-      label: 'Switch project, $name',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        key: const ValueKey('rail-workspace'),
-        onTap: onTap,
+    return LocalActions(
+      key: const ValueKey('rail-workspace'),
+      enabled: onTap != null,
+      child: Pressable(
+        controlKey: const ValueKey('rail-workspace'),
+        intent: LocalIntent(onTap ?? () {}),
+        control: _WorkspaceButton,
+        semanticLabel: 'Switch project, $name',
         borderRadius: Radii.ctl,
         hoverBackground: theme.railHover,
         pressedBackground: theme.railSelected,
         lift: 0,
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: theme.metrics.control.height),
           child: Row(
             children: [
@@ -485,20 +486,20 @@ class _SearchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.bb;
     final showKey = !theme.touch;
-    return Semantics(
-      button: true,
-      label: 'Search',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        key: const ValueKey('rail-search'),
-        onTap: onTap,
+    return LocalActions(
+      key: const ValueKey('rail-search'),
+      enabled: onTap != null,
+      child: Pressable(
+        controlKey: const ValueKey('rail-search'),
+        intent: LocalIntent(onTap ?? () {}),
+        control: _SearchRow,
+        semanticLabel: 'Search',
         borderRadius: Radii.ctl,
         hoverBackground: theme.railHover,
         pressedBackground: theme.railSelected,
         lift: 0,
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: theme.metrics.row.height),
           child: Row(
             children: [
@@ -540,20 +541,20 @@ class _SettingsLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    return Semantics(
-      button: true,
-      label: 'Settings',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        key: const ValueKey('rail-settings'),
-        onTap: onTap,
+    return LocalActions(
+      key: const ValueKey('rail-settings'),
+      enabled: onTap != null,
+      child: Pressable(
+        controlKey: const ValueKey('rail-settings'),
+        intent: LocalIntent(onTap ?? () {}),
+        control: _SettingsLink,
+        semanticLabel: 'Settings',
         borderRadius: Radii.ctl,
         hoverBackground: theme.railHover,
         pressedBackground: theme.railSelected,
         lift: 0,
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: theme.metrics.row.height),
           child: Row(
             children: [

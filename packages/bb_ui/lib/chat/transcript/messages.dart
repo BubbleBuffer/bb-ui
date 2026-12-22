@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
 
@@ -43,37 +44,38 @@ class _UserBubbleState extends State<UserBubble> {
   bool _expanded = false;
 
   Widget _rewind(BbTheme t, {required bool visible}) {
-    final button = Hover(
-      onTap: widget.onRewind,
-      lift: 0,
-      borderRadius: BorderRadius.circular(Radii.lg),
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.xs,
-        vertical: Space.hair,
-      ),
-      child: Text(
-        'Rewind from here',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: ts(t.typeScale.uiSmall, t.muted),
+    final button = LocalActions(
+      enabled: widget.onRewind != null,
+      child: Pressable(
+        intent: LocalIntent(widget.onRewind ?? () {}),
+        control: UserBubble,
+        touchTarget: false,
+        lift: 0,
+        borderRadius: BorderRadius.circular(Radii.lg),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.xs,
+          vertical: Space.hair,
+        ),
+        semanticLabel: 'Rewind from here',
+        builder: (context, state) => Text(
+          'Rewind from here',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: ts(t.typeScale.uiSmall, t.muted),
+        ),
       ),
     );
     return Opacity(
       opacity: visible ? KitAlpha.opaque : 0,
-      child: Semantics(
-        button: true,
-        label: 'Rewind from here',
-        excludeSemantics: true,
-        child: Focus(
-          onFocusChange: (focused) => setState(() => _focused = focused),
-          child: t.touch
-              ? TouchArea(
-                  minWidth: ControlSize.xl.height,
-                  minHeight: ControlSize.xl.height,
-                  child: button,
-                )
-              : button,
-        ),
+      child: Focus(
+        onFocusChange: (focused) => setState(() => _focused = focused),
+        child: t.touch
+            ? TouchArea(
+                minWidth: ControlSize.xl.height,
+                minHeight: ControlSize.xl.height,
+                child: button,
+              )
+            : button,
       ),
     );
   }
@@ -101,18 +103,19 @@ class _UserBubbleState extends State<UserBubble> {
           overflow: TextOverflow.ellipsis,
           style: style,
         ),
-        Semantics(
-          button: true,
-          label: _expanded ? 'Show less' : 'Show more',
-          excludeSemantics: true,
-          child: TouchArea(
-            minHeight: t.touch ? ControlSize.xl.height : 0,
-            child: Hover(
-              onTap: () => setState(() => _expanded = !_expanded),
+        TouchArea(
+          minHeight: t.touch ? ControlSize.xl.height : 0,
+          child: LocalActions(
+            enabled: true,
+            child: Pressable(
+              intent: LocalIntent(() => setState(() => _expanded = !_expanded)),
+              control: UserBubble,
+              touchTarget: false,
               lift: 0,
               borderRadius: BorderRadius.circular(Radii.sm),
               padding: const EdgeInsets.symmetric(vertical: Space.xxs),
-              child: Text(
+              semanticLabel: _expanded ? 'Show less' : 'Show more',
+              builder: (context, state) => Text(
                 _expanded ? 'Show less' : 'Show more',
                 style: ts(t.typeScale.uiSmall, t.muted, weight: Weight.strong),
               ),
@@ -224,43 +227,44 @@ class _ContextChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final tap = onTap;
-    final chip = Hover(
-      onTap: tap == null ? null : () => tap(ref),
-      lift: 0,
-      borderRadius: Radii.pill,
-      border: Border.all(color: t.colors.borderSubtle),
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.sm,
-        vertical: Space.xxs,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          glyphIcon(glyphFileText, size: IconSize.xs.px, color: t.muted),
-          const Gap(Space.xxs),
-          Flexible(
-            child: Text(
-              ref.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: ts(t.typeScale.uiSmall, t.muted),
+    final chip = LocalActions(
+      enabled: tap != null,
+      child: Pressable(
+        intent: tap == null ? null : LocalIntent(() => tap(ref)),
+        control: _ContextChip,
+        touchTarget: false,
+        lift: 0,
+        borderRadius: Radii.pill,
+        border: Border.all(color: t.colors.borderSubtle),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.sm,
+          vertical: Space.xxs,
+        ),
+        semanticLabel: ref.label,
+        builder: (context, state) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            glyphIcon(glyphFileText, size: IconSize.xs.px, color: t.muted),
+            const Gap(Space.xxs),
+            Flexible(
+              child: Text(
+                ref.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ts(t.typeScale.uiSmall, t.muted),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
-    return Semantics(
-      button: tap != null,
-      label: ref.label,
-      excludeSemantics: true,
-      child: t.touch && tap != null
-          ? TouchArea(
-              minWidth: ControlSize.xl.height,
-              minHeight: ControlSize.xl.height,
-              child: chip,
-            )
-          : chip,
-    );
+    return t.touch && tap != null
+        ? TouchArea(
+            minWidth: ControlSize.xl.height,
+            minHeight: ControlSize.xl.height,
+            child: chip,
+          )
+        : chip;
   }
 }
 

@@ -8,6 +8,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
 import '../theme/kit_tokens.dart';
 import 'chrome_format.dart';
@@ -178,63 +179,67 @@ class _LedgerRow extends StatelessWidget {
         : ts(theme.typeScale.ui, theme.ink, weight: Weight.strong);
     return Stack(
       children: [
-        Hover(
-          onTap: onTap,
-          borderRadius: Radii.field,
-          hoverBackground: theme.hover,
-          pressedBackground: theme.pressed,
-          lift: 0,
-          padding: const EdgeInsets.fromLTRB(
-            Space.sm,
-            Space.sm,
-            Space.sm,
-            Space.sm,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: KitSizes.leadSlot,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: Space.hair),
-                  child: ChromeIcon(glyph, color: theme.colors.iconSecondary),
+        LocalActions(
+          enabled: onTap != null,
+          child: Pressable(
+            intent: LocalIntent(onTap ?? () {}),
+            control: _LedgerRow,
+            borderRadius: Radii.field,
+            hoverBackground: theme.hover,
+            pressedBackground: theme.pressed,
+            lift: 0,
+            padding: const EdgeInsets.fromLTRB(
+              Space.sm,
+              Space.sm,
+              Space.sm,
+              Space.sm,
+            ),
+            builder: (context, state) => Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: KitSizes.leadSlot,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Space.hair),
+                    child: ChromeIcon(glyph, color: theme.colors.iconSecondary),
+                  ),
                 ),
-              ),
-              const Gap(Space.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      style: titleStyle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (detail != null) ...[
-                      const Gap(Space.hair),
-                      detailTip == null
-                          ? _detailText(theme)
-                          : AppTooltip(
-                              label: detailTip!,
-                              child: _detailText(theme),
-                            ),
-                    ],
-                    const Gap(Space.hair),
-                    if (action == null)
-                      status
-                    else
-                      Wrap(
-                        spacing: Space.sm,
-                        runSpacing: Space.hair,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [status, action!],
+                const Gap(Space.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        style: titleStyle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                  ],
+                      if (detail != null) ...[
+                        const Gap(Space.hair),
+                        detailTip == null
+                            ? _detailText(theme)
+                            : AppTooltip(
+                                label: detailTip!,
+                                child: _detailText(theme),
+                              ),
+                      ],
+                      const Gap(Space.hair),
+                      if (action == null)
+                        status
+                      else
+                        Wrap(
+                          spacing: Space.sm,
+                          runSpacing: Space.hair,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [status, action!],
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         if (failed)

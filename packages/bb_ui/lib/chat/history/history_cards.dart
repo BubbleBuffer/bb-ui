@@ -514,51 +514,57 @@ class HistoryEpisodeCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Hover(
+                  LocalActions(
                     key: ValueKey('history-episode-$id-header'),
-                    onTap: toggle,
-                    lift: 0,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: t.metrics.listRow.height,
-                      ),
-                      child: Row(
-                        children: [
-                          DisclosureChevron(open: open, size: IconSize.xs),
-                          const Gap(Space.xs),
-                          Expanded(
-                            child: Text.rich(
-                              TextSpan(
-                                style: monoStyle(ty.uiSmall, t.muted),
-                                children: [
-                                  TextSpan(
-                                    text: 'Episode',
-                                    style: monoStyle(ty.uiSmall, t.ink),
-                                  ),
-                                  if (clock.isNotEmpty) ...[
-                                    sep,
-                                    TextSpan(text: clock),
-                                  ],
-                                  sep,
-                                  TextSpan(
-                                    text: _plural(
-                                      episode.messageCount,
-                                      'message',
+                    enabled: true,
+                    child: Pressable(
+                      controlKey: ValueKey('history-episode-$id-header'),
+                      intent: LocalIntent(toggle),
+                      control: HistoryEpisodeCard,
+                      touchTarget: false,
+                      lift: 0,
+                      builder: (context, state) => ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: t.metrics.listRow.height,
+                        ),
+                        child: Row(
+                          children: [
+                            DisclosureChevron(open: open, size: IconSize.xs),
+                            const Gap(Space.xs),
+                            Expanded(
+                              child: Text.rich(
+                                TextSpan(
+                                  style: monoStyle(ty.uiSmall, t.muted),
+                                  children: [
+                                    TextSpan(
+                                      text: 'Episode',
+                                      style: monoStyle(ty.uiSmall, t.ink),
                                     ),
-                                  ),
-                                ],
+                                    if (clock.isNotEmpty) ...[
+                                      sep,
+                                      TextSpan(text: clock),
+                                    ],
+                                    sep,
+                                    TextSpan(
+                                      text: _plural(
+                                        episode.messageCount,
+                                        'message',
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          if (hasActions && !compact) ...[
-                            const Gap(Space.sm),
-                            Text(
-                              counts,
-                              maxLines: 1,
-                              style: monoStyle(ty.uiSmall, t.faint),
-                            ),
+                            if (hasActions && !compact) ...[
+                              const Gap(Space.sm),
+                              Text(
+                                counts,
+                                maxLines: 1,
+                                style: monoStyle(ty.uiSmall, t.faint),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ),
                   ),

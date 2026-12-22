@@ -7,6 +7,7 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import 'decision_line.dart';
 
 /// An action a host adds to the outline: a row in a chapter or section menu,
@@ -242,12 +243,18 @@ class OutlineChapterHeading extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (closed)
-                Hover(
+                LocalActions(
                   key: ValueKey('outline-chapter-fold-${chapter.id}'),
-                  onTap: onFold,
-                  child: Text(
-                    'Chapter closed · Fold',
-                    style: ts(t.typeScale.uiSmall, c.textTertiary),
+                  enabled: onFold != null,
+                  child: Pressable(
+                    controlKey: ValueKey('outline-chapter-fold-${chapter.id}'),
+                    intent: LocalIntent(onFold ?? () {}),
+                    control: OutlineChapterHeading,
+                    touchTarget: false,
+                    builder: (context, state) => Text(
+                      'Chapter closed · Fold',
+                      style: ts(t.typeScale.uiSmall, c.textTertiary),
+                    ),
                   ),
                 )
               else

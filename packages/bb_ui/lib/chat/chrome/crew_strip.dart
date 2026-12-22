@@ -7,6 +7,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import 'chrome_icons.dart';
 import 'crew_text.dart';
@@ -114,45 +115,52 @@ class _CrewChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    final chip = Hover(
-      onTap: onTap,
-      borderRadius: Radii.pill,
-      hoverBackground: theme.hover,
-      pressedBackground: theme.pressed,
-      lift: 0,
-      border: Border.all(color: theme.seam),
-      padding: const EdgeInsets.symmetric(horizontal: Space.md),
-      // Inside the hairline border; grows with the text size.
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: height.height - 2 * Stroke.hair),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ChromeIcon(
-              glyph,
-              size: IconSize.xs,
-              color: theme.colors.iconSecondary,
-            ),
-            const Gap(Space.xs),
-            ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: KitSizes.crewChipTitle,
+    final chip = LocalActions(
+      enabled: onTap != null,
+      child: Pressable(
+        intent: LocalIntent(onTap ?? () {}),
+        control: _CrewChip,
+        touchTarget: false,
+        borderRadius: Radii.pill,
+        hoverBackground: theme.hover,
+        pressedBackground: theme.pressed,
+        lift: 0,
+        border: Border.all(color: theme.seam),
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        // Inside the hairline border; grows with the text size.
+        builder: (context, state) => ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: height.height - 2 * Stroke.hair,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ChromeIcon(
+                glyph,
+                size: IconSize.xs,
+                color: theme.colors.iconSecondary,
               ),
-              child: Text(
-                title,
-                style: ts(theme.typeScale.uiSmall, theme.ink),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              const Gap(Space.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KitSizes.crewChipTitle,
+                ),
+                child: Text(
+                  title,
+                  style: ts(theme.typeScale.uiSmall, theme.ink),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-            ),
-            const Gap(Space.xs),
-            ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: KitSizes.crewChipMark,
+              const Gap(Space.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KitSizes.crewChipMark,
+                ),
+                child: mark,
               ),
-              child: mark,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

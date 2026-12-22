@@ -6,6 +6,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+
 /// Where the reader is: the chapter and section at the top of the transcript.
 /// Tapping it opens the contents.
 class OutlineWhereStrip extends StatelessWidget {
@@ -34,50 +36,56 @@ class OutlineWhereStrip extends StatelessWidget {
           color: c.bgSecondary,
           border: Border(bottom: BorderSide(color: c.border)),
         ),
-        child: Hover(
+        child: LocalActions(
           key: const ValueKey('outline-where'),
-          onTap: onTap,
-          radius: 0,
-          padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: ControlSize.xl.height),
-            child: Row(
-              children: [
-                Container(
-                  width: Sizes.dot,
-                  height: Sizes.dot,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: colors[w.chapterId] ?? c.accent,
-                  ),
-                ),
-                const Gap(Space.sm),
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: w.chapter ?? 'Chat',
-                          style: ts(
-                            t.typeScale.ui,
-                            c.textPrimary,
-                            weight: Weight.strong,
-                          ),
-                        ),
-                        if (w.section != null)
-                          TextSpan(
-                            text: '  ›  ${w.section}',
-                            style: ts(t.typeScale.ui, c.textTertiary),
-                          ),
-                      ],
+          enabled: true,
+          child: Pressable(
+            controlKey: const ValueKey('outline-where'),
+            intent: LocalIntent(onTap),
+            control: OutlineWhereStrip,
+            touchTarget: false,
+            radius: 0,
+            padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
+            builder: (context, state) => ConstrainedBox(
+              constraints: BoxConstraints(minHeight: ControlSize.xl.height),
+              child: Row(
+                children: [
+                  Container(
+                    width: Sizes.dot,
+                    height: Sizes.dot,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors[w.chapterId] ?? c.accent,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                const Gap(Space.md),
-                Text('Contents ▾', style: ts(t.typeScale.ui, c.textTertiary)),
-              ],
+                  const Gap(Space.sm),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: w.chapter ?? 'Chat',
+                            style: ts(
+                              t.typeScale.ui,
+                              c.textPrimary,
+                              weight: Weight.strong,
+                            ),
+                          ),
+                          if (w.section != null)
+                            TextSpan(
+                              text: '  ›  ${w.section}',
+                              style: ts(t.typeScale.ui, c.textTertiary),
+                            ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const Gap(Space.md),
+                  Text('Contents ▾', style: ts(t.typeScale.ui, c.textTertiary)),
+                ],
+              ),
             ),
           ),
         ),

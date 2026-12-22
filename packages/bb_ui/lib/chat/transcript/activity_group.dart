@@ -12,6 +12,7 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
 
@@ -165,21 +166,24 @@ class _ActivityGroupViewState extends State<ActivityGroupView> {
             alignment: Alignment.centerLeft,
             child: Transform.translate(
               offset: const Offset(-6, 0),
-              child: Semantics(
-                button: true,
-                expanded: _open,
-                label: summary,
-                excludeSemantics: true,
-                child: TouchArea(
-                  minHeight: isTouch(context) ? ControlSize.xl.height : 0,
-                  child: Hover(
-                    onTap: () => setState(() => _toggled = !_open),
+              child: TouchArea(
+                minHeight: isTouch(context) ? ControlSize.xl.height : 0,
+                child: LocalActions(
+                  enabled: true,
+                  child: Pressable(
+                    intent: LocalIntent(
+                      () => setState(() => _toggled = !_open),
+                    ),
+                    control: ActivityGroupView,
+                    touchTarget: false,
                     lift: 0,
                     padding: EdgeInsets.symmetric(
                       horizontal: Space.xs,
                       vertical: isTouch(context) ? Space.sm : Space.xs,
                     ),
-                    child: Row(
+                    semanticLabel: summary,
+                    expanded: _open,
+                    builder: (context, state) => Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         DisclosureChevron(open: _open),
@@ -293,22 +297,28 @@ class ThoughtLine extends StatelessWidget {
       children: [
         Align(
           alignment: Alignment.centerLeft,
-          child: Semantics(
-            button: canOpen,
-            expanded: canOpen ? open : null,
-            label: label,
-            excludeSemantics: true,
-            child: canOpen
-                ? Hover(
-                    onTap: onToggle,
+          child: canOpen
+              ? LocalActions(
+                  enabled: true,
+                  child: Pressable(
+                    intent: LocalIntent(onToggle),
+                    control: ThoughtLine,
+                    touchTarget: false,
                     lift: 0,
                     padding: EdgeInsets.symmetric(
                       vertical: isTouch(context) ? Space.sm : Space.xxs,
                     ),
-                    child: line,
-                  )
-                : line,
-          ),
+                    semanticLabel: label,
+                    expanded: open,
+                    builder: (context, state) => line,
+                  ),
+                )
+              : Semantics(
+                  button: false,
+                  label: label,
+                  excludeSemantics: true,
+                  child: line,
+                ),
         ),
         if (open && canOpen)
           Padding(
@@ -389,19 +399,20 @@ class EvidenceRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(
-          button: tap != null,
-          expanded: expandable ? open : null,
-          label: '${spec.verb} ${spec.target}',
-          excludeSemantics: true,
-          child: Hover(
-            onTap: tap,
+        LocalActions(
+          enabled: tap != null,
+          child: Pressable(
+            intent: tap == null ? null : LocalIntent(tap),
+            control: EvidenceRow,
+            touchTarget: false,
             lift: 0,
             padding: const EdgeInsets.symmetric(
               horizontal: Space.xs,
               vertical: Space.xxs,
             ),
-            child: Padding(
+            semanticLabel: '${spec.verb} ${spec.target}',
+            expanded: expandable ? open : null,
+            builder: (context, state) => Padding(
               // Centres a one-line row in its minimum height.
               padding: EdgeInsets.symmetric(
                 vertical: (rowHeight - lineHeight) / 2,
