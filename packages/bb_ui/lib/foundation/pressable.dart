@@ -52,6 +52,8 @@ class Pressable extends StatefulWidget {
     this.icon,
     this.isValue = false,
     this.selected = false,
+    this.expanded,
+    this.toggled,
     this.busy = false,
     this.touchTarget = true,
     this.enabled = true,
@@ -108,6 +110,14 @@ class Pressable extends StatefulWidget {
 
   /// Whether the control is selected.
   final bool selected;
+
+  /// For a control that opens and closes something: whether it is open now,
+  /// for semantics.
+  final bool? expanded;
+
+  /// For a control that switches something on and off: whether it is on now,
+  /// for semantics.
+  final bool? toggled;
 
   /// Whether the control is busy; a busy control is disabled.
   final bool busy;
@@ -169,6 +179,8 @@ class _PressableState extends State<Pressable> {
       button: true,
       enabled: enabled,
       selected: widget.selected ? true : null,
+      expanded: widget.expanded,
+      toggled: widget.toggled,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
       // Hover already supplies the tap action when child semantics are kept;
