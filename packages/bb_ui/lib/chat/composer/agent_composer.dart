@@ -23,7 +23,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
 
 // The composer's own commands. Each control below sends one of these and the

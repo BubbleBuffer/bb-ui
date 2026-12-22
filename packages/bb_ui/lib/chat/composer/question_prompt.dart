@@ -27,7 +27,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import 'composer_parts.dart';
 
 /// A pending [question] request and its answers.

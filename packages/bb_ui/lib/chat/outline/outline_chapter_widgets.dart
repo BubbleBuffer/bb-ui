@@ -8,7 +8,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import 'decision_line.dart';
 
 /// An action a host adds to the outline: a row in a chapter or section menu,

@@ -5,7 +5,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import 'chrome_icons.dart';
 
 /// A [size] square button with a [glyph]; hover tints it with [hoverColor]

@@ -8,7 +8,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
 import 'chrome_icons.dart';
 import 'crew_text.dart';

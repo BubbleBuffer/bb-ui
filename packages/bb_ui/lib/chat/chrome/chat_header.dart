@@ -11,7 +11,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
 import 'chrome_button.dart';
 import 'chrome_icons.dart';
