@@ -607,6 +607,20 @@
       ]
     },
     {
+      "name": "SurfaceView",
+      "group": "surface",
+      "groupTitle": "Surface",
+      "summary": "Draws a page from a plain JSON description with the kit's components and sends each action as a SurfaceIntent.",
+      "also": [],
+      "examples": [
+        "Settings",
+        "List with actions",
+        "Empty",
+        "Facts and progress",
+        "Unknown part"
+      ]
+    },
+    {
       "name": "NoticeBanner",
       "group": "status",
       "groupTitle": "Status and feedback",

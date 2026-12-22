@@ -1546,6 +1546,47 @@ A card that folds open to reveal its body and footer, optionally stacked.
   <img src="../apps/gallery/test/goldens/components/FoldableStackCard/with-footer_light.png" alt="FoldableStackCard, With footer">
 </picture>
 
+## Surface
+
+### SurfaceView
+
+Draws a page from a plain JSON description with the kit's components and sends each action as a SurfaceIntent.
+
+#### Settings
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/settings_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/settings_light.png" alt="SurfaceView, Settings">
+</picture>
+
+#### List with actions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/list-with-actions_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/list-with-actions_light.png" alt="SurfaceView, List with actions">
+</picture>
+
+#### Empty
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/empty_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/empty_light.png" alt="SurfaceView, Empty">
+</picture>
+
+#### Facts and progress
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/facts-and-progress_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/facts-and-progress_light.png" alt="SurfaceView, Facts and progress">
+</picture>
+
+#### Unknown part
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/unknown-part_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/unknown-part_light.png" alt="SurfaceView, Unknown part">
+</picture>
+
 ## Status and feedback
 
 ### NoticeBanner
