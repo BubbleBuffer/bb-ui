@@ -1,14 +1,14 @@
 // Shared fixtures of the workspace tests: the default tree of the mockup
 // (browser on the left; terminal over the file preview on the right).
 
+import 'package:bb_ui/bb_ui.dart' show Ico;
 import 'package:bb_ui/chat.dart';
-import 'package:flutter/widgets.dart';
 
 const kinds = [
-  WorkspaceKind(id: 'browser', label: 'Browser', icon: IconData(0xe0f3)),
-  WorkspaceKind(id: 'terminal', label: 'Terminal', icon: IconData(0xe1b6)),
-  WorkspaceKind(id: 'file', label: 'File', icon: IconData(0xe0d9)),
-  WorkspaceKind(id: 'activity', label: 'Activity', icon: IconData(0xe038)),
+  WorkspaceKind(id: 'browser', label: 'Browser', icon: Ico.globe),
+  WorkspaceKind(id: 'terminal', label: 'Terminal', icon: Ico.terminal),
+  WorkspaceKind(id: 'file', label: 'File', icon: Ico.fileCode),
+  WorkspaceKind(id: 'activity', label: 'Activity', icon: Ico.activity),
 ];
 
 WorkspaceLayout sampleLayout() => WorkspaceLayout(

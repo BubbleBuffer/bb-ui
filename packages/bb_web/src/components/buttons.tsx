@@ -40,6 +40,9 @@ export interface IconBtnProps {
   command?: string;
 }
 
+/** The colour roles in which an icon keeps its apricot details. */
+const plainInk = new Set(['textPrimary', 'textSecondary', 'iconPrimary', 'iconSecondary']);
+
 export function IconBtn(props: IconBtnProps) {
   const scope = useScope();
   const run = () => intentHandler(scope, props.intent);
@@ -53,6 +56,7 @@ export function IconBtn(props: IconBtnProps) {
       aria-label={props.semanticLabel ?? props.tooltip ?? props.icon}
       disabled={!run()}
       data-selected={props.selected ? '' : undefined}
+      data-tinted={props.color && !plainInk.has(props.color) ? '' : undefined}
       style={{
         '--bb-ib-h': `var(--bb-control-${props.size ?? 'sm'})`,
         '--bb-ib-w': props.width === undefined ? undefined : `${props.width}px`,

@@ -30,7 +30,6 @@
     "@playwright/test": "1.66.0",
     "@solidjs/vite-plugin": "3.0.1",
     "@types/node": "22.20.8",
-    "lucide-static": "1.55.0",
     "pngjs": "7.0.0",
     "typescript": "7.0.2",
     "vite": "8.4.4"

@@ -1,4 +1,4 @@
-// Small pieces the transcript widgets share: Lucide glyphs, the text button,
+// Small pieces the transcript widgets share: icons, the text button,
 // mono type without ligatures, and formatting helpers.
 
 import 'package:bb_ui/bb_ui.dart';
@@ -6,25 +6,20 @@ import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../shared/format.dart';
-import '../shared/kit_icon.dart';
 import '../shared/path_segments.dart';
 
-final LucideGlyph glyphChevronDown = icoGlyphs[Ico.chevronDown]!;
-final LucideGlyph glyphChevronRight = icoGlyphs[Ico.chevronRight]!;
-final LucideGlyph glyphCheck = icoGlyphs[Ico.check]!;
-final LucideGlyph glyphTerminal = icoGlyphs[Ico.terminal]!;
-final LucideGlyph glyphArrowDown = icoGlyphs[Ico.arrowDown]!;
-final LucideGlyph glyphFileText = icoGlyphs[Ico.page]!;
-final LucideGlyph glyphFilePen = icoGlyphs[Ico.filePen]!;
-final LucideGlyph glyphFilePlus = icoGlyphs[Ico.filePlus]!;
-final LucideGlyph glyphListChecks = icoGlyphs[Ico.listChecks]!;
-final LucideGlyph glyphEye = icoGlyphs[Ico.eye]!;
-final LucideGlyph glyphCircleCheck = icoGlyphs[Ico.circleCheck]!;
-final LucideGlyph glyphCircleX = icoGlyphs[Ico.circleX]!;
-
-/// A Lucide glyph at the kit's 1.5 px visual stroke.
-Widget glyphIcon(LucideGlyph g, {required double size, required Color color}) =>
-    kitIcon(g, size: size, color: color);
+const Ico glyphChevronDown = Ico.chevronDown;
+const Ico glyphChevronRight = Ico.chevronRight;
+const Ico glyphCheck = Ico.check;
+const Ico glyphTerminal = Ico.terminal;
+const Ico glyphArrowDown = Ico.arrowDown;
+const Ico glyphFileText = Ico.page;
+const Ico glyphFilePen = Ico.filePen;
+const Ico glyphFilePlus = Ico.filePlus;
+const Ico glyphListChecks = Ico.listChecks;
+const Ico glyphEye = Ico.eye;
+const Ico glyphCircleCheck = Ico.circleCheck;
+const Ico glyphCircleX = Ico.circleX;
 
 /// Mono text style without ligatures (NOTES.md, departure 9).
 TextStyle monoStyle(TypeSpec spec, Color color, {Weight? weight}) =>
@@ -87,11 +82,7 @@ class DisclosureChevron extends StatelessWidget {
       turns: open ? 0 : _closedChevronTurns,
       duration: Motion.of(context).fast,
       curve: Motion.ease,
-      child: glyphIcon(
-        glyphChevronDown,
-        size: size.px,
-        color: t.colors.iconTertiary,
-      ),
+      child: Icon20(glyphChevronDown, size: size, color: t.colors.iconTertiary),
     );
   }
 }

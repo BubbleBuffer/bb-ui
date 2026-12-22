@@ -514,9 +514,9 @@ class _Fold extends StatelessWidget {
       ),
       child: Row(
         children: [
-          glyphIcon(
+          Icon20(
             glyphCtxEllipsis,
-            size: IconSize.xs.px,
+            size: IconSize.xs,
             color: t.colors.iconTertiary,
           ),
           const Gap(Space.xs),

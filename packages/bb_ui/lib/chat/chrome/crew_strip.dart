@@ -107,7 +107,7 @@ class _CrewChip extends StatelessWidget {
     required this.onTap,
   });
 
-  final LucideGlyph glyph;
+  final Ico glyph;
   final String title;
   final Widget mark;
   final ControlSize height;

@@ -1,6 +1,6 @@
 name: bb_ui
 description: BubbleBuffer UI primitives for Flutter without Material, built on bb_tokens.
-version: 0.27.0
+version: 0.28.0
 publish_to: none
 resolution: workspace
 
@@ -10,7 +10,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  lucide_icons_flutter: 3.1.25
   bb_tokens:
     path: ../bb_tokens
 

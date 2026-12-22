@@ -29,7 +29,7 @@ class ChromeMenuItem {
 
   final String label;
   final VoidCallback onTap;
-  final LucideGlyph? glyph;
+  final Ico? glyph;
   final bool danger;
   final bool separatorBefore;
 }

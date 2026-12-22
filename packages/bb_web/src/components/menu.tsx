@@ -85,6 +85,7 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
     'data-first-line': props.firstLine ? '' : undefined,
     'data-detail': props.detail === undefined ? undefined : '',
     'data-dim': dim() ? '' : undefined,
+    'data-tinted': props.danger ? '' : undefined,
     style: {
       '--bb-menu-ink': props.danger ? roleColor('inlineCodeText') : undefined,
       '--bb-menu-icon': props.danger ? roleColor('inlineCodeText') : undefined,

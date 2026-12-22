@@ -231,10 +231,10 @@ class FakeBrowserPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    Widget navButton(IconData icon) => SizedBox.square(
+    Widget navButton(Ico icon) => SizedBox.square(
       dimension: ControlSize.sm.height,
       child: Center(
-        child: LucideIcon(icon, size: IconSize.xs.px, color: t.muted),
+        child: Icon20(icon, size: IconSize.xs, color: t.muted),
       ),
     );
     return Column(
@@ -249,9 +249,9 @@ class FakeBrowserPane extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: Space.xs),
               child: Row(
                 children: [
-                  navButton(WorkspaceIcons.arrowLeft),
-                  navButton(WorkspaceIcons.arrowRight),
-                  navButton(WorkspaceIcons.rotateCw),
+                  navButton(Ico.arrowLeft),
+                  navButton(Ico.arrowRight),
+                  navButton(Ico.rotateCw),
                   const Gap(Space.xxs),
                   Expanded(
                     child: DecoratedBox(
@@ -369,9 +369,9 @@ class FakeBrowserPane extends StatelessWidget {
                         const Gap(Space.xxs),
                         Row(
                           children: [
-                            LucideIcon(
-                              WorkspaceIcons.clock,
-                              size: IconSize.xs.px,
+                            Icon20(
+                              Ico.clock,
+                              size: IconSize.xs,
                               color: t.attentionInk,
                             ),
                             const Gap(Space.xxs),

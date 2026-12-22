@@ -151,7 +151,7 @@ export function extractPaint(options) {
     const isSvg = el instanceof SVGElement;
     if (el.matches('svg[data-icon]')) {
       const c = color(cs.color, opacity);
-      if (c) paint.push({ kind: 'icon', name: el.getAttribute('data-icon'), rect: rectOf(rect), color: c, stroke: Number(el.getAttribute('data-stroke')) });
+      if (c) paint.push({ kind: 'icon', name: el.getAttribute('data-icon'), rect: rectOf(rect), color: c });
       return;
     }
     if (isSvg) return;

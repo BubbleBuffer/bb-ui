@@ -544,7 +544,7 @@ class _WhatState extends State<_What> {
   VoidCallback? get onNote => widget.onNote;
   Widget? get noteField => widget.noteField;
 
-  static LucideGlyph _glyph(ToolKind kind) => switch (kind) {
+  static Ico _glyph(ToolKind kind) => switch (kind) {
     ToolKind.edit || ToolKind.write => ComposerGlyphs.filePen,
     ToolKind.exec => ComposerGlyphs.terminal,
     ToolKind.web => ComposerGlyphs.globe,

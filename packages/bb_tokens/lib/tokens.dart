@@ -389,8 +389,8 @@ enum ControlSize {
   final double height;
 }
 
-/// Icon sizes. Lucide picks a stroke weight per size, so line weight stays
-/// even across steps.
+/// Icon sizes. From [lg] up an icon shows its apricot details; below it is drawn
+/// in one colour, with wider gaps.
 enum IconSize {
   xs(14),
   sm(16),

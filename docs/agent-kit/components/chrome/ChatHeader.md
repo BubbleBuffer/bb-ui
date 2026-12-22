@@ -57,7 +57,7 @@ import 'package:bb_ui/chat.dart';
 |---|---|---|
 | `label` | `String` | Required. The entry's text. |
 | `onTap` | `VoidCallback` | Required. The entry's callback. |
-| `glyph` | `LucideGlyph?` | An icon for the entry. |
+| `glyph` | `Ico?` | An icon for the entry. |
 | `danger` | `bool` | Default `false`. Draws the entry in the danger colour. |
 | `separatorBefore` | `bool` | Default `false`. Draws a separator above the entry. |
 

@@ -49,14 +49,14 @@ class CompactionMarker extends StatelessWidget {
     final style = ts(t.typeScale.uiSmall, t.muted, weight: Weight.regular);
     final label = [title, ...parts].join(', ');
     final Widget lead = failed
-        ? glyphIcon(
+        ? Icon20(
             glyphCircleX,
-            size: IconSize.xs.px,
+            size: IconSize.xs,
             color: t.statusStyle(ChatStatus.failed).ink,
           )
-        : glyphIcon(
+        : Icon20(
             glyphFoldVertical,
-            size: IconSize.xs.px,
+            size: IconSize.xs,
             color: t.colors.iconSecondary,
           );
     return Semantics(

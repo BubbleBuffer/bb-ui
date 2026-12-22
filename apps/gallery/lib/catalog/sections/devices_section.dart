@@ -263,12 +263,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
           size: Sample.qrFrame,
           caption: 'Scan with the phone camera',
           child: FittedBox(
-            child: Icon20(
-              Ico.qrCode,
-              size: IconSize.xxl,
-              stroke: Stroke.hair,
-              color: QrFrame.ink,
-            ),
+            child: Icon20(Ico.qrCode, size: IconSize.xxl, color: QrFrame.ink),
           ),
         ),
       ),

@@ -5,17 +5,17 @@
 import '../../chat_model.dart';
 import '../shared/format.dart';
 
-import 'package:bb_ui/bb_ui.dart' show Ico, LucideGlyph, icoGlyphs;
+import 'package:bb_ui/bb_ui.dart' show Ico;
 import 'package:flutter/widgets.dart';
 
-final LucideGlyph glyphLayers = icoGlyphs[Ico.layers]!;
-final LucideGlyph glyphClock = icoGlyphs[Ico.clock]!;
-final LucideGlyph glyphHourglass = icoGlyphs[Ico.hourglass]!;
-final LucideGlyph glyphChevronLeft = icoGlyphs[Ico.chevronLeft]!;
-final LucideGlyph glyphFoldVertical = icoGlyphs[Ico.foldVertical]!;
-final LucideGlyph glyphAtSign = icoGlyphs[Ico.atSign]!;
-final LucideGlyph glyphCtxMessage = icoGlyphs[Ico.comment]!;
-final LucideGlyph glyphCtxEllipsis = icoGlyphs[Ico.more]!;
+const Ico glyphLayers = Ico.layers;
+const Ico glyphClock = Ico.clock;
+const Ico glyphHourglass = Ico.hourglass;
+const Ico glyphChevronLeft = Ico.chevronLeft;
+const Ico glyphFoldVertical = Ico.foldVertical;
+const Ico glyphAtSign = Ico.atSign;
+const Ico glyphCtxMessage = Ico.comment;
+const Ico glyphCtxEllipsis = Ico.more;
 
 /// A token count with one decimal from 1000 up, as the context pane shows
 /// them: `6.1k`, `9.0k`, `48.6k`; `812` below. A hundred thousand and more

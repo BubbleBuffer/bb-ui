@@ -28,8 +28,8 @@ import '../shared/format.dart';
 import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
-final LucideGlyph _glyphBot = icoGlyphs[Ico.bot]!;
-final LucideGlyph _glyphReply = icoGlyphs[Ico.reply]!;
+const Ico _glyphBot = Ico.bot;
+const Ico _glyphReply = Ico.reply;
 
 /// The row for [item].
 class ChildQuestionRow extends StatefulWidget {
@@ -131,7 +131,7 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
       status = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          glyphIcon(glyphCheck, size: IconSize.xs.px, color: t.muted),
+          Icon20(glyphCheck, size: IconSize.xs, color: t.muted),
           const Gap(Space.xxs),
           Text(
             'Answered',
@@ -143,7 +143,7 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
       status = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          glyphIcon(glyphCircleX, size: IconSize.xs.px, color: t.muted),
+          Icon20(glyphCircleX, size: IconSize.xs, color: t.muted),
           const Gap(Space.xxs),
           Text(
             'Cancelled',
@@ -210,9 +210,9 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          glyphIcon(
+                          Icon20(
                             _glyphBot,
-                            size: IconSize.xs.px,
+                            size: IconSize.xs,
                             color: t.colors.iconSecondary,
                           ),
                           const Gap(Space.sm),
@@ -296,9 +296,9 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(top: Space.xxs),
-                            child: glyphIcon(
+                            child: Icon20(
                               _glyphReply,
-                              size: IconSize.xs.px,
+                              size: IconSize.xs,
                               color: t.colors.iconSecondary,
                             ),
                           ),

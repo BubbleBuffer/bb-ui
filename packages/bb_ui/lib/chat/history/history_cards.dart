@@ -24,7 +24,7 @@ typedef HistoryMessagesBuilder = Widget Function(
   HistoryEpisode episode,
 );
 
-final LucideGlyph _glyphReply = icoGlyphs[Ico.reply]!;
+const Ico _glyphReply = Ico.reply;
 
 /// Action rows an episode shows before "+N more".
 const historyActionsShown = 6;
@@ -393,9 +393,9 @@ class HistoryBoundary extends StatelessWidget {
           children: [
             rule(),
             const Gap(Space.sm),
-            glyphIcon(
+            Icon20(
               glyphArrowDown,
-              size: IconSize.xs.px,
+              size: IconSize.xs,
               color: t.colors.iconSecondary,
             ),
             const Gap(Space.sm),
@@ -791,19 +791,19 @@ class _PointLine extends StatelessWidget {
         size: IconSize.xs,
         color: ink,
       ),
-      HistoryPointKind.correction => glyphIcon(
+      HistoryPointKind.correction => Icon20(
         _glyphReply,
-        size: IconSize.xs.px,
+        size: IconSize.xs,
         color: ink,
       ),
-      HistoryPointKind.error => glyphIcon(
+      HistoryPointKind.error => Icon20(
         glyphCircleX,
-        size: IconSize.xs.px,
+        size: IconSize.xs,
         color: ink,
       ),
-      HistoryPointKind.question => glyphIcon(
+      HistoryPointKind.question => Icon20(
         glyphCtxMessage,
-        size: IconSize.xs.px,
+        size: IconSize.xs,
         color: ink,
       ),
     };

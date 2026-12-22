@@ -354,6 +354,9 @@ class Button extends StatelessWidget {
     ButtonTone.danger => c.palette.dangerInk.withValues(alpha: Alpha.muted),
   };
 
+  /// Whether the button's own colour is behind its icon.
+  bool get _tinted => fill && tone != ButtonTone.neutral;
+
   Color _ink(AppColors c, {required bool filled}) {
     if (filled) {
       return switch (tone) {
@@ -385,14 +388,14 @@ class Button extends StatelessWidget {
       child: Center(
         child: busy
             ? Spinner(size: glyph, color: ink)
-            : Icon20(icon!, size: glyph, color: ink),
+            : Icon20(icon!, size: glyph, color: ink, mono: _tinted),
       ),
     );
   }
 
   Widget _leading(Color ink, IconSize size) => busy
       ? Spinner(size: size, color: ink)
-      : Icon20(icon!, size: size, color: ink);
+      : Icon20(icon!, size: size, color: ink, mono: _tinted);
 
   Widget _labelLook(BuildContext context, bool on) {
     final c = context.colors;

@@ -206,9 +206,9 @@ class _FileEditRowState extends State<FileEditRow> {
                                   else
                                     const Gap(Space.md),
                                   const Gap(Space.xs),
-                                  glyphIcon(
+                                  Icon20(
                                     created ? glyphFilePlus : glyphFilePen,
-                                    size: IconSize.xs.px,
+                                    size: IconSize.xs,
                                     color: t.colors.iconSecondary,
                                   ),
                                   const Gap(Space.xs),

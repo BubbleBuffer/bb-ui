@@ -30,24 +30,6 @@ String hex(Color c, [double opacity = 1]) {
 /// The stage's own background is not part of what a control paints.
 const stageBackground = ValueKey<String>('parity-stage-background');
 
-/// The Lucide glyphs of [Ico]: font family and code point to the first name and
-/// weight. The weights are separate fonts that share their code points.
-final Map<(String, int), (Ico, int)> _iconByGlyph = () {
-  final map = <(String, int), (Ico, int)>{};
-  for (final ico in Ico.values) {
-    final glyph = icoGlyphs[ico]!;
-    final weights = [glyph.$1, glyph.$2, glyph.$3];
-    for (var i = 0; i < weights.length; i++) {
-      final glyph = weights[i];
-      final family = 'packages/${glyph.fontPackage}/${glyph.fontFamily}';
-      map.putIfAbsent((family, glyph.codePoint), () => (ico, i));
-    }
-  }
-  return map;
-}();
-
-const _strokes = <num>[1.55, 2, 2.5];
-
 /// Paints a render tree into a list of records instead of pixels.
 ///
 /// It is a [PaintingContext] that follows the real `paint` of every render
@@ -102,6 +84,18 @@ class PaintExtractor extends PaintingContext {
       final widget = creator.element.widget;
       if (widget is ColoredBox && widget.key != stageBackground) {
         _box(_global(offset & child.size), fill: widget.color);
+      }
+    }
+    if (child is RenderCustomPaint) {
+      final painter = child.painter;
+      if (painter is IcoPainter) {
+        out.add({
+          'kind': 'icon',
+          'name': painter.icon.name,
+          'rect': rectJson(_global(offset & child.size)),
+          'color': hex(painter.color, opacity),
+        });
+        return;
       }
     }
     if (child is RenderDecoratedBox) {
@@ -262,22 +256,6 @@ class PaintExtractor extends PaintingContext {
     if (rect == null) return;
     final plain = runs.map((r) => r.$1).join();
     final size = style.fontSize ?? 14;
-    final icon = runs.length == 1 && plain.runes.length == 1
-        ? _iconByGlyph[(style.fontFamily ?? '', plain.runes.first)]
-        : null;
-    if (icon != null) {
-      final centre = _global(offset & own).center;
-      out.add({
-        'kind': 'icon',
-        'name': icon.$1.name,
-        'rect': rectJson(
-          Rect.fromCenter(center: centre, width: size, height: size),
-        ),
-        'color': hex(color, opacity),
-        'stroke': _strokes[icon.$2],
-      });
-      return;
-    }
     final spacing = style.letterSpacing ?? 0;
     final weight = _weight(style);
     out.add({

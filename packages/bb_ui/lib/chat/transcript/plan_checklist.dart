@@ -55,9 +55,9 @@ class _PlanChecklistState extends State<PlanChecklist> {
                 ),
                 child: Row(
                   children: [
-                    glyphIcon(
+                    Icon20(
                       glyphListChecks,
-                      size: IconSize.xs.px,
+                      size: IconSize.xs,
                       color: t.colors.iconSecondary,
                     ),
                     const Gap(Space.sm),
@@ -114,9 +114,9 @@ class _PlanRow extends StatelessWidget {
       PlanItemState.todo => ts(t.typeScale.ui, t.ink, weight: Weight.regular),
     };
     final mark = switch (item.state) {
-      PlanItemState.done => glyphIcon(
+      PlanItemState.done => Icon20(
         glyphCheck,
-        size: IconSize.xs.px,
+        size: IconSize.xs,
         color: t.constructiveInk,
       ),
       PlanItemState.now => const StatusMark(ChatStatus.running, label: ''),
