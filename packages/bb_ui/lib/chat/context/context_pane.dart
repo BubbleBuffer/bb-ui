@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // ContextPane: what the agent remembers and what was compacted (scene F of
 // the approved mockup). A meter on top, three tabs (Now, History,
 // Compactions) and, on the Now tab, the detail of one summary.
@@ -18,11 +17,18 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../theme/kit_tokens.dart';
 import 'context_history.dart';
 import 'context_now.dart';
 import 'context_timeline.dart';
 
 export 'context_history.dart' show HistoryLoader;
+
+/// How long a jump's target flashes in the Context pane.
+const _flashDuration = Duration(milliseconds: 1500);
+
+/// Where a jumped-to row sits in the viewport.
+const _revealAlignment = .2;
 
 /// Loads one summary with its full text.
 typedef SummaryLoader = Future<ContextSummary> Function(String summaryId);
@@ -181,7 +187,7 @@ class _ContextPaneState extends State<ContextPane> {
     _flashId = id;
     _flashToken++;
     _flashTimer?.cancel();
-    _flashTimer = Timer(const Duration(milliseconds: 1500), () {
+    _flashTimer = Timer(_flashDuration, () {
       if (mounted) setState(() => _flashId = null);
     });
   }
@@ -192,7 +198,7 @@ class _ContextPaneState extends State<ContextPane> {
       if (!mounted || ctx == null) return;
       Scrollable.ensureVisible(
         ctx,
-        alignment: .2,
+        alignment: _revealAlignment,
         duration: BbTheme.reducedMotion(context)
             ? Duration.zero
             : Motion.standard,
@@ -413,7 +419,10 @@ class _ContextPaneState extends State<ContextPane> {
                         ),
                       ),
                       child: SizedBox(
-                        width: (width * .46).clamp(300.0, 440.0),
+                        width: (width * KitSizes.contextDetail.share).clamp(
+                          KitSizes.contextDetail.min,
+                          KitSizes.contextDetail.max,
+                        ),
                         child: summary == null
                             ? const SizedBox.shrink()
                             : detail(),

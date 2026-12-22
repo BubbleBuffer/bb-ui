@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // LiveStrip: what the agent is doing now, one bordered line above the composer
 // (`.strip` in the mockup). A running mark and the current step, then the
 // elapsed time, the output tokens and the plan step in muted ink, and the
@@ -11,6 +10,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../shared/format.dart';
 import '../transcript/transcript_support.dart' show formatDuration;
 
 class _StopIntent extends Intent {
@@ -82,7 +82,9 @@ class LiveStatus {
     final until = waitUntil;
     if (until == null) return step;
     final left = math.max(0, until.difference(now).inSeconds);
-    final time = left < 60 ? '${left}s' : '${left ~/ 60}m ${left % 60}s';
+    final time = left < secondsPerMinute
+        ? '${left}s'
+        : '${left ~/ secondsPerMinute}m ${left % secondsPerMinute}s';
     if (!retrying) return '$step  ·  resumes in $time';
     final n = attempt;
     return n == null ? 'Retrying in $time' : 'Attempt $n  ·  retrying in $time';
@@ -259,5 +261,5 @@ class _LiveStripState extends State<LiveStrip> {
   }
 
   static String _tokens(int n) =>
-      n < 1000 ? '$n' : '${(n / 1000).toStringAsFixed(1)}k';
+      n < thousand ? '$n' : '${(n / thousand).toStringAsFixed(1)}k';
 }

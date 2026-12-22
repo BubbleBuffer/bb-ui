@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Lays the split tree out in a rectangle: pure maths, no widgets.
 //
 // Panes never render below their minimum. When a split cannot hold all its
@@ -9,15 +8,23 @@
 
 import 'dart:ui';
 
+import 'package:bb_ui/tokens.dart';
+
 import 'workspace_model.dart';
+
+/// The default minimum size of a pane and the width of its edge tab.
+const _paneMinWidth = 200.0, _paneMinHeight = 120.0, _edgeTab = 28.0;
+
+/// Tolerance for all the panes' minimums fitting in the available room.
+const _fitEpsilon = 0.01;
 
 /// Sizes the geometry needs (from `KitLayout`).
 class WorkspaceMetrics {
   const WorkspaceMetrics({
-    this.minWidth = 200,
-    this.minHeight = 120,
-    this.edgeTab = 28,
-    this.divider = 8,
+    this.minWidth = _paneMinWidth,
+    this.minHeight = _paneMinHeight,
+    this.edgeTab = _edgeTab,
+    this.divider = Space.sm,
   });
 
   final double minWidth;
@@ -193,7 +200,7 @@ WorkspaceGeometry layoutWorkspace(
       for (final i in open) {
         need += minAlong(node.children[i], axis, m, autoCollapsed: auto);
       }
-      if (need <= avail() + 0.01) break;
+      if (need <= avail() + _fitEpsilon) break;
       var small = open.first;
       for (final i in open) {
         if (node.weights[i] < node.weights[small]) small = i;

@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Where the reader is in the outlined transcript: the where-am-I strip over
 // it and the flash that marks a row a jump has landed on.
 
@@ -8,6 +7,15 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+
+/// How long the jump highlight holds before fading.
+const _holdShare = .4;
+
+/// The highlight's peak tint opacity.
+const _tintAlpha = .22;
+
+/// The share of the flash spent fading out after the hold.
+const _fadeShare = .6;
 
 /// Where the reader is: the chapter and section at the top of the transcript.
 /// Tapping it opens the contents.
@@ -145,7 +153,11 @@ class _OutlineFlashState extends State<OutlineFlash>
       builder: (context, child) {
         // Fully tinted for the first 40 %, then fading out.
         final t = _c.value;
-        final alpha = t >= 1 ? 0.0 : (t < 0.4 ? 0.22 : 0.22 * (1 - t) / 0.6);
+        final alpha = t >= 1
+            ? 0.0
+            : t < _holdShare
+            ? _tintAlpha
+            : _tintAlpha * (1 - t) / _fadeShare;
         return DecoratedBox(
           decoration: BoxDecoration(
             color: tint.withValues(alpha: alpha),

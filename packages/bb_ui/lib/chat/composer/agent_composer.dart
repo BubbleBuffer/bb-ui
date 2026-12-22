@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // AgentComposer: the message box at the bottom of a chat. A multiline field,
 // reference chips above it, the model and workspace picks, the Steer/Queue
 // switch, Stop (while running) and Send. It takes plain values and reports
@@ -25,6 +24,12 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
+
+/// The composer field's line limit before it scrolls.
+const _maxLines = 8;
+
+/// The most mention suggestions shown at once.
+const _maxMentions = 8;
 
 // The composer's own commands. Each control below sends one of these and the
 // composer answers it from its callbacks (see `_bar`); a callback that is null
@@ -138,9 +143,9 @@ class AgentComposer extends StatefulWidget {
     this.autofocus = false,
     this.canSend = true,
     this.placeholder = 'Steer the agent…',
-    this.maxLines = 8,
-    this.maxMentions = 8,
-    this.chipMaxWidth = 280,
+    this.maxLines = _maxLines,
+    this.maxMentions = _maxMentions,
+    this.chipMaxWidth = KitSizes.refChip,
     this.chipKeyOf,
     this.onMentionPicked,
     this.mentionLook,
@@ -869,7 +874,7 @@ class _Field extends StatelessWidget {
               cursorColor: color,
               backgroundCursorColor: c.textTertiary,
               selectionColor: c.textSelection,
-              cursorWidth: 1.5,
+              cursorWidth: Stroke.regular,
               autofocus: autofocus,
               readOnly: readOnly,
               minLines: 1,

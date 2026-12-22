@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Compacted history as the kit draws it: closed chapters, the open chapter's
 // episodes and legacy summaries, as plain immutable view models. A host maps
 // its own history to them (no backend or bridge type is imported here).
@@ -6,6 +5,8 @@
 // stay empty for a chapter summarized without them.
 
 import 'package:flutter/foundation.dart';
+
+import '../shared/format.dart';
 
 /// Why an action row carries a second line.
 enum HistoryPointKind { decision, correction, error, question }
@@ -211,16 +212,10 @@ String historyWhen(DateTime? startedAt, DateTime? endedAt) {
 /// "13:41–13:56" in local time; one time when the ends match, empty without
 /// a start.
 String historyClock(DateTime? startedAt, DateTime? endedAt) {
-  String hm(DateTime d) {
-    final l = d.toLocal();
-    return '${l.hour.toString().padLeft(2, '0')}:'
-        '${l.minute.toString().padLeft(2, '0')}';
-  }
-
   if (startedAt == null) return '';
-  final a = hm(startedAt);
+  final a = clockTime(startedAt);
   if (endedAt == null) return a;
-  final b = hm(endedAt);
+  final b = clockTime(endedAt);
   return a == b ? a : '$a–$b';
 }
 

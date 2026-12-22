@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Lines that close a stretch of work: a child agent's return line
 // (`.return-line` in the mockup) and the interrupted notice with Resume.
 

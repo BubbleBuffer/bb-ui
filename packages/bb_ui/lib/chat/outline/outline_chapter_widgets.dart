@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The outline's chapter parts in the transcript: a closed chapter's folding
 // card, the heading of an open chapter and section dividers with their menu
 // button. The host lays them out (see outline_layout.dart) and supplies what
@@ -9,6 +8,7 @@ import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../theme/kit_tokens.dart';
 import 'decision_line.dart';
 
 /// An action a host adds to the outline: a row in a chapter or section menu,
@@ -358,6 +358,8 @@ class _DashedLinePainter extends CustomPainter {
   const _DashedLinePainter(this.color);
   final Color color;
 
+  static const _strokeCenter = .5;
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
@@ -365,8 +367,12 @@ class _DashedLinePainter extends CustomPainter {
       ..strokeWidth = Stroke.hair;
     var x = 0.0;
     while (x < size.width) {
-      canvas.drawLine(Offset(x, 0.5), Offset(x + 4, 0.5), paint);
-      x += 7;
+      canvas.drawLine(
+        Offset(x, _strokeCenter),
+        Offset(x + KitDash.chapterDash, _strokeCenter),
+        paint,
+      );
+      x += KitDash.chapterStep;
     }
   }
 

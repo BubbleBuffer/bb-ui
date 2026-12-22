@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The History tab of the Context pane: the original messages with the
 // chapters and episodes laid over them (`.hb` in the mockup). The list is
 // windowed: an episode asks the host for its first two messages and its last
@@ -25,6 +24,9 @@ typedef HistoryLoader = Future<HistoryPage> Function(int first, int last);
 /// How many messages an episode shows before it folds the middle.
 const _headCount = 2;
 const _foldAfter = 5;
+
+/// Where a jumped-to message sits in the viewport.
+const _jumpAlignment = .08;
 
 class _Entry {
   const _Entry(this.id, this.builder);
@@ -103,7 +105,7 @@ class _ContextHistoryState extends State<ContextHistory> {
         if (!mounted || ctx == null) return;
         Scrollable.ensureVisible(
           ctx,
-          alignment: .08,
+          alignment: _jumpAlignment,
           duration: BbTheme.reducedMotion(context)
               ? Duration.zero
               : Motion.standard,
@@ -300,9 +302,9 @@ class _EpisodeBlock extends StatelessWidget {
           foregroundPainter: state == ContextState.ready
               ? DashedPainter(
                   color: gutter,
-                  width: 3,
-                  dash: 5,
-                  gap: 3,
+                  width: KitDash.historyWidth,
+                  dash: KitDash.historyDash,
+                  gap: KitDash.historyGap,
                   leftOnly: true,
                 )
               : null,

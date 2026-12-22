@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The compaction marker (`.mk` in the mockup): one quiet line in the
 // assistant turn at the point a compaction was applied. A fold glyph, a bold
 // title, a muted detail, a hairline and a "View" text button. No pill and no
@@ -9,6 +8,7 @@ import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../shared/format.dart';
 import '../shared/touch_actions.dart';
 import '../transcript/transcript_support.dart';
 import 'context_support.dart';
@@ -126,5 +126,6 @@ class CompactionMarker extends StatelessWidget {
     );
   }
 
-  static String _k(int n) => n >= 1000 ? '${(n / 1000).round()}k' : '$n';
+  static String _k(int n) =>
+      n >= thousand ? '${(n / thousand).round()}k' : '$n';
 }

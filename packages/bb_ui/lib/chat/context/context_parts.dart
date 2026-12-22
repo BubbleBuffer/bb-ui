@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Small widgets the context pane shares: a dashed outline, the flash that
 // marks the target of a jump, the grey tag (`E3`, `Chapter 1`) and a label
 // for a block of the pane. Not exported from the barrel.
@@ -11,6 +10,12 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
 
+/// How long a jump's target pulses.
+const _pulseDuration = Duration(milliseconds: 1400);
+
+/// The pulse's strongest tint as it fades.
+const _pulsePeak = .55;
+
 /// Paints a dashed outline of a rounded rectangle, or only a dashed vertical
 /// line down the left edge ([leftOnly]), inside the box it covers.
 class DashedPainter extends CustomPainter {
@@ -18,8 +23,8 @@ class DashedPainter extends CustomPainter {
     required this.color,
     this.radius = BorderRadius.zero,
     this.width = 1,
-    this.dash = 4,
-    this.gap = 3,
+    this.dash = KitDash.outlineDash,
+    this.gap = KitDash.outlineGap,
     this.leftOnly = false,
   });
 
@@ -85,7 +90,7 @@ class CxFlash extends StatefulWidget {
 class _CxFlashState extends State<CxFlash> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1400),
+    duration: _pulseDuration,
   );
 
   bool _startPending = false;
@@ -129,11 +134,11 @@ class _CxFlashState extends State<CxFlash> with SingleTickerProviderStateMixin {
       animation: _c,
       child: widget.child,
       builder: (context, child) {
-        final a = _c.isAnimating ? (1 - _c.value) * .55 : 0.0;
+        final a = _c.isAnimating ? (1 - _c.value) * _pulsePeak : 0.0;
         return DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: widget.radius,
-            color: a == 0 ? null : t.accent.withValues(alpha: a * .35),
+            color: a == 0 ? null : t.accent.withValues(alpha: a * Alpha.wash),
           ),
           child: child,
         );

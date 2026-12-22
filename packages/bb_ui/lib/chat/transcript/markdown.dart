@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Markdown behind an interface. The default renderer is lean: paragraphs,
 // headings, bullet and numbered lists, block quotes, fenced code, rules, and
 // `code`, **bold**, *italic* and [links](url) inline. Anything richer (tables,
@@ -11,6 +10,16 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
+
+/// How many characters a backslash escape spans.
+const _escapeLength = 2;
+
+/// The deepest heading rank that still uses the h3 style.
+const _headingBodyRank = 2;
+
+/// The deepest a markdown list nests, and one counter per level.
+const _maxListDepth = 3;
+const _listCounterSlots = _maxListDepth + 1;
 
 /// Turns markdown text into widgets (`.prose` in the mockup). The kit calls
 /// it for assistant messages and child results.
@@ -166,7 +175,9 @@ List<MdBlock> parseMarkdownBlocks(String source) {
         if (b != null || n != null) {
           final indent = (b?.group(1) ?? n!.group(1)!).length;
           final text = b?.group(2) ?? n!.group(3)!;
-          items.add(MdListItem((indent ~/ 2).clamp(0, 3).toInt(), text));
+          items.add(
+            MdListItem((indent ~/ 2).clamp(0, _maxListDepth).toInt(), text),
+          );
           i++;
         } else if (l.trim().isNotEmpty &&
             l.startsWith('  ') &&
@@ -219,7 +230,7 @@ List<MdSpan> parseMarkdownInline(String s) {
     final ch = s[i];
     if (ch == r'\' && i + 1 < s.length && r'\`*_[]()#>-+!'.contains(s[i + 1])) {
       buf.write(s[i + 1]);
-      i += 2;
+      i += _escapeLength;
       continue;
     }
     if (ch == '`') {
@@ -309,7 +320,7 @@ class _Prose extends StatelessWidget {
         ),
         MdHeading(:final level, :final text) => MarkdownText(
           text,
-          style: level <= 2
+          style: level <= _headingBodyRank
               ? ts(t.typeScale.h3, t.ink)
               : ts(t.typeScale.body, t.ink, weight: Weight.strong),
           onLinkTap: onLinkTap,
@@ -355,7 +366,7 @@ class _ListBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final style = ts(t.typeScale.body, t.ink);
-    final counters = List<int>.filled(4, 0);
+    final counters = List<int>.filled(_listCounterSlots, 0);
     final rows = <Widget>[];
     for (final item in list.items) {
       final marker = list.ordered

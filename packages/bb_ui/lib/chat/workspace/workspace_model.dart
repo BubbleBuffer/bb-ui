@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The workspace model: an immutable split tree and the pure operations on it.
 //
 // Leaves are panes ("tab groups") holding tabs; splits are rows or columns of
@@ -11,6 +10,16 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show immutable;
+
+/// The weight an unfolded pane takes over its smallest sibling.
+const _unfoldWeightScale = 1.05;
+
+/// A nudge so the unfolded pane sorts clearly above that sibling.
+const _unfoldWeightEpsilon = 1e-6;
+
+/// The old tree's weight beside a new pane of weight 1 when a split wraps the
+/// root.
+const _wrappedWeight = 2.0;
 
 /// The direction a split lays out its children in.
 enum SplitAxis {
@@ -596,7 +605,7 @@ class WorkspaceLayout {
     if (small == null) return this;
     final w = [...p.weights];
     final lower = w[at] < w[small] ? w[at] : w[small];
-    w[at] = w[small] * 1.05 + 1e-6;
+    w[at] = w[small] * _unfoldWeightScale + _unfoldWeightEpsilon;
     w[small] = lower;
     return _rebuild(_replace(root!, p.id, (_) => p.copyWith(weights: w)));
   }
@@ -883,7 +892,7 @@ WorkspaceNode _insertBeside(
     axis: axis,
     children: before ? [fresh, inner] : [inner, fresh],
     weights: parent == null
-        ? (before ? <double>[1, 2] : <double>[2, 1])
+        ? (before ? <double>[1, _wrappedWeight] : <double>[_wrappedWeight, 1])
         : <double>[1, 1],
     collapsed: target.collapsed,
   );

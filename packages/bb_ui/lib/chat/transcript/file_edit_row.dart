@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // The files/edit row (Scratch's AgentEditRow, `.edit-row` in the mockup):
 // "Edited usage/mod.rs +8 −3" with Review diff and Undo, opening into the
 // diff.
@@ -14,6 +13,9 @@ import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
 
+/// The default number of unchanged lines kept around each change.
+const _defaultContextLines = 3;
+
 class FileEditRow extends StatefulWidget {
   const FileEditRow(
     this.edit, {
@@ -24,7 +26,7 @@ class FileEditRow extends StatefulWidget {
     this.onOpen,
     this.openEveryEdit = false,
     this.bare = false,
-    this.contextLines = 3,
+    this.contextLines = _defaultContextLines,
   });
 
   final FileEdit edit;

@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // BbTheme: the one ThemeExtension of the kit. It maps bb-ui's tokens
 // (bb_tokens) to the semantic roles of the approved mockup's theme.css, so
 // widgets read roles and never raw colours.
@@ -19,6 +18,9 @@ import 'package:flutter/material.dart' show ThemeExtension;
 import 'package:flutter/widgets.dart';
 
 import 'kit_tokens.dart';
+
+/// The halfway point where a theme switches to the nearer one.
+const _lerpHalf = .5;
 
 /// How one status looks (one row of the kit's status table).
 @immutable
@@ -214,7 +216,7 @@ class BbTheme extends ThemeExtension<BbTheme> {
   /// Themes do not blend; the nearer one wins at the halfway point.
   @override
   BbTheme lerp(covariant ThemeExtension<BbTheme>? other, double t) =>
-      other is! BbTheme || t < .5 ? this : other;
+      other is! BbTheme || t < _lerpHalf ? this : other;
 
   static Map<ChatStatus, BbStatusStyle> _statuses(AppColors c) {
     final p = c.palette;

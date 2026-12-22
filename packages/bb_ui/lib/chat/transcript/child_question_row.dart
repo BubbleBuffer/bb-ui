@@ -1,4 +1,3 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // ChildQuestionRow: a question a child agent asked its parent (`.cq` in the
 // mockup, scene A). It is a quiet inline row, not a card, and not for the
 // user: the parent agent answers it. There is no "needs you" treatment here.
@@ -25,6 +24,7 @@ import 'package:flutter/widgets.dart';
 
 import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
 import '../../foundation/local_intent.dart';
+import '../shared/format.dart';
 import '../shared/touch_actions.dart';
 import 'transcript_support.dart';
 
@@ -108,10 +108,10 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
     final now = widget.now ?? DateTime.now();
     final d = now.difference(_q.askedAt);
     final s = d.isNegative ? 0 : d.inSeconds;
-    if (s < 60) return '${s < 1 ? 1 : s}s';
-    final m = s ~/ 60;
-    if (m < 60) return '${m}m';
-    return '${m ~/ 60}h ${(m % 60).toString().padLeft(2, '0')}m';
+    if (s < secondsPerMinute) return '${s < 1 ? 1 : s}s';
+    final m = s ~/ secondsPerMinute;
+    if (m < minutesPerHour) return '${m}m';
+    return '${m ~/ minutesPerHour}h ${twoDigits(m % minutesPerHour)}m';
   }
 
   @override

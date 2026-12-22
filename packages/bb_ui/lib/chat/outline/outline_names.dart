@@ -1,6 +1,9 @@
-// ignore_for_file: bb_lints/no_magic_numbers
 // Interim presentation for sentence titles: a chapter's name and the gist a
 // card shows under it. Stored titles and anchors stay raw.
+
+/// The fewest and most words a title's name part may have.
+const _minNameWords = 2;
+const _maxNameWords = 6;
 
 /// Splits a title into the name shown and a gist for the card face. A title of
 /// the form "Two to six words: a sentence" gives the words as the name and the
@@ -27,7 +30,7 @@
     final left = name.substring(0, colon).trim();
     final words = left.split(RegExp(r'\s+')).length;
     final right = name.substring(colon + 2).trim();
-    if (words >= 2 && words <= 6 && right.isNotEmpty) {
+    if (words >= _minNameWords && words <= _maxNameWords && right.isNotEmpty) {
       return (name: left, gist: right);
     }
   }
