@@ -20,7 +20,6 @@ import 'package:bb_ui/bb_ui.dart'
         Alpha,
         ControlSize,
         Gap,
-        Hover,
         Ico,
         IconBtn,
         IconSize,
@@ -44,6 +43,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'workspace_controller.dart';
@@ -1120,16 +1121,18 @@ class _TabChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return Semantics(
-      selected: selected,
-      child: Hover(
-        onTap: onTap,
-        lift: 0,
+    return LocalActions(
+      enabled: true,
+      child: Pressable(
+        intent: LocalIntent(onTap),
+        control: _TabChip,
+        touchTarget: false,
         selected: selected,
         selectedColor: t.pressed,
         hoverBackground: t.hover,
+        lift: 0,
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: height.height),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1237,18 +1240,19 @@ class _EdgeTab extends StatelessWidget {
       style: ts(t.typeScale.uiSmall, t.muted, weight: Weight.strong),
     );
     final glyph = LucideIcon(icon, size: IconSize.xs.px, color: t.faint);
-    return Semantics(
-      button: true,
+    return LocalActions(
       enabled: enabled,
-      label: 'Show $label',
-      child: Hover(
-        onTap: enabled ? onTap : null,
+      child: Pressable(
+        intent: LocalIntent(onTap),
+        control: _EdgeTab,
+        touchTarget: false,
+        semanticLabel: 'Show $label',
         lift: 0,
         background: t.surface,
         hoverBackground: t.hover,
         borderRadius: Radii.field,
         border: Border.all(color: t.seam),
-        child: ClipRect(
+        builder: (context, state) => ClipRect(
           child: vertical
               ? Padding(
                   padding: const EdgeInsets.symmetric(vertical: Space.md),

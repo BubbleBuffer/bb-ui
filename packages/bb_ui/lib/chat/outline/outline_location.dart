@@ -6,6 +6,9 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
+
 /// Where the reader is: the chapter and section at the top of the transcript.
 /// Tapping it opens the contents.
 class OutlineWhereStrip extends StatelessWidget {
@@ -34,15 +37,20 @@ class OutlineWhereStrip extends StatelessWidget {
           color: c.bgSecondary,
           border: Border(bottom: BorderSide(color: c.border)),
         ),
-        child: Hover(
+        child: LocalActions(
           key: const ValueKey('outline-where'),
-          onTap: onTap,
-          radius: 0,
-          padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: ControlSize.xl.height),
-            child: Row(
-              children: [
+          enabled: true,
+          child: Pressable(
+            controlKey: const ValueKey('outline-where'),
+            intent: LocalIntent(onTap),
+            control: OutlineWhereStrip,
+            touchTarget: false,
+            radius: 0,
+            padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
+            builder: (context, state) => ConstrainedBox(
+              constraints: BoxConstraints(minHeight: ControlSize.xl.height),
+              child: Row(
+                children: [
                 Container(
                   width: Sizes.dot,
                   height: Sizes.dot,
@@ -77,7 +85,8 @@ class OutlineWhereStrip extends StatelessWidget {
                 ),
                 const Gap(Space.md),
                 Text('Contents ▾', style: ts(t.typeScale.ui, c.textTertiary)),
-              ],
+                ],
+              ),
             ),
           ),
         ),

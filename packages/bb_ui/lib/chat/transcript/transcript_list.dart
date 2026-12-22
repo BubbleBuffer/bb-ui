@@ -16,6 +16,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import 'transcript_support.dart';
 
 /// Where a transcript view was: the first visible item and how many px of it
@@ -783,17 +785,18 @@ class _StickyPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final line = message.text.trim().split('\n').first;
-    return Semantics(
-      button: true,
-      label: 'Prompt: $line',
-      excludeSemantics: true,
-      child: Hover(
-        onTap: onTap,
+    return LocalActions(
+      enabled: true,
+      child: Pressable(
+        intent: LocalIntent(onTap),
+        control: _StickyPrompt,
+        touchTarget: false,
         lift: 0,
         background: t.surface,
         border: Border(bottom: BorderSide(color: t.colors.borderSubtle)),
         padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-        child: ConstrainedBox(
+        semanticLabel: 'Prompt: $line',
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(
             minHeight:
                 (isTouch(context) ? ControlSize.xl : ControlSize.md).height,
@@ -836,14 +839,14 @@ class JumpToLatestButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final shown = newCount > 0 ? '$label · $newCount new' : label;
-    return Semantics(
-      button: true,
-      label: shown,
-      excludeSemantics: true,
-      child: TouchArea(
-        minHeight: isTouch(context) ? ControlSize.xl.height : 0,
-        child: Hover(
-          onTap: onTap,
+    return TouchArea(
+      minHeight: isTouch(context) ? ControlSize.xl.height : 0,
+      child: LocalActions(
+        enabled: true,
+        child: Pressable(
+          intent: LocalIntent(onTap),
+          control: JumpToLatestButton,
+          touchTarget: false,
           lift: 0,
           borderRadius: Radii.pill,
           background: color ?? t.surface,
@@ -853,7 +856,8 @@ class JumpToLatestButton extends StatelessWidget {
             horizontal: Space.md,
             vertical: isTouch(context) ? Space.sm : Space.xs,
           ),
-          child: Row(
+          semanticLabel: shown,
+          builder: (context, state) => Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               glyphIcon(glyphArrowDown, size: IconSize.xs.px, color: t.ink),

@@ -9,6 +9,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
 import 'transcript_support.dart';
@@ -170,18 +171,22 @@ class _FileEditRowState extends State<FileEditRow> {
                     child: LayoutBuilder(
                       builder: (context, box) {
                         final tight = box.maxWidth < KitSizes.editRowCounts;
-                        return Semantics(
-                          button: hasBody,
-                          expanded: hasBody ? open : null,
-                          label: '$verb ${diff.path}, +$added −$removed',
-                          excludeSemantics: true,
-                          child: Hover(
-                            onTap: hasBody
-                                ? () => setState(() => _open = !_open)
+                        return LocalActions(
+                          enabled: hasBody,
+                          child: Pressable(
+                            intent: hasBody
+                                ? LocalIntent(
+                                    () => setState(() => _open = !_open),
+                                  )
                                 : null,
+                            control: FileEditRow,
+                            touchTarget: false,
                             lift: 0,
                             radius: Radii.sm,
-                            child: ConstrainedBox(
+                            semanticLabel:
+                                '$verb ${diff.path}, +$added −$removed',
+                            expanded: hasBody ? open : null,
+                            builder: (context, state) => ConstrainedBox(
                               constraints: BoxConstraints(
                                 minHeight:
                                     (isTouch(context)

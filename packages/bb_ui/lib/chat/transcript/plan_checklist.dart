@@ -5,6 +5,8 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import 'transcript_support.dart';
 
 class PlanChecklist extends StatefulWidget {
@@ -36,17 +38,18 @@ class _PlanChecklistState extends State<PlanChecklist> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(
-            button: true,
-            expanded: _open,
-            label: 'Plan, $done of ${items.length} done',
-            excludeSemantics: true,
-            child: Hover(
-              onTap: () => setState(() => _open = !_open),
+          LocalActions(
+            enabled: true,
+            child: Pressable(
+              intent: LocalIntent(() => setState(() => _open = !_open)),
+              control: PlanChecklist,
+              touchTarget: false,
               lift: 0,
               borderRadius: Radii.field,
               padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.sm, 0),
-              child: ConstrainedBox(
+              semanticLabel: 'Plan, $done of ${items.length} done',
+              expanded: _open,
+              builder: (context, state) => ConstrainedBox(
                 constraints: BoxConstraints(
                   minHeight: t.metrics.listRow.height,
                 ),

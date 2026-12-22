@@ -26,6 +26,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import 'composer_parts.dart';
 
 /// A pending [question] request and its answers.
@@ -611,18 +613,19 @@ class _QuestionTab extends StatelessWidget {
     final color = done ? t.constructiveInk : (active ? t.ink : t.muted);
     final style = ts(t.typeScale.uiSmall, color, weight: Weight.strong);
     final h = (isTouch(t) ? ControlSize.md : ControlSize.sm).height;
-    return Semantics(
-      button: true,
-      selected: active,
-      label: done
-          ? '$header, answered'
-          : (skipped ? '$header, skipped' : header),
-      excludeSemantics: true,
-      onTap: onTap,
-      child: TouchArea(
-        minHeight: isTouch(t) ? ControlSize.xl.height : 0,
-        child: Hover(
-          onTap: onTap,
+    return TouchArea(
+      minHeight: isTouch(t) ? ControlSize.xl.height : 0,
+      child: LocalActions(
+        enabled: true,
+        child: Pressable(
+          intent: LocalIntent(onTap),
+          control: _QuestionTab,
+          touchTarget: false,
+          semanticLabel: done
+              ? '$header, answered'
+              : (skipped ? '$header, skipped' : header),
+          selected: active,
+          selectedColor: active ? t.colors.bgSelectedBlock : null,
           borderRadius: Radii.pill,
           background: active ? t.colors.bgSelectedBlock : null,
           hoverBackground: active ? t.colors.bgSelectedBlock : t.hover,
@@ -630,7 +633,7 @@ class _QuestionTab extends StatelessWidget {
           border: Border.all(color: active ? t.seam : t.colors.borderSubtle),
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
           // Inside the hairline border; grows with the text size.
-          child: ConstrainedBox(
+          builder: (context, state) => ConstrainedBox(
             constraints: BoxConstraints(minHeight: h - 2 * Stroke.hair),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -1026,16 +1029,16 @@ class _SkipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return Semantics(
-      button: true,
-      label: 'Skip',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Hover(
-        onTap: onTap,
+    return LocalActions(
+      enabled: true,
+      child: Pressable(
+        intent: LocalIntent(onTap),
+        control: _SkipButton,
+        touchTarget: false,
+        semanticLabel: 'Skip',
         borderRadius: BorderRadius.circular(Radii.md),
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: t.metrics.row.height),
           child: Center(
             widthFactor: 1,

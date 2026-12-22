@@ -75,7 +75,8 @@ class Pressable extends StatefulWidget {
     this.onSecondaryTap,
   });
 
-  /// What a tap does. Null is read-only and never enabled.
+  /// What a tap does. Null is read-only: never enabled, and plain content to
+  /// a screen reader.
   final Intent? intent;
 
   /// The public widget drawing this control, for [ControlMark].
@@ -176,8 +177,9 @@ class _PressableState extends State<Pressable> {
         widget.intent != null || widget.controlKey is ValueKey<String>;
     final surface = Semantics(
       container: !marked,
-      button: true,
-      enabled: enabled,
+      // Read-only content is not a disabled button.
+      button: widget.intent != null,
+      enabled: widget.intent != null ? enabled : null,
       selected: widget.selected ? true : null,
       expanded: widget.expanded,
       toggled: widget.toggled,

@@ -22,6 +22,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/local_intent.dart';
+import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
 
 // The composer's own commands. Each control below sends one of these and the
@@ -952,14 +954,15 @@ class ComposerModeToggle extends StatelessWidget {
 
   Widget _segment(BbTheme t, String label, ComposerMode value) {
     final on = mode == value;
-    return Semantics(
-      button: true,
-      selected: on,
-      label: label,
-      excludeSemantics: true,
-      onTap: () => onChanged(value),
-      child: Hover(
-        onTap: () => onChanged(value),
+    return LocalActions(
+      enabled: true,
+      child: Pressable(
+        intent: LocalIntent(() => onChanged(value)),
+        control: ComposerModeToggle,
+        touchTarget: false,
+        semanticLabel: label,
+        selected: on,
+        selectedColor: on ? t.surface : null,
         borderRadius: BorderRadius.circular(Radii.md),
         lift: 0,
         background: on ? t.surface : null,
@@ -973,7 +976,7 @@ class ComposerModeToggle extends StatelessWidget {
               ]
             : null,
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        child: ConstrainedBox(
+        builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: ControlSize.xs.height),
           child: Center(
             widthFactor: 1,
