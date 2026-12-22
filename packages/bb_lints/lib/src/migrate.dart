@@ -85,7 +85,9 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
       var source = result.content;
       if (edits.isNotEmpty) {
         source = applyEdits(source, edits);
-        if (options.tokens) source = _ensureImport(source, result.unit, options);
+        if (options.tokens) {
+          source = _ensureImport(source, result.unit, options);
+        }
       }
       // On the edited text, so the line added above counts as well.
       if (options.imports) source = migrateImports(source);
