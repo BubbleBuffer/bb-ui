@@ -1,0 +1,862 @@
+// A page described as plain data: finished strings and values, with no
+// expressions. The owner computes a new description when something changes.
+
+const _surfaceVersion = 1;
+const _maxDepth = 8;
+const _maxNodes = 2000;
+const _minProgress = 0.0;
+const _maxProgress = 1.0;
+const _defaultSave = 'Save';
+
+/// A page sent by an app or extension to be drawn by the kit.
+class Surface {
+  const Surface({this.title, this.children = const []});
+
+  factory Surface.fromJson(Object? json) => _SurfaceParser().surface(json);
+
+  final String? title;
+  final List<SurfaceNode> children;
+
+  Map<String, Object?> toJson() => {
+    'v': _surfaceVersion,
+    if (title != null) 'title': title,
+    'children': [for (final child in children) child.toJson()],
+  };
+}
+
+/// One part of a [Surface].
+sealed class SurfaceNode {
+  const SurfaceNode();
+
+  factory SurfaceNode.fromJson(Object? json) => _SurfaceParser().single(json);
+
+  Map<String, Object?> toJson();
+}
+
+/// What text a [TextNode] means.
+enum TextTone { normal, muted, danger }
+
+/// What a [NoticeNode] says, before mapping to `NoticeBanner`'s kinds.
+enum SurfaceNoticeTone { info, warning, danger }
+
+/// What a [StatusNode] reports, before mapping to `StatusPill`'s kinds.
+enum StatusTone { neutral, good, warning, danger }
+
+/// The button presets a [ButtonNode] can ask for.
+enum ButtonKind { primary, secondary, quiet, danger }
+
+/// How a [ChoiceNode] is shown.
+enum ChoiceStyle { segmented, menu }
+
+/// A titled group of nodes.
+class SectionNode extends SurfaceNode {
+  const SectionNode({
+    required this.title,
+    this.action,
+    this.children = const [],
+  });
+
+  final String title;
+  final ButtonNode? action;
+  final List<SurfaceNode> children;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'section',
+    'title': title,
+    if (action != null) 'action': action!.toJson(),
+    'children': [for (final child in children) child.toJson()],
+  };
+}
+
+/// One setting: a label, optional description and trailing node.
+class RowNode extends SurfaceNode {
+  const RowNode({
+    required this.label,
+    this.description,
+    this.stacked = false,
+    this.trailing,
+  });
+
+  final String label;
+  final String? description;
+  final bool stacked;
+  final SurfaceNode? trailing;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'row',
+    'label': label,
+    if (description != null) 'description': description,
+    if (stacked) 'stacked': true,
+    if (trailing != null) 'trailing': trailing!.toJson(),
+  };
+}
+
+/// A bordered card with an optional heading and children.
+class CardNode extends SurfaceNode {
+  const CardNode({this.title, this.detail, this.children = const []});
+
+  final String? title;
+  final String? detail;
+  final List<SurfaceNode> children;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'card',
+    if (title != null) 'title': title,
+    if (detail != null) 'detail': detail,
+    'children': [for (final child in children) child.toJson()],
+  };
+}
+
+/// A bordered list of rows, with an optional empty node.
+class ListNode extends SurfaceNode {
+  const ListNode({this.items = const [], this.empty});
+
+  final List<ListItem> items;
+  final EmptyNode? empty;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'list',
+    'items': [for (final item in items) item.toJson()],
+    if (empty != null) 'empty': empty!.toJson(),
+  };
+}
+
+/// A group of label/value pairs.
+class FactsNode extends SurfaceNode {
+  const FactsNode({this.items = const []});
+
+  final List<FactItem> items;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'facts',
+    'items': [for (final item in items) item.toJson()],
+  };
+}
+
+/// One line of finished text.
+class TextNode extends SurfaceNode {
+  const TextNode({
+    required this.text,
+    this.tone = TextTone.normal,
+    this.mono = false,
+  });
+
+  final String text;
+  final TextTone tone;
+  final bool mono;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'text',
+    'text': text,
+    'tone': tone.name,
+    if (mono) 'mono': true,
+  };
+}
+
+/// An inline notice.
+class NoticeNode extends SurfaceNode {
+  const NoticeNode({
+    required this.tone,
+    required this.title,
+    this.message,
+    this.action,
+  });
+
+  final SurfaceNoticeTone tone;
+  final String title;
+  final String? message;
+  final ButtonNode? action;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'notice',
+    'tone': tone.name,
+    'title': title,
+    if (message != null) 'message': message,
+    if (action != null) 'action': action!.toJson(),
+  };
+}
+
+/// An empty state with an optional icon and action.
+class EmptyNode extends SurfaceNode {
+  const EmptyNode({required this.title, this.message, this.icon, this.action});
+
+  final String title;
+  final String? message;
+  final String? icon;
+  final ButtonNode? action;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'empty',
+    'title': title,
+    if (message != null) 'message': message,
+    if (icon != null) 'icon': icon,
+    if (action != null) 'action': action!.toJson(),
+  };
+}
+
+/// A progress bar, determinate when [value] is given and busy when null.
+class ProgressNode extends SurfaceNode {
+  const ProgressNode({this.value, this.label});
+
+  final double? value;
+  final String? label;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'progress',
+    if (value != null) 'value': value,
+    if (label != null) 'label': label,
+  };
+}
+
+/// A row of buttons in a wrap.
+class ActionsNode extends SurfaceNode {
+  const ActionsNode({this.children = const []});
+
+  final List<ButtonNode> children;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'actions',
+    'children': [for (final child in children) child.toJson()],
+  };
+}
+
+/// A switch and its labels.
+class ToggleNode extends SurfaceNode {
+  const ToggleNode({
+    required this.id,
+    required this.value,
+    this.label,
+    this.name,
+    this.enabled = true,
+    this.pending = false,
+  });
+
+  final String id;
+  final bool value;
+  final String? label;
+  final String? name;
+  final bool enabled;
+  final bool pending;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'toggle',
+    'id': id,
+    'value': value,
+    if (label != null) 'label': label,
+    if (name != null) 'name': name,
+    if (!enabled) 'enabled': false,
+    if (pending) 'pending': true,
+  };
+}
+
+/// One option of a [ChoiceNode].
+class ChoiceOption {
+  const ChoiceOption({required this.value, required this.label});
+
+  final Object? value;
+  final String label;
+
+  Map<String, Object?> toJson() => {'value': value, 'label': label};
+}
+
+/// A choice shown as segments or as a menu button.
+class ChoiceNode extends SurfaceNode {
+  const ChoiceNode({
+    required this.id,
+    this.value,
+    this.options = const [],
+    this.style = ChoiceStyle.segmented,
+    this.enabled = true,
+  });
+
+  final String id;
+  final Object? value;
+  final List<ChoiceOption> options;
+  final ChoiceStyle style;
+  final bool enabled;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'choice',
+    'id': id,
+    if (value != null) 'value': value,
+    'options': [for (final option in options) option.toJson()],
+    'style': style.name,
+    if (!enabled) 'enabled': false,
+  };
+}
+
+/// A text field whose draft is edited in the view and saved back as an
+/// intent.
+class FieldNode extends SurfaceNode {
+  const FieldNode({
+    required this.id,
+    required this.value,
+    this.placeholder,
+    this.mono = false,
+    this.error,
+    this.required,
+    this.save = _defaultSave,
+    this.enabled = true,
+  });
+
+  final String id;
+  final String value;
+  final String? placeholder;
+  final bool mono;
+  final String? error;
+  final String? required;
+  final String save;
+  final bool enabled;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'field',
+    'id': id,
+    'value': value,
+    if (placeholder != null) 'placeholder': placeholder,
+    if (mono) 'mono': true,
+    if (error != null) 'error': error,
+    if (required != null) 'required': required,
+    if (save != _defaultSave) 'save': save,
+    if (!enabled) 'enabled': false,
+  };
+}
+
+/// The confirmation a [ButtonNode] asks for before sending its intent.
+class ConfirmSpec {
+  const ConfirmSpec({
+    required this.title,
+    required this.confirmLabel,
+    this.message,
+    this.danger = false,
+  });
+
+  final String title;
+  final String confirmLabel;
+  final String? message;
+  final bool danger;
+
+  Map<String, Object?> toJson() => {
+    'title': title,
+    'message': message,
+    'confirmLabel': confirmLabel,
+    'danger': danger,
+  };
+}
+
+/// A button preset and the value its intent carries.
+class ButtonNode extends SurfaceNode {
+  const ButtonNode({
+    required this.id,
+    required this.label,
+    this.kind = ButtonKind.primary,
+    this.icon,
+    this.value,
+    this.enabled = true,
+    this.busy = false,
+    this.confirm,
+  });
+
+  final String id;
+  final String label;
+  final ButtonKind kind;
+  final String? icon;
+  final Object? value;
+  final bool enabled;
+  final bool busy;
+  final ConfirmSpec? confirm;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'button',
+    'id': id,
+    'label': label,
+    'kind': kind.name,
+    if (icon != null) 'icon': icon,
+    if (value != null) 'value': value,
+    if (!enabled) 'enabled': false,
+    if (busy) 'busy': true,
+    if (confirm != null) 'confirm': confirm!.toJson(),
+  };
+}
+
+/// A short status pill.
+class StatusNode extends SurfaceNode {
+  const StatusNode({required this.text, required this.tone});
+
+  final String text;
+  final StatusTone tone;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'status',
+    'text': text,
+    'tone': tone.name,
+  };
+}
+
+/// A node this version of the kit does not know.
+class UnknownNode extends SurfaceNode {
+  const UnknownNode({this.fallback}) : _originalType = null;
+  const UnknownNode._(this.fallback, this._originalType);
+
+  final String? fallback;
+  final String? _originalType;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': _originalType ?? 'unknown',
+    if (fallback != null) 'fallback': fallback,
+  };
+}
+
+/// One row in a [ListNode].
+class ListItem {
+  const ListItem({
+    required this.id,
+    required this.title,
+    this.detail,
+    this.meta,
+    this.icon,
+    this.status,
+    this.actions = const [],
+    this.selected = false,
+    this.tappable = false,
+  });
+
+  final String id;
+  final String title;
+  final String? detail;
+  final String? meta;
+  final String? icon;
+  final StatusNode? status;
+  final List<ButtonNode> actions;
+  final bool selected;
+  final bool tappable;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'title': title,
+    if (detail != null) 'detail': detail,
+    if (meta != null) 'meta': meta,
+    if (icon != null) 'icon': icon,
+    if (status != null) 'status': status!.toJson(),
+    'actions': [for (final action in actions) action.toJson()],
+    if (selected) 'selected': true,
+    if (tappable) 'tappable': true,
+  };
+}
+
+/// One label/value pair in a [FactsNode].
+class FactItem {
+  const FactItem({required this.label, required this.value, this.copy = false});
+
+  final String label;
+  final String value;
+  final bool copy;
+
+  Map<String, Object?> toJson() => {
+    'label': label,
+    'value': value,
+    if (copy) 'copy': true,
+  };
+}
+
+class _SurfaceParser {
+  int _nodes = 0;
+
+  // Drafts are kept per field id, so two fields cannot share one.
+  final _fieldIds = <String>{};
+
+  Surface surface(Object? json) {
+    try {
+      if (json is! Map) return const Surface();
+      final title = _string(json['title']);
+      final rawChildren = json['children'];
+      final children = <SurfaceNode>[];
+      if (rawChildren is List) {
+        for (final raw in rawChildren) {
+          final child = _child(raw, 1);
+          if (child == null) break;
+          children.add(child);
+        }
+      }
+      return Surface(title: title, children: children);
+    } catch (_) {
+      return const Surface();
+    }
+  }
+
+  SurfaceNode single(Object? json) {
+    try {
+      return _child(json, 1) ?? const UnknownNode();
+    } catch (_) {
+      return const UnknownNode();
+    }
+  }
+
+  SurfaceNode? _child(Object? json, int depth) {
+    if (_nodes >= _maxNodes) return null;
+    _nodes++;
+    if (depth > _maxDepth) return const UnknownNode();
+    try {
+      return _node(json, depth);
+    } catch (_) {
+      return const UnknownNode();
+    }
+  }
+
+  SurfaceNode _node(Object? json, int depth) {
+    if (json is! Map) return const UnknownNode();
+    final type = json['type'];
+    final fallback = _string(json['fallback']);
+    if (type is! String) return UnknownNode(fallback: fallback);
+    final parsed = switch (type) {
+      'section' => _section(json, depth),
+      'row' => _row(json, depth),
+      'card' => _card(json, depth),
+      'list' => _list(json, depth),
+      'facts' => _facts(json),
+      'text' => _text(json),
+      'notice' => _notice(json, depth),
+      'empty' => _empty(json, depth),
+      'progress' => _progress(json),
+      'actions' => _actions(json, depth),
+      'toggle' => _toggle(json),
+      'choice' => _choice(json),
+      'field' => _field(json),
+      'button' => _button(json, depth),
+      'status' => _status(json),
+      _ => null,
+    };
+    if (parsed != null) return parsed;
+    if (_knownTypes.contains(type)) {
+      return UnknownNode(fallback: fallback);
+    }
+    return UnknownNode._(fallback, type);
+  }
+
+  static const _knownTypes = {
+    'section',
+    'row',
+    'card',
+    'list',
+    'facts',
+    'text',
+    'notice',
+    'empty',
+    'progress',
+    'actions',
+    'toggle',
+    'choice',
+    'field',
+    'button',
+    'status',
+  };
+
+  SectionNode? _section(Map json, int depth) {
+    final title = _string(json['title']);
+    final children = _nodesList(json['children'], depth + 1);
+    if (title == null || children == null) return null;
+    ButtonNode? action;
+    final raw = json['action'];
+    if (raw is Map) {
+      final parsed = _child(raw, depth + 1);
+      if (parsed is ButtonNode) action = parsed;
+    }
+    return SectionNode(title: title, action: action, children: children);
+  }
+
+  RowNode? _row(Map json, int depth) {
+    final label = _string(json['label']);
+    if (label == null) return null;
+    SurfaceNode? trailing;
+    final raw = json['trailing'];
+    if (raw is Map) trailing = _child(raw, depth + 1);
+    return RowNode(
+      label: label,
+      description: _string(json['description']),
+      stacked: json['stacked'] == true,
+      trailing: trailing,
+    );
+  }
+
+  CardNode? _card(Map json, int depth) {
+    final children = _nodesList(json['children'], depth + 1);
+    if (children == null) return null;
+    return CardNode(
+      title: _string(json['title']),
+      detail: _string(json['detail']),
+      children: children,
+    );
+  }
+
+  ListNode? _list(Map json, int depth) {
+    final rawItems = json['items'];
+    if (rawItems is! List) return null;
+    final items = <ListItem>[];
+    final ids = <String>{};
+    for (final raw in rawItems) {
+      // One bad or repeated item is left out; the rest of the list stays.
+      final item = _listItem(raw, depth);
+      if (item != null && ids.add(item.id)) items.add(item);
+    }
+    EmptyNode? empty;
+    final rawEmpty = json['empty'];
+    if (rawEmpty is Map) {
+      final parsed = _child(rawEmpty, depth + 1);
+      if (parsed is EmptyNode) empty = parsed;
+    }
+    return ListNode(items: items, empty: empty);
+  }
+
+  ListItem? _listItem(Object? raw, int depth) {
+    if (raw is! Map) return null;
+    final id = _string(raw['id']);
+    final title = _string(raw['title']);
+    final actions = _buttons(raw['actions'], depth + 1);
+    if (id == null || title == null || actions == null) return null;
+    StatusNode? status;
+    final rawStatus = raw['status'];
+    if (rawStatus is Map) {
+      final parsed = _child(rawStatus, depth + 1);
+      if (parsed is StatusNode) status = parsed;
+    }
+    return ListItem(
+      id: id,
+      title: title,
+      detail: _string(raw['detail']),
+      meta: _string(raw['meta']),
+      icon: _string(raw['icon']),
+      status: status,
+      actions: actions,
+      selected: raw['selected'] == true,
+      tappable: raw['tappable'] == true,
+    );
+  }
+
+  FactsNode? _facts(Map json) {
+    final rawItems = json['items'];
+    if (rawItems is! List) return null;
+    final items = <FactItem>[];
+    for (final raw in rawItems) {
+      if (raw is! Map) return null;
+      final label = _string(raw['label']);
+      final value = _string(raw['value']);
+      if (label == null || value == null) return null;
+      items.add(
+        FactItem(label: label, value: value, copy: raw['copy'] == true),
+      );
+    }
+    return FactsNode(items: items);
+  }
+
+  TextNode? _text(Map json) {
+    final text = _string(json['text']);
+    final tone = switch (json['tone']) {
+      'normal' || null => TextTone.normal,
+      'muted' => TextTone.muted,
+      'danger' => TextTone.danger,
+      _ => null,
+    };
+    if (text == null || tone == null) return null;
+    return TextNode(text: text, tone: tone, mono: json['mono'] == true);
+  }
+
+  NoticeNode? _notice(Map json, int depth) {
+    final tone = switch (json['tone']) {
+      'info' => SurfaceNoticeTone.info,
+      'warning' => SurfaceNoticeTone.warning,
+      'danger' => SurfaceNoticeTone.danger,
+      _ => null,
+    };
+    final title = _string(json['title']);
+    if (tone == null || title == null) return null;
+    return NoticeNode(
+      tone: tone,
+      title: title,
+      message: _string(json['message']),
+      action: _optionalButton(json['action'], depth + 1),
+    );
+  }
+
+  EmptyNode? _empty(Map json, int depth) {
+    final title = _string(json['title']);
+    if (title == null) return null;
+    return EmptyNode(
+      title: title,
+      message: _string(json['message']),
+      icon: _string(json['icon']),
+      action: _optionalButton(json['action'], depth + 1),
+    );
+  }
+
+  ProgressNode? _progress(Map json) {
+    double? value;
+    final raw = json['value'];
+    if (raw is num) {
+      final d = raw.toDouble();
+      if (d.isFinite && d >= _minProgress && d <= _maxProgress) value = d;
+    }
+    return ProgressNode(value: value, label: _string(json['label']));
+  }
+
+  ActionsNode? _actions(Map json, int depth) {
+    final children = _buttons(json['children'], depth + 1);
+    if (children == null) return null;
+    return ActionsNode(children: children);
+  }
+
+  ToggleNode? _toggle(Map json) {
+    final id = _string(json['id']);
+    final value = json['value'];
+    if (id == null || value is! bool) return null;
+    return ToggleNode(
+      id: id,
+      value: value,
+      label: _string(json['label']),
+      name: _string(json['name']),
+      enabled: json['enabled'] != false,
+      pending: json['pending'] == true,
+    );
+  }
+
+  ChoiceNode? _choice(Map json) {
+    final id = _string(json['id']);
+    final style = switch (json['style']) {
+      'segmented' => ChoiceStyle.segmented,
+      'menu' => ChoiceStyle.menu,
+      null => ChoiceStyle.segmented,
+      _ => null,
+    };
+    final rawOptions = json['options'];
+    if (id == null || style == null || rawOptions is! List) return null;
+    final options = <ChoiceOption>[];
+    for (final raw in rawOptions) {
+      if (raw is! Map) return null;
+      final label = _string(raw['label']);
+      if (label == null || !raw.containsKey('value') || raw['value'] == null) {
+        return null;
+      }
+      options.add(ChoiceOption(value: raw['value'], label: label));
+    }
+    return ChoiceNode(
+      id: id,
+      value: json['value'],
+      options: options,
+      style: style,
+      enabled: json['enabled'] != false,
+    );
+  }
+
+  FieldNode? _field(Map json) {
+    final id = _string(json['id']);
+    final value = _string(json['value']);
+    if (id == null || value == null || !_fieldIds.add(id)) return null;
+    final save = _string(json['save']);
+    return FieldNode(
+      id: id,
+      value: value,
+      placeholder: _string(json['placeholder']),
+      mono: json['mono'] == true,
+      error: _string(json['error']),
+      required: _string(json['required']),
+      save: save ?? _defaultSave,
+      enabled: json['enabled'] != false,
+    );
+  }
+
+  ButtonNode? _button(Map json, int depth) {
+    final id = _string(json['id']);
+    final label = _string(json['label']);
+    final kind = switch (json['kind']) {
+      'primary' => ButtonKind.primary,
+      'secondary' || null => ButtonKind.secondary,
+      'quiet' => ButtonKind.quiet,
+      'danger' => ButtonKind.danger,
+      _ => null,
+    };
+    if (id == null || label == null || kind == null) return null;
+    ConfirmSpec? confirm;
+    final rawConfirm = json['confirm'];
+    // A button that should ask first never runs without asking.
+    if (rawConfirm != null) {
+      if (rawConfirm is! Map) return null;
+      final title = _string(rawConfirm['title']);
+      final confirmLabel = _string(rawConfirm['confirmLabel']);
+      if (title == null || confirmLabel == null) return null;
+      confirm = ConfirmSpec(
+        title: title,
+        message: _string(rawConfirm['message']),
+        confirmLabel: confirmLabel,
+        danger: rawConfirm['danger'] == true,
+      );
+    }
+    return ButtonNode(
+      id: id,
+      label: label,
+      kind: kind,
+      icon: _string(json['icon']),
+      value: json['value'],
+      enabled: json['enabled'] != false,
+      busy: json['busy'] == true,
+      confirm: confirm,
+    );
+  }
+
+  StatusNode? _status(Map json) {
+    final text = _string(json['text']);
+    final tone = switch (json['tone']) {
+      'neutral' => StatusTone.neutral,
+      'good' => StatusTone.good,
+      'warning' => StatusTone.warning,
+      'danger' => StatusTone.danger,
+      _ => null,
+    };
+    if (text == null || tone == null) return null;
+    return StatusNode(text: text, tone: tone);
+  }
+
+  ButtonNode? _optionalButton(Object? raw, int depth) {
+    if (raw is! Map) return null;
+    final parsed = _child(raw, depth);
+    return parsed is ButtonNode ? parsed : null;
+  }
+
+  List<SurfaceNode>? _nodesList(Object? raw, int depth) {
+    if (raw is! List) return null;
+    final out = <SurfaceNode>[];
+    for (final item in raw) {
+      final node = _child(item, depth);
+      if (node == null) break;
+      out.add(node);
+    }
+    return out;
+  }
+
+  List<ButtonNode>? _buttons(Object? raw, int depth) {
+    if (raw is! List) return null;
+    final out = <ButtonNode>[];
+    for (final item in raw) {
+      final node = _child(item, depth);
+      if (node == null) break;
+      if (node is! ButtonNode) return null;
+      out.add(node);
+    }
+    return out;
+  }
+
+  static String? _string(Object? value) => value is String ? value : null;
+}

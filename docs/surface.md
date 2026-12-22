@@ -1,0 +1,258 @@
+# SurfaceView: pages from JSON
+
+`SurfaceView` draws a page from a plain JSON description using existing kit
+components. Every user action comes back as one `SurfaceIntent`. It is its own
+library: `import 'package:bb_ui/surface.dart';`.
+
+## Rules
+
+- The description holds finished values: no expressions, conditions, bindings
+  or templates. The owner computes and sends a new description when something
+  changes.
+- The description says what is shown, never colours, sizes or positions.
+- Compose existing kit widgets only. Draw no new control, and use tokens only,
+  with no loose numbers.
+- Nothing in a description can crash the app. A wrong or unknown node becomes
+  an `UnknownNode` and draws a short muted line: its `fallback`, or "This part
+  needs a newer version of the app."
+- A missing required field or a wrong type makes that node an `UnknownNode`.
+  An optional field of a wrong type is ignored.
+- Depth over 8 gives an `UnknownNode`; after 2000 nodes in total the rest is
+  dropped.
+- A bad or repeated list item is left out; the rest of the list stays. Two
+  fields with one `id` draw the first and an `UnknownNode`. Other controls may
+  share an `id`, such as one "delete" button per row told apart by `value`.
+- A button whose `confirm` is incomplete is an `UnknownNode`: it never runs
+  without asking.
+- `v: 1` is written by `toJson`; a higher `v` still parses.
+- Icons are `Ico` value names; an unknown name draws no icon.
+
+## Format
+
+A surface is `{"v": 1, "title": "Settings", "children": [...]}`. Optional
+fields are omitted from `toJson` when null or default. `type` is the name of
+the node below.
+
+| type | class | fields | drawn with |
+|---|---|---|---|
+| `section` | `SectionNode` | `title`, `action?` (button), `children` | `SettingsHeading(top: Space.xl unless first child of the surface)` then children |
+| `row` | `RowNode` | `label`, `description?`, `stacked=false`, `trailing?` (node) | `SettingsRow` |
+| `card` | `CardNode` | `title?`, `detail?`, `children` | bordered box: `c.border`, radius `context.shape.field`, children separated by `HLine`, each padded `Space.md` |
+| `list` | `ListNode` | `items: [ListItem]`, `empty?` (`EmptyNode`) | same bordered box; one row per item; the empty node when items is empty |
+| `facts` | `FactsNode` | `items: [{label, value, copy=false}]` | `KeyValueRow` (`CopyableText` inline when `copy`) |
+| `text` | `TextNode` | `text`, `tone=normal` (`normal`, `muted`, `danger`), `mono=false` | `Text`; `danger` is a `Semantics` live region |
+| `notice` | `NoticeNode` | `tone` (`info`, `warning`, `danger`), `title`, `message?`, `action?` | `NoticeBanner` |
+| `empty` | `EmptyNode` | `title`, `message?`, `icon?`, `action?` | `EmptyState` |
+| `progress` | `ProgressNode` | `value?` (0..1, null = busy), `label?` | `ProgressBar` with the label above |
+| `actions` | `ActionsNode` | `children: [ButtonNode]` | `Wrap`, gaps `Space.sm` |
+| `toggle` | `ToggleNode` | `id`, `value`, `label?`, `name?`, `enabled=true`, `pending=false` | `Toggle` |
+| `choice` | `ChoiceNode` | `id`, `value?`, `options: [{value, label}]`, `style=segmented` (`segmented`, `menu`), `enabled=true` | `Segmented` or `SelectButton` |
+| `field` | `FieldNode` | `id`, `value`, `placeholder?`, `mono=false`, `error?`, `required?`, `save="Save"`, `enabled=true` | `SettingsField`; see Field behaviour |
+| `button` | `ButtonNode` | `id`, `label`, `kind=secondary` (`primary`, `secondary`, `quiet`, `danger`), `icon?`, `value?`, `enabled=true`, `busy=false`, `confirm? {title, message, confirmLabel, danger}` | `Button` presets |
+| `status` | `StatusNode` | `text`, `tone` (`neutral`, `good`, `warning`, `danger`) | `StatusPill` |
+| anything else | `UnknownNode` | `fallback?` | muted text: `fallback`, or "This part needs a newer version of the app." |
+
+`ListItem` has `id`, `title`, `detail?`, `meta?`, `icon?`, `status?`
+(`StatusNode`), `actions: [ButtonNode]`, `selected=false`, `tappable=false`.
+List rows lay out the icon, a title of one or two lines with `meta` and
+`detail` in muted `uiSmall`, the status, then actions as quiet buttons. The
+row uses `InlineOrStacked` so actions move below on a narrow width; a
+tappable row reuses `Pressable`.
+
+`NoticeNode` tones map to `NoticeBanner` kinds: `info` → `info`, `warning` →
+`attention`, `danger` → `danger`. `StatusNode` tones map to `StatusPill`:
+`neutral` → `neutral`, `good` → `positive`, `warning` → `attention`, `danger` →
+`danger`.
+
+## Inputs and keys
+
+`SurfaceView` is a `Column` (`crossAxisAlignment.stretch`,
+`mainAxisSize.min`), does not scroll and does not draw `title`; the page
+around it does that. A control's `id` is the key tests and agents address:
+
+- `ValueKey('<id>')` on a toggle, menu choice, button, field input
+  (`fieldKey`) and list item.
+- Segmented options: `ValueKey('<id>-<value>')`.
+- Field: `ValueKey('<id>-save')`, `ValueKey('<id>-cancel')` and
+  `ValueKey('<id>-error')`.
+
+## Events
+
+`SurfaceIntent(id, value)` extends `ValueIntent`. The app answers with one
+`IntentAction<SurfaceIntent>` above the view. Without one, controls are
+disabled, as everywhere in the kit. A node with `enabled: false` draws the
+kit's normal disabled look by placing an `Actions` with a disabled
+`SurfaceIntent` action directly around that control.
+
+- Toggle: `SurfaceIntent(id, newBool)`
+- Choice (segmented or menu): `SurfaceIntent(id, optionValue)`
+- Field save: `SurfaceIntent(id, trimmedText)`
+- Button: `SurfaceIntent(id, value)`
+- List item tap: `SurfaceIntent(id, null)`
+
+A button with `confirm` calls `showConfirm` first and sends the intent only
+when confirmed.
+
+## Field behaviour
+
+The view holds the draft; the description holds the stored value. While
+`draft.trim()` differs from the stored value, the view shows a
+`PrimaryButton` (`save`, `ControlSize.lg`) and a `SecondaryButton` ("Cancel",
+`lg`) below the field, with `Space.lg` above and `Space.sm` between. Enter
+saves too. If `required` is set and the trimmed text is empty, saving shows
+that message and sends nothing. Cancel restores the stored value and hides
+the error until the text is edited or a different `error` arrives. When a new
+description changes the stored value and the draft is not dirty, the text
+follows; a dirty draft is kept. State survives a new description with the
+same `id`. Error text is `ts(context.type.ui, dangerInk)` in a live region
+with a `Space.sm` gap.
+
+## Full example
+
+```json
+{
+  "v": 1,
+  "title": "Notes",
+  "children": [
+    {
+      "type": "section",
+      "title": "General",
+      "action": {
+        "type": "button",
+        "id": "add-note",
+        "label": "Add",
+        "kind": "secondary",
+        "icon": "plus",
+        "value": "add"
+      },
+      "children": [
+        {
+          "type": "row",
+          "label": "Sync",
+          "description": "Keep notes the same on every device.",
+          "trailing": {
+            "type": "toggle",
+            "id": "sync",
+            "value": true,
+            "name": "Sync"
+          }
+        },
+        {
+          "type": "row",
+          "label": "Theme",
+          "trailing": {
+            "type": "choice",
+            "id": "theme",
+            "value": "light",
+            "style": "segmented",
+            "options": [
+              {"value": "light", "label": "Light"},
+              {"value": "dark", "label": "Dark"}
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "id": "display-name",
+          "value": "Notes",
+          "placeholder": "Display name",
+          "required": "Enter a display name.",
+          "save": "Save"
+        },
+        {
+          "type": "actions",
+          "children": [
+            {
+              "type": "button",
+              "id": "save-settings",
+              "label": "Save changes",
+              "kind": "primary",
+              "icon": "check",
+              "value": "save"
+            },
+            {
+              "type": "button",
+              "id": "delete-settings",
+              "label": "Delete",
+              "kind": "danger",
+              "value": "delete",
+              "confirm": {
+                "title": "Delete these settings?",
+                "message": "This cannot be undone.",
+                "confirmLabel": "Delete",
+                "danger": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Workspace",
+      "detail": "Facts about this note",
+      "children": [
+        {
+          "type": "facts",
+          "items": [
+            {"label": "Workspace", "value": "Notes"},
+            {"label": "Device", "value": "acme-01", "copy": true}
+          ]
+        },
+        {
+          "type": "progress",
+          "value": 0.6,
+          "label": "Syncing 3 of 5 notes"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "id": "note-review",
+          "title": "Weekly review",
+          "detail": "Last edited today",
+          "meta": "2 pages",
+          "icon": "page",
+          "status": {"type": "status", "text": "Ready", "tone": "good"},
+          "actions": [
+            {
+              "type": "button",
+              "id": "open-review",
+              "label": "Open",
+              "kind": "quiet",
+              "value": "open-review"
+            }
+          ],
+          "tappable": true
+        }
+      ],
+      "empty": {
+        "type": "empty",
+        "title": "No notes yet",
+        "message": "Create a note to see it here.",
+        "icon": "inbox",
+        "action": {
+          "type": "button",
+          "id": "new-note",
+          "label": "New note",
+          "kind": "primary",
+          "value": "new"
+        }
+      }
+    },
+    {
+      "type": "notice",
+      "tone": "info",
+      "title": "Tip",
+      "message": "Changes sync when you are online."
+    },
+    {
+      "type": "text",
+      "text": "Finished values only.",
+      "tone": "muted"
+    }
+  ]
+}
+```
