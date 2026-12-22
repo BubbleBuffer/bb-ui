@@ -14,6 +14,7 @@ import 'sections/navigation_section.dart';
 import 'sections/panels_section.dart';
 import 'sections/search_section.dart';
 import 'sections/status_section.dart';
+import 'sections/surface_section.dart';
 import 'sections/tokens_section.dart';
 
 /// Every section of the catalog, in page order.
@@ -25,6 +26,7 @@ final List<CatalogSection> sections = [
   dialogsSection,
   listsSection,
   panelsSection,
+  surfaceSection,
   statusSection,
   searchSection,
   devicesSection,

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.27.0
+
+New library `package:bb_ui/surface.dart`: `SurfaceView` draws a page from a
+plain JSON description (`Surface`), built from the kit's own components, and
+sends every user action back as one `SurfaceIntent`. The format is in
+`docs/surface.md`.
+
+By touch, a `Segmented` takes taps in a full tap target around it: a tap just
+above or below an option picks that option. It looks the same but is laid out
+at least that tall. `TouchArea` has an `inset` for controls with a frame.
+
 ## 0.26.2
 
 "Jump to latest" counts only rows that arrived below since the view left the

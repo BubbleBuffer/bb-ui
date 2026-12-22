@@ -11,6 +11,7 @@ import '../actions.dart';
 import '../dialogs/sheet.dart';
 import '../foundation/hover.dart';
 import '../foundation/local_intent.dart';
+import '../foundation/touch_area.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../menus/menu.dart';
@@ -464,7 +465,7 @@ class Segmented<T> extends StatelessWidget {
       return expand ? Expanded(child: segment) : segment;
     }
 
-    return Focus(
+    final track = Focus(
       skipTraversal: true,
       onKeyEvent: (node, event) => _handleKey(change, event),
       child: Container(
@@ -479,6 +480,14 @@ class Segmented<T> extends StatelessWidget {
           children: [for (final option in options) buildOption(option)],
         ),
       ),
+    );
+    if (!context.touch) return track;
+    return TouchArea(
+      minHeight: context.metrics.target.height,
+      // Padding and border, plus the line under the selected segment, which
+      // makes it taller than the others.
+      inset: Space.hair + Stroke.hair + Stroke.bold,
+      child: track,
     );
   }
 }

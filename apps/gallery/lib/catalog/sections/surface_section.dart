@@ -1,0 +1,349 @@
+import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/surface.dart';
+import 'package:flutter/widgets.dart';
+
+import '../catalog_model.dart';
+
+const _progressShare = 0.6;
+
+final surfaceSection = CatalogSection('surface', 'Surface', [
+  CatalogEntry(
+    'SurfaceView',
+    (context, _) => Examples([
+      Example(
+        'Settings',
+        Stage(
+          width: Widths.form,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: _LiveSurface(
+              Surface.fromJson({
+                'v': 1,
+                'title': 'Settings',
+                'children': [
+                  {
+                    'type': 'section',
+                    'title': 'Notes',
+                    'action': {
+                      'type': 'button',
+                      'id': 'new-note',
+                      'label': 'New',
+                      'kind': 'quiet',
+                      'icon': 'plus',
+                    },
+                    'children': [
+                      {
+                        'type': 'row',
+                        'label': 'Sync',
+                        'description': 'Keep notes the same on every device.',
+                        'trailing': {
+                          'type': 'toggle',
+                          'id': 'sync',
+                          'value': true,
+                          'name': 'Sync',
+                        },
+                      },
+                      {
+                        'type': 'row',
+                        'label': 'Theme',
+                        'description': 'Light or dark for this page.',
+                        'trailing': {
+                          'type': 'choice',
+                          'id': 'theme',
+                          'value': 'light',
+                          'style': 'segmented',
+                          'options': [
+                            {'value': 'light', 'label': 'Light'},
+                            {'value': 'dark', 'label': 'Dark'},
+                          ],
+                        },
+                      },
+                      {
+                        'type': 'row',
+                        'label': 'Language',
+                        'stacked': true,
+                        'trailing': {
+                          'type': 'choice',
+                          'id': 'language',
+                          'value': 'en',
+                          'style': 'menu',
+                          'options': [
+                            {'value': 'en', 'label': 'English'},
+                            {'value': 'de', 'label': 'German'},
+                          ],
+                        },
+                      },
+                      {
+                        'type': 'field',
+                        'id': 'display-name',
+                        'value': 'Notes',
+                        'placeholder': 'Display name',
+                      },
+                      {
+                        'type': 'actions',
+                        'children': [
+                          {
+                            'type': 'button',
+                            'id': 'save-settings',
+                            'label': 'Save changes',
+                            'kind': 'primary',
+                            'icon': 'check',
+                            'value': 'save',
+                          },
+                          {
+                            'type': 'button',
+                            'id': 'reset-settings',
+                            'label': 'Reset',
+                            'kind': 'secondary',
+                            'value': 'reset',
+                          },
+                        ],
+                      },
+                      {
+                        'type': 'notice',
+                        'tone': 'info',
+                        'title': 'Tip',
+                        'message': 'Changes sync when you are online.',
+                      },
+                    ],
+                  },
+                ],
+              }),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'List with actions',
+        Stage(
+          width: Widths.form,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: _LiveSurface(
+              Surface.fromJson({
+                'v': 1,
+                'children': [
+                  {
+                    'type': 'list',
+                    'items': [
+                      {
+                        'id': 'note-review',
+                        'title': 'Weekly review',
+                        'detail': 'Last edited today',
+                        'meta': '2 pages',
+                        'icon': 'page',
+                        'status': {
+                          'type': 'status',
+                          'text': 'Ready',
+                          'tone': 'good',
+                        },
+                        'actions': [
+                          {
+                            'type': 'button',
+                            'id': 'open-review',
+                            'label': 'Open',
+                            'kind': 'quiet',
+                            'value': 'open-review',
+                          },
+                        ],
+                        'selected': true,
+                        'tappable': true,
+                      },
+                      {
+                        'id': 'note-shopping',
+                        'title': 'Shopping list',
+                        'detail': 'Shared with the team',
+                        'meta': 'Updated yesterday',
+                        'icon': 'listChecks',
+                        'status': {
+                          'type': 'status',
+                          'text': 'Needs review',
+                          'tone': 'warning',
+                        },
+                        'actions': [
+                          {
+                            'type': 'button',
+                            'id': 'open-shopping',
+                            'label': 'Open',
+                            'kind': 'quiet',
+                            'value': 'open-shopping',
+                          },
+                        ],
+                        'tappable': true,
+                      },
+                    ],
+                  },
+                ],
+              }),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Empty',
+        Stage(
+          width: Widths.form,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: _LiveSurface(
+              Surface.fromJson({
+                'v': 1,
+                'children': [
+                  {
+                    'type': 'list',
+                    'items': [],
+                    'empty': {
+                      'type': 'empty',
+                      'title': 'No notes yet',
+                      'message': 'Create a note to see it here.',
+                      'icon': 'inbox',
+                      'action': {
+                        'type': 'button',
+                        'id': 'new-note-empty',
+                        'label': 'New note',
+                        'kind': 'primary',
+                        'value': 'new',
+                      },
+                    },
+                  },
+                ],
+              }),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Facts and progress',
+        Stage(
+          width: Widths.form,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: _LiveSurface(
+              Surface.fromJson({
+                'v': 1,
+                'children': [
+                  {
+                    'type': 'card',
+                    'title': 'Workspace',
+                    'detail': 'Facts about this note',
+                    'children': [
+                      {
+                        'type': 'facts',
+                        'items': [
+                          {'label': 'Workspace', 'value': 'Notes'},
+                          {
+                            'label': 'Device',
+                            'value': 'H4PD-R8TN-B7QK',
+                            'copy': true,
+                          },
+                          {'label': 'Plan', 'value': 'Personal'},
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    'type': 'progress',
+                    'value': _progressShare,
+                    'label': 'Syncing 3 of 5 notes',
+                  },
+                ],
+              }),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Unknown part',
+        Stage(
+          width: Widths.form,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: _LiveSurface(
+              Surface.fromJson({
+                'v': 1,
+                'children': [
+                  {
+                    'type': 'section',
+                    'title': 'Newer part',
+                    'children': [
+                      {
+                        'type': 'hologram',
+                        'fallback':
+                            'This part needs a newer version of the app.',
+                      },
+                    ],
+                  },
+                ],
+              }),
+            ),
+          ),
+        ),
+      ),
+    ]),
+    summary:
+        'Draws a page from a plain JSON description with the kit\'s '
+        'components and sends each action as a SurfaceIntent.',
+  ),
+]);
+
+class _LiveSurface extends StatefulWidget {
+  const _LiveSurface(this.surface);
+
+  final Surface surface;
+
+  @override
+  State<_LiveSurface> createState() => _LiveSurfaceState();
+}
+
+class _LiveSurfaceState extends State<_LiveSurface> {
+  late Surface _surface = widget.surface;
+
+  @override
+  void didUpdateWidget(_LiveSurface oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.surface, widget.surface)) {
+      _surface = widget.surface;
+    }
+  }
+
+  void _apply(SurfaceIntent intent) {
+    final json = _surface.toJson();
+    if (_setValue(json, intent)) {
+      setState(() => _surface = Surface.fromJson(json));
+    }
+  }
+
+  bool _setValue(Object? node, SurfaceIntent intent) {
+    if (node is Map<String, Object?>) {
+      if (node['id'] == intent.id) {
+        final type = node['type'];
+        if (type == 'toggle' && intent.value is bool) {
+          node['value'] = intent.value;
+          return true;
+        }
+        if ((type == 'choice' || type == 'field') && intent.value != null) {
+          node['value'] = intent.value;
+          return true;
+        }
+      }
+      for (final value in List<Object?>.of(node.values)) {
+        if (_setValue(value, intent)) return true;
+      }
+    } else if (node is List) {
+      for (final value in node) {
+        if (_setValue(value, intent)) return true;
+      }
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => Actions(
+    actions: {
+      SurfaceIntent: IntentAction<SurfaceIntent>(
+        (intent, context) => _apply(intent),
+      ),
+    },
+    child: SurfaceView(_surface),
+  );
+}

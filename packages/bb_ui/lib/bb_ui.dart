@@ -1,5 +1,5 @@
 /// BubbleBuffer UI primitives, without Material. The agent chat is its own
-/// library, `chat.dart`.
+/// library, `chat.dart`, and so are pages drawn from data, `surface.dart`.
 library;
 
 export 'actions.dart';

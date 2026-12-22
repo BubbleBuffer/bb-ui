@@ -1,0 +1,692 @@
+// SurfaceView: JSON round trips, never crashes on broken descriptions, each
+// control sends a SurfaceIntent, disabled controls stay disabled, field
+// drafts and confirmations behave.
+
+import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/surface.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  double width = 420,
+}) async {
+  tester.view.physicalSize = const Size(900, 1000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    AppTheme(
+      colors: AppColors.light,
+      density: Density.pointer,
+      child: WidgetsApp(
+        color: AppColors.light.bgPrimary,
+        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (context, _, _) => builder(context),
+        ),
+        home: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(width: width, child: child),
+        ),
+      ),
+    ),
+  );
+}
+
+Map<Type, Action<Intent>> _recording(List<SurfaceIntent> sent) => {
+  SurfaceIntent: IntentAction<SurfaceIntent>(
+    (intent, context) => sent.add(intent),
+  ),
+};
+
+bool _enabled(WidgetTester tester, Finder control) => tester
+    .widget<ControlMark>(
+      find.descendant(of: control, matching: find.byType(ControlMark)).first,
+    )
+    .enabled;
+
+bool _enabledOption(WidgetTester tester, Finder option) => tester
+    .widget<ControlMark>(
+      find.ancestor(of: option, matching: find.byType(ControlMark)).first,
+    )
+    .enabled;
+
+void main() {
+  testWidgets('a JSON example with every type round trips and newer v parses', (
+    tester,
+  ) async {
+    final example = <String, Object?>{
+      'v': 1,
+      'title': 'Notes',
+      'children': [
+        {
+          'type': 'section',
+          'title': 'General',
+          'action': {
+            'type': 'button',
+            'id': 'add',
+            'label': 'Add',
+            'kind': 'secondary',
+            'icon': 'plus',
+            'value': 'add',
+          },
+          'children': [
+            {
+              'type': 'row',
+              'label': 'Sync',
+              'description': 'Keep notes together.',
+              'stacked': true,
+              'trailing': {
+                'type': 'toggle',
+                'id': 'sync',
+                'value': true,
+                'label': 'Sync',
+                'name': 'Sync notes',
+                'pending': true,
+              },
+            },
+          ],
+        },
+        {
+          'type': 'row',
+          'label': 'Theme',
+          'description': 'Light or dark',
+          'trailing': {
+            'type': 'choice',
+            'id': 'theme',
+            'value': 'dark',
+            'options': [
+              {'value': 'light', 'label': 'Light'},
+              {'value': 'dark', 'label': 'Dark'},
+            ],
+            'style': 'segmented',
+          },
+        },
+        {
+          'type': 'card',
+          'title': 'Details',
+          'detail': 'About this note',
+          'children': [
+            {'type': 'text', 'text': 'Hello', 'tone': 'danger', 'mono': true},
+          ],
+        },
+        {
+          'type': 'list',
+          'items': [
+            {
+              'id': 'note-1',
+              'title': 'One',
+              'detail': 'First',
+              'meta': 'Now',
+              'icon': 'page',
+              'status': {'type': 'status', 'text': 'Ready', 'tone': 'good'},
+              'actions': [
+                {
+                  'type': 'button',
+                  'id': 'open-1',
+                  'label': 'Open',
+                  'kind': 'quiet',
+                  'value': 1,
+                },
+              ],
+              'selected': true,
+              'tappable': true,
+            },
+          ],
+          'empty': {
+            'type': 'empty',
+            'title': 'Nothing',
+            'message': 'Add one',
+            'icon': 'inbox',
+            'action': {
+              'type': 'button',
+              'id': 'new-1',
+              'label': 'New',
+              'kind': 'primary',
+              'value': 'new',
+            },
+          },
+        },
+        {
+          'type': 'facts',
+          'items': [
+            {'label': 'Workspace', 'value': 'Notes'},
+            {'label': 'ID', 'value': 'acme-1', 'copy': true},
+          ],
+        },
+        {
+          'type': 'notice',
+          'tone': 'warning',
+          'title': 'Check',
+          'message': 'Something needs attention',
+          'action': {
+            'type': 'button',
+            'id': 'review',
+            'label': 'Review',
+            'kind': 'secondary',
+            'value': 'review',
+          },
+        },
+        {'type': 'progress', 'value': 0.5, 'label': 'Uploading'},
+        {'type': 'progress'},
+        {
+          'type': 'actions',
+          'children': [
+            {
+              'type': 'button',
+              'id': 'delete',
+              'label': 'Delete',
+              'kind': 'danger',
+              'icon': 'trash',
+              'value': 'delete',
+              'enabled': false,
+              'busy': true,
+              'confirm': {
+                'title': 'Delete?',
+                'message': 'Cannot undo.',
+                'confirmLabel': 'Delete',
+                'danger': true,
+              },
+            },
+          ],
+        },
+        {
+          'type': 'choice',
+          'id': 'language',
+          'value': 'en',
+          'options': [
+            {'value': 'en', 'label': 'English'},
+            {'value': 'de', 'label': 'German'},
+          ],
+          'style': 'menu',
+          'enabled': false,
+        },
+        {'type': 'toggle', 'id': 'locked', 'value': false, 'enabled': false},
+        {
+          'type': 'field',
+          'id': 'name',
+          'value': 'Notes',
+          'placeholder': 'Name',
+          'mono': true,
+          'error': 'Already used',
+          'required': 'Name is required',
+          'save': 'Store',
+          'enabled': false,
+        },
+        {'type': 'status', 'text': 'Offline', 'tone': 'neutral'},
+        {'type': 'future', 'fallback': 'Needs a newer app'},
+      ],
+    };
+
+    final surface = Surface.fromJson(example);
+    expect(surface.toJson(), equals(example));
+
+    final newer = Map<String, Object?>.from(example)..['v'] = 2;
+    final parsed = Surface.fromJson(newer);
+    expect(parsed.children, isNotEmpty);
+    expect(parsed.toJson()['v'], 1);
+  });
+
+  testWidgets('broken descriptions never throw and still draw', (tester) async {
+    var deep = <String, Object?>{
+      'type': 'text',
+      'text': 'deep',
+      'tone': 'normal',
+    };
+    for (var i = 0; i < 50; i++) {
+      deep = {
+        'type': 'section',
+        'title': 'Level $i',
+        'children': [deep],
+      };
+    }
+    final broken = <(String, Object?)>[
+      (
+        'one id used twice',
+        {
+          'v': 1,
+          'children': [
+            for (var i = 0; i < 2; i++) ...[
+              {'type': 'toggle', 'id': 'same', 'value': true},
+              {'type': 'button', 'id': 'same', 'label': 'Go', 'kind': 'quiet'},
+              {'type': 'field', 'id': 'same', 'value': 'a'},
+            ],
+            {
+              'type': 'list',
+              'items': [
+                {'id': 'same', 'title': 'One'},
+                {'id': 'same', 'title': 'Two'},
+              ],
+            },
+          ],
+        },
+      ),
+      ('null', null),
+      ('string', 'not a surface'),
+      ('list', [1, 2, 3]),
+      ('wrong children type', {'v': 1, 'children': 'nope'}),
+      (
+        'missing id',
+        {
+          'v': 1,
+          'children': [
+            {'type': 'toggle', 'value': true},
+          ],
+        },
+      ),
+      (
+        'unknown type',
+        {
+          'v': 1,
+          'children': [
+            {'type': 'future', 'fallback': 'Needs a newer app'},
+          ],
+        },
+      ),
+      (
+        'depth 50',
+        {
+          'v': 1,
+          'children': [deep],
+        },
+      ),
+      (
+        'wrong option types',
+        {
+          'v': 1,
+          'children': [
+            {
+              'type': 'choice',
+              'id': 'seg',
+              'style': 'segmented',
+              'options': 'nope',
+            },
+            {
+              'type': 'choice',
+              'id': 'menu',
+              'style': 'menu',
+              'value': 'a',
+              'options': [
+                {'value': 'a', 'label': 7},
+              ],
+            },
+          ],
+        },
+      ),
+      (
+        'wrong optional field types',
+        {
+          'v': 1,
+          'children': [
+            {'type': 'row', 'label': 'Row', 'stacked': 'yes'},
+            {
+              'type': 'notice',
+              'tone': 'warning',
+              'title': 'Notice',
+              'action': 'not a button',
+            },
+          ],
+        },
+      ),
+    ];
+
+    for (final (name, json) in broken) {
+      await _pump(tester, SurfaceView(Surface.fromJson(json)));
+      expect(tester.takeException(), isNull, reason: name);
+      expect(find.byType(SurfaceView), findsOneWidget, reason: name);
+    }
+    expect(
+      SurfaceNode.fromJson({'type': 'future', 'fallback': 'Newer'}),
+      isA<UnknownNode>(),
+    );
+    // A button whose question is broken must not run without asking.
+    expect(
+      SurfaceNode.fromJson({
+        'type': 'button',
+        'id': 'delete',
+        'label': 'Delete',
+        'confirm': {'message': 'No title.'},
+      }),
+      isA<UnknownNode>(),
+    );
+  });
+
+  testWidgets('toggle, segmented, menu, button and list tap send intents', (
+    tester,
+  ) async {
+    final sent = <SurfaceIntent>[];
+    final surface = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {
+          'type': 'row',
+          'label': 'Sync',
+          'trailing': {
+            'type': 'toggle',
+            'id': 'sync',
+            'value': false,
+            'name': 'Sync',
+          },
+        },
+        {
+          'type': 'row',
+          'label': 'Theme',
+          'trailing': {
+            'type': 'choice',
+            'id': 'theme',
+            'value': 'light',
+            'style': 'segmented',
+            'options': [
+              {'value': 'light', 'label': 'Light'},
+              {'value': 'dark', 'label': 'Dark'},
+            ],
+          },
+        },
+        {
+          'type': 'row',
+          'label': 'Language',
+          'trailing': {
+            'type': 'choice',
+            'id': 'lang',
+            'value': 'en',
+            'style': 'menu',
+            'options': [
+              {'value': 'en', 'label': 'English'},
+              {'value': 'de', 'label': 'German'},
+            ],
+          },
+        },
+        {
+          'type': 'actions',
+          'children': [
+            {
+              'type': 'button',
+              'id': 'go',
+              'label': 'Go',
+              'kind': 'primary',
+              'value': 'go-value',
+            },
+          ],
+        },
+        {
+          'type': 'list',
+          'items': [
+            {'id': 'row-1', 'title': 'Row', 'tappable': true, 'actions': []},
+          ],
+        },
+      ],
+    });
+    await _pump(
+      tester,
+      Actions(actions: _recording(sent), child: SurfaceView(surface)),
+      width: 500,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('sync')));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const ValueKey('theme-dark')));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const ValueKey('lang')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('German'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('go')));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const ValueKey('row-1')));
+    await tester.pump();
+
+    expect(
+      [for (final intent in sent) (intent.id, intent.value)],
+      [
+        ('sync', true),
+        ('theme', 'dark'),
+        ('lang', 'de'),
+        ('go', 'go-value'),
+        ('row-1', null),
+      ],
+    );
+  });
+
+  testWidgets('enabled false sends nothing and draws as disabled', (
+    tester,
+  ) async {
+    final sent = <SurfaceIntent>[];
+    final surface = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {'type': 'toggle', 'id': 't', 'value': false, 'enabled': false},
+        {
+          'type': 'choice',
+          'id': 'seg',
+          'value': 'a',
+          'style': 'segmented',
+          'enabled': false,
+          'options': [
+            {'value': 'a', 'label': 'A'},
+            {'value': 'b', 'label': 'B'},
+          ],
+        },
+        {
+          'type': 'choice',
+          'id': 'menu',
+          'value': 'a',
+          'style': 'menu',
+          'enabled': false,
+          'options': [
+            {'value': 'a', 'label': 'A'},
+            {'value': 'b', 'label': 'B'},
+          ],
+        },
+        {
+          'type': 'button',
+          'id': 'btn',
+          'label': 'Go',
+          'kind': 'primary',
+          'value': 'go',
+          'enabled': false,
+        },
+        {'type': 'field', 'id': 'field', 'value': 'Text', 'enabled': false},
+      ],
+    });
+    await _pump(
+      tester,
+      Actions(actions: _recording(sent), child: SurfaceView(surface)),
+    );
+
+    expect(_enabled(tester, find.byKey(const ValueKey('t'))), isFalse);
+    expect(
+      _enabledOption(tester, find.byKey(const ValueKey('seg-b'))),
+      isFalse,
+    );
+    expect(_enabled(tester, find.byKey(const ValueKey('menu'))), isFalse);
+    expect(_enabled(tester, find.byKey(const ValueKey('btn'))), isFalse);
+    expect(
+      tester.widget<PlainField>(find.byKey(const ValueKey('field'))).readOnly,
+      isTrue,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('t')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('seg-b')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('btn')));
+    await tester.pump();
+    expect(sent, isEmpty);
+  });
+
+  testWidgets('field saves, validates, cancels and keeps a dirty draft', (
+    tester,
+  ) async {
+    final sent = <SurfaceIntent>[];
+    final surfaces = ValueNotifier(
+      Surface.fromJson({
+        'v': 1,
+        'children': [
+          {
+            'type': 'field',
+            'id': 'name',
+            'value': 'Notes',
+            'required': 'Name is required',
+          },
+        ],
+      }),
+    );
+    addTearDown(surfaces.dispose);
+    await _pump(
+      tester,
+      ValueListenableBuilder<Surface>(
+        valueListenable: surfaces,
+        builder: (context, surface, _) =>
+            Actions(actions: _recording(sent), child: SurfaceView(surface)),
+      ),
+    );
+
+    TextEditingController? input() =>
+        tester.widget<EditableText>(find.byType(EditableText)).controller;
+
+    await tester.enterText(find.byKey(const ValueKey('name')), '  Updated  ');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('name-save')), findsOneWidget);
+    expect(find.byKey(const ValueKey('name-cancel')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('name-save')));
+    await tester.pump();
+    expect(sent.last.id, 'name');
+    expect(sent.last.value, 'Updated');
+
+    await tester.enterText(find.byKey(const ValueKey('name')), 'Entered');
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(sent.last.value, 'Entered');
+
+    final beforeRequired = sent.length;
+    await tester.enterText(find.byKey(const ValueKey('name')), '');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('name-save')));
+    await tester.pump();
+    expect(sent.length, beforeRequired);
+    final errorKey = find.byKey(const ValueKey('name-error'));
+    expect(errorKey, findsOneWidget);
+    expect(tester.widget<Text>(errorKey).data, 'Name is required');
+
+    await tester.tap(find.byKey(const ValueKey('name-cancel')));
+    await tester.pump();
+    expect(errorKey, findsNothing);
+    expect(input()!.text, 'Notes');
+    expect(find.byKey(const ValueKey('name-save')), findsNothing);
+    expect(find.byKey(const ValueKey('name-cancel')), findsNothing);
+
+    surfaces.value = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {'type': 'field', 'id': 'name', 'value': 'Notes', 'error': 'Taken'},
+      ],
+    });
+    await tester.pump();
+    expect(errorKey, findsOneWidget);
+    expect(tester.widget<Text>(errorKey).data, 'Taken');
+    await tester.enterText(find.byKey(const ValueKey('name')), 'Draft');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('name-cancel')));
+    await tester.pump();
+    expect(errorKey, findsNothing);
+    expect(input()!.text, 'Notes');
+
+    surfaces.value = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {
+          'type': 'field',
+          'id': 'name',
+          'value': 'Notes',
+          'error': 'Still taken',
+        },
+      ],
+    });
+    await tester.pump();
+    expect(errorKey, findsOneWidget);
+    expect(tester.widget<Text>(errorKey).data, 'Still taken');
+
+    await tester.enterText(find.byKey(const ValueKey('name')), 'My draft');
+    await tester.pump();
+    surfaces.value = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {'type': 'field', 'id': 'name', 'value': 'Server value'},
+      ],
+    });
+    await tester.pump();
+    expect(input()!.text, 'My draft');
+    expect(find.byKey(const ValueKey('name-save')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('name-cancel')));
+    await tester.pump();
+    expect(input()!.text, 'Server value');
+    expect(find.byKey(const ValueKey('name-save')), findsNothing);
+
+    surfaces.value = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {'type': 'field', 'id': 'name', 'value': 'Another value'},
+      ],
+    });
+    await tester.pump();
+    expect(input()!.text, 'Another value');
+  });
+
+  testWidgets('confirm sends nothing on cancel and sends on confirm', (
+    tester,
+  ) async {
+    final sent = <SurfaceIntent>[];
+    final surface = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {
+          'type': 'actions',
+          'children': [
+            {
+              'type': 'button',
+              'id': 'delete',
+              'label': 'Delete',
+              'kind': 'danger',
+              'value': 'delete',
+              'confirm': {
+                'title': 'Delete these?',
+                'message': 'This cannot be undone.',
+                'confirmLabel': 'Delete',
+                'danger': true,
+              },
+            },
+          ],
+        },
+      ],
+    });
+    await _pump(
+      tester,
+      Actions(actions: _recording(sent), child: SurfaceView(surface)),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('delete')));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete these?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('confirm-cancel')));
+    await tester.pumpAndSettle();
+    expect(sent, isEmpty);
+
+    await tester.tap(find.byKey(const ValueKey('delete')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('confirm-ok')));
+    await tester.pumpAndSettle();
+    expect(
+      [for (final intent in sent) (intent.id, intent.value)],
+      [('delete', 'delete')],
+    );
+  });
+}
