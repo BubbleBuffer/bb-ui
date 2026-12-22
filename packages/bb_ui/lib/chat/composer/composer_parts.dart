@@ -74,6 +74,7 @@ class KitButton extends StatelessWidget {
     this.keyHint,
     this.iconOnly = false,
     this.height,
+    this.expand = false,
     this.semanticLabel,
   });
 
@@ -92,6 +93,9 @@ class KitButton extends StatelessWidget {
   /// [ControlSize.sm] for quiet and icon-only ones; [ControlSize.xxl] and
   /// [ControlSize.xl] on touch.
   final ControlSize? height;
+
+  /// Whether the button fills the width its parent gives it.
+  final bool expand;
 
   final String? semanticLabel;
 
@@ -124,6 +128,7 @@ class KitButton extends StatelessWidget {
           label: label,
           intent: intent,
           size: size,
+          expand: expand,
           icon: icon,
           keyHint: hint,
           semanticLabel: semanticLabel,
@@ -132,6 +137,7 @@ class KitButton extends StatelessWidget {
           label: label,
           intent: intent,
           size: size,
+          expand: expand,
           icon: icon,
           keyHint: hint,
           semanticLabel: semanticLabel,
@@ -140,6 +146,7 @@ class KitButton extends StatelessWidget {
           label: label,
           intent: intent,
           size: size,
+          expand: expand,
           icon: icon,
           keyHint: hint,
           semanticLabel: semanticLabel,
@@ -148,6 +155,7 @@ class KitButton extends StatelessWidget {
           label: label,
           intent: intent,
           size: size,
+          expand: expand,
           icon: icon,
           keyHint: hint,
           semanticLabel: semanticLabel,
