@@ -309,6 +309,37 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
+  testWidgets('a second copy starts the two seconds again', (tester) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (_) async {
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    const almost = Duration(milliseconds: 1500);
+    for (final (inline, done) in [
+      (true, find.byWidgetPredicate((w) => w is Icon20 && w.icon == Ico.check)),
+      (
+        false,
+        find.byWidgetPredicate((w) => w is TextBtn && w.label == 'Copied'),
+      ),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, CopyableText('ab12', inline: inline));
+      final button = find.byType(inline ? CopyButton : TextBtn);
+      await tester.tap(button);
+      await tester.pump();
+      await tester.pump(almost);
+      await tester.tap(button);
+      await tester.pump();
+      await tester.pump(almost);
+      expect(done, findsOneWidget);
+      await tester.pump(almost);
+      expect(done, findsNothing);
+    }
+  });
+
   testWidgets('DisplayPicker selects by tap, row and number key', (
     tester,
   ) async {
