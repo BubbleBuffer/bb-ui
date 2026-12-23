@@ -30,7 +30,9 @@ void paintInk(
   void Function(Color ink) paint,
 ) {
   if (color.a < 1) {
-    canvas.saveLayer(rect, Paint()..color = color);
+    // A moving icon may swing past its box.
+    final layer = rect.inflate(rect.height / 2);
+    canvas.saveLayer(layer, Paint()..color = color);
   } else {
     canvas.save();
   }

@@ -1,5 +1,7 @@
 // The motion engine, and an icon that moves to another one.
 
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:bb_ui/bb_ui.dart';
@@ -223,6 +225,66 @@ void main() {
     await tester.pumpAndSettle();
     await show(count: 2, reduced: true);
     expect(ringing(), [false, false]);
+  });
+
+  testWidgets('states move as the shared samples say', (tester) async {
+    final file = File('../../parity/motion/copy-check.samples.json');
+    final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    final tolerance = data['tolerance'] as num;
+    const channels = [
+      'x',
+      'y',
+      'rotate',
+      'scaleX',
+      'scaleY',
+      'opacity',
+      'drawn',
+    ];
+    final names = copyCheck.parts.keys.toList();
+    final cases = (data['cases'] as List).cast<Map<String, dynamic>>();
+    expect(cases, isNotEmpty);
+    for (final run in cases) {
+      final values = MotionValues(
+        tester,
+        copyCheck.start(run['start'] as String),
+      );
+      var now = 0;
+      Future<void> goTo(num seconds) async {
+        final at = (seconds * Duration.microsecondsPerSecond).round();
+        await tester.pump(Duration(microseconds: at - now));
+        now = at;
+      }
+
+      final changes = [
+        ...(run['changes'] as List).cast<Map<String, dynamic>>(),
+      ];
+      for (final sample
+          in (run['samples'] as List).cast<Map<String, dynamic>>()) {
+        final t = sample['t'] as num;
+        while (changes.isNotEmpty && (changes.first['at'] as num) <= t) {
+          final change = changes.removeAt(0);
+          await goTo(change['at'] as num);
+          copyCheck.enter(values, change['state'] as String, reduced: false);
+        }
+        await goTo(t);
+        final parts = sample['parts'] as Map<String, dynamic>;
+        for (final MapEntry(key: name, value: want) in parts.entries) {
+          for (final MapEntry(key: channel, value: value)
+              in (want as Map<String, dynamic>).entries) {
+            final i =
+                names.indexOf(name) * PartPose.channels +
+                channels.indexOf(channel);
+            expect(
+              values[i],
+              closeTo(value as num, tolerance),
+              reason: '${run['name']}, $t s, $name $channel',
+            );
+          }
+        }
+      }
+      await tester.pumpAndSettle();
+      values.dispose();
+    }
   });
 
   test('the clapper lags behind the bell, and the ring ends neutral', () {

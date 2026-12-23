@@ -1,49 +1,44 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { bell, copyCheck } from '../src/motion/arts.ts';
-import { createMotion, type ArtSpring } from '../src/motion/motion-art.ts';
+import { bell, copyCheck } from '../src/generated/motions.ts';
+import { createMotion } from '../src/motion/motion-art.ts';
 
-const part = (art: typeof copyCheck, id: string) => art.parts.findIndex((p) => p.id === id);
-const front = part(copyCheck, 'front');
-const mark = part(copyCheck, 'mark');
-const [x, , , sx, , opacity, drawn] = [0, 1, 2, 3, 4, 5, 6] as const;
+const channels = ['x', 'y', 'rotate', 'scaleX', 'scaleY', 'opacity', 'drawn'] as const;
 
-/** The same spring in small steps, to compare the formula with. */
-function stepped({ stiffness, damping, mass }: ArtSpring, from: number, target: number, time: number): number {
-  const dt = 1e-5;
-  let place = from;
-  let speed = 0;
-  for (let t = 0; t < time; t += dt) {
-    speed += ((-stiffness * (place - target) - damping * speed) / mass) * dt;
-    place += speed * dt;
-  }
-  return place;
+interface Samples {
+  tolerance: number;
+  cases: {
+    name: string;
+    start: string;
+    changes: { at: number; state: string }[];
+    samples: { t: number; parts: Record<string, Partial<Record<(typeof channels)[number], number>>> }[];
+  }[];
 }
 
-test('parts follow their springs after their delays', () => {
-  const m = createMotion(copyCheck);
-  m.to('done', 10);
-  const { values } = m.at(10.1);
-  const spring = copyCheck.enter.spring;
-  const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 2e-3, `${a} is not ${b}`);
-  near(values[front]![x], stepped(spring, 0, -3, 0.1));
-  near(values[mark]![sx], stepped(spring, 0.5, 1, 0.03));
-  const stiffness = spring.stiffness * 3;
-  near(values[front]![opacity], stepped({ mass: 1, stiffness, damping: 2 * Math.sqrt(stiffness) }, 1, 0, 0.1));
-  assert.deepEqual(m.at(12), { values: createMotion(copyCheck, 'done').at(0).values, moving: false });
-});
-
-test('a move turned around halfway keeps its place, and drops what was waiting', () => {
-  const m = createMotion(copyCheck);
-  m.to('done', 0);
-  const before = m.at(0.05).values;
-  m.to('rest', 0.05);
-  assert.deepEqual(m.at(0.05).values, before);
-  // The front sheet waits, so it still goes the old way; the mark never starts.
-  assert.ok(m.at(0.06).values[front]![x] < before[front]![x]);
-  for (let t = 0.06; t < 1; t += 0.01) assert.equal(m.at(t).values[mark]![drawn], 0);
-  assert.equal(m.at(2).moving, false);
+test('states move as the shared samples say', () => {
+  const file = new URL('../../../parity/motion/copy-check.samples.json', import.meta.url);
+  const { tolerance, cases } = JSON.parse(fs.readFileSync(file, 'utf8')) as Samples;
+  assert.ok(cases.length > 0);
+  for (const { name, start, changes, samples } of cases) {
+    const m = createMotion(copyCheck, start);
+    const waiting = [...changes];
+    for (const { t, parts } of samples) {
+      while (waiting[0] && waiting[0].at <= t) {
+        const { at, state } = waiting.shift()!;
+        m.to(state, at);
+      }
+      const { values } = m.at(t);
+      for (const [id, want] of Object.entries(parts)) {
+        const row = values[copyCheck.parts.findIndex((p) => p.id === id)]!;
+        channels.forEach((channel, i) => {
+          const value = want[channel];
+          if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= tolerance, `${name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
+        });
+      }
+    }
+    assert.equal(m.at(3).moving, false);
+  }
 });
 
 test('an action plays on top of the state and ends neutral', () => {
