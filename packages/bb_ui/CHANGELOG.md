@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A ringing bell is no longer cut off at the edge of its icon.
+
 ## 0.30.0
 
 - The bell rings when the control around it is pressed, and when

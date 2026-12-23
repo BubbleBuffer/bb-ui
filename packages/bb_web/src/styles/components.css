@@ -6,6 +6,8 @@
   box-sizing: border-box;
   width: var(--bb-icon-size);
   height: var(--bb-icon-size);
+  /* A moving icon may swing past its box. */
+  overflow: visible;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;

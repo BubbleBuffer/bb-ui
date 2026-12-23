@@ -49,8 +49,8 @@ function Save() {
 - `src/motion/motion-art.ts` is the motion engine: springs, delays and actions
   for artwork made of named parts, and the svg that shows them. It has no
   imports and is also built on its own as `dist/motion-art.js`, so a plain page
-  can carry it. `src/motion/arts.ts` holds the kit's moving icons, the same as
-  `packages/bb_ui/lib/icons/icon_motion.dart`.
+  can carry it. `src/motion/arts.ts` says which icons move; their
+  drawings are in `src/generated/motions.ts`, from `parity/motion/`.
 - `src/internal/` holds helpers the components share.
 - `src/styles/components.css` holds every look; `src/generated/` is written by
   `npm run tokens` and `npm run icons` and is never edited.
