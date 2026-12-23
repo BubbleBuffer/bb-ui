@@ -7,5 +7,4 @@ PickerGroup
 QrFrame
 SectionHeader
 SectionLabel
-Sparkline
 SwatchGrid

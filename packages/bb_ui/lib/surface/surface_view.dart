@@ -6,7 +6,9 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../choices/settings_controls.dart';
+import '../choices/stacks_checkbox.dart';
 import '../devices/detail_panel.dart';
+import '../devices/metrics_panel.dart';
 import '../dialogs/modal.dart';
 import '../fields/settings_fields.dart';
 import '../foundation/local_intent.dart';
@@ -79,6 +81,9 @@ Widget _buildNode(
   if (node is NoticeNode) return _notice(context, node);
   if (node is EmptyNode) return _empty(context, node);
   if (node is ProgressNode) return _progress(context, node);
+  if (node is ChartNode) return _chart(context, node);
+  if (node is TableNode) return _table(context, node);
+  if (node is ChecklistNode) return _checklist(context, node);
   if (node is ActionsNode) return _actions(context, node);
   if (node is ToggleNode) return _toggle(context, node);
   if (node is ChoiceNode) return _choice(context, node);
@@ -401,6 +406,171 @@ Widget _progress(BuildContext context, ProgressNode node) {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,
     children: children,
+  );
+}
+
+Widget _chart(BuildContext context, ChartNode node) {
+  final c = context.colors;
+  final children = <Widget>[];
+  if (node.label != null || node.value != null) {
+    children.add(
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              node.label ?? '',
+              style: ts(
+                context.type.uiSmall,
+                c.textSecondary,
+                weight: Weight.strong,
+              ),
+            ),
+          ),
+          if (node.value != null)
+            Text(
+              node.value!,
+              style: ts(context.type.uiSmall, c.textPrimary, mono: true),
+            ),
+        ],
+      ),
+    );
+  }
+  if (node.values.isNotEmpty) {
+    if (children.isNotEmpty) children.add(const Gap(Space.xs));
+    children.add(Sparkline(node.values, bars: node.style == ChartStyle.bars));
+  }
+  return Semantics(
+    label: node.label,
+    value: node.value,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: children,
+    ),
+  );
+}
+
+Widget _table(BuildContext context, TableNode node) {
+  final c = context.colors;
+  final ty = context.type;
+  final divider = BoxDecoration(
+    border: Border(
+      bottom: BorderSide(color: c.borderSubtle, width: Stroke.hair),
+    ),
+  );
+  return _box(context, [
+    Table(
+      defaultVerticalAlignment: TableCellVerticalAlignment.top,
+      columnWidths: {
+        for (var i = 0; i < node.columns.length; i++)
+          i: node.columns[i].align == TableAlign.end
+              ? const IntrinsicColumnWidth()
+              : const FlexColumnWidth(),
+      },
+      children: [
+        TableRow(
+          decoration: node.rows.isEmpty ? null : divider,
+          children: [
+            for (final column in node.columns)
+              Padding(
+                padding: const EdgeInsets.all(Space.md),
+                child: Text(
+                  column.label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: column.align == TableAlign.end
+                      ? TextAlign.end
+                      : TextAlign.start,
+                  style: ts(ty.uiSmall, c.textSecondary, weight: Weight.strong),
+                ),
+              ),
+          ],
+        ),
+        for (final (index, row) in node.rows.indexed)
+          TableRow(
+            decoration: index == node.rows.length - 1 ? null : divider,
+            children: [
+              for (final (col, cell) in row.indexed)
+                Padding(
+                  padding: const EdgeInsets.all(Space.md),
+                  child: Text(
+                    cell,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: node.columns[col].align == TableAlign.end
+                        ? TextAlign.end
+                        : TextAlign.start,
+                    style: ts(
+                      ty.uiSmall,
+                      c.textPrimary,
+                      mono: node.columns[col].mono,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+      ],
+    ),
+  ]);
+}
+
+Widget _checklist(BuildContext context, ChecklistNode node) {
+  final children = <Widget>[];
+  for (final (index, item) in node.items.indexed) {
+    if (index > 0) children.add(const HLine());
+    children.add(_checklistItem(context, item));
+  }
+  return _box(context, children);
+}
+
+Widget _checklistItem(BuildContext context, ChecklistItem item) {
+  final c = context.colors;
+  final ty = context.type;
+  return Pressable(
+    key: ValueKey(item.id),
+    intent: SurfaceIntent(item.id, !item.checked),
+    control: Pressable,
+    controlKey: ValueKey(item.id),
+    label: item.label,
+    enabled: item.enabled,
+    touchTarget: false,
+    radius: Radii.md,
+    padding: const EdgeInsets.all(Space.md),
+    builder: (context, state) => Opacity(
+      opacity: state.enabled ? 1 : Alpha.muted,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          StacksCheckbox(checked: item.checked),
+          const Gap(Space.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  item.label,
+                  style: ts(
+                    ty.ui,
+                    item.checked ? c.textSecondary : c.textPrimary,
+                    weight: Weight.regular,
+                  ),
+                ),
+                if (item.detail != null)
+                  Text(
+                    item.detail!,
+                    style: ts(
+                      ty.uiSmall,
+                      c.textSecondary,
+                      weight: Weight.regular,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
   );
 }
 

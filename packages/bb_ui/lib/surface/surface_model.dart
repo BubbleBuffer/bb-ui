@@ -6,6 +6,9 @@ const _maxDepth = 8;
 const _maxNodes = 2000;
 const _minProgress = 0.0;
 const _maxProgress = 1.0;
+const _maxChartValues = 500;
+const _maxTableColumns = 8;
+const _maxTableRows = 200;
 const _defaultSave = 'Save';
 
 /// A page sent by an app or extension to be drawn by the kit.
@@ -47,6 +50,12 @@ enum ButtonKind { primary, secondary, quiet, danger }
 
 /// How a [ChoiceNode] is shown.
 enum ChoiceStyle { segmented, menu }
+
+/// How a [ChartNode] draws its values.
+enum ChartStyle { line, bars }
+
+/// Which edge a [TableColumn]'s text aligns to.
+enum TableAlign { start, end }
 
 /// A titled group of nodes.
 class SectionNode extends SurfaceNode {
@@ -138,6 +147,80 @@ class FactsNode extends SurfaceNode {
   };
 }
 
+/// A column of a [TableNode].
+class TableColumn {
+  const TableColumn({
+    required this.label,
+    this.align = TableAlign.start,
+    this.mono = false,
+  });
+
+  final String label;
+  final TableAlign align;
+  final bool mono;
+
+  Map<String, Object?> toJson() => {
+    'label': label,
+    if (align != TableAlign.start) 'align': align.name,
+    if (mono) 'mono': true,
+  };
+}
+
+/// A bordered table of finished text cells.
+class TableNode extends SurfaceNode {
+  const TableNode({required this.columns, required this.rows});
+
+  final List<TableColumn> columns;
+  final List<List<String>> rows;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'table',
+    'columns': [for (final column in columns) column.toJson()],
+    'rows': [
+      for (final row in rows) [...row],
+    ],
+  };
+}
+
+/// One item in a [ChecklistNode].
+class ChecklistItem {
+  const ChecklistItem({
+    required this.id,
+    required this.label,
+    this.detail,
+    this.checked = false,
+    this.enabled = true,
+  });
+
+  final String id;
+  final String label;
+  final String? detail;
+  final bool checked;
+  final bool enabled;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'label': label,
+    if (detail != null) 'detail': detail,
+    if (checked) 'checked': true,
+    if (!enabled) 'enabled': false,
+  };
+}
+
+/// A bordered list of checkable items.
+class ChecklistNode extends SurfaceNode {
+  const ChecklistNode({this.items = const []});
+
+  final List<ChecklistItem> items;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'checklist',
+    'items': [for (final item in items) item.toJson()],
+  };
+}
+
 /// One line of finished text.
 class TextNode extends SurfaceNode {
   const TextNode({
@@ -214,6 +297,30 @@ class ProgressNode extends SurfaceNode {
     'type': 'progress',
     if (value != null) 'value': value,
     if (label != null) 'label': label,
+  };
+}
+
+/// A sparkline of finished numbers with an optional label and current value.
+class ChartNode extends SurfaceNode {
+  const ChartNode({
+    required this.values,
+    this.label,
+    this.value,
+    this.style = ChartStyle.line,
+  });
+
+  final List<double> values;
+  final String? label;
+  final String? value;
+  final ChartStyle style;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'chart',
+    'values': [for (final value in values) value],
+    if (label != null) 'label': label,
+    if (value != null) 'value': value,
+    if (style != ChartStyle.line) 'style': style.name,
   };
 }
 
@@ -533,6 +640,9 @@ class _SurfaceParser {
       'notice' => _notice(json, depth),
       'empty' => _empty(json, depth),
       'progress' => _progress(json),
+      'chart' => _chart(json),
+      'table' => _table(json),
+      'checklist' => _checklist(json),
       'actions' => _actions(json, depth),
       'toggle' => _toggle(json),
       'choice' => _choice(json),
@@ -558,6 +668,9 @@ class _SurfaceParser {
     'notice',
     'empty',
     'progress',
+    'chart',
+    'table',
+    'checklist',
     'actions',
     'toggle',
     'choice',
@@ -711,6 +824,92 @@ class _SurfaceParser {
       if (d.isFinite && d >= _minProgress && d <= _maxProgress) value = d;
     }
     return ProgressNode(value: value, label: _string(json['label']));
+  }
+
+  ChartNode? _chart(Map json) {
+    final rawValues = json['values'];
+    if (rawValues is! List) return null;
+    final values = <double>[];
+    for (final raw in rawValues) {
+      if (raw is! num) return null;
+      final value = raw.toDouble();
+      if (!value.isFinite) return null;
+      values.add(value);
+    }
+    final style = switch (json['style']) {
+      'line' || null => ChartStyle.line,
+      'bars' => ChartStyle.bars,
+      _ => null,
+    };
+    if (style == null) return null;
+    return ChartNode(
+      values: values.length > _maxChartValues
+          ? values.sublist(values.length - _maxChartValues)
+          : values,
+      label: _string(json['label']),
+      value: _string(json['value']),
+      style: style,
+    );
+  }
+
+  TableNode? _table(Map json) {
+    final rawColumns = json['columns'];
+    final rawRows = json['rows'];
+    if (rawColumns is! List || rawRows is! List) return null;
+    if (rawColumns.isEmpty || rawColumns.length > _maxTableColumns) {
+      return null;
+    }
+    final columns = <TableColumn>[];
+    for (final raw in rawColumns) {
+      if (raw is! Map) return null;
+      final label = _string(raw['label']);
+      final align = switch (raw['align']) {
+        'start' || null => TableAlign.start,
+        'end' => TableAlign.end,
+        _ => null,
+      };
+      if (label == null || align == null) return null;
+      columns.add(
+        TableColumn(label: label, align: align, mono: raw['mono'] == true),
+      );
+    }
+    if (rawRows.length > _maxTableRows) return null;
+    final rows = <List<String>>[];
+    for (final raw in rawRows) {
+      if (raw is! List || raw.length != columns.length) return null;
+      final row = <String>[];
+      for (final cell in raw) {
+        final text = _string(cell);
+        if (text == null) return null;
+        row.add(text);
+      }
+      rows.add(row);
+    }
+    return TableNode(columns: columns, rows: rows);
+  }
+
+  ChecklistNode? _checklist(Map json) {
+    final rawItems = json['items'];
+    if (rawItems is! List) return null;
+    final items = <ChecklistItem>[];
+    final ids = <String>{};
+    for (final raw in rawItems) {
+      // One bad or repeated item is left out; the rest of the list stays.
+      if (raw is! Map) continue;
+      final id = _string(raw['id']);
+      final label = _string(raw['label']);
+      if (id == null || label == null || !ids.add(id)) continue;
+      items.add(
+        ChecklistItem(
+          id: id,
+          label: label,
+          detail: _string(raw['detail']),
+          checked: raw['checked'] == true,
+          enabled: raw['enabled'] != false,
+        ),
+      );
+    }
+    return ChecklistNode(items: items);
   }
 
   ActionsNode? _actions(Map json, int depth) {

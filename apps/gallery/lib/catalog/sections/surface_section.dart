@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import '../catalog_model.dart';
 
 const _progressShare = 0.6;
+const _buildSeconds = [4, 6, 5, 8, 7, 9, 6, 10];
+const _queuedJobs = [2, 4, 3, 5, 6, 4];
 
 final surfaceSection = CatalogSection('surface', 'Surface', [
   CatalogEntry(
@@ -253,6 +255,77 @@ final surfaceSection = CatalogSection('surface', 'Surface', [
         ),
       ),
       Example(
+        'Chart, table and checklist',
+        Stage(
+          width: Widths.form,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md),
+            child: _LiveSurface(
+              Surface.fromJson({
+                'v': 1,
+                'children': [
+                  {
+                    'type': 'section',
+                    'title': 'Builds',
+                    'children': [
+                      {
+                        'type': 'chart',
+                        'values': _buildSeconds,
+                        'label': 'Last 8 builds',
+                        'value': '10 s',
+                      },
+                      {
+                        'type': 'chart',
+                        'values': _queuedJobs,
+                        'label': 'Queue',
+                        'value': '6 jobs',
+                        'style': 'bars',
+                      },
+                    ],
+                  },
+                  {
+                    'type': 'section',
+                    'title': 'Runs',
+                    'children': [
+                      {
+                        'type': 'table',
+                        'columns': [
+                          {'label': 'Run'},
+                          {'label': 'Agent', 'align': 'end'},
+                          {'label': 'Duration', 'align': 'end', 'mono': true},
+                        ],
+                        'rows': [
+                          ['build-14', 'acme-01', '1m 12s'],
+                          ['test-91', 'acme-02', '48s'],
+                        ],
+                      },
+                      {
+                        'type': 'checklist',
+                        'items': [
+                          {
+                            'id': 'lint',
+                            'label': 'Lint',
+                            'detail': 'No warnings',
+                            'checked': true,
+                          },
+                          {'id': 'docs', 'label': 'Update docs'},
+                          {
+                            'id': 'publish',
+                            'label': 'Publish',
+                            'detail': 'Waiting for approval',
+                            'enabled': false,
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              }),
+            ),
+          ),
+        ),
+      ),
+      Example(
         'Unknown part',
         Stage(
           width: Widths.form,
@@ -320,6 +393,18 @@ class _LiveSurfaceState extends State<_LiveSurface> {
         if (type == 'toggle' && intent.value is bool) {
           node['value'] = intent.value;
           return true;
+        }
+        if (type == 'checklist' && intent.value is bool) {
+          final items = node['items'];
+          if (items is List) {
+            for (final item in items) {
+              if (item is Map<String, Object?> && item['id'] == intent.id) {
+                item['checked'] = intent.value;
+                return true;
+              }
+            }
+          }
+          return false;
         }
         if ((type == 'choice' || type == 'field') && intent.value != null) {
           node['value'] = intent.value;

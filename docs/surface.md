@@ -40,10 +40,13 @@ the node below.
 | `card` | `CardNode` | `title?`, `detail?`, `children` | bordered box: `c.border`, radius `context.shape.field`, children separated by `HLine`, each padded `Space.md` |
 | `list` | `ListNode` | `items: [ListItem]`, `empty?` (`EmptyNode`) | same bordered box; one row per item; the empty node when items is empty |
 | `facts` | `FactsNode` | `items: [{label, value, copy=false}]` | `KeyValueRow` (`CopyableText` inline when `copy`) |
+| `table` | `TableNode` | `columns: [TableColumn]` (1 to 8), `rows: [[text]]` (at most 200, each as long as `columns`) | same bordered box as `list`; `Table` with header, dividers and cells of at most two lines |
+| `checklist` | `ChecklistNode` | `items: [ChecklistItem]` | same bordered box; one `Pressable` row per item with `StacksCheckbox`, label and detail |
 | `text` | `TextNode` | `text`, `tone=normal` (`normal`, `muted`, `danger`), `mono=false` | `Text`; `danger` is a `Semantics` live region |
 | `notice` | `NoticeNode` | `tone` (`info`, `warning`, `danger`), `title`, `message?`, `action?` | `NoticeBanner` |
 | `empty` | `EmptyNode` | `title`, `message?`, `icon?`, `action?` | `EmptyState` |
 | `progress` | `ProgressNode` | `value?` (0..1, null = busy), `label?` | `ProgressBar` with the label above |
+| `chart` | `ChartNode` | `values: [number]` (required, at most 500; keeps the last 500), `label?`, `value?`, `style=line` (`line`, `bars`) | label row like `progress` with `value` in mono at the end, then `Sparkline` |
 | `actions` | `ActionsNode` | `children: [ButtonNode]` | `Wrap`, gaps `Space.sm` |
 | `toggle` | `ToggleNode` | `id`, `value`, `label?`, `name?`, `enabled=true`, `pending=false` | `Toggle` |
 | `choice` | `ChoiceNode` | `id`, `value?`, `options: [{value, label}]`, `style=segmented` (`segmented`, `menu`), `enabled=true` | `Segmented` or `SelectButton` |
@@ -59,6 +62,18 @@ List rows lay out the icon, a title of one or two lines with `meta` and
 row uses `InlineOrStacked` so actions move below on a narrow width; a
 tappable row reuses `Pressable`.
 
+`TableColumn` has `label`, `align=start` (`start`, `end`), `mono=false`.
+`start` columns share the width; `end` columns fit their content. A chart
+whose values include a non-number or a non-finite number is an
+`UnknownNode`; an empty list draws only the label row. `Sparkline` bars grow
+from the bottom with a 2 px gap and at least 1 px of height. A table with no
+columns, more than 8 columns, more than 200 rows, a row of the wrong length,
+a non-text cell or an unknown alignment is an `UnknownNode`.
+
+`ChecklistItem` has `id`, `label`, `detail?`, `checked=false`,
+`enabled=true`. A checked label is muted. A bad or repeated item is left
+out; the rest of the checklist stays.
+
 `NoticeNode` tones map to `NoticeBanner` kinds: `info` → `info`, `warning` →
 `attention`, `danger` → `danger`. `StatusNode` tones map to `StatusPill`:
 `neutral` → `neutral`, `good` → `positive`, `warning` → `attention`, `danger` →
@@ -72,7 +87,7 @@ around it does that. Rows and sections bring their own space; every other node
 gets a `Space.md` gap above it unless it comes first. A control's `id` is the key tests and agents address:
 
 - `ValueKey('<id>')` on a toggle, menu choice, button, field input
-  (`fieldKey`) and list item.
+  (`fieldKey`), list item and checklist item.
 - Segmented options: `ValueKey('<id>-<value>')`.
 - Field: `ValueKey('<id>-save')`, `ValueKey('<id>-cancel')` and
   `ValueKey('<id>-error')`.
@@ -86,6 +101,8 @@ kit's normal disabled look by placing an `Actions` with a disabled
 `SurfaceIntent` action directly around that control.
 
 - Toggle: `SurfaceIntent(id, newBool)`
+- Checklist item: `SurfaceIntent(id, newChecked)`, the same intent a toggle
+  with that id sends; a disabled item sends nothing
 - Choice (segmented or menu): `SurfaceIntent(id, optionValue)`
 - Field save: `SurfaceIntent(id, trimmedText)`
 - Button: `SurfaceIntent(id, value)`
@@ -204,6 +221,13 @@ with a `Space.sm` gap.
           "type": "progress",
           "value": 0.6,
           "label": "Syncing 3 of 5 notes"
+        },
+        {
+          "type": "chart",
+          "values": [4, 6, 5, 8, 7, 9, 6, 10],
+          "label": "Recent syncs",
+          "value": "10 s",
+          "style": "bars"
         }
       ]
     },
@@ -242,6 +266,24 @@ with a `Space.sm` gap.
           "value": "new"
         }
       }
+    },
+    {
+      "type": "table",
+      "columns": [
+        {"label": "Run"},
+        {"label": "Duration", "align": "end", "mono": true}
+      ],
+      "rows": [
+        ["build-14", "1m 12s"],
+        ["test-91", "48s"]
+      ]
+    },
+    {
+      "type": "checklist",
+      "items": [
+        {"id": "lint", "label": "Lint", "checked": true},
+        {"id": "docs", "label": "Update docs", "detail": "Two pages"}
+      ]
     },
     {
       "type": "notice",

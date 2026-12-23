@@ -215,6 +215,37 @@ void main() {
           'enabled': false,
         },
         {'type': 'status', 'text': 'Offline', 'tone': 'neutral'},
+        {
+          'type': 'chart',
+          'values': [3, 5, 4, 8],
+          'label': 'Builds',
+          'value': '8 s',
+          'style': 'bars',
+        },
+        {
+          'type': 'table',
+          'columns': [
+            {'label': 'Run'},
+            {'label': 'Duration', 'align': 'end', 'mono': true},
+          ],
+          'rows': [
+            ['build-14', '1m 12s'],
+            ['test-91', '48s'],
+          ],
+        },
+        {
+          'type': 'checklist',
+          'items': [
+            {'id': 'lint', 'label': 'Lint'},
+            {
+              'id': 'docs',
+              'label': 'Update docs',
+              'detail': 'Two pages',
+              'checked': true,
+              'enabled': false,
+            },
+          ],
+        },
         {'type': 'future', 'fallback': 'Needs a newer app'},
       ],
     };
@@ -227,6 +258,170 @@ void main() {
     expect(parsed.children, isNotEmpty);
     expect(parsed.toJson()['v'], 1);
   });
+
+  testWidgets(
+    'chart, table and checklist round trip and malformed ones are unknown',
+    (tester) async {
+      final valid = <(String, Map<String, Object?>)>[
+        (
+          'chart line',
+          {
+            'type': 'chart',
+            'values': [1, 2.5, 3],
+            'label': 'Builds',
+            'value': '3 s',
+          },
+        ),
+        (
+          'chart bars',
+          {
+            'type': 'chart',
+            'values': [1.0, 2.5],
+            'style': 'bars',
+          },
+        ),
+        ('chart empty', {'type': 'chart', 'values': [], 'label': 'Empty'}),
+        (
+          'table',
+          {
+            'type': 'table',
+            'columns': [
+              {'label': 'Name'},
+              {'label': 'Count', 'align': 'end', 'mono': true},
+            ],
+            'rows': [
+              ['One', '1'],
+              ['Two', '2'],
+            ],
+          },
+        ),
+        (
+          'checklist',
+          {
+            'type': 'checklist',
+            'items': [
+              {'id': 'a', 'label': 'First'},
+              {
+                'id': 'b',
+                'label': 'Second',
+                'detail': 'More',
+                'checked': true,
+                'enabled': false,
+              },
+            ],
+          },
+        ),
+      ];
+      for (final (name, json) in valid) {
+        expect(SurfaceNode.fromJson(json).toJson(), equals(json), reason: name);
+      }
+
+      final chart = SurfaceNode.fromJson({
+        'type': 'chart',
+        'values': [for (var i = 0; i <= 500; i++) i],
+      }) as ChartNode;
+      expect(chart.values.length, 500);
+      expect(chart.values.first, 1);
+
+      final malformed = <(String, Map<String, Object?>)>[
+        ('chart without values', {'type': 'chart'}),
+        (
+          'chart non-number',
+          {
+            'type': 'chart',
+            'values': [1, '2'],
+          },
+        ),
+        (
+          'chart non-finite',
+          {
+            'type': 'chart',
+            'values': [1, double.nan],
+          },
+        ),
+        (
+          'chart unknown style',
+          {
+            'type': 'chart',
+            'values': [1],
+            'style': 'pie',
+          },
+        ),
+        ('table without columns', {'type': 'table', 'rows': []}),
+        (
+          'table too many columns',
+          {
+            'type': 'table',
+            'columns': [
+              for (var i = 0; i < 9; i++) {'label': '$i'},
+            ],
+            'rows': [],
+          },
+        ),
+        (
+          'table bad row width',
+          {
+            'type': 'table',
+            'columns': [
+              {'label': 'A'},
+            ],
+            'rows': [
+              ['1', '2'],
+            ],
+          },
+        ),
+        (
+          'table non-text cell',
+          {
+            'type': 'table',
+            'columns': [
+              {'label': 'A'},
+            ],
+            'rows': [
+              [1],
+            ],
+          },
+        ),
+        (
+          'table too many rows',
+          {
+            'type': 'table',
+            'columns': [
+              {'label': 'A'},
+            ],
+            'rows': [
+              for (var i = 0; i < 201; i++) ['$i'],
+            ],
+          },
+        ),
+        (
+          'table bad align',
+          {
+            'type': 'table',
+            'columns': [
+              {'label': 'A', 'align': 'center'},
+            ],
+            'rows': [],
+          },
+        ),
+        ('checklist without items', {'type': 'checklist'}),
+      ];
+      for (final (name, json) in malformed) {
+        expect(SurfaceNode.fromJson(json), isA<UnknownNode>(), reason: name);
+      }
+
+      await _pump(
+        tester,
+        SurfaceView(
+          Surface.fromJson({
+            'v': 1,
+            'children': [for (final (_, json) in valid) json],
+          }),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('broken descriptions never throw and still draw', (tester) async {
     var deep = <String, Object?>{
@@ -491,6 +686,12 @@ void main() {
           'enabled': false,
         },
         {'type': 'field', 'id': 'field', 'value': 'Text', 'enabled': false},
+        {
+          'type': 'checklist',
+          'items': [
+            {'id': 'check', 'label': 'Check', 'enabled': false},
+          ],
+        },
       ],
     });
     await _pump(
@@ -509,6 +710,7 @@ void main() {
       tester.widget<PlainField>(find.byKey(const ValueKey('field'))).readOnly,
       isTrue,
     );
+    expect(_enabled(tester, find.byKey(const ValueKey('check'))), isFalse);
 
     await tester.tap(find.byKey(const ValueKey('t')));
     await tester.pump();
@@ -518,7 +720,45 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('btn')));
     await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('check')));
+    await tester.pump();
     expect(sent, isEmpty);
+  });
+
+  testWidgets('checklist press sends the id and new checked value', (
+    tester,
+  ) async {
+    final sent = <SurfaceIntent>[];
+    final surface = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {
+          'type': 'checklist',
+          'items': [
+            {'id': 'lint', 'label': 'Lint'},
+            {
+              'id': 'docs',
+              'label': 'Docs',
+              'detail': 'Update pages',
+              'checked': true,
+            },
+          ],
+        },
+      ],
+    });
+    await _pump(
+      tester,
+      Actions(actions: _recording(sent), child: SurfaceView(surface)),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('lint')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('docs')));
+    await tester.pump();
+    expect(
+      [for (final intent in sent) (intent.id, intent.value)],
+      [('lint', true), ('docs', false)],
+    );
   });
 
   testWidgets('field saves, validates, cancels and keeps a dirty draft', (

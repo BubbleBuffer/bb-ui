@@ -1580,6 +1580,13 @@ Draws a page from a plain JSON description with the kit's components and sends e
   <img src="../apps/gallery/test/goldens/components/SurfaceView/facts-and-progress_light.png" alt="SurfaceView, Facts and progress">
 </picture>
 
+#### Chart, table and checklist
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/chart-table-and-checklist_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/chart-table-and-checklist_light.png" alt="SurfaceView, Chart, table and checklist">
+</picture>
+
 #### Unknown part
 
 <picture>

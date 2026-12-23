@@ -4,6 +4,9 @@
 
 - Copying twice within two seconds keeps the check for two seconds after the
   second press.
+- `SurfaceView` draws `chart` (line or bars, with the new `Sparkline.bars`),
+  `table` and `checklist` nodes; the checklist sends the same
+  `SurfaceIntent(id, newChecked)` a toggle sends.
 
 ## 0.31.0
 
