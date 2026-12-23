@@ -190,6 +190,8 @@ enum Ico {
   user,
   users,
   wifi,
+  bubbles,
+  baron,
 }
 
 /// The icon [icon], [size] square, in [color].

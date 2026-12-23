@@ -77,12 +77,12 @@ void main() {
       final parts = moving.art.parts.values;
       expect(
         strokes(parts.map((p) => p.d)),
-        strokes(bubbleRegular[icon.name]!.map((s) => s.$2)),
+        strokes(bubbleRegular[icoDrawings[icon]]!.map((s) => s.$2)),
         reason: '${icon.name}, regular',
       );
       expect(
         strokes(parts.map((p) => p.small ?? p.d)),
-        strokes(bubbleSmall[icon.name]!.map((s) => s.$2)),
+        strokes(bubbleSmall[icoDrawings[icon]]!.map((s) => s.$2)),
         reason: '${icon.name}, small',
       );
     }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.33.0
+
+- Fourteen more icons move when the control around them is pressed, or when
+  `playOn` changes: `search`, `home`, `star`, `settings`, `sendHorizontal`,
+  `lock`, `eye`, `download`, `sparkles`, `mapPin`, `mail`, `paw`, `smile` and
+  `wifi`. A filled star stays still.
+- New icons `Ico.bubbles` and `Ico.baron`, two cats: one tilts its head and
+  blinks, the other closes its eyes slowly.
+- The web kit moves the same icons.
+
 ## 0.32.1
 
 - Descriptions for `SurfaceView` are read more forgivingly: an unknown `tone`,
