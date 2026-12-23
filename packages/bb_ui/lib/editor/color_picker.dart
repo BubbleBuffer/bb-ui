@@ -393,8 +393,8 @@ class _ColorPickerPanelState extends State<ColorPickerPanel> {
                         color: _enabled ? c.bgSecondary : c.bgTertiary,
                         borderRadius: context.shape.field,
                         border: Border.all(
-                          color: _hexFocused ? c.focus : c.border,
-                          width: _hexFocused ? Stroke.bold : Stroke.hair,
+                          color: _hexFocused ? c.focus : c.thread,
+                          width: Stroke.bold,
                         ),
                       ),
                       child: PlainField(
@@ -563,7 +563,7 @@ class _SvAreaState extends State<_SvArea> {
                   decoration: BlockDecoration(
                     borderRadius: context.shape.field,
                     border: Border.all(
-                      color: _focused ? c.focus : c.borderStrong,
+                      color: _focused ? c.focus : c.edge,
                       width: _focused ? Stroke.bold : Stroke.hair,
                     ),
                   ),
@@ -774,7 +774,7 @@ class _HueBarState extends State<_HueBar> {
                   decoration: BlockDecoration(
                     borderRadius: Radii.pill,
                     border: Border.all(
-                      color: _focused ? c.focus : c.borderStrong,
+                      color: _focused ? c.focus : c.edge,
                       width: _focused ? Stroke.bold : Stroke.hair,
                     ),
                   ),
@@ -947,7 +947,7 @@ class _AlphaBarState extends State<_AlphaBar> {
                   decoration: BlockDecoration(
                     borderRadius: Radii.pill,
                     border: Border.all(
-                      color: _focused ? c.focus : c.borderStrong,
+                      color: _focused ? c.focus : c.edge,
                       width: _focused ? Stroke.bold : Stroke.hair,
                     ),
                   ),

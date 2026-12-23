@@ -4,8 +4,7 @@ import '../actions.dart';
 import '../foundation/hover.dart';
 import '../tokens.dart';
 
-/// A quiet text action for a card's foot: a hairline frame, filled with the
-/// accent when [main]. With no enabled Action for [intent] it is inert.
+/// A small block for a card's foot, filled with the accent when [main]. With no enabled Action for [intent] it is inert.
 class FooterAction extends StatelessWidget {
   const FooterAction({
     super.key,
@@ -29,8 +28,9 @@ class FooterAction extends StatelessWidget {
       child: Hover(
         onTap: intentHandler(context, intent),
         radius: Radii.md,
-        border: Border.all(color: main ? c.accent : c.borderSubtle),
-        background: main ? c.accent : null,
+        border: Border.all(color: c.edge, width: Stroke.regular),
+        depth: Space.hair,
+        background: main ? c.accent : c.bgElevated,
         hoverBackground: main ? c.accentHover : null,
         pressedBackground: main ? c.accentHover : null,
         padding: const EdgeInsets.symmetric(

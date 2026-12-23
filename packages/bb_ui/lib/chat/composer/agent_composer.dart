@@ -31,6 +31,9 @@ const _maxLines = 8;
 /// The most mention suggestions shown at once.
 const _maxMentions = 8;
 
+/// The least width a pick gets in the button row before the row scales down.
+final _minPickWidth = ControlSize.xxl.height * 2;
+
 // The composer's own commands. Each control below sends one of these and the
 // composer answers it from its callbacks (see `_bar`); a callback that is null
 // leaves its Action disabled, so the control draws disabled.
@@ -689,10 +692,31 @@ class _AgentComposerState extends State<AgentComposer> {
           Expanded(
             child: Align(
               alignment: Alignment.centerLeft,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Row(mainAxisSize: MainAxisSize.min, children: picks),
+              // Long names are cut off. Only when that leaves a pick no room
+              // for a name does the row scale down.
+              child: LayoutBuilder(
+                builder: (context, room) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: math.max(
+                        room.maxWidth,
+                        picks.length * _minPickWidth,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: Space.xs),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Space.xs,
+                        children: [
+                          for (final pick in picks) Flexible(child: pick),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -741,7 +765,8 @@ class _AgentComposerState extends State<AgentComposer> {
           children: [
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
-              runSpacing: Space.xxs,
+              spacing: Space.xs,
+              runSpacing: Space.xs,
               children: picks,
             ),
             const Gap(Space.xs),

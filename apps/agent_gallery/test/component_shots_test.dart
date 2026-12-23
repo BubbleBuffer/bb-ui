@@ -142,7 +142,7 @@ final _sheets = <_Sheet>[
   _Sheet(GalleryScene.outline, 1600, 900, [
     _Shot(
       'outline_list',
-      () => [_nth(OutlineChapterCard, 0), _nth(AssistantProse, 2)],
+      () => [_nth(OutlineChapterCard, 0), _nth(AssistantProse, 1)],
       pad: 8,
     ),
     _Shot('outline_chapter_card_sections', _one(OutlineChapterCard, 0)),

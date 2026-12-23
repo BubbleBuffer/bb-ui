@@ -310,14 +310,11 @@ class HistoryLegacyCard extends StatelessWidget {
     final title = legacy.title;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.xxs, 0, Space.xxs, Space.xs),
-      child: BlockClip(
+      child: BlockCard(
+        depth: Blocks.depth,
         borderRadius: BorderRadius.circular(Radii.lg),
-        child: DecoratedBox(
-          decoration: BlockDecoration(
-            color: c.bgElevated,
-            borderRadius: BorderRadius.circular(Radii.lg),
-            border: Border.all(color: c.border),
-          ),
+        child: BlockClip(
+          borderRadius: BorderRadius.circular(Radii.lg),
           child: Stack(
             children: [
               Positioned(

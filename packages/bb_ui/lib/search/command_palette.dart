@@ -297,14 +297,11 @@ class _CommandPaletteState extends State<CommandPalette> {
         },
       );
     }
-    return DecoratedBox(
-      decoration: BlockDecoration(
-        color: c.bgElevated,
-        border: full ? null : Border.all(color: c.borderStrong),
-        borderRadius: full ? null : context.shape.panel,
-        boxShadow: full ? null : c.seamHover,
-      ),
-      child: BlockClip(
+    final frame = full
+        ? (Widget child) => ColoredBox(color: c.bgElevated, child: child)
+        : (Widget child) => BlockCard(child: child);
+    return frame(
+      BlockClip(
         borderRadius: full ? BorderRadius.zero : context.shape.panel,
         child: Column(
           mainAxisSize: full ? MainAxisSize.max : MainAxisSize.min,

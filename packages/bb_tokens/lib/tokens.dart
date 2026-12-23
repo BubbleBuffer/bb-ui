@@ -484,6 +484,24 @@ abstract final class Blocks {
     stiffness: 260,
     damping: 11,
   );
+
+  /// The spring the mark of a choice slides on, and the one a dialog or menu
+  /// grows into place on, with the sizes those start at.
+  static const slideSpring = SpringDescription(
+    mass: 1,
+    stiffness: 520,
+    damping: 34,
+  );
+  static const popSpring = SpringDescription(
+    mass: 1,
+    stiffness: 620,
+    damping: 30,
+  );
+  static const double popFrom = .9, menuPopFrom = .95;
+
+  /// How much a switch's thumb is squashed when it hits the end of its track,
+  /// for each part of the way it would have run past it.
+  static const double squash = 1.2;
 }
 
 /// Opacity steps for a colour laid over another.

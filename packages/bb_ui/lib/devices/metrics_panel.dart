@@ -106,19 +106,14 @@ class MetricsPanel extends StatelessWidget {
     final c = context.colors;
     final ty = context.type;
     final mono = ts(context.type.caption, c.textSecondary, mono: true);
-    return Container(
+    return BlockCard(
       width: width,
+      borderRadius: context.shape.ctl,
       padding: const EdgeInsets.fromLTRB(
         Space.lg,
         Space.md,
         Space.lg,
         Space.md,
-      ),
-      decoration: BlockDecoration(
-        color: c.bgElevated,
-        borderRadius: context.shape.ctl,
-        border: Border.all(color: c.border),
-        boxShadow: c.seamHover,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

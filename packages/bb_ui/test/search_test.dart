@@ -363,18 +363,17 @@ void main() {
           ],
         ),
       );
-      Color? fill(String id) {
-        final box = tester.widget<Container>(
-          find.descendant(
-            of: find.byKey(ValueKey('search-type-$id')),
-            matching: find.byType(Container),
-          ),
-        );
-        return (box.decoration! as BoxDecoration).color;
-      }
+      Color? fill(String id) => tester
+          .widget<Hover>(
+            find.descendant(
+              of: find.byKey(ValueKey('search-type-$id')),
+              matching: find.byType(Hover),
+            ),
+          )
+          .background;
 
       expect(fill('on'), AppColors.light.textPrimary);
-      expect(fill('off'), isNull);
+      expect(fill('off'), AppColors.light.bgElevated);
     });
   });
 

@@ -74,7 +74,7 @@ class NoticeBanner extends StatelessWidget {
         decoration: BlockDecoration(
           color: compact ? null : fill,
           borderRadius: context.shape.field,
-          border: Border.all(color: line),
+          border: Border.all(color: compact ? line : c.edge),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,14 +235,9 @@ class ToastCard extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       container: true,
-      child: Container(
+      child: BlockCard(
         width: width,
-        decoration: BlockDecoration(
-          color: c.bgElevated,
-          borderRadius: context.shape.ctl,
-          border: Border.all(color: c.border),
-          boxShadow: c.seamHover,
-        ),
+        borderRadius: context.shape.ctl,
         child: BlockClip(
           borderRadius: context.shape.ctl,
           child: Stack(

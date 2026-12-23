@@ -49,17 +49,12 @@ class ToolRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     return Semantics(
       container: true,
       label: semanticLabel,
-      child: Container(
+      child: BlockCard(
         padding: padding,
-        decoration: BlockDecoration(
-          color: c.bgElevated,
-          borderRadius: context.shape.panel,
-          border: Border.all(color: c.border),
-        ),
+        depth: Blocks.depth,
         child: _ToolRailScope(
           direction: direction,
           child: Flex(
@@ -177,7 +172,7 @@ class ToolButton extends StatelessWidget {
         lift: 0,
         borderRadius: context.shape.ctl,
         border: selected
-            ? Border.all(color: enabled ? c.accent : c.border)
+            ? Border.all(color: enabled ? c.edge : c.border)
             : null,
         child: SizedBox(
           width: dim,

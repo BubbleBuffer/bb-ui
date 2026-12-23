@@ -1,8 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.31.0
 
+- The rest of the kit has the block look: the command palette, toasts, notices,
+  menus' select button, search chips, tabs, sliders, colour and number fields,
+  stack cards, history cards, tool rail, zoom control, display picker, metrics
+  panel and edge strip.
+- The mark of `Segmented` and `TabStrip` slides to the chosen option, a
+  `Toggle` throws its thumb against the end, and dialogs, menus and the command
+  palette grow into place. With reduced motion they change at once.
+- The trash can opens its lid, refresh spins and the heart beats when the
+  control around them is pressed.
+- `EdgeStrip` is 3 px taller, for its visible side.
 - A ringing bell is no longer cut off at the edge of its icon.
+- The composer cuts off a long model name instead of shrinking the whole button.
 
 ## 0.30.0
 
