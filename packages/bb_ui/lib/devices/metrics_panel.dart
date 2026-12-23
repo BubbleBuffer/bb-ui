@@ -1,9 +1,16 @@
 // A panel of live measurements: a title, a trend line and label/value rows.
 
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
 import '../layout/layout.dart';
+
+const _barGap = Space.hair;
+const _minBarSlot = 2 * _barGap;
+const _half = 0.5;
+const _minBarHeight = 1.0;
 
 /// One measurement: a [label] and its [value] in monospace.
 class Metric {
@@ -12,17 +19,20 @@ class Metric {
 }
 
 /// A trend line through [values], scaled to fit its box. A single value or
-/// none draws nothing.
+/// none draws nothing. With [bars] each value is a bar
+/// from zero at the bottom; a value below zero draws as zero.
 class Sparkline extends StatelessWidget {
   const Sparkline(
     this.values, {
     super.key,
     this.height = Sizes.sparkline,
     this.color,
+    this.bars = false,
   });
   final List<double> values;
   final double height;
   final Color? color;
+  final bool bars;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -30,26 +40,51 @@ class Sparkline extends StatelessWidget {
       height: height,
       width: double.infinity,
       child: CustomPaint(
-        painter: _SparklinePainter(values, color ?? context.colors.accent),
+        painter: _SparklinePainter(
+          values,
+          color ?? context.colors.accent,
+          bars: bars,
+        ),
       ),
     ),
   );
 }
 
 class _SparklinePainter extends CustomPainter {
-  const _SparklinePainter(this.values, this.color);
+  const _SparklinePainter(this.values, this.color, {required this.bars});
   final List<double> values;
   final Color color;
+  final bool bars;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (values.length < 2) return;
+    if (values.length < (bars ? 1 : 2)) return;
     var lo = values.first, hi = values.first;
     for (final v in values) {
       if (v < lo) lo = v;
       if (v > hi) hi = v;
     }
     final span = hi - lo == 0 ? 1.0 : hi - lo;
+    if (bars) {
+      // Bars start at zero, so their heights compare as the values do.
+      final top = math.max(hi, 0.0);
+      final slot = size.width / values.length;
+      final gap = slot >= _minBarSlot ? _barGap : slot * _half;
+      final barWidth = slot - gap;
+      final paint = Paint()
+        ..color = color
+        ..style = PaintingStyle.fill;
+      for (var i = 0; i < values.length; i++) {
+        final normalized = top == 0 ? 0.0 : math.max(values[i], 0.0) / top;
+        final barHeight = math.max(_minBarHeight, size.height * normalized);
+        final x = i * slot + gap * _half;
+        canvas.drawRect(
+          Rect.fromLTWH(x, size.height - barHeight, barWidth, barHeight),
+          paint,
+        );
+      }
+      return;
+    }
     final path = Path();
     for (var i = 0; i < values.length; i++) {
       final x = size.width * i / (values.length - 1);
@@ -76,7 +111,7 @@ class _SparklinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SparklinePainter old) =>
-      old.color != color || old.values != values;
+      old.color != color || old.values != values || old.bars != bars;
 }
 
 /// A corner panel of evidence: [title] with a [hint] at the end (a shortcut),
