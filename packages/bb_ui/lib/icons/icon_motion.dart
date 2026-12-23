@@ -220,7 +220,7 @@ const icoMotions = <Ico, ({MotionArt art, String state, String? action})>{
   Ico.eye: (art: eye, state: 'rest', action: 'blink'),
   Ico.download: (art: download, state: 'rest', action: 'drop'),
   Ico.sparkles: (art: sparkles, state: 'rest', action: 'twinkle'),
-  Ico.pin: (art: pin, state: 'rest', action: 'hop'),
+  Ico.mapPin: (art: pin, state: 'rest', action: 'hop'),
   Ico.mail: (art: mail, state: 'rest', action: 'hop'),
   Ico.paw: (art: paw, state: 'rest', action: 'knead'),
   Ico.smile: (art: smile, state: 'rest', action: 'tilt'),

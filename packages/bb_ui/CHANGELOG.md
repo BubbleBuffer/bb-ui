@@ -4,7 +4,7 @@
 
 - Fourteen more icons move when the control around them is pressed, or when
   `playOn` changes: `search`, `home`, `star`, `settings`, `sendHorizontal`,
-  `lock`, `eye`, `download`, `sparkles`, `pin`, `mail`, `paw`, `smile` and
+  `lock`, `eye`, `download`, `sparkles`, `mapPin`, `mail`, `paw`, `smile` and
   `wifi`. A filled star stays still.
 - New icons `Ico.bubbles` and `Ico.baron`, two cats: one tilts its head and
   blinks, the other closes its eyes slowly.

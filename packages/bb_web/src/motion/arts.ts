@@ -23,7 +23,7 @@ export const icoMotions: Partial<Record<Ico, { art: MotionArt; state: string; ac
   eye: { art: eye, state: 'rest', action: 'blink' },
   download: { art: download, state: 'rest', action: 'drop' },
   sparkles: { art: sparkles, state: 'rest', action: 'twinkle' },
-  pin: { art: pin, state: 'rest', action: 'hop' },
+  mapPin: { art: pin, state: 'rest', action: 'hop' },
   mail: { art: mail, state: 'rest', action: 'hop' },
   paw: { art: paw, state: 'rest', action: 'knead' },
   smile: { art: smile, state: 'rest', action: 'tilt' },
