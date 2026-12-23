@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "name": "open-external",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "frame",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.6 5L6.13 5.02L3.76 6.35L2.42 8.68L2.42 17.77L3.76 20.14L6.13 21.48L15.22 21.48L17.55 20.14L18.88 17.77L18.9 14.4"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M15.2 3L21 3L21 8.8"
+    },
+    {
+      "id": "shaft",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M20.4 3.6L12.4 11.6"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "leave": {
+      "duration": 0.6,
+      "parts": {
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 2,
+            "y": -2
+          },
+          {
+            "t": 0.75,
+            "x": -0.4,
+            "y": 0.4
+          },
+          {
+            "t": 1
+          }
+        ],
+        "shaft": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 2,
+            "y": -2
+          },
+          {
+            "t": 0.75,
+            "x": -0.4,
+            "y": 0.4
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

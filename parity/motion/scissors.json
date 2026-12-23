@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "name": "scissors",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "ring-top",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        13.6,
+        12
+      ],
+      "d": "M6.86 2.4L8.54 3.36L9.5 5.04L9.5 6.96L8.54 8.64L6.86 9.6L4.94 9.6L3.26 8.64L2.3 6.96L2.3 5.04L3.26 3.36L4.94 2.4Z"
+    },
+    {
+      "id": "ring-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        13.6,
+        12
+      ],
+      "d": "M6.86 14.4L8.54 15.36L9.5 17.04L9.5 18.96L8.54 20.64L6.86 21.6L4.94 21.6L3.26 20.64L2.3 18.96L2.3 17.04L3.26 15.36L4.94 14.4Z"
+    },
+    {
+      "id": "blade-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        13.6,
+        12
+      ],
+      "d": "M9 7.9L20.6 18.3"
+    },
+    {
+      "id": "blade-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        13.6,
+        12
+      ],
+      "d": "M9 16.1L20.6 5.7"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "snip": {
+      "duration": 0.7,
+      "parts": {
+        "ring-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "rotate": -13
+          },
+          {
+            "t": 0.4,
+            "rotate": 3
+          },
+          {
+            "t": 0.6,
+            "rotate": -13
+          },
+          {
+            "t": 0.8,
+            "rotate": 3
+          },
+          {
+            "t": 1
+          }
+        ],
+        "ring-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "rotate": 13
+          },
+          {
+            "t": 0.4,
+            "rotate": -3
+          },
+          {
+            "t": 0.6,
+            "rotate": 13
+          },
+          {
+            "t": 0.8,
+            "rotate": -3
+          },
+          {
+            "t": 1
+          }
+        ],
+        "blade-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "rotate": -13
+          },
+          {
+            "t": 0.4,
+            "rotate": 3
+          },
+          {
+            "t": 0.6,
+            "rotate": -13
+          },
+          {
+            "t": 0.8,
+            "rotate": 3
+          },
+          {
+            "t": 1
+          }
+        ],
+        "blade-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "rotate": 13
+          },
+          {
+            "t": 0.4,
+            "rotate": -3
+          },
+          {
+            "t": 0.6,
+            "rotate": 13
+          },
+          {
+            "t": 0.8,
+            "rotate": -3
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

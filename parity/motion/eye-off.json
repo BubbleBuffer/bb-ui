@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "name": "eye-off",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "lid",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        9
+      ],
+      "d": "M2.89 7.8L4.56 10.69L9.28 13.41L14.72 13.41L19.44 10.69L21.11 7.8"
+    },
+    {
+      "id": "lash-middle",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 13.6L12 17.4"
+    },
+    {
+      "id": "lash-left",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M6 12L4 15.1"
+    },
+    {
+      "id": "lash-right",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18 12L20 15.1"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "flutter": {
+      "duration": 0.6,
+      "parts": {
+        "lid": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "scale": [
+              1,
+              0.7
+            ]
+          },
+          {
+            "t": 0.7,
+            "scale": [
+              1,
+              1.08
+            ]
+          },
+          {
+            "t": 1
+          }
+        ],
+        "lash-middle": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "y": -1.2,
+            "scale": [
+              1,
+              0.7
+            ]
+          },
+          {
+            "t": 0.7,
+            "y": 0.3,
+            "scale": [
+              1,
+              1.08
+            ]
+          },
+          {
+            "t": 1
+          }
+        ],
+        "lash-left": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "y": -1.2,
+            "scale": [
+              1,
+              0.7
+            ]
+          },
+          {
+            "t": 0.7,
+            "y": 0.3,
+            "scale": [
+              1,
+              1.08
+            ]
+          },
+          {
+            "t": 1
+          }
+        ],
+        "lash-right": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "y": -1.2,
+            "scale": [
+              1,
+              0.7
+            ]
+          },
+          {
+            "t": 0.7,
+            "y": 0.3,
+            "scale": [
+              1,
+              1.08
+            ]
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

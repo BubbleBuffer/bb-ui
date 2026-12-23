@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.34.0
+
+- 79 more icons move when the control around them is pressed, or when `playOn`
+  changes: arrows nudge the way they point, checks draw themselves, clock hands
+  go round. `icoMotions` lists them. Chevrons stay still.
+- The web kit moves the same icons.
+
 ## 0.33.0
 
 - Fourteen more icons move when the control around them is pressed, or when

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "name": "key",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hole",
+      "fill": "accent",
+      "pivot": [
+        8,
+        15.8
+      ],
+      "d": "M6.5 15.18L7.38 14.3L8.62 14.3L9.5 15.18L9.5 16.42L8.62 17.3L7.38 17.3L6.5 16.42Z"
+    },
+    {
+      "id": "bow",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        8,
+        15.8
+      ],
+      "d": "M9.47 10.3L12.03 11.77L13.5 14.33L13.5 17.27L12.03 19.83L9.47 21.3L6.53 21.3L3.97 19.83L2.5 17.27L2.5 14.33L3.97 11.77L6.53 10.3Z"
+    },
+    {
+      "id": "blade",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        8,
+        15.8
+      ],
+      "d": "M12 11.9L20.3 3.6"
+    },
+    {
+      "id": "tooth",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        8,
+        15.8
+      ],
+      "d": "M16.6 7.4L19.5 10.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "turn": {
+      "duration": 0.8,
+      "parts": {
+        "hole": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "rotate": 26
+          },
+          {
+            "t": 0.55,
+            "rotate": 26
+          },
+          {
+            "t": 0.85,
+            "rotate": -4
+          },
+          {
+            "t": 1
+          }
+        ],
+        "bow": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "rotate": 26
+          },
+          {
+            "t": 0.55,
+            "rotate": 26
+          },
+          {
+            "t": 0.85,
+            "rotate": -4
+          },
+          {
+            "t": 1
+          }
+        ],
+        "blade": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "rotate": 26
+          },
+          {
+            "t": 0.55,
+            "rotate": 26
+          },
+          {
+            "t": 0.85,
+            "rotate": -4
+          },
+          {
+            "t": 1
+          }
+        ],
+        "tooth": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "rotate": 26
+          },
+          {
+            "t": 0.55,
+            "rotate": 26
+          },
+          {
+            "t": 0.85,
+            "rotate": -4
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

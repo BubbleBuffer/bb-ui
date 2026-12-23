@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "name": "file",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "line-top",
+      "fill": "accent",
+      "pivot": [
+        7.8,
+        12
+      ],
+      "d": "M7.8 11.42L8.62 10.6L12.38 10.6L13.2 11.42L13.2 12.58L12.38 13.4L8.62 13.4L7.8 12.58Z"
+    },
+    {
+      "id": "line-bottom",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        9.2,
+        16.4
+      ],
+      "d": "M9.2 16.4L14.8 16.4"
+    },
+    {
+      "id": "sheet",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.75 2.31L19.99 7.4L19.98 18.22L18.7 20.5L16.42 21.78L7.58 21.78L5.3 20.5L4.02 18.22L4.02 5.74L5.3 3.56L7.44 2.32Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "write": {
+      "duration": 0.7,
+      "parts": {
+        "line-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.001,
+            "scale": [
+              0,
+              1
+            ]
+          },
+          {
+            "t": 0.1,
+            "scale": [
+              0,
+              1
+            ]
+          },
+          {
+            "t": 0.5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "line-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.001,
+            "drawn": 0
+          },
+          {
+            "t": 0.4,
+            "drawn": 0
+          },
+          {
+            "t": 0.9
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

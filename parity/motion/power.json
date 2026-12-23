@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "name": "power",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "arc",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        13
+      ],
+      "d": "M7.19 5.39L5.63 6.29L3.3 10.32L3.3 14.99L5.63 19.03L9.67 21.36L14.33 21.36L18.37 19.03L20.7 14.99L20.7 10.32L18.37 6.29L16.81 5.39"
+    },
+    {
+      "id": "line",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        11
+      ],
+      "d": "M12 3L12 11"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "press": {
+      "duration": 0.7,
+      "parts": {
+        "arc": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.3,
+            "scale": 0.94
+          },
+          {
+            "t": 0.6,
+            "scale": 1.04
+          },
+          {
+            "t": 1
+          }
+        ],
+        "line": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.3,
+            "y": 1.4
+          },
+          {
+            "t": 0.6,
+            "y": -0.5
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

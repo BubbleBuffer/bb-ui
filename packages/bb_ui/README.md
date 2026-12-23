@@ -369,7 +369,7 @@ draws one; most controls take an `Ico` themselves.
 - An `Icon20` whose icon changes from `Ico.copy` to `Ico.check`, or back, moves
   there by itself, also when it is turned around halfway. With reduced motion
   it switches at once.
-- Some icons play a short motion when the control around them is pressed, and
+- Most icons play a short motion when the control around them is pressed, and
   when `playOn` changes (`Icon20(Ico.bell, playOn: unread, color: ...)`): the
   bell rings, the lock snaps shut. `icoMotions` in `lib/icons/icon_motion.dart`
   lists them. With reduced motion they stay still.

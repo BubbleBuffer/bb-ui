@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "close",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "bar-down",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M6.7 6.7L17.3 17.3"
+    },
+    {
+      "id": "bar-up",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17.3 6.7L6.7 17.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "turn": {
+      "duration": 0.55,
+      "parts": {
+        "bar-down": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.75,
+            "rotate": 98,
+            "scale": 1.06
+          },
+          {
+            "t": 0.999,
+            "rotate": 90
+          },
+          {
+            "t": 1
+          }
+        ],
+        "bar-up": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.75,
+            "rotate": 98,
+            "scale": 1.06
+          },
+          {
+            "t": 0.999,
+            "rotate": 90
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

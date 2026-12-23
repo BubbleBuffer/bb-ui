@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "name": "activity",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "line",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.5 12L5.37 12L6.15 11.44L8.3 5.09L8.86 4.53L9.64 4.53L10.2 5.09L13.8 18.91L14.36 19.47L15.14 19.47L15.7 18.91L17.85 12.56L18.63 12L21.5 12"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "draw": {
+      "duration": 0.9,
+      "parts": {
+        "line": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.001,
+            "drawn": 0
+          },
+          {
+            "t": 0.1,
+            "drawn": 0
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

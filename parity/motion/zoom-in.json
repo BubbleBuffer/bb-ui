@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "name": "zoom-in",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "plus-down",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        20.3,
+        21
+      ],
+      "d": "M10.6 9.3L10.6 14.9"
+    },
+    {
+      "id": "plus-across",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        20.3,
+        21
+      ],
+      "d": "M7.8 12.1L13.4 12.1"
+    },
+    {
+      "id": "lens",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        20.3,
+        21
+      ],
+      "d": "M3.9 8.3L3.9 3.33L4.61 2.62L5.62 2.62L8 4.4L10.6 3.56L13.2 4.4L15.58 2.62L16.59 2.62L17.3 3.33L17.3 8.3L18.3 10.03L18.3 14.16L16.24 17.73L12.66 19.8L8.54 19.8L4.96 17.73L2.9 14.16L2.9 10.03Z"
+    },
+    {
+      "id": "handle",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        20.3,
+        21
+      ],
+      "d": "M17.1 17.9L20.3 21"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "grow": {
+      "duration": 0.6,
+      "parts": {
+        "plus-down": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "scale": 1.14
+          },
+          {
+            "t": 0.75,
+            "scale": 0.98
+          },
+          {
+            "t": 1
+          }
+        ],
+        "plus-across": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "scale": 1.14
+          },
+          {
+            "t": 0.75,
+            "scale": 0.98
+          },
+          {
+            "t": 1
+          }
+        ],
+        "lens": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "scale": 1.14
+          },
+          {
+            "t": 0.75,
+            "scale": 0.98
+          },
+          {
+            "t": 1
+          }
+        ],
+        "handle": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "scale": 1.14
+          },
+          {
+            "t": 0.75,
+            "scale": 0.98
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

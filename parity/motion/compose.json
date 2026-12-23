@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "name": "compose",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "sheet",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M11.2 4L6.03 4.02L3.84 5.34L2.52 7.53L2.52 17.97L3.84 20.16L6.03 21.48L16.47 21.48L18.66 20.16L19.98 17.97L20 12.8"
+    },
+    {
+      "id": "pencil",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        9.5,
+        14.5
+      ],
+      "d": "M17.38 2.61L19.55 2.61L21.09 4.15L21.09 6.32L13.04 14.36L9.63 14.92L9.08 14.37L9.64 10.96Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "write": {
+      "duration": 0.9,
+      "parts": {
+        "pencil": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "x": -0.6,
+            "y": 0.8,
+            "rotate": -8
+          },
+          {
+            "t": 0.4,
+            "x": 0.4,
+            "y": 0.8,
+            "rotate": 5
+          },
+          {
+            "t": 0.6,
+            "x": 1.2,
+            "y": 0.8,
+            "rotate": -5
+          },
+          {
+            "t": 0.8,
+            "x": 0.6,
+            "rotate": 2
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

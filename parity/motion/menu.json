@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "name": "menu",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "line-top",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        4.3,
+        6
+      ],
+      "d": "M4.3 6L19.7 6"
+    },
+    {
+      "id": "line-middle",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        4.3,
+        12
+      ],
+      "d": "M4.3 12L19.7 12"
+    },
+    {
+      "id": "line-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        4.3,
+        18
+      ],
+      "d": "M4.3 18L13.3 18"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "slide": {
+      "duration": 0.6,
+      "parts": {
+        "line-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.3,
+            "scale": [
+              0.6,
+              1
+            ]
+          },
+          {
+            "t": 0.6
+          },
+          {
+            "t": 1
+          }
+        ],
+        "line-middle": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.18
+          },
+          {
+            "t": 0.48,
+            "scale": [
+              0.6,
+              1
+            ]
+          },
+          {
+            "t": 0.78
+          },
+          {
+            "t": 1
+          }
+        ],
+        "line-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.36
+          },
+          {
+            "t": 0.68,
+            "scale": [
+              1.5,
+              1
+            ]
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

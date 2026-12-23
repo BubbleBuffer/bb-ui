@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "name": "redo",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        14
+      ],
+      "d": "M15.8 4.2L20.2 8.6L15.8 13"
+    },
+    {
+      "id": "arc",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        14
+      ],
+      "d": "M19.7 8.6L8 8.6L5.4 10.1L3.9 12.7L3.9 15.7L5.4 18.3L8 19.8L13.5 19.8"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "swing": {
+      "duration": 0.6,
+      "parts": {
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "rotate": 28
+          },
+          {
+            "t": 0.75,
+            "rotate": -5.6
+          },
+          {
+            "t": 1
+          }
+        ],
+        "arc": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "rotate": 28
+          },
+          {
+            "t": 0.75,
+            "rotate": -5.6
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

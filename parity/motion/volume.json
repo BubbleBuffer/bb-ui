@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "name": "volume",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "wave-inner",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M16.5 9.2L17.49 10.45L17.46 13.59L16.5 14.8"
+    },
+    {
+      "id": "speaker",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        2.2,
+        12
+      ],
+      "d": "M12.6 19.6L11.64 20.57L10.27 20.57L5.75 16.7L3.98 16.69L2.86 16.04L2.21 14.92L2.21 9.08L2.86 7.96L3.98 7.31L5.75 7.3L10.27 3.43L11.64 3.43L12.6 4.4Z"
+    },
+    {
+      "id": "wave-outer",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19.5 5.5L21 7.24L22.12 12L21 16.76L19.5 18.5"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "pulse": {
+      "duration": 0.8,
+      "parts": {
+        "wave-inner": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.15,
+            "x": -1,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.3,
+            "x": -1,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.55
+          },
+          {
+            "t": 1
+          }
+        ],
+        "speaker": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "scale": 0.95
+          },
+          {
+            "t": 0.4,
+            "scale": 1.03
+          },
+          {
+            "t": 1
+          }
+        ],
+        "wave-outer": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.15,
+            "x": -1,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.5,
+            "x": -1,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.8
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

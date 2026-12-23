@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "name": "hourglass",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "sand",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.8 17.18L10.68 16.3L13.32 16.3L14.2 17.18L14.2 18.42L13.32 19.3L10.68 19.3L9.8 18.42Z"
+    },
+    {
+      "id": "cap-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.6 2.6L18.4 2.6"
+    },
+    {
+      "id": "cap-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.6 21.4L18.4 21.4"
+    },
+    {
+      "id": "side-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7 2.8L7.01 7.6L11.4 12L7.01 16.4L7 21.2"
+    },
+    {
+      "id": "side-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17 2.8L16.99 7.6L12.6 12L16.99 16.4L17 21.2"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "turn": {
+      "duration": 0.9,
+      "parts": {
+        "sand": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "rotate": -10
+          },
+          {
+            "t": 0.82,
+            "rotate": 368
+          },
+          {
+            "t": 0.999,
+            "rotate": 360
+          },
+          {
+            "t": 1
+          }
+        ],
+        "cap-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "rotate": -10
+          },
+          {
+            "t": 0.82,
+            "rotate": 368
+          },
+          {
+            "t": 0.999,
+            "rotate": 360
+          },
+          {
+            "t": 1
+          }
+        ],
+        "cap-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "rotate": -10
+          },
+          {
+            "t": 0.82,
+            "rotate": 368
+          },
+          {
+            "t": 0.999,
+            "rotate": 360
+          },
+          {
+            "t": 1
+          }
+        ],
+        "side-left": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "rotate": -10
+          },
+          {
+            "t": 0.82,
+            "rotate": 368
+          },
+          {
+            "t": 0.999,
+            "rotate": 360
+          },
+          {
+            "t": 1
+          }
+        ],
+        "side-right": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "rotate": -10
+          },
+          {
+            "t": 0.82,
+            "rotate": 368
+          },
+          {
+            "t": 0.999,
+            "rotate": 360
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}
