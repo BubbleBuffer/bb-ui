@@ -161,6 +161,16 @@ class MotionArt {
     ..jump(clock, 0)
     ..to(clock, 1, Move.ease(actions[action]!.duration, Curves.linear));
 
+  /// Where [part] is now, with what is left of [action] on top.
+  PartPose poseOf(MotionValues values, String part, {String? action}) {
+    final at = parts.keys.toList().indexOf(part) * PartPose.channels;
+    final pose = PartPose._of([
+      for (var i = 0; i < PartPose.channels; i++) values[at + i],
+    ]);
+    final played = actions[action];
+    return played == null ? pose : pose.under(played.at(part, values[clock]));
+  }
+
   List<double> valuesOf(String state) => [
     for (final part in parts.keys)
       ...(states[state]!.set[part] ?? const PartPose()).values,
@@ -317,19 +327,11 @@ class MovingIcoPainter extends IcoPainter {
   void paint(Canvas canvas, Size size) {
     if (!values.moving) return super.paint(canvas, size);
     final small = bean == null || size.height < IconSize.lg.px;
-    final action = art.actions[icoMotions[icon]!.action];
+    final action = icoMotions[icon]!.action;
     paintInk(canvas, Offset.zero & size, color, (ink) {
-      var at = 0;
       for (final MapEntry(key: name, value: part) in art.parts.entries) {
-        var pose = PartPose._of([
-          for (var i = 0; i < PartPose.channels; i++) values[at + i],
-        ]);
-        at += PartPose.channels;
-        if (action != null) {
-          pose = pose.under(action.at(name, values[art.clock]));
-        }
         final PartPose(:x, :y, :rotate, :scaleX, :scaleY, :opacity, :drawn) =
-            pose;
+            art.poseOf(values, name, action: action);
         // Turned around at speed, even a calm spring can run past its target.
         final shown = opacity.clamp(0.0, 1.0);
         final length = drawn.clamp(0.0, 1.0);
