@@ -25,7 +25,12 @@ function fonts(): Plugin {
 export default defineConfig({
   plugins: [solid(), fonts()],
   build: {
-    lib: { entry: path.resolve(here, 'src/index.ts'), formats: ['es'], fileName: 'bb-web', cssFileName: 'bb-web' },
+    // motion-art comes out as a file of its own, without imports: a page can carry it alone.
+    lib: {
+      entry: { 'bb-web': path.resolve(here, 'src/index.ts'), 'motion-art': path.resolve(here, 'src/motion/motion-art.ts') },
+      formats: ['es'],
+      cssFileName: 'bb-web',
+    },
     rollupOptions: { external: ['solid-js', '@solidjs/web', /^solid-js\//] },
     sourcemap: true,
   },

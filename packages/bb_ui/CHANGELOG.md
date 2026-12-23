@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.30.0
+
+- The bell rings when the control around it is pressed, and when
+  `Icon20.playOn` changes: a count of unread messages, for one.
+- The web kit has the same motion engine. Its icons move from copy to check and
+  back, and its bell rings. `createMotionArt` draws and moves any artwork made
+  of named parts; it is also built as `motion-art.js`, one file without imports.
+
 ## 0.29.0
 
 - The kit's block shape: cut corners, dark outlines, a visible side, and

@@ -208,6 +208,7 @@ class Icon20 extends StatelessWidget {
     required this.color,
     this.filled = false,
     this.mono = false,
+    this.playOn,
   });
   final Ico icon;
   final IconSize size;
@@ -219,6 +220,11 @@ class Icon20 extends StatelessWidget {
   /// Keeps the icon in one colour even in plain ink: on an accent fill, whose
   /// ink can be the same colour as text.
   final bool mono;
+
+  /// An icon that can play something (a bell rings) does so when this changes:
+  /// a count of unread messages, for one. In a control it also plays when that
+  /// is pressed.
+  final Object? playOn;
 
   @override
   Widget build(BuildContext context) {
@@ -233,6 +239,7 @@ class Icon20 extends StatelessWidget {
               size: size.px,
               color: color,
               bean: bean,
+              playOn: playOn,
             )
           : CustomPaint(
               size: Size.square(size.px),

@@ -46,6 +46,11 @@ function Save() {
   scopes, popover placement, command shortcuts.
 - `src/components/` holds the components, one `export function Name(props: NameProps)`
   and `export interface NameProps` each, one property per line.
+- `src/motion/motion-art.ts` is the motion engine: springs, delays and actions
+  for artwork made of named parts, and the svg that shows them. It has no
+  imports and is also built on its own as `dist/motion-art.js`, so a plain page
+  can carry it. `src/motion/arts.ts` holds the kit's moving icons, the same as
+  `packages/bb_ui/lib/icons/icon_motion.dart`.
 - `src/internal/` holds helpers the components share.
 - `src/styles/components.css` holds every look; `src/generated/` is written by
   `npm run tokens` and `npm run icons` and is never edited.
@@ -75,6 +80,20 @@ function Save() {
 
 `npm run lint` checks the rules on `src/components`.
 
+## Moving artwork
+
+```ts
+import { createMotionArt } from 'bb-web';
+
+const icon = createMotionArt(host, art, { state: 'rest' });
+icon.to('done'); // from wherever the parts are, at the speed they have
+icon.play('ring'); // on top of the state
+icon.destroy();
+```
+
+`MotionArt` describes the data. `reduced` follows the system's setting unless
+it is given; with it states switch at once and actions do not play.
+
 ## Commands
 
 | Command | Does |
@@ -85,7 +104,7 @@ function Save() {
 | `npm run icons` | Writes `src/generated/icons.ts`. |
 | `npm run typecheck` | Type-checks source, tests and parity. |
 | `npm run lint` | Checks the house rules. |
-| `npm test` | Runs the tests: action scopes, popover placement, token staleness. |
+| `npm test` | Runs the tests: action scopes, popover placement, motion, token staleness. |
 | `npm run build` | Builds `dist/` (library, CSS, declarations). |
 | `npm run parity` | Plays the scenarios in headless Chromium and writes `build/parity/`. `--only <Component>` plays one. |
 | `npm run parity:compare` | Compares `build/parity/` with `parity/reference/` under `parity/tolerance.json`; prints one line per difference, writes `build/parity/report.html`, exits 1 on a difference. `--only`, `--reference <dir>`. |

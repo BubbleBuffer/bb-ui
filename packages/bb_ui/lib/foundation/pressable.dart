@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import 'hover.dart';
+import '../icons/icon_motion.dart';
 import '../icons/icons.dart';
 import '../tokens.dart';
 import '../menus/tooltip.dart';
@@ -163,6 +164,13 @@ class Pressable extends StatefulWidget {
 
 class _PressableState extends State<Pressable> {
   bool _hovered = false;
+  final _presses = ValueNotifier(0);
+
+  @override
+  void dispose() {
+    _presses.dispose();
+    super.dispose();
+  }
 
   void _setHovered(bool hovered) {
     if (hovered == _hovered) return;
@@ -174,9 +182,15 @@ class _PressableState extends State<Pressable> {
     final lookup = widget.enabled
         ? intentHandler(context, widget.intent)
         : null;
-    final handler = lookup == null
+    final wrapped = lookup == null
         ? null
         : widget.wrapHandler?.call(lookup) ?? lookup;
+    final handler = wrapped == null
+        ? null
+        : () {
+            _presses.value++;
+            wrapped();
+          };
     final enabled = handler != null && !widget.busy;
     final tip = widget.tooltip;
     // ControlMark's identifier already introduces the button's node when it
@@ -219,13 +233,16 @@ class _PressableState extends State<Pressable> {
         focusNode: widget.focusNode,
         onLongPress: enabled ? widget.onLongPress : null,
         onSecondaryTap: enabled ? widget.onSecondaryTap : null,
-        child: widget.builder(
-          context,
-          PressableState(
-            enabled: enabled,
-            hovered: _hovered,
-            selected: widget.selected,
-            busy: widget.busy,
+        child: PressCue(
+          presses: _presses,
+          child: widget.builder(
+            context,
+            PressableState(
+              enabled: enabled,
+              hovered: _hovered,
+              selected: widget.selected,
+              busy: widget.busy,
+            ),
           ),
         ),
       ),
