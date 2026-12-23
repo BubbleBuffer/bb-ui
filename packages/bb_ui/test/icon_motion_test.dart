@@ -83,9 +83,7 @@ void main() {
         reason: '${icon.name}, regular',
       );
       expect(
-        strokes(
-          parts.map((p) => (p.smallWidth ?? p.width, p.small ?? p.d)),
-        ),
+        strokes(parts.map((p) => (p.smallWidth ?? p.width, p.small ?? p.d))),
         strokes(bubbleSmall[icoDrawings[icon]]!.map((s) => (s.$1, s.$2))),
         reason: '${icon.name}, small',
       );
