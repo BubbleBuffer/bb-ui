@@ -1,5 +1,5 @@
 // One icon as an svg. Mirrors Icon20 (icons.dart): a square of the icon size,
-// in one colour, or in ink with apricot details from 20 px up.
+// with its own chunkier drawing below 24 px. In plain ink its details are apricot.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { whenAttached } from '../components/dom.ts';
@@ -15,47 +15,52 @@ export interface GlyphProps {
   size?: IconSizeName | 'metricIcon' | 'metricIconSmall';
 }
 
-const group = (cls: string, strokes: IconStrokes) =>
-  `<g class="${cls}">${strokes.map(([w, d, bean]) => `<path d="${d}" ${w ? `stroke-width="${w}"${bean ? ` stroke="${iconDetail}"` : ''}` : `stroke="none" fill="${bean ? iconDetail : 'currentColor'}"`}/>`).join('')}</g>`;
+/** The details' colour: apricot where the control around the icon says its ink is plain (components.css). */
+const detail = `var(--bb-icon-detail, currentColor)`;
+const isSmall = (px: number) => px < IconSize.xl;
 
-/** Both drawings from 20 px up: the styles pick one by the control's ink (components.css). */
 function markup(icon: Ico, px: number): string {
-  const drawing = icoDrawings[icon];
-  const one = group('bb-icon-one', smallStrokes[drawing] ?? []);
-  return px < IconSize.lg ? one : one + group('bb-icon-two', regularStrokes[drawing] ?? []);
+  const strokes: IconStrokes = (isSmall(px) ? smallStrokes : regularStrokes)[icoDrawings[icon]] ?? [];
+  return strokes.map(([w, d, bean]) => `<path d="${d}" ${w ? `stroke-width="${w}"${bean ? ` stroke="${detail}"` : ''}` : `stroke="none" fill="${bean ? detail : 'currentColor'}"`}/>`).join('');
 }
 
 const metricVar = { metricIcon: '--bb-metric-icon', metricIconSmall: '--bb-metric-icon-small' } as const;
 
 /** An icon that moves: to its other drawing when the icon changes, and when the control around it is pressed. */
-function MovingGlyph(props: GlyphProps & { art: MotionArt; svg: (inner: (el: SVGElement) => void) => JSX.Element }): JSX.Element {
+function MovingGlyph(props: GlyphProps & { art: MotionArt; small: boolean; svg: (inner: (el: SVGElement) => void) => JSX.Element }): JSX.Element {
   let root: SVGElement | undefined;
-  let drawn: MotionArtHandle[] = [];
+  let drawn: MotionArtHandle | undefined;
+  const draw = (el: SVGElement, small: boolean) => {
+    drawn?.destroy();
+    const group = el.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'g');
+    el.replaceChildren(group);
+    drawn = createMotionArt(group, props.art, { state: icoMotions[props.icon]!.state, accent: detail, small });
+  };
   onSettled(() => {
     const el = root;
     if (!el) return;
-    const { state, action } = icoMotions[props.icon]!;
-    const draw = (cls: string, small: boolean) => {
-      const group = el.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'g');
-      group.setAttribute('class', cls);
-      el.append(group);
-      drawn.push(createMotionArt(group, props.art, small ? { state, small } : { state, accent: iconDetail }));
-    };
-    draw('bb-icon-one', true);
-    draw('bb-icon-two', false);
+    const { action } = icoMotions[props.icon]!;
+    if (!drawn) draw(el, props.small);
     const control = action === undefined ? null : el.closest('button');
-    const play = () => drawn.forEach((d) => d.play(action!));
+    const play = () => drawn?.play(action!);
     control?.addEventListener('click', play);
     return () => {
       control?.removeEventListener('click', play);
-      drawn.forEach((d) => d.destroy());
-      drawn = [];
+      drawn?.destroy();
+      drawn = undefined;
     };
   });
+  // A size that is measured can turn out to need the other drawing.
+  createEffect(
+    () => props.small,
+    (small, before) => {
+      if (root && before !== undefined && small !== before) draw(root, small);
+    },
+  );
   createEffect(
     () => icoMotions[props.icon]?.state,
     (state, before) => {
-      if (state !== undefined && before !== undefined && state !== before) drawn.forEach((d) => d.to(state));
+      if (state !== undefined && before !== undefined && state !== before) drawn?.to(state);
     },
   );
   return props.svg((el) => (root = el));
@@ -79,18 +84,17 @@ export function Glyph(props: GlyphProps): JSX.Element {
       aria-hidden="true"
       viewBox="0 0 24 24"
       data-icon={props.icon}
-      data-two-tone={px() < IconSize.lg ? undefined : ''}
       ref={(el) => {
         attached(el);
         inner?.(el);
       }}
-      style={{ '--bb-icon-size': size().startsWith('metric') ? `var(${metricVar[size() as keyof typeof metricVar]})` : `var(--bb-icon-${size()})` }}
+      style={{ '--bb-icon-apricot': iconDetail, '--bb-icon-size': size().startsWith('metric') ? `var(${metricVar[size() as keyof typeof metricVar]})` : `var(--bb-icon-${size()})` }}
       innerHTML={inner ? undefined : markup(props.icon, px())}
     />
   );
   return (
     <Show when={icoMotions[props.icon]?.art} keyed fallback={svg()}>
-      {(art) => <MovingGlyph icon={props.icon} art={art} svg={svg} />}
+      {(art) => <MovingGlyph icon={props.icon} art={art} small={isSmall(px())} svg={svg} />}
     </Show>
   );
 }

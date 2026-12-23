@@ -139,5 +139,51 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            8.7,
+            11.9
+          ],
+          "d": "M3 2.7L5.8 4.2L10.4 4.2L13.2 2.7L13.2 9.3L11.1 11.4L5.1 11.4L3 9.3Z"
+        },
+        "body": {
+          "id": "body",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            9.2,
+            21.4
+          ],
+          "d": "M4.8 15.9L11.4 15.9L13.5 18L13.5 21.3L2.7 21.3L2.7 18Z"
+        },
+        "head-back": {
+          "id": "head-back",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            18,
+            11
+          ],
+          "d": "M17.4 3.3L20.1 6L20.1 8.1L17.4 10.8"
+        },
+        "body-back": {
+          "id": "body-back",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18 15.6L21.3 18.9L21.3 21.3"
+        }
+      }
+    }
   }
 }

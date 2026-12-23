@@ -123,5 +123,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "needle": {
+          "id": "needle",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            21.1
+          ],
+          "d": "M12 16.8L12 20.74"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            21.1
+          ],
+          "d": "M8.35 3.07L15.65 3.07"
+        },
+        "body": {
+          "id": "body",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            21.1
+          ],
+          "d": "M9.31 3.36L9.3 9.65L5.9 12.65L5.9 14.2L6.99 15.28L17.01 15.28L18.1 14.2L18.1 12.65L14.7 9.65L14.69 3.36"
+        }
+      }
+    }
   }
 }

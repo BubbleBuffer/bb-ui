@@ -91,14 +91,16 @@ class MotionPart {
     this.width,
     this.role = PartRole.ink,
     this.small,
+    this.smallWidth,
     this.pivot = _centre,
   });
   final String d;
   final double? width;
   final PartRole role;
 
-  /// The outline below 20 px and in one colour, where that differs.
+  /// The outline and line width below 24 px, where they differ.
   final String? small;
+  final double? smallWidth;
 
   /// The point the part turns and scales around.
   final Offset pivot;
@@ -421,7 +423,7 @@ class MovingIcoPainter extends IcoPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (!values.moving) return super.paint(canvas, size);
-    final small = bean == null || size.height < IconSize.lg.px;
+    final small = isSmallIcon(size.height);
     final action = icoMotions[icon]!.action;
     paintInk(canvas, Offset.zero & size, color, (ink) {
       for (final MapEntry(key: name, value: part) in art.parts.entries) {
@@ -431,12 +433,12 @@ class MovingIcoPainter extends IcoPainter {
         final shown = opacity.clamp(0.0, 1.0);
         final length = drawn.clamp(0.0, 1.0);
         if (shown == 0 || length == 0) continue;
-        final base = part.role == PartRole.accent && !small ? bean! : ink;
+        final base = part.role == PartRole.accent ? bean ?? ink : ink;
         // The caller's own colour, fading.
         // ignore: bb_lints/no_raw_colors
         final faded = base.withValues(alpha: shown);
         final path = strokePath(small ? part.small ?? part.d : part.d);
-        final width = part.width;
+        final width = small ? part.smallWidth ?? part.width : part.width;
         canvas
           ..save()
           ..translate(part.pivot.dx + x, part.pivot.dy + y)

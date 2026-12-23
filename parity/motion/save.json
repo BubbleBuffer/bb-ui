@@ -129,5 +129,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "label": {
+          "id": "label",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            21.5
+          ],
+          "d": "M8.6 8.2L13 8.2"
+        },
+        "body": {
+          "id": "body",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            21.5
+          ],
+          "d": "M5.7 2.7L15.9 2.7L21.3 8.1L21.3 18.3L18.3 21.3L5.7 21.3L2.7 18.3L2.7 5.7Z"
+        },
+        "slot": {
+          "id": "slot",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            21.5
+          ],
+          "d": "M7.8 21L7.8 15L16.2 15L16.2 21"
+        }
+      }
+    }
   }
 }

@@ -85,5 +85,31 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "shaft": {
+          "id": "shaft",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.72 12L5.76 12"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M11.23 6.05L5.28 12L11.23 17.95"
+        }
+      }
+    }
   }
 }

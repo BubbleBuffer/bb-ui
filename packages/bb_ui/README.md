@@ -361,9 +361,11 @@ Icons come from `Ico` alone: BubbleBuffer's own set, finely faceted outlines wit
 beans and a cat where the shape allows one. `Icon20(Ico.home, color: ...)`
 draws one; most controls take an `Ico` themselves.
 
-- From 20 px on, an icon in plain ink (`textPrimary`, `textSecondary`,
-  `iconPrimary`, `iconSecondary`) has apricot details. Below 20 px and in any
-  other colour it is drawn in one colour.
+- An icon in plain ink (`textPrimary`, `textSecondary`, `iconPrimary`,
+  `iconSecondary`) has apricot details. In any other colour it is drawn in one
+  colour.
+- Below 24 px every icon has a drawing of its own, with thicker lines and fewer
+  corners, so it stays clear at 16 px.
 - `filled` fills the outline (a filled star). `mono` keeps one colour, for an
   icon on an accent fill, whose ink can be the text colour.
 - An `Icon20` whose icon changes from `Ico.copy` to `Ico.check`, or back, moves

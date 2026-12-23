@@ -182,5 +182,60 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "sand": {
+          "id": "sand",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.89 16.97L10.73 16.13L13.27 16.13L14.11 16.97L14.11 18.16L13.27 19.01L10.73 19.01L9.89 18.16Z"
+        },
+        "cap-top": {
+          "id": "cap-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.86 2.98L18.14 2.98"
+        },
+        "cap-bottom": {
+          "id": "cap-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.86 21.02L18.14 21.02"
+        },
+        "side-left": {
+          "id": "side-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.2 3.17L7.21 7.78L11.42 12L7.21 16.22L7.2 20.83"
+        },
+        "side-right": {
+          "id": "side-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.8 3.17L16.79 7.78L12.58 12L16.79 16.22L16.8 20.83"
+        }
+      }
+    }
   }
 }

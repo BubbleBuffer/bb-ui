@@ -175,6 +175,7 @@ export function TextBtn(props: TextBtnProps): JSX.Element {
     id: props.id,
     class: `bb-hover bb-textbtn ${compact() ? 'bb-type-ui-small' : 'bb-type-ui'}`,
     'data-intent': props.intent.type,
+    'data-tinted': props.color && !plainInk.has(props.color) ? '' : undefined,
     style: { '--bb-btn-h': `var(--bb-control-${props.size ?? 'sm'})`, '--bb-textbtn-ink': ink() },
   });
   const content = () => (

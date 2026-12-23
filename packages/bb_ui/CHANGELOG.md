@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.35.0
+
+- Icons below 24 px have a drawing of their own: thicker lines, fewer corners
+  and no gap in the outline, so they stay clear at 14 to 20 px. From 24 px up
+  nothing changes.
+- An icon in plain ink has apricot details at every size, not only from 20 px
+  up. An icon in any other colour stays in one colour.
+- Moving icons have the small drawing's line width too (`MotionPart.smallWidth`,
+  and `strokeWidth` under `sizes.small` in `parity/motion`).
+- The web kit draws the same.
+
 ## 0.34.0
 
 - 79 more icons move when the control around them is pressed, or when `playOn`

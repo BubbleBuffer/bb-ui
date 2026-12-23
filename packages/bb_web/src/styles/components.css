@@ -14,19 +14,14 @@
   stroke-linejoin: miter;
   stroke-miterlimit: 1.25;
 }
-/* From 20 px up an icon in plain ink has apricot details. A control that draws
-   its icon in plain ink turns them on; in any other colour the icon stays in
-   one colour. */
-.bb-icon[data-two-tone] .bb-icon-one {
-  display: var(--bb-icon-one, inline);
-}
-.bb-icon-two {
-  display: var(--bb-icon-two, none);
-}
-.bb-iconbtn:not(:disabled, [data-tinted]),
-.bb-menu-item:not(:disabled, [data-dim], [data-tinted]) {
-  --bb-icon-one: none;
-  --bb-icon-two: inline;
+/* An icon in plain ink has apricot details. A control that draws its icon in
+   plain ink turns them on; in any other colour the icon stays in one colour. */
+.bb-iconbtn:not(:disabled, [data-tinted]) .bb-icon,
+.bb-btn-secondary:not(:disabled, [data-danger]) .bb-icon,
+.bb-textbtn:not(:disabled, [data-tinted]) .bb-icon,
+.bb-tab:not(:disabled) .bb-icon,
+.bb-menu-item:not(:disabled, [data-dim], [data-tinted]) .bb-icon {
+  --bb-icon-detail: var(--bb-icon-apricot);
 }
 
 /* The block shape (block.dart): cut corners, an outline and a visible side.

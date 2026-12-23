@@ -106,5 +106,40 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "line-top": {
+          "id": "line-top",
+          "fill": "accent",
+          "pivot": [
+            7.8,
+            12
+          ],
+          "d": "M7.97 11.44L8.76 10.66L12.36 10.66L13.15 11.44L13.15 12.56L12.36 13.34L8.76 13.34L7.97 12.56Z"
+        },
+        "line-bottom": {
+          "id": "line-bottom",
+          "stroke": "accent",
+          "strokeWidth": 2.8,
+          "pivot": [
+            9.2,
+            16.4
+          ],
+          "d": "M9.31 16.22L14.69 16.22"
+        },
+        "sheet": {
+          "id": "sheet",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.64 2.7L19.67 7.58L19.66 18.76L16.94 21.39L6.97 21.39L4.34 18.67L4.34 5.3L6.94 2.71Z"
+        }
+      }
+    }
   }
 }

@@ -209,5 +209,67 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "knob-top": {
+          "id": "knob-top",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12.48 6.09L14.05 4.51L16.28 4.51L17.86 6.09L17.86 8.31L16.28 9.89L14.05 9.89L12.48 8.31Z"
+        },
+        "knob-bottom": {
+          "id": "knob-bottom",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M6.14 15.69L7.72 14.11L9.95 14.11L11.52 15.69L11.52 17.91L9.95 19.49L7.72 19.49L6.14 17.91Z"
+        },
+        "top-left": {
+          "id": "top-left",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            3.2,
+            7
+          ],
+          "d": "M3.55 7.2L10.46 7.2"
+        },
+        "top-right": {
+          "id": "top-right",
+          "fill": "ink",
+          "pivot": [
+            22.2,
+            7
+          ],
+          "d": "M18.24 6.53L19.2 5.57L21.12 5.57L22.08 6.53L22.08 7.87L21.12 8.83L19.2 8.83L18.24 7.87Z"
+        },
+        "bottom-left": {
+          "id": "bottom-left",
+          "fill": "ink",
+          "pivot": [
+            1.8,
+            17
+          ],
+          "d": "M1.92 16.13L2.88 15.17L4.8 15.17L5.76 16.13L5.76 17.47L4.8 18.43L2.88 18.43L1.92 17.47Z"
+        },
+        "bottom-right": {
+          "id": "bottom-right",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            20.8,
+            17
+          ],
+          "d": "M13.54 16.8L20.45 16.8"
+        }
+      }
+    }
   }
 }

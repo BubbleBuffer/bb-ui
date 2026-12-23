@@ -64,7 +64,7 @@ export interface MotionArt {
   actions?: Readonly<Record<string, ArtAction>>;
   loops?: Readonly<Record<string, ArtAction>>;
   /** Other outlines for small drawings; names and motion are shared. */
-  sizes?: { small?: { parts?: Readonly<Record<string, { d: string }>>; without?: readonly string[] } };
+  sizes?: { small?: { parts?: Readonly<Record<string, { d: string; strokeWidth?: number }>>; without?: readonly string[] } };
 }
 
 /** x, y, rotate, scaleX, scaleY, opacity, drawn. */
@@ -308,9 +308,11 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
   const paths = art.parts.map((part) => {
     const path = doc.createElementNS(svg, 'path');
     path.setAttribute('data-part', part.id);
-    path.setAttribute('d', small?.parts?.[part.id]?.d ?? part.d);
+    const own = small?.parts?.[part.id];
+    const strokeWidth = own?.strokeWidth ?? part.strokeWidth;
+    path.setAttribute('d', own?.d ?? part.d);
     path.setAttribute('stroke', color(part.stroke));
-    if (part.strokeWidth !== undefined) path.setAttribute('stroke-width', String(part.strokeWidth));
+    if (strokeWidth !== undefined) path.setAttribute('stroke-width', String(strokeWidth));
     path.setAttribute('fill', color(part.fill));
     if (!small?.without?.includes(part.id)) group.append(path);
     return path;

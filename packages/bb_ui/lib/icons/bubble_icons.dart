@@ -209,10 +209,13 @@ Color? beanColor(AppColors c, Color color) =>
     ? c.palette.spaceApricot
     : null;
 
+/// Whether an icon of [size] logical pixels is the small drawing.
+bool isSmallIcon(double size) => size < IconSize.xl.px;
+
 /// Paints [icon] into the square [rect], for painters that draw icons inline.
-/// With [bean] (see [beanColor]) and at [IconSize.lg] or more its details take
-/// that colour; otherwise the icon is drawn in one colour, with a wider gap in
-/// its outline. [filled] fills the outline too (a filled star).
+/// Below [IconSize.xl] it is the small drawing, chunkier and with fewer
+/// corners. With [bean] (see [beanColor]) its details take that colour. [filled]
+/// fills the outline too (a filled star).
 void paintIco(
   Canvas canvas,
   Ico icon,
@@ -221,14 +224,14 @@ void paintIco(
   Color? bean,
   bool filled = false,
 }) {
-  final twoTone = bean != null && rect.height >= IconSize.lg.px;
-  final strokes = (twoTone ? bubbleRegular : bubbleSmall)[icoDrawings[icon]]!;
+  final set = isSmallIcon(rect.height) ? bubbleSmall : bubbleRegular;
+  final strokes = set[icoDrawings[icon]]!;
   paintInk(canvas, rect, color, (ink) {
     for (final (width, d, bean: isBean) in strokes) {
       var path = strokePath(d);
       // A filled shape has no gap in its outline.
       if (filled && width > 0) path = Path.from(path)..close();
-      final color = isBean ? bean! : ink;
+      final color = isBean ? bean ?? ink : ink;
       if (filled || width == 0) canvas.drawPath(path, Paint()..color = color);
       if (width > 0) canvas.drawPath(path, strokePaint(color, width));
     }

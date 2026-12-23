@@ -196,9 +196,9 @@ enum Ico {
 
 /// The icon [icon], [size] square, in [color].
 ///
-/// From [IconSize.lg] up its details are apricot, but only in plain ink: on an
-/// accent fill, in a status colour or disabled, the colour already says
-/// something. Smaller icons are in one colour.
+/// Its details are apricot, but only in plain ink: on an accent fill, in a
+/// status colour or disabled, the colour already says something. Below
+/// [IconSize.xl] it has a chunkier drawing of its own.
 ///
 /// An icon that changes to one it has a motion for (copy to check, and back)
 /// moves there.

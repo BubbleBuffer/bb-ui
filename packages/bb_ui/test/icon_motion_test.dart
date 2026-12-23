@@ -68,21 +68,23 @@ MotionValues _values(WidgetTester tester) => tester
 
 void main() {
   test('an icon with an action is drawn like the still one', () {
-    Set<String> strokes(Iterable<String> paths) => {
-      for (final path in paths)
-        ...path.split(RegExp('(?=M)')).where((s) => s.isNotEmpty),
+    // Every stroke with its width, 0 for a filled shape.
+    Set<(double, String)> strokes(Iterable<(double?, String)> paths) => {
+      for (final (width, path) in paths)
+        for (final s in path.split(RegExp('(?=M)')))
+          if (s.isNotEmpty) (width ?? 0, s),
     };
     for (final MapEntry(key: icon, value: moving) in icoMotions.entries) {
       if (moving.action == null) continue;
       final parts = moving.art.parts.values;
       expect(
-        strokes(parts.map((p) => p.d)),
-        strokes(bubbleRegular[icoDrawings[icon]]!.map((s) => s.$2)),
+        strokes(parts.map((p) => (p.width, p.d))),
+        strokes(bubbleRegular[icoDrawings[icon]]!.map((s) => (s.$1, s.$2))),
         reason: '${icon.name}, regular',
       );
       expect(
-        strokes(parts.map((p) => p.small ?? p.d)),
-        strokes(bubbleSmall[icoDrawings[icon]]!.map((s) => s.$2)),
+        strokes(parts.map((p) => (p.smallWidth ?? p.width, p.small ?? p.d))),
+        strokes(bubbleSmall[icoDrawings[icon]]!.map((s) => (s.$1, s.$2))),
         reason: '${icon.name}, small',
       );
     }

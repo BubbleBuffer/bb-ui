@@ -41,6 +41,10 @@ function dart(art) {
   if (art.sizes?.small?.without) fail(art, 'parts left out at small sizes');
   if (String(art.viewBox) !== '0,0,24,24') fail(art, 'other grid than 24');
   const small = art.sizes?.small?.parts ?? {};
+  for (const [id, s] of Object.entries(small)) {
+    const p = art.parts.find((q) => q.id === id);
+    if (!p || p.stroke !== s.stroke || p.fill !== s.fill || String(p.pivot) !== String(s.pivot)) fail(art, `small ${id} differs in more than its line`);
+  }
   const parts = art.parts.map((p) => {
     const role = p.stroke ?? p.fill;
     if (role !== 'ink' && role !== 'accent') fail(art, `colour ${role}`);
@@ -48,7 +52,8 @@ function dart(art) {
     return [
       p.id,
       call('MotionPart', [`'${p.d}'`], {
-        small: small[p.id] && `'${small[p.id].d}'`,
+        small: small[p.id] && small[p.id].d !== p.d ? `'${small[p.id].d}'` : undefined,
+        smallWidth: p.stroke && small[p.id]?.strokeWidth !== p.strokeWidth ? small[p.id]?.strokeWidth : undefined,
         width: p.stroke && p.strokeWidth,
         role: role === 'accent' ? 'PartRole.accent' : undefined,
         pivot: px === 12 && py === 12 ? undefined : `Offset(${px}, ${py})`,

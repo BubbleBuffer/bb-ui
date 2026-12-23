@@ -113,5 +113,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "tray": {
+          "id": "tray",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            21.2
+          ],
+          "d": "M5.1 12.6L2.7 11.1L2.7 18.3L5.7 21.3L18.3 21.3L21.3 18.3L21.3 11.1L18.9 12.6"
+        },
+        "shaft": {
+          "id": "shaft",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 2.7L12 13"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.4 9.9L12 13.5L15.6 9.9"
+        }
+      }
+    }
   }
 }

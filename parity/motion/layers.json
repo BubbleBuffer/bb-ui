@@ -95,5 +95,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "top": {
+          "id": "top",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 2.7L20.7 7.5L12 12.3L3.3 7.5Z"
+        },
+        "middle": {
+          "id": "middle",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.3 12.3L12 17.1L20.7 12.3"
+        },
+        "bottom": {
+          "id": "bottom",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.3 16.9L12 21.7L20.7 16.9"
+        }
+      }
+    }
   }
 }
