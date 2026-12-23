@@ -410,6 +410,7 @@ class FieldNode extends SurfaceNode {
   const FieldNode({
     required this.id,
     required this.value,
+    this.label,
     this.placeholder,
     this.mono = false,
     this.error,
@@ -420,6 +421,9 @@ class FieldNode extends SurfaceNode {
 
   final String id;
   final String value;
+
+  /// The field's name, drawn above it.
+  final String? label;
   final String? placeholder;
   final bool mono;
   final String? error;
@@ -432,6 +436,7 @@ class FieldNode extends SurfaceNode {
     'type': 'field',
     'id': id,
     'value': value,
+    if (label != null) 'label': label,
     if (placeholder != null) 'placeholder': placeholder,
     if (mono) 'mono': true,
     if (error != null) 'error': error,
@@ -767,7 +772,7 @@ class _SurfaceParser {
     for (final raw in rawItems) {
       if (raw is! Map) return null;
       final label = _string(raw['label']);
-      final value = _string(raw['value']);
+      final value = _textOrNumber(raw['value']);
       if (label == null || value == null) return null;
       items.add(
         FactItem(label: label, value: value, copy: raw['copy'] == true),
@@ -779,24 +784,22 @@ class _SurfaceParser {
   TextNode? _text(Map json) {
     final text = _string(json['text']);
     final tone = switch (json['tone']) {
-      'normal' || null => TextTone.normal,
       'muted' => TextTone.muted,
       'danger' => TextTone.danger,
-      _ => null,
+      _ => TextTone.normal,
     };
-    if (text == null || tone == null) return null;
+    if (text == null) return null;
     return TextNode(text: text, tone: tone, mono: json['mono'] == true);
   }
 
   NoticeNode? _notice(Map json, int depth) {
     final tone = switch (json['tone']) {
-      'info' => SurfaceNoticeTone.info,
       'warning' => SurfaceNoticeTone.warning,
       'danger' => SurfaceNoticeTone.danger,
-      _ => null,
+      _ => SurfaceNoticeTone.info,
     };
     final title = _string(json['title']);
-    if (tone == null || title == null) return null;
+    if (title == null) return null;
     return NoticeNode(
       tone: tone,
       title: title,
@@ -837,11 +840,9 @@ class _SurfaceParser {
       values.add(value);
     }
     final style = switch (json['style']) {
-      'line' || null => ChartStyle.line,
-      'bars' => ChartStyle.bars,
-      _ => null,
+      'bars' || 'bar' => ChartStyle.bars,
+      _ => ChartStyle.line,
     };
-    if (style == null) return null;
     return ChartNode(
       values: values.length > _maxChartValues
           ? values.sublist(values.length - _maxChartValues)
@@ -864,11 +865,10 @@ class _SurfaceParser {
       if (raw is! Map) return null;
       final label = _string(raw['label']);
       final align = switch (raw['align']) {
-        'start' || null => TableAlign.start,
-        'end' => TableAlign.end,
-        _ => null,
+        'end' || 'right' => TableAlign.end,
+        _ => TableAlign.start,
       };
-      if (label == null || align == null) return null;
+      if (label == null) return null;
       columns.add(
         TableColumn(label: label, align: align, mono: raw['mono'] == true),
       );
@@ -879,7 +879,7 @@ class _SurfaceParser {
       if (raw is! List || raw.length != columns.length) return null;
       final row = <String>[];
       for (final cell in raw) {
-        final text = _string(cell);
+        final text = _textOrNumber(cell);
         if (text == null) return null;
         row.add(text);
       }
@@ -935,13 +935,11 @@ class _SurfaceParser {
   ChoiceNode? _choice(Map json) {
     final id = _string(json['id']);
     final style = switch (json['style']) {
-      'segmented' => ChoiceStyle.segmented,
       'menu' => ChoiceStyle.menu,
-      null => ChoiceStyle.segmented,
-      _ => null,
+      _ => ChoiceStyle.segmented,
     };
     final rawOptions = json['options'];
-    if (id == null || style == null || rawOptions is! List) return null;
+    if (id == null || rawOptions is! List) return null;
     final options = <ChoiceOption>[];
     for (final raw in rawOptions) {
       if (raw is! Map) return null;
@@ -962,12 +960,13 @@ class _SurfaceParser {
 
   FieldNode? _field(Map json) {
     final id = _string(json['id']);
-    final value = _string(json['value']);
+    final value = _textOrNumber(json['value']);
     if (id == null || value == null || !_fieldIds.add(id)) return null;
     final save = _string(json['save']);
     return FieldNode(
       id: id,
       value: value,
+      label: _string(json['label']),
       placeholder: _string(json['placeholder']),
       mono: json['mono'] == true,
       error: _string(json['error']),
@@ -982,12 +981,11 @@ class _SurfaceParser {
     final label = _string(json['label']);
     final kind = switch (json['kind']) {
       'primary' => ButtonKind.primary,
-      'secondary' || null => ButtonKind.secondary,
       'quiet' => ButtonKind.quiet,
       'danger' => ButtonKind.danger,
-      _ => null,
+      _ => ButtonKind.secondary,
     };
-    if (id == null || label == null || kind == null) return null;
+    if (id == null || label == null) return null;
     ConfirmSpec? confirm;
     final rawConfirm = json['confirm'];
     // A button that should ask first never runs without asking.
@@ -1018,13 +1016,12 @@ class _SurfaceParser {
   StatusNode? _status(Map json) {
     final text = _string(json['text']);
     final tone = switch (json['tone']) {
-      'neutral' => StatusTone.neutral,
       'good' => StatusTone.good,
       'warning' => StatusTone.warning,
       'danger' => StatusTone.danger,
-      _ => null,
+      _ => StatusTone.neutral,
     };
-    if (text == null || tone == null) return null;
+    if (text == null) return null;
     return StatusNode(text: text, tone: tone);
   }
 
@@ -1058,4 +1055,8 @@ class _SurfaceParser {
   }
 
   static String? _string(Object? value) => value is String ? value : null;
+
+  // A number written where text belongs reads as that text.
+  static String? _textOrNumber(Object? value) =>
+      value is num ? '$value' : _string(value);
 }

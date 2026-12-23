@@ -104,9 +104,19 @@ void main() {
       'Edited',
     ]);
 
+    // A button takes along what was typed and not saved yet.
+    await tester.enterText(find.byKey(const ValueKey('name')), 'Typed');
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('go')));
     await tester.pump();
-    expect(lastArgs(backend, 'actOnPanel'), [chatId, 'quota', 'go', null]);
+    final sent = backend.commands.where((c) => c.name == 'actOnPanel').toList();
+    expect(
+      [for (final c in sent.skip(sent.length - 2)) c.args.skip(2).toList()],
+      [
+        ['name', 'Typed'],
+        ['go', null],
+      ],
+    );
   });
 
   testWidgets('without the panels capability the panel controls are disabled', (

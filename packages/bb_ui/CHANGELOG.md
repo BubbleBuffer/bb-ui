@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.32.1
+
+- Descriptions for `SurfaceView` are read more forgivingly: an unknown `tone`,
+  `style`, `align` or `kind` draws the plain look instead of the "needs a
+  newer version" line, and numbers are accepted where text is shown.
+- `FieldNode.label` names a field, and the labels of a `facts` block share a
+  column as wide as the longest one, up to a limit.
+- `SurfaceView(buttonsSaveFields: true)` saves unsaved field drafts before a
+  button press. Panels in a chat use it, and send their actions in order.
+- A panel's title is larger than the section headings inside it.
+
 ## 0.32.0
 
 - Copying twice within two seconds keeps the check for two seconds after the

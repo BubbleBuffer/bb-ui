@@ -339,14 +339,6 @@ void main() {
             'values': [1, double.nan],
           },
         ),
-        (
-          'chart unknown style',
-          {
-            'type': 'chart',
-            'values': [1],
-            'style': 'pie',
-          },
-        ),
         ('table without columns', {'type': 'table', 'rows': []}),
         (
           'table too many columns',
@@ -371,14 +363,14 @@ void main() {
           },
         ),
         (
-          'table non-text cell',
+          'table cell that is a list',
           {
             'type': 'table',
             'columns': [
               {'label': 'A'},
             ],
             'rows': [
-              [1],
+              [[]],
             ],
           },
         ),
@@ -392,16 +384,6 @@ void main() {
             'rows': [
               for (var i = 0; i < 201; i++) ['$i'],
             ],
-          },
-        ),
-        (
-          'table bad align',
-          {
-            'type': 'table',
-            'columns': [
-              {'label': 'A', 'align': 'center'},
-            ],
-            'rows': [],
           },
         ),
         ('checklist without items', {'type': 'checklist'}),
@@ -958,5 +940,68 @@ void main() {
       [for (final intent in sent) (intent.id, intent.value)],
       [('delete', 'delete')],
     );
+  });
+
+  test('an unknown styling word falls back to the plain look', () {
+    final cases = <(Map<String, Object?>, Map<String, Object?>)>[
+      (
+        {'type': 'text', 'text': 'A', 'tone': 'info'},
+        {'type': 'text', 'text': 'A'},
+      ),
+      (
+        {'type': 'notice', 'title': 'A', 'tone': 'success'},
+        {'type': 'notice', 'title': 'A', 'tone': 'info'},
+      ),
+      (
+        {'type': 'status', 'text': 'A'},
+        {'type': 'status', 'text': 'A', 'tone': 'neutral'},
+      ),
+      (
+        {'type': 'button', 'id': 'a', 'label': 'A', 'kind': 'filled'},
+        {'type': 'button', 'id': 'a', 'label': 'A', 'kind': 'secondary'},
+      ),
+      (
+        {
+          'type': 'chart',
+          'values': [1],
+          'style': 'bar',
+        },
+        {
+          'type': 'chart',
+          'values': [1],
+          'style': 'bars',
+        },
+      ),
+      (
+        {
+          'type': 'table',
+          'columns': [
+            {'label': 'Day', 'align': 'center'},
+            {'label': 'Count', 'align': 'right'},
+          ],
+          'rows': [
+            ['Mon', 120],
+          ],
+        },
+        {
+          'type': 'table',
+          'columns': [
+            {'label': 'Day'},
+            {'label': 'Count', 'align': 'end'},
+          ],
+          'rows': [
+            ['Mon', '120'],
+          ],
+        },
+      ),
+    ];
+    for (final (given, plain) in cases) {
+      expect(
+        SurfaceNode.fromJson(given).toJson(),
+        SurfaceNode.fromJson(plain).toJson(),
+        reason: '$given',
+      );
+      expect(SurfaceNode.fromJson(given), isNot(isA<UnknownNode>()));
+    }
   });
 }
