@@ -94,13 +94,10 @@ class ZoomControl extends StatelessWidget {
     final canZoomIn = zoom < max - _zoomEpsilon;
     final percentText = '${(zoom * _percentScale).round()}%';
 
-    return Container(
+    return BlockCard(
       padding: const EdgeInsets.all(Space.hair),
-      decoration: BlockDecoration(
-        color: c.bgElevated,
-        borderRadius: context.shape.ctl,
-        border: Border.all(color: c.border),
-      ),
+      depth: Blocks.depth,
+      borderRadius: context.shape.ctl,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: Space.hair,

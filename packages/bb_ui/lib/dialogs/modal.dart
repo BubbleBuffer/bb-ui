@@ -12,6 +12,7 @@ import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../fields/fields.dart';
 import '../foundation/local_intent.dart';
+import '../foundation/pop_in.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
@@ -101,7 +102,7 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
                 constraints: shrink
                     ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
                     : BoxConstraints.tight(Size(w, h)),
-                child: MenuSurface(ears: true, child: content),
+                child: PopIn(child: MenuSurface(ears: true, child: content)),
               ),
             ),
           ),

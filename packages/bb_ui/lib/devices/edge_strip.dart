@@ -22,8 +22,9 @@ const _hanging = BorderRadius.only(
 BoxDecoration _surface(AppColors c) => BlockDecoration(
   color: c.bgElevated,
   borderRadius: _hanging,
-  border: Border.all(color: c.border),
-  boxShadow: c.seam,
+  border: Border.all(color: c.edge, width: Stroke.bold),
+  depth: Blocks.depth,
+  side: c.side,
 );
 
 /// The resting tab: a status [mark], the [label] (a name), a monospace
@@ -63,7 +64,7 @@ class EdgeTab extends StatelessWidget {
         label: value == null ? label : '$label, $value',
         expanded: opened,
         excludeSemantics: true,
-        child: DecoratedBox(
+        child: Container(
           decoration: _surface(c),
           child: Hover(
             onTap: intentHandler(context, intent),
@@ -238,7 +239,7 @@ class _EdgeStripState extends State<EdgeStrip> {
     return Semantics(
       container: true,
       child: Container(
-        height: ControlSize.xl.height,
+        height: ControlSize.xl.height + Blocks.depth,
         padding: const EdgeInsets.symmetric(horizontal: Space.xs),
         decoration: _surface(c),
         child: LayoutBuilder(

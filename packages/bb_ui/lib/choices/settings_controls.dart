@@ -11,6 +11,8 @@ import '../actions.dart';
 import '../dialogs/sheet.dart';
 import '../foundation/hover.dart';
 import '../foundation/local_intent.dart';
+import '../foundation/motion_values.dart';
+import '../foundation/sliding_mark.dart';
 import '../foundation/touch_area.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
@@ -66,10 +68,8 @@ class Toggle extends StatelessWidget {
         borderRadius: Radii.pill,
         border: Border.all(color: c.edge, width: Stroke.regular),
       ),
-      child: AnimatedAlign(
-        duration: Motion.of(context).fast,
-        curve: Motion.easing,
-        alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+      child: _Thumb(
+        on: value,
         child: Container(
           width: Sizes.switchThumb,
           height: Sizes.switchThumb,
@@ -125,6 +125,58 @@ class Toggle extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Throws a switch's thumb to its side; it flattens against the end.
+class _Thumb extends StatefulWidget {
+  const _Thumb({required this.on, required this.child});
+  final bool on;
+  final Widget child;
+
+  @override
+  State<_Thumb> createState() => _ThumbState();
+}
+
+class _ThumbState extends State<_Thumb> with SingleTickerProviderStateMixin {
+  late final MotionValues _at = MotionValues(this, [widget.on ? 1 : 0]);
+
+  @override
+  void didUpdateWidget(_Thumb old) {
+    super.didUpdateWidget(old);
+    if (old.on == widget.on) return;
+    final target = widget.on ? 1.0 : 0.0;
+    if (Motion.of(context).reduced) {
+      _at.jump(0, target);
+    } else {
+      _at.to(0, target, const Move.spring(Blocks.spring));
+    }
+  }
+
+  @override
+  void dispose() {
+    _at.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _at,
+    builder: (context, child) {
+      final at = _at[0].clamp(0.0, 1.0);
+      final past = (_at[0] - at).abs() * Blocks.squash;
+      final side = Alignment(at * 2 - 1, 0);
+      return Align(
+        alignment: side,
+        child: Transform.scale(
+          scaleX: 1 - past,
+          scaleY: 1 + past / 2,
+          alignment: side,
+          child: child,
+        ),
+      );
+    },
+    child: widget.child,
+  );
 }
 
 /// A value with a chevron that opens a menu of [options] (a popover, or a
@@ -246,11 +298,20 @@ class SelectButton<T> extends StatelessWidget {
         child: Builder(
           builder: (b) => Hover(
             onTap: change == null ? null : () => _open(b, change),
-            hoverColor: change == null ? kTransparent : null,
             radius: Radii.md,
-            padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xxs, 0),
+            background: c.bgElevated,
+            border: Border.all(
+              color: change == null ? c.borderStrong : c.edge,
+              width: Stroke.regular,
+            ),
+            depth: Space.hair,
+            held: change == null,
+            padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xs, 0),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: ControlSize.sm.height),
+              constraints: BoxConstraints(
+                minHeight:
+                    ControlSize.sm.height - Space.hair - Stroke.regular * 2,
+              ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -270,7 +331,7 @@ class SelectButton<T> extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Gap(Space.hair),
+                  const Gap(Space.xs),
                   Icon20(
                     Ico.chevronDown,
                     size: IconSize.xs,
@@ -382,7 +443,7 @@ class Segmented<T> extends StatelessWidget {
     final iconSize = context.touch ? IconSize.md : IconSize.sm;
     final padY = context.touch ? Space.sm : Space.xs;
 
-    Widget buildOption(SegmentOption<T> option) {
+    Widget buildOption(SegmentOption<T> option, Key place) {
       final selected = option.value == value;
       final fg = !enabled
           ? c.textDisabled
@@ -421,16 +482,8 @@ class Segmented<T> extends StatelessWidget {
               : null,
           borderRadius: context.shape.ctl,
           lift: 0,
-          background: selected ? c.bgPrimary : null,
-          // Every segment has the outline, so choosing one moves nothing.
-          border: Border.all(
-            color: !selected
-                ? kTransparent
-                : enabled
-                ? c.edge
-                : c.borderStrong,
-            width: Stroke.regular,
-          ),
+          // Room for the mark's outline, which slides behind the segments.
+          border: Border.all(color: kTransparent, width: Stroke.regular),
           padding: EdgeInsets.symmetric(
             horizontal: option.label == null ? Space.sm : Space.md,
             vertical: padY,
@@ -465,6 +518,7 @@ class Segmented<T> extends StatelessWidget {
         icon: option.icon,
         child: segment,
       );
+      segment = KeyedSubtree(key: place, child: segment);
       return expand ? Expanded(child: segment) : segment;
     }
 
@@ -478,9 +532,24 @@ class Segmented<T> extends StatelessWidget {
           borderRadius: context.shape.ctl,
           border: Border.all(color: enabled ? c.borderStrong : c.border),
         ),
-        child: Row(
-          mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-          children: [for (final option in options) buildOption(option)],
+        child: SlidingMark(
+          index: options.indexWhere((o) => o.value == value),
+          count: options.length,
+          decoration: BlockDecoration(
+            color: c.bgPrimary,
+            borderRadius: context.shape.ctl,
+            border: Border.all(
+              color: enabled ? c.edge : c.borderStrong,
+              width: Stroke.regular,
+            ),
+          ),
+          builder: (context, places) => Row(
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+            children: [
+              for (final (i, option) in options.indexed)
+                buildOption(option, places[i]),
+            ],
+          ),
         ),
       ),
     );

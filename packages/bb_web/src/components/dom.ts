@@ -101,3 +101,25 @@ export function whenAttached(fn: (el: HTMLElement | SVGElement) => void): (el: H
     node = el;
   };
 }
+
+/**
+ * A ref directive for the mark of a choice: each element it is given slides
+ * there from where the one before it was. Places count from `frame`.
+ */
+export function slidingMark(frame: string): (el: HTMLElement) => void {
+  let before: { left: number; width: number } | undefined;
+  return (el) =>
+    onSettled(() => {
+      const from = before;
+      const { left: at, width } = el.getBoundingClientRect();
+      const left = at - (el.closest(frame)?.getBoundingClientRect().left ?? 0);
+      before = { left, width };
+      if (!from || !width || (from.left === left && from.width === width)) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const style = getComputedStyle(el);
+      el.animate(
+        [{ transformOrigin: 'left', transform: `translateX(${from.left - left}px) scaleX(${from.width / width})` }, { transformOrigin: 'left', transform: 'none' }],
+        { duration: parseFloat(style.getPropertyValue('--bb-slide')), easing: style.getPropertyValue('--bb-slide-spring') },
+      );
+    });
+}

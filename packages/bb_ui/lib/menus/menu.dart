@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../icons/icons.dart';
 import '../layout/lines.dart';
+import '../foundation/pop_in.dart';
 import '../tokens.dart';
 import '../lists/list_row.dart';
 
@@ -226,7 +227,11 @@ class PopoverRoute<T> extends PopupRoute<T> {
     final page = RouteDismissActions(
       child: CustomSingleChildLayout(
         delegate: _PopoverLayout(_anchorInOverlay()),
-        child: builder(context),
+        child: PopIn(
+          from: Blocks.menuPopFrom,
+          alignment: Alignment.topCenter,
+          child: builder(context),
+        ),
       ),
     );
     final from = opener;

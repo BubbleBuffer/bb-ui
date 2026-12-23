@@ -692,7 +692,11 @@ class _AgentComposerState extends State<AgentComposer> {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Row(mainAxisSize: MainAxisSize.min, children: picks),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: Space.xs,
+                  children: picks,
+                ),
               ),
             ),
           ),
@@ -741,7 +745,8 @@ class _AgentComposerState extends State<AgentComposer> {
           children: [
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
-              runSpacing: Space.xxs,
+              spacing: Space.xs,
+              runSpacing: Space.xs,
               children: picks,
             ),
             const Gap(Space.xs),

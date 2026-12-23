@@ -300,16 +300,16 @@ class _BbSliderState extends State<BbSlider> {
                         fraction: t,
                         thumbRadius: thumbRadius,
                         divisions: widget.divisions,
-                        trackColor: enabled ? c.border : c.borderSubtle,
+                        trackColor: enabled ? c.bgTertiary : c.bgSecondary,
                         activeColor: enabled ? c.accent : c.textDisabled,
                         thumbFill: c.palette.knob,
                         thumbStroke: !enabled
                             ? c.borderStrong
                             : (_hover || _dragging)
-                            ? c.accentHover
-                            : c.accent,
+                            ? c.accentText
+                            : c.edge,
                         focusColor: _focused ? c.focus : null,
-                        shadowColor: c.palette.lift,
+                        edgeColor: enabled ? c.edge : c.borderStrong,
                       ),
                     ),
                   ),
@@ -333,7 +333,7 @@ class _SliderPainter extends CustomPainter {
     required this.thumbFill,
     required this.thumbStroke,
     required this.focusColor,
-    required this.shadowColor,
+    required this.edgeColor,
   });
 
   final double fraction;
@@ -344,7 +344,7 @@ class _SliderPainter extends CustomPainter {
   final Color thumbFill;
   final Color thumbStroke;
   final Color? focusColor;
-  final Color shadowColor;
+  final Color edgeColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -353,7 +353,7 @@ class _SliderPainter extends CustomPainter {
     final trackRight = (size.width - thumbRadius).clamp(trackLeft, size.width);
     final trackSpan = trackRight - trackLeft;
     final thumbX = trackLeft + trackSpan * fraction;
-    const trackHeight = Space.xxs;
+    const trackHeight = Space.sm;
     final trackRadius = Radius.circular(trackHeight / 2);
 
     final bgRect = RRect.fromRectAndRadius(
@@ -388,16 +388,26 @@ class _SliderPainter extends CustomPainter {
       }
     }
 
-    final center = Offset(thumbX, cy);
-    canvas.drawCircle(
-      center + const Offset(0, Stroke.hair),
-      thumbRadius,
-      Paint()..color = shadowColor,
+    canvas.drawBlock(
+      bgRect.deflate(Stroke.regular / 2),
+      Paint()
+        ..color = edgeColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = Stroke.regular,
     );
-    canvas.drawCircle(center, thumbRadius, Paint()..color = thumbFill);
-    canvas.drawCircle(
-      center,
-      thumbRadius - Stroke.bold / 2,
+
+    final center = Offset(thumbX, cy);
+    RRect thumb(double radius) => RRect.fromRectAndRadius(
+      Rect.fromCircle(center: center, radius: radius),
+      Radius.circular(radius),
+    );
+    canvas.drawBlock(
+      thumb(thumbRadius).shift(const Offset(0, Space.hair)),
+      Paint()..color = edgeColor,
+    );
+    canvas.drawBlock(thumb(thumbRadius), Paint()..color = thumbFill);
+    canvas.drawBlock(
+      thumb(thumbRadius - Stroke.bold / 2),
       Paint()
         ..color = thumbStroke
         ..style = PaintingStyle.stroke
@@ -405,9 +415,8 @@ class _SliderPainter extends CustomPainter {
     );
 
     if (focusColor != null) {
-      canvas.drawCircle(
-        center,
-        thumbRadius + Sizes.focusGap,
+      canvas.drawBlock(
+        thumb(thumbRadius + Sizes.focusGap),
         Paint()
           ..color = focusColor!
           ..style = PaintingStyle.stroke
@@ -426,5 +435,5 @@ class _SliderPainter extends CustomPainter {
       old.thumbFill != thumbFill ||
       old.thumbStroke != thumbStroke ||
       old.focusColor != focusColor ||
-      old.shadowColor != shadowColor;
+      old.edgeColor != edgeColor;
 }

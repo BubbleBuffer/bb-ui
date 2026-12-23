@@ -374,10 +374,11 @@ class _NumberFieldState extends State<NumberField> {
               borderRadius: context.shape.field,
               border: Border.all(
                 color: !enabled
-                    ? c.borderSubtle
+                    ? c.border
                     : (_hover || _scrubbing)
                     ? c.threadStrong
-                    : c.border,
+                    : c.thread,
+                width: Stroke.bold,
               ),
             ),
             child: Row(

@@ -134,7 +134,7 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
                 alignment: Alignment.center,
                 decoration: BlockDecoration(
                   borderRadius: context.shape.ctl,
-                  border: Border.all(color: c.border),
+                  border: Border.all(color: c.edge),
                 ),
                 child: Icon20(
                   Ico.chevronDown,
@@ -162,14 +162,11 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
       ],
     );
 
-    final face = BlockClip(
+    final face = BlockCard(
+      depth: Blocks.depth,
       borderRadius: BorderRadius.circular(Radii.lg),
-      child: DecoratedBox(
-        decoration: BlockDecoration(
-          color: c.bgElevated,
-          borderRadius: BorderRadius.circular(Radii.lg),
-          border: Border.all(color: c.border),
-        ),
+      child: BlockClip(
+        borderRadius: BorderRadius.circular(Radii.lg),
         child: Stack(
           children: [
             Positioned(
@@ -220,14 +217,14 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
               left: Space.md,
               right: Space.md,
               height: Space.xxl,
-              child: _PaperSheet(colour: c.bgTertiary, border: c.border),
+              child: _PaperSheet(colour: c.bgTertiary, border: c.edge),
             ),
             Positioned(
               top: -Space.xs,
               left: Space.xs,
               right: Space.xs,
               height: Space.xxl,
-              child: _PaperSheet(colour: c.bgSecondary, border: c.border),
+              child: _PaperSheet(colour: c.bgSecondary, border: c.edge),
             ),
           ],
           face,
@@ -247,7 +244,7 @@ class _PaperSheet extends StatelessWidget {
     decoration: BlockDecoration(
       color: colour,
       borderRadius: BorderRadius.circular(Radii.lg),
-      border: Border.all(color: border),
+      border: Border.all(color: border, width: Stroke.bold),
     ),
   );
 }

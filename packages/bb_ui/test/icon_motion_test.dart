@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/foundation/motion_values.dart';
+import 'package:bb_ui/icons/bubble_paths.g.dart';
 import 'package:bb_ui/icons/icon_motion.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -66,6 +67,27 @@ MotionValues _values(WidgetTester tester) => tester
     .values;
 
 void main() {
+  test('an icon with an action is drawn like the still one', () {
+    Set<String> strokes(Iterable<String> paths) => {
+      for (final path in paths)
+        ...path.split(RegExp('(?=M)')).where((s) => s.isNotEmpty),
+    };
+    for (final MapEntry(key: icon, value: moving) in icoMotions.entries) {
+      if (moving.action == null) continue;
+      final parts = moving.art.parts.values;
+      expect(
+        strokes(parts.map((p) => p.d)),
+        strokes(bubbleRegular[icon.name]!.map((s) => s.$2)),
+        reason: '${icon.name}, regular',
+      );
+      expect(
+        strokes(parts.map((p) => p.small ?? p.d)),
+        strokes(bubbleSmall[icon.name]!.map((s) => s.$2)),
+        reason: '${icon.name}, small',
+      );
+    }
+  });
+
   testWidgets('a move turned around halfway keeps its place and speed', (
     tester,
   ) async {

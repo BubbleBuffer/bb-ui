@@ -198,6 +198,9 @@ const icoMotions = <Ico, ({MotionArt art, String state, String? action})>{
   Ico.copy: (art: copyCheck, state: 'rest', action: null),
   Ico.check: (art: copyCheck, state: 'done', action: null),
   Ico.bell: (art: bell, state: 'rest', action: 'ring'),
+  Ico.trash: (art: trash, state: 'rest', action: 'toss'),
+  Ico.refresh: (art: refresh, state: 'rest', action: 'turn'),
+  Ico.heart: (art: heart, state: 'rest', action: 'beat'),
 };
 
 /// Tells the icons inside a control that it was pressed.

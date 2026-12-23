@@ -7,6 +7,7 @@ import type { Ico } from '../generated/icons.ts';
 import { Glyph } from '../internal/glyph.tsx';
 import { keepFocus } from '../internal/names.ts';
 import { useScope } from '../internal/scope.ts';
+import { slidingMark } from './dom.ts';
 
 export interface TabOption<T> {
   /** The value the strip selects. */
@@ -33,6 +34,7 @@ export interface TabStripProps<T> {
 export function TabStrip<T>(props: TabStripProps<T>): JSX.Element {
   const scope = useScope();
   const nodes: (HTMLButtonElement | undefined)[] = [];
+  const slide = slidingMark('.bb-tabs');
   // With no enabled action for the current value every tab is drawn disabled.
   const canSelect = () => intentHandler(scope, props.intent(props.value)) !== null;
   const focusTab = (index: number) => {
@@ -94,7 +96,7 @@ export function TabStrip<T>(props: TabStripProps<T>): JSX.Element {
                   <span class="bb-tab-count bb-type-caption bb-w-strong">{tab.count}</span>
                 )}
               </span>
-              <span class="bb-tab-line" />
+              <span class="bb-tab-line" ref={(el) => selected && slide(el)} />
             </span>
           </button>
         );

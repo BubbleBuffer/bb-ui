@@ -102,7 +102,7 @@ class SwatchButton extends StatelessWidget {
   /// plain swatch in its normal look.
   final Intent? intent;
 
-  /// Draws an accent selection ring around the swatch.
+  /// Draws a dark selection ring around the swatch.
   final bool selected;
 
   /// Optional square size; defaults to `ControlSize.xs` (pointer) or
@@ -151,7 +151,7 @@ class SwatchButton extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Radii.sm),
                 border: Border.all(
                   color: selected
-                      ? c.accent
+                      ? c.edge
                       : enabled
                       ? c.borderStrong
                       : c.borderSubtle,

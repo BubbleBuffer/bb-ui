@@ -10,6 +10,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
+import '../foundation/pop_in.dart';
 import '../tokens.dart';
 import 'command_palette.dart';
 import 'palette_command.dart';
@@ -122,7 +123,11 @@ class CommandPaletteRoute extends PopupRoute<PaletteCommand> {
               maxWidth: Widths.palette,
               maxHeight: size.height * Layout.paletteHeight,
             ),
-            child: palette,
+            child: PopIn(
+              from: Blocks.menuPopFrom,
+              alignment: Alignment.topCenter,
+              child: palette,
+            ),
           ),
         ),
       ),

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../icons/icons.dart';
+import '../foundation/hover.dart';
 import '../tokens.dart';
 import 'search_result.dart';
 import '../layout/layout.dart';
@@ -61,20 +62,28 @@ class _TypeChip extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: selected,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        child: Hover(
           onTap: intentHandler(context, intent),
+          borderRadius: Radii.pill,
+          background: selected ? c.textPrimary : c.bgElevated,
+          hoverBackground: selected ? c.textPrimary : null,
+          pressedBackground: selected ? c.textPrimary : null,
+          border: Border.all(
+            color: selected ? c.textPrimary : c.edge,
+            width: Stroke.regular,
+          ),
+          depth: Space.hair,
+          // The chosen one stays pushed in.
+          held: selected && !removable,
+          padding: const EdgeInsets.symmetric(horizontal: Space.md),
           // No alignment here: an aligned Container fills the Wrap's width, and
           // each chip would then take its own row.
-          child: Container(
+          child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: context.metrics.target.height,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: Space.md),
-            decoration: BlockDecoration(
-              color: selected ? c.textPrimary : null,
-              border: Border.all(color: selected ? c.textPrimary : c.border),
-              borderRadius: Radii.pill,
+              minHeight:
+                  context.metrics.target.height -
+                  Space.hair -
+                  Stroke.regular * 2,
             ),
             // Centred at the content's own width, so the pill keeps its minimum
             // height without stretching across the Wrap.

@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../foundation/hover.dart';
+import '../foundation/sliding_mark.dart';
 import '../icons/icons.dart';
 import 'layout.dart';
 import '../tokens.dart';
@@ -140,22 +141,41 @@ class _TabStripState<T> extends State<TabStrip<T>> {
         label: widget.semanticLabel,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (var i = 0; i < widget.tabs.length; i++) ...[
-                if (i > 0) const Gap(Space.hair),
-                _Tab<T>(
-                  option: widget.tabs[i],
-                  node: _nodes[i],
-                  selected: widget.tabs[i].value == widget.value,
-                  intent: widget.intent(widget.tabs[i].value),
-                  enabled: change != null,
-                  onTap: change == null
-                      ? null
-                      : () => change(widget.tabs[i].value),
-                ),
+          child: SlidingMark(
+            index: widget.tabs.indexWhere((o) => o.value == widget.value),
+            count: widget.tabs.length,
+            place: (tab) => Rect.fromLTRB(
+              tab.left + Space.sm,
+              tab.bottom - Blocks.depth,
+              tab.right - Space.sm,
+              tab.bottom,
+            ),
+            decoration: BlockDecoration(
+              color: change == null
+                  ? context.colors.textDisabled
+                  : context.colors.textPrimary,
+              borderRadius: BorderRadius.circular(Radii.sm),
+            ),
+            builder: (context, keys) => Row(
+              children: [
+                for (var i = 0; i < widget.tabs.length; i++) ...[
+                  if (i > 0) const Gap(Space.hair),
+                  KeyedSubtree(
+                    key: keys[i],
+                    child: _Tab<T>(
+                      option: widget.tabs[i],
+                      node: _nodes[i],
+                      selected: widget.tabs[i].value == widget.value,
+                      intent: widget.intent(widget.tabs[i].value),
+                      enabled: change != null,
+                      onTap: change == null
+                          ? null
+                          : () => change(widget.tabs[i].value),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -277,15 +297,7 @@ class _Tab<T> extends StatelessWidget {
                         ],
                       ),
                     ),
-                    SizedBox(
-                      height: Stroke.bold,
-                      child: DecoratedBox(
-                        decoration: BlockDecoration(
-                          color: selected ? ink : kTransparent,
-                          borderRadius: BorderRadius.circular(Radii.sm),
-                        ),
-                      ),
-                    ),
+                    const Padding(padding: EdgeInsets.only(top: Stroke.bold)),
                   ],
                 ),
               ),

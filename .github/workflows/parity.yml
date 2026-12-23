@@ -58,6 +58,7 @@ jobs:
           cache-dependency-path: packages/bb_web/package-lock.json
       - run: npm ci
       - run: npm run tokens:check
+      - run: node ../../parity/motions.mjs --check
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

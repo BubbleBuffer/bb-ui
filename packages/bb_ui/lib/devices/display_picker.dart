@@ -99,15 +99,9 @@ class DisplayPicker extends StatelessWidget {
         onSelect(displays[at]);
         return KeyEventResult.handled;
       },
-      child: Container(
+      child: BlockCard(
         width: width,
         padding: const EdgeInsets.all(Space.lg),
-        decoration: BlockDecoration(
-          color: c.bgElevated,
-          borderRadius: context.shape.panel,
-          border: Border.all(color: c.border),
-          boxShadow: c.seamHover,
-        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -183,7 +177,7 @@ class _Map extends StatelessWidget {
       decoration: BlockDecoration(
         color: c.bgPrimary,
         borderRadius: context.shape.field,
-        border: Border.all(color: c.borderSubtle),
+        border: Border.all(color: c.borderStrong),
       ),
       child: LayoutBuilder(
         builder: (context, box) {
