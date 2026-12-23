@@ -111,5 +111,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "slash": {
+          "id": "slash",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M13.34 5.28L10.66 18.72"
+        },
+        "bracket-left": {
+          "id": "bracket-left",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.78 7.01L3.26 12L7.78 16.99"
+        },
+        "bracket-right": {
+          "id": "bracket-right",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.22 7.01L20.74 12L16.22 16.99"
+        }
+      }
+    }
   }
 }

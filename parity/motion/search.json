@@ -109,5 +109,31 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "lens": {
+          "id": "lens",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            11,
+            11
+          ],
+          "d": "M2.7 2.7L6.6 5.1L13.2 5.1L17.1 2.7L17.1 12.9L12.9 17.1L6.9 17.1L2.7 12.9Z"
+        },
+        "handle": {
+          "id": "handle",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            11,
+            11
+          ],
+          "d": "M16.5 16.5L21.3 21.3"
+        }
+      }
+    }
   }
 }

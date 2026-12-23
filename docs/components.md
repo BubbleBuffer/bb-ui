@@ -2590,7 +2590,7 @@ The set of named icons the app uses for buttons, fields and markers.
 
 ### Icon20
 
-A named icon at a chosen size, with apricot details in plain ink from 20 px up.
+A named icon at a chosen size, with apricot details in plain ink.
 
 #### size xs
 

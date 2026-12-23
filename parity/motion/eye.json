@@ -97,5 +97,31 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "pupil": {
+          "id": "pupil",
+          "stroke": "accent",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 10L12 14"
+        },
+        "shape": {
+          "id": "shape",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.4 5.7L15.6 5.7L21.3 12L15.6 18.3L8.4 18.3L2.7 12Z"
+        }
+      }
+    }
   }
 }

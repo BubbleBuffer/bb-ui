@@ -87,5 +87,31 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "bar-down": {
+          "id": "bar-down",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M6.91 6.91L17.09 17.09"
+        },
+        "bar-up": {
+          "id": "bar-up",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M17.09 6.91L6.91 17.09"
+        }
+      }
+    }
   }
 }

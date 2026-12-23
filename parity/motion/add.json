@@ -87,5 +87,31 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "bar-down": {
+          "id": "bar-down",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 5.28L12 18.72"
+        },
+        "bar-across": {
+          "id": "bar-across",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.28 12L18.72 12"
+        }
+      }
+    }
   }
 }

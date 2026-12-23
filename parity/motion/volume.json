@@ -121,5 +121,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "wave-inner": {
+          "id": "wave-inner",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.3 9.3L17.4 10.4L17.4 13.6L16.3 14.7"
+        },
+        "speaker": {
+          "id": "speaker",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            2.2,
+            12
+          ],
+          "d": "M12 3.9L12 20.1L7.2 16.5L2.7 16.5L2.7 7.5L7.2 7.5Z"
+        },
+        "wave-outer": {
+          "id": "wave-outer",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M19.2 4.8L21.6 8.4L21.6 15.6L19.2 19.2"
+        }
+      }
+    }
   }
 }

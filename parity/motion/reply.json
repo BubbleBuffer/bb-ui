@@ -89,5 +89,31 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3.3,
+          "pivot": [
+            18,
+            18
+          ],
+          "d": "M9.12 5.09L4.03 10.18L9.12 15.26"
+        },
+        "arc": {
+          "id": "arc",
+          "stroke": "ink",
+          "strokeWidth": 3.3,
+          "pivot": [
+            18,
+            18
+          ],
+          "d": "M4.51 10.18L15.99 10.21L19.93 14.2L19.97 18.91"
+        }
+      }
+    }
   }
 }

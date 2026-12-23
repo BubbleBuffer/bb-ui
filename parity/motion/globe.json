@@ -85,5 +85,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "ring": {
+          "id": "ring",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.1 2.7L15.9 2.7L21.3 8.1L21.3 15.9L15.9 21.3L8.1 21.3L2.7 15.9L2.7 8.1Z"
+        },
+        "equator": {
+          "id": "equator",
+          "stroke": "ink",
+          "strokeWidth": 2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3 12L21 12"
+        },
+        "meridian": {
+          "id": "meridian",
+          "stroke": "ink",
+          "strokeWidth": 2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 3L8.1 7.5L8.1 16.5L12 21L15.9 16.5L15.9 7.5Z"
+        }
+      }
+    }
   }
 }

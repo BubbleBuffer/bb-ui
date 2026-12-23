@@ -95,5 +95,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "door": {
+          "id": "door",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.66 3.26L5.64 3.28L2.9 5.93L2.9 18.07L5.64 20.72L10.66 20.74"
+        },
+        "shaft": {
+          "id": "shaft",
+          "stroke": "ink",
+          "strokeWidth": 3.3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.7 12L19.68 12"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3.3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.03 7.58L20.45 12L16.03 16.42"
+        }
+      }
+    }
   }
 }

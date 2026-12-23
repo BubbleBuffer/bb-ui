@@ -122,11 +122,11 @@ text = [
     '',
     '/// One round-capped stroke: its width (0 for a filled shape), its path',
     '/// (absolute M, L, C and Z on a 24-unit grid) and whether it is a bean, the',
-    '/// part drawn in apricot.',
+    '/// part drawn in apricot when the icon is in plain ink.',
     'typedef BubbleStroke = (double width, String path, {bool bean});',
 ]
-for size, note in (('regular', '20 px and up, with apricot beans'),
-                   ('small', 'below 20 px and in one colour, with a wider gap')):
+for size, note in (('regular', '24 px and up'),
+                   ('small', 'below 24 px, drawn chunkier with fewer corners')):
     text += ['', f'/// The icons for {note}.',
              f'const bubble{size.title()} = <String, List<BubbleStroke>>{{']
     for f in sorted((root / size / 'svg').glob('*.svg')):

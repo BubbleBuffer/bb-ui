@@ -169,5 +169,51 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "ring-top": {
+          "id": "ring-top",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            13.6,
+            12
+          ],
+          "d": "M7.57 2.78L9.6 4.81L9.6 7.67L7.57 9.7L4.71 9.7L2.69 7.67L2.69 4.81L4.71 2.78Z"
+        },
+        "ring-bottom": {
+          "id": "ring-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            13.6,
+            12
+          ],
+          "d": "M7.57 14.3L9.6 16.33L9.6 19.19L7.57 21.22L4.71 21.22L2.69 19.19L2.69 16.33L4.71 14.3Z"
+        },
+        "blade-bottom": {
+          "id": "blade-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            13.6,
+            12
+          ],
+          "d": "M9.12 8.06L20.26 18.05"
+        },
+        "blade-top": {
+          "id": "blade-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            13.6,
+            12
+          ],
+          "d": "M9.12 15.94L20.26 5.95"
+        }
+      }
+    }
   }
 }

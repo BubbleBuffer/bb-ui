@@ -137,5 +137,51 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "shaft-top": {
+          "id": "shaft-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M4.32 7.78L19.3 7.78"
+        },
+        "head-top": {
+          "id": "head-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M15.65 3.94L19.49 7.78L15.65 11.62"
+        },
+        "shaft-bottom": {
+          "id": "shaft-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M19.68 16.22L4.7 16.22"
+        },
+        "head-bottom": {
+          "id": "head-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.35 20.06L4.51 16.22L8.35 12.38"
+        }
+      }
+    }
   }
 }

@@ -103,7 +103,7 @@ final iconsSection = CatalogSection('icons', 'Icons', [
       ),
     ]),
     summary:
-        'A named icon at a chosen size, with apricot details in plain ink '
-        'from 20 px up.',
+        'A named icon at a chosen size, with apricot details in plain '
+        'ink.',
   ),
 ]);

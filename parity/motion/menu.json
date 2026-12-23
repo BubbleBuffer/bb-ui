@@ -120,5 +120,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "line-top": {
+          "id": "line-top",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            4.3,
+            6
+          ],
+          "d": "M4.61 6.24L19.39 6.24"
+        },
+        "line-middle": {
+          "id": "line-middle",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            4.3,
+            12
+          ],
+          "d": "M4.61 12L19.39 12"
+        },
+        "line-bottom": {
+          "id": "line-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            4.3,
+            18
+          ],
+          "d": "M4.61 17.76L13.25 17.76"
+        }
+      }
+    }
   }
 }

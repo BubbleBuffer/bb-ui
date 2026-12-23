@@ -95,5 +95,41 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "hour": {
+          "id": "hour",
+          "stroke": "accent",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 12L15.17 13.92"
+        },
+        "face": {
+          "id": "face",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M15.78 2.88L21.12 8.22L21.12 15.78L15.78 21.12L8.22 21.12L2.88 15.78L2.88 8.22L8.22 2.88Z"
+        },
+        "minute": {
+          "id": "minute",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 7.2L12 12"
+        }
+      }
+    }
   }
 }

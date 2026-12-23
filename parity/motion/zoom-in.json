@@ -137,5 +137,51 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "plus-down": {
+          "id": "plus-down",
+          "stroke": "accent",
+          "strokeWidth": 2.4,
+          "pivot": [
+            20.3,
+            21
+          ],
+          "d": "M9.9 8.4L9.9 13.4"
+        },
+        "plus-across": {
+          "id": "plus-across",
+          "stroke": "accent",
+          "strokeWidth": 2.4,
+          "pivot": [
+            20.3,
+            21
+          ],
+          "d": "M7.4 10.9L12.4 10.9"
+        },
+        "lens": {
+          "id": "lens",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            20.3,
+            21
+          ],
+          "d": "M2.7 2.7L6.6 5.1L13.2 5.1L17.1 2.7L17.1 12.9L12.9 17.1L6.9 17.1L2.7 12.9Z"
+        },
+        "handle": {
+          "id": "handle",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            20.3,
+            21
+          ],
+          "d": "M16.5 16.5L21.3 21.3"
+        }
+      }
+    }
   }
 }

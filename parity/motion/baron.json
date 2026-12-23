@@ -197,5 +197,99 @@
         ]
       }
     }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "eye-left": {
+          "id": "eye-left",
+          "fill": "accent",
+          "pivot": [
+            12,
+            13.8
+          ],
+          "d": "M6 11L10 11L10 12.8L9 14L7 14L6 12.8Z"
+        },
+        "eye-right": {
+          "id": "eye-right",
+          "fill": "accent",
+          "pivot": [
+            12,
+            13.8
+          ],
+          "d": "M14 11L18 11L18 12.8L17 14L15 14L14 12.8Z"
+        },
+        "shape": {
+          "id": "shape",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.7 2.7L7.2 5.4L16.8 5.4L21.3 2.7L21.3 15.6L15.6 21.3L8.4 21.3L2.7 15.6Z"
+        },
+        "stripe-left": {
+          "id": "stripe-left",
+          "stroke": "ink",
+          "strokeWidth": 1.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.7 5.6L8.7 7.2"
+        },
+        "stripe-middle": {
+          "id": "stripe-middle",
+          "stroke": "ink",
+          "strokeWidth": 1.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 5.6L12 8.4"
+        },
+        "stripe-right": {
+          "id": "stripe-right",
+          "stroke": "ink",
+          "strokeWidth": 1.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M15.3 5.6L15.3 7.2"
+        },
+        "lid-left": {
+          "id": "lid-left",
+          "stroke": "ink",
+          "strokeWidth": 2,
+          "pivot": [
+            12,
+            10.4
+          ],
+          "d": "M6.2 10.8L9.8 10.8"
+        },
+        "lid-right": {
+          "id": "lid-right",
+          "stroke": "ink",
+          "strokeWidth": 2,
+          "pivot": [
+            12,
+            10.4
+          ],
+          "d": "M14.2 10.8L17.8 10.8"
+        },
+        "mouth": {
+          "id": "mouth",
+          "stroke": "ink",
+          "strokeWidth": 2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.2 16L10.6 17.4L12 16L13.4 17.4L14.8 16"
+        }
+      }
+    }
   }
 }
