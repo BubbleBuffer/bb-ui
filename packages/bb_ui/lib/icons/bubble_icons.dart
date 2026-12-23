@@ -192,6 +192,8 @@ const icoDrawings = <Ico, String>{
   Ico.user: 'user',
   Ico.users: 'users',
   Ico.wifi: 'wifi',
+  Ico.bubbles: 'bubbles',
+  Ico.baron: 'baron',
 };
 
 /// The apricot of the beans for an icon drawn in [color], or null for an icon

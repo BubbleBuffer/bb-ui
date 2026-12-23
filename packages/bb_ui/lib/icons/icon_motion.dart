@@ -211,6 +211,22 @@ const icoMotions = <Ico, ({MotionArt art, String state, String? action})>{
   Ico.trash: (art: trash, state: 'rest', action: 'toss'),
   Ico.refresh: (art: refresh, state: 'rest', action: 'turn'),
   Ico.heart: (art: heart, state: 'rest', action: 'beat'),
+  Ico.search: (art: search, state: 'rest', action: 'look'),
+  Ico.home: (art: home, state: 'rest', action: 'peek'),
+  Ico.star: (art: star, state: 'rest', action: 'pop'),
+  Ico.settings: (art: settings, state: 'rest', action: 'turn'),
+  Ico.sendHorizontal: (art: send, state: 'rest', action: 'fly'),
+  Ico.lock: (art: lock, state: 'rest', action: 'snap'),
+  Ico.eye: (art: eye, state: 'rest', action: 'blink'),
+  Ico.download: (art: download, state: 'rest', action: 'drop'),
+  Ico.sparkles: (art: sparkles, state: 'rest', action: 'twinkle'),
+  Ico.pin: (art: pin, state: 'rest', action: 'hop'),
+  Ico.mail: (art: mail, state: 'rest', action: 'hop'),
+  Ico.paw: (art: paw, state: 'rest', action: 'knead'),
+  Ico.smile: (art: smile, state: 'rest', action: 'tilt'),
+  Ico.wifi: (art: wifi, state: 'rest', action: 'pulse'),
+  Ico.bubbles: (art: bubbles, state: 'rest', action: 'tilt'),
+  Ico.baron: (art: baron, state: 'rest', action: 'slow-blink'),
 };
 
 /// Tells the icons inside a control that it was pressed.

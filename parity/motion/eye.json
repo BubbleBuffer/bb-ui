@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "name": "eye",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "pupil",
+      "stroke": "accent",
+      "strokeWidth": 3.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 9.5L12 14.5"
+    },
+    {
+      "id": "shape",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.78 4.83L19.73 7.62L21.86 11.18L21.84 12.85L19.8 16.32L14.86 19.17L9.14 19.17L4.2 16.32L2.14 12.82L2.16 11.15L4.27 7.62L9.22 4.83Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "blink": {
+      "duration": 0.5,
+      "parts": {
+        "pupil": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "scale": [
+              1,
+              0.12
+            ]
+          },
+          {
+            "t": 0.5,
+            "scale": [
+              1,
+              0.12
+            ]
+          },
+          {
+            "t": 1
+          }
+        ],
+        "shape": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "scale": [
+              1,
+              0.12
+            ]
+          },
+          {
+            "t": 0.5,
+            "scale": [
+              1,
+              0.12
+            ]
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

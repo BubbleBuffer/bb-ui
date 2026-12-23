@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "name": "wifi",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "dot",
+      "fill": "accent",
+      "pivot": [
+        12,
+        18.7
+      ],
+      "d": "M9.8 17.79L11.09 16.5L12.91 16.5L14.2 17.79L14.2 19.61L12.91 20.9L11.09 20.9L9.8 19.61Z"
+    },
+    {
+      "id": "outer-arc",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        18.7
+      ],
+      "d": "M2.5 9.5L5.43 6.95L12 5.37L18.57 6.95L21.5 9.5"
+    },
+    {
+      "id": "inner-arc",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        18.7
+      ],
+      "d": "M6.3 13.9L8.08 12.37L12 11.42L15.92 12.37L17.7 13.9"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "pulse": {
+      "duration": 0.9,
+      "parts": {
+        "dot": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.15,
+            "scale": 0.7
+          },
+          {
+            "t": 0.35,
+            "scale": 1.15
+          },
+          {
+            "t": 0.5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "outer-arc": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.6,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.85
+          },
+          {
+            "t": 1
+          }
+        ],
+        "inner-arc": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.12,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.35,
+            "opacity": 0.2
+          },
+          {
+            "t": 0.55
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}
