@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/foundation/motion_values.dart';
 import 'package:bb_ui/icons/icon_motion.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -173,4 +174,72 @@ void main() {
     expect(_values(tester).moving, isFalse);
     expect(await _pixels(tester), isNot(copy));
   });
+
+  testWidgets('a bell rings when its button is pressed or its count changes', (
+    tester,
+  ) async {
+    Future<void> show({int count = 0, bool reduced = false}) =>
+        tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(disableAnimations: reduced),
+            child: AppTheme(
+              colors: AppColors.light,
+              density: Density.pointer,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Actions(
+                  actions: {
+                    _Ring: CallbackAction<_Ring>(onInvoke: (_) => null),
+                  },
+                  child: Row(
+                    children: [
+                      const IconBtn(Ico.bell, intent: _Ring()),
+                      Icon20(
+                        Ico.bell,
+                        color: AppColors.light.textPrimary,
+                        playOn: count,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+    List<bool> ringing() => [
+      for (final p in tester.widgetList<CustomPaint>(find.byType(CustomPaint)))
+        if (p.painter case final MovingIcoPainter p) p.values.moving,
+    ];
+
+    await show();
+    await tester.tap(find.byType(IconBtn), kind: PointerDeviceKind.mouse);
+    await tester.pump();
+    expect(ringing(), [true, false]);
+    await tester.pumpAndSettle();
+    expect(ringing(), [false, false]);
+
+    await show(count: 1);
+    expect(ringing(), [false, true]);
+    await tester.pumpAndSettle();
+    await show(count: 2, reduced: true);
+    expect(ringing(), [false, false]);
+  });
+
+  test('the clapper lags behind the bell, and the ring ends neutral', () {
+    final ring = bell.actions['ring']!;
+    expect(ring.at('body', .2).rotate, 15);
+    // The bell is on its way back while the clapper still swings out.
+    expect(ring.at('body', .24).rotate, lessThan(15));
+    expect(
+      ring.at('clapper', .24).rotate,
+      greaterThan(ring.at('clapper', .2).rotate),
+    );
+    for (final part in bell.parts.keys) {
+      expect(ring.at(part, 1).values, const PartPose().values);
+    }
+  });
+}
+
+class _Ring extends Intent {
+  const _Ring();
 }

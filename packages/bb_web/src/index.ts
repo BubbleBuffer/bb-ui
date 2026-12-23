@@ -27,6 +27,10 @@ export * from './behavior/placement.ts';
 export * from './behavior/shortcuts.ts';
 export { ActionsContext, createActionScope } from './internal/scope.ts';
 export type { ControlSizeName, IconSizeName, TypeRole } from './internal/names.ts';
+export { createMotion, createMotionArt } from './motion/motion-art.ts';
+export type {
+  ArtAction, ArtColor, ArtEasing, ArtKey, ArtPart, ArtPose, ArtSpring, ArtState, ArtValues, Motion, MotionArt, MotionArtHandle, MotionArtOptions,
+} from './motion/motion-art.ts';
 export type { Ico } from './generated/icons.ts';
 export { themeNames } from './generated/tokens.ts';
 export type { ThemeName } from './internal/names.ts';
