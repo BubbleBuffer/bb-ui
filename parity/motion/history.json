@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "name": "history",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hour",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 12L15 13.8"
+    },
+    {
+      "id": "arc",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.45 8.28L5.19 5.27L9.48 2.79L14.44 2.79L18.73 5.27L21.21 9.56L21.21 14.52L18.73 18.81L14.44 21.29L9.48 21.29L5.19 18.81L2.71 14.52L2.71 13.94"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3 3.5L3 8.5L8 8.5"
+    },
+    {
+      "id": "minute",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 7.3L12 12"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "rewind": {
+      "duration": 0.9,
+      "parts": {
+        "hour": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.85,
+            "rotate": -368
+          },
+          {
+            "t": 0.999,
+            "rotate": -360
+          },
+          {
+            "t": 1
+          }
+        ],
+        "arc": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "rotate": -40
+          },
+          {
+            "t": 0.8,
+            "rotate": 5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "rotate": -40
+          },
+          {
+            "t": 0.8,
+            "rotate": 5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "minute": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.85,
+            "rotate": -368
+          },
+          {
+            "t": 0.999,
+            "rotate": -360
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

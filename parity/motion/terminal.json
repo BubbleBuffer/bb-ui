@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "terminal",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "cursor",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12.2 14.42L13.02 13.6L16.98 13.6L17.8 14.42L17.8 15.58L16.98 16.4L13.02 16.4L12.2 15.58Z"
+    },
+    {
+      "id": "frame",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17.85 3.42L20.26 4.84L21.68 7.25L21.68 16.75L20.26 19.16L17.85 20.58L6.15 20.58L3.74 19.16L2.32 16.75L2.32 7.25L3.74 4.84L6.15 3.42Z"
+    },
+    {
+      "id": "prompt",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7 9L10 12L7 15"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "blink": {
+      "duration": 0.9,
+      "parts": {
+        "cursor": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2
+          },
+          {
+            "t": 0.35,
+            "opacity": 0
+          },
+          {
+            "t": 0.45,
+            "opacity": 0
+          },
+          {
+            "t": 0.55
+          },
+          {
+            "t": 0.65
+          },
+          {
+            "t": 0.77,
+            "opacity": 0
+          },
+          {
+            "t": 0.87,
+            "opacity": 0
+          },
+          {
+            "t": 1
+          }
+        ],
+        "prompt": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.2,
+            "x": 1.2
+          },
+          {
+            "t": 0.45
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

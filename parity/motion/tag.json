@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "name": "tag",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hole",
+      "fill": "accent",
+      "pivot": [
+        8.2,
+        8.2
+      ],
+      "d": "M6.3 7.41L7.41 6.3L8.99 6.3L10.1 7.41L10.1 8.99L8.99 10.1L7.41 10.1L6.3 8.99Z"
+    },
+    {
+      "id": "shape",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        8.2,
+        8.2
+      ],
+      "d": "M13.29 2.51L21.38 10.6L21.92 12.6L21.38 14.6L14.6 21.38L12.6 21.92L10.6 21.38L2.51 13.29L2.51 5.32L3.53 3.53L5.32 2.51Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "swing": {
+      "duration": 0.8,
+      "parts": {
+        "hole": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.25,
+            "rotate": 14
+          },
+          {
+            "t": 0.5,
+            "rotate": -10
+          },
+          {
+            "t": 0.75,
+            "rotate": 5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "shape": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.25,
+            "rotate": 14
+          },
+          {
+            "t": 0.5,
+            "rotate": -10
+          },
+          {
+            "t": 0.75,
+            "rotate": 5
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

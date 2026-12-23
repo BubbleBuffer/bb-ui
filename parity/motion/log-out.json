@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "name": "log-out",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "door",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.6 2.9L6.03 2.92L3.84 4.24L2.52 6.43L2.52 17.57L3.84 19.76L6.03 21.08L10.6 21.1"
+    },
+    {
+      "id": "shaft",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.6 12L20 12"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M16.2 7.4L20.8 12L16.2 16.6"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "leave": {
+      "duration": 0.6,
+      "parts": {
+        "shaft": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 2.8
+          },
+          {
+            "t": 0.75,
+            "x": -0.56
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 2.8
+          },
+          {
+            "t": 0.75,
+            "x": -0.56
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

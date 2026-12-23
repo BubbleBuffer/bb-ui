@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "name": "swap",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "shaft-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4 7.6L19.6 7.6"
+    },
+    {
+      "id": "head-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M15.8 3.6L19.8 7.6L15.8 11.6"
+    },
+    {
+      "id": "shaft-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M20 16.4L4.4 16.4"
+    },
+    {
+      "id": "head-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.2 20.4L4.2 16.4L8.2 12.4"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "slide": {
+      "duration": 0.6,
+      "parts": {
+        "shaft-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 2.2
+          },
+          {
+            "t": 0.75,
+            "x": -0.44
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 2.2
+          },
+          {
+            "t": 0.75,
+            "x": -0.44
+          },
+          {
+            "t": 1
+          }
+        ],
+        "shaft-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -2.2
+          },
+          {
+            "t": 0.75,
+            "x": 0.44
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -2.2
+          },
+          {
+            "t": 0.75,
+            "x": 0.44
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

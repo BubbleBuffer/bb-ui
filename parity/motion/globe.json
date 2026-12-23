@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "name": "globe",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "ring",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.55 2.5L18.96 5.04L21.5 9.45L21.5 14.55L18.96 18.96L14.55 21.5L9.45 21.5L5.04 18.96L2.5 14.55L2.5 9.45L5.04 5.04L9.45 2.5Z"
+    },
+    {
+      "id": "equator",
+      "stroke": "ink",
+      "strokeWidth": 2.2,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.8 12L21.2 12"
+    },
+    {
+      "id": "meridian",
+      "stroke": "ink",
+      "strokeWidth": 2.2,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 2.5L8.13 6.41L8.13 17.59L12 21.5L15.87 17.59L15.87 6.41Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "spin": {
+      "duration": 0.8,
+      "parts": {
+        "meridian": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.35,
+            "scale": [
+              0.35,
+              1
+            ]
+          },
+          {
+            "t": 0.75,
+            "scale": [
+              1.15,
+              1
+            ]
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

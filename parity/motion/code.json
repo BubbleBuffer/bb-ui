@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "code",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "slash",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M13.4 5L10.6 19"
+    },
+    {
+      "id": "bracket-left",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.6 6.8L2.9 12L7.6 17.2"
+    },
+    {
+      "id": "bracket-right",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M16.4 6.8L21.1 12L16.4 17.2"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "spread": {
+      "duration": 0.7,
+      "parts": {
+        "slash": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.3333,
+            "rotate": 12
+          },
+          {
+            "t": 0.6667,
+            "rotate": -5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "bracket-left": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -1.4
+          },
+          {
+            "t": 0.75,
+            "x": 0.28
+          },
+          {
+            "t": 1
+          }
+        ],
+        "bracket-right": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 1.4
+          },
+          {
+            "t": 0.75,
+            "x": -0.28
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

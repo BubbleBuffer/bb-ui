@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "name": "reply",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        18,
+        18
+      ],
+      "d": "M9 4.8L3.7 10.1L9 15.4"
+    },
+    {
+      "id": "arc",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        18,
+        18
+      ],
+      "d": "M4.2 10.1L15.02 10.13L18.33 12.03L20.27 15.29L20.3 19.2"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "swing": {
+      "duration": 0.6,
+      "parts": {
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -1.6,
+            "rotate": -8
+          },
+          {
+            "t": 0.75,
+            "x": 0.32,
+            "rotate": 1.6
+          },
+          {
+            "t": 1
+          }
+        ],
+        "arc": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -1.6,
+            "rotate": -8
+          },
+          {
+            "t": 0.75,
+            "x": 0.32,
+            "rotate": 1.6
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

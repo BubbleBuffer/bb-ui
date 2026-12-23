@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "checklist",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "mark-top",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3 6.3L4.9 8.2L8.2 4.3"
+    },
+    {
+      "id": "mark-bottom",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3 17.5L4.9 19.4L8.2 15.5"
+    },
+    {
+      "id": "line-top",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12.8 6.4L20.5 6.4"
+    },
+    {
+      "id": "line-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12.8 17.6L20.5 17.6"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "draw": {
+      "duration": 0.8,
+      "parts": {
+        "mark-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.001,
+            "drawn": 0
+          },
+          {
+            "t": 0.1,
+            "drawn": 0
+          },
+          {
+            "t": 0.5
+          },
+          {
+            "t": 1
+          }
+        ],
+        "mark-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.001,
+            "drawn": 0
+          },
+          {
+            "t": 0.45,
+            "drawn": 0
+          },
+          {
+            "t": 0.9
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

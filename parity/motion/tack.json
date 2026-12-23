@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "name": "tack",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "needle",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        21.1
+      ],
+      "d": "M12 17L12 21.1"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        21.1
+      ],
+      "d": "M8.2 2.7L15.8 2.7"
+    },
+    {
+      "id": "body",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        21.1
+      ],
+      "d": "M9.2 3L9.2 8.88L8.67 10.01L5.65 12.68L5.65 14.29L6.78 15.42L17.22 15.42L18.35 14.29L18.35 12.68L15.33 10.01L14.8 8.88L14.8 3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "pin": {
+      "duration": 0.6,
+      "parts": {
+        "needle": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "y": -2.6,
+            "rotate": 8
+          },
+          {
+            "t": 0.68,
+            "scale": [
+              1.03,
+              0.9
+            ]
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "y": -2.6,
+            "rotate": 8
+          },
+          {
+            "t": 0.68,
+            "scale": [
+              1.03,
+              0.9
+            ]
+          },
+          {
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "y": -2.6,
+            "rotate": 8
+          },
+          {
+            "t": 0.68,
+            "scale": [
+              1.03,
+              0.9
+            ]
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

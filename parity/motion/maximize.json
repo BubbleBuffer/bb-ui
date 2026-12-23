@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "maximize",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "head-top",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.6 3.5L20.5 3.5L20.5 9.4"
+    },
+    {
+      "id": "head-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.4 20.5L3.5 20.5L3.5 14.6"
+    },
+    {
+      "id": "shaft-top",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M20 4L14.2 9.8"
+    },
+    {
+      "id": "shaft-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.7,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4 20L9.8 14.2"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "spread": {
+      "duration": 0.55,
+      "parts": {
+        "head-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 1.6,
+            "y": -1.6
+          },
+          {
+            "t": 0.75,
+            "x": -0.32,
+            "y": 0.32
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -1.6,
+            "y": 1.6
+          },
+          {
+            "t": 0.75,
+            "x": 0.32,
+            "y": -0.32
+          },
+          {
+            "t": 1
+          }
+        ],
+        "shaft-top": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": 1.6,
+            "y": -1.6
+          },
+          {
+            "t": 0.75,
+            "x": -0.32,
+            "y": 0.32
+          },
+          {
+            "t": 1
+          }
+        ],
+        "shaft-bottom": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -1.6,
+            "y": 1.6
+          },
+          {
+            "t": 0.75,
+            "x": 0.32,
+            "y": -0.32
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

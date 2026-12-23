@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "name": "back",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "shaft",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19 12L5.5 12"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M11.2 5.8L5 12L11.2 18.2"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "nudge": {
+      "duration": 0.5,
+      "parts": {
+        "shaft": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -2.6
+          },
+          {
+            "t": 0.75,
+            "x": 0.52
+          },
+          {
+            "t": 1
+          }
+        ],
+        "head": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.4,
+            "x": -2.6
+          },
+          {
+            "t": 0.75,
+            "x": 0.52
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

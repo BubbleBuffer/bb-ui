@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "name": "clock",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hour",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 12L15.3 14"
+    },
+    {
+      "id": "face",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.55 2.5L18.96 5.04L21.5 9.45L21.5 14.55L18.96 18.96L14.55 21.5L9.45 21.5L5.04 18.96L2.5 14.55L2.5 9.45L5.04 5.04L9.45 2.5Z"
+    },
+    {
+      "id": "minute",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 7L12 12"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "turn": {
+      "duration": 0.9,
+      "parts": {
+        "hour": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.85,
+            "rotate": 364
+          },
+          {
+            "t": 0.999,
+            "rotate": 360
+          },
+          {
+            "t": 1
+          }
+        ],
+        "minute": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.85,
+            "rotate": 728
+          },
+          {
+            "t": 0.999,
+            "rotate": 720
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}

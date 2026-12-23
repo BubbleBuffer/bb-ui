@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "name": "gauge",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "butt",
+    "join": "miter",
+    "miterLimit": 4
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hub",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.5 13.16L10.96 11.7L13.04 11.7L14.5 13.16L14.5 15.23L13.04 16.7L10.96 16.7L9.5 15.23Z"
+    },
+    {
+      "id": "dial",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.2 19.41L2.5 14.91L2.5 9.82L5.05 5.41L9.45 2.87L14.55 2.87L18.95 5.41L21.5 9.82L21.5 14.91L18.8 19.41"
+    },
+    {
+      "id": "needle",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        14.2
+      ],
+      "d": "M12 14L16.3 9.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "swing": {
+      "duration": 0.8,
+      "parts": {
+        "needle": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.25,
+            "rotate": -62
+          },
+          {
+            "t": 0.5,
+            "rotate": 14
+          },
+          {
+            "t": 0.75,
+            "rotate": -8
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  }
+}
