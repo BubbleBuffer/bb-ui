@@ -126,7 +126,7 @@ class _SessionGalleryState extends State<SessionGallery> {
               Container(
                 width: Sizes.dot,
                 height: Sizes.dot,
-                decoration: BoxDecoration(
+                decoration: BlockDecoration(
                   color: c.accent,
                   shape: BoxShape.circle,
                 ),
@@ -394,7 +394,7 @@ class _Stage extends StatelessWidget {
     return Container(
       height: height,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgTertiary,
         borderRadius: Radii.field,
         border: Border.all(color: c.borderSubtle),

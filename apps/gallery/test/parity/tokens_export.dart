@@ -182,6 +182,7 @@ Json _scales() => {
   },
   'Weight': {for (final w in Weight.values) w.name: n(w.axis)},
   'Motion': {
+    'pressDown': Motion.pressDown.inMilliseconds,
     'fast': Motion.fast.inMilliseconds,
     'standard': Motion.standard.inMilliseconds,
     'sheet': Motion.sheet.inMilliseconds,

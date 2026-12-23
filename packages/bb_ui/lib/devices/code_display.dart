@@ -78,7 +78,7 @@ class OneTimeCode extends StatelessWidget {
     final ty = context.type;
     return Container(
       padding: const EdgeInsets.all(Space.lg),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgSecondary,
         borderRadius: context.shape.panel,
         border: Border.all(color: c.border),
@@ -149,7 +149,7 @@ class ComparisonNumber extends StatelessWidget {
     ];
     return Container(
       padding: const EdgeInsets.all(Space.xl),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgSecondary,
         borderRadius: context.shape.panel,
         border: Border.all(color: c.border),
@@ -218,7 +218,7 @@ class QrFrame extends StatelessWidget {
           width: size,
           height: size,
           padding: EdgeInsets.all(size * Sizes.qrQuietZone),
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: paper,
             borderRadius: context.shape.field,
             border: Border.all(color: c.borderStrong),

@@ -45,7 +45,10 @@ class ReferenceChip extends StatelessWidget {
             Container(
               width: Sizes.dot,
               height: Sizes.dot,
-              decoration: BoxDecoration(color: colour, shape: BoxShape.circle),
+              decoration: BlockDecoration(
+                color: colour,
+                shape: BoxShape.circle,
+              ),
             ),
             const Gap(Space.xs),
             Flexible(

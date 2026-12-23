@@ -22,7 +22,7 @@ class Keycap extends StatelessWidget {
         : ink.withValues(alpha: Alpha.wash);
     final fg = color ?? (raised ? c.textPrimary : c.textTertiary);
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: raised ? c.bgTertiary : null,
         border: Border.all(color: edge),
         borderRadius: BorderRadius.circular(Radii.sm),

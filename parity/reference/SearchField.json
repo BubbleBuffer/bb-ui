@@ -14,9 +14,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              57,
+              58,
               30,
-              238,
+              236,
               20
             ]
           }
@@ -38,27 +38,26 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              57,
+              58,
               30.9,
               94.4,
               18.2
@@ -84,9 +83,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              57,
+              58,
               30,
-              238,
+              236,
               20
             ]
           }
@@ -108,7 +107,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#999da6ff"
             }
           },
@@ -116,19 +115,18 @@
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#999da6ff",
-            "stroke": 2.5
+            "color": "#999da6ff"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              57,
+              58,
               30.9,
               94.4,
               18.2
@@ -154,9 +152,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              69,
+              70,
               35,
-              222,
+              220,
               22
             ]
           }
@@ -178,7 +176,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -186,19 +184,18 @@
             "kind": "icon",
             "name": "search",
             "rect": [
-              37,
+              38,
               36,
               20,
               20
             ],
-            "color": "#6c645dff",
-            "stroke": 2
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              69,
+              70,
               35.6,
               107.9,
               20.8
@@ -224,9 +221,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              57,
+              58,
               28.5,
-              238,
+              236,
               19
             ]
           }
@@ -248,7 +245,7 @@
               6
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -256,19 +253,18 @@
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               30,
               16,
               16
             ],
-            "color": "#625c55b3",
-            "stroke": 2.5
+            "color": "#625c55b3"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              57,
+              58,
               29.6,
               87.6,
               16.9
@@ -294,9 +290,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              57,
+              58,
               28.5,
-              238,
+              236,
               19
             ]
           }
@@ -318,7 +314,7 @@
               6
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#999da6ff"
             }
           },
@@ -326,19 +322,18 @@
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               30,
               16,
               16
             ],
-            "color": "#c6baacb3",
-            "stroke": 2.5
+            "color": "#c6baacb3"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              57,
+              58,
               29.6,
               87.6,
               16.9
@@ -364,9 +359,9 @@
             "value": "",
             "focused": true,
             "rect": [
-              57,
+              58,
               30,
-              238,
+              236,
               20
             ]
           }
@@ -388,27 +383,26 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              57,
+              58,
               30.9,
               94.4,
               18.2
@@ -418,23 +412,6 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              286,
-              38
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
           }
         ],
         "shot": "shots/SearchField/search.light.1-key-Tab.png"
@@ -453,9 +430,9 @@
             "value": "cat",
             "focused": true,
             "rect": [
-              57,
+              58,
               30,
-              214,
+              212,
               20
             ]
           },
@@ -465,7 +442,7 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              271,
+              270,
               28,
               24,
               24
@@ -489,21 +466,20 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
@@ -524,30 +500,12 @@
             "kind": "icon",
             "name": "close",
             "rect": [
-              276,
+              275,
               33,
               14,
               14
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              286,
-              38
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
+            "color": "#6c645dff"
           }
         ],
         "shot": "shots/SearchField/search.light.2-type-search.png"
@@ -564,9 +522,9 @@
             "value": "cat",
             "focused": false,
             "rect": [
-              57,
+              58,
               30,
-              214,
+              212,
               20
             ]
           },
@@ -574,9 +532,9 @@
             "role": "button",
             "label": "Clear search",
             "enabled": true,
-            "focused": true,
+            "focused": false,
             "rect": [
-              271,
+              270,
               28,
               24,
               24
@@ -600,21 +558,20 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
@@ -635,52 +592,17 @@
             "kind": "icon",
             "name": "close",
             "rect": [
-              276,
+              275,
               33,
               14,
               14
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              268,
-              25,
-              30,
-              30
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              286,
-              38
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
+            "color": "#6c645dff"
           },
           {
             "kind": "box",
             "rect": [
-              238.8,
+              237.8,
               58,
               88.4,
               30
@@ -710,7 +632,7 @@
             "kind": "text",
             "text": "Clear search",
             "rect": [
-              247.8,
+              246.8,
               65.2,
               70.4,
               15.6
@@ -738,9 +660,9 @@
             "value": "",
             "focused": true,
             "rect": [
-              57,
+              58,
               30,
-              238,
+              236,
               20
             ]
           }
@@ -762,7 +684,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -770,19 +692,18 @@
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Search pages…",
             "rect": [
-              57,
+              58,
               30.9,
               94.4,
               18.2
@@ -792,23 +713,6 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              286,
-              38
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
           }
         ],
         "shot": "shots/SearchField/search.light.4-tap-label-Clear-search.png"
@@ -827,9 +731,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              57,
+              58,
               30,
-              238,
+              236,
               20
             ]
           }
@@ -851,27 +755,26 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Search",
             "rect": [
-              57,
+              58,
               30.9,
               43,
               18.2
@@ -897,9 +800,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              69,
+              70,
               35,
-              222,
+              220,
               22
             ]
           }
@@ -921,27 +824,26 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              37,
+              38,
               36,
               20,
               20
             ],
-            "color": "#6c645dff",
-            "stroke": 2
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Search",
             "rect": [
-              69,
+              70,
               35.6,
               49.2,
               20.8
@@ -969,9 +871,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              57,
+              58,
               30,
-              238,
+              236,
               20
             ]
           }
@@ -993,27 +895,26 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "icon",
             "name": "search",
             "rect": [
-              33,
+              34,
               32,
               16,
               16
             ],
-            "color": "#6c645dff",
-            "stroke": 2.5
+            "color": "#6c645dff"
           },
           {
             "kind": "text",
             "text": "Find a device",
             "rect": [
-              57,
+              58,
               30.9,
               83,
               18.2

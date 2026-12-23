@@ -192,7 +192,7 @@ Widget _box(BuildContext context, List<Widget> children) {
   final c = context.colors;
   return Container(
     clipBehavior: Clip.antiAlias,
-    decoration: BoxDecoration(
+    decoration: BlockDecoration(
       border: Border.all(color: c.border),
       borderRadius: context.shape.field,
     ),

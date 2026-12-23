@@ -114,7 +114,7 @@ class MetricsPanel extends StatelessWidget {
         Space.lg,
         Space.md,
       ),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgElevated,
         borderRadius: context.shape.ctl,
         border: Border.all(color: c.border),

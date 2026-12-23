@@ -30,7 +30,7 @@ class _PlanChecklistState extends State<PlanChecklist> {
     final done = items.where((i) => i.state == PlanItemState.done).length;
     final count = '$done/${items.length}';
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         borderRadius: Radii.field,
         border: Border.all(color: t.colors.borderSubtle),
       ),

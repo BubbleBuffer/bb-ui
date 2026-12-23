@@ -46,7 +46,7 @@ class DecisionLine extends StatelessWidget {
         horizontal: Space.sm,
         vertical: Space.xs,
       ),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgSecondary,
         borderRadius: BorderRadius.circular(Radii.md),
       ),

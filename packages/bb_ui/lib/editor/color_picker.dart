@@ -389,7 +389,7 @@ class _ColorPickerPanelState extends State<ColorPickerPanel> {
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
                       alignment: Alignment.centerLeft,
-                      decoration: BoxDecoration(
+                      decoration: BlockDecoration(
                         color: _enabled ? c.bgSecondary : c.bgTertiary,
                         borderRadius: context.shape.field,
                         border: Border.all(
@@ -560,14 +560,14 @@ class _SvAreaState extends State<_SvArea> {
                 onPanCancel: widget.enabled ? widget.onDragCancel : null,
                 child: Container(
                   height: height,
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     borderRadius: context.shape.field,
                     border: Border.all(
                       color: _focused ? c.focus : c.borderStrong,
                       width: _focused ? Stroke.bold : Stroke.hair,
                     ),
                   ),
-                  child: ClipRRect(
+                  child: BlockClip(
                     borderRadius: context.shape.field,
                     child: CustomPaint(
                       size: Size(width, height),
@@ -771,14 +771,14 @@ class _HueBarState extends State<_HueBar> {
                     : null,
                 child: Container(
                   height: height,
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     borderRadius: Radii.pill,
                     border: Border.all(
                       color: _focused ? c.focus : c.borderStrong,
                       width: _focused ? Stroke.bold : Stroke.hair,
                     ),
                   ),
-                  child: ClipRRect(
+                  child: BlockClip(
                     borderRadius: Radii.pill,
                     child: CustomPaint(
                       size: Size(width, height),
@@ -944,14 +944,14 @@ class _AlphaBarState extends State<_AlphaBar> {
                     : null,
                 child: Container(
                   height: height,
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     borderRadius: Radii.pill,
                     border: Border.all(
                       color: _focused ? c.focus : c.borderStrong,
                       width: _focused ? Stroke.bold : Stroke.hair,
                     ),
                   ),
-                  child: ClipRRect(
+                  child: BlockClip(
                     borderRadius: Radii.pill,
                     child: CustomPaint(
                       size: Size(width, height),

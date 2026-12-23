@@ -152,11 +152,11 @@ class _Frame extends StatelessWidget {
     return SizedBox(
       height: height,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           borderRadius: BorderRadius.circular(Radii.md),
           border: Border.all(color: t.seam),
         ),
-        child: ClipRRect(
+        child: BlockClip(
           borderRadius: BorderRadius.circular(Radii.md),
           child: child,
         ),

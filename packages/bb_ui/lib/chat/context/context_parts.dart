@@ -136,7 +136,7 @@ class _CxFlashState extends State<CxFlash> with SingleTickerProviderStateMixin {
       builder: (context, child) {
         final a = _c.isAnimating ? (1 - _c.value) * _pulsePeak : 0.0;
         return DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             borderRadius: widget.radius,
             color: a == 0 ? null : t.accent.withValues(alpha: a * Alpha.wash),
           ),
@@ -157,7 +157,7 @@ class CxTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: t.pressed,
         borderRadius: BorderRadius.circular(Radii.sm),
       ),

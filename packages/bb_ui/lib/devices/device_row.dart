@@ -43,7 +43,7 @@ class DeviceRow extends StatelessWidget {
     final tile = Container(
       width: Sizes.tile,
       height: Sizes.tile,
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: selected ? c.textPrimary : c.bgHover,
         borderRadius: context.shape.field,
       ),
@@ -138,7 +138,7 @@ class DeviceRow extends StatelessWidget {
             child: IgnorePointer(
               child: Container(
                 width: Stroke.seam,
-                decoration: BoxDecoration(
+                decoration: BlockDecoration(
                   color: c.accent,
                   borderRadius: Radii.pill,
                 ),

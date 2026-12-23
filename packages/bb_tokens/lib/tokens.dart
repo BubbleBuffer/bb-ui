@@ -199,6 +199,15 @@ class AppColors {
   final Color railMuted;
   final Color railLine;
   final List<BoxShadow> seam, seamHover, stack;
+
+  /// The outline of a block: ink in light, a light line in dark.
+  Color get edge => dark ? Color.lerp(thread, threadStrong, .3)! : textPrimary;
+
+  /// The side of a neutral block.
+  Color get side => dark
+      ? Color.lerp(bgTertiary, const Color(0xFF000000), .25)!
+      : Color.lerp(bgTertiary, textPrimary, .12)!;
+
   // Compatibility for screens that still refer to the old shadow names.
   List<BoxShadow> get shadowMenu => seamHover;
   List<BoxShadow> get shadowSmall => seam;
@@ -413,6 +422,68 @@ abstract final class Stroke {
   static const double regular = 1.5;
   static const double bold = 2;
   static const double seam = 3;
+}
+
+/// The block shape: how corners are cut, how thick a block is and how it
+/// moves.
+abstract final class Blocks {
+  /// How far a button's side shows below its face, and a card's.
+  static const double depth = 3, cardDepth = 5;
+
+  /// A radius from here up is cut twice, and reaches [wide] times as far.
+  static const double twoCuts = 12, wide = 1.3;
+
+  /// The middle point of a double cut, as a share of its reach.
+  static const double middle = .366;
+
+  /// The cut that turns a square into a regular octagon, as a share of half
+  /// its side. No corner is cut deeper.
+  static const double octagon = .586;
+
+  /// How much darker a side is than its face, and the light on its corners.
+  static const double sideShade = .18, facetShade = .12;
+
+  /// What a side and its corners are shaded and lit with.
+  static const shade = Color(0xFF000000), light = Color(0xFFFFFFFF);
+
+  /// An ear on a card, and its distance from the corner.
+  static const double ear = 26, earInset = 4;
+
+  /// How far a card's ears stand above it.
+  static const double earRise = ear * .9;
+
+  /// Where a card's ear has its blunt tip, as shares of [ear], and how far its
+  /// foot reaches.
+  static const earTip = (Offset(.42, .86), Offset(.62, .9));
+  static const double earFoot = 1.35;
+
+  /// How far the inner ear stands in from the outer one, sideways and down.
+  static const double earInnerX = .5, earInnerY = .36;
+
+  /// A card with less height than this is flat and has no ears.
+  static const double earsFrom = 180;
+
+  /// An avatar's ears, as shares of its width.
+  static const double cornerEar = .1, cornerEarWidth = .36;
+
+  /// A calico patch.
+  static const double patchWidth = 24, patchHeight = 16;
+
+  /// The two inner corners of a patch, as shares of its size, and the most of
+  /// a block's width it covers.
+  static const patchEdge = (Offset(.32, .86), Offset(.72, .42));
+  static const double patchShare = 1 / 3;
+
+  /// Where a twitching ear starts from.
+  static const double twitch = .7;
+
+  /// The spring a button comes back on, and the one ears stand up on.
+  static const spring = SpringDescription(mass: 1, stiffness: 700, damping: 22);
+  static const earSpring = SpringDescription(
+    mass: 1,
+    stiffness: 260,
+    damping: 11,
+  );
 }
 
 /// Opacity steps for a colour laid over another.
@@ -819,6 +890,9 @@ class Motion {
   static const standard = Contract.motionFunctional;
   static const sheet = Contract.motionSheet;
   static const wiggle = Duration(milliseconds: 200);
+
+  /// How long a button's face takes to go down.
+  static const pressDown = Duration(milliseconds: 60);
 
   /// How long a pointer rests on a control before its tooltip shows.
   static const hoverDelay = Duration(milliseconds: 500);

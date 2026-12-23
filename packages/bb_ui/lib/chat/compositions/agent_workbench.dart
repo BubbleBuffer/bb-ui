@@ -513,12 +513,12 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: t.surface,
             borderRadius: radius,
             boxShadow: t.colors.stack,
           ),
-          child: ClipRRect(borderRadius: radius, child: content),
+          child: BlockClip(borderRadius: radius, child: content),
         ),
       ),
     );

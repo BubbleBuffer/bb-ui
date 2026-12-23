@@ -250,7 +250,7 @@ class _Tab<T> extends StatelessWidget {
                           if (count != null) ...[
                             const Gap(Space.xs),
                             DecoratedBox(
-                              decoration: BoxDecoration(
+                              decoration: BlockDecoration(
                                 color: c.bgPressed,
                                 borderRadius: Radii.pill,
                               ),
@@ -280,7 +280,7 @@ class _Tab<T> extends StatelessWidget {
                     SizedBox(
                       height: Stroke.bold,
                       child: DecoratedBox(
-                        decoration: BoxDecoration(
+                        decoration: BlockDecoration(
                           color: selected ? ink : kTransparent,
                           borderRadius: BorderRadius.circular(Radii.sm),
                         ),

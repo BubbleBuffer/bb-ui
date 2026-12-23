@@ -167,23 +167,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/pointer.light.2-press-label-Resize-panes.png"
@@ -222,23 +205,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/pointer.light.3-release.png"
@@ -274,23 +240,6 @@
               4,
               4,
               4
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
             ]
           }
         ],
@@ -425,23 +374,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/keys.light.1-key-Tab.png"
@@ -479,23 +411,6 @@
               4,
               4,
               4
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
             ]
           }
         ],
@@ -535,23 +450,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/keys.light.3-key-ArrowLeft.png"
@@ -590,23 +488,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/keys.light.4-key-Shift-ArrowRight.png"
@@ -642,23 +523,6 @@
               4,
               4,
               4
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
             ]
           }
         ],
@@ -697,23 +561,6 @@
               4,
               4,
               4
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              16,
-              166
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
             ]
           }
         ],
@@ -933,23 +780,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              186,
-              16
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/vertical.light.1-key-Tab.png"
@@ -988,23 +818,6 @@
               4,
               4
             ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              186,
-              16
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
-            ]
           }
         ],
         "shot": "shots/ResizeHandle/vertical.light.2-key-ArrowDown.png"
@@ -1042,23 +855,6 @@
               4,
               4,
               4
-            ]
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              186,
-              16
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              9,
-              9,
-              9,
-              9
             ]
           }
         ],

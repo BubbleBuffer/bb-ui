@@ -310,10 +310,10 @@ class HistoryLegacyCard extends StatelessWidget {
     final title = legacy.title;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.xxs, 0, Space.xxs, Space.xs),
-      child: ClipRRect(
+      child: BlockClip(
         borderRadius: BorderRadius.circular(Radii.lg),
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: c.bgElevated,
             borderRadius: BorderRadius.circular(Radii.lg),
             border: Border.all(color: c.border),
@@ -500,7 +500,7 @@ class HistoryEpisodeCard extends StatelessWidget {
           container: true,
           label: 'Episode, $clock',
           child: DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: t.surface2,
               borderRadius: BorderRadius.circular(Radii.lg),
               border: Border.all(color: c.borderSubtle),
@@ -686,7 +686,7 @@ class _ActionRow extends StatelessWidget {
         horizontal: Space.sm,
         vertical: Space.hair,
       ),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: t.surface,
         borderRadius: BorderRadius.circular(Radii.sm),
         border: Border.all(color: t.seam),

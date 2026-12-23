@@ -101,7 +101,7 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
                 constraints: shrink
                     ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
                     : BoxConstraints.tight(Size(w, h)),
-                child: MenuSurface(child: content),
+                child: MenuSurface(ears: true, child: content),
               ),
             ),
           ),

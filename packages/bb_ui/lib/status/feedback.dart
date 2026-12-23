@@ -71,7 +71,7 @@ class NoticeBanner extends StatelessWidget {
         padding: compact
             ? const EdgeInsets.fromLTRB(Space.sm, Space.xs, Space.xxs, Space.xs)
             : const EdgeInsets.fromLTRB(Space.md, Space.md, Space.sm, Space.md),
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: compact ? null : fill,
           borderRadius: context.shape.field,
           border: Border.all(color: line),
@@ -165,7 +165,7 @@ class EmptyState extends StatelessWidget {
                 Container(
                   width: Sizes.emptyMark,
                   height: Sizes.emptyMark,
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     color: c.bgHover,
                     borderRadius: context.shape.panel,
                   ),
@@ -237,13 +237,13 @@ class ToastCard extends StatelessWidget {
       container: true,
       child: Container(
         width: width,
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: c.bgElevated,
           borderRadius: context.shape.ctl,
           border: Border.all(color: c.border),
           boxShadow: c.seamHover,
         ),
-        child: ClipRRect(
+        child: BlockClip(
           borderRadius: context.shape.ctl,
           child: Stack(
             children: [
@@ -260,7 +260,7 @@ class ToastCard extends StatelessWidget {
                       Container(
                         width: Sizes.tileSmall,
                         height: Sizes.tileSmall,
-                        decoration: BoxDecoration(
+                        decoration: BlockDecoration(
                           color: c.pawBg,
                           borderRadius: context.shape.field,
                         ),

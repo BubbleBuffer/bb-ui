@@ -282,6 +282,7 @@ class SessionRow extends StatelessWidget {
               intent: LocalIntent(onTap ?? () {}),
               control: SessionRow,
               borderRadius: Radii.ctl,
+              patch: theme.accent,
               selected: selected,
               selectedColor: theme.railSelected,
               hoverBackground: theme.railHover,
@@ -310,21 +311,6 @@ class SessionRow extends StatelessWidget {
             ),
           ),
         ),
-        if (selected)
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            width: Stroke.seam,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: theme.railInk,
-                borderRadius: const BorderRadius.horizontal(
-                  right: Radius.circular(Radii.sm),
-                ),
-              ),
-            ),
-          ),
       ],
     );
   }
@@ -592,9 +578,12 @@ class _Avatar extends StatelessWidget {
       child: SizedBox.square(
         dimension: ControlSize.sm.height,
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: spaceColor('moss', theme.brightness) ?? theme.accent,
-            shape: BoxShape.circle,
+            borderRadius: Radii.pill,
+            border: Border.all(color: theme.colors.edge, width: Stroke.bold),
+            ears: BlockEars.corners,
+            earColor: theme.accent,
           ),
           child: Center(
             child: Text(

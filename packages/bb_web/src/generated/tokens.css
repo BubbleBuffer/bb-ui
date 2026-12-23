@@ -82,6 +82,7 @@
   --bb-weight-semibold: 600;
   --bb-weight-display: 620;
   --bb-weight-display-strong: 760;
+  --bb-motion-press-down: 60ms;
   --bb-motion-fast: 140ms;
   --bb-motion-standard: 220ms;
   --bb-motion-sheet: 250ms;

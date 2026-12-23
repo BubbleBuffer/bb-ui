@@ -75,6 +75,37 @@ final navigationSection = CatalogSection('navigation', 'Navigation and focus', [
         'Wraps any content with consistent hover, press and focus feedback.',
   ),
   CatalogEntry(
+    'BlockCard',
+    (context, _) {
+      Widget label(String text) =>
+          Text(text, style: ts(context.type.ui, context.colors.textPrimary));
+      return Examples([
+        Example(
+          'Default',
+          BlockCard(
+            padding: const EdgeInsets.all(Space.lg),
+            child: label('A raised card'),
+          ),
+        ),
+        Example(
+          'With ears',
+          Padding(
+            padding: const EdgeInsets.only(top: Blocks.earRise),
+            child: BlockCard(
+              ears: true,
+              padding: const EdgeInsets.all(Space.lg),
+              child: label('Waiting for you'),
+            ),
+          ),
+        ),
+      ]);
+    },
+    also: const ['BlockClip'],
+    summary:
+        'A raised card with cut corners, an outline and a visible side. Ears '
+        'mark one that waits for an answer.',
+  ),
+  CatalogEntry(
     'DpadScope',
     (context, _) => Examples([
       Example(

@@ -200,12 +200,12 @@ class Stage extends StatelessWidget {
       width: width,
       height: height,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: context.colors.bgSecondary,
           border: Border.all(color: context.colors.borderSubtle),
           borderRadius: Radii.field,
         ),
-        child: ClipRRect(borderRadius: Radii.field, child: child),
+        child: BlockClip(borderRadius: Radii.field, child: child),
       ),
     ),
   );

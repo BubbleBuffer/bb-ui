@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
 import 'bubble_icons.dart';
+import 'icon_motion.dart';
 
 enum Ico {
   plus,
@@ -196,6 +197,9 @@ enum Ico {
 /// From [IconSize.lg] up its details are apricot, but only in plain ink: on an
 /// accent fill, in a status colour or disabled, the colour already says
 /// something. Smaller icons are in one colour.
+///
+/// An icon that changes to one it has a motion for (copy to check, and back)
+/// moves there.
 class Icon20 extends StatelessWidget {
   const Icon20(
     this.icon, {
@@ -217,15 +221,23 @@ class Icon20 extends StatelessWidget {
   final bool mono;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(
-      size: Size.square(size.px),
-      painter: IcoPainter(
-        icon,
-        color,
-        bean: mono ? null : beanColor(context.colors, color),
-        filled: filled,
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final bean = mono ? null : beanColor(context.colors, color);
+    final art = filled ? null : icoMotions[icon]?.art;
+    return ExcludeSemantics(
+      child: art != null
+          ? MovingIcon(
+              icon,
+              key: ObjectKey(art),
+              art: art,
+              size: size.px,
+              color: color,
+              bean: bean,
+            )
+          : CustomPaint(
+              size: Size.square(size.px),
+              painter: IcoPainter(icon, color, bean: bean, filled: filled),
+            ),
+    );
+  }
 }

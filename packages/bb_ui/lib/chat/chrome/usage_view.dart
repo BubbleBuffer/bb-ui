@@ -71,7 +71,7 @@ class UsageByModel extends StatelessWidget {
       container: true,
       label: title,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: theme.surface,
           borderRadius: Radii.field,
           border: Border.all(color: theme.seam),

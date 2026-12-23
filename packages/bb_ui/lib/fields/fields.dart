@@ -286,10 +286,13 @@ class _FieldFrameState extends State<FieldFrame> {
             height: widget.height,
             padding: widget.padding,
             alignment: Alignment.centerLeft,
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: c.bgSecondary,
               borderRadius: context.shape.field,
-              border: Border.all(color: _hover ? c.threadStrong : c.border),
+              border: Border.all(
+                color: _hover ? c.threadStrong : c.thread,
+                width: Stroke.bold,
+              ),
             ),
             child: widget.child,
           ),
@@ -306,7 +309,7 @@ class _FieldFocusRing extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = (Offset.zero & size).inflate(Sizes.focusGap);
-    canvas.drawRRect(
+    canvas.drawBlock(
       radius.toRRect(rect),
       Paint()
         ..color = color

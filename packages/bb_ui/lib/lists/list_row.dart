@@ -125,6 +125,7 @@ class ListRow extends StatelessWidget {
       tooltip: tooltip,
       shortcut: shortcut,
       radius: Radii.md,
+      patch: context.colors.accent,
       padding: tall
           ? const EdgeInsets.symmetric(horizontal: Layout.gutter)
           : const EdgeInsets.symmetric(horizontal: Space.sm),

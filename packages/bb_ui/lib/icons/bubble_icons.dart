@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../tokens.dart';
 import 'bubble_paths.g.dart';
 import 'icons.dart';
+import 'stroke_path.dart';
 
 /// The drawing behind each [Ico]. Some names share one.
 const icoDrawings = <Ico, String>{
@@ -206,13 +207,6 @@ Color? beanColor(AppColors c, Color color) =>
     ? c.palette.spaceApricot
     : null;
 
-const _grid = 24.0;
-final _paths = <String, Path>{};
-
-/// Facets stay crisp: corners up to about 74 degrees keep their point, wider
-/// ones are cut flat.
-const double _miterLimit = 1.25;
-
 /// Paints [icon] into the square [rect], for painters that draw icons inline.
 /// With [bean] (see [beanColor]) and at [IconSize.lg] or more its details take
 /// that colour; otherwise the icon is drawn in one colour, with a wider gap in
@@ -227,64 +221,27 @@ void paintIco(
 }) {
   final twoTone = bean != null && rect.height >= IconSize.lg.px;
   final strokes = (twoTone ? bubbleRegular : bubbleSmall)[icoDrawings[icon]]!;
-  // Strokes overlap, so a see-through colour goes on the whole icon at once.
-  final layered = color.a < 1;
-  // The caller's own colour, opaque inside the layer.
-  // ignore: bb_lints/no_raw_colors
-  final ink = color.withValues(alpha: 1);
-  if (layered) {
-    canvas.saveLayer(rect, Paint()..color = color);
-  } else {
-    canvas.save();
-  }
-  canvas.translate(rect.left, rect.top);
-  canvas.scale(rect.height / _grid);
-  for (final (width, d, bean: isBean) in strokes) {
-    var path = _paths[d] ??= _parse(d);
-    // A filled shape has no gap in its outline.
-    if (filled && width > 0) path = Path.from(path)..close();
-    final paint = Paint()
-      ..color = isBean ? bean! : ink
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.miter
-      ..strokeMiterLimit = _miterLimit
-      ..strokeWidth = width;
-    if (filled || width == 0) canvas.drawPath(path, paint);
-    if (width > 0) {
-      canvas.drawPath(path, paint..style = PaintingStyle.stroke);
+  paintInk(canvas, rect, color, (ink) {
+    for (final (width, d, bean: isBean) in strokes) {
+      var path = strokePath(d);
+      // A filled shape has no gap in its outline.
+      if (filled && width > 0) path = Path.from(path)..close();
+      final color = isBean ? bean! : ink;
+      if (filled || width == 0) canvas.drawPath(path, Paint()..color = color);
+      if (width > 0) canvas.drawPath(path, strokePaint(color, width));
     }
-  }
-  canvas.restore();
-}
-
-final _command = RegExp('([MLCZ])([^MLCZ]*)');
-
-Path _parse(String d) {
-  final path = Path();
-  for (final m in _command.allMatches(d)) {
-    final v = [
-      for (final n in m[2]!.split(' '))
-        if (n.isNotEmpty) double.parse(n),
-    ];
-    switch ((m[1], v)) {
-      case ('M', [final x, final y]):
-        path.moveTo(x, y);
-      case ('L', [final x, final y]):
-        path.lineTo(x, y);
-      case ('C', [final a, final b, final c, final e, final x, final y]):
-        path.cubicTo(a, b, c, e, x, y);
-      case ('Z', []):
-        path.close();
-      default:
-        throw FormatException('Unknown path command', d);
-    }
-  }
-  return path;
+  });
 }
 
 /// Paints an [Ico], as [Icon20] does.
 class IcoPainter extends CustomPainter {
-  const IcoPainter(this.icon, this.color, {this.bean, this.filled = false});
+  const IcoPainter(
+    this.icon,
+    this.color, {
+    this.bean,
+    this.filled = false,
+    super.repaint,
+  });
 
   final Ico icon;
   final Color color;

@@ -458,7 +458,7 @@ class _MarkdownTextState extends State<MarkdownText> {
             alignment: PlaceholderAlignment.baseline,
             baseline: TextBaseline.alphabetic,
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 color: t.codeBackground,
                 borderRadius: BorderRadius.circular(Radii.sm),
               ),

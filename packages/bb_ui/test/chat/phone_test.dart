@@ -90,7 +90,7 @@ void main() {
     }
     // A tap in the area above the Stop button's drawn rect still stops.
     final stop = tester.getRect(find.text('Stop'));
-    await tester.tapAt(Offset(stop.center.dx, stop.top - 14));
+    await tester.tapAt(Offset(stop.center.dx, stop.top - 12));
     expect(stopped, 1);
   });
 

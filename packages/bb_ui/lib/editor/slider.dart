@@ -365,7 +365,7 @@ class _SliderPainter extends CustomPainter {
       ),
       trackRadius,
     );
-    canvas.drawRRect(bgRect, Paint()..color = trackColor);
+    canvas.drawBlock(bgRect, Paint()..color = trackColor);
 
     if (thumbX > trackLeft) {
       final activeRect = RRect.fromRectAndRadius(
@@ -377,7 +377,7 @@ class _SliderPainter extends CustomPainter {
         ),
         trackRadius,
       );
-      canvas.drawRRect(activeRect, Paint()..color = activeColor);
+      canvas.drawBlock(activeRect, Paint()..color = activeColor);
     }
 
     if (divisions != null && divisions! <= _maxVisibleTicks) {

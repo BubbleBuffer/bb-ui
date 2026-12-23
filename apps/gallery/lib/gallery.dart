@@ -325,7 +325,7 @@ class _PrimitiveGalleryState extends State<PrimitiveGallery> {
                                 children: [
                                   Container(
                                     height: ControlSize.xxl.height,
-                                    decoration: BoxDecoration(
+                                    decoration: BlockDecoration(
                                       color: colour,
                                       border: Border.all(color: c.borderStrong),
                                       borderRadius: Radii.field,

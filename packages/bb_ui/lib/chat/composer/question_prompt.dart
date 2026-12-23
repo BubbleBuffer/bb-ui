@@ -385,8 +385,8 @@ class _QuestionPromptState extends State<QuestionPrompt> {
             builder: (context, box) {
               // With too little height left for a fixed footer the card
               // scrolls as one (Skip and Next included), instead of the
-              // question shrinking to nothing above them; it then takes less
-              // padding, so more of it shows.
+              // question shrinking to nothing above them. Its padding then
+              // scrolls along, so the field being typed in has the full height.
               final whole = box.maxHeight < _wholeScroll;
               final foot = Padding(padding: _inset, child: _foot(t, many));
               return BarSurface(
@@ -395,9 +395,9 @@ class _QuestionPromptState extends State<QuestionPrompt> {
                 // else takes `_inset` back.
                 padding: EdgeInsets.fromLTRB(
                   touch ? Space.xs : Space.sm,
-                  whole ? Space.sm : Space.md,
+                  whole ? 0 : Space.md,
                   touch ? Space.xs : Space.xs,
-                  whole ? Space.xs : Space.sm,
+                  whole ? 0 : Space.sm,
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -408,6 +408,12 @@ class _QuestionPromptState extends State<QuestionPrompt> {
                     Flexible(
                       child: SingleChildScrollView(
                         primary: false,
+                        padding: whole
+                            ? const EdgeInsets.only(
+                                top: Space.sm,
+                                bottom: Space.xs,
+                              )
+                            : EdgeInsets.zero,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -681,7 +687,7 @@ class _Box extends StatelessWidget {
     final t = context.bb;
     final BoxDecoration decoration;
     if (single) {
-      decoration = BoxDecoration(
+      decoration = BlockDecoration(
         shape: BoxShape.circle,
         color: t.surface,
         border: Border.all(
@@ -690,7 +696,7 @@ class _Box extends StatelessWidget {
         ),
       );
     } else {
-      decoration = BoxDecoration(
+      decoration = BlockDecoration(
         borderRadius: BorderRadius.circular(Radii.sm),
         color: on ? t.accent : t.surface,
         border: Border.all(
@@ -717,7 +723,7 @@ BoxDecoration _rowDecoration(
   required bool on,
   required bool hover,
   required bool focus,
-}) => BoxDecoration(
+}) => BlockDecoration(
   color: on ? t.colors.bgSelectedBlock : (hover ? t.hover : null),
   borderRadius: BorderRadius.circular(Radii.md),
   border: Border.all(

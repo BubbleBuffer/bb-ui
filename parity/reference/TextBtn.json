@@ -428,23 +428,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              94.5,
-              34
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
           }
         ],
         "shot": "shots/TextBtn/states.light.5-key-Tab.png"
@@ -485,23 +468,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              94.5,
-              34
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
           }
         ],
         "shot": "shots/TextBtn/states.light.6-key-Space.png"
@@ -563,8 +529,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -669,8 +634,7 @@
               18,
               18
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
@@ -775,8 +739,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -881,8 +844,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -987,8 +949,7 @@
               18,
               18
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
@@ -1093,8 +1054,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -1199,8 +1159,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -1260,7 +1219,7 @@
           {
             "role": "button",
             "id": "more",
-            "label": "Show more\nCtrl+M",
+            "label": "Show more",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1273,7 +1232,7 @@
           {
             "role": "button",
             "id": "open",
-            "label": "Open\nCtrl+O",
+            "label": "Open",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1286,7 +1245,7 @@
           {
             "role": "button",
             "id": "off",
-            "label": "Off\nCtrl+K",
+            "label": "Off",
             "enabled": false,
             "focused": false,
             "rect": [
@@ -1307,8 +1266,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -1341,7 +1299,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#282a2f59"
             }
           },
           {
@@ -1390,7 +1348,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#87401659"
             }
           },
           {
@@ -1439,7 +1397,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#b8ada159"
             }
           },
           {
@@ -1468,7 +1426,7 @@
           {
             "role": "button",
             "id": "more",
-            "label": "Show more\nCtrl+M",
+            "label": "Show more",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1481,7 +1439,7 @@
           {
             "role": "button",
             "id": "open",
-            "label": "Open\nCtrl+O",
+            "label": "Open",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1494,7 +1452,7 @@
           {
             "role": "button",
             "id": "off",
-            "label": "Off\nCtrl+K",
+            "label": "Off",
             "enabled": false,
             "focused": false,
             "rect": [
@@ -1531,8 +1489,7 @@
               18,
               18
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
@@ -1565,7 +1522,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#41444cff"
+              "color": "#f3efe759"
             }
           },
           {
@@ -1614,7 +1571,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#41444cff"
+              "color": "#f0a06459"
             }
           },
           {
@@ -1663,7 +1620,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#41444cff"
+              "color": "#575b6459"
             }
           },
           {
@@ -1692,7 +1649,7 @@
           {
             "role": "button",
             "id": "more",
-            "label": "Show more\nCtrl+M",
+            "label": "Show more",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1705,7 +1662,7 @@
           {
             "role": "button",
             "id": "open",
-            "label": "Open\nCtrl+O",
+            "label": "Open",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1718,7 +1675,7 @@
           {
             "role": "button",
             "id": "off",
-            "label": "Off\nCtrl+K",
+            "label": "Off",
             "enabled": false,
             "focused": false,
             "rect": [
@@ -1755,8 +1712,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -1789,7 +1745,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#282a2f59"
             }
           },
           {
@@ -1838,7 +1794,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#87401659"
             }
           },
           {
@@ -1887,7 +1843,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#b8ada159"
             }
           },
           {
@@ -1916,7 +1872,7 @@
           {
             "role": "button",
             "id": "more",
-            "label": "Show more\nCtrl+M",
+            "label": "Show more",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1929,7 +1885,7 @@
           {
             "role": "button",
             "id": "open",
-            "label": "Open\nCtrl+O",
+            "label": "Open",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -1942,7 +1898,7 @@
           {
             "role": "button",
             "id": "off",
-            "label": "Off\nCtrl+K",
+            "label": "Off",
             "enabled": false,
             "focused": false,
             "rect": [
@@ -1979,8 +1935,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -2013,7 +1968,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#b8ada1ff"
+              "color": "#282a2f59"
             }
           },
           {
@@ -2062,7 +2017,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#b8ada1ff"
+              "color": "#87401659"
             }
           },
           {
@@ -2111,7 +2066,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#b8ada1ff"
+              "color": "#625c5559"
             }
           },
           {
@@ -2140,7 +2095,7 @@
           {
             "role": "button",
             "id": "more",
-            "label": "Show more\nCtrl+M",
+            "label": "Show more",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -2153,7 +2108,7 @@
           {
             "role": "button",
             "id": "open",
-            "label": "Open\nCtrl+O",
+            "label": "Open",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -2166,7 +2121,7 @@
           {
             "role": "button",
             "id": "off",
-            "label": "Off\nCtrl+K",
+            "label": "Off",
             "enabled": false,
             "focused": false,
             "rect": [
@@ -2203,8 +2158,7 @@
               18,
               18
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
@@ -2237,7 +2191,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#575b64ff"
+              "color": "#f3efe759"
             }
           },
           {
@@ -2286,7 +2240,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#575b64ff"
+              "color": "#f0a06459"
             }
           },
           {
@@ -2335,7 +2289,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#575b64ff"
+              "color": "#c6baac59"
             }
           },
           {
@@ -2364,7 +2318,7 @@
           {
             "role": "button",
             "id": "more",
-            "label": "Show more\nCtrl+M",
+            "label": "Show more",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -2377,7 +2331,7 @@
           {
             "role": "button",
             "id": "open",
-            "label": "Open\nCtrl+O",
+            "label": "Open",
             "enabled": true,
             "focused": false,
             "rect": [
@@ -2390,7 +2344,7 @@
           {
             "role": "button",
             "id": "off",
-            "label": "Off\nCtrl+K",
+            "label": "Off",
             "enabled": false,
             "focused": false,
             "rect": [
@@ -2427,8 +2381,7 @@
               18,
               18
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -2461,7 +2414,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#282a2f59"
             }
           },
           {
@@ -2510,7 +2463,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#87401659"
             }
           },
           {
@@ -2559,7 +2512,7 @@
             ],
             "border": {
               "width": 1,
-              "color": "#e4dccfff"
+              "color": "#b8ada159"
             }
           },
           {
@@ -2624,8 +2577,7 @@
               14,
               14
             ],
-            "color": "#282a2fff",
-            "stroke": 2.5
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -2718,8 +2670,7 @@
               14,
               14
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2.5
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
@@ -2812,8 +2763,7 @@
               14,
               14
             ],
-            "color": "#282a2fff",
-            "stroke": 2.5
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -2906,8 +2856,7 @@
               14,
               14
             ],
-            "color": "#282a2fff",
-            "stroke": 2.5
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
@@ -3000,8 +2949,7 @@
               14,
               14
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2.5
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
@@ -3094,8 +3042,7 @@
               14,
               14
             ],
-            "color": "#282a2fff",
-            "stroke": 2.5
+            "color": "#282a2fff"
           },
           {
             "kind": "text",

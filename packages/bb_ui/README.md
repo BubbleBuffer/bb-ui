@@ -51,6 +51,18 @@ The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 and `session.dart`. Apps import only those public libraries, never a file
 inside a group folder; files inside `lib/<group>/` may move between releases.
 
+## Shape and press
+
+Every surface is a block: `BlockDecoration` takes the arguments of a
+`BoxDecoration` and cuts the corners its radius describes. A small radius is
+one cut, a large one two. `depth` shows the block's side below its face, and
+`BlockCard` is the outlined card menus, dialogs and sheets are made of; `ears`
+marks one that waits for an answer.
+
+`Pressable` and `Hover` take the same `depth`. The face then sinks while it is
+pressed and springs back, for a pointer and for a key; `held` keeps it down
+while the control is busy or disabled. The sizes and springs are in `Blocks`.
+
 ## Chat
 
 The agent kit lives in the same package:
@@ -354,6 +366,9 @@ draws one; most controls take an `Ico` themselves.
   other colour it is drawn in one colour.
 - `filled` fills the outline (a filled star). `mono` keeps one colour, for an
   icon on an accent fill, whose ink can be the text colour.
+- An `Icon20` whose icon changes from `Ico.copy` to `Ico.check`, or back, moves
+  there by itself, also when it is turned around halfway. With reduced motion
+  it switches at once.
 - A painter uses `paintIco`, with `bean: beanColor(context.colors, color)`.
 - The drawings come from the design repository through
   `tool/bubble_icons.py`; never edit `bubble_paths.g.dart`. An app that needs

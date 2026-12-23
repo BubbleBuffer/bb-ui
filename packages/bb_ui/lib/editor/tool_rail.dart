@@ -55,7 +55,7 @@ class ToolRail extends StatelessWidget {
       label: semanticLabel,
       child: Container(
         padding: padding,
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: c.bgElevated,
           borderRadius: context.shape.panel,
           border: Border.all(color: c.border),

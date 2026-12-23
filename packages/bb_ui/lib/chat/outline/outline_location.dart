@@ -62,7 +62,7 @@ class OutlineWhereStrip extends StatelessWidget {
                   Container(
                     width: Sizes.dot,
                     height: Sizes.dot,
-                    decoration: BoxDecoration(
+                    decoration: BlockDecoration(
                       shape: BoxShape.circle,
                       color: colors[w.chapterId] ?? c.accent,
                     ),
@@ -159,7 +159,7 @@ class _OutlineFlashState extends State<OutlineFlash>
             ? _tintAlpha
             : _tintAlpha * (1 - t) / _fadeShare;
         return DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: tint.withValues(alpha: alpha),
             borderRadius: BorderRadius.circular(Radii.md),
           ),

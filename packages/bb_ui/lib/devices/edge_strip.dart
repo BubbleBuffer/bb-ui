@@ -19,7 +19,7 @@ const _hanging = BorderRadius.only(
   bottomRight: Radius.circular(Radii.sheet),
 );
 
-BoxDecoration _surface(AppColors c) => BoxDecoration(
+BoxDecoration _surface(AppColors c) => BlockDecoration(
   color: c.bgElevated,
   borderRadius: _hanging,
   border: Border.all(color: c.border),
@@ -79,7 +79,7 @@ class EdgeTab extends StatelessWidget {
                     Container(
                       width: Sizes.dot,
                       height: Sizes.dot,
-                      decoration: BoxDecoration(
+                      decoration: BlockDecoration(
                         color: mark,
                         shape: BoxShape.circle,
                       ),

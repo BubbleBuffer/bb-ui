@@ -183,7 +183,7 @@ class _Stage extends StatelessWidget {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: t.canvas,
               border: Border.all(color: t.seam),
               borderRadius: BorderRadius.circular(Radii.md),
@@ -255,7 +255,7 @@ class FakeBrowserPane extends StatelessWidget {
                   const Gap(Space.xxs),
                   Expanded(
                     child: DecoratedBox(
-                      decoration: BoxDecoration(
+                      decoration: BlockDecoration(
                         color: t.surface2,
                         borderRadius: Radii.pill,
                       ),
@@ -438,7 +438,7 @@ class _AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: t.surface,
         border: Border.all(color: t.seam),
         borderRadius: Radii.field,
@@ -466,7 +466,7 @@ class _Meter extends StatelessWidget {
     return SizedBox(
       height: FakePane.bar,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: t.surface2,
           borderRadius: BorderRadius.circular(Radii.sm),
         ),
@@ -474,7 +474,7 @@ class _Meter extends StatelessWidget {
           alignment: Alignment.centerLeft,
           widthFactor: fraction,
           child: DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: color,
               borderRadius: BorderRadius.circular(Radii.sm),
             ),

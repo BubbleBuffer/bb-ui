@@ -85,7 +85,7 @@ void main() {
           _sheet(),
           brightness: brightness,
           width: width,
-          height: width < 600 ? 1060 : 1100,
+          height: width < 600 ? 1160 : 1100,
         );
         await expectLater(
           find.byType(WidgetsApp),

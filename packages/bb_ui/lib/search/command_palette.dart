@@ -298,13 +298,13 @@ class _CommandPaletteState extends State<CommandPalette> {
       );
     }
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgElevated,
         border: full ? null : Border.all(color: c.borderStrong),
         borderRadius: full ? null : context.shape.panel,
         boxShadow: full ? null : c.seamHover,
       ),
-      child: ClipRRect(
+      child: BlockClip(
         borderRadius: full ? BorderRadius.zero : context.shape.panel,
         child: Column(
           mainAxisSize: full ? MainAxisSize.max : MainAxisSize.min,
@@ -435,7 +435,7 @@ class _PaletteRow extends StatelessWidget {
             child: SizedBox(
               height: PaletteMetrics.row(m),
               child: DecoratedBox(
-                decoration: BoxDecoration(
+                decoration: BlockDecoration(
                   color: active ? c.bgHover : null,
                   borderRadius: context.shape.ctl,
                 ),

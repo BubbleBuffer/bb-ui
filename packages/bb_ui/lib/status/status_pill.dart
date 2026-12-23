@@ -75,7 +75,11 @@ class StatusPill extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: Sizes.pill),
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-      decoration: BoxDecoration(color: fill, borderRadius: Radii.pill),
+      decoration: BlockDecoration(
+        color: fill,
+        borderRadius: Radii.pill,
+        border: Border.all(color: c.edge, width: Stroke.regular),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -109,7 +113,7 @@ class _Mark extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: Sizes.dot,
     height: Sizes.dot,
-    decoration: BoxDecoration(
+    decoration: BlockDecoration(
       shape: BoxShape.circle,
       color: ring ? null : color,
       border: ring ? Border.all(color: color, width: Stroke.regular) : null,

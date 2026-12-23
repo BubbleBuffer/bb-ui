@@ -171,7 +171,7 @@ class ScenePlaceholder extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(Space.md),
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: t.surface,
             borderRadius: BorderRadius.circular(Radii.sheet),
             border: Border.all(color: t.seam),

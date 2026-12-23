@@ -66,7 +66,7 @@ class _Swatch extends StatelessWidget {
         spacing: Space.sm,
         children: [
           DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: colour,
               border: Border.all(color: c.borderStrong),
               borderRadius: Radii.all(Radii.sm),
@@ -134,7 +134,7 @@ Widget _bar(BuildContext context, double width, [double? height]) => SizedBox(
   width: width,
   height: height ?? Space.md,
   child: DecoratedBox(
-    decoration: BoxDecoration(
+    decoration: BlockDecoration(
       color: context.colors.accent,
       borderRadius: Radii.all(Radii.sm),
     ),
@@ -205,7 +205,7 @@ final tokensSection = CatalogSection('colours', 'Colours', [
                   SizedBox.square(
                     dimension: Sample.colourChip,
                     child: DecoratedBox(
-                      decoration: BoxDecoration(
+                      decoration: BlockDecoration(
                         color: colour,
                         border: Border.all(color: context.colors.borderStrong),
                         borderRadius: profile.shape.ctl,
@@ -309,7 +309,7 @@ final typeSection = CatalogSection('type', 'Type, spacing and radii', [
       Widget box(BorderRadius radius) => SizedBox.square(
         dimension: Sample.radiusSample,
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: c.bgHover,
             border: Border.all(color: c.borderStrong),
             borderRadius: radius,

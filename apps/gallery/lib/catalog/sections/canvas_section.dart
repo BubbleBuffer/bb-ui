@@ -178,7 +178,7 @@ class _TransformDemoState extends State<_TransformDemo> {
               child: SizedBox(
                 width: Sample.card,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     color: context.colors.bgElevated,
                     border: Border.all(color: context.colors.border),
                     borderRadius: context.shape.panel,

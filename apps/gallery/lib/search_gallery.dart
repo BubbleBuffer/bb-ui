@@ -238,12 +238,12 @@ class _SearchGalleryState extends State<SearchGallery> {
                           child: SizedBox(
                             height: Specimen.search,
                             child: DecoratedBox(
-                              decoration: BoxDecoration(
+                              decoration: BlockDecoration(
                                 color: c.bgPrimary,
                                 border: Border.all(color: c.border),
                                 borderRadius: Radii.panel,
                               ),
-                              child: ClipRRect(
+                              child: BlockClip(
                                 borderRadius: Radii.panel,
                                 child: SearchPanel(
                                   key: const ValueKey('sample-panel'),

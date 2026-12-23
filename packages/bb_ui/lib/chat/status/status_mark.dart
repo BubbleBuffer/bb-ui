@@ -172,10 +172,10 @@ class StatusMark extends StatelessWidget {
     );
     if (status == ChatStatus.needsYou) {
       return DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: style.fill,
           borderRadius: Radii.pill,
-          border: Border.all(color: style.line!),
+          border: Border.all(color: theme.colors.edge, width: Stroke.regular),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -228,13 +228,13 @@ class _Glyph extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = switch (status) {
       ChatStatus.needsYou || ChatStatus.done || ChatStatus.failed => _box(
-        BoxDecoration(color: style.mark, shape: BoxShape.circle),
+        BlockDecoration(color: style.mark, shape: BoxShape.circle),
       ),
       ChatStatus.running => _Breathing(
         enabled: animate && !BbTheme.reducedMotion(context),
         period: KitMotion.standard.breathe,
         child: _box(
-          BoxDecoration(
+          BlockDecoration(
             color: style.mark,
             borderRadius: const BorderRadius.all(
               Radius.circular(KitRadii.runningMark),
@@ -243,13 +243,13 @@ class _Glyph extends StatelessWidget {
         ),
       ),
       ChatStatus.idle => _box(
-        BoxDecoration(
+        BlockDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: style.mark, width: Stroke.regular),
         ),
       ),
       ChatStatus.interrupted => _box(
-        BoxDecoration(
+        BlockDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: style.mark, width: Stroke.regular),
         ),
@@ -257,7 +257,7 @@ class _Glyph extends StatelessWidget {
           child: SizedBox.square(
             dimension: KitSizes.interruptedDot,
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 color: style.mark,
                 shape: BoxShape.circle,
               ),

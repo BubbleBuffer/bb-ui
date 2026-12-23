@@ -93,7 +93,7 @@ class _ExecOutputState extends State<ExecOutput> {
             overflow: TextOverflow.ellipsis,
           );
     final block = DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: t.surface2,
         borderRadius: BorderRadius.circular(Radii.sm),
       ),

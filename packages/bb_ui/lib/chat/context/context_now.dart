@@ -536,7 +536,7 @@ class ContextDetail extends StatelessWidget {
             ),
           const Gap(Space.md),
           DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: t.surface2,
               borderRadius: Radii.field,
             ),

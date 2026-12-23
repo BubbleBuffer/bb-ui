@@ -666,7 +666,7 @@ class _WhatState extends State<_What> {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(Space.sm),
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 borderRadius: Radii.field,
                 border: Border.all(color: t.colors.borderSubtle),
               ),

@@ -26,7 +26,7 @@ class CodeBlock extends StatelessWidget {
       container: true,
       label: lang == null || lang.isEmpty ? 'Code' : 'Code, $lang',
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: t.surface2,
           borderRadius: BorderRadius.circular(Radii.sm),
         ),

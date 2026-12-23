@@ -147,7 +147,7 @@ class SwatchButton extends StatelessWidget {
             child: Container(
               width: dim,
               height: dim,
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 borderRadius: BorderRadius.circular(Radii.sm),
                 border: Border.all(
                   color: selected
@@ -158,7 +158,7 @@ class SwatchButton extends StatelessWidget {
                   width: selected ? Stroke.bold : Stroke.hair,
                 ),
               ),
-              child: ClipRRect(
+              child: BlockClip(
                 borderRadius: BorderRadius.circular(Radii.sm),
                 child: CustomPaint(
                   painter: _SwatchPainter(

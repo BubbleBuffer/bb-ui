@@ -51,12 +51,12 @@ class MarkedRow extends StatelessWidget {
         ? Container(
             width: Sizes.bullet,
             height: Sizes.bullet,
-            decoration: BoxDecoration(color: colour, shape: BoxShape.circle),
+            decoration: BlockDecoration(color: colour, shape: BoxShape.circle),
           )
         : Container(
             width: Sizes.barWidth,
             height: Sizes.barHeight,
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: colour,
               borderRadius: BorderRadius.circular(Radii.sm),
             ),
