@@ -1,6 +1,8 @@
 // Draws a Surface from its plain-data description with the kit's components.
 // Every action comes back as one SurfaceIntent.
 
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
@@ -43,16 +45,50 @@ Widget _disabledActions(Widget child) =>
 /// Draws [surface] as a column of the kit's components, with each action
 /// sent as a [SurfaceIntent].
 class SurfaceView extends StatelessWidget {
-  const SurfaceView(this.surface, {super.key});
+  const SurfaceView(this.surface, {super.key, this.buttonsSaveFields = false});
 
   final Surface surface;
 
+  /// Whether a button press first saves every field with an unsaved draft, so
+  /// a form's button acts on what is on screen. The field intents come before
+  /// the button's. A draft its field refuses stops the press.
+  final bool buttonsSaveFields;
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
-    children: _stack(context, surface.children, surface: true),
-  );
+  Widget build(BuildContext context) {
+    final body = Builder(
+      builder: (context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: _stack(context, surface.children, surface: true),
+      ),
+    );
+    return buttonsSaveFields ? _FormScope(child: body) : body;
+  }
+}
+
+// The fields below a view whose buttons save drafts.
+class _FormScope extends StatefulWidget {
+  const _FormScope({required this.child});
+
+  final Widget child;
+
+  static _FormScopeState? of(BuildContext context) =>
+      context.findAncestorStateOfType<_FormScopeState>();
+
+  @override
+  State<_FormScope> createState() => _FormScopeState();
+}
+
+class _FormScopeState extends State<_FormScope> {
+  final _fields = <_FieldViewState>{};
+
+  // Saves every draft; false when a field refused its own.
+  bool saveDrafts() =>
+      _fields.toList().fold(true, (ok, field) => field.saveDraft() && ok);
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 // Keeps a control's key off the list it sits in, so a description that uses
@@ -313,12 +349,34 @@ Widget _listItemContent(BuildContext context, ListItem item) {
   );
 }
 
+// The label column of a facts block: as wide as its longest label and a gap,
+// between one and two normal label columns.
+double _labelWidth(BuildContext context, FactsNode node, TextStyle style) {
+  var width = Sizes.labelColumn;
+  for (final item in node.items) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: item.label,
+        style: DefaultTextStyle.of(context).style.merge(style),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    width = math.max(width, painter.width.ceilToDouble() + Space.md);
+    painter.dispose();
+  }
+  return math.min(width, Sizes.labelColumn * 2);
+}
+
 Widget _facts(BuildContext context, FactsNode node) {
   final c = context.colors;
+  final style = ts(context.type.ui, c.textTertiary, weight: Weight.regular);
+  final labelWidth = _labelWidth(context, node, style);
   final rows = <Widget>[];
   for (final item in node.items) {
     if (!item.copy) {
-      rows.add(KeyValueRow(item.label, item.value));
+      rows.add(KeyValueRow(item.label, item.value, labelWidth: labelWidth));
       continue;
     }
     rows.add(
@@ -328,15 +386,8 @@ Widget _facts(BuildContext context, FactsNode node) {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              width: Sizes.labelColumn,
-              child: Text(
-                item.label,
-                style: ts(
-                  context.type.ui,
-                  c.textTertiary,
-                  weight: Weight.regular,
-                ),
-              ),
+              width: labelWidth,
+              child: Text(item.label, style: style),
             ),
             Expanded(
               child: Align(
@@ -636,7 +687,18 @@ Widget _button(BuildContext context, ButtonNode node, {bool quiet = false}) {
   final button = _buttonPreset(node, intent, quiet: quiet);
   if (!node.enabled) return _disabledActions(button);
   final confirm = node.confirm;
-  if (confirm == null || outer == null) return _slot(button);
+  final form = _FormScope.of(context);
+  if (outer == null || (confirm == null && form == null)) return _slot(button);
+  void press() {
+    if (form?.saveDrafts() ?? true) outer();
+  }
+
+  if (confirm == null) {
+    return Actions(
+      actions: {SurfaceIntent: IntentAction<SurfaceIntent>((_, _) => press())},
+      child: _slot(button),
+    );
+  }
   return Actions(
     actions: {
       SurfaceIntent: IntentAction<SurfaceIntent>((_, _) async {
@@ -647,7 +709,7 @@ Widget _button(BuildContext context, ButtonNode node, {bool quiet = false}) {
           confirmLabel: confirm.confirmLabel,
           danger: confirm.danger,
         );
-        if (ok && context.mounted) outer();
+        if (ok && context.mounted) press();
       }),
     },
     child: button,
@@ -746,10 +808,12 @@ class _FieldViewState extends State<_FieldView> {
   String? _lastDescriptionError;
   String? _requiredError;
   bool _hideError = false;
+  _FormScopeState? _form;
 
   @override
   void initState() {
     super.initState();
+    _form = _FormScope.of(context)?.._fields.add(this);
     _controller = TextEditingController(text: widget.node.value);
     _stored = widget.node.value;
     _lastDescriptionError = widget.node.error;
@@ -773,6 +837,7 @@ class _FieldViewState extends State<_FieldView> {
 
   @override
   void dispose() {
+    _form?._fields.remove(this);
     _controller.dispose();
     super.dispose();
   }
@@ -794,6 +859,13 @@ class _FieldViewState extends State<_FieldView> {
       _requiredError = null;
       _hideError = false;
     });
+  }
+
+  // Saves an unsaved draft; false when the field refuses it.
+  bool saveDraft() {
+    if (!_dirty || !widget.node.enabled) return true;
+    _save();
+    return _requiredError == null;
   }
 
   void _save() {
@@ -841,6 +913,7 @@ class _FieldViewState extends State<_FieldView> {
     Widget field = SettingsField(
       controller: _controller,
       fieldKey: ValueKey(node.id),
+      label: node.label,
       placeholder: node.placeholder ?? '',
       mono: node.mono,
       readOnly: !node.enabled,

@@ -16,7 +16,9 @@ library: `import 'package:bb_ui/surface.dart';`.
   an `UnknownNode` and draws a short muted line: its `fallback`, or "This part
   needs a newer version of the app."
 - A missing required field or a wrong type makes that node an `UnknownNode`.
-  An optional field of a wrong type is ignored.
+  An optional field of a wrong type is ignored. An unknown styling word
+  (`tone`, `style`, `align`, `kind`) falls back to the plain look, and a number
+  where a cell, fact or field wants text is read as text.
 - Depth over 8 gives an `UnknownNode`; after 2000 nodes in total the rest is
   dropped.
 - A bad or repeated list item is left out; the rest of the list stays. Two
@@ -50,7 +52,7 @@ the node below.
 | `actions` | `ActionsNode` | `children: [ButtonNode]` | `Wrap`, gaps `Space.sm` |
 | `toggle` | `ToggleNode` | `id`, `value`, `label?`, `name?`, `enabled=true`, `pending=false` | `Toggle` |
 | `choice` | `ChoiceNode` | `id`, `value?`, `options: [{value, label}]`, `style=segmented` (`segmented`, `menu`), `enabled=true` | `Segmented` or `SelectButton` |
-| `field` | `FieldNode` | `id`, `value`, `placeholder?`, `mono=false`, `error?`, `required?`, `save="Save"`, `enabled=true` | `SettingsField`; see Field behaviour |
+| `field` | `FieldNode` | `id`, `value`, `label?`, `placeholder?`, `mono=false`, `error?`, `required?`, `save="Save"`, `enabled=true` | `SettingsField`; see Field behaviour |
 | `button` | `ButtonNode` | `id`, `label`, `kind=secondary` (`primary`, `secondary`, `quiet`, `danger`), `icon?`, `value?`, `enabled=true`, `busy=false`, `confirm? {title, message, confirmLabel, danger}` | `Button` presets |
 | `status` | `StatusNode` | `text`, `tone` (`neutral`, `good`, `warning`, `danger`) | `StatusPill` |
 | anything else | `UnknownNode` | `fallback?` | muted text: `fallback`, or "This part needs a newer version of the app." |
@@ -67,8 +69,9 @@ tappable row reuses `Pressable`.
 whose values include a non-number or a non-finite number is an
 `UnknownNode`; an empty list draws only the label row. `Sparkline` bars grow
 from the bottom with a 2 px gap and at least 1 px of height. A table with no
-columns, more than 8 columns, more than 200 rows, a row of the wrong length,
-a non-text cell or an unknown alignment is an `UnknownNode`.
+columns, more than 8 columns, more than 200 rows, a row of the wrong length or
+a cell that is neither text nor a number is an `UnknownNode`. `right` is read
+as `end`.
 
 `ChecklistItem` has `id`, `label`, `detail?`, `checked=false`,
 `enabled=true`. A checked label is muted. A bad or repeated item is left
@@ -117,7 +120,9 @@ The view holds the draft; the description holds the stored value. While
 `draft.trim()` differs from the stored value, the view shows a
 `PrimaryButton` (`save`, `ControlSize.lg`) and a `SecondaryButton` ("Cancel",
 `lg`) below the field, with `Space.lg` above and `Space.sm` between. Enter
-saves too. If `required` is set and the trimmed text is empty, saving shows
+saves too. With `SurfaceView(buttonsSaveFields: true)`, which panels in a chat
+use, a button first saves every unsaved draft and then sends its own intent.
+If `required` is set and the trimmed text is empty, saving shows
 that message and sends nothing. Cancel restores the stored value and hides
 the error until the text is edited or a different `error` arrives. When a new
 description changes the stored value and the draft is not dirty, the text

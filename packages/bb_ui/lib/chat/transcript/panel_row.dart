@@ -44,13 +44,13 @@ class PanelCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   item.title,
-                  style: ts(t.typeScale.ui, t.ink, weight: Weight.strong),
+                  style: tsDisplay(context.type.h3, t.ink),
                 ),
               ),
             ],
           ),
           const Gap(Space.md),
-          SurfaceView(item.surface),
+          SurfaceView(item.surface, buttonsSaveFields: true),
         ],
       ),
     );

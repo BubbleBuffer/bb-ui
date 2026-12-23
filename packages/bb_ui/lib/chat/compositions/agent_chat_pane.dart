@@ -521,6 +521,10 @@ class _AgentChatPaneState extends State<AgentChatPane> {
 
   /// Runs a backend command. A failure becomes the dock's error line.
   /// Whether it worked.
+  // Panel actions reach the host one after another: a button press must not
+  // overtake the field values saved just before it.
+  Future<void> _panelActs = Future.value();
+
   Future<bool> _run(
     Future<void> Function() command, {
     VoidCallback? onFail,
@@ -616,8 +620,10 @@ class _AgentChatPaneState extends State<AgentChatPane> {
             )
           : null,
       onPanelAct: _caps.has(KitCapability.panels)
-          ? (panelId, intent) => _run(
-              () => backend.actOnPanel(_id, panelId, intent.id, intent.value),
+          ? (panelId, intent) => _panelActs = _panelActs.then(
+              (_) => _run(
+                () => backend.actOnPanel(_id, panelId, intent.id, intent.value),
+              ),
             )
           : null,
       onResume: _caps.has(KitCapability.resume)
