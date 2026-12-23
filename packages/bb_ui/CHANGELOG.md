@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.32.0
 
 - Copying twice within two seconds keeps the check for two seconds after the
   second press.
