@@ -1,0 +1,32 @@
+{
+  "chatId": "c1",
+  "seq": 4,
+  "title": "",
+  "status": "idle",
+  "items": [
+    {
+      "type": "panel",
+      "id": "panel:quota",
+      "at": "2026-10-01T10:00:00.000Z",
+      "panelId": "quota",
+      "title": "Quota bar",
+      "surface": {
+        "v": 1,
+        "children": [
+          {
+            "type": "toggle",
+            "id": "keep",
+            "value": false,
+            "label": "Keep last figure"
+          }
+        ]
+      }
+    }
+  ],
+  "approvals": [],
+  "questions": [],
+  "queue": [],
+  "plan": [],
+  "children": [],
+  "jobs": []
+}
