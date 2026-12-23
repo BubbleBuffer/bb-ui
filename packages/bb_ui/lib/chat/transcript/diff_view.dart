@@ -82,7 +82,7 @@ class DiffView extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Diff of ${diff.path}, +${diff.added} −${diff.removed}',
-      child: ClipRRect(
+      child: BlockClip(
         borderRadius: BorderRadius.circular(Radii.sm),
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(

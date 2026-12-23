@@ -16,8 +16,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -27,8 +27,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -38,16 +38,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -74,8 +74,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -85,8 +85,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#30333aff",
             "radius": [
@@ -96,16 +96,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#575b64ff"
+              "width": 2,
+              "color": "#6b6f78ff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -132,9 +132,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -145,9 +145,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -158,8 +158,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -169,16 +169,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -192,9 +192,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -203,21 +203,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -232,7 +227,7 @@
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               112.9,
               25,
               18.2
@@ -258,9 +253,9 @@
             "enabled": true,
             "focused": true,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -271,9 +266,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -284,8 +279,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -295,16 +290,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -318,9 +313,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -329,21 +324,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -355,27 +345,10 @@
             "line": 20
           },
           {
-            "kind": "ring",
-            "rect": [
-              27,
-              77,
-              254,
-              34
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               112.9,
               25,
               18.2
@@ -401,9 +374,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -414,9 +387,9 @@
             "enabled": true,
             "focused": true,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -427,8 +400,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -438,16 +411,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -461,9 +434,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -472,21 +445,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -501,7 +469,7 @@
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               112.9,
               25,
               18.2
@@ -511,23 +479,6 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              27,
-              105,
-              254,
-              34
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
           }
         ],
         "shot": "shots/showPopover/menu.light.3-key-Tab.png"
@@ -544,9 +495,9 @@
             "enabled": true,
             "focused": true,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -557,9 +508,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -570,8 +521,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -581,16 +532,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -604,9 +555,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -615,21 +566,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -641,27 +587,10 @@
             "line": 20
           },
           {
-            "kind": "ring",
-            "rect": [
-              27,
-              77,
-              254,
-              34
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               112.9,
               25,
               18.2
@@ -691,8 +620,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -701,9 +630,9 @@
             "kind": "box",
             "rect": [
               24,
-              23,
-              60.8,
-              46
+              24,
+              62.8,
+              44
             ],
             "fill": "#282a2f0d",
             "radius": [
@@ -713,16 +642,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              36.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -749,9 +678,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -762,9 +691,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -775,8 +704,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -786,16 +715,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -809,9 +738,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -820,21 +749,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -849,7 +773,7 @@
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               112.9,
               25,
               18.2
@@ -877,9 +801,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -890,9 +814,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -903,8 +827,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -914,16 +838,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -937,9 +861,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -948,21 +872,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -976,9 +895,9 @@
           {
             "kind": "box",
             "rect": [
-              30,
+              32,
               107,
-              248,
+              244,
               28
             ],
             "fill": "#282a2f0d",
@@ -993,7 +912,7 @@
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               111.9,
               25,
               18.2
@@ -1023,8 +942,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -1034,8 +953,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1045,16 +964,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1081,9 +1000,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -1094,9 +1013,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           }
@@ -1107,8 +1026,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1118,16 +1037,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1141,9 +1060,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1152,21 +1071,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
+              40,
               84.9,
               25.5,
               18.2
@@ -1181,7 +1095,7 @@
             "kind": "text",
             "text": "Two",
             "rect": [
-              38,
+              40,
               112.9,
               25,
               18.2
@@ -1211,8 +1125,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -1222,8 +1136,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1233,16 +1147,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1271,8 +1185,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -1282,8 +1196,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1293,16 +1207,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1329,9 +1243,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -1342,9 +1256,9 @@
             "enabled": false,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           },
@@ -1355,9 +1269,9 @@
             "enabled": false,
             "focused": false,
             "rect": [
-              30,
+              32,
               136,
-              248,
+              244,
               28
             ]
           }
@@ -1368,8 +1282,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1379,16 +1293,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1402,9 +1316,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              96
+              105
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1413,21 +1327,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Rename",
             "rect": [
-              38,
+              40,
               84.9,
               50.9,
               18.2
@@ -1442,7 +1351,7 @@
             "kind": "text",
             "text": "Off",
             "rect": [
-              38,
+              40,
               112.9,
               19.3,
               18.2
@@ -1457,7 +1366,7 @@
             "kind": "text",
             "text": "Locked",
             "rect": [
-              38,
+              40,
               140.9,
               44.8,
               18.2
@@ -1483,9 +1392,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -1496,9 +1405,9 @@
             "enabled": false,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           },
@@ -1509,9 +1418,9 @@
             "enabled": false,
             "focused": false,
             "rect": [
-              30,
+              32,
               136,
-              248,
+              244,
               28
             ]
           }
@@ -1522,8 +1431,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1533,16 +1442,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1556,9 +1465,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              96
+              105
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1567,21 +1476,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Rename",
             "rect": [
-              38,
+              40,
               84.9,
               50.9,
               18.2
@@ -1596,7 +1500,7 @@
             "kind": "text",
             "text": "Off",
             "rect": [
-              38,
+              40,
               112.9,
               19.3,
               18.2
@@ -1611,7 +1515,7 @@
             "kind": "text",
             "text": "Locked",
             "rect": [
-              38,
+              40,
               140.9,
               44.8,
               18.2
@@ -1637,9 +1541,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
+              32,
               80,
-              248,
+              244,
               28
             ]
           },
@@ -1650,9 +1554,9 @@
             "enabled": false,
             "focused": false,
             "rect": [
-              30,
+              32,
               108,
-              248,
+              244,
               28
             ]
           },
@@ -1663,9 +1567,9 @@
             "enabled": false,
             "focused": false,
             "rect": [
-              30,
+              32,
               136,
-              248,
+              244,
               28
             ]
           }
@@ -1676,8 +1580,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1687,16 +1591,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1710,9 +1614,9 @@
             "kind": "box",
             "rect": [
               24,
-              74,
+              72,
               260,
-              96
+              105
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1721,21 +1625,16 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Rename",
             "rect": [
-              38,
+              40,
               84.9,
               50.9,
               18.2
@@ -1750,7 +1649,7 @@
             "kind": "text",
             "text": "Off",
             "rect": [
-              38,
+              40,
               112.9,
               19.3,
               18.2
@@ -1765,7 +1664,7 @@
             "kind": "text",
             "text": "Locked",
             "rect": [
-              38,
+              40,
               140.9,
               44.8,
               18.2
@@ -1796,8 +1695,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -1807,8 +1706,8 @@
             "rect": [
               24,
               24,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1818,16 +1717,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              37.9,
+              38,
+              35.4,
               34.8,
               18.2
             ],
@@ -1856,8 +1755,8 @@
             "rect": [
               24,
               104,
-              60.8,
-              46
+              62.8,
+              44
             ]
           }
         ],
@@ -1867,8 +1766,8 @@
             "rect": [
               24,
               104,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1878,16 +1777,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              117.9,
+              38,
+              115.4,
               34.8,
               18.2
             ],
@@ -1914,9 +1813,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              66,
-              248,
+              32,
+              59,
+              244,
               28
             ]
           }
@@ -1927,8 +1826,8 @@
             "rect": [
               24,
               104,
-              60.8,
-              46
+              62.8,
+              44
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1938,16 +1837,16 @@
               9
             ],
             "border": {
-              "width": 1,
-              "color": "#b8ada1ff"
+              "width": 2,
+              "color": "#282a2fff"
             }
           },
           {
             "kind": "text",
             "text": "Open",
             "rect": [
-              37,
-              117.9,
+              38,
+              115.4,
               34.8,
               18.2
             ],
@@ -1961,9 +1860,9 @@
             "kind": "box",
             "rect": [
               24,
-              60,
+              51,
               260,
-              40
+              49
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1972,22 +1871,17 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "One",
             "rect": [
-              38,
-              70.9,
+              40,
+              63.9,
               25.5,
               18.2
             ],

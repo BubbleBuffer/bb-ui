@@ -118,10 +118,10 @@ class _SheetSurfaceState extends State<SheetSurface> {
           constraints: BoxConstraints(
             maxHeight: screen.height * Layout.sheetHeight,
           ),
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: c.bgElevated,
             borderRadius: context.shape.panel,
-            boxShadow: c.seamHover,
+            border: Border.all(color: c.edge, width: Stroke.bold),
           ),
           padding: EdgeInsets.only(bottom: safe.bottom + Space.sm),
           child: Column(
@@ -133,7 +133,7 @@ class _SheetSurfaceState extends State<SheetSurface> {
                 child: Container(
                   width: Sizes.grabWidth,
                   height: Sizes.grabHeight,
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     color: c.borderStrong,
                     borderRadius: BorderRadius.circular(Radii.sm),
                   ),

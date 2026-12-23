@@ -104,7 +104,7 @@ class _ResizeHandleState extends State<ResizeHandle> {
     final horizontal = widget.axis == Axis.horizontal;
     final lit = _hover || _focus || _drag || widget.dragging;
     final line = DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: lit ? c.threadStrong : kTransparent,
         borderRadius: BorderRadius.circular(Radii.sm),
       ),
@@ -190,7 +190,7 @@ class _Ring extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRRect(
+    canvas.drawBlock(
       BorderRadius.circular(Radii.md)
           .toRRect(Offset.zero & size)
           .inflate(Sizes.focusGap),

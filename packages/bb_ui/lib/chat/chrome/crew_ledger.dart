@@ -249,7 +249,7 @@ class _LedgerRow extends StatelessWidget {
             bottom: Space.xs,
             width: Stroke.seam,
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 color: theme.dangerInk,
                 borderRadius: const BorderRadius.horizontal(
                   right: Radius.circular(Radii.sm),

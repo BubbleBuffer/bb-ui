@@ -257,7 +257,7 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
                     children: [
                       for (final o in q.options)
                         DecoratedBox(
-                          decoration: BoxDecoration(
+                          decoration: BlockDecoration(
                             borderRadius: Radii.pill,
                             border: Border.all(color: t.seam),
                           ),
@@ -282,7 +282,7 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
                 if (answered && q.answer != null) ...[
                   const Gap(Space.xs),
                   DecoratedBox(
-                    decoration: BoxDecoration(
+                    decoration: BlockDecoration(
                       color: t.surface2,
                       borderRadius: Radii.field,
                     ),

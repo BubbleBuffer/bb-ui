@@ -239,7 +239,7 @@ class _Tile extends StatelessWidget {
       child: SizedBox.square(
         dimension: KitSizes.sessionTile,
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: theme.surface,
             borderRadius: BorderRadius.circular(Radii.md),
             border: Border.all(color: theme.seam),

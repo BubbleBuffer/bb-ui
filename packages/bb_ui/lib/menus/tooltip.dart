@@ -235,7 +235,7 @@ class _AppTooltipState extends State<AppTooltip>
                   horizontal: Space.sm,
                   vertical: Space.xs,
                 ),
-                decoration: BoxDecoration(
+                decoration: BlockDecoration(
                   color: c.bgElevated,
                   borderRadius: BorderRadius.circular(Radii.md),
                   border: Border.all(color: c.borderSubtle),

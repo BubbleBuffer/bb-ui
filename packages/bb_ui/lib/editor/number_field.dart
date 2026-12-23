@@ -369,7 +369,7 @@ class _NumberFieldState extends State<NumberField> {
             constraints: BoxConstraints(
               minHeight: context.metrics.field.height,
             ),
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: enabled ? c.bgSecondary : c.bgTertiary,
               borderRadius: context.shape.field,
               border: Border.all(
@@ -477,7 +477,7 @@ class _NumberFocusRing extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = (Offset.zero & size).inflate(Sizes.focusGap);
-    canvas.drawRRect(
+    canvas.drawBlock(
       radius.toRRect(rect),
       Paint()
         ..color = color

@@ -93,7 +93,7 @@ class _CanvasGalleryState extends State<CanvasGallery> {
           ),
           Expanded(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 color: c.bgElevated,
                 borderRadius: context.shape.ctl,
                 border: Border.all(color: c.border),

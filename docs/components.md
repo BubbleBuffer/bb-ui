@@ -2383,6 +2383,26 @@ Wraps any content with consistent hover, press and focus feedback.
   <img src="../apps/gallery/test/goldens/components/Hover/not-tappable_light.png" alt="Hover, Not tappable">
 </picture>
 
+### BlockCard
+
+A raised card with cut corners, an outline and a visible side. Ears mark one that waits for an answer.
+
+Also: BlockClip
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BlockCard/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BlockCard/default_light.png" alt="BlockCard, Default">
+</picture>
+
+#### With ears
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BlockCard/with-ears_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BlockCard/with-ears_light.png" alt="BlockCard, With ears">
+</picture>
+
 ### DpadScope
 
 Lets a D-pad remote move focus with arrows, activate with OK and go back.

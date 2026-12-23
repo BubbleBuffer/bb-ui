@@ -396,7 +396,7 @@ class TreeRowState extends State<TreeRow> {
               child: IgnorePointer(
                 child: Container(
                   width: Stroke.seam,
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     color: c.accent,
                     borderRadius: Radii.pill,
                   ),

@@ -2,3 +2,5 @@
 // primitives' `import 'tokens.dart'` lines as they were in Scratch.
 
 export 'package:bb_tokens/tokens.dart';
+
+export 'foundation/block.dart';

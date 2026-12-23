@@ -67,6 +67,9 @@ class Pressable extends StatefulWidget {
     this.hoverBackground,
     this.pressedBackground,
     this.border,
+    this.depth = 0,
+    this.held = false,
+    this.patch,
     this.shadow,
     this.hoverShadow,
     this.lift = 1,
@@ -144,6 +147,11 @@ class Pressable extends StatefulWidget {
       hoverBackground,
       pressedBackground;
   final BoxBorder? border;
+
+  /// See [Hover.depth], [Hover.held] and [Hover.patch].
+  final double depth;
+  final bool held;
+  final Color? patch;
   final List<BoxShadow>? shadow, hoverShadow;
   final double lift;
   final FocusNode? focusNode;
@@ -202,6 +210,9 @@ class _PressableState extends State<Pressable> {
         hoverBackground: widget.hoverBackground,
         pressedBackground: widget.pressedBackground,
         border: widget.border,
+        depth: widget.depth,
+        held: widget.held,
+        patch: widget.patch,
         shadow: widget.shadow,
         hoverShadow: widget.hoverShadow,
         lift: widget.lift,

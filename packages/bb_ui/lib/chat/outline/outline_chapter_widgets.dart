@@ -304,7 +304,7 @@ class OutlineSectionDivider extends StatelessWidget {
         Container(
           width: Sizes.barWidth,
           height: Sizes.barHeight,
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: color,
             borderRadius: BorderRadius.circular(Radii.sm),
           ),

@@ -203,7 +203,7 @@ class KitIconButton extends StatelessWidget {
 }
 
 /// The surface of the approval and question bars: the `ApprovalCard` look
-/// (surface, thread outline, panel radius, hairline shadow).
+/// (surface, outline, side and ears).
 class BarSurface extends StatelessWidget {
   const BarSurface({super.key, required this.padding, required this.child});
 
@@ -213,14 +213,22 @@ class BarSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: t.surface,
-        borderRadius: Radii.panel,
-        border: Border.all(color: t.thread),
-        boxShadow: t.colors.seam,
-      ),
-      child: Padding(padding: padding, child: child),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // In a short pane the question needs the room.
+        final roomy = constraints.maxHeight >= Blocks.earsFrom;
+        return Padding(
+          padding: EdgeInsets.only(top: roomy ? Blocks.earRise : 0),
+          child: BlockCard(
+            ears: roomy,
+            depth: roomy ? Blocks.cardDepth : 0,
+            color: t.surface,
+            borderRadius: Radii.panel,
+            padding: padding,
+            child: child,
+          ),
+        );
+      },
     );
   }
 }

@@ -14,9 +14,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -26,9 +26,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -50,15 +50,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -85,8 +85,8 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -119,9 +119,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -131,9 +131,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -155,15 +155,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#41444cff"
+              "width": 2,
+              "color": "#575b64ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -190,7 +190,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#999da6ff"
             }
           },
@@ -224,9 +224,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -236,9 +236,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -260,15 +260,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.3,
               32.1,
               19.5
@@ -295,7 +295,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -329,9 +329,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32.5,
-              222,
+              220,
               19
             ]
           },
@@ -341,9 +341,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88.5,
-              214,
+              212,
               19
             ]
           }
@@ -365,7 +365,7 @@
               6
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#b8ada1ff"
             }
           },
@@ -373,7 +373,7 @@
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               33.6,
               26.9,
               16.9
@@ -400,7 +400,7 @@
               6
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -434,9 +434,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32.5,
-              222,
+              220,
               19
             ]
           },
@@ -446,9 +446,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88.5,
-              214,
+              212,
               19
             ]
           }
@@ -470,7 +470,7 @@
               6
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#575b64ff"
             }
           },
@@ -478,7 +478,7 @@
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               33.6,
               26.9,
               16.9
@@ -505,7 +505,7 @@
               6
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#999da6ff"
             }
           },
@@ -539,9 +539,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -551,9 +551,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -575,7 +575,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -583,7 +583,7 @@
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -610,8 +610,8 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -644,9 +644,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -656,9 +656,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -680,15 +680,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -715,8 +715,8 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -749,9 +749,9 @@
             "value": "",
             "focused": true,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -761,9 +761,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -785,15 +785,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -803,23 +803,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              246,
-              42
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
           },
           {
             "kind": "box",
@@ -837,8 +820,8 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -871,9 +854,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -883,9 +866,9 @@
             "value": "Second",
             "focused": true,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -907,15 +890,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -942,8 +925,8 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -960,23 +943,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              73,
-              246,
-              50
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
           }
         ],
         "shot": "shots/FieldFrame/frame.light.4-key-Tab.png"
@@ -993,9 +959,9 @@
             "value": "",
             "focused": true,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -1005,9 +971,9 @@
             "value": "Second",
             "focused": false,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -1029,15 +995,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -1047,23 +1013,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              21,
-              246,
-              42
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
           },
           {
             "kind": "box",
@@ -1081,8 +1030,8 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -1115,9 +1064,9 @@
             "value": "",
             "focused": false,
             "rect": [
-              33,
+              34,
               32,
-              222,
+              220,
               20
             ]
           },
@@ -1127,9 +1076,9 @@
             "value": "Second",
             "focused": true,
             "rect": [
-              37,
+              38,
               88,
-              214,
+              212,
               20
             ]
           }
@@ -1151,15 +1100,15 @@
               8
             ],
             "border": {
-              "width": 1,
-              "color": "#e4dccfff"
+              "width": 2,
+              "color": "#b8ada1ff"
             }
           },
           {
             "kind": "text",
             "text": "First",
             "rect": [
-              33,
+              34,
               32.9,
               30,
               18.2
@@ -1186,7 +1135,7 @@
               8
             ],
             "border": {
-              "width": 1,
+              "width": 2,
               "color": "#6c645dff"
             }
           },
@@ -1204,23 +1153,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "ring",
-            "rect": [
-              21,
-              73,
-              246,
-              50
-            ],
-            "width": 2,
-            "color": "#7ab7ffff",
-            "radius": [
-              6,
-              10,
-              6,
-              8
-            ]
           }
         ],
         "shot": "shots/FieldFrame/frame.light.6-tap-second.png"

@@ -265,7 +265,7 @@ class SearchResultsList extends StatelessWidget {
           );
           if (!mark) return row;
           return DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: item.index == active ? c.bgHover : null,
               borderRadius: context.shape.ctl,
             ),

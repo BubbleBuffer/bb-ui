@@ -1,0 +1,176 @@
+// The motion engine, and an icon that moves to another one.
+
+import 'dart:ui' as ui;
+
+import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/foundation/motion_values.dart';
+import 'package:bb_ui/icons/icon_motion.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const _frame = Duration(milliseconds: 4);
+const _spring = Move.spring(
+  SpringDescription(mass: 1, stiffness: 420, damping: 23),
+);
+
+Future<void> _show(
+  WidgetTester tester,
+  Ico icon, {
+  bool reduced = false,
+  bool dark = false,
+}) {
+  final c = dark ? AppColors.darkTheme : AppColors.light;
+  return tester.pumpWidget(
+    MediaQuery(
+      data: MediaQueryData(disableAnimations: reduced),
+      child: AppTheme(
+        colors: c,
+        density: Density.pointer,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: RepaintBoundary(
+              child: Icon20(icon, size: IconSize.xl, color: c.textSecondary),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Future<List<int>> _pixels(WidgetTester tester) async {
+  final box = tester.renderObject<RenderRepaintBoundary>(
+    find.descendant(
+      of: find.byType(Center),
+      matching: find.byType(RepaintBoundary),
+    ),
+  );
+  return (await tester.runAsync(() async {
+    final image = await box.toImage(pixelRatio: 4);
+    final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    image.dispose();
+    return data!.buffer.asUint8List().toList();
+  }))!;
+}
+
+MotionValues _values(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.byType(CustomPaint))
+    .map((p) => p.painter)
+    .whereType<MovingIcoPainter>()
+    .single
+    .values;
+
+void main() {
+  testWidgets('a move turned around halfway keeps its place and speed', (
+    tester,
+  ) async {
+    final values = MotionValues(tester, [0]);
+    addTearDown(values.dispose);
+    values.to(0, 1, _spring);
+    await tester.pump();
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(_frame);
+    }
+    final before = values[0];
+    await tester.pump(_frame);
+    final speed = values[0] - before;
+    expect(speed, greaterThan(.01), reason: 'in full motion');
+
+    final turned = values[0];
+    values.to(0, 0, _spring);
+    expect(values[0], turned);
+    await tester.pump(_frame);
+    expect(values[0] - turned, closeTo(speed, speed * .2));
+    await tester.pumpAndSettle();
+    expect(values[0], 0);
+    expect(values.moving, isFalse);
+  });
+
+  testWidgets('delays and queued moves start on time, at any frame rate', (
+    tester,
+  ) async {
+    Future<double> run(int frames) async {
+      final values = MotionValues(tester, [0]);
+      addTearDown(values.dispose);
+      values.to(0, 1, _spring, delay: const Duration(milliseconds: 30));
+      await tester.pump();
+      for (var i = 0; i < frames; i++) {
+        await tester.pump(Duration(microseconds: 120000 ~/ frames));
+      }
+      final at = values[0];
+      await tester.pumpAndSettle();
+      return at;
+    }
+
+    expect(await run(1), closeTo(await run(40), 1e-6));
+
+    final values = MotionValues(tester, [0]);
+    addTearDown(values.dispose);
+    values
+      ..to(0, 1, const Move.ease(Duration(milliseconds: 60), Curves.linear))
+      ..to(0, 0, _spring, whenDone: true);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 45));
+    expect(values[0], closeTo(.75, .001));
+    await tester.pumpAndSettle();
+    expect(values[0], 0);
+  });
+
+  testWidgets('copy moves to check and ends as the plain drawing', (
+    tester,
+  ) async {
+    for (final dark in [false, true]) {
+      await tester.pumpWidget(const SizedBox());
+      await _show(tester, Ico.check, dark: dark);
+      final check = await _pixels(tester);
+      await tester.pumpWidget(const SizedBox());
+      await _show(tester, Ico.copy, dark: dark);
+      final copy = await _pixels(tester);
+      expect(copy, isNot(check));
+
+      await _show(tester, Ico.check, dark: dark);
+      // The first frame of the move is still the old icon.
+      expect(_values(tester).moving, isTrue);
+      expect(await _pixels(tester), copy, reason: 'same outlines');
+      await tester.pump(const Duration(milliseconds: 90));
+      final between = await _pixels(tester);
+      expect(between, isNot(copy));
+      expect(between, isNot(check));
+
+      // Back before it is there.
+      await _show(tester, Ico.copy, dark: dark);
+      expect(await _pixels(tester), between);
+      await tester.pumpAndSettle();
+      expect(await _pixels(tester), copy);
+      await _show(tester, Ico.check, dark: dark);
+      await tester.pumpAndSettle();
+      expect(await _pixels(tester), check);
+      await _show(tester, Ico.copy, dark: dark);
+      expect(await _pixels(tester), check, reason: 'its first frame too');
+    }
+  });
+
+  testWidgets('a part that fades out does not flicker back', (tester) async {
+    await _show(tester, Ico.copy);
+    await _show(tester, Ico.check);
+    final values = _values(tester);
+    var last = 1.0;
+    while (values.moving) {
+      await tester.pump(_frame);
+      expect(values[5], lessThanOrEqualTo(last));
+      expect(values[5], greaterThanOrEqualTo(0));
+      last = values[5];
+    }
+    expect(last, 0);
+  });
+
+  testWidgets('reduced motion switches at once', (tester) async {
+    await _show(tester, Ico.copy, reduced: true);
+    final copy = await _pixels(tester);
+    await _show(tester, Ico.check, reduced: true);
+    expect(_values(tester).moving, isFalse);
+    expect(await _pixels(tester), isNot(copy));
+  });
+}

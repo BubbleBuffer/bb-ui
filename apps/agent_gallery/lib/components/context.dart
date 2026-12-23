@@ -322,11 +322,11 @@ class _Frame extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           border: Border.all(color: t.seam),
           borderRadius: BorderRadius.circular(Radii.md),
         ),
-        child: ClipRRect(
+        child: BlockClip(
           borderRadius: BorderRadius.circular(Radii.md),
           child: SizedBox(width: width, height: height, child: child),
         ),

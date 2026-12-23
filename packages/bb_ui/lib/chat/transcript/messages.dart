@@ -169,9 +169,10 @@ class _UserBubbleState extends State<UserBubble> {
               final bubble = ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: max),
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     color: t.surface2,
                     borderRadius: Radii.panel,
+                    patch: t.colors.attnBg,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

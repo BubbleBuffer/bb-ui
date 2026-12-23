@@ -5,7 +5,7 @@ import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
 Widget _block(BuildContext context, String text) => DecoratedBox(
-  decoration: BoxDecoration(
+  decoration: BlockDecoration(
     color: context.colors.bgHover,
     borderRadius: Radii.field,
   ),

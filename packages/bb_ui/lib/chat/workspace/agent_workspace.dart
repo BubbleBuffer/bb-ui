@@ -41,6 +41,7 @@ import 'package:bb_ui/bb_ui.dart'
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/block.dart';
 import '../../foundation/local_intent.dart';
 import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
@@ -536,9 +537,9 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
   }
 
   Widget _buildEmpty(BuildContext context, BbTheme t) => DecoratedBox(
-    decoration: BoxDecoration(
+    decoration: BlockDecoration(
       color: t.surface,
-      border: Border.all(color: t.seam),
+      border: Border.all(color: t.thread, width: Stroke.regular),
       borderRadius: Radii.panel,
     ),
     child: Center(
@@ -650,10 +651,10 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                 offstage: hidden,
                 child: Opacity(
                   opacity: dim,
-                  child: ClipRRect(
-                    borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(Radii.sheet),
-                      bottomRight: Radius.circular(Radii.lg),
+                  child: BlockClip(
+                    borderRadius: Radii.panel.copyWith(
+                      topLeft: Radius.zero,
+                      topRight: Radius.zero,
                     ),
                     child: KeyedSubtree(
                       key: ValueKey('wp-pane-${tab.id}'),
@@ -744,7 +745,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                 height: r.height,
                 child: IgnorePointer(
                   child: DecoratedBox(
-                    decoration: BoxDecoration(
+                    decoration: BlockDecoration(
                       color: t.information.withValues(
                         alpha: KitAlpha.dockPreview,
                       ),
@@ -802,9 +803,9 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     bool showAdd,
   ) {
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: t.surface,
-        border: Border.all(color: t.seam),
+        border: Border.all(color: t.thread, width: Stroke.regular),
         borderRadius: Radii.panel,
         boxShadow: maximised ? t.colors.seamHover : null,
       ),
@@ -961,14 +962,16 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
       ),
     );
     final pane = DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: t.surface,
-        border: compact ? null : Border.all(color: t.seam),
+        border: compact
+            ? null
+            : Border.all(color: t.thread, width: Stroke.regular),
         borderRadius: compact ? null : Radii.panel,
       ),
       child: Padding(
         padding: EdgeInsets.all(compact ? 0 : Space.hair),
-        child: ClipRRect(
+        child: BlockClip(
           borderRadius: compact ? BorderRadius.zero : Radii.panel,
           child: KeyedSubtree(
             key: ValueKey('wp-pane-${front.id}'),
@@ -1174,7 +1177,7 @@ class _Pill extends StatelessWidget {
     final t = context.bb;
     final fg = inverse ? t.surface : t.ink;
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: inverse ? t.ink : t.surface,
         borderRadius: Radii.pill,
         border: inverse ? null : Border.all(color: ghost ? t.thread : t.seam),

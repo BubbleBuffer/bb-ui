@@ -70,7 +70,7 @@ class _ProgressBarState extends State<ProgressBar>
       label: widget.semanticLabel,
       value: value == null ? null : '${(value * _percentScale).round()}%',
       child: ExcludeSemantics(
-        child: ClipRRect(
+        child: BlockClip(
           borderRadius: widget.borderRadius,
           child: SizedBox(
             height: widget.height,
@@ -80,7 +80,7 @@ class _ProgressBarState extends State<ProgressBar>
                 animation: _ctl,
                 builder: (context, _) {
                   final bar = DecoratedBox(
-                    decoration: BoxDecoration(
+                    decoration: BlockDecoration(
                       color: fill,
                       borderRadius: widget.borderRadius,
                     ),

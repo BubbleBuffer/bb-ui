@@ -1032,6 +1032,19 @@
       ]
     },
     {
+      "name": "BlockCard",
+      "group": "navigation",
+      "groupTitle": "Navigation and focus",
+      "summary": "A raised card with cut corners, an outline and a visible side. Ears mark one that waits for an answer.",
+      "also": [
+        "BlockClip"
+      ],
+      "examples": [
+        "Default",
+        "With ears"
+      ]
+    },
+    {
       "name": "DpadScope",
       "group": "navigation",
       "groupTitle": "Navigation and focus",

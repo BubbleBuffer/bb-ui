@@ -919,7 +919,7 @@ class ComposerModeToggle extends StatelessWidget {
       container: true,
       label: 'While running',
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: t.pressed,
           borderRadius: BorderRadius.circular(Radii.md),
         ),
@@ -971,15 +971,10 @@ class ComposerModeToggle extends StatelessWidget {
         borderRadius: BorderRadius.circular(Radii.md),
         lift: 0,
         background: on ? t.surface : null,
-        shadow: on
-            ? [
-                BoxShadow(
-                  color: t.colors.palette.lift,
-                  offset: KitShadow.liftOffset,
-                  blurRadius: KitShadow.liftBlur,
-                ),
-              ]
-            : null,
+        border: Border.all(
+          color: on ? t.colors.edge : kTransparent,
+          width: Stroke.regular,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: Space.sm),
         builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: ControlSize.xs.height),
@@ -1035,7 +1030,10 @@ class ComposerRefChip extends StatelessWidget {
       intent: _RemoveRefIntent(ref),
     );
     Widget pill(Widget? trailing) => DecoratedBox(
-      decoration: BoxDecoration(color: c.bgSecondary, borderRadius: Radii.pill),
+      decoration: BlockDecoration(
+        color: c.bgSecondary,
+        borderRadius: Radii.pill,
+      ),
       child: Padding(
         padding: EdgeInsets.only(
           left: Space.xs,

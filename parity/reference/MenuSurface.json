@@ -13,8 +13,8 @@
             "rect": [
               24,
               24,
-              120,
-              60
+              124,
+              69
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -23,15 +23,10 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           }
         ],
         "shot": "shots/MenuSurface/plain.light.start.png"
@@ -47,8 +42,8 @@
             "rect": [
               24,
               24,
-              120,
-              60
+              124,
+              69
             ],
             "fill": "#30333aff",
             "radius": [
@@ -57,15 +52,10 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#0000006b",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
           }
         ],
         "shot": "shots/MenuSurface/plain.dark.start.png"
@@ -81,8 +71,8 @@
             "rect": [
               24,
               24,
-              120,
-              60
+              124,
+              69
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -91,15 +81,10 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           }
         ],
         "shot": "shots/MenuSurface/plain.touch.start.png"
@@ -115,8 +100,8 @@
             "rect": [
               24,
               24,
-              120,
-              60
+              124,
+              69
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -125,15 +110,10 @@
               7,
               10
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           }
         ],
         "shot": "shots/MenuSurface/plain.pawth.start.png"
@@ -149,8 +129,8 @@
             "rect": [
               24,
               24,
-              120,
-              60
+              124,
+              69
             ],
             "fill": "#30333aff",
             "radius": [
@@ -159,15 +139,10 @@
               7,
               10
             ],
-            "shadow": [
-              {
-                "color": "#0000006b",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
           }
         ],
         "shot": "shots/MenuSurface/plain.pawth-dark.start.png"
@@ -183,9 +158,9 @@
             "role": "text",
             "label": "Inside",
             "rect": [
-              36,
-              36,
-              176,
+              38,
+              38,
+              172,
               20
             ]
           }
@@ -197,7 +172,7 @@
               24,
               24,
               200,
-              44
+              53
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -206,22 +181,17 @@
               4,
               4
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Inside",
             "rect": [
-              36,
-              36.9,
+              38,
+              38.9,
               41.7,
               18.2
             ],

@@ -132,7 +132,7 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
                 width: ControlSize.xs.height,
                 height: ControlSize.xs.height,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
+                decoration: BlockDecoration(
                   borderRadius: context.shape.ctl,
                   border: Border.all(color: c.border),
                 ),
@@ -162,10 +162,10 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
       ],
     );
 
-    final face = ClipRRect(
+    final face = BlockClip(
       borderRadius: BorderRadius.circular(Radii.lg),
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: c.bgElevated,
           borderRadius: BorderRadius.circular(Radii.lg),
           border: Border.all(color: c.border),
@@ -244,7 +244,7 @@ class _PaperSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
+    decoration: BlockDecoration(
       color: colour,
       borderRadius: BorderRadius.circular(Radii.lg),
       border: Border.all(color: border),

@@ -60,10 +60,11 @@ class Toggle extends StatelessWidget {
       duration: Motion.of(context).fast,
       width: Sizes.switchWidth,
       height: Sizes.switchHeight,
-      padding: const EdgeInsets.all(Space.hair),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.all(Space.hair - Stroke.regular),
+      decoration: BlockDecoration(
         color: value ? c.accent : off,
-        borderRadius: BorderRadius.circular(Radii.lg),
+        borderRadius: Radii.pill,
+        border: Border.all(color: c.edge, width: Stroke.regular),
       ),
       child: AnimatedAlign(
         duration: Motion.of(context).fast,
@@ -72,9 +73,10 @@ class Toggle extends StatelessWidget {
         child: Container(
           width: Sizes.switchThumb,
           height: Sizes.switchThumb,
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             color: c.palette.knob,
             shape: BoxShape.circle,
+            border: Border.all(color: c.edge, width: Stroke.regular),
           ),
           child: pending
               ? Spinner(size: IconSize.xs, color: c.iconTertiary)
@@ -420,14 +422,15 @@ class Segmented<T> extends StatelessWidget {
           borderRadius: context.shape.ctl,
           lift: 0,
           background: selected ? c.bgPrimary : null,
-          border: selected
-              ? Border(
-                  bottom: BorderSide(
-                    color: enabled ? c.accent : c.borderStrong,
-                    width: Stroke.bold,
-                  ),
-                )
-              : null,
+          // Every segment has the outline, so choosing one moves nothing.
+          border: Border.all(
+            color: !selected
+                ? kTransparent
+                : enabled
+                ? c.edge
+                : c.borderStrong,
+            width: Stroke.regular,
+          ),
           padding: EdgeInsets.symmetric(
             horizontal: option.label == null ? Space.sm : Space.md,
             vertical: padY,
@@ -470,7 +473,7 @@ class Segmented<T> extends StatelessWidget {
       onKeyEvent: (node, event) => _handleKey(change, event),
       child: Container(
         padding: const EdgeInsets.all(Space.hair),
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: c.bgSecondary,
           borderRadius: context.shape.ctl,
           border: Border.all(color: enabled ? c.borderStrong : c.border),
@@ -484,9 +487,8 @@ class Segmented<T> extends StatelessWidget {
     if (!context.touch) return track;
     return TouchArea(
       minHeight: context.metrics.target.height,
-      // Padding and border, plus the line under the selected segment, which
-      // makes it taller than the others.
-      inset: Space.hair + Stroke.hair + Stroke.bold,
+      // The track's padding and border, and a segment's outline.
+      inset: Space.hair + Stroke.hair + Stroke.regular,
       child: track,
     );
   }

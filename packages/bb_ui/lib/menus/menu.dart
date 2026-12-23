@@ -12,7 +12,7 @@ import '../layout/lines.dart';
 import '../tokens.dart';
 import '../lists/list_row.dart';
 
-/// Elevated menu surface: `bgElevated`, `shadowMenu`, radius.
+/// Elevated menu surface: a [BlockCard] that clips its content.
 class MenuSurface extends StatelessWidget {
   const MenuSurface({
     super.key,
@@ -20,31 +20,27 @@ class MenuSurface extends StatelessWidget {
     this.radius,
     this.padding,
     this.width,
+    this.ears = false,
   });
   final Widget child;
   final double? radius;
   final EdgeInsetsGeometry? padding;
   final double? width;
 
+  /// Cat ears on top, for a surface that waits for an answer.
+  final bool ears;
+
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    return Container(
+    final corners = radius == null
+        ? context.shape.panel
+        : BorderRadius.circular(radius!);
+    return BlockCard(
       width: width,
       padding: padding,
-      decoration: BoxDecoration(
-        color: c.bgElevated,
-        borderRadius: radius == null
-            ? context.shape.panel
-            : BorderRadius.circular(radius!),
-        boxShadow: c.seamHover,
-      ),
-      child: ClipRRect(
-        borderRadius: radius == null
-            ? context.shape.panel
-            : BorderRadius.circular(radius!),
-        child: child,
-      ),
+      borderRadius: corners,
+      ears: ears,
+      child: BlockClip(borderRadius: corners, child: child),
     );
   }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.29.0
+
+- The kit's block shape: cut corners, dark outlines, a visible side, and
+  buttons that sink when pressed and spring back. `BlockDecoration`,
+  `BlockCard`, `BlockClip`, `Blocks`, and `depth` on `Pressable` and `Hover`.
+- Ears on cards and dialogs that wait for an answer, a fur patch on the user's
+  own rows and messages.
+- An `Icon20` that changes from copy to check moves there, and back.
+- Moving an app: `docs/migration-0.29.md`.
+
 ## 0.28.0
 
 Breaking: the kit draws only BubbleBuffer's own icons. Lucide, its fonts and

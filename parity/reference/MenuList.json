@@ -11,9 +11,9 @@
             "role": "text",
             "label": "Page",
             "rect": [
-              38,
-              36,
-              232,
+              42,
+              40,
+              228,
               16
             ]
           },
@@ -24,9 +24,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              58,
-              248,
+              34,
+              62,
+              244,
               28
             ]
           },
@@ -37,9 +37,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              99,
-              248,
+              34,
+              103,
+              244,
               28
             ]
           }
@@ -50,8 +50,8 @@
             "rect": [
               24,
               24,
-              260,
-              109
+              264,
+              127
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -60,23 +60,18 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "box",
             "rect": [
-              24,
-              24,
+              26,
+              26,
               260,
-              109
+              118
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -85,22 +80,17 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Page",
             "rect": [
-              38,
-              36.2,
+              42,
+              40.2,
               28.1,
               15.6
             ],
@@ -112,22 +102,21 @@
           },
           {
             "kind": "icon",
-            "name": "duplicate",
+            "name": "copy",
             "rect": [
-              38,
-              62,
+              42,
+              66,
               20,
               20
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
             "text": "Copy",
             "rect": [
-              66,
-              62.9,
+              70,
+              66.9,
               31.2,
               18.2
             ],
@@ -140,9 +129,9 @@
           {
             "kind": "box",
             "rect": [
-              30,
-              92,
-              248,
+              34,
+              96,
+              244,
               1
             ],
             "fill": "#e4dccfff"
@@ -151,24 +140,23 @@
             "kind": "icon",
             "name": "trash",
             "rect": [
-              38,
-              103,
+              42,
+              107,
               20,
               20
             ],
-            "color": "#874016ff",
-            "stroke": 2
+            "color": "#ad4b4bff"
           },
           {
             "kind": "text",
             "text": "Delete",
             "rect": [
-              66,
-              103.9,
+              70,
+              107.9,
               40.5,
               18.2
             ],
-            "color": "#874016ff",
+            "color": "#ad4b4bff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 450,
@@ -186,9 +174,9 @@
             "role": "text",
             "label": "Page",
             "rect": [
-              38,
-              36,
-              232,
+              42,
+              40,
+              228,
               16
             ]
           },
@@ -199,9 +187,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              58,
-              248,
+              34,
+              62,
+              244,
               28
             ]
           },
@@ -212,9 +200,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              99,
-              248,
+              34,
+              103,
+              244,
               28
             ]
           }
@@ -225,8 +213,8 @@
             "rect": [
               24,
               24,
-              260,
-              109
+              264,
+              127
             ],
             "fill": "#30333aff",
             "radius": [
@@ -235,23 +223,18 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#0000006b",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
           },
           {
             "kind": "box",
             "rect": [
-              24,
-              24,
+              26,
+              26,
               260,
-              109
+              118
             ],
             "fill": "#30333aff",
             "radius": [
@@ -260,22 +243,17 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#0000006b",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
           },
           {
             "kind": "text",
             "text": "Page",
             "rect": [
-              38,
-              36.2,
+              42,
+              40.2,
               28.1,
               15.6
             ],
@@ -287,22 +265,21 @@
           },
           {
             "kind": "icon",
-            "name": "duplicate",
+            "name": "copy",
             "rect": [
-              38,
-              62,
+              42,
+              66,
               20,
               20
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
             "text": "Copy",
             "rect": [
-              66,
-              62.9,
+              70,
+              66.9,
               31.2,
               18.2
             ],
@@ -315,9 +292,9 @@
           {
             "kind": "box",
             "rect": [
-              30,
-              92,
-              248,
+              34,
+              96,
+              244,
               1
             ],
             "fill": "#41444cff"
@@ -326,24 +303,23 @@
             "kind": "icon",
             "name": "trash",
             "rect": [
-              38,
-              103,
+              42,
+              107,
               20,
               20
             ],
-            "color": "#f0a064ff",
-            "stroke": 2
+            "color": "#e0a3a3ff"
           },
           {
             "kind": "text",
             "text": "Delete",
             "rect": [
-              66,
-              103.9,
+              70,
+              107.9,
               40.5,
               18.2
             ],
-            "color": "#f0a064ff",
+            "color": "#e0a3a3ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 450,
@@ -361,9 +337,9 @@
             "role": "text",
             "label": "Page",
             "rect": [
-              38,
-              36,
-              232,
+              42,
+              40,
+              228,
               16
             ]
           },
@@ -374,9 +350,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              58,
-              248,
+              34,
+              62,
+              244,
               44
             ]
           },
@@ -387,9 +363,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              115,
-              248,
+              34,
+              119,
+              244,
               44
             ]
           }
@@ -400,8 +376,8 @@
             "rect": [
               24,
               24,
-              260,
-              141
+              264,
+              159
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -410,23 +386,18 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "box",
             "rect": [
-              24,
-              24,
+              26,
+              26,
               260,
-              141
+              150
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -435,22 +406,17 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Page",
             "rect": [
-              38,
-              36,
+              42,
+              40,
               30.4,
               16
             ],
@@ -462,22 +428,21 @@
           },
           {
             "kind": "icon",
-            "name": "duplicate",
+            "name": "copy",
             "rect": [
-              38,
-              68,
+              42,
+              72,
               24,
               24
             ],
-            "color": "#282a2fff",
-            "stroke": 1.55
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
             "text": "Copy",
             "rect": [
-              74,
-              69.6,
+              78,
+              73.6,
               35.7,
               20.8
             ],
@@ -490,9 +455,9 @@
           {
             "kind": "box",
             "rect": [
-              30,
-              108,
-              248,
+              34,
+              112,
+              244,
               1
             ],
             "fill": "#e4dccfff"
@@ -501,24 +466,23 @@
             "kind": "icon",
             "name": "trash",
             "rect": [
-              38,
-              125,
+              42,
+              129,
               24,
               24
             ],
-            "color": "#874016ff",
-            "stroke": 1.55
+            "color": "#ad4b4bff"
           },
           {
             "kind": "text",
             "text": "Delete",
             "rect": [
-              74,
-              126.6,
+              78,
+              130.6,
               46.2,
               20.8
             ],
-            "color": "#874016ff",
+            "color": "#ad4b4bff",
             "family": "Atkinson Hyperlegible Next",
             "size": 16,
             "weight": 450,
@@ -536,9 +500,9 @@
             "role": "text",
             "label": "Page",
             "rect": [
-              38,
-              36,
-              232,
+              42,
+              40,
+              228,
               16
             ]
           },
@@ -549,9 +513,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              58,
-              248,
+              34,
+              62,
+              244,
               28
             ]
           },
@@ -562,9 +526,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              99,
-              248,
+              34,
+              103,
+              244,
               28
             ]
           }
@@ -575,8 +539,8 @@
             "rect": [
               24,
               24,
-              260,
-              109
+              264,
+              127
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -585,23 +549,18 @@
               7,
               10
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "box",
             "rect": [
-              24,
-              24,
+              26,
+              26,
               260,
-              109
+              118
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -610,22 +569,17 @@
               7,
               10
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Page",
             "rect": [
-              38,
-              36.2,
+              42,
+              40.2,
               26.8,
               15.6
             ],
@@ -637,22 +591,21 @@
           },
           {
             "kind": "icon",
-            "name": "duplicate",
+            "name": "copy",
             "rect": [
-              38,
-              62,
+              42,
+              66,
               20,
               20
             ],
-            "color": "#282a2fff",
-            "stroke": 2
+            "color": "#282a2fff"
           },
           {
             "kind": "text",
             "text": "Copy",
             "rect": [
-              66,
-              63.6,
+              70,
+              67.6,
               29,
               16.9
             ],
@@ -665,9 +618,9 @@
           {
             "kind": "box",
             "rect": [
-              30,
-              92,
-              248,
+              34,
+              96,
+              244,
               1
             ],
             "fill": "#b8ada1ff"
@@ -676,24 +629,23 @@
             "kind": "icon",
             "name": "trash",
             "rect": [
-              38,
-              103,
+              42,
+              107,
               20,
               20
             ],
-            "color": "#874016ff",
-            "stroke": 2
+            "color": "#ad4b4bff"
           },
           {
             "kind": "text",
             "text": "Delete",
             "rect": [
-              66,
-              104.6,
+              70,
+              108.6,
               37.6,
               16.9
             ],
-            "color": "#874016ff",
+            "color": "#ad4b4bff",
             "family": "Atkinson Hyperlegible Next",
             "size": 13,
             "weight": 450,
@@ -711,9 +663,9 @@
             "role": "text",
             "label": "Page",
             "rect": [
-              38,
-              36,
-              232,
+              42,
+              40,
+              228,
               16
             ]
           },
@@ -724,9 +676,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              58,
-              248,
+              34,
+              62,
+              244,
               28
             ]
           },
@@ -737,9 +689,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              99,
-              248,
+              34,
+              103,
+              244,
               28
             ]
           }
@@ -750,8 +702,8 @@
             "rect": [
               24,
               24,
-              260,
-              109
+              264,
+              127
             ],
             "fill": "#30333aff",
             "radius": [
@@ -760,23 +712,18 @@
               7,
               10
             ],
-            "shadow": [
-              {
-                "color": "#0000006b",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
           },
           {
             "kind": "box",
             "rect": [
-              24,
-              24,
+              26,
+              26,
               260,
-              109
+              118
             ],
             "fill": "#30333aff",
             "radius": [
@@ -785,22 +732,17 @@
               7,
               10
             ],
-            "shadow": [
-              {
-                "color": "#0000006b",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
           },
           {
             "kind": "text",
             "text": "Page",
             "rect": [
-              38,
-              36.2,
+              42,
+              40.2,
               26.8,
               15.6
             ],
@@ -812,22 +754,21 @@
           },
           {
             "kind": "icon",
-            "name": "duplicate",
+            "name": "copy",
             "rect": [
-              38,
-              62,
+              42,
+              66,
               20,
               20
             ],
-            "color": "#f3efe7ff",
-            "stroke": 2
+            "color": "#f3efe7ff"
           },
           {
             "kind": "text",
             "text": "Copy",
             "rect": [
-              66,
-              63.6,
+              70,
+              67.6,
               29,
               16.9
             ],
@@ -840,9 +781,9 @@
           {
             "kind": "box",
             "rect": [
-              30,
-              92,
-              248,
+              34,
+              96,
+              244,
               1
             ],
             "fill": "#575b64ff"
@@ -851,24 +792,23 @@
             "kind": "icon",
             "name": "trash",
             "rect": [
-              38,
-              103,
+              42,
+              107,
               20,
               20
             ],
-            "color": "#f0a064ff",
-            "stroke": 2
+            "color": "#e0a3a3ff"
           },
           {
             "kind": "text",
             "text": "Delete",
             "rect": [
-              66,
-              104.6,
+              70,
+              108.6,
               37.6,
               16.9
             ],
-            "color": "#f0a064ff",
+            "color": "#e0a3a3ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 13,
             "weight": 450,
@@ -888,9 +828,9 @@
             "role": "text",
             "label": "Sort",
             "rect": [
-              38,
-              36,
-              152,
+              42,
+              40,
+              148,
               16
             ]
           },
@@ -901,9 +841,9 @@
             "enabled": true,
             "focused": false,
             "rect": [
-              30,
-              58,
-              168,
+              34,
+              62,
+              164,
               28
             ]
           }
@@ -914,8 +854,8 @@
             "rect": [
               24,
               24,
-              180,
-              68
+              184,
+              86
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -924,23 +864,18 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "box",
             "rect": [
-              24,
-              24,
+              26,
+              26,
               180,
-              68
+              77
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -949,22 +884,17 @@
               10,
               16
             ],
-            "shadow": [
-              {
-                "color": "#282a2f24",
-                "x": 0,
-                "y": 8,
-                "blur": 20,
-                "spread": 0
-              }
-            ]
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
           },
           {
             "kind": "text",
             "text": "Sort",
             "rect": [
-              38,
-              36.2,
+              42,
+              40.2,
               23.7,
               15.6
             ],
@@ -978,8 +908,8 @@
             "kind": "text",
             "text": "Name",
             "rect": [
-              38,
-              62.9,
+              42,
+              66.9,
               36.7,
               18.2
             ],

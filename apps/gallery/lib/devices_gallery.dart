@@ -499,7 +499,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                           SizedBox(
                             width: Widths.dialog,
                             child: DecoratedBox(
-                              decoration: BoxDecoration(
+                              decoration: BlockDecoration(
                                 color: c.bgElevated,
                                 borderRadius: Radii.panel,
                                 border: Border.all(color: c.border),

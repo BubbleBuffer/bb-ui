@@ -71,7 +71,7 @@ class _TypeChip extends StatelessWidget {
               minHeight: context.metrics.target.height,
             ),
             padding: const EdgeInsets.symmetric(horizontal: Space.md),
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: selected ? c.textPrimary : null,
               border: Border.all(color: selected ? c.textPrimary : c.border),
               borderRadius: Radii.pill,

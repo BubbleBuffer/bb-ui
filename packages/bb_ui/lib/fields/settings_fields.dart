@@ -104,7 +104,7 @@ class _SettingsFieldState extends State<SettingsField> {
     if (error != null) {
       field = DecoratedBox(
         position: DecorationPosition.foreground,
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           borderRadius: context.shape.field,
           border: Border.all(color: c.palette.dangerInk),
         ),
@@ -200,7 +200,7 @@ class _CopyableTextState extends State<CopyableText> {
         Space.xxs,
         Space.xs,
       ),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgSecondary,
         borderRadius: context.shape.field,
         border: Border.all(color: c.borderSubtle),

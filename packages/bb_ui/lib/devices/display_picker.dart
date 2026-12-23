@@ -102,7 +102,7 @@ class DisplayPicker extends StatelessWidget {
       child: Container(
         width: width,
         padding: const EdgeInsets.all(Space.lg),
-        decoration: BoxDecoration(
+        decoration: BlockDecoration(
           color: c.bgElevated,
           borderRadius: context.shape.panel,
           border: Border.all(color: c.border),
@@ -180,7 +180,7 @@ class _Map extends StatelessWidget {
     final c = context.colors;
     return Container(
       height: _height,
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgPrimary,
         borderRadius: context.shape.field,
         border: Border.all(color: c.borderSubtle),

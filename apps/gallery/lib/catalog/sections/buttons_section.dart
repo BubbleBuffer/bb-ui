@@ -19,7 +19,7 @@ Widget _pressableLook(BuildContext context, PressableState state, String text) {
       horizontal: Space.md,
       vertical: Space.sm,
     ),
-    decoration: BoxDecoration(color: fill, borderRadius: context.shape.ctl),
+    decoration: BlockDecoration(color: fill, borderRadius: context.shape.ctl),
     child: Text(text, style: ts(context.type.ui, ink, weight: Weight.strong)),
   );
 }

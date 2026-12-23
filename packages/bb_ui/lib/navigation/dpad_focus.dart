@@ -92,14 +92,14 @@ class _DpadRing extends CustomPainter {
     final rrect = radius.toRRect(
       (Offset.zero & size).inflate(kDpadRingGap + kDpadRingWidth / 2),
     );
-    canvas.drawRRect(
+    canvas.drawBlock(
       rrect,
       Paint()
         ..color = halo
         ..style = PaintingStyle.stroke
         ..strokeWidth = kDpadRingWidth + 2 * Stroke.bold,
     );
-    canvas.drawRRect(
+    canvas.drawBlock(
       rrect,
       Paint()
         ..color = ink

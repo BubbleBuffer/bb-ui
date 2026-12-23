@@ -120,11 +120,11 @@ class _PaletteGalleryState extends State<PaletteGallery> {
           height: height,
           child: context.sizeClass.isCompact
               ? DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: BlockDecoration(
                     border: Border.all(color: c.borderStrong),
                     borderRadius: Radii.panel,
                   ),
-                  child: ClipRRect(borderRadius: Radii.panel, child: palette),
+                  child: BlockClip(borderRadius: Radii.panel, child: palette),
                 )
               : Align(alignment: Alignment.topCenter, child: palette),
         ),

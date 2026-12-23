@@ -200,7 +200,7 @@ class _LiveStripState extends State<LiveStrip> {
         liveRegion: true,
         label: step,
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: BlockDecoration(
             borderRadius: Radii.field,
             border: Border.all(color: t.colors.borderSubtle),
           ),

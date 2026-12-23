@@ -45,12 +45,12 @@ class StacksCheckbox extends StatelessWidget {
               curve: Motion.settle,
               width: size,
               height: size,
-              decoration: BoxDecoration(
+              decoration: BlockDecoration(
                 color: checked ? (fill ?? c.accent) : null,
                 borderRadius: context.shape.ctl,
                 border: Border.all(
-                  color: checked ? (fill ?? c.accent) : c.threadStrong,
-                  width: Stroke.regular,
+                  color: change == null ? c.threadStrong : c.edge,
+                  width: Stroke.bold,
                 ),
               ),
               child: checked

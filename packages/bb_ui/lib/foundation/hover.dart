@@ -26,6 +26,9 @@ class Hover extends StatefulWidget {
     this.hoverBackground,
     this.pressedBackground,
     this.border,
+    this.depth = 0,
+    this.held = false,
+    this.patch,
     this.focusNode,
   });
   final Widget child;
@@ -44,14 +47,61 @@ class Hover extends StatefulWidget {
   final List<BoxShadow>? shadow, hoverShadow;
   final BoxBorder? border;
 
+  /// How thick the surface is. Above 0 it is a block: a press pushes its face
+  /// in and a release springs it back, instead of the lift.
+  final double depth;
+
+  /// Keeps a block's face pushed in: busy, or nothing to press.
+  final bool held;
+
+  /// The calico patch in the corner while [selected].
+  final Color? patch;
+
   /// The node the surface takes focus with, for a parent that moves focus.
   final FocusNode? focusNode;
   @override
   State<Hover> createState() => _HoverState();
 }
 
-class _HoverState extends State<Hover> {
+class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
   bool _hover = false, _down = false, _focus = false;
+  late final BlockPress _press = BlockPress(this);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.depth > 0 && widget.held) _press.down(reduced: true);
+  }
+
+  @override
+  void didUpdateWidget(Hover old) {
+    super.didUpdateWidget(old);
+    // A press can switch the control off before the pointer lets go.
+    if (widget.onTap == null) _down = false;
+    _settle();
+  }
+
+  @override
+  void dispose() {
+    _press.dispose();
+    super.dispose();
+  }
+
+  void _settle() {
+    if (widget.depth <= 0) return;
+    final reduced = Motion.of(context).reduced;
+    if (_down || widget.held) {
+      _press.down(reduced: reduced);
+    } else {
+      _press.up(reduced: reduced);
+    }
+  }
+
+  void _setDown(bool value) {
+    setState(() => _down = value);
+    _settle();
+  }
+
   void _setHover(bool v) {
     setState(() => _hover = v);
     widget.onHoverChanged?.call(v);
@@ -88,6 +138,11 @@ class _HoverState extends State<Hover> {
       actions: {
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (_) {
+            // A key has no release to wait for: the face goes in and out.
+            if (widget.onTap != null) {
+              _setDown(true);
+              _setDown(false);
+            }
             widget.onTap?.call();
             return null;
           },
@@ -102,21 +157,15 @@ class _HoverState extends State<Hover> {
           onTap: widget.onTap,
           onLongPress: widget.onLongPress,
           onSecondaryTap: widget.onSecondaryTap,
-          onTapDown: widget.onTap == null
-              ? null
-              : (_) => setState(() => _down = true),
-          onTapUp: widget.onTap == null
-              ? null
-              : (_) => setState(() => _down = false),
-          onTapCancel: widget.onTap == null
-              ? null
-              : () => setState(() => _down = false),
+          onTapDown: widget.onTap == null ? null : (_) => _setDown(true),
+          onTapUp: widget.onTap == null ? null : (_) => _setDown(false),
+          onTapCancel: widget.onTap == null ? null : () => _setDown(false),
           child: AnimatedContainer(
             duration: motion.fast,
             curve: Motion.ease,
             transform: Matrix4.translationValues(
               0,
-              motion.reduced
+              motion.reduced || widget.depth > 0
                   ? 0
                   : _down
                   ? 1
@@ -125,17 +174,40 @@ class _HoverState extends State<Hover> {
                   : 0,
               0,
             ),
-            decoration: BoxDecoration(
+            decoration: BlockDecoration(
               color: bg,
               borderRadius: radius,
               border: widget.border,
+              depth: widget.depth,
+              press: widget.depth > 0 ? _press.value : null,
+              patch: widget.selected ? widget.patch : null,
               boxShadow: _hover && interactive
                   ? (widget.hoverShadow ?? widget.shadow)
                   : widget.shadow,
             ),
             child: CustomPaint(
-              foregroundPainter: _focus ? _FocusRing(c.focus, radius) : null,
-              child: Padding(padding: widget.padding, child: widget.child),
+              foregroundPainter: _focus
+                  ? _FocusRing(
+                      c.focus,
+                      radius,
+                      (widget.border?.dimensions ?? EdgeInsets.zero)
+                          .add(EdgeInsets.only(bottom: widget.depth))
+                          .resolve(Directionality.of(context)),
+                    )
+                  : null,
+              child: widget.depth > 0
+                  ? AnimatedBuilder(
+                      animation: _press.value,
+                      builder: (context, child) => Transform.translate(
+                        offset: Offset(0, widget.depth * _press.value.value),
+                        child: child,
+                      ),
+                      child: Padding(
+                        padding: widget.padding,
+                        child: widget.child,
+                      ),
+                    )
+                  : Padding(padding: widget.padding, child: widget.child),
             ),
           ),
         ),
@@ -145,13 +217,18 @@ class _HoverState extends State<Hover> {
 }
 
 class _FocusRing extends CustomPainter {
-  const _FocusRing(this.color, this.radius);
+  const _FocusRing(this.color, this.radius, this.frame);
   final Color color;
   final BorderRadius radius;
+
+  /// The outline and side around the painted child.
+  final EdgeInsets frame;
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRRect(
-      radius.toRRect((Offset.zero & size).inflate(Sizes.focusGap)),
+    canvas.drawBlock(
+      radius.toRRect(
+        frame.inflateRect(Offset.zero & size).inflate(Sizes.focusGap),
+      ),
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
@@ -161,5 +238,5 @@ class _FocusRing extends CustomPainter {
 
   @override
   bool shouldRepaint(_FocusRing old) =>
-      old.color != color || old.radius != radius;
+      old.color != color || old.radius != radius || old.frame != frame;
 }

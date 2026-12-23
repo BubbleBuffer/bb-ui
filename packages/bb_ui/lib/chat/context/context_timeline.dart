@@ -355,7 +355,7 @@ class _EventBars extends StatelessWidget {
                 child: SizedBox(
                   width: Stroke.bold,
                   child: DecoratedBox(
-                    decoration: BoxDecoration(
+                    decoration: BlockDecoration(
                       color: t.ink,
                       borderRadius: BorderRadius.circular(Radii.sm),
                     ),

@@ -13,7 +13,7 @@ export const Heights = {"list":360,"dialog":640,"dialogMin":200} as const;
 export const Sizes = {"dot":8,"bullet":8,"barWidth":4,"barHeight":12,"edge":4,"checkbox":22,"tile":40,"tileSmall":36,"emptyMark":56,"pill":20,"switchWidth":30,"switchHeight":18,"switchThumb":14,"grabWidth":36,"grabHeight":4,"labelColumn":88,"qr":200,"qrQuietZone":0.08333333333333333,"sparkline":24,"rule":20,"selectionHandle":7,"focusGap":3,"displayMap":124} as const;
 export const Radii = {"sm":4,"md":6,"lg":10,"sheet":12,"ctl":[7,11,6,9],"field":[6,10,6,8],"panel":[12,18,10,16],"pill":999} as const;
 export const Weight = {"regular":450,"strong":720,"semibold":600,"display":620,"displayStrong":760} as const;
-export const Motion = {"fast":140,"standard":220,"sheet":250,"wiggle":200,"hoverDelay":500,"linger":1500,"confirm":2000,"toast":4000,"warm":300,"spin":900,"ease":[0.2,0.8,0.2,1],"settle":[0.22,1.25,0.36,1]} as const;
+export const Motion = {"pressDown":60,"fast":140,"standard":220,"sheet":250,"wiggle":200,"hoverDelay":500,"linger":1500,"confirm":2000,"toast":4000,"warm":300,"spin":900,"ease":[0.2,0.8,0.2,1],"settle":[0.22,1.25,0.36,1]} as const;
 export const Layout = {"contentWidth":720,"textWidth":708,"blockPaddingX":2,"blockRowGap":2,"textBlockHeight":28,"topbarHeight":44,"sidebarWidth":240,"sidebarRowHeight":30,"handleOffset":-44,"gutter":16,"keyboardToolbarHeight":44,"minTapTarget":44,"listRowHeight":44,"indent":24,"paletteTop":0.14,"paletteHeight":0.6,"sheetHeight":0.85} as const;
 export const SizeClass = {"mediumWidth":600,"expandedWidth":1000} as const;
 

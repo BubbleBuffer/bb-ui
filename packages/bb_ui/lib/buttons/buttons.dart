@@ -300,8 +300,9 @@ class Button extends StatelessWidget {
         : (outline ? c.bgPrimary : null);
     final hoverBackground = fill ? _hover(c) : null;
     final pressedBackground = fill ? _pressed(c) : null;
-    final border = outline
-        ? Border.all(color: live ? _edge(c) : c.thread)
+    final block = fill || outline;
+    final border = block
+        ? Border.all(color: live ? _edge(c) : c.thread, width: Stroke.bold)
         : null;
     return Pressable(
       intent: intent,
@@ -326,6 +327,9 @@ class Button extends StatelessWidget {
       hoverBackground: hoverBackground,
       pressedBackground: pressedBackground,
       border: border,
+      depth: block ? Blocks.depth : 0,
+      // A busy or switched-off button stays pushed in.
+      held: block && (busy || !live),
       builder: (lookContext, state) => _look(lookContext, state),
     );
   }
@@ -348,11 +352,11 @@ class Button extends StatelessWidget {
     ButtonTone.danger => _hover(c),
   };
 
-  Color _edge(AppColors c) => switch (tone) {
-    ButtonTone.neutral => c.thread,
-    ButtonTone.accent => c.accent,
-    ButtonTone.danger => c.palette.dangerInk.withValues(alpha: Alpha.muted),
-  };
+  Color _edge(AppColors c) =>
+      tone == ButtonTone.danger && !fill ? c.palette.dangerInk : c.edge;
+
+  /// What a block's outline and side take from the control's height.
+  double get _frame => fill || outline ? 2 * Stroke.bold + Blocks.depth : 0;
 
   /// Whether the button's own colour is behind its icon.
   bool get _tinted => fill && tone != ButtonTone.neutral;
@@ -383,8 +387,8 @@ class Button extends StatelessWidget {
     final glyph = this.glyph ?? IconSize.lg;
     final controlSize = size ?? ControlSize.sm;
     return SizedBox(
-      width: width ?? controlSize.height,
-      height: controlSize.height,
+      width: (width ?? controlSize.height) - (_frame > 0 ? 2 * Stroke.bold : 0),
+      height: controlSize.height - _frame,
       child: Center(
         child: busy
             ? Spinner(size: glyph, color: ink)
@@ -482,7 +486,7 @@ class Button extends StatelessWidget {
       ],
     );
     return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: controlSize.height),
+      constraints: BoxConstraints(minHeight: controlSize.height - _frame),
       // Center fills a bounded width and shrinks to the row in an unbounded
       // one, so an expanded button also works in a plain Row.
       child: expand ? Center(heightFactor: 1, child: row) : row,

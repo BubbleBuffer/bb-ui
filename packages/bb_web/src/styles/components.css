@@ -27,6 +27,35 @@
   --bb-icon-two: inline;
 }
 
+/* The block shape (block.dart): cut corners, an outline and a visible side.
+   A browser without corner-shape draws the same boxes with round corners. */
+:root {
+  --bb-block-depth: 3px;
+  --bb-block-card-depth: 5px;
+  --bb-press-down: 60ms;
+  --bb-press-up: 360ms;
+  --bb-press-spring: linear(0, 0.44 10%, 0.93 20%, 1.17 30%, 1.16 40%, 1.05 50%, 0.98 60%, 0.96 70%, 0.99 80%, 1);
+}
+[data-theme] {
+  --bb-edge: var(--bb-text-primary);
+  --bb-side: color-mix(in srgb, var(--bb-bg-tertiary), var(--bb-text-primary) 12%);
+}
+[data-theme$="dark"] {
+  --bb-edge: color-mix(in srgb, var(--bb-thread), var(--bb-thread-strong) 30%);
+  --bb-side: color-mix(in srgb, var(--bb-bg-tertiary), black 25%);
+}
+.bb-hover,
+.bb-hover::after,
+.bb-keycap,
+.bb-tab-count,
+.bb-tooltip,
+.bb-field-frame,
+.bb-field-frame::after,
+.bb-menu-surface,
+.bb-menu-clip {
+  corner-shape: bevel;
+}
+
 /* The shared interactive surface (hover.dart): hover, pressed, selected and
    focus looks are CSS states. Priority: pressed > selected > hover > background. */
 :where(.bb-hover) {
@@ -88,6 +117,14 @@
     transition: none;
     transform: none;
   }
+  .bb-btn-primary,
+  .bb-btn-secondary {
+    transition: none;
+  }
+  .bb-btn-primary:not(:disabled):active,
+  .bb-btn-secondary:not(:disabled):active {
+    transform: translateY(var(--bb-push));
+  }
 }
 
 /* Buttons (buttons.dart) */
@@ -109,10 +146,41 @@
   align-items: center;
   justify-content: center;
   gap: var(--bb-space-xs);
-  min-height: calc(var(--bb-btn-h) + 2 * var(--bb-btn-border, 0px));
   max-width: 100%;
   padding: 0 var(--bb-btn-pad, var(--bb-space-md));
   color: var(--bb-btn-ink);
+}
+/* A block button: a press pushes its face down into the side, and a release
+   springs it back. The side stays where it is, so it shrinks as the face
+   comes down. */
+.bb-btn-primary,
+.bb-btn-secondary {
+  --bb-hover-lift: 0;
+  --bb-push: 0px;
+  --bb-btn-side: color-mix(in srgb, var(--bb-hover-bg), black 18%);
+  min-height: calc(var(--bb-btn-h) - var(--bb-block-depth));
+  margin-bottom: var(--bb-block-depth);
+  border: var(--bb-stroke-bold) solid var(--bb-edge);
+  box-shadow:
+    0 calc(var(--bb-block-depth) - var(--bb-push)) 0 calc(-1 * var(--bb-stroke-bold)) var(--bb-btn-side),
+    0 calc(var(--bb-block-depth) - var(--bb-push)) 0 0 var(--bb-edge);
+  transition:
+    background-color var(--bb-motion-fast) var(--bb-ease),
+    transform var(--bb-press-up) var(--bb-press-spring),
+    box-shadow var(--bb-press-up) var(--bb-press-spring);
+}
+.bb-btn-primary:not(:disabled):active,
+.bb-btn-secondary:not(:disabled):active,
+.bb-btn-primary:disabled,
+.bb-btn-secondary:disabled {
+  --bb-push: var(--bb-block-depth);
+  transform: translateY(var(--bb-push));
+  transition-duration: var(--bb-press-down);
+  transition-timing-function: ease-out;
+}
+.bb-btn-primary:disabled,
+.bb-btn-secondary:disabled {
+  border-color: var(--bb-thread);
 }
 .bb-btn[data-expand] {
   display: flex;
@@ -125,7 +193,6 @@
   white-space: nowrap;
 }
 .bb-btn-primary {
-  --bb-btn-border: 0px;
   --bb-hover-bg: var(--bb-accent);
   --bb-hover-bg-hover: var(--bb-accent-hover);
   --bb-hover-bg-pressed: var(--bb-accent-hover);
@@ -136,18 +203,15 @@
   --bb-btn-ink: var(--bb-text-disabled);
 }
 .bb-btn-secondary {
-  --bb-btn-border: var(--bb-stroke-hair);
   --bb-hover-bg: var(--bb-bg-primary);
   --bb-btn-ink: var(--bb-text-primary);
-  border: var(--bb-stroke-hair) solid var(--bb-thread);
 }
-.bb-btn-secondary[data-danger] {
+.bb-btn-secondary[data-danger]:not(:disabled) {
   --bb-btn-ink: var(--bb-inline-code-text);
-  border-color: color-mix(in srgb, var(--bb-inline-code-text) calc(var(--bb-alpha-muted) * 100%), transparent);
+  border-color: var(--bb-inline-code-text);
 }
 .bb-btn-secondary:disabled {
   --bb-btn-ink: var(--bb-text-disabled);
-  border-color: var(--bb-thread);
 }
 .bb-textbtn {
   /* As wide as its content, like the Dart widget. */
@@ -340,7 +404,7 @@
   height: var(--bb-frame-h, auto);
   padding: 0 var(--bb-frame-pad, var(--bb-space-sm));
   background: var(--bb-bg-secondary);
-  border: var(--bb-stroke-hair) solid var(--bb-border);
+  border: var(--bb-stroke-bold) solid var(--bb-thread);
   border-radius: var(--bb-shape-field);
   transition: border-color var(--bb-motion-fast) var(--bb-ease);
 }
@@ -348,7 +412,7 @@
   border-color: var(--bb-thread-strong);
 }
 .bb-field-frame:focus-within {
-  --bb-ring-inset: calc(-1 * (var(--bb-size-focus-gap) + var(--bb-stroke-hair)));
+  --bb-ring-inset: calc(-1 * (var(--bb-size-focus-gap) + var(--bb-stroke-bold)));
 }
 @media (prefers-reduced-motion: reduce) {
   .bb-field-frame { transition: none; }
@@ -470,8 +534,12 @@
   width: var(--bb-surface-w, fit-content);
   padding: var(--bb-surface-pad, 0);
   background: var(--bb-bg-elevated);
+  border: var(--bb-stroke-bold) solid var(--bb-edge);
   border-radius: var(--bb-surface-radius, var(--bb-shape-panel));
-  box-shadow: var(--bb-seam-hover);
+  margin-bottom: var(--bb-block-card-depth);
+  box-shadow:
+    0 var(--bb-block-card-depth) 0 calc(-1 * var(--bb-stroke-bold)) var(--bb-side),
+    0 var(--bb-block-card-depth) 0 0 var(--bb-edge);
 }
 .bb-menu-clip {
   overflow: hidden;

@@ -437,7 +437,7 @@ class _EditorGalleryState extends State<EditorGallery> {
 
     final treePanel = Container(
       padding: const EdgeInsets.all(Space.xs),
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgElevated,
         borderRadius: Radii.panel,
         border: Border.all(color: c.border),
@@ -466,7 +466,7 @@ class _EditorGalleryState extends State<EditorGallery> {
     );
 
     final inspectorPanel = Container(
-      decoration: BoxDecoration(
+      decoration: BlockDecoration(
         color: c.bgElevated,
         borderRadius: Radii.panel,
         border: Border.all(color: c.border),
@@ -866,7 +866,7 @@ class _EditorGalleryState extends State<EditorGallery> {
                           ),
                           Container(
                             padding: const EdgeInsets.all(Space.md),
-                            decoration: BoxDecoration(
+                            decoration: BlockDecoration(
                               color: c.bgElevated,
                               borderRadius: Radii.panel,
                               border: Border.all(color: c.border),
