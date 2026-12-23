@@ -15,6 +15,7 @@ import '../../chat_model.dart'
         InterruptedItem,
         KitRef,
         NoticeLine,
+        PanelItem,
         SystemLine,
         ToolRow,
         TranscriptItem,
@@ -23,11 +24,13 @@ import '../../chat_model.dart'
 import 'package:flutter/widgets.dart';
 
 import '../context/compaction_marker.dart';
+import '../../surface/surface_view.dart';
 import 'activity_group.dart';
 import 'child_question_row.dart';
 import 'file_edit_row.dart';
 import 'markdown.dart';
 import 'messages.dart';
+import 'panel_row.dart';
 import 'return_line.dart';
 
 /// What the host does when the user acts on a transcript item. Every
@@ -45,6 +48,7 @@ class TranscriptActions {
     this.onRefTap,
     this.onViewContext,
     this.onAnswerChildQuestion,
+    this.onPanelAct,
     this.onResume,
     this.onReviewChanges,
     this.onRewind,
@@ -88,6 +92,10 @@ class TranscriptActions {
   /// text)`. Null leaves "Answer yourself" out.
   final void Function(String childId, String questionId, String text)?
   onAnswerChildQuestion;
+
+  /// A control in a panel's surface was used: `(panelId, intent)`.
+  /// Null leaves the controls disabled.
+  final void Function(String panelId, SurfaceIntent intent)? onPanelAct;
 
   /// "Resume" on an interrupted notice.
   final VoidCallback? onResume;
@@ -194,6 +202,13 @@ class TranscriptItemView extends StatelessWidget {
     final InterruptedItem i => InterruptedNotice(
       text: i.reason ?? 'Interrupted by a restart',
       onResume: actions.onResume,
+    ),
+    final PanelItem p => PanelCard(
+      p,
+      key: ValueKey(p.id),
+      onAct: actions.onPanelAct == null
+          ? null
+          : (intent) => actions.onPanelAct!(p.panelId, intent),
     ),
   };
 }

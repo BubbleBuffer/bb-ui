@@ -238,6 +238,8 @@ ChatSnapshot _apply(ChatSnapshot s, KitEvent e) => switch (e) {
     s,
     InterruptedItem(id: e.itemId, at: e.at, reason: e.reason),
   ),
+  PanelUpdated(:final panel) => _upsertItem(s, panel),
+  PanelRemoved(:final panelId) => _removeItem(s, 'panel:$panelId'),
   GapEvent() || UnknownEvent() => s,
 };
 
@@ -361,6 +363,15 @@ ChatSnapshot _upsertItem(ChatSnapshot s, TranscriptItem item) =>
 
 ChatSnapshot _replaceItem(ChatSnapshot s, TranscriptItem item) =>
     s.copyWith(items: [for (final i in s.items) i.id == item.id ? item : i]);
+
+ChatSnapshot _removeItem(ChatSnapshot s, String id) => s.item(id) == null
+    ? s
+    : s.copyWith(
+        items: [
+          for (final i in s.items)
+            if (i.id != id) i,
+        ],
+      );
 
 ChatSnapshot _updateItem(
   ChatSnapshot s,

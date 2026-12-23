@@ -12,6 +12,7 @@ export 'exec_output.dart';
 export 'file_edit_row.dart';
 export 'markdown.dart';
 export 'messages.dart';
+export 'panel_row.dart';
 export 'plan_checklist.dart';
 export 'return_line.dart';
 export 'transcript_item.dart';

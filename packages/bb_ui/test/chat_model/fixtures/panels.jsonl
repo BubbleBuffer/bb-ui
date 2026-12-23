@@ -1,0 +1,6 @@
+{"note":"A panel appears, a second one follows, the first is replaced in place, the second closes."}
+{"seq":1,"chat":"c1","kind":"panel.updated","panel":{"type":"panel","id":"panel:quota","at":"2026-10-01T10:00:00.000Z","panelId":"quota","title":"Quota","surface":{"v":1,"children":[{"type":"toggle","id":"keep","value":true,"label":"Keep last figure"}]}}}
+{"seq":2,"chat":"c1","kind":"panel.updated","panel":{"type":"panel","id":"panel:build","at":"2026-10-01T10:01:00.000Z","panelId":"build","title":"Build","surface":{"v":1,"children":[{"type":"progress","value":0.4}]}}}
+{"seq":3,"chat":"c1","kind":"panel.updated","panel":{"type":"panel","id":"panel:quota","at":"2026-10-01T10:00:00.000Z","panelId":"quota","title":"Quota bar","surface":{"v":1,"children":[{"type":"toggle","id":"keep","value":false,"label":"Keep last figure"}]}}}
+{"expect":{"seq":3}}
+{"seq":4,"chat":"c1","kind":"panel.removed","panelId":"build"}

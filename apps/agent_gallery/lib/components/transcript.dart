@@ -5,6 +5,7 @@
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/surface.dart';
 import 'package:flutter/widgets.dart';
 
 import '../src/gallery_tokens.dart';
@@ -119,6 +120,8 @@ class TranscriptSpecimens extends StatelessWidget {
           ReturnLine(_childFailed, onOpen: (_) {}),
           const Gap(Space.md),
           InterruptedNotice(onResume: () {}),
+          const _Sub('Panel'),
+          PanelCard(_panel, onAct: (_) {}),
         ],
       ),
     ),
@@ -426,6 +429,45 @@ const _childFailed = ChildResult(
   childId: 'child-9a1f',
   task: 'Survey quota handling in Codex',
   state: WorkState.failed,
+);
+
+final _panel = PanelItem(
+  panelId: 'quota',
+  title: 'Quota bar',
+  at: _t0,
+  surface: Surface.fromJson({
+    'v': 1,
+    'children': [
+      {
+        'type': 'text',
+        'text': 'Keep the last figure while reconnecting.',
+        'tone': 'muted',
+      },
+      {
+        'type': 'toggle',
+        'id': 'keep_last',
+        'value': true,
+        'label': 'Keep last figure',
+      },
+      {
+        'type': 'choice',
+        'id': 'stale',
+        'value': 'dim',
+        'options': [
+          {'value': 'dim', 'label': 'Dim'},
+          {'value': 'hide', 'label': 'Hide'},
+        ],
+      },
+      {'type': 'field', 'id': 'note', 'value': 'Shown in the header'},
+      {
+        'type': 'button',
+        'id': 'apply',
+        'label': 'Apply',
+        'kind': 'primary',
+        'value': 'apply',
+      },
+    ],
+  }),
 );
 
 List<TranscriptItem> _listItems() => [

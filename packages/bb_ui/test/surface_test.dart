@@ -547,6 +547,36 @@ void main() {
     );
   });
 
+  testWidgets('a lone button or choice keeps its own width', (tester) async {
+    await _pump(
+      tester,
+      SurfaceView(
+        Surface.fromJson({
+          'v': 1,
+          'children': [
+            {
+              'type': 'choice',
+              'id': 'stale',
+              'value': 'dim',
+              'options': [
+                {'value': 'dim', 'label': 'Dim'},
+                {'value': 'hide', 'label': 'Hide'},
+              ],
+            },
+            {'type': 'button', 'id': 'go', 'label': 'Go'},
+          ],
+        }),
+      ),
+    );
+    for (final control in [
+      find.byType(Segmented<Object?>),
+      find.byKey(const ValueKey('go')),
+    ]) {
+      expect(tester.getSize(control).width, lessThan(210));
+      expect(tester.getTopLeft(control).dx, 0);
+    }
+  });
+
   testWidgets('toggle, segmented, menu, button and list tap send intents', (
     tester,
   ) async {

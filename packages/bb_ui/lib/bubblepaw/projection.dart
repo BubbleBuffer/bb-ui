@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../chat_model.dart';
+import '../surface/surface_model.dart';
 
 import 'wire_text.dart';
 
@@ -168,6 +169,12 @@ final class BubblePawProjection {
     }
     for (final marker in compactions) {
       if (items.every((item) => item.id != marker.id)) place(marker);
+    }
+    for (final entry in state.entries) {
+      if (!entry.key.startsWith('panel:') || entry.value == null) continue;
+      final line = _panel(entry.key, entry.value);
+      if (line == null || items.any((item) => item.id == line.id)) continue;
+      place(line);
     }
     final stream = _Session(
       rawSeq,
@@ -464,6 +471,25 @@ final class BubblePawProjection {
           ),
         ];
       case 'host_state_changed':
+        final key = wire['key'];
+        if (key is String && key.startsWith('panel:')) {
+          final value = wire['value'];
+          if (value == null) {
+            final match = _panelKey.firstMatch(key);
+            if (match == null) return const [];
+            return [
+              PanelRemoved(
+                seq: seq,
+                chat: chat,
+                at: at,
+                panelId: match.group(1)!,
+              ),
+            ];
+          }
+          final panel = _panel(key, value);
+          if (panel == null) return const [];
+          return [PanelUpdated(seq: seq, chat: chat, at: at, panel: panel)];
+        }
         if (wire['key'] == 'todo') {
           return [
             PlanUpdated(
@@ -557,6 +583,31 @@ final class BubblePawProjection {
 }
 
 final _unknownTime = DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
+final _panelKey = RegExp(r'^panel:([a-z0-9][a-z0-9_-]{0,39})$');
+
+PanelItem? _panel(String key, Object? value) {
+  final match = _panelKey.firstMatch(key);
+  if (match == null || value is! Map<String, Object?>) return null;
+  final wire = _map(value);
+  final id = wire['id'];
+  final title = wire['title'];
+  final surface = wire['surface'];
+  final shownAt = _time(wire['shown_at']);
+  if (id is! String ||
+      id != match.group(1) ||
+      title is! String ||
+      surface is! Map<String, Object?> ||
+      shownAt == null ||
+      !shownAt.isUtc) {
+    return null;
+  }
+  return PanelItem(
+    panelId: id,
+    title: title,
+    surface: Surface.fromJson(surface),
+    at: shownAt,
+  );
+}
 
 int _base(int seq) {
   // v0.2.2 store_serving.rs caps source cursors at (1 << 53) - 1. Scaling

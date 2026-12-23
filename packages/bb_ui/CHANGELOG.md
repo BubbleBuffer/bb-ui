@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.32.0
 
 - Copying twice within two seconds keeps the check for two seconds after the
   second press.
 - `SurfaceView` draws `chart` (line or bars, with the new `Sparkline.bars`),
   `table` and `checklist` nodes; the checklist sends the same
   `SurfaceIntent(id, newChecked)` a toggle sends.
+- Panels in the transcript: `PanelItem` (`panel:<id>`) draws `PanelCard`, a
+  `BlockCard` with the panel title and a `SurfaceView`; its controls call
+  `AgentBackend.actOnPanel` (`panel.act`) when the backend declares
+  `KitCapability.panels`. BubblePaw projects `panel:<id>` host state into it.
+- `SurfaceView` no longer stretches a button or a choice that stands alone.
 
 ## 0.31.0
 
