@@ -50,6 +50,9 @@ class Sparkline extends StatelessWidget {
   );
 }
 
+/// A line needs two points; a single bar already shows a value.
+const _minLinePoints = 2;
+
 class _SparklinePainter extends CustomPainter {
   const _SparklinePainter(this.values, this.color, {required this.bars});
   final List<double> values;
@@ -58,7 +61,7 @@ class _SparklinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (values.length < (bars ? 1 : 2)) return;
+    if (values.length < (bars ? 1 : _minLinePoints)) return;
     var lo = values.first, hi = values.first;
     for (final v in values) {
       if (v < lo) lo = v;

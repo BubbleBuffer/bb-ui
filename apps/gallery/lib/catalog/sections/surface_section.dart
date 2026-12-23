@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import '../catalog_model.dart';
 
 const _progressShare = 0.6;
+const _buildSeconds = [4, 6, 5, 8, 7, 9, 6, 10];
+const _queuedJobs = [2, 4, 3, 5, 6, 4];
 
 final surfaceSection = CatalogSection('surface', 'Surface', [
   CatalogEntry(
@@ -268,13 +270,13 @@ final surfaceSection = CatalogSection('surface', 'Surface', [
                     'children': [
                       {
                         'type': 'chart',
-                        'values': [4, 6, 5, 8, 7, 9, 6, 10],
+                        'values': _buildSeconds,
                         'label': 'Last 8 builds',
                         'value': '10 s',
                       },
                       {
                         'type': 'chart',
-                        'values': [2, 4, 3, 5, 6, 4],
+                        'values': _queuedJobs,
                         'label': 'Queue',
                         'value': '6 jobs',
                         'style': 'bars',
