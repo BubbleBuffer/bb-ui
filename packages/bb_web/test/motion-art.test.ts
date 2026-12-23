@@ -11,33 +11,38 @@ interface Samples {
   cases: {
     name: string;
     start: string;
-    changes: { at: number; state: string }[];
+    tolerance?: Partial<Record<(typeof channels)[number], number>>;
+    changes: ({ at: number } & ({ state: string } | { action: string }))[];
     samples: { t: number; parts: Record<string, Partial<Record<(typeof channels)[number], number>>> }[];
   }[];
 }
 
-test('states move as the shared samples say', () => {
-  const file = new URL('../../../parity/motion/copy-check.samples.json', import.meta.url);
-  const { tolerance, cases } = JSON.parse(fs.readFileSync(file, 'utf8')) as Samples;
-  assert.ok(cases.length > 0);
-  for (const { name, start, changes, samples } of cases) {
-    const m = createMotion(copyCheck, start);
-    const waiting = [...changes];
-    for (const { t, parts } of samples) {
-      while (waiting[0] && waiting[0].at <= t) {
-        const { at, state } = waiting.shift()!;
-        m.to(state, at);
+test('states and actions move as the shared samples say', () => {
+  for (const [name, art] of [['copy-check', copyCheck], ['bell', bell]] as const) {
+    const file = new URL(`../../../parity/motion/${name}.samples.json`, import.meta.url);
+    const { tolerance, cases } = JSON.parse(fs.readFileSync(file, 'utf8')) as Samples;
+    assert.ok(cases.length > 0);
+    for (const run of cases) {
+      const m = createMotion(art, run.start);
+      const waiting = [...run.changes];
+      for (const { t, parts } of run.samples) {
+        while (waiting[0] && waiting[0].at <= t) {
+          const change = waiting.shift()!;
+          if ('action' in change) m.play(change.action, change.at);
+          else m.to(change.state, change.at);
+        }
+        const { values } = m.at(t);
+        for (const [id, want] of Object.entries(parts)) {
+          const row = values[art.parts.findIndex((p) => p.id === id)]!;
+          channels.forEach((channel, i) => {
+            const value = want[channel];
+            const room = run.tolerance?.[channel] ?? tolerance;
+            if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= room, `${run.name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
+          });
+        }
       }
-      const { values } = m.at(t);
-      for (const [id, want] of Object.entries(parts)) {
-        const row = values[copyCheck.parts.findIndex((p) => p.id === id)]!;
-        channels.forEach((channel, i) => {
-          const value = want[channel];
-          if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= tolerance, `${name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
-        });
-      }
+      assert.equal(m.at(3).moving, false);
     }
-    assert.equal(m.at(3).moving, false);
   }
 });
 
