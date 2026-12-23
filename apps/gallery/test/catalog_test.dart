@@ -74,6 +74,7 @@ const _allowlist = {
   'OutlineMoreButton': 'chat widget shown in the agent gallery app',
   'OutlineSectionDivider': 'chat widget shown in the agent gallery app',
   'OutlineWhereStrip': 'chat widget shown in the agent gallery app',
+  'PanelCard': 'chat widget shown in the agent gallery app',
   'PlanChecklist': 'chat widget shown in the agent gallery app',
   'ProviderList': 'chat widget shown in the agent gallery app',
   'ProviderSettings': 'chat widget shown in the agent gallery app',

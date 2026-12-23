@@ -11,6 +11,7 @@
   `BlockCard` with the panel title and a `SurfaceView`; its controls call
   `AgentBackend.actOnPanel` (`panel.act`) when the backend declares
   `KitCapability.panels`. BubblePaw projects `panel:<id>` host state into it.
+- `SurfaceView` no longer stretches a button or a choice that stands alone.
 
 ## 0.31.0
 

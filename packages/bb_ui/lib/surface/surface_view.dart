@@ -96,7 +96,8 @@ Widget _buildNode(
 }
 
 // Nodes below each other. Rows and sections bring their own space; anything
-// else gets a gap from what is above it.
+// else gets a gap from what is above it. A button or a choice keeps its own
+// width.
 List<Widget> _stack(
   BuildContext context,
   List<SurfaceNode> nodes, {
@@ -104,7 +105,13 @@ List<Widget> _stack(
 }) => [
   for (final (i, node) in nodes.indexed) ...[
     if (i > 0 && node is! RowNode && node is! SectionNode) const Gap(Space.md),
-    _buildNode(context, node, firstOfSurface: surface && i == 0),
+    if (node is ButtonNode || node is ChoiceNode)
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: _buildNode(context, node),
+      )
+    else
+      _buildNode(context, node, firstOfSurface: surface && i == 0),
   ],
 ];
 
