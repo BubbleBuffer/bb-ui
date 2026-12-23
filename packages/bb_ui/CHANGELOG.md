@@ -13,6 +13,7 @@
   control around them is pressed.
 - `EdgeStrip` is 3 px taller, for its visible side.
 - A ringing bell is no longer cut off at the edge of its icon.
+- The composer cuts off a long model name instead of shrinking the whole button.
 
 ## 0.30.0
 
