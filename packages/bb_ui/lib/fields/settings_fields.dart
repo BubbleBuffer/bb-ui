@@ -164,13 +164,15 @@ class CopyableText extends StatefulWidget {
 
 class _CopyableTextState extends State<CopyableText> {
   bool _copied = false;
+  int _presses = 0;
 
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: widget.text));
     if (!mounted) return;
+    final press = ++_presses;
     setState(() => _copied = true);
     await Future<void>.delayed(Motion.confirm);
-    if (mounted) setState(() => _copied = false);
+    if (mounted && press == _presses) setState(() => _copied = false);
   }
 
   @override

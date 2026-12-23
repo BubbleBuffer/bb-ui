@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Copying twice within two seconds keeps the check for two seconds after the
+  second press.
+
 ## 0.31.0
 
 - The rest of the kit has the block look: the command palette, toasts, notices,
