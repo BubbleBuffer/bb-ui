@@ -378,6 +378,14 @@ final Map<String, _Reader> _readers = {
     itemId: j.str('itemId'),
     reason: j.strOpt('reason'),
   ),
+  'panel.updated': (j, seq, chat, at) => PanelUpdated(
+    seq: seq,
+    chat: chat,
+    at: at,
+    panel: PanelItem.fromJson(j.obj('panel')),
+  ),
+  'panel.removed': (j, seq, chat, at) =>
+      PanelRemoved(seq: seq, chat: chat, at: at, panelId: j.str('panelId')),
   'gap': (j, seq, chat, at) =>
       GapEvent(seq: seq, chat: chat, at: at, skipped: j.intOpt('skipped')),
 };
@@ -1576,6 +1584,47 @@ final class InterruptedAdded extends KitEvent {
 
   @override
   Json payload() => {'itemId': itemId, 'reason': reason};
+}
+
+/// A panel appeared or changed: adds a `PanelItem` or replaces the one with
+/// the same panel id, in place.
+final class PanelUpdated extends KitEvent {
+  /// Creates the event.
+  const PanelUpdated({
+    required super.seq,
+    required super.chat,
+    required this.panel,
+    super.at,
+  });
+
+  /// The panel item.
+  final PanelItem panel;
+
+  @override
+  String get kind => 'panel.updated';
+
+  @override
+  Json payload() => {'panel': panel.toJson()};
+}
+
+/// A panel closed: removes its `PanelItem` from the transcript.
+final class PanelRemoved extends KitEvent {
+  /// Creates the event.
+  const PanelRemoved({
+    required super.seq,
+    required super.chat,
+    required this.panelId,
+    super.at,
+  });
+
+  /// The closed host panel id.
+  final String panelId;
+
+  @override
+  String get kind => 'panel.removed';
+
+  @override
+  Json payload() => {'panelId': panelId};
 }
 
 /// Events were missed (a reconnect, a lagging subscriber, or a change such

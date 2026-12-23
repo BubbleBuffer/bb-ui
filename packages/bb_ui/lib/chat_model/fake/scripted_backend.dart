@@ -554,6 +554,21 @@ final class ScriptedBackend
   }
 
   @override
+  Future<void> actOnPanel(
+    String chatId,
+    String panelId,
+    String control,
+    Object? value,
+  ) async {
+    _command(
+      'actOnPanel',
+      [chatId, panelId, control, value],
+      chatId: chatId,
+      needs: KitCapability.panels,
+    );
+  }
+
+  @override
   Future<void> rename(String chatId, String title) async {
     _command(
       'rename',

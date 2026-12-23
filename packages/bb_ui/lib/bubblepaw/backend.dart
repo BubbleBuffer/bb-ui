@@ -82,6 +82,7 @@ final class BubblePawBackend
         if (backend.features.contains('context')) KitCapability.context,
         if (backend.features.contains('question.answer_child'))
           KitCapability.answerChildQuestion,
+        if (backend.features.contains('panel')) KitCapability.panels,
         if (backend.features.contains('child.cancel')) KitCapability.children,
         if (backend.features.contains('providers.list'))
           KitCapability.providers,
@@ -731,6 +732,22 @@ final class BubblePawBackend
   }
 
   @override
+  Future<void> actOnPanel(
+    String chatId,
+    String panelId,
+    String control,
+    Object? value,
+  ) async {
+    _require(KitCapability.panels);
+    await _request('panel.act', {
+      'session_id': chatId,
+      'panel_id': panelId,
+      'control': control,
+      'value': value,
+    });
+  }
+
+  @override
   Future<void> archive(String chatId, {bool archived = true}) =>
       _missing(KitCapability.archive);
   @override
@@ -1175,7 +1192,16 @@ final class _Watch {
       );
     }
     for (final item in snapshot.items) {
-      if (view.items.any((old) => old.id == item.id)) continue;
+      final old = view.items.where((old) => old.id == item.id).firstOrNull;
+      if (old != null) {
+        if (item is PanelItem && old is PanelItem && item != old) {
+          changes.add(
+            (seq) =>
+                PanelUpdated(seq: seq, chat: chatId, at: item.at, panel: item),
+          );
+        }
+        continue;
+      }
       if (item is UserMessage) {
         changes.add(
           (seq) => UserMessageAdded(
@@ -1210,6 +1236,24 @@ final class _Watch {
             tokensBefore: item.tokensBefore,
             tokensAfter: item.tokensAfter,
             detail: item.detail,
+          ),
+        );
+      } else if (item is PanelItem) {
+        changes.add(
+          (seq) =>
+              PanelUpdated(seq: seq, chat: chatId, at: item.at, panel: item),
+        );
+      }
+    }
+    for (final old in view.items) {
+      if (old is PanelItem &&
+          !snapshot.items.any((item) => item.id == old.id)) {
+        changes.add(
+          (seq) => PanelRemoved(
+            seq: seq,
+            chat: chatId,
+            at: old.at,
+            panelId: old.panelId,
           ),
         );
       }

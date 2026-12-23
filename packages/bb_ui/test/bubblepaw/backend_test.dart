@@ -393,6 +393,7 @@ void main() {
         KitCapability.queueEdit,
         KitCapability.archive,
         KitCapability.fork,
+        KitCapability.panels,
       ]) {
         expect(backend.capabilities.has(capability), isFalse);
       }
@@ -418,6 +419,28 @@ void main() {
       expect(backend.constraints.acceptsReferences, isFalse);
       expect(backend.constraints.followUpWhileRunning, isFalse);
       expect(backend.constraints.supportedQuestionKinds, isEmpty);
+    },
+  );
+
+  test(
+    'panel feature negotiates and panel.act sends the control value',
+    () async {
+      final peer = _BackendPeer()..features = ['sessions', 'events', 'panel'];
+      final backend = await peer.connect();
+      addTearDown(() => peer.close(backend));
+      expect(backend.capabilities.has(KitCapability.panels), isTrue);
+
+      await backend.actOnPanel('s1', 'quota', 'keep_last', false);
+      expect(peer.calls.last.method, 'panel.act');
+      expect(peer.calls.last.params, {
+        'session_id': 's1',
+        'panel_id': 'quota',
+        'control': 'keep_last',
+        'value': false,
+      });
+
+      await backend.actOnPanel('s1', 'quota', 'go', null);
+      expect(peer.calls.last.params['value'], isNull);
     },
   );
 

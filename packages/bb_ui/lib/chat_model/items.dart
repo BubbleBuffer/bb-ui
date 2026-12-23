@@ -3,6 +3,7 @@ library;
 
 import 'models.dart';
 import 'value.dart';
+import '../surface/surface_model.dart';
 
 /// One entry of a chat's transcript, in display order.
 ///
@@ -23,6 +24,7 @@ sealed class TranscriptItem extends KitValue {
     'compaction' => CompactionItem.fromJson(j),
     'childQuestion' => ChildQuestionItem.fromJson(j),
     'interrupted' => InterruptedItem.fromJson(j),
+    'panel' => PanelItem.fromJson(j),
     _ => null,
   };
 
@@ -455,6 +457,41 @@ final class InterruptedItem extends TranscriptItem {
 
   @override
   Json toJson() => _base({'reason': reason});
+}
+
+/// A panel the host shows in the transcript, where it first appeared.
+final class PanelItem extends TranscriptItem {
+  /// Creates a panel item for [panelId].
+  PanelItem({
+    required this.panelId,
+    required this.title,
+    required this.surface,
+    super.at,
+  }) : super(id: 'panel:$panelId');
+
+  /// Reads a panel item from JSON.
+  factory PanelItem.fromJson(Json j) => PanelItem(
+    panelId: j.str('panelId'),
+    title: j.str('title'),
+    surface: Surface.fromJson(j.obj('surface')),
+    at: j.timeOpt('at'),
+  );
+
+  /// The host panel id.
+  final String panelId;
+
+  /// The card's title.
+  final String title;
+
+  /// What the card draws below the title.
+  final Surface surface;
+
+  @override
+  String get type => 'panel';
+
+  @override
+  Json toJson() =>
+      _base({'panelId': panelId, 'title': title, 'surface': surface.toJson()});
 }
 
 /// A row of an [ActivityGroup].

@@ -28,7 +28,7 @@ there and which mockup parts it covers.
 |---|---|
 | `theme/` | `BbTheme`, `BbThemeScope`, `SizeClass` |
 | `status/` | `StatusMark` |
-| `transcript/` | items, activity and evidence rows, edits, diff, plan |
+| `transcript/` | items, activity and evidence rows, edits, diff, plan, panels |
 | `composer/` | composer, approval bar, queue row, picks |
 | `chrome/` | rail, header, crew strip, ledger |
 | `context/` | Context pane, meter bar, compaction marker |
@@ -49,9 +49,12 @@ with the crew strip, or a side column (the ledger) when the host gives one.
 It opens a `ChatFeed`, closes it when the chat or backend changes, and maps
 every user action to a backend command (approve, deny, answer, steer or queue,
 cancel, edit or remove a queued input, undo an edit, resume, fork, archive,
-pick model or profile). A command that fails shows the error's message in a
-dismissible line; a failed send gives the text back to the composer. Optional
-controls the backend's `capabilities` lack are hidden. Send, Stop and approval
+pick model or profile, act on a panel control). A command that fails shows the
+error's message in a dismissible line; a failed send gives the text back to
+the composer. Optional controls the backend's `capabilities` lack are hidden
+(a panel without `panels` draws its controls disabled). `panel:<id>` host
+state appears in the transcript as a `PanelCard` block card with the title and
+a `SurfaceView`; `panel.act` changes call `actOnPanel`. Send, Stop and approval
 actions default to their corresponding capabilities; `paneActions` can
 explicitly override them. For a read-only backend, the messages and pending approvals stay, while Send, Stop and Approve, For session
 and Deny are drawn disabled and cannot be invoked (the composer field is

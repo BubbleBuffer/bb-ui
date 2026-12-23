@@ -82,6 +82,9 @@ enum KitCapability {
   /// `waitingForAnswer`.
   answerChildQuestion,
 
+  /// Panels in the transcript, and `panel.act`.
+  panels,
+
   /// `send` and `followup`.
   send,
 
@@ -525,6 +528,16 @@ abstract interface class AgentBackend implements ChatReader {
     String childId,
     String questionId,
     String text,
+  );
+
+  /// Acts on a control in [panelId]'s surface. Needs the `panels`
+  /// capability. [control] is the control's id and [value] its new value; a
+  /// button without a value of its own sends null.
+  Future<void> actOnPanel(
+    String chatId,
+    String panelId,
+    String control,
+    Object? value,
   );
 
   /// Renames the chat.

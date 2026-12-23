@@ -615,6 +615,11 @@ class _AgentChatPaneState extends State<AgentChatPane> {
               () => backend.answerChildQuestion(_id, childId, questionId, text),
             )
           : null,
+      onPanelAct: _caps.has(KitCapability.panels)
+          ? (panelId, intent) => _run(
+              () => backend.actOnPanel(_id, panelId, intent.id, intent.value),
+            )
+          : null,
       onResume: _caps.has(KitCapability.resume)
           ? () => _run(() => backend.resume(_id))
           : null,
