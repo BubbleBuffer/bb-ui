@@ -527,9 +527,8 @@ class _AgentChatPaneState extends State<AgentChatPane> {
 
   void _actOnPanel(String panelId, SurfaceIntent intent) {
     final backend = widget.backend, id = _id;
-    Future<bool> act() => _run(
-      () => backend.actOnPanel(id, panelId, intent.id, intent.value),
-    );
+    Future<bool> act() =>
+        _run(() => backend.actOnPanel(id, panelId, intent.id, intent.value));
     final waiting = _panelActs[panelId];
     final next = waiting == null
         ? act()
