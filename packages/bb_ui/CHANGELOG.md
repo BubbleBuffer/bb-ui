@@ -35,6 +35,11 @@
   stays put while messages load above it.
 - A transcript returns to where it was however long it is.
 
+- **Breaking:** `bubblepaw.dart` is gone. The BubblePaw adapter lives in
+  BubblePaw Desktop, its only user. The chat knows no app's protocol: feed it
+  through `LocalChat` or an `AgentBackend` of the app's own. The agent gallery
+  has no live mode any more.
+
 ## 0.35.0
 
 - Icons below 24 px have a drawing of their own: thicker lines, fewer corners

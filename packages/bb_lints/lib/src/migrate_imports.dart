@@ -54,8 +54,6 @@ final _moved = <String, String>{
   'package:agent_kit/testing.dart': 'package:bb_ui/chat_testing.dart',
   'package:agent_kit_core/agent_kit_core.dart': 'package:bb_ui/chat_model.dart',
   'package:agent_kit_core/fake.dart': 'package:bb_ui/chat_fake.dart',
-  'package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart':
-      'package:bb_ui/bubblepaw.dart',
   for (final name in _folded) 'package:bb_ui/$name.dart': _kit,
 };
 

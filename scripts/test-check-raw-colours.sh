@@ -34,7 +34,7 @@ expect pass 'no files' packages/bb_ui/lib/chat/a.dart "$clean"
 expect fail 'hex literal in chat' packages/bb_ui/lib/chat/a.dart 'const c = Color(0xFF112233);'
 expect fail 'hex literal with spaces' packages/bb_ui/lib/chat/a.dart 'const c = Color ( 0xFF112233 );'
 expect fail 'fromARGB in chat_model' packages/bb_ui/lib/chat_model/a.dart 'final c = Color.fromARGB(255, 1, 2, 3);'
-expect fail 'fromRGBO in bubblepaw' packages/bb_ui/lib/bubblepaw/a.dart 'final c = Color.fromRGBO(1, 2, 3, 1);'
+expect fail 'fromRGBO in chat_model' packages/bb_ui/lib/chat_model/a.dart 'final c = Color.fromRGBO(1, 2, 3, 1);'
 expect fail 'Color.from in the gallery' apps/agent_gallery/lib/a.dart 'final c = Color.from(alpha: 1, red: 0, green: 0, blue: 0);'
 expect fail 'decimal literal' apps/agent_gallery/lib/a.dart 'final c = Color(4278190080);'
 expect pass 'palette roles' apps/agent_gallery/lib/a.dart "$clean"

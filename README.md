@@ -14,7 +14,7 @@ the [0.28 migration guide](docs/migration-0.28.md).
 | Package | Purpose |
 | --- | --- |
 | `packages/bb_tokens` | Colours, typography, spacing, radii, motion and themes |
-| `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, editor controls, and the agent kit's chat model, widgets and BubblePaw adapter |
+| `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, editor controls, and the agent kit's chat model and widgets |
 | `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)), held to the Flutter kit by [parity checks](parity/README.md) |
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, and the 0.8 migrate tool |
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
@@ -22,8 +22,7 @@ the [0.28 migration guide](docs/migration-0.28.md).
 | `apps/agent_gallery` | The agent kit's gallery on the scripted fake backend |
 | `apps/gallery` | The component catalog (every widget, live) and Linux golden tests |
 
-The agent kit (pure Dart chat model, Flutter chat widgets and BubblePaw
-adapter) lives inside `packages/bb_ui`; see [the agent-kit docs](docs/agent-kit/README.md)
+The agent kit (pure Dart chat model and Flutter chat widgets) lives inside `packages/bb_ui`; see [the agent-kit docs](docs/agent-kit/README.md)
 and the [0.26 migration guide](docs/migration-0.26.md). The agent-specific
 gallery is `apps/agent_gallery`. The palette still records its original
 `agent-kit` design profile; the move does not silently change that profile or

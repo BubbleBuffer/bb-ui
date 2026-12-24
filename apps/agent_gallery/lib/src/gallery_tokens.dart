@@ -41,9 +41,6 @@ abstract final class Specimen {
   /// a detail.
   static const double statusName = 96, statusMark = 170, statusDetail = 190;
 
-  /// The live gallery's message column.
-  static const double liveMessage = 480;
-
   /// The toolbar's width readout and width slider.
   static const double widthReadout = 64, widthSlider = 200;
 

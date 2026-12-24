@@ -1,7 +1,7 @@
 # bb_ui
 
 Flutter primitives without Material, using `bb_tokens`, plus the agent kit's
-chat model, widgets and BubblePaw adapter. Version 0.16.0 builds every
+chat model and widgets. Version 0.16.0 builds every
 primitive from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
 [0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of
@@ -46,7 +46,7 @@ medium: ..., expanded: ...)`.
 
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
-`chat_testing.dart`, `bubblepaw.dart`, `search.dart`, `palette.dart`,
+`chat_testing.dart`, `search.dart`, `palette.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
 `viewport.dart`, `devices.dart`, `pairing.dart` and `session.dart`. Apps import only those public libraries, never a file
 inside a group folder; files inside `lib/<group>/` may move between releases.
@@ -79,9 +79,6 @@ The agent kit lives in the same package:
   history, outline, workspace, status and `BbTheme`), and it exports
   `chat_model.dart`. `package:bb_ui/bb_ui.dart` does not, and an app that
   never imports it ships none of it.
-- `package:bb_ui/bubblepaw.dart`: the pure Dart BubblePaw stdio JSON-RPC
-  backend adapter. It uses `dart:io`, so it is not exported by `bb_ui.dart` or
-  `chat.dart`.
 
 `package:bb_ui/chat_fake.dart` is the scripted fake backend for galleries and
 tests, and `package:bb_ui/chat_testing.dart` loads the bundled fonts for
