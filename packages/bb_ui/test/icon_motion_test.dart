@@ -6,7 +6,6 @@ import 'dart:ui' as ui;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/foundation/motion_values.dart';
-import 'package:bb_ui/icons/bubble_paths.g.dart';
 import 'package:bb_ui/icons/icon_motion.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -74,17 +73,17 @@ void main() {
         for (final s in path.split(RegExp('(?=M)')))
           if (s.isNotEmpty) (width ?? 0, s),
     };
-    for (final MapEntry(key: icon, value: moving) in icoMotions.entries) {
-      if (moving.action == null) continue;
-      final parts = moving.art.parts.values;
+    for (final icon in Ico.values) {
+      if (icon.action == null) continue;
+      final parts = icon.art!.parts.values;
       expect(
         strokes(parts.map((p) => (p.width, p.d))),
-        strokes(bubbleRegular[icoDrawings[icon]]!.map((s) => (s.$1, s.$2))),
+        strokes(icon.drawing.regular.map((s) => (s.$1, s.$2))),
         reason: '${icon.name}, regular',
       );
       expect(
         strokes(parts.map((p) => (p.smallWidth ?? p.width, p.small ?? p.d))),
-        strokes(bubbleSmall[icoDrawings[icon]]!.map((s) => (s.$1, s.$2))),
+        strokes(icon.drawing.small.map((s) => (s.$1, s.$2))),
         reason: '${icon.name}, small',
       );
     }

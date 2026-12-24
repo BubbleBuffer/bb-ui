@@ -5,15 +5,11 @@ import 'dart:ui' show PictureRecorder;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/foundation/local_intent.dart';
-import 'package:bb_ui/icons/bubble_paths.g.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('every Ico has a drawing, and every drawing is used and paints', () {
-    expect(icoDrawings.keys.toSet(), Ico.values.toSet());
-    expect(icoDrawings.values.toSet(), bubbleRegular.keys.toSet());
-    expect(bubbleSmall.keys.toSet(), bubbleRegular.keys.toSet());
+  test('every Ico paints, at both sizes', () {
     final canvas = Canvas(PictureRecorder());
     const ink = Color(0xFF000000);
     for (final icon in Ico.values) {

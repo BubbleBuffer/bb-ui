@@ -44,4 +44,15 @@ void main() {
       expect(files.where((f) => kept.any(f.startsWith)), isEmpty);
     });
   }
+
+  test('only surfaces, which name icons in data, bring every icon', () {
+    final all = [
+      for (final file in Directory('lib').listSync(recursive: true))
+        if (file is File &&
+            file.path.endsWith('.dart') &&
+            RegExp(r'\bIco\.values\b|<Ico, ').hasMatch(file.readAsStringSync()))
+          file.path.replaceAll(r'\', '/'),
+    ];
+    expect(all, ['lib/surface/surface_view.dart']);
+  });
 }

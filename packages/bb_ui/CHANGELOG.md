@@ -5,6 +5,14 @@
 - The web kit draws its moving icons with round line ends again, like the still
   ones. The Flutter kit always did.
 
+- An app's build carries only the icons it names, not all of them. `icoDrawings`
+  is gone: every `Ico` has its own `drawing`, `art` and `action`.
+- `CommandPaletteActions` and its intent live in `palette.dart`, no longer in
+  `actions.dart`; `bb_ui.dart` exports both. A button does not bring the palette.
+- `LocalChat` shows a chat from plain calls, without a backend.
+  `AgentBackendBase` leaves out what a host cannot do.
+- `Toggle` takes focus, Enter and Space.
+
 ## 0.35.0
 
 - Icons below 24 px have a drawing of their own: thicker lines, fewer corners

@@ -13,22 +13,18 @@ const pkg = path.resolve(here, '..');
 const check = process.argv.includes('--check');
 const read = (name) => fs.readFileSync(path.resolve(pkg, '../bb_ui/lib/icons', name), 'utf8').replaceAll('\r\n', '\n');
 
-const drawingOf = [...read('bubble_icons.dart').matchAll(/^  Ico\.(\w+): '([\w-]+)',$/gm)].map((m) => [m[1], m[2]]);
-const enumBody = /enum Ico \{([\s\S]*?)\n\}/.exec(read('icons.dart'))[1];
-const names = [...enumBody.matchAll(/^\s*(\w+),/gm)].map((m) => m[1]);
-if (names.join() !== drawingOf.map(([n]) => n).join()) throw new Error('icoDrawings does not list every Ico in order');
-
-/** The strokes of one set: [width, path], width 0 for a filled shape, and a third item for a bean. */
-const paths = read('bubble_paths.g.dart');
-function strokes(set) {
-  const body = new RegExp(`const ${set} = [^{]*\\{([\\s\\S]*?)\\n\\};`).exec(paths)[1];
-  return Object.fromEntries([...body.matchAll(/^  '([\w-]+)': \[([\s\S]*?)^  \],/gm)].map((m) => [
-    m[1],
-    [...m[2].matchAll(/\(([\d.]+), '([^']*)', bean: (true|false)\)/g)].map((s) => (s[3] === 'true' ? [Number(s[1]), s[2], 1] : [Number(s[1]), s[2]])),
-  ]));
+/** The strokes of every drawing: [width, path], width 0 for a filled shape, and a third item for a bean. */
+const regular = {};
+const small = {};
+const strokes = (list) => [...list.matchAll(/\(([\d.]+), '([^']*)', bean: (true|false)\)/g)].map((s) => (s[3] === 'true' ? [Number(s[1]), s[2], 1] : [Number(s[1]), s[2]]));
+for (const [, name, big, little] of read('bubble_paths.g.dart').matchAll(/^const BubbleDrawing (\w+) = \(\n  regular: \[\n([\s\S]*?)^  \],\n  small: \[\n([\s\S]*?)^  \],\n\);/gm)) {
+  regular[name] = strokes(big);
+  small[name] = strokes(little);
 }
-const regular = strokes('bubbleRegular');
-const small = strokes('bubbleSmall');
+const enumBody = /enum Ico \{([\s\S]*?);/.exec(read('icons.dart'))[1];
+const drawingOf = [...enumBody.matchAll(/^  (\w+)\(\s*drawn\.(\w+)/gm)].map((m) => [m[1], m[2]]);
+const names = drawingOf.map(([n]) => n);
+if (names.length !== [...enumBody.matchAll(/^  \w+\(/gm)].length) throw new Error('an Ico has no drawing');
 for (const [n, d] of drawingOf) if (!regular[d]?.length || !small[d]?.length) throw new Error(`Ico.${n}: no drawing ${d}`);
 
 // The details' apricot, one colour in light and dark.
