@@ -7,10 +7,11 @@
 // surface's controls draw disabled.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../surface/surface_view.dart';
+import '../theme/theme.dart';
 
 final IntentAction<SurfaceIntent> _disabledPanelIntent =
     IntentAction<SurfaceIntent>((_, _) {}, enabled: (_) => false);

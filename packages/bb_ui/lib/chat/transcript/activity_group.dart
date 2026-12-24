@@ -9,12 +9,16 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
+import '../shared/kit_parts.dart' show shortenPath;
+import '../shared/row_parts.dart';
+import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import 'transcript_support.dart';
+import '../theme/theme.dart';
+import 'exec_output.dart';
 
 /// Builds the summary line of a group; see [activitySummary].
 typedef ActivitySummaryBuilder = String Function(ActivityGroup group);

@@ -7,11 +7,13 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../shared/format.dart';
-import '../transcript/transcript_support.dart' show formatDuration;
+import '../shared/row_parts.dart' show formatDuration;
+import '../status/status.dart';
+import '../theme/theme.dart';
 
 class _StopIntent extends Intent {
   const _StopIntent();

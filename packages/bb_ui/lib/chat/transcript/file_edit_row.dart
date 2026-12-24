@@ -5,13 +5,15 @@
 import 'dart:async' show FutureOr;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
-import 'transcript_support.dart';
+import '../theme/theme.dart';
+import 'diff_view.dart';
 
 /// The default number of unchanged lines kept around each change.
 const _defaultContextLines = 3;

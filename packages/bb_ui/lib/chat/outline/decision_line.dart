@@ -1,8 +1,9 @@
 // A decision: a ◆ mark and the sentence that was decided.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
+
+import '../theme/theme.dart';
 
 /// The decision line. [peek] keeps it to one clipped line (a folded face);
 /// [boxed] sets it on a quiet panel. The caller spaces it.

@@ -5,14 +5,15 @@
 // Not exported from the barrel.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
-import '../transcript/transcript_support.dart';
+import '../theme/theme.dart';
 import 'context_parts.dart';
 import 'context_support.dart';
 

@@ -4,12 +4,13 @@
 // "Show all N lines" and "Open full output".
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
-import 'transcript_support.dart';
+import '../theme/theme.dart';
 
 /// The default number of output lines shown before "Show all".
 const _defaultClampLines = 5;

@@ -12,13 +12,18 @@
 import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
+import '../shared/row_parts.dart';
 import '../theme/kit_tokens.dart';
-import 'transcript_support.dart';
+import '../theme/theme.dart';
+import 'edits_card.dart';
+import 'plan_checklist.dart';
+import 'transcript_item.dart';
+import 'turn_end.dart';
 
 /// How near the bottom (px) still counts as following the tail.
 const _followThreshold = 24.0;

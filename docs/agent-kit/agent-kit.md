@@ -30,7 +30,11 @@ there and which mockup parts it covers.
 | `history/` | compacted history: chapter, episode and legacy cards, the boundary hairline, `HistoryController` |
 | `workspace/` | split tree, panes, docking, edge tabs |
 | `compositions/` | `AgentWorkbench`, `AgentChatPane` |
-| `shared/` | internal helpers: path segments, the one icon drawing (`kit_icon.dart`) |
+| `shared/` | internal helpers: buttons, waiting label and path text (`kit_parts.dart`), row glyphs and formatting (`row_parts.dart`), path segments, the one icon drawing (`kit_icon.dart`) |
+
+A file in here imports the groups it uses, never `chat.dart`, and what two
+groups share goes to `shared/`. `test/import_boundary_test.dart` fails when
+imports run in a circle through two folders, anywhere in `bb_ui`.
 
 ## Compositions
 

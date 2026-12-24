@@ -7,14 +7,15 @@
 // the outline's chapter card.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
-import '../context/context_support.dart' show glyphCtxMessage;
 import '../../foundation/local_intent.dart';
+import '../outline/outline.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
 import '../theme/kit_tokens.dart';
-import '../transcript/transcript_support.dart';
+import '../theme/theme.dart';
+import 'history_controller.dart';
 import 'history_model.dart';
 
 /// Builds the original messages of [episode] for its card (the host's
@@ -799,7 +800,7 @@ class _PointLine extends StatelessWidget {
         color: ink,
       ),
       HistoryPointKind.question => Icon20(
-        glyphCtxMessage,
+        Ico.comment,
         size: IconSize.xs,
         color: ink,
       ),

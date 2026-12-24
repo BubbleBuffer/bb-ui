@@ -4,12 +4,13 @@
 // images, syntax colours) is a host's own MarkdownRenderer.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
+import '../shared/row_parts.dart';
 import '../theme/kit_tokens.dart';
-import 'transcript_support.dart';
+import '../theme/theme.dart';
+import 'code_block.dart';
 
 /// How many characters a backslash escape spans.
 const _escapeLength = 2;

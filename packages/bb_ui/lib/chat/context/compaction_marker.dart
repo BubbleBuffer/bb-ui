@@ -4,13 +4,15 @@
 // accent: it is not a request.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
-import '../transcript/transcript_support.dart';
+import '../status/status.dart';
+import '../theme/theme.dart';
 import 'context_support.dart';
 
 /// The line for [item]. [onView] opens the Context pane on Now; without it

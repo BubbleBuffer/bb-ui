@@ -30,7 +30,7 @@ The open diff keeps 3 unchanged lines around each change (`contextLines`, null f
 | `onOpen` | `VoidCallback?` | "Open". For a created file it is the only action, when set. For modified and deleted files it is drawn only when `openEveryEdit` is true. |
 | `openEveryEdit` | `bool` | Default false. Adds "Open" beside "Review diff" on modified and deleted files. |
 
-Wording: the name is `edit.label` if set. Otherwise it is "Edited", "Created" or "Deleted" followed by `tailPath(diff.path)`, the last two segments of the path (`transcript_support.dart`). `+N` (constructive ink) and `−N` (danger ink) appear when the counts are above zero.
+Wording: the name is `edit.label` if set. Otherwise it is "Edited", "Created" or "Deleted" followed by `tailPath(diff.path)`, the last two segments of the path (`row_parts.dart`). `+N` (constructive ink) and `−N` (danger ink) appear when the counts are above zero.
 
 An undone edit (`undone: true`) draws no buttons at all: no Review diff, no Open, no Undo. Its name is struck through and "Undone" is shown in their place.
 

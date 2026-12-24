@@ -2,11 +2,11 @@
 // mono type without ligatures, and formatting helpers.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
-import '../shared/format.dart';
-import '../shared/path_segments.dart';
+import '../theme/theme.dart';
+import 'format.dart';
+import 'path_segments.dart';
 
 const Ico glyphChevronDown = Ico.chevronDown;
 const Ico glyphChevronRight = Ico.chevronRight;

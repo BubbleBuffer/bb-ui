@@ -5,10 +5,10 @@
 import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/kit_tokens.dart';
+import '../theme/theme.dart';
 
 /// How long a jump's target pulses.
 const _pulseDuration = Duration(milliseconds: 1400);

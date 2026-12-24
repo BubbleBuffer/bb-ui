@@ -2,8 +2,7 @@
 // open tool row shows, and how a group starts when it has finished.
 
 import 'package:bb_ui/chat.dart';
-import 'package:bb_ui/chat/transcript/transcript_support.dart'
-    show DisclosureChevron;
+import 'package:bb_ui/chat/shared/row_parts.dart' show DisclosureChevron;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
