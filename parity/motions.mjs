@@ -40,6 +40,8 @@ function dart(art) {
   if (art.loops && Object.keys(art.loops).length) fail(art, 'loops');
   if (art.sizes?.small?.without) fail(art, 'parts left out at small sizes');
   if (String(art.viewBox) !== '0,0,24,24') fail(art, 'other grid than 24');
+  const { cap, join, miterLimit } = art.stroke;
+  if (`${cap} ${join} ${miterLimit}` !== 'round miter 1.25') fail(art, `line style ${cap} ${join} ${miterLimit}`);
   const small = art.sizes?.small?.parts ?? {};
   for (const [id, s] of Object.entries(small)) {
     const p = art.parts.find((q) => q.id === id);

@@ -8,9 +8,9 @@
     24
   ],
   "stroke": {
-    "cap": "butt",
+    "cap": "round",
     "join": "miter",
-    "miterLimit": 4
+    "miterLimit": 1.25
   },
   "enter": {
     "spring": {
