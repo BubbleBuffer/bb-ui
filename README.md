@@ -1,15 +1,16 @@
 # bb-ui
 
 Shared BubbleBuffer Flutter primitives, design tokens and the agent kit's chat
-model, widgets and adapter. Every package in the repository has one version,
-**0.35.0**; moving from 0.7 is in
+model and widgets. Every package in the repository has one version,
+**0.36.0**; moving from 0.7 is in
 the [0.8 migration guide](docs/migration-0.8.md), and moving to the intents of
 0.12 in the [0.12 migration guide](docs/migration-0.12.md). The 0.13 and 0.14
 guides cover the button width change and the new command and menu APIs
 ([0.13](docs/migration-0.13.md), [0.14](docs/migration-0.14.md)). Moving from
 the separate agent kit packages is in the
-[0.26 migration guide](docs/migration-0.26.md), and the kit's own icons are in
-the [0.28 migration guide](docs/migration-0.28.md).
+[0.26 migration guide](docs/migration-0.26.md), the kit's own icons are in
+the [0.28 migration guide](docs/migration-0.28.md), and the long lists and the
+chat without a protocol in the [0.36 migration guide](docs/migration-0.36.md).
 
 | Package | Purpose |
 | --- | --- |
@@ -40,7 +41,7 @@ dependencies:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.35.0
+      ref: v0.36.0
       path: packages/bb_ui
 ```
 
@@ -65,7 +66,7 @@ plugins:
   bb_lints:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.35.0
+      ref: v0.36.0
       path: packages/bb_lints
 ```
 
