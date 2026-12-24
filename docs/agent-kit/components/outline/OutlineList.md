@@ -69,9 +69,15 @@ Does not read the size class. The gallery picks `padding` from `AdaptiveLayout` 
 
 ## AnchoredList
 
-`AnchoredList` (`lib/lists/anchored_list.dart`, also in `bb_ui.dart`) lays out rows by index without measuring the rows between. The viewport is rebased at the chosen row, and history stays scrollable both ways. Its inputs are `controller` (an `AnchoredListController`), `itemCount`, `itemBuilder`, the optional `onTopIndexChanged` and `onVisibleRangeChanged`, `keyOf` and `indexOf` (the row keys the fold state provides, so a row keeps its identity across folds), `padding`, and the `initialIndex` / `initialY` / `initialGlobalY` start position.
+`AnchoredList` (`lib/lists/anchored_list.dart`, also in `bb_ui.dart`) lays out rows by index without measuring the rows between. The outline, the transcript and the context history are built on it. Its inputs are `controller` (an `AnchoredListController`), `itemCount`, `itemBuilder`, the optional `onTopIndexChanged` and `onVisibleRangeChanged`, `keyOf` and `indexOf` (a stable key per row and the row of a key), `padding`, `following`, and the `initialIndex` / `initialY` / `initialGlobalY` start position.
 
-`AnchoredListController` is the handle the host and the fold state use: `jumpToIndex(index)`, `jumpToEnd()`, `pinTop()` (keeps the top visible row in place before a height change above or below it) and `dispose()`.
+- The top visible row keeps its place when rows are added, removed or change height above it, or the list changes size, also in the middle of a drag. Rows keep their state.
+- After a jump the target keeps its place until the reader scrolls, so rows above it may load late.
+- With `following` the end keeps its place instead. A list first built that way opens at its end. The host decides when to follow; `TranscriptList` does so while the reader is at the end.
+- The place is found during layout, so no frame shows a wrong one.
+- Scroll offsets count from a row the list picks. Use `extentBefore`, `extentAfter` and differences, not `pixels` by itself.
+
+`AnchoredListController({scroll})` takes a host's `ScrollController` or makes its own. It has `jumpToIndex(index, {alignment, offset})`, `jumpToEnd()`, `visible` (the rows on screen with their key, top and height), `scroll` and `dispose()`. A plain `jumpToIndex` can put any row at the top, also the last one; with `alignment` or `offset` the list leaves no empty space at its ends.
 
 ## OutlineController
 

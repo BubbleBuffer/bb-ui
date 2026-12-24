@@ -1,33 +1,49 @@
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-/// Index navigation without laying out the intervening, variable-height rows.
-/// The viewport is rebased at the chosen row; history remains scrollable in
-/// both directions, and the scroll coordinate is relative to that row.
+/// A row on screen: its index and key, the y of its top edge in the viewport
+/// and its height.
+typedef AnchoredRow = ({int index, String? key, double top, double height});
+
+/// Reads an [AnchoredList] and jumps in it, without laying out the rows in
+/// between.
 class AnchoredListController {
-  final scroll = ScrollController(keepScrollOffset: false);
+  /// Creates a controller. A host that has a [scroll] controller of its own
+  /// passes it and disposes it itself.
+  AnchoredListController({ScrollController? scroll})
+    : _ownsScroll = scroll == null,
+      scroll = scroll ?? ScrollController(keepScrollOffset: false);
+
+  /// The scroll position. Its pixels count from a row the list picks, so only
+  /// distances and the extents before and after mean something.
+  final ScrollController scroll;
+  final bool _ownsScroll;
   _AnchoredListState? _list;
 
+  /// The rows on screen, from the top.
+  List<AnchoredRow> get visible => _list?._place.seen ?? const [];
+
   /// Puts row [index] at the top. With [alignment] its top edge sits that
-  /// share of the viewport down instead, and a row near either end of the list
-  /// leaves no empty space there.
-  void jumpToIndex(int index, {double? alignment}) =>
-      _list?._jump(index, alignment: alignment);
+  /// share of the viewport down instead, and with [offset] that many px of it
+  /// are above the edge; both leave no empty space at the ends of the list.
+  void jumpToIndex(int index, {double? alignment, double? offset}) =>
+      _list?._jump(index, alignment: alignment, offset: offset);
+
+  /// Shows the end of the list.
   void jumpToEnd() => _list?._jumpEnd();
 
-  /// Makes the top visible row the list's origin, so later changes above or
-  /// below it cannot move it on screen. Call before a height change that
-  /// affects rows the reader is not looking at.
-  void pinTop() => _list?._pinTop();
-
-  void dispose() => scroll.dispose();
+  void dispose() {
+    if (_ownsScroll) scroll.dispose();
+  }
 }
 
-/// A lazy list of rows with any heights that opens at, and jumps to, any row
-/// exactly, and keeps the top visible row in place when rows above it are
-/// added, removed or change height out of view. For rows that keep their
-/// order: a row that moves takes the reader along.
+/// A lazy list of rows with any heights. It opens at, and jumps to, any row
+/// exactly. What the reader looks at stays in place when rows are added,
+/// removed or change height above it, or the list changes size, also in the
+/// middle of a drag; with [following] it is the end that stays. For rows that
+/// keep their order: a row that moves takes the reader along.
 class AnchoredList extends StatefulWidget {
   const AnchoredList({
     super.key,
@@ -39,6 +55,7 @@ class AnchoredList extends StatefulWidget {
     this.keyOf,
     this.indexOf,
     this.padding = EdgeInsets.zero,
+    this.following = false,
     this.initialIndex,
     this.initialY = 0,
     this.initialGlobalY,
@@ -52,13 +69,17 @@ class AnchoredList extends StatefulWidget {
   /// The first and last visible row indexes, reported when either changes.
   final void Function(int first, int last)? onVisibleRangeChanged;
 
-  /// A stable key per row. With [indexOf], the top visible row stays on
-  /// screen when rows are added or removed above it: the list rebases on the
-  /// row's new index and keeps its pixel offset. Without both, rows keep their
-  /// index.
+  /// A stable key per row, and the row of a key. Without both, rows keep their
+  /// index. A row without a key, such as a header, never holds the reader's
+  /// place when rows are added.
   final String? Function(int index)? keyOf;
   final int? Function(String key)? indexOf;
   final EdgeInsets padding;
+
+  /// Whether the end of the list keeps its distance from the bottom edge as
+  /// rows come and grow, instead of the top visible row its place. A list that
+  /// is first built following opens at its end.
+  final bool following;
 
   /// The row to start on, with its top edge at [initialY] in the viewport. It
   /// is read once, when the list is first built.
@@ -73,49 +94,88 @@ class AnchoredList extends StatefulWidget {
   State<AnchoredList> createState() => _AnchoredListState();
 }
 
+/// What the viewport keeps in place, and what it showed at its last layout.
+/// The list writes it before a layout, the viewport after one.
+class _Place {
+  /// The rows to hold, the first that is still there wins.
+  List<AnchoredRow> seen = const [];
+
+  /// The row the list was sent to and where it was to go. Until the reader
+  /// scrolls it is held there before any of [seen], so rows that load late do
+  /// not push it away.
+  AnchoredRow? target;
+
+  /// How far the end of the list was above the bottom edge.
+  double? gap;
+
+  /// The scroll offset [seen] and [gap] belong to; null when they are a wish.
+  double? pixels;
+
+  /// Hold the end instead of [seen]: always, or in the next layout.
+  bool following = false, toEnd = false;
+
+  /// Allow empty space under the last row, so any row can be at the top.
+  bool loose = false;
+
+  /// Counts the changes that need a layout.
+  int revision = 0;
+
+  void hold(List<AnchoredRow> rows) {
+    seen = rows;
+    target = rows.firstOrNull;
+    gap = null;
+    pixels = null;
+    toEnd = false;
+    revision++;
+  }
+
+  void holdEnd() {
+    hold(const []);
+    gap = 0;
+    toEnd = true;
+  }
+}
+
 class _AnchoredListState extends State<AnchoredList> {
   final _forward = GlobalKey();
   final _viewport = GlobalKey();
-  final _rows = <int, BuildContext>{};
+  final _place = _Place();
+
+  /// The first row of the forward half; the rows before it grow upwards.
   int _origin = 0;
 
-  /// How far down the viewport the origin rests at scroll offset 0, as a share
-  /// of its height. Rows above it can then change without moving it.
-  double _rest = 0;
-
-  /// The key of the origin row, as of the last time the origin was set.
+  /// The key of the origin row, or of the row before it when the origin is
+  /// the end of the list.
   String? _originKey;
+  bool _originAfter = false;
+
   int? _top, _visibleFirst, _visibleLast;
   bool _scheduled = false;
-
-  /// The top visible row at the last measure: its key, its index and the y of
-  /// its top edge in the viewport.
-  String? _anchorKey;
-  int _anchorIndex = -1;
-  double _anchorY = 0;
 
   @override
   void initState() {
     super.initState();
     _attach();
+    _place.following = widget.following;
     final start = widget.initialIndex;
     if (start != null && start >= 0 && start < widget.itemCount) {
-      _setOrigin(start);
-      _anchorY = widget.initialY;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted || !widget.controller.scroll.hasClients) return;
-        final viewport = _viewport.currentContext?.findRenderObject();
-        final globalY = widget.initialGlobalY;
-        final y = globalY != null && viewport is RenderBox && viewport.hasSize
-            ? globalY - viewport.localToGlobal(Offset.zero).dy
-            : widget.initialY;
-        _anchorY = y;
-        widget.controller.scroll.jumpTo(-y);
-        _scheduleMeasure();
-      });
+      _goTo(start, widget.initialY);
+      final globalY = widget.initialGlobalY;
+      if (globalY != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final box = _box;
+          if (!mounted || box == null) return;
+          setState(
+            () => _goTo(start, globalY - box.localToGlobal(Offset.zero).dy),
+          );
+        });
+      }
+    } else if (widget.following) {
+      _goToEnd();
     } else {
-      _originKey = widget.keyOf?.call(_origin);
+      _setOrigin(0);
     }
+    _scheduleMeasure();
   }
 
   void _attach() {
@@ -129,24 +189,40 @@ class _AnchoredListState extends State<AnchoredList> {
     controller.scroll.removeListener(_scheduleMeasure);
   }
 
-  /// Sets the origin row. Its key is kept, so a later topology change can
-  /// tell that the origin itself moved.
-  void _setOrigin(int index) {
-    _origin = index;
-    _rest = 0;
-    _anchorIndex = index;
-    _originKey = widget.keyOf?.call(index);
-    _anchorKey = _originKey;
+  RenderBox? get _box {
+    final box = _viewport.currentContext?.findRenderObject();
+    return box is RenderBox && box.hasSize ? box : null;
   }
 
-  void _pinTop() {
-    final index = _anchorIndex;
-    if (index < 0 || index >= widget.itemCount) return;
-    final y = _anchorY;
-    setState(() => _setOrigin(index));
-    if (widget.controller.scroll.hasClients) {
-      widget.controller.scroll.jumpTo(-y);
-    }
+  void _setOrigin(int index) {
+    _origin = index.clamp(0, widget.itemCount);
+    _originAfter = _origin == widget.itemCount;
+    final row = _originAfter ? _origin - 1 : _origin;
+    _originKey = row < 0 ? null : widget.keyOf?.call(row);
+  }
+
+  void _setPixels(double pixels) {
+    final scroll = widget.controller.scroll;
+    if (scroll.hasClients) scroll.position.correctPixels(pixels);
+  }
+
+  /// Makes row [index] the origin, with its top edge at [y].
+  void _goTo(int index, double y) {
+    _setOrigin(index);
+    _setPixels(-y);
+    _hold(index, y);
+  }
+
+  void _hold(int index, double y) => _place.hold([
+    (index: index, key: widget.keyOf?.call(index), top: y, height: 0),
+  ]);
+
+  void _goToEnd() {
+    _setOrigin(widget.itemCount);
+    _setPixels(0);
+    _place
+      ..loose = false
+      ..holdEnd();
   }
 
   @override
@@ -156,88 +232,99 @@ class _AnchoredListState extends State<AnchoredList> {
       _detach(oldWidget.controller);
       _attach();
     }
-    _origin = _origin.clamp(0, widget.itemCount);
-    _rebaseOnKey();
+    _place.following = widget.following;
+    _follow(oldWidget.itemCount);
     _scheduleMeasure();
   }
 
-  /// When the top visible row moved to another index, the list rebases on it
-  /// and restores the pixel offset it had, once the new rows are laid out.
-  void _rebaseOnKey() {
-    final key = _anchorKey, find = widget.indexOf, keyOf = widget.keyOf;
-    if (key == null || find == null || keyOf == null) return;
-    final index = find(key);
-    if (index == null) return;
-    // The origin moved when its row now sits at another index, or is gone. A
-    // change below both leaves the origin in place.
-    final originMoved =
-        _origin >= widget.itemCount || keyOf(_origin) != _originKey;
-    if (index == _anchorIndex && !originMoved) return;
-    _setOrigin(index);
-    final y = _anchorY;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !widget.controller.scroll.hasClients) return;
-      widget.controller.scroll.jumpTo(-y);
-      // The measure queued with this rebase ran before the jump took effect;
-      // measure again once the jumped layout is in.
-      _scheduled = false;
-      _scheduleMeasure();
-    });
-  }
-
-  void _jump(int index, {double? alignment}) {
-    if (widget.itemCount == 0) return;
-    setState(() {
-      _setOrigin(index.clamp(0, widget.itemCount - 1));
-      _rest = alignment ?? 0;
-    });
-    _anchorY = 0;
-    if (widget.controller.scroll.hasClients) {
-      widget.controller.scroll.jumpTo(0);
+  /// Keeps the place after the rows changed. The origin follows its row, so
+  /// the rows around it stay where they are and keep their state.
+  void _follow(int oldCount) {
+    final count = widget.itemCount;
+    if (oldCount == 0 && widget.following) return _goToEnd();
+    final find = widget.indexOf;
+    if (find == null || widget.keyOf == null) {
+      if (_origin > count) _setOrigin(count);
+      return;
     }
-    if (alignment != null) _fill();
-    _scheduleMeasure();
+    final oldOrigin = _origin;
+    final key = _originKey;
+    final row = key == null ? null : find(key);
+    if (row != null) {
+      _origin = row + (_originAfter ? 1 : 0);
+      if (widget.keyOf!(row) != key) _setOrigin(_origin);
+    } else {
+      _setOrigin(oldOrigin);
+    }
+    final target = _place.target;
+    if (target?.key case final key?) {
+      final to = find(key);
+      _place.target = to == null
+          ? null
+          : (index: to, key: key, top: target!.top, height: 0);
+    }
+    final kept = <AnchoredRow>[];
+    int? moved;
+    var same = true;
+    for (final r in _place.seen) {
+      final to = r.key == null ? null : find(r.key!);
+      if (to != r.index) same = false;
+      if (to == null) continue;
+      moved ??= (to - _origin) - (r.index - oldOrigin);
+      kept.add((index: to, key: r.key, top: r.top, height: r.height));
+    }
+    if (same) return;
+    if (kept.isEmpty) {
+      // Everything on screen is gone: another list.
+      if (widget.following && row == null) _goToEnd();
+      if (_place.seen.any((r) => r.key != null)) _place.seen = const [];
+      _place.revision++;
+      return;
+    }
+    // Rows came or went between the origin and the reader. A few rows leave
+    // the ones on screen laid out; after more, start from the reader's row.
+    if (!widget.following && moved!.abs() >= _place.seen.length) {
+      final position = widget.controller.scroll;
+      final since = position.hasClients && _place.pixels != null
+          ? position.position.pixels - _place.pixels!
+          : 0.0;
+      _goTo(kept.first.index, kept.first.top - since);
+    } else {
+      _place
+        ..seen = kept
+        ..revision += 1;
+    }
   }
 
-  /// Closes the empty space a jump left under the last row or over the first.
-  void _fill() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !widget.controller.scroll.hasClients) return;
-      final height = widget.controller.scroll.position.viewportDimension;
-      final below = height - (_edges(widget.itemCount - 1)?.bottom ?? height);
-      final above = (_edges(0)?.top ?? 0) + math.max(0, below);
-      final by = math.max(0, below) - math.max(0, above);
-      if (by == 0 || height == 0) return;
-      setState(() => _rest = (_rest + by / height).clamp(0, 1));
-      _scheduleMeasure();
+  void _jump(int index, {double? alignment, double? offset}) {
+    if (widget.itemCount == 0) return;
+    final row = index.clamp(0, widget.itemCount - 1);
+    final loose = alignment == null && offset == null;
+    final y = (alignment ?? 0) * (_box?.size.height ?? 0) - (offset ?? 0);
+    _stop();
+    setState(() {
+      final shown = _place.seen.any((r) => r.index == row);
+      if (shown && !loose) {
+        _hold(row, y);
+      } else {
+        _goTo(row, y);
+      }
+      _place.loose = loose;
     });
-  }
-
-  ({double top, double bottom})? _edges(int index) {
-    final row = _rows[index]?.findRenderObject();
-    final viewport = _viewport.currentContext?.findRenderObject();
-    if (row is! RenderBox || !row.attached || !row.hasSize) return null;
-    if (viewport is! RenderBox) return null;
-    final top = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
-    return (top: top, bottom: top + row.size.height);
+    _scheduleMeasure();
   }
 
   void _jumpEnd() {
     if (widget.itemCount == 0) return;
-    _jump(widget.itemCount - 1);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !widget.controller.scroll.hasClients) return;
-      final row = _rows[widget.itemCount - 1]?.findRenderObject();
-      final viewport = _viewport.currentContext?.findRenderObject();
-      if (row is! RenderBox || viewport is! RenderBox) return;
-      final position = widget.controller.scroll.position;
-      widget.controller.scroll.jumpTo(
-        (row.size.height - viewport.size.height).clamp(
-          position.minScrollExtent,
-          position.maxScrollExtent,
-        ),
-      );
-    });
+    _stop();
+    setState(_goToEnd);
+    _scheduleMeasure();
+  }
+
+  /// Ends a fling or an animation, which would go on to the old offset.
+  void _stop() {
+    final scroll = widget.controller.scroll;
+    if (scroll.hasClients) scroll.jumpTo(scroll.position.pixels);
   }
 
   void _scheduleMeasure() {
@@ -245,35 +332,13 @@ class _AnchoredListState extends State<AnchoredList> {
     _scheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scheduled = false;
-      if (!mounted) return;
-      _measure();
+      if (mounted) _report();
     });
   }
 
-  void _measure() {
-    final viewport = _viewport.currentContext?.findRenderObject();
-    if (viewport is! RenderBox || !viewport.hasSize) return;
-    int? first, last;
-    double? firstY, lastY;
-    for (final entry in _rows.entries) {
-      if (!entry.value.mounted) continue;
-      final row = entry.value.findRenderObject();
-      if (row is! RenderBox || !row.attached || !row.hasSize) continue;
-      final y = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
-      if (y + row.size.height <= 0 || y >= viewport.size.height) continue;
-      if (firstY == null || y < firstY) {
-        firstY = y;
-        first = entry.key;
-      }
-      if (lastY == null || y > lastY) {
-        lastY = y;
-        last = entry.key;
-      }
-    }
-    if (first == null || last == null) return;
-    _anchorIndex = first;
-    _anchorY = firstY!;
-    _anchorKey = widget.keyOf?.call(first);
+  void _report() {
+    if (_place.pixels == null || _place.seen.isEmpty) return;
+    final first = _place.seen.first.index, last = _place.seen.last.index;
     if (first != _top) {
       _top = first;
       widget.onTopIndexChanged?.call(first);
@@ -285,24 +350,15 @@ class _AnchoredListState extends State<AnchoredList> {
     }
   }
 
-  Widget _row(BuildContext context, int index) => _MeasuredRow(
+  Widget _row(BuildContext context, int index) => Padding(
     key: ValueKey(widget.keyOf?.call(index) ?? index),
-    onMount: (context) {
-      _rows[index] = context;
-      _scheduleMeasure();
-    },
-    onUnmount: (context) {
-      if (identical(_rows[index], context)) _rows.remove(index);
-    },
-    child: Padding(
-      padding: EdgeInsets.only(
-        left: widget.padding.left,
-        right: widget.padding.right,
-        top: index == 0 ? widget.padding.top : 0,
-        bottom: index == widget.itemCount - 1 ? widget.padding.bottom : 0,
-      ),
-      child: widget.itemBuilder(context, index),
+    padding: EdgeInsets.only(
+      left: widget.padding.left,
+      right: widget.padding.right,
+      top: index == 0 ? widget.padding.top : 0,
+      bottom: index == widget.itemCount - 1 ? widget.padding.bottom : 0,
     ),
+    child: widget.itemBuilder(context, index),
   );
 
   /// Reconciles lazy children after insertion/removal. A navigation fallback
@@ -335,13 +391,15 @@ class _AnchoredListState extends State<AnchoredList> {
         _scheduleMeasure();
         return false;
       },
-      child: CustomScrollView(
+      child: _AnchoredScrollView(
         controller: widget.controller.scroll,
         center: _forward,
-        anchor: _rest,
         semanticChildCount: widget.itemCount,
+        place: _place,
+        origin: _origin,
+        keyOf: widget.keyOf,
         slivers: [
-          SliverList(
+          _UpwardList(
             delegate: SliverChildBuilderDelegate(
               (context, index) => _row(context, _origin - index - 1),
               childCount: _origin,
@@ -372,53 +430,257 @@ class _AnchoredListState extends State<AnchoredList> {
   }
 }
 
-class _MeasuredRow extends StatefulWidget {
-  const _MeasuredRow({
-    super.key,
-    required this.onMount,
-    required this.onUnmount,
-    required this.child,
-  });
-  final ValueChanged<BuildContext> onMount;
-  final ValueChanged<BuildContext> onUnmount;
-  final Widget child;
+/// The half that grows upwards. Its first child is the lowest row, but whoever
+/// walks the widget tree meets the rows from the top, as on screen.
+class _UpwardList extends SliverList {
+  const _UpwardList({required super.delegate});
 
   @override
-  State<_MeasuredRow> createState() => _MeasuredRowState();
+  SliverMultiBoxAdaptorElement createElement() => _UpwardElement(this);
 }
 
-class _MeasuredRowState extends State<_MeasuredRow> {
+class _UpwardElement extends SliverMultiBoxAdaptorElement {
+  _UpwardElement(super.widget) : super(replaceMovedChildren: true);
+
   @override
-  void initState() {
-    super.initState();
-    widget.onMount(context);
+  void visitChildren(ElementVisitor visitor) {
+    final children = <Element>[];
+    super.visitChildren(children.add);
+    children.reversed.forEach(visitor);
   }
 
   @override
-  void didUpdateWidget(_MeasuredRow oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    oldWidget.onUnmount(context);
-    widget.onMount(context);
+  void debugVisitOnstageChildren(ElementVisitor visitor) {
+    final children = <Element>[];
+    super.debugVisitOnstageChildren(children.add);
+    children.reversed.forEach(visitor);
+  }
+}
+
+class _AnchoredScrollView extends CustomScrollView {
+  const _AnchoredScrollView({
+    super.controller,
+    super.center,
+    super.semanticChildCount,
+    super.slivers,
+    required this.place,
+    required this.origin,
+    required this.keyOf,
+  });
+
+  final _Place place;
+  final int origin;
+  final String? Function(int index)? keyOf;
+
+  @override
+  Widget buildViewport(
+    BuildContext context,
+    ViewportOffset offset,
+    AxisDirection axisDirection,
+    List<Widget> slivers,
+  ) => _AnchoredViewport(
+    axisDirection: axisDirection,
+    offset: offset,
+    center: center,
+    slivers: slivers,
+    place: place,
+    revision: place.revision,
+    origin: origin,
+    keyOf: keyOf,
+  );
+}
+
+class _AnchoredViewport extends Viewport {
+  _AnchoredViewport({
+    super.axisDirection,
+    required super.offset,
+    super.center,
+    super.slivers,
+    required this.place,
+    required this.revision,
+    required this.origin,
+    required this.keyOf,
+  });
+
+  final _Place place;
+  final int revision;
+  final int origin;
+  final String? Function(int index)? keyOf;
+
+  @override
+  RenderViewport createRenderObject(BuildContext context) =>
+      _RenderAnchoredViewport(
+        crossAxisDirection: Viewport.getDefaultCrossAxisDirection(
+          context,
+          axisDirection,
+        ),
+        offset: offset,
+        place: place,
+      ).._configure(this);
+
+  @override
+  void updateRenderObject(BuildContext context, RenderViewport renderObject) {
+    super.updateRenderObject(context, renderObject);
+    (renderObject as _RenderAnchoredViewport)._configure(this);
+  }
+}
+
+/// A viewport that holds a row, or the end of its content, in place. After a
+/// layout it compares where that is with where it should be, corrects the
+/// scroll offset and lays out again, so no wrong frame is ever painted.
+class _RenderAnchoredViewport extends RenderViewport {
+  _RenderAnchoredViewport({
+    required super.crossAxisDirection,
+    required super.offset,
+    required this.place,
+  });
+
+  /// Heights of rows not laid out are estimates, so one correction may not be
+  /// enough.
+  static const _maxPasses = 10;
+  static const _epsilon = .01;
+
+  final _Place place;
+  int _origin = 0, _revision = 0;
+  String? Function(int index)? _keyOf;
+
+  void _configure(_AnchoredViewport widget) {
+    _origin = widget.origin;
+    _keyOf = widget.keyOf;
+    if (_revision == widget.revision) return;
+    _revision = widget.revision;
+    markNeedsLayout();
+  }
+
+  /// Where the origin rests at scroll offset 0, as a share of the height. It
+  /// keeps the scroll range free of empty space when one half is short.
+  double _rest = 0;
+
+  @override
+  double get anchor => _rest;
+
+  /// The framework leaves [anchor] out of this, which would scroll a focused
+  /// field to the wrong place.
+  @override
+  RevealedOffset getOffsetToReveal(
+    RenderObject target,
+    double alignment, {
+    Rect? rect,
+    Axis? axis,
+  }) {
+    final to = super.getOffsetToReveal(
+      target,
+      alignment,
+      rect: rect,
+      axis: axis,
+    );
+    final by = _rest * size.height;
+    return RevealedOffset(
+      offset: to.offset + by,
+      rect: to.rect.translate(0, -by),
+    );
+  }
+
+  Iterable<RenderSliverMultiBoxAdaptor> _slivers(bool forward) sync* {
+    for (var s = firstChild; s != null; s = childAfter(s)) {
+      final isForward =
+          s.constraints.growthDirection == GrowthDirection.forward;
+      if (s is RenderSliverMultiBoxAdaptor && isForward == forward) yield s;
+    }
+  }
+
+  double _extent(bool forward) =>
+      _slivers(forward)
+          .fold(0, (sum, s) => sum + (s.geometry?.scrollExtent ?? 0));
+
+  /// The rows laid out now, in no order. A viewport may read the sizes of its
+  /// slivers' children during its layout only from within a layout callback.
+  List<AnchoredRow> _rows() {
+    var rows = const <AnchoredRow>[];
+    invokeLayoutCallback<BoxConstraints>((_) => rows = _readRows().toList());
+    return rows;
+  }
+
+  Iterable<AnchoredRow> _readRows() sync* {
+    final start = size.height * _rest - offset.pixels;
+    for (final forward in [false, true]) {
+      for (final sliver in _slivers(forward)) {
+        var child = sliver.firstChild;
+        for (; child != null; child = sliver.childAfter(child)) {
+          final data = child.parentData! as SliverMultiBoxAdaptorParentData;
+          final at = data.layoutOffset;
+          if (at == null) continue;
+          final height = child.size.height;
+          yield (
+            index: forward ? _origin + data.index! : _origin - data.index! - 1,
+            key: null,
+            top: forward ? start + at : start - at - height,
+            height: height,
+          );
+        }
+      }
+    }
+  }
+
+  /// How far the content must move up to be where it should; null when
+  /// nothing to hold is laid out.
+  double? _off(double scrolled, double gap) {
+    if (place.toEnd || (place.following && place.gap != null)) {
+      return (place.gap ?? 0) + scrolled - gap;
+    }
+    if (place.seen.isEmpty) return null;
+    final tops = {for (final r in _rows()) r.index: r.top};
+    final target = place.target;
+    if (target != null && tops[target.index] != null) {
+      return tops[target.index]! - target.top;
+    }
+    for (final r in place.seen) {
+      final top = tops[r.index];
+      if (top != null) return top - (r.top - scrolled);
+    }
+    return null;
   }
 
   @override
-  void deactivate() {
-    widget.onUnmount(context);
-    super.deactivate();
-  }
-
-  @override
-  void activate() {
-    super.activate();
-    widget.onMount(context);
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.child;
-
-  @override
-  void dispose() {
-    widget.onUnmount(context);
-    super.dispose();
+  void performLayout() {
+    final scrolled = place.pixels == null ? 0.0 : offset.pixels - place.pixels!;
+    if (scrolled != 0) place.target = null;
+    final h = size.height;
+    for (var pass = 0; ; pass++) {
+      super.performLayout();
+      final before = _extent(false), after = _extent(true);
+      double gap() => (1 - _rest) * h + offset.pixels - after;
+      if (pass == _maxPasses || h == 0) {
+        place.gap = gap();
+        break;
+      }
+      final rest = place.loose ? 0.0 : math.min(1.0, before / h);
+      final off = _off(scrolled, gap());
+      final by = (rest - _rest) * h + (off ?? 0);
+      final low = math.min(0.0, rest * h - before);
+      final high = math.max(0.0, after - (1 - rest) * h);
+      final pixels = offset.pixels;
+      // An overscroll that nothing has to correct is left to its physics.
+      final to = by.abs() < _epsilon ? pixels : (pixels + by).clamp(low, high);
+      if (rest == _rest && (to - pixels).abs() < _epsilon) {
+        place.gap = gap();
+        break;
+      }
+      _rest = rest;
+      offset.correctBy(to - pixels);
+    }
+    place
+      ..pixels = offset.pixels
+      ..toEnd = false
+      ..seen = ([
+        for (final r in _rows())
+          if (r.top + r.height > 0 && r.top < h)
+            (
+              index: r.index,
+              key: _keyOf?.call(r.index),
+              top: r.top,
+              height: r.height,
+            ),
+      ]..sort((a, b) => a.index.compareTo(b.index)));
   }
 }

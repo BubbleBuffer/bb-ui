@@ -27,12 +27,7 @@ class OutlineController {
     required this.mounted,
     required this.update,
   }) {
-    fold = OutlineFoldState(
-      vsync: vsync,
-      mounted: mounted,
-      update: update,
-      pinTop: () => list.pinTop(),
-    );
+    fold = OutlineFoldState(vsync: vsync, mounted: mounted, update: update);
   }
 
   final bool Function() mounted;

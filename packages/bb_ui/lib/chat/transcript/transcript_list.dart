@@ -4,12 +4,12 @@
 //    content arrives (new items, streaming text, an expanding row); scrolling
 //    up lets go, and a "Jump to latest" button brings it back;
 //  * restores an anchor: an item id and how far into it the view was, so a
-//    chat reopens where it was left.
+//    chat reopens where it was left;
+//  * otherwise keeps the reader's row where it is, also while older rows load
+//    above it. An [AnchoredList] does the scrolling.
 //
 // The content column is centred at [TranscriptList.contentWidth] (the
 // mockup's `--content-width`) with a 16 px minimum gutter.
-
-import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
@@ -28,15 +28,8 @@ import 'turn_end.dart';
 /// How near the bottom (px) still counts as following the tail.
 const _followThreshold = 24.0;
 
-/// How far one restore step scrolls, as a share of the viewport.
-const _restoreStepShare = .8;
-
-/// How many restore steps in a row may fail to halve the distance before
-/// giving up.
+/// How many frames a restore waits for its row to arrive.
 const _maxRestoreTries = 16;
-
-/// How many of those may guess at the distance instead of going one screen.
-const _maxRestoreGuesses = 4;
 
 /// How far the scroll may be off the end before it is corrected.
 const _scrollEpsilon = .5;
@@ -44,6 +37,9 @@ const _scrollEpsilon = .5;
 /// The jump-to-latest pill's clearance above the bottom edge by touch and
 /// with a pointer.
 const _pillTouchClearance = 38.0, _pillPointerClearance = 30.0;
+
+/// The key of [TranscriptList.trailing]; no item's id starts like it.
+const _trailingId = '\u0000trailing';
 
 /// Turn order ranks in the grouped layout.
 const _activityRank = 2, _noticeRank = 3;
@@ -223,20 +219,17 @@ class TranscriptList extends StatefulWidget {
 }
 
 class _TranscriptListState extends State<TranscriptList> {
-  ScrollController? _ownScroll;
-  ScrollController get _scroll =>
-      widget.scroll ?? (_ownScroll ??= ScrollController());
-  final GlobalKey _ownViewportKey = GlobalKey();
-  GlobalKey get _viewportKey => widget.viewportKey ?? _ownViewportKey;
+  late AnchoredListController _list = AnchoredListController(
+    scroll: widget.scroll,
+  );
+  ScrollController get _scroll => _list.scroll;
+  final GlobalKey _ownListKey = GlobalKey();
   bool _following = true;
   bool _programmatic = false;
   bool _stickScheduled = false;
   bool _built = false;
   TranscriptAnchor? _pending;
   int _restoreTries = 0;
-
-  /// The fewest rows a restore step was away from its row, halving each time.
-  int? _restoreAway;
   Map<String, int> _indexById = const {};
 
   // The rows that were there when the view left the tail (or when it opened
@@ -275,6 +268,10 @@ class _TranscriptListState extends State<TranscriptList> {
       if (old.controller?._state == this) old.controller!._state = null;
       widget.controller?._state = this;
     }
+    if (old.scroll != widget.scroll) {
+      _list.dispose();
+      _list = AnchoredListController(scroll: widget.scroll);
+    }
     if (_following) _scheduleStick();
     _nextFrame(_updateSticky);
   }
@@ -282,7 +279,7 @@ class _TranscriptListState extends State<TranscriptList> {
   @override
   void dispose() {
     if (widget.controller?._state == this) widget.controller!._state = null;
-    _ownScroll?.dispose();
+    _list.dispose();
     super.dispose();
   }
 
@@ -331,8 +328,7 @@ class _TranscriptListState extends State<TranscriptList> {
       if (!mounted || !_following || _programmatic || _pending != null) return;
       if (!_scroll.hasClients) return;
       final p = _scroll.position;
-      // The end is an estimate until the last rows are laid out, so the first
-      // jump can land past it, on an empty view. Correct both ways.
+      // The list keeps its distance from the end; close what is left of it.
       if ((p.pixels - p.maxScrollExtent).abs() > _scrollEpsilon) {
         _scroll.jumpTo(p.maxScrollExtent);
       }
@@ -343,10 +339,8 @@ class _TranscriptListState extends State<TranscriptList> {
   /// scrolled off the top (or is cut by it); null when it is in view.
   UserMessage? _stickyPrompt() {
     if (_prompts.isEmpty) return null;
-    final slots = _slots();
-    final visible = slots.where((s) => s.top + s.height > 1);
-    if (visible.isEmpty) return null;
-    final first = visible.first;
+    final first = _firstVisible;
+    if (first == null) return null;
     UserMessage? found;
     var foundAt = -1;
     for (final (index, message) in _prompts) {
@@ -393,16 +387,14 @@ class _TranscriptListState extends State<TranscriptList> {
     if (!_scroll.hasClients) return;
     _pending = null;
     _setFollowing(true);
-    final target = _scroll.position.maxScrollExtent;
     if (!animate || Motion.of(context).reduced) {
-      _scroll.jumpTo(target);
-      _scheduleStick();
+      _list.jumpToEnd();
       return;
     }
     _programmatic = true;
     try {
       await _scroll.animateTo(
-        target,
+        _scroll.position.maxScrollExtent,
         duration: Motion.standard,
         curve: Motion.ease,
       );
@@ -414,33 +406,14 @@ class _TranscriptListState extends State<TranscriptList> {
 
   // --------------------------------------------------------------- anchor
 
-  List<_SlotInfo> _slots() {
-    final root = _viewportKey.currentContext;
-    final viewport = root?.findRenderObject();
-    if (root == null || viewport is! RenderBox) return const [];
-    final out = <_SlotInfo>[];
-    void visit(Element e) {
-      final w = e.widget;
-      if (w is _Slot) {
-        final box = e.findRenderObject();
-        if (box is RenderBox && box.attached && box.hasSize) {
-          final top = box.localToGlobal(Offset.zero, ancestor: viewport).dy;
-          out.add(_SlotInfo(w.index, w.id, top, box.size.height));
-        }
-        return;
-      }
-      e.visitChildren(visit);
-    }
-
-    root.visitChildElements(visit);
-    out.sort((a, b) => a.index.compareTo(b.index));
-    return out;
-  }
+  /// The first row with more than a hairline of it in view.
+  AnchoredRow? get _firstVisible =>
+      _list.visible.where((r) => r.top + r.height > 1).firstOrNull;
 
   TranscriptAnchor? _computeAnchor() {
-    for (final s in _slots()) {
-      if (s.id.startsWith('\u0000')) continue; // leading / trailing
-      if (s.top + s.height > 1) return TranscriptAnchor(s.id, -s.top);
+    for (final r in _list.visible) {
+      if (!_indexById.containsKey(r.key)) continue; // leading / trailing
+      if (r.top + r.height > 1) return TranscriptAnchor(r.key!, -r.top);
     }
     return null;
   }
@@ -448,7 +421,6 @@ class _TranscriptListState extends State<TranscriptList> {
   void _restore(TranscriptAnchor anchor) {
     _pending = anchor;
     _restoreTries = 0;
-    _restoreAway = null;
     if (_built) {
       _setFollowing(false);
     } else {
@@ -460,52 +432,22 @@ class _TranscriptListState extends State<TranscriptList> {
   void _restoreStep() {
     final anchor = _pending;
     if (anchor == null || !mounted) return;
-    if (!_scroll.hasClients || ++_restoreTries > _maxRestoreTries) {
-      _pending = null;
+    final index = _indexById[anchor.itemId];
+    if (index == null || !_scroll.hasClients) {
+      // The rows may still be loading; once there are some, the item is gone.
+      if (_indexById.isEmpty && ++_restoreTries < _maxRestoreTries) {
+        _nextFrame(_restoreStep);
+      } else {
+        _pending = null;
+      }
       return;
     }
-    final p = _scroll.position;
-    final slots = _slots();
-    final hit = slots.where((s) => s.id == anchor.itemId);
-    if (hit.isNotEmpty) {
-      final delta = hit.first.top + anchor.offset;
-      if (delta.abs() < 1) {
-        _pending = null;
-        _setFollowing(_atBottom);
-        return;
-      }
-      _scroll.jumpTo(
-        (p.pixels + delta).clamp(p.minScrollExtent, p.maxScrollExtent),
-      );
-    } else if (slots.isNotEmpty) {
-      final index = _indexById[anchor.itemId];
-      if (index == null) {
-        _pending = null; // the item is gone
-        return;
-      }
-      final first = slots.first, last = slots.last;
-      final down = index > first.index;
-      final away = (index - (down ? last : first).index).abs();
-      if (_restoreAway == null || away * 2 <= _restoreAway!) {
-        _restoreAway = away;
-        _restoreTries = 0;
-      }
-      // A far row is guessed at from the height of the rows on screen; near
-      // it, and once guesses stop helping, one screen at a time.
-      final near = p.viewportDimension * _restoreStepShare;
-      final row =
-          (last.top + last.height - first.top) / (last.index - first.index + 1);
-      final step = _restoreTries < _maxRestoreGuesses
-          ? math.max(near, away * row)
-          : near;
-      _scroll.jumpTo(
-        (p.pixels + (down ? step : -step)).clamp(
-          p.minScrollExtent,
-          p.maxScrollExtent,
-        ),
-      );
-    }
-    _nextFrame(_restoreStep);
+    _list.jumpToIndex(index, offset: anchor.offset);
+    _nextFrame(() {
+      if (!mounted || _pending != anchor) return;
+      _pending = null;
+      _setFollowing(_atBottom);
+    });
   }
 
   // ---------------------------------------------------------------- build
@@ -662,29 +604,33 @@ class _TranscriptListState extends State<TranscriptList> {
         (entries[i].item?.id ?? entries[i].insert!.id):
             i + (hasLeading ? 1 : 0),
     };
+    final rowIds = [
+      if (hasLeading) null,
+      for (final e in entries) e.item?.id ?? e.insert!.id,
+      if (hasTrailing) _trailingId,
+    ];
+    final opensAt = switch (_pending) {
+      final p? => _indexById[p.itemId],
+      null => null,
+    };
     // Opened at an anchor: what is there first is not new.
     if (!_following && _seen.isEmpty) _seen = _indexById.keys.toSet();
     return AdaptiveLayout(
       builder: (context, sizeClass) {
         final compact = sizeClass.isCompact;
-        Widget column(String id, int index, double gap, Widget child) => _Slot(
-          key: ValueKey(id),
-          id: id,
-          index: index,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: widget.contentWidth + 2 * widget.gutter,
+        Widget column(double gap, Widget child) => Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: widget.contentWidth + 2 * widget.gutter,
+            ),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                widget.gutter,
+                gap,
+                widget.gutter,
+                0,
               ),
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  widget.gutter,
-                  gap,
-                  widget.gutter,
-                  0,
-                ),
-                child: child,
-              ),
+              child: child,
             ),
           ),
         );
@@ -693,9 +639,12 @@ class _TranscriptListState extends State<TranscriptList> {
             (isTouch(context) ? _pillTouchClearance : _pillPointerClearance);
         final list = NotificationListener<Notification>(
           onNotification: _onNotification,
-          child: ListView.builder(
-            key: _viewportKey,
-            controller: _scroll,
+          child: AnchoredList(
+            key: widget.viewportKey ?? _ownListKey,
+            controller: _list,
+            following: _following,
+            initialIndex: opensAt,
+            initialY: -(_pending?.offset ?? 0),
             padding:
                 widget.padding ??
                 EdgeInsets.only(
@@ -703,34 +652,27 @@ class _TranscriptListState extends State<TranscriptList> {
                   bottom: Space.xxxl,
                 ),
             itemCount: count,
-            findChildIndexCallback: (key) {
-              if (key is ValueKey<String>) return _indexById[key.value];
-              return null;
-            },
+            keyOf: (index) => rowIds[index],
+            indexOf: (id) => id == _trailingId
+                ? (hasTrailing ? count - 1 : null)
+                : _indexById[id],
             itemBuilder: (context, index) {
               if (hasLeading && index == 0) {
-                return column('\u0000leading', index, 0, leading);
+                return column(0, leading);
               }
               if (hasTrailing && index == count - 1) {
-                return column(
-                  '\u0000trailing',
-                  index,
-                  widget.rowGap,
-                  widget.trailing!,
-                );
+                return column(widget.rowGap, widget.trailing!);
               }
               final i = index - (hasLeading ? 1 : 0);
               final entry = entries[i];
               final insert = entry.insert;
               if (insert != null) {
-                return column(insert.id, index, widget.rowGap, insert.child);
+                return column(widget.rowGap, insert.child);
               }
               final item = entry.item!;
               final before = i > 0 ? entries[i - 1] : null;
               final prev = before?.item;
               return column(
-                item.id,
-                index,
                 before != null && prev == null
                     ? widget.rowGap
                     : _gapBefore(prev, item),
@@ -803,30 +745,6 @@ class _TranscriptListState extends State<TranscriptList> {
       },
     );
   }
-}
-
-class _SlotInfo {
-  const _SlotInfo(this.index, this.id, this.top, this.height);
-  final int index;
-  final String id;
-  final double top, height;
-}
-
-/// Marks one entry of the list so the anchor code can find it.
-class _Slot extends StatelessWidget {
-  const _Slot({
-    super.key,
-    required this.id,
-    required this.index,
-    required this.child,
-  });
-
-  final String id;
-  final int index;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => child;
 }
 
 /// The prompt scrolled off above the view, one line under the top edge; a
