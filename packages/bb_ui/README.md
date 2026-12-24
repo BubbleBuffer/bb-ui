@@ -378,8 +378,10 @@ draws one; most controls take an `Ico` themselves.
   it switches at once.
 - Most icons play a short motion when the control around them is pressed, and
   when `playOn` changes (`Icon20(Ico.bell, playOn: unread, color: ...)`): the
-  bell rings, the lock snaps shut. `icoMotions` in `lib/icons/icon_motion.dart`
-  lists them. With reduced motion they stay still.
+  bell rings, the lock snaps shut. Those are the ones with an
+  `Ico.action`. With reduced motion they stay still.
+- An app's build carries only the icons it names. `Ico.values` in an app brings
+  all of them, and so does a surface, whose description can name any icon.
 - A painter uses `paintIco`, with `bean: beanColor(context.colors, color)`.
 - The drawings come from the design repository through
   `tool/bubble_icons.py`; never edit `bubble_paths.g.dart`. An app that needs

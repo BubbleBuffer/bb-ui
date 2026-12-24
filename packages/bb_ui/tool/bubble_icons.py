@@ -124,12 +124,24 @@ text = [
     '/// (absolute M, L, C and Z on a 24-unit grid) and whether it is a bean, the',
     '/// part drawn in apricot when the icon is in plain ink.',
     'typedef BubbleStroke = (double width, String path, {bool bean});',
+    '',
+    '/// An icon for 24 px and up, and the one for below: chunkier, with fewer',
+    '/// corners.',
+    'typedef BubbleDrawing = ({',
+    '  List<BubbleStroke> regular,',
+    '  List<BubbleStroke> small,',
+    '});',
+    '',
+    '// One constant per icon, never a map of them: a build then carries only the',
+    '// drawings it uses.',
 ]
-for size, note in (('regular', '24 px and up'),
-                   ('small', 'below 24 px, drawn chunkier with fewer corners')):
-    text += ['', f'/// The icons for {note}.',
-             f'const bubble{size.title()} = <String, List<BubbleStroke>>{{']
-    for f in sorted((root / size / 'svg').glob('*.svg')):
-        text += [f"  '{f.stem}': [", icon(f), '  ],']
-    text += ['};']
+sets = [{f.stem: f for f in (root / size / 'svg').glob('*.svg')}
+        for size in ('regular', 'small')]
+assert sets[0].keys() == sets[1].keys(), sets[0].keys() ^ sets[1].keys()
+for name in sorted(sets[0]):
+    const = re.sub('-(.)', lambda m: m[1].upper(), name)
+    text += ['', f'const BubbleDrawing {const} = (']
+    for size, files in zip(('regular', 'small'), sets):
+        text += [f'  {size}: [', icon(files[name]), '  ],']
+    text += [');']
 out.write_text('\n'.join(text) + '\n', encoding='utf8', newline='\n')

@@ -205,111 +205,6 @@ class MotionArt {
   }
 }
 
-/// The icons that are a state of a moving drawing, and what a press plays.
-const icoMotions = <Ico, ({MotionArt art, String state, String? action})>{
-  Ico.copy: (art: copyCheck, state: 'rest', action: null),
-  Ico.check: (art: copyCheck, state: 'done', action: null),
-  Ico.bell: (art: bell, state: 'rest', action: 'ring'),
-  Ico.trash: (art: trash, state: 'rest', action: 'toss'),
-  Ico.refresh: (art: refresh, state: 'rest', action: 'turn'),
-  Ico.heart: (art: heart, state: 'rest', action: 'beat'),
-  Ico.search: (art: search, state: 'rest', action: 'look'),
-  Ico.home: (art: home, state: 'rest', action: 'peek'),
-  Ico.star: (art: star, state: 'rest', action: 'pop'),
-  Ico.settings: (art: settings, state: 'rest', action: 'turn'),
-  Ico.sendHorizontal: (art: send, state: 'rest', action: 'fly'),
-  Ico.lock: (art: lock, state: 'rest', action: 'snap'),
-  Ico.eye: (art: eye, state: 'rest', action: 'blink'),
-  Ico.download: (art: download, state: 'rest', action: 'drop'),
-  Ico.sparkles: (art: sparkles, state: 'rest', action: 'twinkle'),
-  Ico.mapPin: (art: pin, state: 'rest', action: 'hop'),
-  Ico.mail: (art: mail, state: 'rest', action: 'hop'),
-  Ico.paw: (art: paw, state: 'rest', action: 'knead'),
-  Ico.smile: (art: smile, state: 'rest', action: 'tilt'),
-  Ico.wifi: (art: wifi, state: 'rest', action: 'pulse'),
-  Ico.bubbles: (art: bubbles, state: 'rest', action: 'tilt'),
-  Ico.baron: (art: baron, state: 'rest', action: 'slow-blink'),
-  Ico.plus: (art: add, state: 'rest', action: 'turn'),
-  Ico.page: (art: file, state: 'rest', action: 'write'),
-  Ico.compose: (art: compose, state: 'rest', action: 'write'),
-  Ico.inbox: (art: inbox, state: 'rest', action: 'drop'),
-  Ico.arrowUp: (art: arrowUp, state: 'rest', action: 'nudge'),
-  Ico.arrowDown: (art: arrowDown, state: 'rest', action: 'nudge'),
-  Ico.link: (art: link, state: 'rest', action: 'join'),
-  Ico.undo: (art: undo, state: 'rest', action: 'swing'),
-  Ico.bullets: (art: list, state: 'rest', action: 'ripple'),
-  Ico.todo: (art: todo, state: 'rest', action: 'draw'),
-  Ico.code: (art: code, state: 'rest', action: 'spread'),
-  Ico.comment: (art: message, state: 'rest', action: 'type'),
-  Ico.clock: (art: clock, state: 'rest', action: 'turn'),
-  Ico.close: (art: close, state: 'rest', action: 'turn'),
-  Ico.hourglass: (art: hourglass, state: 'rest', action: 'turn'),
-  Ico.terminal: (art: terminal, state: 'rest', action: 'blink'),
-  Ico.folder: (art: folder, state: 'rest', action: 'hop'),
-  Ico.pencil: (art: edit, state: 'rest', action: 'write'),
-  Ico.info: (art: info, state: 'rest', action: 'hop'),
-  Ico.circleCheck: (art: success, state: 'rest', action: 'draw'),
-  Ico.circleAlert: (art: error, state: 'rest', action: 'shake'),
-  Ico.triangleAlert: (art: warning, state: 'rest', action: 'shake'),
-  Ico.pointerClick: (art: cursorClick, state: 'rest', action: 'click'),
-  Ico.activity: (art: activity, state: 'rest', action: 'draw'),
-  Ico.gauge: (art: gauge, state: 'rest', action: 'swing'),
-  Ico.volume: (art: volume, state: 'rest', action: 'pulse'),
-  Ico.logOut: (art: logOut, state: 'rest', action: 'leave'),
-  Ico.gamepad: (art: gamepad, state: 'rest', action: 'tilt'),
-  Ico.globe: (art: globe, state: 'rest', action: 'spin'),
-  Ico.arrowRight: (art: forward, state: 'rest', action: 'nudge'),
-  Ico.keyboard: (art: keyboard, state: 'rest', action: 'type'),
-  Ico.maximize: (art: maximize, state: 'rest', action: 'spread'),
-  Ico.eyeOff: (art: eyeOff, state: 'rest', action: 'flutter'),
-  Ico.hand: (art: hand, state: 'rest', action: 'wave'),
-  Ico.redo: (art: redo, state: 'rest', action: 'swing'),
-  Ico.save: (art: save, state: 'rest', action: 'press'),
-  Ico.sun: (art: sun, state: 'rest', action: 'turn'),
-  Ico.moon: (art: moon, state: 'rest', action: 'rock'),
-  Ico.upload: (art: upload, state: 'rest', action: 'lift'),
-  Ico.rotateCw: (art: rotateCw, state: 'rest', action: 'turn'),
-  Ico.rotateCcw: (art: rotateCcw, state: 'rest', action: 'turn'),
-  Ico.zoomIn: (art: zoomIn, state: 'rest', action: 'grow'),
-  Ico.zoomOut: (art: zoomOut, state: 'rest', action: 'shrink'),
-  Ico.layers: (art: layers, state: 'rest', action: 'spread'),
-  Ico.smartphone: (art: phone, state: 'rest', action: 'buzz'),
-  Ico.scissors: (art: scissors, state: 'rest', action: 'snip'),
-  Ico.play: (art: play, state: 'rest', action: 'nudge'),
-  Ico.pause: (art: pause, state: 'rest', action: 'bounce'),
-  Ico.arrowLeftRight: (art: swap, state: 'rest', action: 'slide'),
-  Ico.slidersHorizontal: (art: filter, state: 'rest', action: 'slide'),
-  Ico.palette: (art: palette, state: 'rest', action: 'ripple'),
-  Ico.scanLine: (art: scanLine, state: 'rest', action: 'scan'),
-  Ico.camera: (art: camera, state: 'rest', action: 'snap'),
-  Ico.power: (art: power, state: 'rest', action: 'press'),
-  Ico.minimize2: (art: minimize, state: 'rest', action: 'close-in'),
-  Ico.pin: (art: tack, state: 'rest', action: 'pin'),
-  Ico.wrench: (art: wrench, state: 'rest', action: 'turn'),
-  Ico.externalLink: (art: openExternal, state: 'rest', action: 'leave'),
-  Ico.keyRound: (art: key, state: 'rest', action: 'turn'),
-  Ico.shieldCheck: (art: shieldCheck, state: 'rest', action: 'draw'),
-  Ico.cloud: (art: cloud, state: 'rest', action: 'drift'),
-  Ico.image: (art: image, state: 'rest', action: 'rise'),
-  Ico.menu: (art: menu, state: 'rest', action: 'slide'),
-  Ico.bot: (art: bot, state: 'rest', action: 'blink'),
-  Ico.reply: (art: reply, state: 'rest', action: 'swing'),
-  Ico.arrowLeft: (art: back, state: 'rest', action: 'nudge'),
-  Ico.listChecks: (art: checklist, state: 'rest', action: 'draw'),
-  Ico.history: (art: history, state: 'rest', action: 'rewind'),
-  Ico.attach: (art: attach, state: 'rest', action: 'swing'),
-  Ico.bookmark: (art: bookmark, state: 'rest', action: 'pull'),
-  Ico.calendar: (art: calendar, state: 'rest', action: 'pop'),
-  Ico.help: (art: help, state: 'rest', action: 'tilt'),
-  Ico.layoutGrid: (art: grid, state: 'rest', action: 'ripple'),
-  Ico.mic: (art: mic, state: 'rest', action: 'listen'),
-  Ico.shield: (art: shield, state: 'rest', action: 'pulse'),
-  Ico.tag: (art: tag, state: 'rest', action: 'swing'),
-  Ico.unlock: (art: unlock, state: 'rest', action: 'open'),
-  Ico.user: (art: user, state: 'rest', action: 'nod'),
-  Ico.users: (art: users, state: 'rest', action: 'hop'),
-};
-
 /// Tells the icons inside a control that it was pressed.
 class PressCue extends InheritedWidget {
   const PressCue({super.key, required this.presses, required super.child});
@@ -352,10 +247,7 @@ class _MovingIconState extends State<MovingIcon>
   @override
   void initState() {
     super.initState();
-    _values = MotionValues(
-      this,
-      widget.art.start(icoMotions[widget.icon]!.state),
-    );
+    _values = MotionValues(this, widget.art.start(widget.icon.state));
   }
 
   @override
@@ -371,7 +263,7 @@ class _MovingIconState extends State<MovingIcon>
   }
 
   void _play() {
-    final action = icoMotions[widget.icon]!.action;
+    final action = widget.icon.action;
     if (action == null || Motion.of(context).reduced) return;
     widget.art.play(_values, action);
   }
@@ -383,7 +275,7 @@ class _MovingIconState extends State<MovingIcon>
     if (old.icon == widget.icon) return;
     widget.art.enter(
       _values,
-      icoMotions[widget.icon]!.state,
+      widget.icon.state,
       reduced: Motion.of(context).reduced,
     );
   }
@@ -424,7 +316,7 @@ class MovingIcoPainter extends IcoPainter {
   void paint(Canvas canvas, Size size) {
     if (!values.moving) return super.paint(canvas, size);
     final small = isSmallIcon(size.height);
-    final action = icoMotions[icon]!.action;
+    final action = icon.action;
     paintInk(canvas, Offset.zero & size, color, (ink) {
       for (final MapEntry(key: name, value: part) in art.parts.entries) {
         final PartPose(:x, :y, :rotate, :scaleX, :scaleY, :opacity, :drawn) =
