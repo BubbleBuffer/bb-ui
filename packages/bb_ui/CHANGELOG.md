@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The web kit draws its moving icons with round line ends again, like the still
+  ones. The Flutter kit always did.
+
 ## 0.35.0
 
 - Icons below 24 px have a drawing of their own: thicker lines, fewer corners
