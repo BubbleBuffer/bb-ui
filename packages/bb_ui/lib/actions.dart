@@ -2,10 +2,13 @@
 // (a button, a menu row) takes an `Intent`; a value control (a toggle, a
 // segmented bar) takes a function from the new value to an `Intent`. The
 // control looks the Intent up through `Actions`: with an enabled Action it
-// runs it on a tap, without one it draws itself disabled.
+// runs it on a tap, without one it draws itself disabled. A [Run] carries its
+// own function and needs no Action.
 //
 // This file also holds the behaviours a component can carry itself: an app
 // turns one on by placing the matching wrapper, not by writing the Action.
+
+import 'dart:async' show FutureOr;
 
 import 'package:flutter/foundation.dart'
     show DiagnosticPropertiesBuilder, IterableProperty, listEquals;
@@ -30,8 +33,14 @@ const _zoomEpsilon = 1e-6;
 /// count as inside) is looked up again from the context that opened the route.
 /// A [PickIntent] that nothing inside the route answers pops a popover with
 /// the value, ahead of the opener lookup.
+///
+/// A [Run] answers itself: the callback is its own function.
 VoidCallback? intentHandler(BuildContext context, Intent? intent) =>
-    intent == null ? null : _handler(context, intent, pick: true);
+    switch (intent) {
+      null => null,
+      Run(:final run) => run,
+      _ => _handler(context, intent, pick: true),
+    };
 
 VoidCallback? _handler(
   BuildContext context,
@@ -99,7 +108,7 @@ ValueChanged<T>? valueHandler<T>(
 /// semantics it sets the node's `identifier` (see below) and nothing else.
 ///
 /// The identifier is [controlKey] when that is a `ValueKey<String>`, else the
-/// type name of [intent]; tools such as `bb_agent` use it as the stable id of
+/// type name of [intent] (a [Run] has none, so give its control a key); tools such as `bb_agent` use it as the stable id of
 /// the control.
 ///
 /// [intent] is the Intent a tap runs (null for a read-only control, which the
@@ -125,11 +134,16 @@ class ControlMark extends InheritedWidget {
   // `ValueKey<String>` when it has one, else the Intent's type name. It adds
   // no node of its own; it merges into the control's semantics node.
   static Widget _identified(Widget child, Key? key, Intent? intent) {
-    final id = key is ValueKey<String>
-        ? key.value
-        : intent?.runtimeType.toString();
+    final id = identifierOf(key, intent);
     return id == null ? child : Semantics(identifier: id, child: child);
   }
+
+  /// The identifier a control with this key and Intent gets, or null: every
+  /// [Run] is of one type, which names nothing.
+  static String? identifierOf(Key? key, Intent? intent) => switch (key) {
+    ValueKey<String>(:final value) => value,
+    _ => intent is Run ? null : intent?.runtimeType.toString(),
+  };
 
   final Intent? intent;
   final Type control;
@@ -179,6 +193,31 @@ abstract class ValueIntent extends Intent {
     super.debugFillProperties(properties);
     properties.add(IterableProperty<Object?>('props', props));
   }
+}
+
+/// Runs a function, for a control whose action nothing else needs to name:
+///
+/// ```dart
+/// Button.primary(label: 'Save', intent: Run(save))
+/// Toggle(value: on, intent: (value) => Run(() => setOn(value)))
+/// ```
+///
+/// It needs no Action above the control. A null [run] draws the control
+/// disabled. While a [run] that returns a future is at work, a button or row
+/// shows busy and ignores taps.
+///
+/// Write an Intent of your own instead when a shortcut or the command palette
+/// runs the same action, or when something above the control decides whether
+/// it can run. Two of them are equal when their functions are.
+class Run extends Intent {
+  const Run(this.run);
+  final FutureOr<void> Function()? run;
+
+  @override
+  bool operator ==(Object other) => other is Run && other.run == run;
+
+  @override
+  int get hashCode => Object.hash(Run, run);
 }
 
 /// Picks [value]. Inside a popover opened with `showPopover`, a control whose

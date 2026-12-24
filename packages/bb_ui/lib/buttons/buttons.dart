@@ -378,10 +378,12 @@ class Button extends StatelessWidget {
 
   Widget _look(BuildContext context, PressableState state) {
     final on = state.enabled || state.busy;
-    return label == null ? _iconLook(context, on) : _labelLook(context, on);
+    return label == null
+        ? _iconLook(context, on, state.busy)
+        : _labelLook(context, on, state.busy);
   }
 
-  Widget _iconLook(BuildContext context, bool on) {
+  Widget _iconLook(BuildContext context, bool on, bool busy) {
     final c = context.colors;
     final ink = on ? (color ?? c.iconSecondary) : c.textDisabled;
     final glyph = this.glyph ?? IconSize.lg;
@@ -397,17 +399,17 @@ class Button extends StatelessWidget {
     );
   }
 
-  Widget _leading(Color ink, IconSize size) => busy
+  Widget _leading(Color ink, IconSize size, {required bool busy}) => busy
       ? Spinner(size: size, color: ink)
       : Icon20(icon!, size: size, color: ink, mono: _tinted);
 
-  Widget _labelLook(BuildContext context, bool on) {
+  Widget _labelLook(BuildContext context, bool on, bool busy) {
     final c = context.colors;
     final controlSize =
         size ?? ((fill || outline) ? ControlSize.xl : ControlSize.sm);
     if (fill || outline) {
       final ink = on ? _ink(c, filled: fill) : c.textDisabled;
-      return _standardRow(context, ink, controlSize);
+      return _standardRow(context, ink, controlSize, busy: busy);
     }
     final compact = controlSize == ControlSize.xs;
     final labelStyle = compact ? context.type.uiSmall : context.type.ui;
@@ -437,7 +439,7 @@ class Button extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null || busy) ...[
-                    _leading(ink, leadingSize),
+                    _leading(ink, leadingSize, busy: busy),
                     Gap(compact ? Space.xxs : Space.xs),
                   ],
                   Flexible(
@@ -461,14 +463,15 @@ class Button extends StatelessWidget {
   Widget _standardRow(
     BuildContext context,
     Color ink,
-    ControlSize controlSize,
-  ) {
+    ControlSize controlSize, {
+    required bool busy,
+  }) {
     final row = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
         if (icon != null || busy) ...[
-          _leading(ink, IconSize.md),
+          _leading(ink, IconSize.md, busy: busy),
           const Gap(Space.xs),
         ],
         Flexible(

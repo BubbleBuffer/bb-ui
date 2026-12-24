@@ -86,7 +86,7 @@ class _BbSliderState extends State<BbSlider> {
 
   void _emit(double value) {
     final intent = widget.intent;
-    if (intent != null) Actions.maybeInvoke<Intent>(context, intent(value));
+    if (intent != null) intentHandler(context, intent(value))?.call();
   }
 
   @override

@@ -4,8 +4,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../foundation/hover.dart';
-import '../menus/tooltip.dart';
+import '../foundation/pressable.dart';
 import '../tokens.dart';
 
 const _channelMax = 255.0;
@@ -118,8 +117,7 @@ class SwatchButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final onPressed = intentHandler(context, intent);
-    final enabled = onPressed != null;
+    final enabled = intentHandler(context, intent) != null;
     final dim =
         (size ?? (context.touch ? ControlSize.md : ControlSize.xs)).height;
     final label =
@@ -127,62 +125,54 @@ class SwatchButton extends StatelessWidget {
         tooltip ??
         (color == null ? 'None' : formatHexColor(color!));
 
-    final box = Align(
+    return Align(
       alignment: Alignment.centerLeft,
       widthFactor: 1,
       heightFactor: 1,
-      child: Semantics(
-        button: true,
+      child: Pressable(
+        intent: intent,
+        control: runtimeType,
+        controlKey: key,
+        semanticLabel: label,
+        tooltip: tooltip,
         selected: selected,
-        enabled: enabled,
-        label: label,
-        excludeSemantics: true,
-        onTap: onPressed,
-        child: Hover(
-          onTap: onPressed,
-          lift: 0,
-          radius: Radii.sm,
-          child: Opacity(
-            opacity: intent != null && !enabled ? Alpha.muted : 1,
-            child: Container(
-              width: dim,
-              height: dim,
-              decoration: BlockDecoration(
-                borderRadius: BorderRadius.circular(Radii.sm),
-                border: Border.all(
-                  color: selected
-                      ? c.edge
-                      : enabled
-                      ? c.borderStrong
-                      : c.borderSubtle,
-                  width: selected ? Stroke.bold : Stroke.hair,
-                ),
+        selectable: true,
+        // The ring shows the choice, not a fill behind the swatch.
+        selectedColor: c.bgHover.withValues(alpha: 0),
+        touchTarget: false,
+        lift: 0,
+        radius: Radii.sm,
+        builder: (context, _) => Opacity(
+          opacity: intent != null && !enabled ? Alpha.muted : 1,
+          child: Container(
+            width: dim,
+            height: dim,
+            decoration: BlockDecoration(
+              borderRadius: BorderRadius.circular(Radii.sm),
+              border: Border.all(
+                color: selected
+                    ? c.edge
+                    : enabled
+                    ? c.borderStrong
+                    : c.borderSubtle,
+                width: selected ? Stroke.bold : Stroke.hair,
               ),
-              child: BlockClip(
-                borderRadius: BorderRadius.circular(Radii.sm),
-                child: CustomPaint(
-                  painter: _SwatchPainter(
-                    color: color,
-                    surface: c.bgPrimary,
-                    checkerLight: c.bgPrimary,
-                    checkerDark: c.border,
-                    noneStroke: c.palette.dangerInk,
-                  ),
+            ),
+            child: BlockClip(
+              borderRadius: BorderRadius.circular(Radii.sm),
+              child: CustomPaint(
+                painter: _SwatchPainter(
+                  color: color,
+                  surface: c.bgPrimary,
+                  checkerLight: c.bgPrimary,
+                  checkerDark: c.border,
+                  noneStroke: c.palette.dangerInk,
                 ),
               ),
             ),
           ),
         ),
       ),
-    );
-    return ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: enabled,
-      tooltip: tooltip,
-      semanticLabel: label,
-      child: tooltip == null ? box : AppTooltip(label: tooltip!, child: box),
     );
   }
 }
