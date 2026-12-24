@@ -57,6 +57,7 @@ class Toggle extends StatelessWidget {
     final answered = valueHandler<bool>(context, intent, !value);
     final change = pending ? null : answered;
     final off = c.palette.switchOff;
+    final clear = c.bgHover.withValues(alpha: 0);
     final label = this.label;
     final switchBox = AnimatedContainer(
       duration: Motion.of(context).fast,
@@ -93,33 +94,36 @@ class Toggle extends StatelessWidget {
       child: Semantics(
         toggled: value,
         button: true,
-        enabled: pending ? false : null,
+        enabled: change != null,
         label: semanticLabel ?? label,
         excludeSemantics: label != null,
-        child: MouseRegion(
-          cursor: change == null ? MouseCursor.defer : SystemMouseCursors.click,
-          child: GestureDetector(
+        onTap: label == null || change == null ? null : () => change(!value),
+        child: Opacity(
+          opacity: answered == null ? Alpha.muted : 1,
+          child: Hover(
             onTap: change == null ? null : () => change(!value),
-            child: Opacity(
-              opacity: answered == null ? Alpha.muted : 1,
-              child: label == null
-                  ? switchBox
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        switchBox,
-                        const Gap(Space.sm),
-                        Text(
-                          label,
-                          style: ts(
-                            context.type.uiSmall,
-                            c.textSecondary,
-                            weight: Weight.strong,
-                          ),
+            borderRadius: Radii.pill,
+            // The switch moves its thumb; nothing lights up behind it.
+            hoverColor: clear,
+            pressedBackground: clear,
+            lift: 0,
+            child: label == null
+                ? switchBox
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      switchBox,
+                      const Gap(Space.sm),
+                      Text(
+                        label,
+                        style: ts(
+                          context.type.uiSmall,
+                          c.textSecondary,
+                          weight: Weight.strong,
                         ),
-                      ],
-                    ),
-            ),
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),

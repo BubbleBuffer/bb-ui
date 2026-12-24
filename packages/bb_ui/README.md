@@ -67,13 +67,18 @@ while the control is busy or disabled. The sizes and springs are in `Blocks`.
 
 The agent kit lives in the same package:
 
+- An app needs no protocol to show a chat: a `LocalChat` takes plain calls
+  (`appendText`, `startTool`, `spawn`, `requestApproval`, `finishRun`) and a
+  handler for each thing the person may do, and
+  `AgentChatPane(backend: chat, chatId: chat.id)` draws it.
 - `package:bb_ui/chat_model.dart` (pure Dart): chat view models, the
   `AgentBackend` port, the event reducer (`reduce`) and `ChatFeed`. Nothing in
   `lib/chat_model/` imports Flutter.
 - `package:bb_ui/chat.dart`: the Flutter chat widgets and compositions
   (`AgentWorkbench`, `AgentChatPane`, composer, transcript, chrome, context,
   history, outline, workspace, status and `BbTheme`), and it exports
-  `chat_model.dart`. `package:bb_ui/bb_ui.dart` exports it too.
+  `chat_model.dart`. `package:bb_ui/bb_ui.dart` does not, and an app that
+  never imports it ships none of it.
 - `package:bb_ui/bubblepaw.dart`: the pure Dart BubblePaw stdio JSON-RPC
   backend adapter. It uses `dart:io`, so it is not exported by `bb_ui.dart` or
   `chat.dart`.

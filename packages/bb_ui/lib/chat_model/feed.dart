@@ -36,7 +36,7 @@ final class ChatFeed {
   final String chatId;
 
   final _controller = StreamController<ChatSnapshot>.broadcast();
-  StreamSubscription<KitEvent>? _sub;
+  StreamSubscription<void>? _sub;
   ChatSnapshot? _snapshot;
   List<KitEvent>? _buffer;
   bool _closed = false;
@@ -58,6 +58,12 @@ final class ChatFeed {
     final snap = await reader.loadChat(chatId);
     if (_closed) return snap;
     _set(snap);
+    if (reader case final SnapshotReader source) {
+      _sub = source
+          .snapshots(chatId)
+          .listen(_set, onError: _onError, onDone: _onDone);
+      return snap;
+    }
     _sub = reader
         .events(chatId, after: snap.seq)
         .listen(_onEvent, onError: _onError, onDone: _onDone);

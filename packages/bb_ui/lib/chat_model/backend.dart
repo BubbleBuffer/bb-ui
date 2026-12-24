@@ -298,8 +298,7 @@ sealed class KitError implements Exception {
   /// `invalid`, `unavailable`, `denied`, `needsSetup` or `failed`.
   String get code;
 
-  /// The backend's own error code when it returned a typed one (for a
-  /// BubblePaw host, the JSON-RPC code such as `-32011`), else null.
+  /// The backend's own error code when it returned a typed one, else null.
   int? get hostCode => null;
 
   /// The backend's structured error data for a typed error, else null.
@@ -455,7 +454,18 @@ abstract interface class ChatReader {
   Future<ContextSummary> loadSummary(String chatId, String summaryId);
 }
 
+/// A [ChatReader] that sends whole snapshots instead of events, for a host
+/// that keeps the chat's state itself. `ChatFeed` then follows [snapshots]
+/// and never asks for `events`.
+abstract interface class SnapshotReader implements ChatReader {
+  /// The chat's snapshot now, then every new one.
+  Stream<ChatSnapshot> snapshots(String chatId);
+}
+
 /// The port between the kit and a host's agent backend.
+///
+/// A host does not have to implement all of it: `AgentBackendBase` answers
+/// what it leaves out, and `LocalChat` shows a chat from plain data.
 ///
 /// Commands return futures that complete when the backend has accepted
 /// the command, not when its effects are done: effects arrive as events.

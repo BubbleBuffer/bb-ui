@@ -5,5 +5,6 @@ library;
 export 'menus/keycap.dart';
 export 'search/command_palette.dart';
 export 'search/fuzzy.dart';
+export 'search/palette_actions.dart';
 export 'search/palette_command.dart';
 export 'search/show_command_palette.dart';
