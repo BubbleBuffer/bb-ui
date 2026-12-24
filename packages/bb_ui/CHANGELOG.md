@@ -1,52 +1,47 @@
 # Changelog
 
-## Unreleased
+## 0.36.0
 
-- The web kit draws its moving icons with round line ends again, like the still
-  ones. The Flutter kit always did.
-
-- An app's build carries only the icons it names, not all of them. `icoDrawings`
-  is gone: every `Ico` has its own `drawing`, `art` and `action`.
-- `CommandPaletteActions` and its intent live in `palette.dart`, no longer in
-  `actions.dart`; `bb_ui.dart` exports both. A button does not bring the palette.
-- `LocalChat` shows a chat from plain calls, without a backend.
-  `AgentBackendBase` leaves out what a host cannot do.
-  `spawn` returns the subagent's own chat, to feed and open like any other.
-- The chat transcript is an `AnchoredList` too, like the outline and the context
-  history. The row being read stays in place when older rows load above it or a
-  row above it grows, a chat opens at its end or a saved place at once, and
-  opened rows stay open. `AnchoredList` has `following`; its controller takes a
-  host's scroll controller, lists the `visible` rows and jumps with an `offset`.
-  Its scroll offsets count from any row, so use `extentBefore` and
-  `extentAfter`. `pinTop` is gone: the list does that by itself.
-- `Toggle` takes focus, Enter and Space.
-- `Run(save)` is an intent that carries its function, so a control needs no
-  Action. A button or row shows busy while the function's future is at work.
-- Tool buttons, swatches, chips, the edge strip's buttons and the zoom control
-  are built on `Pressable`, so they press, focus and move their icons like
-  every other button.
-
-- `package:bb_ui/surface_model.dart` is the description of a surface without
-  Flutter. A `ButtonNode` made in Dart is secondary unless told otherwise, as in
-  JSON, and items of lists, facts, checklists and choices count towards the
-  2000 parts a page may have.
-
-- `ListSearch` finds rows for a query, at once or later, and drops late answers.
-  `ListCursor` is the active row and its keys, `ListReveal` scrolls to it. The
-  command palette, the search panel and the composer's mentions share them: Up
-  and Down go round at the ends unless held, Page Up and Page Down work, and the
-  active row is always scrolled into view.
-
-- `AnchoredList` is for any long list, exported by `bb_ui.dart`: it opens at and
-  jumps to any row exactly, and `jumpToIndex` takes an `alignment`. The Context
-  pane's History uses it, so an episode is found however far down it is and
-  stays put while messages load above it.
-- A transcript returns to where it was however long it is.
+Moving an app: `docs/migration-0.36.md`.
 
 - **Breaking:** `bubblepaw.dart` is gone. The BubblePaw adapter lives in
   BubblePaw Desktop, its only user. The chat knows no app's protocol: feed it
   through `LocalChat` or an `AgentBackend` of the app's own. The agent gallery
   has no live mode any more.
+- **Breaking:** an app's build carries only the icons it names, not all of them.
+  `icoDrawings` is gone: every `Ico` has its own `drawing`, `art` and `action`.
+- **Breaking:** the scroll offsets of an `AnchoredList`, and so of the chat,
+  count from any row. Use `extentBefore` and `extentAfter`. `pinTop` is gone:
+  the list does that by itself.
+- `LocalChat` shows a chat from plain calls, without a backend.
+  `AgentBackendBase` leaves out what a host cannot do. `spawn` returns the
+  subagent's own chat, to feed and open like any other.
+- `AnchoredList` is for any long list, exported by `bb_ui.dart`. It opens at and
+  jumps to any row exactly, with an `alignment` or an `offset`. `following`
+  keeps it at its end. Its controller takes a host's scroll controller and lists
+  the `visible` rows.
+- The chat transcript, the outline and the context history are all an
+  `AnchoredList`. The row being read stays in place when older rows load above
+  it or a row changes its height, a chat opens at its end or a saved place at
+  once, and opened rows stay open.
+- `ListSearch` finds rows for a query, at once or later, and drops late answers.
+  `ListCursor` is the active row and its keys, `ListReveal` scrolls to it. The
+  command palette, the search panel and the composer's mentions share them: Up
+  and Down go round at the ends unless held, Page Up and Page Down work, and the
+  active row is always scrolled into view.
+- `Run(save)` is an intent that carries its function, so a control needs no
+  Action. A button or row shows busy while the function's future is at work.
+- Tool buttons, swatches, chips, the edge strip's buttons and the zoom control
+  are built on `Pressable`, so they press, focus and move their icons like
+  every other button. `Toggle` takes focus, Enter and Space.
+- `package:bb_ui/surface_model.dart` is the description of a surface
+  without Flutter. A `ButtonNode` made in Dart is secondary unless told
+  otherwise, as in JSON, and items of lists, facts, checklists and choices count
+  towards the 2000 parts a page may have.
+- `CommandPaletteActions` and its intent live in `palette.dart`, no longer in
+  `actions.dart`; `bb_ui.dart` exports both. A button does not bring the palette.
+- The web kit draws its moving icons with round line ends again, like the still
+  ones. The Flutter kit always did.
 
 ## 0.35.0
 
