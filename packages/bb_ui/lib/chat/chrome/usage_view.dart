@@ -3,10 +3,12 @@
 // passes the per-model figures as [ModelUsage] values.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../shared/format.dart';
+import '../theme/theme.dart';
+import 'chrome_format.dart';
 
 /// Tokens used on one model.
 @immutable

@@ -3,11 +3,14 @@
 // bold with the running mark, the rest hold a hollow ring.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
-import 'transcript_support.dart';
+import '../shared/row_parts.dart';
+import '../status/status.dart';
+import '../theme/theme.dart';
+import 'markdown.dart';
 
 class PlanChecklist extends StatefulWidget {
   const PlanChecklist(this.items, {super.key, this.initiallyOpen = false});

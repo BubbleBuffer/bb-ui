@@ -1,4 +1,4 @@
-import 'package:bb_ui/chat/composer/composer_parts.dart';
+import 'package:bb_ui/chat/shared/kit_parts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

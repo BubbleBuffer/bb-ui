@@ -20,13 +20,15 @@ import 'dart:math' as math;
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
+import '../shared/kit_parts.dart';
+import '../status/status.dart';
 import '../theme/kit_tokens.dart';
-import 'composer_parts.dart';
+import '../theme/theme.dart';
 
 /// The approval bar for one pending [approval].
 class ApprovalBar extends StatefulWidget {

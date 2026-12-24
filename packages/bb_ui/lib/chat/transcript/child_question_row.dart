@@ -18,15 +18,17 @@
 import 'dart:async';
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
+import '../shared/kit_parts.dart' show KitButton, KitButtonKind;
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
-import 'transcript_support.dart';
+import '../status/status.dart';
+import '../theme/theme.dart';
 
 const Ico _glyphBot = Ico.bot;
 const Ico _glyphReply = Ico.reply;

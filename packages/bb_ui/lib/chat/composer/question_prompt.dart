@@ -22,12 +22,15 @@
 // for `answerQuestion`, with an entry for every item.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
-import 'composer_parts.dart';
+import '../shared/kit_parts.dart';
+import '../status/status.dart';
+import '../theme/theme.dart';
+import '../transcript/transcript.dart';
 
 /// How many options get a number key hint (1 to 9).
 const _keyedOptions = 9;

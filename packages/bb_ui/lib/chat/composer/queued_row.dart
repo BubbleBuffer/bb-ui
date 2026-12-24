@@ -6,12 +6,13 @@
 // the row into an inline field: Enter saves, Esc cancels.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
+import '../shared/kit_parts.dart';
 import '../theme/kit_tokens.dart';
-import 'composer_parts.dart';
+import '../theme/theme.dart';
 
 /// A queued message with its three actions.
 class QueuedRow extends StatefulWidget {

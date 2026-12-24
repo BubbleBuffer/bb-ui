@@ -7,10 +7,12 @@
 // backend and runs Make default.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
-import '../composer/composer_parts.dart' show KitButton;
+import '../../chat_model.dart';
+import '../shared/kit_parts.dart' show KitButton;
+import '../status/status.dart';
+import '../theme/theme.dart';
 
 /// Draws [setup]. [onMakeDefault] takes `provider/model`; null shows the
 /// list without the buttons (a host that cannot set the default).

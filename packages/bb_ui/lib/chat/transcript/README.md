@@ -17,7 +17,6 @@ callbacks, never a backend.
 | `turn_end.dart` | `TurnEnd`, `TurnSummary` | `.turnend` |
 | `child_question_row.dart` | `ChildQuestionRow` (pending, answered by the agent or you, cancelled; Open child, Answer yourself) | `.cq-*` (scene A) |
 | `return_line.dart` | `ReturnLine`, `InterruptedNotice` | `.return-line` |
-| `transcript_support.dart` | internal: glyphs, formatting | |
 
 ## Behaviour
 

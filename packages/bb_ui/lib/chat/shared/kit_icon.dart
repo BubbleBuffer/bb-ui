@@ -2,8 +2,9 @@
 // colour, semantics, hit area); only the drawing is shared.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
+
+import '../theme/theme.dart';
 
 /// An icon at [size], hidden from semantics (the button around it
 /// speaks). [color] defaults to the secondary icon colour.

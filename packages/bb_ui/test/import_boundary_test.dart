@@ -10,22 +10,26 @@ final _directive = RegExp(
   multiLine: true,
 );
 
+/// The files under `lib/` that [file] names in its directives.
+Iterable<String> _named(String file) sync* {
+  final text = File('lib/$file').readAsStringSync();
+  for (final match in _directive.allMatches(text)) {
+    final uri = Uri.parse(match[1]!);
+    if (uri.scheme == 'package' && uri.pathSegments.first == 'bb_ui') {
+      yield uri.pathSegments.skip(1).join('/');
+    } else if (uri.scheme.isEmpty) {
+      yield Uri.parse(file).resolveUri(uri).path;
+    }
+  }
+}
+
 /// The files under `lib/` that [entry] reaches.
 Set<String> _reach(String entry) {
   final seen = <String>{};
   final todo = [entry];
   while (todo.isNotEmpty) {
     final file = todo.removeLast();
-    if (!seen.add(file)) continue;
-    final text = File('lib/$file').readAsStringSync();
-    for (final match in _directive.allMatches(text)) {
-      final uri = Uri.parse(match[1]!);
-      if (uri.scheme == 'package' && uri.pathSegments.first == 'bb_ui') {
-        todo.add(uri.pathSegments.skip(1).join('/'));
-      } else if (uri.scheme.isEmpty) {
-        todo.add(Uri.parse(file).resolveUri(uri).path);
-      }
-    }
+    if (seen.add(file)) todo.addAll(_named(file));
   }
   return seen;
 }
@@ -44,6 +48,25 @@ void main() {
       expect(files.where((f) => kept.any(f.startsWith)), isEmpty);
     });
   }
+
+  test('no import circle spans two folders', () {
+    String folder(String file) => file.substring(0, file.lastIndexOf('/') + 1);
+    final reach = {
+      for (final entity in Directory('lib').listSync(recursive: true))
+        if (entity is File && entity.path.endsWith('.dart'))
+          entity.path.replaceAll(r'\', '/').substring('lib/'.length):
+              <String>{},
+    };
+    for (final file in reach.keys) {
+      reach[file]!.addAll(_reach(file));
+    }
+    expect([
+      for (final MapEntry(key: a, value: files) in reach.entries)
+        for (final b in files)
+          if (a.compareTo(b) < 0 && folder(a) != folder(b))
+            if (reach[b]!.contains(a)) '$a <-> $b',
+    ], isEmpty);
+  });
 
   for (final entry in ['chat_model.dart', 'surface_model.dart']) {
     test('$entry is plain Dart', () {

@@ -83,7 +83,7 @@ import 'package:bb_ui/chat.dart';
 - Evidence row: `Semantics(button: tap != null, expanded: <when it has a body>, label: '<verb> <target>', excludeSemantics: true)`.
 - Status marks inside rows carry their own labels (see `status.dart`, not read here).
 - `transcript_test.dart` line 196 sends Enter to the focused summary and checks that it expands. The folder adds no key handler of its own, so the key handling comes from bb_ui's `Hover`, which this sheet did not read.
-- No reduced-motion handling in this file. The chevron animates through `DisclosureChevron` (see `transcript_support.dart`).
+- No reduced-motion handling in this file. The chevron animates through `DisclosureChevron` (see `row_parts.dart`).
 
 ## Gallery and tests
 

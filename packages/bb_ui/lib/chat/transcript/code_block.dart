@@ -4,10 +4,11 @@
 
 import 'package:flutter/widgets.dart';
 
-import 'transcript_support.dart';
+import '../shared/row_parts.dart';
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
+
+import '../theme/theme.dart';
 
 class CodeBlock extends StatelessWidget {
   const CodeBlock(this.code, {super.key, this.language});

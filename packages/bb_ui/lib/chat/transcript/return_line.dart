@@ -2,12 +2,14 @@
 // (`.return-line` in the mockup) and the interrupted notice with Resume.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
-import 'transcript_support.dart';
+import '../status/status.dart';
+import '../theme/theme.dart';
 
 /// "Map UsageState transitions returned", with the result's state as a pill
 /// and an Open action for the child's chat.

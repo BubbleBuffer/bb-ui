@@ -3,12 +3,14 @@
 // the last item of a finished turn that did work or changed files.
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
+import '../shared/row_parts.dart';
 import '../shared/touch_actions.dart';
-import 'transcript_support.dart';
+import '../theme/theme.dart';
+import 'activity_group.dart';
 
 /// What a finished turn did: the time its activity groups took and the files
 /// its edits changed (undone edits left out).

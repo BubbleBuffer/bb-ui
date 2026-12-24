@@ -5,12 +5,14 @@
 // when it failed).
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
-import '../composer/composer_parts.dart' show KitButton, KitButtonKind;
+import '../shared/kit_parts.dart' show KitButton, KitButtonKind;
+import '../status/status.dart';
 import '../theme/kit_tokens.dart';
+import '../theme/theme.dart';
 import 'chrome_format.dart';
 import 'chrome_icons.dart';
 import 'crew_text.dart';

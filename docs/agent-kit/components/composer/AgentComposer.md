@@ -104,10 +104,10 @@ One reference chip above the field.
 
 ## Theme roles
 
-`BbTheme` roles read in `agent_composer.dart`, and in `composer_parts.dart` where the bar's buttons and surface come from:
+`BbTheme` roles read in `agent_composer.dart`, and in `kit_parts.dart` where the bar's buttons and surface come from:
 
 - `surface`, `ink`, `muted`, `pressed`, `typeScale.uiSmall`, `radii.md` (`agent_composer.dart`)
-- `accent`, `accentHover`, `onAccent`, `hover`, `dangerInk`, `seam`, `thread`, `typeScale.ui`, `layout.controlHeight`, `radii.sm`, `radii.md`, `radii.ctl`, `radii.panel`, `density` and `metrics` (`composer_parts.dart`)
+- `accent`, `accentHover`, `onAccent`, `hover`, `dangerInk`, `seam`, `thread`, `typeScale.ui`, `layout.controlHeight`, `radii.sm`, `radii.md`, `radii.ctl`, `radii.panel`, `density` and `metrics` (`kit_parts.dart`)
 - `colors` (the bb-ui palette): `bgSecondary`, `iconSecondary`, `iconTertiary`, `textPrimary`, `textSecondary`, `textTertiary`, `textSelection`, `palette.lift` (`agent_composer.dart`)
 
 ## Size classes

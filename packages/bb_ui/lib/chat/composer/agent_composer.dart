@@ -18,12 +18,14 @@ import 'dart:async' show FutureOr;
 import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../chat_model.dart';
 import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
+import '../theme/theme.dart';
+import 'mention_source.dart';
 
 /// The composer field's line limit before it scrolls.
 const _maxLines = 8;

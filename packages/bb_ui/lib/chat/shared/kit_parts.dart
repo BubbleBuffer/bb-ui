@@ -10,15 +10,15 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/local_intent.dart';
-import '../shared/format.dart';
-import '../shared/kit_icon.dart';
-import '../shared/path_segments.dart';
+import '../theme/theme.dart';
+import 'format.dart';
+import 'kit_icon.dart';
+import 'path_segments.dart';
 
-export '../shared/kit_icon.dart' show KitIcon;
+export 'kit_icon.dart' show KitIcon;
 
 const _waitRefresh = Duration(seconds: 30);
 

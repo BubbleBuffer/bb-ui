@@ -41,7 +41,7 @@ import 'package:bb_ui/chat.dart';
 - `ink`, `muted`, `faint`, `hover`, `pressed`
 - `dangerInk` (the failed-job edge bar)
 - `colors.iconSecondary`, `radii.field`, `typeScale.ui`
-- Each row's status is a `StatusMark` or `StatusMark.work` (`crew_ledger.dart:91`, `:118`). The Cancel button is `KitButton` (`composer_parts.dart`).
+- Each row's status is a `StatusMark` or `StatusMark.work` (`crew_ledger.dart:91`, `:118`). The Cancel button is `KitButton` (`kit_parts.dart`).
 
 ## Size classes
 
