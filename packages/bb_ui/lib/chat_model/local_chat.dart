@@ -102,6 +102,8 @@ class LocalChat with AgentBackendBase implements SnapshotReader {
   // The message and thinking row that text is still added to.
   String? _text, _thinking;
 
+  final _childChats = <String, LocalChat>{};
+
   /// Everything the chat shows now.
   ChatSnapshot get snapshot => _snapshot;
 
@@ -125,8 +127,17 @@ class LocalChat with AgentBackendBase implements SnapshotReader {
   }
 
   void _set(ChatSnapshot next) {
+    final before = _snapshot;
     _snapshot = next;
     if (!_changes.isClosed) _changes.add(next);
+    if (identical(before.children, next.children)) return;
+    final open = {
+      for (final c in before.children)
+        if (!c.state.isEnded) c.id,
+    };
+    for (final c in next.children) {
+      if (c.state.isEnded && open.contains(c.id)) _childChats[c.id]?._end(c);
+    }
   }
 
   // ------------------------------------------------------------ plain data
@@ -322,11 +333,67 @@ class LocalChat with AgentBackendBase implements SnapshotReader {
 
   // ------------------------------------------------------------- subagents
 
-  /// The agent started a subagent.
-  void spawn(String childId, {required String task}) {
+  /// The agent started a subagent. Returns the subagent's own chat, which
+  /// opens with [task]: feed it like this one to show the subagent's work, or
+  /// leave it alone. The tools it runs show on the subagent's row here, and
+  /// [finishChild] ends its run.
+  ///
+  /// Its Stop calls [onCancelChild]. For more, such as writing to the
+  /// subagent, pass a [chat] with handlers of its own and the id [childId].
+  LocalChat spawn(String childId, {required String task, LocalChat? chat}) {
+    if (chat != null && chat.id != childId) {
+      throw ArgumentError.value(chat.id, 'chat.id', 'is not "$childId"');
+    }
+    final known = _childChats[childId];
+    if (known != null) return known;
     _closeText();
     _apply(
       ChildSpawned(seq: _seq, chat: id, at: _now, childId: childId, task: task),
+    );
+    final child = _childChats[childId] =
+        chat ??
+        LocalChat(
+          id: childId,
+          title: task,
+          onStop: onCancelChild == null ? null : () => cancelChild(id, childId),
+        );
+    child.update((s) => s.copyWith(parentId: id));
+    if (child._snapshot.items.isEmpty) child._addMessage(task, const []);
+    child.startRun();
+    (int, String?)? shown;
+    child._changes.stream.listen((s) {
+      final tools = [
+        for (final g in s.items.whereType<ActivityGroup>())
+          ...g.rows.whereType<ToolRow>(),
+      ];
+      final now = tools
+          .where((r) => r.state == WorkState.running)
+          .map((r) => [r.name, ?r.target].join(' '))
+          .lastOrNull;
+      if (tools.isEmpty || shown == (tools.length, now)) return;
+      shown = (tools.length, now);
+      updateChild(childId, activity: now, toolCalls: tools.length);
+    });
+    return child;
+  }
+
+  /// The chat of the subagent [childId], to show in a pane of its own:
+  /// `AgentChatPane(backend: chat.child(id)!, chatId: id)`.
+  LocalChat? child(String childId) => _childChats[childId];
+
+  /// Ends this subagent's run the way its parent recorded it.
+  void _end(ChildAgent as) {
+    if (!running) return;
+    final result = as.result;
+    if (result != null && _snapshot.items.lastOrNull is! AssistantMessage) {
+      appendText(result);
+    }
+    finishRun(
+      outcome: switch (as.state) {
+        WorkState.done => RunOutcome.completed,
+        WorkState.cancelled => RunOutcome.cancelled,
+        _ => RunOutcome.failed,
+      },
     );
   }
 
@@ -444,8 +511,13 @@ class LocalChat with AgentBackendBase implements SnapshotReader {
     ),
   );
 
-  /// Ends the chat's updates.
-  Future<void> close() => _changes.close();
+  /// Ends the updates of the chat and its subagents' chats.
+  Future<void> close() async {
+    for (final child in _childChats.values) {
+      await child.close();
+    }
+    await _changes.close();
+  }
 
   // --------------------------------------------------------------- reading
 

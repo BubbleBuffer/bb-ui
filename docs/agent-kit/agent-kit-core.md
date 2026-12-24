@@ -180,6 +180,11 @@ queues), `steer`, `followup`, `sendQueuedNow`, `editQueued`, `removeQueued`,
 backend, so subagents, their questions and results, approvals and jobs stay in
 step. `put`, `remove` and `update` change the data itself.
 
+`spawn` returns the subagent's own `LocalChat`. Feeding it is optional: its
+tools then show on the subagent's row in the parent, and `finishChild` ends its
+run. `chat.child(id)` gives it back for a pane of its own, such as from
+`onOpenChild`.
+
 Each thing the person may do is an optional handler; without one its control is
 left out or disabled. What a handler accepts is applied by the chat: a sent
 message appears and starts a run, a decided approval closes, a stopped run ends.
