@@ -12,6 +12,13 @@
 - `LocalChat` shows a chat from plain calls, without a backend.
   `AgentBackendBase` leaves out what a host cannot do.
   `spawn` returns the subagent's own chat, to feed and open like any other.
+- The chat transcript is an `AnchoredList` too, like the outline and the context
+  history. The row being read stays in place when older rows load above it or a
+  row above it grows, a chat opens at its end or a saved place at once, and
+  opened rows stay open. `AnchoredList` has `following`; its controller takes a
+  host's scroll controller, lists the `visible` rows and jumps with an `offset`.
+  Its scroll offsets count from any row, so use `extentBefore` and
+  `extentAfter`. `pinTop` is gone: the list does that by itself.
 - `Toggle` takes focus, Enter and Space.
 - `Run(save)` is an intent that carries its function, so a control needs no
   Action. A button or row shows busy while the function's future is at work.

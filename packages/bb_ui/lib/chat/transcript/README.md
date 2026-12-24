@@ -28,6 +28,9 @@ callbacks, never a backend.
 - **Anchor restore.** `controller.anchor` is the first visible item's id and
   how many px of it are above the top edge; pass it back as
   `TranscriptList.initialAnchor` (or `controller.restore`) to reopen there.
+- **The reader's row stays put** while they are not at the end, also when older
+  rows load above it: the rows are an `AnchoredList`. Its scroll offsets count
+  from any row, so a host reads extents, not `pixels`.
 - **One evidence row open at a time** in an activity group. A row that opens has a
   chevron: a tool call opens into its whole target, its arguments and its output,
   a thinking row into its reasoning text (only when the

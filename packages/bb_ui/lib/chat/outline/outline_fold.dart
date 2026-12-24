@@ -12,7 +12,6 @@ class OutlineFoldState {
     required this.vsync,
     required this.mounted,
     required this.update,
-    required this.pinTop,
   });
 
   /// Drives the collapse animations.
@@ -21,9 +20,6 @@ class OutlineFoldState {
   /// Whether the host is still on screen, and the host's `setState`.
   final bool Function() mounted;
   final void Function(VoidCallback) update;
-
-  /// Pins the list to the row at the top of the viewport.
-  final VoidCallback pinTop;
 
   /// Chapters whose messages the reader has shown, keyed by the chapter's first
   /// anchor id, which outlives the chapter's id. Explicit states only: false
@@ -147,7 +143,6 @@ class OutlineFoldState {
   /// rows above it shrinking cannot move what the reader is looking at.
   void _collapse(String first) {
     if (collapsing.containsKey(first)) return;
-    pinTop();
     final animation = AnimationController(
       vsync: vsync,
       duration: collapseDuration,

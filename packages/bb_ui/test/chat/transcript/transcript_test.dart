@@ -511,7 +511,7 @@ void main() {
       addTearDown(controller.dispose);
       await pumpTranscript(tester, list(longTranscript(20), controller));
       await tester.pumpAndSettle();
-      expect(listPosition(tester).maxScrollExtent, greaterThan(500));
+      expect(listPosition(tester).extentBefore, greaterThan(500));
       expect(atBottom(tester), isTrue);
       expect(find.text('Jump to latest'), findsNothing);
       expect(pillFade, findsNothing);
@@ -522,7 +522,7 @@ void main() {
       expect(atBottom(tester), isTrue);
 
       // Scrolling up lets go and shows the button.
-      await tester.drag(find.byType(ListView), const Offset(0, 500));
+      await tester.drag(find.byType(AnchoredList), const Offset(0, 500));
       await tester.pumpAndSettle();
       expect(controller.following, isFalse);
       expect(find.text('Jump to latest'), findsOneWidget);
