@@ -83,6 +83,37 @@ void main() {
     );
   });
 
+  testWidgets("a subagent's own chat, opened and stopped", (tester) async {
+    final cancelled = <String>[];
+    final chat = LocalChat(onSend: (_, _) {}, onCancelChild: cancelled.add);
+    await chat.send(chat.id, 'Go');
+    final child = chat.spawn('c1', task: 'Read the docs')
+      ..startTool('t1', 'read', target: 'intro.md');
+    ChildAgent row() => chat.snapshot.children.first;
+    expect((row().toolCalls, row().activity), (1, 'read intro.md'));
+    expect(chat.child('c1'), same(child));
+    expect(child.snapshot.parentId, chat.id);
+
+    await pumpApp(tester, AgentChatPane(backend: child, chatId: child.id));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Read the docs'), findsWidgets);
+    expect(find.textContaining('intro.md'), findsWidgets);
+
+    await child.cancel(child.id);
+    expect(cancelled, ['c1']);
+    expect(row().state, WorkState.cancelled);
+    expect(child.running, isFalse);
+    expect(chat.running, isTrue);
+
+    final second = chat.spawn('c2', task: 'Count the pages');
+    chat.finishChild('c2', result: 'Two pages');
+    expect(second.running, isFalse);
+    expect(
+      (second.snapshot.items.last as AssistantMessage).markdown,
+      'Two pages',
+    );
+  });
+
   test('a refused handler changes nothing', () async {
     final chat = LocalChat(
       onSend: (_, _) => throw const KitInvalid('No.'),

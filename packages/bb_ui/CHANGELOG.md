@@ -11,6 +11,7 @@
   `actions.dart`; `bb_ui.dart` exports both. A button does not bring the palette.
 - `LocalChat` shows a chat from plain calls, without a backend.
   `AgentBackendBase` leaves out what a host cannot do.
+  `spawn` returns the subagent's own chat, to feed and open like any other.
 - `Toggle` takes focus, Enter and Space.
 - `Run(save)` is an intent that carries its function, so a control needs no
   Action. A button or row shows busy while the function's future is at work.
