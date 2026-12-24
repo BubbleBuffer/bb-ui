@@ -645,6 +645,8 @@ class _RenderAnchoredViewport extends RenderViewport {
   void performLayout() {
     final scrolled = place.pixels == null ? 0.0 : offset.pixels - place.pixels!;
     if (scrolled != 0) place.target = null;
+    final atEnd = place.toEnd || (place.following && place.gap != null);
+    final held = atEnd || scrolled != 0 ? null : place.seen.firstOrNull;
     final h = size.height;
     for (var pass = 0; ; pass++) {
       super.performLayout();
@@ -669,11 +671,18 @@ class _RenderAnchoredViewport extends RenderViewport {
       _rest = rest;
       offset.correctBy(to - pixels);
     }
+    final rows = _rows();
+    // A row that opens may first get too short to reach the screen and then
+    // grow. It stays the one that is held until the reader scrolls.
+    if (held != null &&
+        rows.any((r) => r.index == held.index && r.top + r.height <= 0)) {
+      place.target ??= held;
+    }
     place
       ..pixels = offset.pixels
       ..toEnd = false
       ..seen = ([
-        for (final r in _rows())
+        for (final r in rows)
           if (r.top + r.height > 0 && r.top < h)
             (
               index: r.index,

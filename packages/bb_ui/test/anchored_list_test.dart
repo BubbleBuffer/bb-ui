@@ -100,6 +100,27 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('a row that shrinks off the top and then grows stays in place', (
+    tester,
+  ) async {
+    await show(tester, rows(0, 100), heights: {'r40': 280});
+    controller.jumpToIndex(40, offset: 220);
+    await tester.pump();
+    controller.scroll.jumpTo(controller.scroll.offset + 10);
+    await tester.pump();
+    for (final height in [150.0, 450.0, 510.0]) {
+      await show(tester, rows(0, 100), heights: {'r40': height});
+      expect(top(tester, 'r43:0'), height - 230 + 100);
+    }
+    // Once the reader scrolls on, the row on screen is the one that stays.
+    await show(tester, rows(0, 100), heights: {'r40': 150});
+    controller.scroll.jumpTo(controller.scroll.offset + 10);
+    await tester.pump();
+    final y = top(tester, 'r43:0');
+    await show(tester, rows(0, 100), heights: {'r40': 450});
+    expect(top(tester, 'r43:0'), y);
+  });
+
   testWidgets('following: short rows start at the top, then the end stays', (
     tester,
   ) async {
