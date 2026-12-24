@@ -9,6 +9,8 @@
 // The content column is centred at [TranscriptList.contentWidth] (the
 // mockup's `--content-width`) with a 16 px minimum gutter.
 
+import 'dart:math' as math;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
@@ -24,8 +26,12 @@ const _followThreshold = 24.0;
 /// How far one restore step scrolls, as a share of the viewport.
 const _restoreStepShare = .8;
 
-/// How many restore steps are tried before giving up.
+/// How many restore steps in a row may fail to halve the distance before
+/// giving up.
 const _maxRestoreTries = 16;
+
+/// How many of those may guess at the distance instead of going one screen.
+const _maxRestoreGuesses = 4;
 
 /// How far the scroll may be off the end before it is corrected.
 const _scrollEpsilon = .5;
@@ -223,6 +229,9 @@ class _TranscriptListState extends State<TranscriptList> {
   bool _built = false;
   TranscriptAnchor? _pending;
   int _restoreTries = 0;
+
+  /// The fewest rows a restore step was away from its row, halving each time.
+  int? _restoreAway;
   Map<String, int> _indexById = const {};
 
   // The rows that were there when the view left the tail (or when it opened
@@ -434,6 +443,7 @@ class _TranscriptListState extends State<TranscriptList> {
   void _restore(TranscriptAnchor anchor) {
     _pending = anchor;
     _restoreTries = 0;
+    _restoreAway = null;
     if (_built) {
       _setFollowing(false);
     } else {
@@ -468,8 +478,21 @@ class _TranscriptListState extends State<TranscriptList> {
         _pending = null; // the item is gone
         return;
       }
-      final step = p.viewportDimension * _restoreStepShare;
-      final down = index > slots.first.index;
+      final first = slots.first, last = slots.last;
+      final down = index > first.index;
+      final away = (index - (down ? last : first).index).abs();
+      if (_restoreAway == null || away * 2 <= _restoreAway!) {
+        _restoreAway = away;
+        _restoreTries = 0;
+      }
+      // A far row is guessed at from the height of the rows on screen; near
+      // it, and once guesses stop helping, one screen at a time.
+      final near = p.viewportDimension * _restoreStepShare;
+      final row =
+          (last.top + last.height - first.top) / (last.index - first.index + 1);
+      final step = _restoreTries < _maxRestoreGuesses
+          ? math.max(near, away * row)
+          : near;
       _scroll.jumpTo(
         (p.pixels + (down ? step : -step)).clamp(
           p.minScrollExtent,

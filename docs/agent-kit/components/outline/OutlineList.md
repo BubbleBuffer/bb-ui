@@ -69,7 +69,7 @@ Does not read the size class. The gallery picks `padding` from `AdaptiveLayout` 
 
 ## AnchoredList
 
-`AnchoredList` (`anchored_list.dart`) lays out rows by index without measuring the rows between. The viewport is rebased at the chosen row, and history stays scrollable both ways. Its inputs are `controller` (an `AnchoredListController`), `itemCount`, `itemBuilder`, the optional `onTopIndexChanged` and `onVisibleRangeChanged`, `keyOf` and `indexOf` (the row keys the fold state provides, so a row keeps its identity across folds), `padding`, and the `initialIndex` / `initialY` / `initialGlobalY` start position.
+`AnchoredList` (`lib/lists/anchored_list.dart`, also in `bb_ui.dart`) lays out rows by index without measuring the rows between. The viewport is rebased at the chosen row, and history stays scrollable both ways. Its inputs are `controller` (an `AnchoredListController`), `itemCount`, `itemBuilder`, the optional `onTopIndexChanged` and `onVisibleRangeChanged`, `keyOf` and `indexOf` (the row keys the fold state provides, so a row keeps its identity across folds), `padding`, and the `initialIndex` / `initialY` / `initialGlobalY` start position.
 
 `AnchoredListController` is the handle the host and the fold state use: `jumpToIndex(index)`, `jumpToEnd()`, `pinTop()` (keeps the top visible row in place before a height change above or below it) and `dispose()`.
 

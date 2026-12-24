@@ -3,7 +3,7 @@
 /// the fold and jump state a host owns. See README.md.
 library;
 
-export 'anchored_list.dart';
+export '../../lists/anchored_list.dart';
 export 'outline_chapter_widgets.dart' hide outlineCountLine;
 export 'outline_contents.dart';
 export 'outline_controller.dart';

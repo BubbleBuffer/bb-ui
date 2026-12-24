@@ -593,6 +593,32 @@ void main() {
       expect(find.text('Row 33').hitTestable(), findsOneWidget);
     });
 
+    testWidgets('restores a row hundreds of uneven rows away', (tester) async {
+      await pumpTranscript(
+        tester,
+        TranscriptList(
+          initialAnchor: const TranscriptAnchor('e700', 5),
+          entries: [
+            for (var i = 0; i < 900; i++)
+              TimelineEntry(
+                id: 'e$i',
+                builder: (_) => SizedBox(
+                  height: i.isEven ? 30 : 40 + i % 7 * 60,
+                  child: Text('Row $i'),
+                ),
+              ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.text('Row 700')).dy -
+            tester.getTopLeft(find.byType(TranscriptList)).dy,
+        // 5 px of the row are above the edge, and its gap is part of it.
+        inInclusiveRange(-6, 20),
+      );
+    });
+
     testWidgets('restores an anchor', (tester) async {
       final controller = TranscriptController();
       addTearDown(controller.dispose);

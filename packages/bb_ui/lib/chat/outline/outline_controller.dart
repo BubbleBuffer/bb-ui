@@ -5,7 +5,7 @@
 
 import 'package:flutter/widgets.dart';
 
-import 'anchored_list.dart';
+import '../../lists/anchored_list.dart';
 import 'outline_fold.dart';
 import 'outline_layout.dart';
 import 'outline_model.dart';
