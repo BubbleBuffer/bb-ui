@@ -47,8 +47,8 @@ medium: ..., expanded: ...)`.
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `bubblepaw.dart`, `search.dart`, `palette.dart`,
-`actions.dart`, `canvas.dart`, `viewport.dart`, `devices.dart`, `pairing.dart`
-and `session.dart`. Apps import only those public libraries, never a file
+`surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
+`viewport.dart`, `devices.dart`, `pairing.dart` and `session.dart`. Apps import only those public libraries, never a file
 inside a group folder; files inside `lib/<group>/` may move between releases.
 
 ## Shape and press
@@ -283,6 +283,10 @@ data, ranking and navigation.
 - `SearchResultRow`, `HighlightedText`, `SearchGroupHeader` and
   `SearchResultsList` draw rows, marked text, group headers and the grouped
   list over `SearchResultSection`s. They report a tap with the `SearchResult`.
+- `ListSearch` searches any list, menu or picker of an app's own: the query, the
+  rows (`find` answers at once or with a future) and the active one. Give its
+  `onKey` the keys of the field, draw the row at `active`, and scroll with a
+  `ListReveal`. `ListCursor` is the same without a query.
 - `SearchTypeChips` draws `SearchTypeChip`s; what a chip means is the host's.
 - `SearchPanel` holds the field, a `filters` slot, the grouped results and the
   explanation lines. Up and Down move the selection through the flattened

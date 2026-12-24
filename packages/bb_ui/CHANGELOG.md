@@ -18,6 +18,17 @@
   are built on `Pressable`, so they press, focus and move their icons like
   every other button.
 
+- `package:bb_ui/surface_model.dart` is the description of a surface without
+  Flutter. A `ButtonNode` made in Dart is secondary unless told otherwise, as in
+  JSON, and items of lists, facts, checklists and choices count towards the
+  2000 parts a page may have.
+
+- `ListSearch` finds rows for a query, at once or later, and drops late answers.
+  `ListCursor` is the active row and its keys, `ListReveal` scrolls to it. The
+  command palette, the search panel and the composer's mentions share them: Up
+  and Down go round at the ends unless held, Page Up and Page Down work, and the
+  active row is always scrolled into view.
+
 ## 0.35.0
 
 - Icons below 24 px have a drawing of their own: thicker lines, fewer corners

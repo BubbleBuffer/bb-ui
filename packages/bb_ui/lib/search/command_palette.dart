@@ -1,6 +1,5 @@
 // The command palette panel: a query field over a grouped list of commands,
-// fuzzy-filtered as you type. Up and Down move the selection and stop at the
-// ends, Enter runs the selected command, Escape closes, Tab stays in the
+// fuzzy-filtered as you type. Up and Down move the selection, Enter runs the selected command, Escape closes, Tab stays in the
 // field. A disabled command is listed and can be selected, but Enter and a
 // tap do not run it. The host owns the commands and what running one does;
 // [showCommandPalette] puts the panel over the page and restores focus.
@@ -15,9 +14,11 @@ import '../foundation/local_intent.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../layout/lines.dart';
+import '../lists/list_cursor.dart';
 import '../menus/keycap.dart';
 import '../tokens.dart';
 import 'fuzzy.dart';
+import 'list_search.dart';
 import 'palette_command.dart';
 import 'search_result.dart';
 import 'search_result_widgets.dart';
@@ -39,23 +40,15 @@ class PaletteMetrics {
   );
 }
 
-class _Item {
-  const _Item.header(this.header) : command = null, marks = const [], row = -1;
-  const _Item.command(this.command, this.marks, this.row) : header = null;
-  final String? header;
-  final PaletteCommand? command;
-  final List<TextRange> marks;
-
-  /// The command's place among the commands drawn (not counting headers).
-  final int row;
-}
+/// A command that matches, and where.
+typedef _Row = ({PaletteCommand command, List<TextRange> marks});
 
 typedef _Hit = (int score, int order, PaletteCommand command, List<TextRange>);
 
 /// The commands that match [query], grouped. Ungrouped commands come first,
 /// then groups in the order they first appear; within a group the better
 /// match comes first, and equal matches keep the host's order.
-List<_Item> _filter(List<PaletteCommand> commands, String query) {
+List<_Row> _filter(List<PaletteCommand> commands, String query) {
   final hits = <_Hit>[];
   for (var i = 0; i < commands.length; i++) {
     final command = commands[i];
@@ -73,17 +66,14 @@ List<_Item> _filter(List<PaletteCommand> commands, String query) {
   for (final command in commands) {
     if (!groups.contains(command.group)) groups.add(command.group);
   }
-  final out = <_Item>[];
-  var row = 0;
+  final out = <_Row>[];
   for (final group in groups) {
     final inGroup = [
       for (final hit in hits)
         if (hit.$3.group == group) hit,
     ]..sort((a, b) => a.$1 != b.$1 ? b.$1.compareTo(a.$1) : a.$2 - b.$2);
-    if (inGroup.isEmpty) continue;
-    if (group != null) out.add(_Item.header(group));
     for (final hit in inGroup) {
-      out.add(_Item.command(hit.$3, hit.$4, row++));
+      out.add((command: hit.$3, marks: hit.$4));
     }
   }
   return out;
@@ -131,14 +121,19 @@ class CommandPalette extends StatefulWidget {
 class _CommandPaletteState extends State<CommandPalette> {
   late final _controller = TextEditingController(text: widget.initialQuery);
   late final _focus = FocusNode(onKeyEvent: _key);
-  final _scroll = ScrollController();
-  late List<_Item> _items = _filter(widget.commands, widget.initialQuery);
-  int _active = 0;
+  final _reveal = ListReveal();
+  late final _search = ListSearch<_Row>(
+    find: (query) => _filter(widget.commands, query),
+    idOf: (row) => row.command.id,
+  );
 
   @override
   void initState() {
     super.initState();
-    _focus.addListener(_focusChanged);
+    _search
+      ..search(widget.initialQuery)
+      ..addListener(_changed);
+    _focus.addListener(_changed);
     if (widget.autofocus) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _focus.requestFocus();
@@ -149,94 +144,46 @@ class _CommandPaletteState extends State<CommandPalette> {
   @override
   void didUpdateWidget(CommandPalette old) {
     super.didUpdateWidget(old);
-    if (old.commands != widget.commands) {
-      _items = _filter(widget.commands, _controller.text);
-      _active = _clamp(_active);
-    }
+    if (old.commands != widget.commands) _search.refresh();
   }
 
   @override
   void dispose() {
-    _focus.removeListener(_focusChanged);
+    _focus.removeListener(_changed);
     _focus.dispose();
     _controller.dispose();
-    _scroll.dispose();
+    _search.dispose();
+    _reveal.dispose();
     super.dispose();
   }
 
-  void _focusChanged() => setState(() {});
+  void _changed() => setState(() {});
 
-  List<PaletteCommand> get _rows => [
-    for (final item in _items)
-      if (item.command != null) item.command!,
-  ];
-
-  int _clamp(int i) {
-    final n = _rows.length;
-    return n == 0 ? 0 : i.clamp(0, n - 1);
+  void _query(String text) {
+    _search.search(text);
+    _reveal.top();
   }
-
-  void _query(String text) => setState(() {
-    _items = _filter(widget.commands, text);
-    _active = 0;
-    if (_scroll.hasClients) _scroll.jumpTo(0);
-  });
 
   void _run(PaletteCommand command) {
     if (command.enabled) widget.onRun(command);
   }
 
   KeyEventResult _key(FocusNode _, KeyEvent e) {
-    if (e is! KeyDownEvent && e is! KeyRepeatEvent) {
-      return KeyEventResult.ignored;
-    }
-    final k = e.logicalKey;
-    final rows = _rows;
-    if (k == LogicalKeyboardKey.escape) {
-      widget.onClose();
-      return KeyEventResult.handled;
-    }
+    if (e is KeyUpEvent) return KeyEventResult.ignored;
     // The field is the only stop.
-    if (k == LogicalKeyboardKey.tab) return KeyEventResult.handled;
-    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.arrowUp) {
-      if (rows.isNotEmpty) {
-        final step = k == LogicalKeyboardKey.arrowDown ? 1 : -1;
-        setState(() => _active = _clamp(_active + step));
-        _reveal();
-      }
-      return KeyEventResult.handled;
-    }
-    if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.numpadEnter) {
-      if (rows.isNotEmpty) _run(rows[_clamp(_active)]);
-      return KeyEventResult.handled;
-    }
-    return KeyEventResult.ignored;
-  }
-
-  /// Scrolls the selected row into view.
-  void _reveal() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scroll.hasClients) return;
-      final m = context.metrics;
-      const pad = PaletteMetrics.listPadding;
-      var top = pad.top;
-      var at = -1;
-      for (final item in _items) {
-        if (item.command == null) {
-          top += PaletteMetrics.header;
-          continue;
-        }
-        if (++at == _active) break;
-        top += PaletteMetrics.row(m);
-      }
-      final bottom = top + PaletteMetrics.row(m);
-      final pos = _scroll.position;
-      if (top < pos.pixels) {
-        pos.jumpTo(top - pad.top);
-      } else if (bottom > pos.pixels + pos.viewportDimension) {
-        pos.jumpTo(bottom + pad.bottom - pos.viewportDimension);
-      }
-    });
+    if (e.logicalKey == LogicalKeyboardKey.tab) return KeyEventResult.handled;
+    final result = _search.onKey(
+      e,
+      onPick: (row) => _run(row.command),
+      onClose: widget.onClose,
+      editing: _controller.value,
+      reveal: _reveal,
+    );
+    // With nothing to run, Enter must not take the focus off the field.
+    final enter =
+        e.logicalKey == LogicalKeyboardKey.enter ||
+        e.logicalKey == LogicalKeyboardKey.numpadEnter;
+    return enter && _search.items.isEmpty ? KeyEventResult.handled : result;
   }
 
   @override
@@ -247,9 +194,18 @@ class _CommandPaletteState extends State<CommandPalette> {
     // On a compact window the palette fills it, with no frame of its own
     // (showCommandPalette makes the same choice).
     final full = context.windowSizeClass.isCompact;
-    final active = _clamp(_active);
+    final rows = _search.items;
+    // Each group's name, then its rows by their place in [rows].
+    final lines = <Object>[
+      for (final (i, row) in rows.indexed) ...[
+        if (row.command.group case final group?
+            when i == 0 || rows[i - 1].command.group != group)
+          group,
+        i,
+      ],
+    ];
     final Widget body;
-    if (_items.isEmpty) {
+    if (rows.isEmpty) {
       body = Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Text(
@@ -260,39 +216,37 @@ class _CommandPaletteState extends State<CommandPalette> {
       );
     } else {
       body = ListView.builder(
-        controller: _scroll,
+        controller: _reveal.scroll,
         shrinkWrap: !full,
         padding: PaletteMetrics.listPadding,
-        itemCount: _items.length,
+        itemCount: lines.length,
         itemBuilder: (context, i) {
-          final item = _items[i];
-          final command = item.command;
-          if (command == null) {
+          final line = lines[i];
+          if (line is String) {
             return SizedBox(
               height: PaletteMetrics.header,
               child: SearchGroupHeader(
-                SearchResultSection(
-                  id: item.header!,
-                  label: item.header!,
-                  results: const [],
-                ),
-                key: ValueKey('palette-group-${item.header}'),
+                SearchResultSection(id: line, label: line, results: const []),
+                key: ValueKey('palette-group-$line'),
               ),
             );
           }
-          final at = item.row;
-          return _PaletteRow(
-            key: command.rowKey ?? ValueKey('palette-row-${command.id}'),
-            command: command,
-            marks: item.marks,
-            active: at == active,
-            onHover: () {
-              if (_active != at) setState(() => _active = at);
-            },
-            onTap: () {
-              setState(() => _active = at);
-              _run(command);
-            },
+          final at = line as int;
+          final (:command, :marks) = rows[at];
+          return RevealRow(
+            reveal: _reveal,
+            index: at,
+            child: _PaletteRow(
+              key: command.rowKey ?? ValueKey('palette-row-${command.id}'),
+              command: command,
+              marks: marks,
+              active: at == _search.active,
+              onHover: () => _search.activate(at),
+              onTap: () {
+                _search.activate(at);
+                _run(command);
+              },
+            ),
           );
         },
       );

@@ -12,6 +12,7 @@ const _allowlist = {
   'PopIn': 'motion behind the dialogs, menus and command palette',
   'SlidingMark': 'motion behind Segmented and TabStrip',
   'BbParts': 'accessibility plumbing of BbCanvas',
+  'RevealRow': 'scroll plumbing of ListReveal, draws nothing',
   'ActivityGroupView': 'chat widget shown in the agent gallery app',
   'AgentChatPane': 'chat widget shown in the agent gallery app',
   'AgentComposer': 'chat widget shown in the agent gallery app',

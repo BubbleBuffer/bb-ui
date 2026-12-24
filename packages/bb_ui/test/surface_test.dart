@@ -53,6 +53,50 @@ bool _enabledOption(WidgetTester tester, Finder option) => tester
     .enabled;
 
 void main() {
+  test('a page stops at 2000 parts, items included', () {
+    List<Object?> many(Object? Function(int i) item) => [
+      for (var i = 0; i < 5000; i++) item(i),
+    ];
+    for (final json in <Map<String, Object?>>[
+      {
+        'type': 'list',
+        'items': many((i) => {'id': '$i', 'title': '$i', 'actions': const []}),
+      },
+      {
+        'type': 'facts',
+        'items': many((i) => {'label': '$i', 'value': '$i'}),
+      },
+      {
+        'type': 'checklist',
+        'items': many((i) => {'id': '$i', 'label': '$i'}),
+      },
+      {
+        'type': 'choice',
+        'id': 'c',
+        'options': many((i) => {'value': i, 'label': '$i'}),
+      },
+    ]) {
+      final kept = switch (SurfaceNode.fromJson(json)) {
+        ListNode(:final items) => items.length,
+        FactsNode(:final items) => items.length,
+        ChecklistNode(:final items) => items.length,
+        ChoiceNode(:final options) => options.length,
+        _ => 0,
+      };
+      expect(kept, 1999, reason: '${json['type']}');
+    }
+  });
+
+  test('a button is secondary unless told otherwise, in Dart as in JSON', () {
+    const made = ButtonNode(id: 'a', label: 'A');
+    final read = SurfaceNode.fromJson({
+      'type': 'button',
+      'id': 'a',
+      'label': 'A',
+    });
+    expect(made.kind, (read as ButtonNode).kind);
+  });
+
   testWidgets('a JSON example with every type round trips and newer v parses', (
     tester,
   ) async {

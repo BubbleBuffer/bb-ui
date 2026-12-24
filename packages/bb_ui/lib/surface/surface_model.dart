@@ -473,7 +473,7 @@ class ButtonNode extends SurfaceNode {
   const ButtonNode({
     required this.id,
     required this.label,
-    this.kind = ButtonKind.primary,
+    this.kind = ButtonKind.secondary,
     this.icon,
     this.value,
     this.enabled = true,
@@ -619,9 +619,15 @@ class _SurfaceParser {
     }
   }
 
-  SurfaceNode? _child(Object? json, int depth) {
-    if (_nodes >= _maxNodes) return null;
+  /// Counts one more part or item; false once the page is full.
+  bool _room() {
+    if (_nodes >= _maxNodes) return false;
     _nodes++;
+    return true;
+  }
+
+  SurfaceNode? _child(Object? json, int depth) {
+    if (!_room()) return null;
     if (depth > _maxDepth) return const UnknownNode();
     try {
       return _node(json, depth);
@@ -727,6 +733,7 @@ class _SurfaceParser {
     final items = <ListItem>[];
     final ids = <String>{};
     for (final raw in rawItems) {
+      if (!_room()) break;
       // One bad or repeated item is left out; the rest of the list stays.
       final item = _listItem(raw, depth);
       if (item != null && ids.add(item.id)) items.add(item);
@@ -770,6 +777,7 @@ class _SurfaceParser {
     if (rawItems is! List) return null;
     final items = <FactItem>[];
     for (final raw in rawItems) {
+      if (!_room()) break;
       if (raw is! Map) return null;
       final label = _string(raw['label']);
       final value = _textOrNumber(raw['value']);
@@ -894,6 +902,7 @@ class _SurfaceParser {
     final items = <ChecklistItem>[];
     final ids = <String>{};
     for (final raw in rawItems) {
+      if (!_room()) break;
       // One bad or repeated item is left out; the rest of the list stays.
       if (raw is! Map) continue;
       final id = _string(raw['id']);
@@ -942,6 +951,7 @@ class _SurfaceParser {
     if (id == null || rawOptions is! List) return null;
     final options = <ChoiceOption>[];
     for (final raw in rawOptions) {
+      if (!_room()) break;
       if (raw is! Map) return null;
       final label = _string(raw['label']);
       if (label == null || !raw.containsKey('value') || raw['value'] == null) {

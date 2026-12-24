@@ -2,7 +2,8 @@
 
 `SurfaceView` draws a page from a plain JSON description using existing kit
 components. Every user action comes back as one `SurfaceIntent`. It is its own
-library: `import 'package:bb_ui/surface.dart';`.
+library: `import 'package:bb_ui/surface.dart';`. The model alone, without
+Flutter, is `package:bb_ui/surface_model.dart`.
 
 ## Rules
 
@@ -19,8 +20,8 @@ library: `import 'package:bb_ui/surface.dart';`.
   An optional field of a wrong type is ignored. An unknown styling word
   (`tone`, `style`, `align`, `kind`) falls back to the plain look, and a number
   where a cell, fact or field wants text is read as text.
-- Depth over 8 gives an `UnknownNode`; after 2000 nodes in total the rest is
-  dropped.
+- Depth over 8 gives an `UnknownNode`; after 2000 nodes and items (of lists,
+  facts, checklists and choices) in total the rest is dropped.
 - A bad or repeated list item is left out; the rest of the list stays. Two
   fields with one `id` draw the first and an `UnknownNode`. Other controls may
   share an `id`, such as one "delete" button per row told apart by `value`.
