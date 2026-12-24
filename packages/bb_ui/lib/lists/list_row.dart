@@ -148,7 +148,7 @@ class ListRow extends StatelessWidget {
         : danger
         ? c.palette.dangerInk
         : null;
-    final lead = busy
+    final lead = state.busy
         ? Spinner(size: m.icon, color: color ?? c.iconPrimary)
         : leading ??
               (icon == null
@@ -216,7 +216,7 @@ class ListRow extends StatelessWidget {
         : danger
         ? c.palette.dangerInk
         : null;
-    final lead = busy
+    final lead = state.busy
         ? Spinner(size: IconSize.xl, color: color ?? c.iconPrimary)
         : leading ??
               (icon == null

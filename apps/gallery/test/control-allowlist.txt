@@ -26,6 +26,7 @@
 [editor] duplicate-action HoldZoomIntent
 [editor] look-alike Zoom in
 [editor] look-alike Zoom out
+[editor] look-alike Zoom level
 [editor] look-alike plus
 [editor] look-alike minus
 

@@ -3,7 +3,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../foundation/hover.dart';
+import '../foundation/pressable.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
 
@@ -25,42 +25,36 @@ class ReferenceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final control = ControlMark(
+    final control = Pressable(
       intent: intent,
       control: runtimeType,
       controlKey: key,
-      enabled: intentHandler(context, intent) != null,
       label: label ?? segments.join(' › '),
-      child: Hover(
-        radius: Radii.sm,
-        onTap: intentHandler(context, intent),
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.xs,
-          vertical: Space.hair,
-        ),
-        background: c.bgSecondary,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: Sizes.dot,
-              height: Sizes.dot,
-              decoration: BlockDecoration(
-                color: colour,
-                shape: BoxShape.circle,
-              ),
+      touchTarget: false,
+      radius: Radii.sm,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.xs,
+        vertical: Space.hair,
+      ),
+      background: c.bgSecondary,
+      builder: (context, _) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: Sizes.dot,
+            height: Sizes.dot,
+            decoration: BlockDecoration(color: colour, shape: BoxShape.circle),
+          ),
+          const Gap(Space.xs),
+          Flexible(
+            child: Text(
+              label ?? segments.join(' › '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: ts(context.type.uiSmall, c.textSecondary),
             ),
-            const Gap(Space.xs),
-            Flexible(
-              child: Text(
-                label ?? segments.join(' › '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: ts(context.type.uiSmall, c.textSecondary),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
     return Opacity(

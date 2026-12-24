@@ -12,6 +12,11 @@
 - `LocalChat` shows a chat from plain calls, without a backend.
   `AgentBackendBase` leaves out what a host cannot do.
 - `Toggle` takes focus, Enter and Space.
+- `Run(save)` is an intent that carries its function, so a control needs no
+  Action. A button or row shows busy while the function's future is at work.
+- Tool buttons, swatches, chips, the edge strip's buttons and the zoom control
+  are built on `Pressable`, so they press, focus and move their icons like
+  every other button.
 
 ## 0.35.0
 

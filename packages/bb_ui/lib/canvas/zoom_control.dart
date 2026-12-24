@@ -3,11 +3,10 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../foundation/hover.dart';
+import '../foundation/pressable.dart';
 import '../icons/icons.dart';
 import '../layout/lines.dart';
 import '../tokens.dart';
-import '../menus/tooltip.dart';
 
 const _defaultMinZoom = 0.1;
 const _defaultMaxZoom = 16.0;
@@ -89,7 +88,6 @@ class ZoomControl extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final btnSize = context.touch ? ControlSize.xl : ControlSize.xs;
-    final onLabelPressed = intentHandler(context, label);
     final canZoomOut = zoom > min + _zoomEpsilon;
     final canZoomIn = zoom < max - _zoomEpsilon;
     final percentText = '${(zoom * _percentScale).round()}%';
@@ -108,51 +106,39 @@ class ZoomControl extends StatelessWidget {
             shortcut: zoomOutShortcut,
             partKey: _part('out'),
             size: btnSize,
-            intent: canZoomOut ? zoomOut : null,
+            intent: zoomOut,
+            enabled: canZoomOut,
           ),
           if (readoutButton)
-            ControlMark(
+            Pressable(
               intent: label,
               control: runtimeType,
               controlKey: key,
-              enabled: onLabelPressed != null,
               label: percentText,
-              child: AppTooltip(
-                label: readoutLabel,
-                shortcut: readoutShortcut,
-                child: Semantics(
-                  button: true,
-                  enabled: onLabelPressed != null,
-                  label: 'Zoom $percentText',
-                  excludeSemantics: true,
-                  onTap: onLabelPressed,
-                  child: Hover(
-                    onTap: onLabelPressed,
-                    lift: 0,
-                    borderRadius: context.shape.ctl,
-                    padding: const EdgeInsets.symmetric(horizontal: Space.xs),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: btnSize.height,
-                        minWidth: ControlSize.xxl.height,
-                      ),
-                      child: Center(
-                        heightFactor: 1,
-                        child: Text(
-                          percentText,
-                          style:
-                              ts(
-                                context.type.uiSmall,
-                                c.textPrimary,
-                                weight: Weight.strong,
-                              ).copyWith(
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
+              semanticLabel: 'Zoom $percentText',
+              tooltip: readoutLabel,
+              shortcut: readoutShortcut,
+              touchTarget: false,
+              lift: 0,
+              borderRadius: context.shape.ctl,
+              padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+              builder: (context, _) => ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: btnSize.height,
+                  minWidth: ControlSize.xxl.height,
+                ),
+                child: Center(
+                  heightFactor: 1,
+                  child: Text(
+                    percentText,
+                    style:
+                        ts(
+                          context.type.uiSmall,
+                          c.textPrimary,
+                          weight: Weight.strong,
+                        ).copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
-                      ),
-                    ),
                   ),
                 ),
               ),
@@ -182,7 +168,8 @@ class ZoomControl extends StatelessWidget {
             shortcut: zoomInShortcut,
             partKey: _part('in'),
             size: btnSize,
-            intent: canZoomIn ? zoomIn : null,
+            intent: zoomIn,
+            enabled: canZoomIn,
           ),
           if (fit != null) ...[
             const VLine(height: Space.lg),
@@ -209,6 +196,7 @@ class _ZoomIconBtn extends StatelessWidget {
     required this.intent,
     this.shortcut,
     this.partKey,
+    this.enabled = true,
   });
 
   final Ico icon;
@@ -217,43 +205,32 @@ class _ZoomIconBtn extends StatelessWidget {
   final Key? partKey;
   final ControlSize size;
   final Intent? intent;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final onTap = intentHandler(context, intent);
-    final enabled = onTap != null;
-    return ControlMark(
+    return Pressable(
       intent: intent,
       control: runtimeType,
       controlKey: partKey,
-      enabled: enabled,
       label: label,
+      semanticLabel: label,
+      tooltip: label,
+      shortcut: shortcut,
       icon: icon,
-      child: AppTooltip(
-        label: label,
-        shortcut: shortcut,
-        child: Semantics(
-          button: true,
-          enabled: enabled,
-          label: label,
-          excludeSemantics: true,
-          onTap: onTap,
-          child: Hover(
-            onTap: onTap,
-            lift: 0,
-            borderRadius: context.shape.ctl,
-            child: SizedBox(
-              width: size.height,
-              height: size.height,
-              child: Center(
-                child: Icon20(
-                  icon,
-                  size: IconSize.sm,
-                  color: enabled ? c.iconSecondary : c.textDisabled,
-                ),
-              ),
-            ),
+      enabled: enabled,
+      touchTarget: false,
+      lift: 0,
+      borderRadius: context.shape.ctl,
+      builder: (context, state) => SizedBox(
+        width: size.height,
+        height: size.height,
+        child: Center(
+          child: Icon20(
+            icon,
+            size: IconSize.sm,
+            color: state.enabled ? c.iconSecondary : c.textDisabled,
           ),
         ),
       ),

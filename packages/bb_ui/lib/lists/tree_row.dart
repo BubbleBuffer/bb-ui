@@ -193,7 +193,7 @@ class TreeRowState extends State<TreeRow> {
       shift: kb.isShiftPressed,
       toggle: kb.isControlPressed || kb.isMetaPressed,
     );
-    Actions.maybeInvoke<Intent>(context, intent(press));
+    intentHandler(context, intent(press))?.call();
   }
 
   // A second press on the label inside the double-tap window starts the

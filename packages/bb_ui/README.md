@@ -89,7 +89,21 @@ golden tests.
 
 ## Intents and built-in behaviours
 
-Interactive controls do not take callbacks. A command control (`IconBtn`,
+The short way is a function:
+
+```dart
+Button.primary(label: 'Save', intent: Run(save))
+Toggle(value: on, intent: (value) => Run(() => setOn(value)))
+```
+
+A button or row shows busy while the future of its `Run` is at work, and
+`Run(null)` is disabled. A `Run` has no name
+tools can use, so give a control you want to test or address a
+`ValueKey<String>`. Name the action with an Intent of your own when a
+shortcut or the command palette runs it too, or when something above the
+control decides whether it can run.
+
+A command control (`IconBtn`,
 `PrimaryButton`, `MenuItem`, `ToolButton`, rows, chips) takes an `intent`; a
 value control (`Toggle`, `Segmented`, `SelectButton`, `SwatchGrid`,
 `DisplayPicker`, `BbSlider`, `StacksCheckbox`) takes `intent: (value) =>

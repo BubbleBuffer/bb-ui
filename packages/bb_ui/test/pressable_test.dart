@@ -2,6 +2,8 @@
 // tooltip, ControlMark and the touch target size, and leaves the look to its
 // builder.
 
+import 'dart:async' show Completer;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/rendering.dart' show SemanticsAction;
@@ -313,5 +315,63 @@ void main() {
       expect(runs, expected.isEmpty ? 0 : 1, reason: name);
       expect(seen!.enabled, expected.isNotEmpty, reason: name);
     }
+  });
+
+  testWidgets('a function needs no Action, and a slow one shows busy', (
+    t,
+  ) async {
+    var saves = 0;
+    final saving = Completer<void>();
+    var on = false;
+    var level = 0.0;
+    await _pump(
+      t,
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Button.primary(
+            label: 'Save',
+            intent: Run(() {
+              saves++;
+              return saving.future;
+            }),
+          ),
+          const Button(label: 'Off', intent: Run(null)),
+          Toggle(value: on, intent: (value) => Run(() => on = value)),
+          SizedBox(
+            width: 200,
+            child: BbSlider(
+              value: level,
+              semanticLabel: 'Level',
+              intent: (value) => Run(() => level = value),
+            ),
+          ),
+        ],
+      ),
+    );
+    final off = t.widget<Hover>(
+      find.descendant(
+        of: find.widgetWithText(Button, 'Off'),
+        matching: find.byType(Hover),
+      ),
+    );
+    expect(off.onTap, isNull);
+    await t.tap(find.byType(Toggle));
+    expect(on, isTrue);
+    await t.tap(find.byType(BbSlider));
+    expect(level, greaterThan(0));
+
+    await t.tap(find.text('Save'));
+    await t.pump();
+    expect(find.byType(Spinner), findsOneWidget);
+    await t.tap(find.text('Save'));
+    expect(saves, 1, reason: 'busy');
+    saving.complete();
+    await t.pump();
+    await t.pump();
+    expect(find.byType(Spinner), findsNothing);
+    await t.tap(find.text('Save'));
+    expect(saves, 2);
+    await t.pumpWidget(const SizedBox());
   });
 }

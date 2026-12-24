@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../foundation/hover.dart';
+import '../foundation/pressable.dart';
 import '../icons/icons.dart';
 import '../layout/lines.dart';
 import '../tokens.dart';
@@ -53,68 +54,57 @@ class EdgeTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final control = ControlMark(
-      intent: intent,
-      control: runtimeType,
-      controlKey: key,
-      enabled: intentHandler(context, intent) != null,
-      label: label,
-      child: Semantics(
-        button: true,
-        label: value == null ? label : '$label, $value',
+    final control = Container(
+      decoration: _surface(c),
+      child: Pressable(
+        intent: intent,
+        control: runtimeType,
+        controlKey: key,
+        label: label,
+        semanticLabel: value == null ? label : '$label, $value',
         expanded: opened,
-        excludeSemantics: true,
-        child: Container(
-          decoration: _surface(c),
-          child: Hover(
-            onTap: intentHandler(context, intent),
-            borderRadius: _hanging,
-            lift: 0,
-            padding: const EdgeInsets.symmetric(horizontal: Space.md),
-            child: SizedBox(
-              height: ControlSize.sm.height,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (mark != null) ...[
-                    Container(
-                      width: Sizes.dot,
-                      height: Sizes.dot,
-                      decoration: BlockDecoration(
-                        color: mark,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const Gap(Space.sm),
-                  ],
-                  Text(
-                    label,
-                    style: ts(
-                      context.type.uiSmall,
-                      c.textSecondary,
-                      weight: Weight.strong,
-                    ),
+        touchTarget: false,
+        borderRadius: _hanging,
+        lift: 0,
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        builder: (context, _) => SizedBox(
+          height: ControlSize.sm.height,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (mark != null) ...[
+                Container(
+                  width: Sizes.dot,
+                  height: Sizes.dot,
+                  decoration: BlockDecoration(
+                    color: mark,
+                    shape: BoxShape.circle,
                   ),
-                  if (value != null) ...[
-                    const Gap(Space.sm),
-                    Text(
-                      value!,
-                      style: ts(
-                        context.type.caption,
-                        c.textPrimary,
-                        mono: true,
-                      ),
-                    ),
-                  ],
-                  const Gap(Space.sm),
-                  Icon20(
-                    opened ? Ico.chevronUp : Ico.chevronDown,
-                    size: IconSize.sm,
-                    color: c.iconSecondary,
-                  ),
-                ],
+                ),
+                const Gap(Space.sm),
+              ],
+              Text(
+                label,
+                style: ts(
+                  context.type.uiSmall,
+                  c.textSecondary,
+                  weight: Weight.strong,
+                ),
               ),
-            ),
+              if (value != null) ...[
+                const Gap(Space.sm),
+                Text(
+                  value!,
+                  style: ts(context.type.caption, c.textPrimary, mono: true),
+                ),
+              ],
+              const Gap(Space.sm),
+              Icon20(
+                opened ? Ico.chevronUp : Ico.chevronDown,
+                size: IconSize.sm,
+                color: c.iconSecondary,
+              ),
+            ],
           ),
         ),
       ),
@@ -469,55 +459,47 @@ class EdgeStripButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ink = signal ? c.accentText : c.textPrimary;
-    final control = ControlMark(
+    final control = Pressable(
       intent: intent,
       control: runtimeType,
       controlKey: key,
-      enabled: intentHandler(context, intent) != null,
       label: label,
-      semanticLabel: semanticLabel,
+      semanticLabel: label ?? semanticLabel,
       icon: icon,
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: label ?? semanticLabel,
-        excludeSemantics: true,
-        child: Hover(
-          onTap: intentHandler(context, intent),
-          selected: selected,
-          selectedColor: c.bgPressed,
-          radius: Radii.md,
-          padding: EdgeInsets.symmetric(
-            horizontal: label == null ? Space.xs : Space.md,
-          ),
-          child: SizedBox(
-            height: ControlSize.md.height,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon20(
-                  icon,
-                  size: IconSize.md,
-                  color: signal ? c.accentText : c.iconSecondary,
-                ),
-                if (label != null) ...[
-                  const Gap(Space.xs),
-                  Text(
-                    label!,
-                    style: ts(context.type.uiSmall, ink, weight: Weight.strong),
-                  ),
-                ],
-                if (menu) ...[
-                  const Gap(Space.xxs),
-                  Icon20(
-                    selected ? Ico.chevronUp : Ico.chevronDown,
-                    size: IconSize.xs,
-                    color: c.iconTertiary,
-                  ),
-                ],
-              ],
+      touchTarget: false,
+      selected: selected,
+      selectable: true,
+      selectedColor: c.bgPressed,
+      radius: Radii.md,
+      padding: EdgeInsets.symmetric(
+        horizontal: label == null ? Space.xs : Space.md,
+      ),
+      builder: (context, _) => SizedBox(
+        height: ControlSize.md.height,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon20(
+              icon,
+              size: IconSize.md,
+              color: signal ? c.accentText : c.iconSecondary,
             ),
-          ),
+            if (label != null) ...[
+              const Gap(Space.xs),
+              Text(
+                label!,
+                style: ts(context.type.uiSmall, ink, weight: Weight.strong),
+              ),
+            ],
+            if (menu) ...[
+              const Gap(Space.xxs),
+              Icon20(
+                selected ? Ico.chevronUp : Ico.chevronDown,
+                size: IconSize.xs,
+                color: c.iconTertiary,
+              ),
+            ],
+          ],
         ),
       ),
     );

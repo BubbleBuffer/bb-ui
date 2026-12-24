@@ -29,7 +29,7 @@ class PressableState {
   /// Whether the control is selected.
   final bool selected;
 
-  /// Whether the control is busy.
+  /// Whether the control is busy: told so, or still running its [Run].
   final bool busy;
 }
 
@@ -53,6 +53,7 @@ class Pressable extends StatefulWidget {
     this.icon,
     this.isValue = false,
     this.selected = false,
+    this.selectable = false,
     this.expanded,
     this.toggled,
     this.busy = false,
@@ -80,7 +81,8 @@ class Pressable extends StatefulWidget {
   });
 
   /// What a tap does. Null is read-only: never enabled, and plain content to
-  /// a screen reader.
+  /// a screen reader. A [Run] whose function returns a future makes the
+  /// control busy until that is done.
   final Intent? intent;
 
   /// The public widget drawing this control, for [ControlMark].
@@ -115,6 +117,10 @@ class Pressable extends StatefulWidget {
 
   /// Whether the control is selected.
   final bool selected;
+
+  /// Whether the control is one of several to choose from, so a screen reader
+  /// also hears that it is not [selected].
+  final bool selectable;
 
   /// For a control that opens and closes something: whether it is open now,
   /// for semantics.
@@ -165,6 +171,17 @@ class Pressable extends StatefulWidget {
 class _PressableState extends State<Pressable> {
   bool _hovered = false;
   final _presses = ValueNotifier(0);
+  bool _running = false;
+
+  void _run(Run intent) {
+    final work = intent.run!();
+    if (work is! Future<void> || !mounted) return;
+    setState(() => _running = true);
+    // An error goes on to the zone, as from any async handler.
+    work.whenComplete(() {
+      if (mounted) setState(() => _running = false);
+    });
+  }
 
   @override
   void dispose() {
@@ -179,9 +196,13 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
-    final lookup = widget.enabled
-        ? intentHandler(context, widget.intent)
-        : null;
+    final intent = widget.intent;
+    final lookup = switch (intent) {
+      _ when !widget.enabled => null,
+      Run(run: _?) => () => _run(intent),
+      _ => intentHandler(context, intent),
+    };
+    final busy = widget.busy || _running;
     final wrapped = lookup == null
         ? null
         : widget.wrapHandler?.call(lookup) ?? lookup;
@@ -191,18 +212,17 @@ class _PressableState extends State<Pressable> {
             _presses.value++;
             wrapped();
           };
-    final enabled = handler != null && !widget.busy;
+    final enabled = handler != null && !busy;
     final tip = widget.tooltip;
     // ControlMark's identifier already introduces the button's node when it
     // has an id; a second container here would split the button into two.
-    final marked =
-        widget.intent != null || widget.controlKey is ValueKey<String>;
+    final marked = ControlMark.identifierOf(widget.controlKey, intent) != null;
     final surface = Semantics(
       container: !marked,
       // Read-only content is not a disabled button.
       button: widget.intent != null,
       enabled: widget.intent != null ? enabled : null,
-      selected: widget.selected ? true : null,
+      selected: widget.selected || widget.selectable ? widget.selected : null,
       expanded: widget.expanded,
       toggled: widget.toggled,
       label: widget.semanticLabel,
@@ -225,7 +245,7 @@ class _PressableState extends State<Pressable> {
         pressedBackground: widget.pressedBackground,
         border: widget.border,
         depth: widget.depth,
-        held: widget.held,
+        held: widget.held || _running,
         patch: widget.patch,
         shadow: widget.shadow,
         hoverShadow: widget.hoverShadow,
@@ -241,7 +261,7 @@ class _PressableState extends State<Pressable> {
               enabled: enabled,
               hovered: _hovered,
               selected: widget.selected,
-              busy: widget.busy,
+              busy: busy,
             ),
           ),
         ),

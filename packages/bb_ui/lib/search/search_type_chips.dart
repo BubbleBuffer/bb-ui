@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../icons/icons.dart';
-import '../foundation/hover.dart';
+import '../foundation/pressable.dart';
 import '../tokens.dart';
 import 'search_result.dart';
 import '../layout/layout.dart';
@@ -53,60 +53,50 @@ class _TypeChip extends StatelessWidget {
     final ty = context.type;
     final m = context.touch;
     final ink = selected ? c.bgPrimary : c.textSecondary;
-    final control = ControlMark(
+    final control = Pressable(
       intent: intent,
       control: runtimeType,
       controlKey: key,
-      enabled: intentHandler(context, intent) != null,
       label: label,
-      child: Semantics(
-        button: true,
-        selected: selected,
-        child: Hover(
-          onTap: intentHandler(context, intent),
-          borderRadius: Radii.pill,
-          background: selected ? c.textPrimary : c.bgElevated,
-          hoverBackground: selected ? c.textPrimary : null,
-          pressedBackground: selected ? c.textPrimary : null,
-          border: Border.all(
-            color: selected ? c.textPrimary : c.edge,
-            width: Stroke.regular,
-          ),
-          depth: Space.hair,
-          // The chosen one stays pushed in.
-          held: selected && !removable,
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          // No alignment here: an aligned Container fills the Wrap's width, and
-          // each chip would then take its own row.
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight:
-                  context.metrics.target.height -
-                  Space.hair -
-                  Stroke.regular * 2,
-            ),
-            // Centred at the content's own width, so the pill keeps its minimum
-            // height without stretching across the Wrap.
-            child: Center(
-              widthFactor: 1,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: ts(
-                      m ? ty.ui : ty.uiSmall,
-                      ink,
-                      weight: Weight.strong,
-                    ),
-                  ),
-                  if (removable) ...[
-                    const Gap(Space.xxs),
-                    Icon20(Ico.close, size: IconSize.xs, color: ink),
-                  ],
-                ],
+      selected: selected,
+      selectable: true,
+      selectedColor: selected ? c.textPrimary : null,
+      touchTarget: false,
+      borderRadius: Radii.pill,
+      background: selected ? c.textPrimary : c.bgElevated,
+      hoverBackground: selected ? c.textPrimary : null,
+      pressedBackground: selected ? c.textPrimary : null,
+      border: Border.all(
+        color: selected ? c.textPrimary : c.edge,
+        width: Stroke.regular,
+      ),
+      depth: Space.hair,
+      // The chosen one stays pushed in.
+      held: selected && !removable,
+      padding: const EdgeInsets.symmetric(horizontal: Space.md),
+      // No alignment here: an aligned Container fills the Wrap's width, and
+      // each chip would then take its own row.
+      builder: (context, _) => ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight:
+              context.metrics.target.height - Space.hair - Stroke.regular * 2,
+        ),
+        // Centred at the content's own width, so the pill keeps its minimum
+        // height without stretching across the Wrap.
+        child: Center(
+          widthFactor: 1,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: ts(m ? ty.ui : ty.uiSmall, ink, weight: Weight.strong),
               ),
-            ),
+              if (removable) ...[
+                const Gap(Space.xxs),
+                Icon20(Ico.close, size: IconSize.xs, color: ink),
+              ],
+            ],
           ),
         ),
       ),

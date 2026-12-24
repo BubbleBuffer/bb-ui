@@ -3,10 +3,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../foundation/hover.dart';
+import '../foundation/pressable.dart';
 import '../icons/icons.dart';
 import '../tokens.dart';
-import '../menus/tooltip.dart';
 
 class _ToolRailScope extends InheritedWidget {
   const _ToolRailScope({required this.direction, required super.child});
@@ -147,8 +146,7 @@ class ToolButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final onPressed = intentHandler(context, intent);
-    final enabled = onPressed != null;
+    final enabled = intentHandler(context, intent) != null;
     final dim =
         (size ?? (context.touch ? ControlSize.xl : ControlSize.md)).height;
     final iconSize = glyph ?? (context.touch ? IconSize.lg : IconSize.md);
@@ -157,41 +155,29 @@ class ToolButton extends StatelessWidget {
         : selected
         ? c.accentText
         : c.iconSecondary;
-    final button = Semantics(
-      button: true,
-      selected: selected,
-      enabled: enabled,
-      label: semanticLabel ?? tooltip,
-      excludeSemantics: true,
-      onTap: onPressed,
-      child: Hover(
-        onTap: onPressed,
-        selected: selected,
-        selectedColor: enabled ? c.bgSelectedBlock : c.bgHover,
-        hoverColor: selected ? c.bgSelectedBlock : null,
-        lift: 0,
-        borderRadius: context.shape.ctl,
-        border: selected
-            ? Border.all(color: enabled ? c.edge : c.border)
-            : null,
-        child: SizedBox(
-          width: dim,
-          height: dim,
-          child: Center(
-            child: Icon20(icon, size: iconSize, color: ink),
-          ),
-        ),
-      ),
-    );
-    return ControlMark(
+    return Pressable(
       intent: intent,
       control: runtimeType,
       controlKey: key,
-      enabled: enabled,
+      semanticLabel: semanticLabel ?? tooltip,
       tooltip: tooltip,
-      semanticLabel: semanticLabel,
+      shortcut: shortcut,
       icon: icon,
-      child: AppTooltip(label: tooltip, shortcut: shortcut, child: button),
+      selected: selected,
+      selectable: true,
+      selectedColor: enabled ? c.bgSelectedBlock : c.bgHover,
+      hoverColor: selected ? c.bgSelectedBlock : null,
+      touchTarget: false,
+      lift: 0,
+      borderRadius: context.shape.ctl,
+      border: selected ? Border.all(color: enabled ? c.edge : c.border) : null,
+      builder: (context, _) => SizedBox(
+        width: dim,
+        height: dim,
+        child: Center(
+          child: Icon20(icon, size: iconSize, color: ink),
+        ),
+      ),
     );
   }
 }
