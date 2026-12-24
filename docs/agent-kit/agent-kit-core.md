@@ -160,7 +160,7 @@ Commands return futures and fail with a `KitError` subclass whose `message`
 is safe to show: `KitUnsupported`, `KitNotFound`, `KitBusy`, `KitConflict`,
 `KitInvalid`, `KitUnavailable`, `KitDenied`, `KitNeedsSetup`, `KitFailed`.
 `KitNeedsSetup` means the backend cannot do this until something is configured (a model provider, say); its `message` is the backend's own text and says what, and a retry works after the setup.
-Any `KitError` has `hostCode` and `hostData`, null unless the backend returned a typed error; `KitInvalid` and `KitFailed` can carry them (a BubblePaw `config.set` refusal: `hostCode` is the JSON-RPC code, `hostData` the host's `data`, `message` the host's text).
+Any `KitError` has `hostCode` and `hostData`, null unless the backend returned a typed error; `KitInvalid` and `KitFailed` can carry them.
 
 Besides the reads, the port has `createChat`, `send` (starts a run or
 queues), `steer`, `followup`, `sendQueuedNow`, `editQueued`, `removeQueued`,
@@ -170,6 +170,25 @@ queues), `steer`, `followup`, `sendQueuedNow`, `editQueued`, `removeQueued`,
 `setDefaultModel` (capabilities `providers` and `defaultModel`; a
 `ProviderSetup` carries whether a key was found, never a key), and the context reads
 `loadContext`, `loadHistoryRange`, `loadSummary`.
+
+### Feeding a chat without a protocol
+
+`LocalChat` is one chat the app feeds with plain calls: `appendText`,
+`startTool`, `spawn`, `childAsks`, `finishChild`, `requestApproval`, `ask`,
+`startJob`, `finishRun`. It runs them through the same reducer as every other
+backend, so subagents, their questions and results, approvals and jobs stay in
+step. `put`, `remove` and `update` change the data itself.
+
+Each thing the person may do is an optional handler; without one its control is
+left out or disabled. What a handler accepts is applied by the chat: a sent
+message appears and starts a run, a decided approval closes, a stopped run ends.
+A handler that throws a `KitError` changes nothing. Messages sent during a run
+wait in the queue, which the chat keeps and sends on by itself.
+
+`AgentBackendBase` is the base for a host with its own backend: everything
+fails with `KitUnsupported` until it is overridden, so a host writes only what
+it has. A host that already keeps whole snapshots also implements
+`SnapshotReader`; `ChatFeed` then takes them as they are and asks for no events.
 
 ## Fake backend
 

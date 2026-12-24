@@ -8,7 +8,7 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../foundation/hover.dart';
 import '../icons/icons.dart';
-import '../palette.dart' show Keycap;
+import '../menus/keycap.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
 

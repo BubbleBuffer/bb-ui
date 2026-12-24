@@ -1,6 +1,7 @@
 // Toggle reads its purpose to a screen reader when given a label.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -31,6 +32,33 @@ void main() {
     await tester.tap(find.byType(Toggle));
     expect(changed, isTrue);
     handle.dispose();
+  });
+
+  testWidgets('a focused switch changes with the space bar', (tester) async {
+    final changes = <Object?>[];
+    await tester.pumpWidget(
+      WidgetsApp(
+        color: AppColors.light.accent,
+        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (context, _, _) => builder(context),
+        ),
+        home: AppTheme(
+          colors: AppColors.light,
+          density: Density.pointer,
+          child: Center(
+            child: Answer(
+              onPing: (ping) => changes.add(ping.tag),
+              child: Toggle(value: false, intent: (v) => Ping(v)),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    expect(changes, [true]);
   });
 
   testWidgets('a label shows after the switch; pending holds the switch', (

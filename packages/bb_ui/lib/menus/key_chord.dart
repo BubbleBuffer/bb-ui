@@ -2,7 +2,7 @@
 
 import 'package:flutter/widgets.dart';
 
-import '../palette.dart' show Keycap;
+import 'keycap.dart';
 import '../tokens.dart';
 
 /// A shortcut as [Keycap]s joined by "+". It reads as one phrase to screen

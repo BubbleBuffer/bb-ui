@@ -1,0 +1,47 @@
+// What an app carries without asking for it. An app's build holds the libraries
+// its imports reach, so the main import must not reach the optional parts.
+
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+final _directive = RegExp(
+  r'''^(?:import|export|part) '([^']+)''',
+  multiLine: true,
+);
+
+/// The files under `lib/` that [entry] reaches.
+Set<String> _reach(String entry) {
+  final seen = <String>{};
+  final todo = [entry];
+  while (todo.isNotEmpty) {
+    final file = todo.removeLast();
+    if (!seen.add(file)) continue;
+    final text = File('lib/$file').readAsStringSync();
+    for (final match in _directive.allMatches(text)) {
+      final uri = Uri.parse(match[1]!);
+      if (uri.scheme == 'package' && uri.pathSegments.first == 'bb_ui') {
+        todo.add(uri.pathSegments.skip(1).join('/'));
+      } else if (uri.scheme.isEmpty) {
+        todo.add(Uri.parse(file).resolveUri(uri).path);
+      }
+    }
+  }
+  return seen;
+}
+
+void main() {
+  for (final (entry, kept) in [
+    ('bb_ui.dart', ['chat/', 'chat_model/', 'surface/', 'bubblepaw/']),
+    (
+      'buttons/buttons.dart',
+      ['search/', 'canvas/', 'editor/', 'devices/', 'chat/', 'surface/'],
+    ),
+  ]) {
+    test('$entry does not reach ${kept.join(', ')}', () {
+      final files = _reach(entry);
+      expect(files.length, greaterThan(5));
+      expect(files.where((f) => kept.any(f.startsWith)), isEmpty);
+    });
+  }
+}

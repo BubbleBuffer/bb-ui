@@ -22,6 +22,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../surface/surface_view.dart' show SurfaceIntent;
 import '../composer/composer_parts.dart' show KitButton;
 import '../shared/format.dart';
 import '../theme/kit_tokens.dart';
@@ -519,12 +520,27 @@ class _AgentChatPaneState extends State<AgentChatPane> {
   static String _describe(Object error) =>
       error is KitError ? error.message : 'Something went wrong.';
 
+  // A panel's actions reach the host one after another: a button press must
+  // not overtake the field values saved just before it, and is dropped when
+  // one of them was refused.
+  final _panelActs = <String, Future<bool>>{};
+
+  void _actOnPanel(String panelId, SurfaceIntent intent) {
+    final backend = widget.backend, id = _id;
+    Future<bool> act() =>
+        _run(() => backend.actOnPanel(id, panelId, intent.id, intent.value));
+    final waiting = _panelActs[panelId];
+    final next = waiting == null
+        ? act()
+        : waiting.then<bool>((worked) => worked ? act() : Future.value(false));
+    _panelActs[panelId] = next;
+    next.whenComplete(() {
+      if (_panelActs[panelId] == next) _panelActs.remove(panelId);
+    });
+  }
+
   /// Runs a backend command. A failure becomes the dock's error line.
   /// Whether it worked.
-  // Panel actions reach the host one after another: a button press must not
-  // overtake the field values saved just before it.
-  Future<void> _panelActs = Future.value();
-
   Future<bool> _run(
     Future<void> Function() command, {
     VoidCallback? onFail,
@@ -619,13 +635,7 @@ class _AgentChatPaneState extends State<AgentChatPane> {
               () => backend.answerChildQuestion(_id, childId, questionId, text),
             )
           : null,
-      onPanelAct: _caps.has(KitCapability.panels)
-          ? (panelId, intent) => _panelActs = _panelActs.then(
-              (_) => _run(
-                () => backend.actOnPanel(_id, panelId, intent.id, intent.value),
-              ),
-            )
-          : null,
+      onPanelAct: _caps.has(KitCapability.panels) ? _actOnPanel : null,
       onResume: _caps.has(KitCapability.resume)
           ? () => _run(() => backend.resume(_id))
           : null,
