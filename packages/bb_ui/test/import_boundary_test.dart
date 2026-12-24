@@ -45,6 +45,20 @@ void main() {
     });
   }
 
+  for (final entry in ['chat_model.dart', 'surface_model.dart']) {
+    test('$entry is plain Dart', () {
+      final flutter = [
+        for (final file in _reach(entry))
+          if (RegExp(
+            "^(?:import|export) '(?:package:flutter|dart:ui)",
+            multiLine: true,
+          ).hasMatch(File('lib/$file').readAsStringSync()))
+            file,
+      ];
+      expect(flutter, isEmpty);
+    });
+  }
+
   test('only surfaces, which name icons in data, bring every icon', () {
     final all = [
       for (final file in Directory('lib').listSync(recursive: true))

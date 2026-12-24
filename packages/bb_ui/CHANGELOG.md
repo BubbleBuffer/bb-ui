@@ -18,6 +18,11 @@
   are built on `Pressable`, so they press, focus and move their icons like
   every other button.
 
+- `package:bb_ui/surface_model.dart` is the description of a surface without
+  Flutter. A `ButtonNode` made in Dart is secondary unless told otherwise, as in
+  JSON, and items of lists, facts, checklists and choices count towards the
+  2000 parts a page may have.
+
 ## 0.35.0
 
 - Icons below 24 px have a drawing of their own: thicker lines, fewer corners

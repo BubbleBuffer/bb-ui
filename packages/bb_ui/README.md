@@ -47,8 +47,8 @@ medium: ..., expanded: ...)`.
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `bubblepaw.dart`, `search.dart`, `palette.dart`,
-`actions.dart`, `canvas.dart`, `viewport.dart`, `devices.dart`, `pairing.dart`
-and `session.dart`. Apps import only those public libraries, never a file
+`surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
+`viewport.dart`, `devices.dart`, `pairing.dart` and `session.dart`. Apps import only those public libraries, never a file
 inside a group folder; files inside `lib/<group>/` may move between releases.
 
 ## Shape and press
