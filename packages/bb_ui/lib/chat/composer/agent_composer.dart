@@ -276,12 +276,20 @@ class _AgentComposerState extends State<AgentComposer> {
 
   // Mentions.
   final List<KitRef> _picked = [];
-  List<KitRef> _suggestions = const [];
-  int _active = 0;
+  late final _found = ListSearch<KitRef>(
+    find: (query) async {
+      final refs = await widget.mentions!.suggest(query);
+      return refs.take(widget.maxMentions).toList();
+    },
+    idOf: (ref) => (ref.kind, ref.id),
+  );
+  final _reveal = ListReveal();
   int _tokenStart = 0, _tokenEnd = 0;
   int? _dismissedAt;
-  bool _open = false;
-  int _fetch = 0;
+
+  /// Whether the caret is in a mention, and whether its list is shown: that
+  /// opens with the first answer.
+  bool _asking = false, _open = false;
 
   TextEditingController get _controller =>
       widget.controller ?? (_ownController ??= TextEditingController());
@@ -293,6 +301,7 @@ class _AgentComposerState extends State<AgentComposer> {
   void initState() {
     super.initState();
     _controller.addListener(_onText);
+    _found.addListener(_onFound);
   }
 
   @override
@@ -303,7 +312,7 @@ class _AgentComposerState extends State<AgentComposer> {
       _controller.addListener(_onText);
     }
     if (old.mode != widget.mode) _localMode = null;
-    if (widget.mentions == null && _open) _clearSuggest();
+    if (widget.mentions == null) _clearSuggest();
   }
 
   @override
@@ -311,6 +320,8 @@ class _AgentComposerState extends State<AgentComposer> {
     _controller.removeListener(_onText);
     _ownController?.dispose();
     _ownFocus?.dispose();
+    _found.dispose();
+    _reveal.dispose();
     super.dispose();
   }
 
@@ -321,11 +332,12 @@ class _AgentComposerState extends State<AgentComposer> {
 
   // ---- mentions ----------------------------------------------------------
 
+  void _onFound() => setState(() => _open = _open || _asking && !_found.busy);
+
   void _clearSuggest() {
-    _fetch++;
-    _suggestions = const [];
-    _open = false;
-    _active = 0;
+    if (!_asking) return;
+    _asking = _open = false;
+    _found.clear();
   }
 
   void _scanMention() {
@@ -352,23 +364,8 @@ class _AgentComposerState extends State<AgentComposer> {
     }
     _tokenStart = start;
     _tokenEnd = caret;
-    _loadSuggestions(source, query);
-  }
-
-  Future<void> _loadSuggestions(MentionSource source, String query) async {
-    final id = ++_fetch;
-    List<KitRef> found;
-    try {
-      found = await source.suggest(query);
-    } on Object {
-      found = const [];
-    }
-    if (!mounted || id != _fetch) return;
-    setState(() {
-      _suggestions = found.take(widget.maxMentions).toList();
-      _open = true;
-      _active = 0;
-    });
+    _asking = true;
+    _found.search(query);
   }
 
   void _pick(KitRef ref) {
@@ -464,29 +461,19 @@ class _AgentComposerState extends State<AgentComposer> {
     final isEnter =
         key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter;
-    if (_open && key == LogicalKeyboardKey.escape) {
-      setState(() {
-        _dismissedAt = _tokenStart;
-        _clearSuggest();
-      });
-      return KeyEventResult.handled;
-    }
-    if (_suggestions.isNotEmpty) {
-      if (key == LogicalKeyboardKey.arrowDown) {
-        setState(() => _active = (_active + 1) % _suggestions.length);
-        return KeyEventResult.handled;
-      }
-      if (key == LogicalKeyboardKey.arrowUp) {
-        setState(
-          () => _active =
-              (_active - 1 + _suggestions.length) % _suggestions.length,
-        );
-        return KeyEventResult.handled;
-      }
-      if ((isEnter && !keys.isShiftPressed) || key == LogicalKeyboardKey.tab) {
-        if (event is KeyDownEvent) _pick(_suggestions[_active]);
-        return KeyEventResult.handled;
-      }
+    if (_open) {
+      final result = _found.onKey(
+        event,
+        onPick: _pick,
+        onClose: () {
+          _dismissedAt = _tokenStart;
+          _clearSuggest();
+        },
+        editing: _controller.value,
+        reveal: _reveal,
+        tabPicks: true,
+      );
+      if (result == KeyEventResult.handled) return result;
     }
     if (isEnter) {
       if (keys.isShiftPressed) return KeyEventResult.ignored; // a newline
@@ -525,11 +512,12 @@ class _AgentComposerState extends State<AgentComposer> {
             padding: const EdgeInsets.only(bottom: Space.xs),
             child: _MentionMenu(
               key: widget.keys.mentions,
-              refs: _suggestions,
-              active: _active,
+              refs: _found.items,
+              active: _found.active,
+              reveal: _reveal,
               look: widget.mentionLook,
               sectionOf: widget.mentionSectionOf ?? _defaultSection,
-              onHover: (i) => setState(() => _active = i),
+              onHover: _found.activate,
               onPick: _pick,
             ),
           ),
@@ -1139,6 +1127,7 @@ class _MentionMenu extends StatelessWidget {
     super.key,
     required this.refs,
     required this.active,
+    required this.reveal,
     required this.look,
     required this.sectionOf,
     required this.onHover,
@@ -1147,6 +1136,7 @@ class _MentionMenu extends StatelessWidget {
 
   final List<KitRef> refs;
   final int active;
+  final ListReveal reveal;
   final MentionRowLook Function(BuildContext, KitRef)? look;
   final String? Function(KitRef) sectionOf;
   final ValueChanged<int> onHover;
@@ -1167,24 +1157,28 @@ class _MentionMenu extends StatelessWidget {
       }
       final custom = look?.call(context, r);
       rows.add(
-        MenuItem(
-          key: ValueKey('mention-${r.kind}-${r.id}'),
-          label: custom?.label ?? r.label,
-          firstLine: custom?.firstLine ?? false,
-          leading:
-              custom?.leading ??
-              Icon20(
-                switch (r.kind) {
-                  'chat' => Ico.comment,
-                  'date' => Ico.clock,
-                  _ => Ico.page,
-                },
-                size: context.metrics.icon,
-                color: c.iconSecondary,
-              ),
-          selected: i == active,
-          intent: _PickMentionIntent(i),
-          onHover: () => onHover(i),
+        RevealRow(
+          reveal: reveal,
+          index: i,
+          child: MenuItem(
+            key: ValueKey('mention-${r.kind}-${r.id}'),
+            label: custom?.label ?? r.label,
+            firstLine: custom?.firstLine ?? false,
+            leading:
+                custom?.leading ??
+                Icon20(
+                  switch (r.kind) {
+                    'chat' => Ico.comment,
+                    'date' => Ico.clock,
+                    _ => Ico.page,
+                  },
+                  size: context.metrics.icon,
+                  color: c.iconSecondary,
+                ),
+            selected: i == active,
+            intent: _PickMentionIntent(i),
+            onHover: () => onHover(i),
+          ),
         ),
       );
     }
@@ -1210,6 +1204,7 @@ class _MentionMenu extends StatelessWidget {
                 maxHeight: KitSizes.mentionList,
               ),
               child: SingleChildScrollView(
+                controller: reveal.scroll,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -3,11 +3,11 @@
 // results, Enter picks it, and the field takes focus on open. The host owns
 // the query, the results and what picking one does.
 
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../fields/fields.dart';
 import '../layout/lines.dart';
+import '../lists/list_cursor.dart';
 import '../tokens.dart';
 import 'search_result.dart';
 import 'search_result_widgets.dart';
@@ -64,7 +64,8 @@ class SearchPanel extends StatefulWidget {
   final String correctionPrefix;
 
   /// The selection returns to the first row whenever this value changes
-  /// (compared with `==`). Without one, it never resets.
+  /// (compared with `==`). Without one, the selected row stays selected for
+  /// as long as it is among the results.
   final Object? selectionResetKey;
 
   /// Whether the query field takes the focus when the panel opens. False
@@ -77,7 +78,13 @@ class SearchPanel extends StatefulWidget {
 
 class _SearchPanelState extends State<SearchPanel> {
   late final _focus = FocusNode(onKeyEvent: _key);
-  int _active = 0;
+  final _reveal = ListReveal();
+  late final _cursor = ListCursor<SearchResult>(
+    items: _order,
+    idOf: (result) => result.id,
+  )..addListener(_changed);
+
+  void _changed() => setState(() {});
 
   @override
   void initState() {
@@ -93,12 +100,18 @@ class _SearchPanelState extends State<SearchPanel> {
   void didUpdateWidget(SearchPanel old) {
     super.didUpdateWidget(old);
     // A new result list starts at the first row.
-    if (old.selectionResetKey != widget.selectionResetKey) _active = 0;
+    final reset = old.selectionResetKey != widget.selectionResetKey;
+    if (reset || old.sections != widget.sections) {
+      _cursor.setItems(_order, reset: reset);
+    }
+    if (reset) _reveal.top();
   }
 
   @override
   void dispose() {
     _focus.dispose();
+    _cursor.dispose();
+    _reveal.dispose();
     super.dispose();
   }
 
@@ -107,35 +120,19 @@ class _SearchPanelState extends State<SearchPanel> {
       ...section.results,
   ];
 
-  KeyEventResult _key(FocusNode _, KeyEvent e) {
-    if (e is! KeyDownEvent && e is! KeyRepeatEvent) {
-      return KeyEventResult.ignored;
-    }
-    final results = _order;
-    final k = e.logicalKey;
-    if (k == LogicalKeyboardKey.arrowDown && results.isNotEmpty) {
-      setState(() => _active = (_active + 1) % results.length);
-      return KeyEventResult.handled;
-    }
-    if (k == LogicalKeyboardKey.arrowUp && results.isNotEmpty) {
-      setState(() => _active = (_active - 1 + results.length) % results.length);
-      return KeyEventResult.handled;
-    }
-    if ((k == LogicalKeyboardKey.enter ||
-            k == LogicalKeyboardKey.numpadEnter) &&
-        results.isNotEmpty) {
-      widget.onPick(results[_active.clamp(0, results.length - 1)]);
-      return KeyEventResult.handled;
-    }
-    return KeyEventResult.ignored;
-  }
+  KeyEventResult _key(FocusNode _, KeyEvent e) => _cursor.onKey(
+    e,
+    onPick: widget.onPick,
+    editing: widget.controller.value,
+    reveal: _reveal,
+  );
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final ty = context.type;
     final sections = widget.sections;
-    final total = _order.length;
+    final total = _cursor.items.length;
     final correction = widget.correction;
     final narrowed = widget.narrowedNote;
     final filters = widget.filters;
@@ -175,7 +172,8 @@ class _SearchPanelState extends State<SearchPanel> {
               : SearchResultsList(
                   sections: sections,
                   showActive: true,
-                  active: _active.clamp(0, total - 1),
+                  active: _cursor.active,
+                  reveal: _reveal,
                   padding: const EdgeInsets.all(Space.xs),
                   onPick: widget.onPick,
                 ),

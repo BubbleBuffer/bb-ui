@@ -294,15 +294,13 @@ void main() {
   });
 
   group('the keyboard', () {
-    testWidgets('arrows move and stop at the ends', (tester) async {
+    testWidgets('arrows move and go round at the ends', (tester) async {
       await _pump(tester, _Probe().palette());
-      await _key(tester, LogicalKeyboardKey.arrowUp);
-      expect(_isActive(tester, 'home'), isTrue);
       await _key(tester, LogicalKeyboardKey.arrowDown);
       expect(_isActive(tester, 'new'), isTrue);
-      for (var i = 0; i < 10; i++) {
-        await _key(tester, LogicalKeyboardKey.arrowDown);
-      }
+      await _key(tester, LogicalKeyboardKey.arrowUp);
+      expect(_isActive(tester, 'home'), isTrue);
+      await _key(tester, LogicalKeyboardKey.arrowUp);
       expect(_isActive(tester, 'terminal'), isTrue);
       await _key(tester, LogicalKeyboardKey.arrowUp);
       expect(_isActive(tester, 'sidebar'), isTrue);

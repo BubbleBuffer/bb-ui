@@ -283,6 +283,10 @@ data, ranking and navigation.
 - `SearchResultRow`, `HighlightedText`, `SearchGroupHeader` and
   `SearchResultsList` draw rows, marked text, group headers and the grouped
   list over `SearchResultSection`s. They report a tap with the `SearchResult`.
+- `ListSearch` searches any list, menu or picker of an app's own: the query, the
+  rows (`find` answers at once or with a future) and the active one. Give its
+  `onKey` the keys of the field, draw the row at `active`, and scroll with a
+  `ListReveal`. `ListCursor` is the same without a query.
 - `SearchTypeChips` draws `SearchTypeChip`s; what a chip means is the host's.
 - `SearchPanel` holds the field, a `filters` slot, the grouped results and the
   explanation lines. Up and Down move the selection through the flattened

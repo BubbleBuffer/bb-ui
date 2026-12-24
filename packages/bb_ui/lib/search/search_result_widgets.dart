@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../icons/icons.dart';
 import '../foundation/pressable.dart';
 import '../foundation/local_intent.dart';
+import '../lists/list_cursor.dart';
 import '../tokens.dart';
 import 'search_result.dart';
 import '../layout/layout.dart';
@@ -215,6 +216,7 @@ class SearchResultsList extends StatelessWidget {
     required this.onPick,
     this.active,
     this.showActive,
+    this.reveal,
     this.padding = EdgeInsets.zero,
   });
   final List<SearchResultSection> sections;
@@ -224,6 +226,9 @@ class SearchResultsList extends StatelessWidget {
   /// where arrow keys move it; a keyboard-driven panel sets it.
   final bool? showActive;
   final int? active;
+
+  /// Scrolls the list to a row, for a host that moves [active] by keyboard.
+  final ListReveal? reveal;
   final EdgeInsets padding;
 
   @override
@@ -242,6 +247,7 @@ class SearchResultsList extends StatelessWidget {
     }
     return LocalActions(
       child: ListView.builder(
+        controller: reveal?.scroll,
         padding: padding,
         itemCount: items.length,
         itemBuilder: (context, i) {
@@ -254,7 +260,7 @@ class SearchResultsList extends StatelessWidget {
               key: ValueKey('search-group-${header.id}'),
             );
           }
-          final row = ConstrainedBox(
+          Widget row = ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: SearchResultRow.extent(context.metrics),
             ),
@@ -263,6 +269,9 @@ class SearchResultsList extends StatelessWidget {
               intent: LocalIntent(() => onPick(result)),
             ),
           );
+          if (reveal case final reveal?) {
+            row = RevealRow(reveal: reveal, index: item.index, child: row);
+          }
           if (!mark) return row;
           return DecoratedBox(
             decoration: BlockDecoration(
