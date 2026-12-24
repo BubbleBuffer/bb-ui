@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 /// Index navigation without laying out the intervening, variable-height rows.
@@ -5,21 +7,27 @@ import 'package:flutter/widgets.dart';
 /// both directions, and the scroll coordinate is relative to that row.
 class AnchoredListController {
   final scroll = ScrollController(keepScrollOffset: false);
-  void Function(int)? _jump;
-  VoidCallback? _end;
-  VoidCallback? _pin;
+  _AnchoredListState? _list;
 
-  void jumpToIndex(int index) => _jump?.call(index);
-  void jumpToEnd() => _end?.call();
+  /// Puts row [index] at the top. With [alignment] its top edge sits that
+  /// share of the viewport down instead, and a row near either end of the list
+  /// leaves no empty space there.
+  void jumpToIndex(int index, {double? alignment}) =>
+      _list?._jump(index, alignment: alignment);
+  void jumpToEnd() => _list?._jumpEnd();
 
   /// Makes the top visible row the list's origin, so later changes above or
   /// below it cannot move it on screen. Call before a height change that
   /// affects rows the reader is not looking at.
-  void pinTop() => _pin?.call();
+  void pinTop() => _list?._pinTop();
 
   void dispose() => scroll.dispose();
 }
 
+/// A lazy list of rows with any heights that opens at, and jumps to, any row
+/// exactly, and keeps the top visible row in place when rows above it are
+/// added, removed or change height out of view. For rows that keep their
+/// order: a row that moves takes the reader along.
 class AnchoredList extends StatefulWidget {
   const AnchoredList({
     super.key,
@@ -71,6 +79,10 @@ class _AnchoredListState extends State<AnchoredList> {
   final _rows = <int, BuildContext>{};
   int _origin = 0;
 
+  /// How far down the viewport the origin rests at scroll offset 0, as a share
+  /// of its height. Rows above it can then change without moving it.
+  double _rest = 0;
+
   /// The key of the origin row, as of the last time the origin was set.
   String? _originKey;
   int? _top, _visibleFirst, _visibleLast;
@@ -107,16 +119,21 @@ class _AnchoredListState extends State<AnchoredList> {
   }
 
   void _attach() {
-    widget.controller._jump = _jump;
-    widget.controller._end = _jumpEnd;
-    widget.controller._pin = _pinTop;
+    widget.controller._list = this;
     widget.controller.scroll.addListener(_scheduleMeasure);
+  }
+
+  void _detach(AnchoredListController controller) {
+    // A list that replaced this one may already hold the controller.
+    if (identical(controller._list, this)) controller._list = null;
+    controller.scroll.removeListener(_scheduleMeasure);
   }
 
   /// Sets the origin row. Its key is kept, so a later topology change can
   /// tell that the origin itself moved.
   void _setOrigin(int index) {
     _origin = index;
+    _rest = 0;
     _anchorIndex = index;
     _originKey = widget.keyOf?.call(index);
     _anchorKey = _originKey;
@@ -136,10 +153,7 @@ class _AnchoredListState extends State<AnchoredList> {
   void didUpdateWidget(AnchoredList oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      oldWidget.controller._jump = null;
-      oldWidget.controller._end = null;
-      oldWidget.controller._pin = null;
-      oldWidget.controller.scroll.removeListener(_scheduleMeasure);
+      _detach(oldWidget.controller);
       _attach();
     }
     _origin = _origin.clamp(0, widget.itemCount);
@@ -171,14 +185,41 @@ class _AnchoredListState extends State<AnchoredList> {
     });
   }
 
-  void _jump(int index) {
+  void _jump(int index, {double? alignment}) {
     if (widget.itemCount == 0) return;
-    setState(() => _setOrigin(index.clamp(0, widget.itemCount - 1)));
+    setState(() {
+      _setOrigin(index.clamp(0, widget.itemCount - 1));
+      _rest = alignment ?? 0;
+    });
     _anchorY = 0;
     if (widget.controller.scroll.hasClients) {
       widget.controller.scroll.jumpTo(0);
     }
+    if (alignment != null) _fill();
     _scheduleMeasure();
+  }
+
+  /// Closes the empty space a jump left under the last row or over the first.
+  void _fill() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !widget.controller.scroll.hasClients) return;
+      final height = widget.controller.scroll.position.viewportDimension;
+      final below = height - (_edges(widget.itemCount - 1)?.bottom ?? height);
+      final above = (_edges(0)?.top ?? 0) + math.max(0, below);
+      final by = math.max(0, below) - math.max(0, above);
+      if (by == 0 || height == 0) return;
+      setState(() => _rest = (_rest + by / height).clamp(0, 1));
+      _scheduleMeasure();
+    });
+  }
+
+  ({double top, double bottom})? _edges(int index) {
+    final row = _rows[index]?.findRenderObject();
+    final viewport = _viewport.currentContext?.findRenderObject();
+    if (row is! RenderBox || !row.attached || !row.hasSize) return null;
+    if (viewport is! RenderBox) return null;
+    final top = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
+    return (top: top, bottom: top + row.size.height);
   }
 
   void _jumpEnd() {
@@ -205,39 +246,43 @@ class _AnchoredListState extends State<AnchoredList> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scheduled = false;
       if (!mounted) return;
-      final viewport = _viewport.currentContext?.findRenderObject();
-      if (viewport is! RenderBox || !viewport.hasSize) return;
-      int? first, last;
-      double? firstY, lastY;
-      for (final entry in _rows.entries) {
-        if (!entry.value.mounted) continue;
-        final row = entry.value.findRenderObject();
-        if (row is! RenderBox || !row.attached || !row.hasSize) continue;
-        final y = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
-        if (y + row.size.height <= 0 || y >= viewport.size.height) continue;
-        if (firstY == null || y < firstY) {
-          firstY = y;
-          first = entry.key;
-        }
-        if (lastY == null || y > lastY) {
-          lastY = y;
-          last = entry.key;
-        }
-      }
-      if (first == null || last == null) return;
-      _anchorIndex = first;
-      _anchorY = firstY!;
-      _anchorKey = widget.keyOf?.call(first);
-      if (first != _top) {
-        _top = first;
-        widget.onTopIndexChanged?.call(first);
-      }
-      if (first != _visibleFirst || last != _visibleLast) {
-        _visibleFirst = first;
-        _visibleLast = last;
-        widget.onVisibleRangeChanged?.call(first, last);
-      }
+      _measure();
     });
+  }
+
+  void _measure() {
+    final viewport = _viewport.currentContext?.findRenderObject();
+    if (viewport is! RenderBox || !viewport.hasSize) return;
+    int? first, last;
+    double? firstY, lastY;
+    for (final entry in _rows.entries) {
+      if (!entry.value.mounted) continue;
+      final row = entry.value.findRenderObject();
+      if (row is! RenderBox || !row.attached || !row.hasSize) continue;
+      final y = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
+      if (y + row.size.height <= 0 || y >= viewport.size.height) continue;
+      if (firstY == null || y < firstY) {
+        firstY = y;
+        first = entry.key;
+      }
+      if (lastY == null || y > lastY) {
+        lastY = y;
+        last = entry.key;
+      }
+    }
+    if (first == null || last == null) return;
+    _anchorIndex = first;
+    _anchorY = firstY!;
+    _anchorKey = widget.keyOf?.call(first);
+    if (first != _top) {
+      _top = first;
+      widget.onTopIndexChanged?.call(first);
+    }
+    if (first != _visibleFirst || last != _visibleLast) {
+      _visibleFirst = first;
+      _visibleLast = last;
+      widget.onVisibleRangeChanged?.call(first, last);
+    }
   }
 
   Widget _row(BuildContext context, int index) => _MeasuredRow(
@@ -293,6 +338,7 @@ class _AnchoredListState extends State<AnchoredList> {
       child: CustomScrollView(
         controller: widget.controller.scroll,
         center: _forward,
+        anchor: _rest,
         semanticChildCount: widget.itemCount,
         slivers: [
           SliverList(
@@ -321,10 +367,7 @@ class _AnchoredListState extends State<AnchoredList> {
 
   @override
   void dispose() {
-    widget.controller._jump = null;
-    widget.controller._end = null;
-    widget.controller._pin = null;
-    widget.controller.scroll.removeListener(_scheduleMeasure);
+    _detach(widget.controller);
     super.dispose();
   }
 }

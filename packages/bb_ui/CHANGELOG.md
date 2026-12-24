@@ -29,6 +29,12 @@
   and Down go round at the ends unless held, Page Up and Page Down work, and the
   active row is always scrolled into view.
 
+- `AnchoredList` is for any long list, exported by `bb_ui.dart`: it opens at and
+  jumps to any row exactly, and `jumpToIndex` takes an `alignment`. The Context
+  pane's History uses it, so an episode is found however far down it is and
+  stays put while messages load above it.
+- A transcript returns to where it was however long it is.
+
 ## 0.35.0
 
 - Icons below 24 px have a drawing of their own: thicker lines, fewer corners

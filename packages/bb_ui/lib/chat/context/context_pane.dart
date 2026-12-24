@@ -129,7 +129,6 @@ class _ContextPaneState extends State<ContextPane> {
   final Map<String, GlobalKey> _keys = {};
   final _nowScroll = ScrollController();
   final _detailScroll = ScrollController();
-  final _historyScroll = ScrollController();
   final _eventsScroll = ScrollController();
   Timer? _flashTimer;
   int _lastRequest = 0;
@@ -159,7 +158,6 @@ class _ContextPaneState extends State<ContextPane> {
     _flashTimer?.cancel();
     _nowScroll.dispose();
     _detailScroll.dispose();
-    _historyScroll.dispose();
     _eventsScroll.dispose();
     _paneFocus.dispose();
     super.dispose();
@@ -441,13 +439,11 @@ class _ContextPaneState extends State<ContextPane> {
                   view: view,
                   details: details,
                   loadHistory: widget.loadHistory,
-                  keyFor: _keyFor,
                   flashId: _flashId,
                   flashToken: _flashToken,
                   targetId: _historyTarget,
                   targetToken: _historyToken,
                   onGoSummary: _goSummary,
-                  controller: _historyScroll,
                 ),
         );
       case ContextTab.compactions:

@@ -21,7 +21,7 @@ models, because no backend supplies an outline yet.
 | `outline_chapter_widgets.dart` | `OutlineChapterCard`, `OutlineChapterHeading`, `OutlineSectionDivider`, `OutlineMoreButton`, `OutlineAction`, `outlineColor` |
 | `outline_location.dart` | `OutlineWhereStrip`, `OutlineFlash` |
 | `outline_contents.dart` | `showOutlineContents`, `showOutlineMenu` |
-| `anchored_list.dart` | `AnchoredList`, `AnchoredListController`: index navigation without laying out the rows in between |
+| `../../lists/anchored_list.dart` | `AnchoredList`, `AnchoredListController`: index navigation without laying out the rows in between |
 | `outline_names.dart`, `decision_line.dart` | internal: the "Name: sentence" title split and the decision line; not exported |
 
 ## Anchors

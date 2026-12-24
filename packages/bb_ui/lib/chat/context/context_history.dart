@@ -31,7 +31,7 @@ const _jumpAlignment = .08;
 class _Entry {
   const _Entry(this.id, this.builder);
 
-  final String? id;
+  final String id;
   final Widget Function(BuildContext context) builder;
 }
 
@@ -42,13 +42,11 @@ class ContextHistory extends StatefulWidget {
     required this.view,
     required this.details,
     required this.loadHistory,
-    required this.keyFor,
     required this.flashId,
     required this.flashToken,
     required this.targetId,
     required this.targetToken,
     required this.onGoSummary,
-    required this.controller,
   });
 
   final ContextView view;
@@ -56,7 +54,6 @@ class ContextHistory extends StatefulWidget {
 
   /// Null when the host cannot load messages: the episodes show no rows.
   final HistoryLoader? loadHistory;
-  final GlobalKey Function(String id) keyFor;
   final String? flashId;
   final int flashToken;
 
@@ -64,19 +61,25 @@ class ContextHistory extends StatefulWidget {
   final String? targetId;
   final int targetToken;
   final ValueChanged<String> onGoSummary;
-  final ScrollController controller;
 
   @override
   State<ContextHistory> createState() => _ContextHistoryState();
 }
 
 class _ContextHistoryState extends State<ContextHistory> {
+  final _list = AnchoredListController();
   List<_Entry> _entries = const [];
 
   @override
   void initState() {
     super.initState();
     _jumpLater();
+  }
+
+  @override
+  void dispose() {
+    _list.dispose();
+    super.dispose();
   }
 
   @override
@@ -90,29 +93,14 @@ class _ContextHistoryState extends State<ContextHistory> {
     if (target == null) return;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final index = _entries.indexWhere((e) => e.id == target);
-      if (index < 0) return;
-      final key = widget.keyFor(target);
-      if (key.currentContext == null && widget.controller.hasClients) {
-        // Not built yet: land near it, then let it settle.
-        final p = widget.controller.position;
-        final guess =
-            (index / math.max(1, _entries.length - 1)) * p.maxScrollExtent;
-        widget.controller.jumpTo(guess.clamp(0.0, p.maxScrollExtent));
-      }
-      SchedulerBinding.instance.addPostFrameCallback((_) {
-        final ctx = key.currentContext;
-        if (!mounted || ctx == null) return;
-        Scrollable.ensureVisible(
-          ctx,
-          alignment: _jumpAlignment,
-          duration: BbTheme.reducedMotion(context)
-              ? Duration.zero
-              : Motion.standard,
-          curve: Motion.ease,
-        );
-      });
+      final index = _indexOf(target);
+      if (index != null) _list.jumpToIndex(index, alignment: _jumpAlignment);
     });
+  }
+
+  int? _indexOf(String id) {
+    final index = _entries.indexWhere((e) => e.id == id);
+    return index < 0 ? null : index;
   }
 
   List<_Entry> _build() {
@@ -120,7 +108,7 @@ class _ContextHistoryState extends State<ContextHistory> {
     final view = widget.view;
     final entries = <_Entry>[
       _Entry(
-        null,
+        'note',
         (_) => const CxNote(
           'Nothing here is changed or deleted. Dimmed messages are replaced by a summary in what the '
           'model sees.',
@@ -139,19 +127,16 @@ class _ContextHistoryState extends State<ContextHistory> {
         entries.add(
           _Entry(
             'ep:${e.id}',
-            (context) => KeyedSubtree(
-              key: widget.keyFor('ep:${e.id}'),
-              child: CxFlash(
-                active: widget.flashId == 'ep:${e.id}',
-                token: widget.flashToken,
-                child: _EpisodeBlock(
-                  episode: e,
-                  state: episodeState(e.id, d, view),
-                  replacedBy: replacedBy(e.id, d),
-                  details: d,
-                  loader: widget.loadHistory,
-                  onGoSummary: widget.onGoSummary,
-                ),
+            (context) => CxFlash(
+              active: widget.flashId == 'ep:${e.id}',
+              token: widget.flashToken,
+              child: _EpisodeBlock(
+                episode: e,
+                state: episodeState(e.id, d, view),
+                replacedBy: replacedBy(e.id, d),
+                details: d,
+                loader: widget.loadHistory,
+                onGoSummary: widget.onGoSummary,
               ),
             ),
           ),
@@ -179,8 +164,10 @@ class _ContextHistoryState extends State<ContextHistory> {
   @override
   Widget build(BuildContext context) {
     _entries = _build();
-    return ListView.builder(
-      controller: widget.controller,
+    return AnchoredList(
+      controller: _list,
+      keyOf: (i) => _entries[i].id,
+      indexOf: _indexOf,
       padding: const EdgeInsets.fromLTRB(
         Space.md,
         Space.xxs,
