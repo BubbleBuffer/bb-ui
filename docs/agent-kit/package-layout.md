@@ -13,9 +13,8 @@ packages/
   bb_ui/
     lib/chat_model/    pure Dart models, ChatReader and AgentBackend ports, capabilities, reducer, fake backend
     lib/chat/          Flutter agent widgets and compositions
-    lib/bubblepaw/     pure Dart BubblePaw stdio JSON-RPC adapter
 apps/
-  agent_gallery/       agent scenes, scripted and optional live backend
+  agent_gallery/       agent scenes on the scripted backend
 ```
 
 The chat library has one folder per widget group under `packages/bb_ui/lib/chat/` (see
@@ -28,12 +27,11 @@ view models (`Outline`, `OutlineChapter`, `OutlineSection`) and host-supplied
 `lib/chat.dart` (README: `packages/bb_ui/lib/chat/outline/README.md`).
 
 Every package has the same version, `0.35.0`. Members depend on each other
-by relative `path:`. The pure Dart chat code (`lib/chat_model`, `lib/bubblepaw`
-and their tests and tool) keeps its strict analysis options in scoped
+by relative `path:`. The pure Dart chat code (`lib/chat_model`
+and its tests) keeps its strict analysis options in scoped
 `analysis_options.yaml` files; the root Flutter lint rules, with the `bb_lints`
 plugin from `packages/bb_lints`, cover the widget library and the gallery. See
-[chat_model](agent-kit-core.md), [chat and gallery](agent-kit.md) and the
-[BubblePaw adapter](bubblepaw.md).
+[chat_model](agent-kit-core.md) and [chat and gallery](agent-kit.md).
 
 ## Shared UI dependency
 
@@ -58,13 +56,12 @@ dependencies:
       path: packages/bb_ui
 ```
 
-The chat widgets (`package:bb_ui/chat.dart`), the chat model
-(`package:bb_ui/chat_model.dart`) and the BubblePaw adapter (`package:bb_ui/bubblepaw.dart`) all come from that
-one package. A host that needs `bb_ui_testing` or `bb_lints` adds them as dev
+The chat widgets (`package:bb_ui/chat.dart`) and the chat model
+(`package:bb_ui/chat_model.dart`) come from that one package. A host that needs `bb_ui_testing` or `bb_lints` adds them as dev
 dependencies by the same ref. Do not copy `bb_ui` sources into an application.
 
 CI's `git dependency resolves` job resolves `bb_ui` and `bb_ui_testing` at the
-pushed commit and analyzes imports of the chat widgets, the BubblePaw adapter,
+pushed commit and analyzes imports of the chat widgets,
 the primitives and the tokens. The pins job checks a consumer naming `bb_ui`
 and its dev tools by one named ref.
 
@@ -245,10 +242,6 @@ The workflows are the bb-ui repository's, in `.github/workflows`. `ci.yml` runs
 formatting (with a patch artifact on failure), `dart analyze --fatal-infos` at
 the workspace root (which also runs the `bb_lints` plugin; `flutter analyze` and
 `dart analyze` with sub-directory arguments skip it), the package and gallery
-tests (the `bb_ui` job includes `test/chat`, `test/chat_model` and
-`test/bubblepaw`), the agent goldens (`agent kit goldens`), the raw-colour
-check (`agent kit no raw colours`) and the pins job. `bubblepaw.yml` analyzes
-and tests the adapter in `packages/bb_ui`, verifies it against a pinned public
-BubblePaw host, and builds the agent gallery for web and Linux.
-`private-strings.yml` checks tracked files.
+tests (the `bb_ui` job includes `test/chat` and `test/chat_model`), the agent goldens (`agent kit goldens`), the raw-colour
+check (`agent kit no raw colours`) and the pins job. `private-strings.yml` checks tracked files.
 All jobs run on GitHub-hosted runners.

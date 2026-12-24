@@ -101,7 +101,7 @@ Reading the theme: `BbTheme.of(context)` and `context.bb` assert that a `BbTheme
 
 ## Gallery and tests
 
-- Gallery: `SceneFrame.build` wraps each scene in a `BbThemeScope` with the scene's brightness and `Density.touch` for a compact width, else `Density.pointer` (`apps/agent_gallery/lib/src/scene_frame.dart`). The toolbar's Light and Dark button (`apps/agent_gallery/lib/src/toolbar.dart:50`) changes `controller.brightness`, which `apps/agent_gallery/lib/src/gallery_app.dart:62-72` passes to each `SceneFrame`. `apps/agent_gallery/lib/components/composer.dart:448` and `apps/agent_gallery/lib/src/live_gallery.dart:182` also wrap their content in a `BbThemeScope`.
+- Gallery: `SceneFrame.build` wraps each scene in a `BbThemeScope` with the scene's brightness and `Density.touch` for a compact width, else `Density.pointer` (`apps/agent_gallery/lib/src/scene_frame.dart`). The toolbar's Light and Dark button (`apps/agent_gallery/lib/src/toolbar.dart:50`) changes `controller.brightness`, which `apps/agent_gallery/lib/src/gallery_app.dart:62-72` passes to each `SceneFrame`. `apps/agent_gallery/lib/components/composer.dart:448` also wraps its content in a `BbThemeScope`.
 - Golden: no shot. The scene goldens (`apps/agent_gallery/test/scenes_golden_test.dart`) render every scene in light and dark through `SceneFrame`, so each one shows the roles.
 - Other tests:
   - `packages/bb_ui/test/chat/bb_theme_test.dart`: the light and dark roles match the mockup's token mapping; the status roles follow the status table; the size thresholds and pane tokens match `theme.css`; `BbThemeScope` gives a `BbTheme` and bb-ui's `AppTheme`.

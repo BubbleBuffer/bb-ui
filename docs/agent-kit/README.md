@@ -1,21 +1,19 @@
 # agent-kit docs
 
 The agent kit lives inside `packages/bb_ui`: its pure Dart model and reducer
-in `lib/chat_model/`, its Flutter widgets and compositions in `lib/chat/` and
-its BubblePaw stdio adapter in `lib/bubblepaw/`. Its gallery is
+in `lib/chat_model/` and its Flutter widgets and compositions in `lib/chat/`.
+Its gallery is
 `apps/agent_gallery`; everything shares the one version of bb-ui. The former
 `BubbleBuffer/agent-kit` repository moved here with its history. These pages
 say how the kit works now.
 
 - [Package layout and pinning](package-layout.md): the workspace, what each package holds, where it came from, how consumers pin the repository and how to release.
 - [chat_model](agent-kit-core.md): chat view models, the backend port, the event reducer and the scripted fake backend (pure Dart).
-- [Backend mapping](backend-mapping.md): each kit event and command against the BubblePaw SDK (layers 1 and 2) and Scratch's agent gateway, with the gaps.
-- [BubblePaw adapter](bubblepaw.md): the stdio JSON-RPC backend, protocol mapping, snapshot consistency, verification and live acceptance.
 - [chat and the gallery](agent-kit.md): the Flutter chat widgets, `BbTheme` roles, size classes, `StatusMark`, the gallery app, how to add a widget with its golden and how to view the CI shots.
 - [Icon and README assets](icon-and-readme-assets.md): how the icon, lockup and README shots are built and refreshed.
 
 BubblePaw Desktop and Scratch depend on `bb_ui` for the chat libraries (the
-widgets, the chat model and, for BubblePaw Desktop, the BubblePaw adapter).
+widgets and the chat model). Each brings the adapter for its own protocol.
 Both read it from their `pubspec.yaml`.
 
 ## Component sheets

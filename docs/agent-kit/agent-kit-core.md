@@ -3,8 +3,9 @@
 Pure Dart (no Flutter, no runtime dependencies): the view models of an
 agent chat, the `AgentBackend` port, a pure reducer that folds events into a
 snapshot, typed command errors and a scripted fake backend. Its JSON shapes
-are the Dart mirror of the SDK's layer 2 client contract; see
-[backend-mapping.md](backend-mapping.md).
+are the Dart mirror of the SDK's layer 2 client contract. The kit speaks no
+app's protocol: an app implements the port (`AgentBackendBase` leaves out what
+it cannot do) or feeds a `LocalChat` with plain calls.
 
 ## Libraries
 

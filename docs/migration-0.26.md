@@ -18,7 +18,7 @@ It makes these replacements:
 | --- | --- |
 | `package:agent_kit/agent_kit.dart` | `package:bb_ui/chat.dart` |
 | `package:agent_kit_core/agent_kit_core.dart` | `package:bb_ui/chat_model.dart` |
-| `package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart` | `package:bb_ui/bubblepaw.dart` |
+| `package:agent_kit_bubblepaw/agent_kit_bubblepaw.dart` | `package:bb_ui/bubblepaw.dart` (gone after 0.35: the adapter lives in BubblePaw Desktop) |
 
 The scripted fake backend moves from `package:agent_kit_core/fake.dart` to
 `package:bb_ui/chat_fake.dart`, and the test font loader moves from

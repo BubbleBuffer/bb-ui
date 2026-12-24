@@ -5,8 +5,8 @@
 #
 # The chat libraries inside bb_ui and the agent gallery are checked.
 #
-# Checked: packages/bb_ui/lib/chat, packages/bb_ui/lib/chat_model,
-# packages/bb_ui/lib/bubblepaw and apps/agent_gallery. Not checked: generated
+# Checked: packages/bb_ui/lib/chat, packages/bb_ui/lib/chat_model and
+# apps/agent_gallery. Not checked: generated
 # files (*.g.dart) and tests (test/ folders). Colors.transparent is Material and
 # not used; kTransparent from bb_tokens is the UI name.
 #
@@ -24,7 +24,7 @@ hits=$(
     esac
   done < <(git ls-files -z --cached --others --exclude-standard -- \
     packages/bb_ui/lib/chat packages/bb_ui/lib/chat_model \
-    packages/bb_ui/lib/bubblepaw apps/agent_gallery)
+    apps/agent_gallery)
 )
 
 if [[ -n $hits ]]; then

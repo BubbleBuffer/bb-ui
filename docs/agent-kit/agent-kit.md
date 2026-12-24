@@ -9,12 +9,6 @@ values, `app.css` and `app.js` for structure, `shots/` for the picture, and
 `NOTES.md` for the token mapping and departures). The mockup is the visual
 spec.
 
-`packages/bb_ui/lib/bubblepaw` adds a pure Dart `AgentBackend` over an owned
-BubblePaw stdio JSON-RPC child. It pins protocol `0.1`, negotiates capabilities
-and recovers snapshots after event gaps. See its
-[documentation](bubblepaw.md) for the v0.3.1 mapping and
-limits. The gallery's optional desktop live mode uses `BP_BIN`, `BP_WORKSPACE`
-and `BP_DATA` Dart defines; with no defines the scripted gallery is unchanged.
 See [gallery usage](../../apps/agent_gallery/README.md).
 
 ## Package structure
@@ -190,7 +184,7 @@ The mockup's `theme.css` is generated from the same profile. Widgets use
 `kTransparent` for transparent paint and theme or palette roles for colours.
 
 Colour generation and its drift check run for `bb_tokens` in the same CI. Raw
-colours in `packages/bb_ui/lib/chat`, `lib/chat_model`, `lib/bubblepaw` and
+colours in `packages/bb_ui/lib/chat`, `lib/chat_model` and
 `apps/agent_gallery` are caught by
 `scripts/check-raw-colours.sh` in the `agent kit no raw colours` CI job, which
 first runs `scripts/test-check-raw-colours.sh`, a failing-case test of the script.

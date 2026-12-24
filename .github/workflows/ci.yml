@@ -342,6 +342,8 @@ jobs:
       - run: flutter pub get
       - working-directory: apps/gallery
         run: flutter build web --release --no-web-resources-cdn
+      - working-directory: apps/agent_gallery
+        run: flutter build web
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: primitives-gallery-web
@@ -454,7 +456,7 @@ jobs:
                 ref: $REF
                 path: packages/bb_ui_testing
           YAML
-          printf "import 'package:bb_ui/chat.dart';\nimport 'package:bb_ui/bubblepaw.dart';\n\nfinal theme = BbTheme.light();\nBubblePawBackend? backend;\n" > "$dir/lib/chat_use.dart"
+          printf "import 'package:bb_ui/chat.dart';\n\nfinal theme = BbTheme.light();\nAgentBackend? backend;\n" > "$dir/lib/chat_use.dart"
           printf "import 'package:bb_ui/bb_ui.dart';\n\nfinal colors = AppColors.light;\nconst hint = AppTooltip.hoverDelay;\n" > "$dir/lib/ui_use.dart"
           printf "import 'package:bb_ui/tokens.dart';\n\nconst radius = Radii.md;\n" > "$dir/lib/tokens_use.dart"
           cat > "$dir/analysis_options.yaml" <<YAML
@@ -532,7 +534,7 @@ jobs:
                 ref: $REF
                 path: packages/bb_lints
           YAML
-          printf "import 'package:bb_ui/chat.dart';\nimport 'package:bb_ui/bubblepaw.dart';\n\nfinal theme = BbTheme.light();\nBubblePawBackend? backend;\n" > "$dir/lib/use.dart"
+          printf "import 'package:bb_ui/chat.dart';\n\nfinal theme = BbTheme.light();\nAgentBackend? backend;\n" > "$dir/lib/use.dart"
           cd "$dir"
           flutter pub get
           dart analyze --fatal-infos lib
