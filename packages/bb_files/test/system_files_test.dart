@@ -70,6 +70,24 @@ void main() {
       expect(File(path).lengthSync(), 2);
     });
 
+    test(
+      'the old file stays whole until the new one is, also behind a link',
+      () async {
+        final old = File('${folder.path}/old')..writeAsBytesSync(_bytes);
+        final link = Link('${folder.path}/link')..createSync(old.path);
+        // Who has the old file open keeps it: it was swapped, not written over.
+        final open = old.openSync();
+        addTearDown(open.closeSync);
+        dialogs.paths = [link.path];
+        await files.save('x', Uint8List(9));
+        expect(open.readSync(99), _bytes);
+        expect(old.lengthSync(), 9);
+        expect(link.targetSync(), old.path);
+      },
+      // Windows refuses to replace an open file.
+      testOn: '!windows',
+    );
+
     test('a failed save leaves nothing behind', () async {
       // A folder in the way: the write itself works, putting it there fails.
       final taken = Directory('${folder.path}/taken/full')
