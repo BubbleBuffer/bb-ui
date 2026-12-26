@@ -12,6 +12,7 @@ import 'package:analyzer/dart/element/type.dart';
 
 import 'fixes.dart' show gapSource;
 import 'mapping.dart';
+import 'migrate_controls.dart';
 import 'migrate_imports.dart';
 import 'migrate_intents.dart';
 import 'rules.dart' show isSpacerBox;
@@ -34,6 +35,9 @@ class MigrateOptions {
     this.tokens = true,
     this.intents = true,
     this.imports = true,
+    this.controls = true,
+    this.accentInk,
+    this.report,
   });
 
   /// The expression type roles are read from, for example `context.type`.
@@ -53,6 +57,17 @@ class MigrateOptions {
   /// Run the 0.26 step: imports and exports of moved libraries. In every
   /// folder.
   final bool imports;
+
+  /// Run the 0.37 step: calls to the deleted buttons and fields, and the
+  /// renamed colours. In every folder.
+  final bool controls;
+
+  /// What `AppColors.accentInk` means in this code, for a project where the
+  /// names in use do not tell; null works it out.
+  final AccentNames? accentInk;
+
+  /// Gets one line for each thing the user should know.
+  final void Function(String)? report;
 }
 
 /// Rewrites every library under [root]; returns the changed paths.
@@ -66,6 +81,11 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
     ],
   );
   final changed = <String>[];
+  final accents = !options.controls
+      ? AccentNames.unknown
+      : options.accentInk ?? await _accentsIn(collection, options);
+  var calls = 0, types = 0, colors = 0;
+  final todos = <String, int>{};
   for (final context in collection.contexts) {
     for (final path in context.contextRoot.analyzedFiles()) {
       final slashed = path.replaceAll(r'\', '/');
@@ -77,7 +97,19 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
       if (result is! ResolvedUnitResult) continue;
       final uri = result.unit.declaredFragment?.source.uri;
       if (uri != null && isTokenSource(uri)) continue;
+      final controls = options.controls
+          ? collectControlEdits(result.unit, result.content, accents: accents)
+          : null;
+      if (controls != null) {
+        calls += controls.calls;
+        types += controls.types;
+        colors += controls.colors;
+        for (final t in controls.todos) {
+          todos[t] = (todos[t] ?? 0) + 1;
+        }
+      }
       final edits = resolveOverlaps([
+        ...?controls?.edits,
         if (options.tokens && inLib) ...collectEdits(result.unit, options),
         if (options.intents && (inLib || inTest))
           ...collectIntentEdits(result.unit, result.content),
@@ -96,7 +128,42 @@ Future<List<String>> migrate(String root, MigrateOptions options) async {
       changed.add(path);
     }
   }
+  if (options.controls && calls + types + colors + todos.length > 0) {
+    options.report?.call(
+      'controls: $calls calls, $types other names and $colors colours '
+      'rewritten, ${todos.values.fold(0, (a, b) => a + b)} left to you.',
+    );
+    todos.forEach((what, count) => options.report?.call('  $count x $what'));
+  }
   return changed;
+}
+
+/// Looks at every use of an accent colour before any is renamed: the names of
+/// one library alone do not tell whether it was migrated.
+Future<AccentNames> _accentsIn(
+  AnalysisContextCollection collection,
+  MigrateOptions options,
+) async {
+  final used = <String>{};
+  for (final context in collection.contexts) {
+    for (final path in context.contextRoot.analyzedFiles()) {
+      if (!path.endsWith('.dart') || isGenerated(path)) continue;
+      if (!File(path).readAsStringSync().contains(accentNames)) continue;
+      final result = await context.currentSession.getResolvedUnit(path);
+      if (result is! ResolvedUnitResult) continue;
+      used.addAll(collectControlEdits(result.unit, result.content).accents);
+    }
+  }
+  final state = AccentNames.of(used);
+  if (state == AccentNames.unknown) {
+    options.report?.call(
+      'accentInk, accentText and onAccent are left alone: the names in use do '
+      'not tell whether this code was migrated. Pass --accent-ink old if '
+      'accentInk is ink on an accent fill here, --accent-ink new if it is '
+      'accent-coloured text.',
+    );
+  }
+  return state;
 }
 
 /// The edits for one unit, outermost first, without overlaps.
@@ -468,7 +535,7 @@ class _Collector extends RecursiveAstVisitor<void> {
       final on08 =
           targetName != 'ProfileColors' ||
           type.element.getGetter('accentText') == null;
-      if (property == 'onAccent') {
+      if (property == 'onAccent' && targetName == 'ProfileColors') {
         _replace(node, '${target.toSource()}.accentInk');
       } else if (property == 'accentInk' &&
           targetName == 'ProfileColors' &&
