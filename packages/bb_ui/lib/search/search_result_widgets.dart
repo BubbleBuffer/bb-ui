@@ -4,9 +4,9 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../icons/icons.dart';
 import '../foundation/pressable.dart';
-import '../foundation/local_intent.dart';
 import '../lists/list_cursor.dart';
 import '../tokens.dart';
 import 'search_result.dart';
@@ -245,43 +245,41 @@ class SearchResultsList extends StatelessWidget {
         items.add((header: null, result: result, index: index++));
       }
     }
-    return LocalActions(
-      child: ListView.builder(
-        controller: reveal?.scroll,
-        padding: padding,
-        itemCount: items.length,
-        itemBuilder: (context, i) {
-          final item = items[i];
-          final result = item.result;
-          if (result == null) {
-            final header = item.header!;
-            return SearchGroupHeader(
-              header,
-              key: ValueKey('search-group-${header.id}'),
-            );
-          }
-          Widget row = ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: SearchResultRow.extent(context.metrics),
-            ),
-            child: SearchResultRow(
-              result: result,
-              intent: LocalIntent(() => onPick(result)),
-            ),
+    return ListView.builder(
+      controller: reveal?.scroll,
+      padding: padding,
+      itemCount: items.length,
+      itemBuilder: (context, i) {
+        final item = items[i];
+        final result = item.result;
+        if (result == null) {
+          final header = item.header!;
+          return SearchGroupHeader(
+            header,
+            key: ValueKey('search-group-${header.id}'),
           );
-          if (reveal case final reveal?) {
-            row = RevealRow(reveal: reveal, index: item.index, child: row);
-          }
-          if (!mark) return row;
-          return DecoratedBox(
-            decoration: BlockDecoration(
-              color: item.index == active ? c.bgHover : null,
-              borderRadius: context.shape.ctl,
-            ),
-            child: row,
-          );
-        },
-      ),
+        }
+        Widget row = ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: SearchResultRow.extent(context.metrics),
+          ),
+          child: SearchResultRow(
+            result: result,
+            intent: Run(() => onPick(result)),
+          ),
+        );
+        if (reveal case final reveal?) {
+          row = RevealRow(reveal: reveal, index: item.index, child: row);
+        }
+        if (!mark) return row;
+        return DecoratedBox(
+          decoration: BlockDecoration(
+            color: item.index == active ? c.bgHover : null,
+            borderRadius: context.shape.ctl,
+          ),
+          child: row,
+        );
+      },
     );
   }
 }

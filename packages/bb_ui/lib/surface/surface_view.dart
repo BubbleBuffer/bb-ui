@@ -13,7 +13,6 @@ import '../devices/detail_panel.dart';
 import '../devices/metrics_panel.dart';
 import '../dialogs/modal.dart';
 import '../fields/settings_fields.dart';
-import '../foundation/local_intent.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
@@ -938,24 +937,16 @@ class _FieldViewState extends State<_FieldView> {
         const Gap(Space.lg),
         Row(
           children: [
-            LocalActions(
-              enabled: canSave,
-              child: PrimaryButton(
-                key: ValueKey('${node.id}-save'),
-                label: node.save,
-                size: ControlSize.lg,
-                intent: LocalIntent(_save),
-              ),
+            Button.primary(
+              key: ValueKey('${node.id}-save'),
+              label: node.save,
+              intent: Run(canSave ? _save : null),
             ),
             const Gap(Space.sm),
-            LocalActions(
-              enabled: node.enabled,
-              child: SecondaryButton(
-                key: ValueKey('${node.id}-cancel'),
-                label: 'Cancel',
-                size: ControlSize.lg,
-                intent: LocalIntent(_cancel),
-              ),
+            Button.secondary(
+              key: ValueKey('${node.id}-cancel'),
+              label: 'Cancel',
+              intent: Run(node.enabled ? _cancel : null),
             ),
           ],
         ),

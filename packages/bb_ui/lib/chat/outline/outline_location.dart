@@ -5,7 +5,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
-import '../../foundation/local_intent.dart';
 import '../theme/theme.dart';
 import 'outline_controller.dart';
 
@@ -46,56 +45,53 @@ class OutlineWhereStrip extends StatelessWidget {
           color: c.bgSecondary,
           border: Border(bottom: BorderSide(color: c.border)),
         ),
-        child: LocalActions(
+        child: Pressable(
           key: const ValueKey('outline-where'),
-          enabled: true,
-          child: Pressable(
-            controlKey: const ValueKey('outline-where'),
-            intent: LocalIntent(onTap),
-            control: OutlineWhereStrip,
-            touchTarget: false,
-            radius: 0,
-            padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
-            builder: (context, state) => ConstrainedBox(
-              constraints: BoxConstraints(minHeight: ControlSize.xl.height),
-              child: Row(
-                children: [
-                  Container(
-                    width: Sizes.dot,
-                    height: Sizes.dot,
-                    decoration: BlockDecoration(
-                      shape: BoxShape.circle,
-                      color: colors[w.chapterId] ?? c.accent,
-                    ),
+          controlKey: const ValueKey('outline-where'),
+          intent: Run(onTap),
+          control: OutlineWhereStrip,
+          touchTarget: false,
+          radius: 0,
+          padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
+          builder: (context, state) => ConstrainedBox(
+            constraints: BoxConstraints(minHeight: ControlSize.xl.height),
+            child: Row(
+              children: [
+                Container(
+                  width: Sizes.dot,
+                  height: Sizes.dot,
+                  decoration: BlockDecoration(
+                    shape: BoxShape.circle,
+                    color: colors[w.chapterId] ?? c.accent,
                   ),
-                  const Gap(Space.sm),
-                  Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: w.chapter ?? 'Chat',
-                            style: ts(
-                              t.typeScale.ui,
-                              c.textPrimary,
-                              weight: Weight.strong,
-                            ),
+                ),
+                const Gap(Space.sm),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: w.chapter ?? 'Chat',
+                          style: ts(
+                            t.typeScale.ui,
+                            c.textPrimary,
+                            weight: Weight.strong,
                           ),
-                          if (w.section != null)
-                            TextSpan(
-                              text: '  ›  ${w.section}',
-                              style: ts(t.typeScale.ui, c.textTertiary),
-                            ),
-                        ],
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                        ),
+                        if (w.section != null)
+                          TextSpan(
+                            text: '  ›  ${w.section}',
+                            style: ts(t.typeScale.ui, c.textTertiary),
+                          ),
+                      ],
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const Gap(Space.md),
-                  Text('Contents ▾', style: ts(t.typeScale.ui, c.textTertiary)),
-                ],
-              ),
+                ),
+                const Gap(Space.md),
+                Text('Contents ▾', style: ts(t.typeScale.ui, c.textTertiary)),
+              ],
             ),
           ),
         ),

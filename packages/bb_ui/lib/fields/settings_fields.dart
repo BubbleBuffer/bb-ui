@@ -1,9 +1,11 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../buttons/settings_buttons.dart';
-import '../foundation/local_intent.dart';
 import '../layout/layout.dart';
 import '../tokens.dart';
 import 'fields.dart';
@@ -214,12 +216,11 @@ class _CopyableTextState extends State<CopyableText> {
             child: Text(widget.text, key: widget.textKey, style: style),
           ),
           const Gap(Space.sm),
-          LocalActions(
-            child: TextBtn(
-              _copied ? 'Copied' : 'Copy',
-              intent: LocalIntent(_copy),
-              color: c.textSecondary,
-            ),
+          TextBtn(
+            _copied ? 'Copied' : 'Copy',
+            // Not busy while it says "Copied".
+            intent: Run(() => unawaited(_copy())),
+            color: c.textSecondary,
           ),
         ],
       ),

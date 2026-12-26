@@ -11,7 +11,6 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../fields/fields.dart';
-import '../foundation/local_intent.dart';
 import '../foundation/pop_in.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
@@ -186,68 +185,66 @@ class ConfirmBox extends StatelessWidget {
       label: confirmLabel,
       color: danger ? c.palette.dangerInk : null,
       filled: true,
-      intent: LocalIntent(() => onDone(true)),
+      intent: Run(() => onDone(true)),
     );
     final cancel = DialogButton(
       key: const ValueKey('confirm-cancel'),
       label: cancelLabel,
-      intent: LocalIntent(() => onDone(false)),
+      intent: Run(() => onDone(false)),
     );
-    return LocalActions(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          Space.xl,
-          Space.xl,
-          Space.xl,
-          Space.lg,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: tsDisplay(
-                context.type.h3,
-                c.textPrimary,
-                weight: Weight.display,
-              ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Space.xl,
+        Space.xl,
+        Space.xl,
+        Space.lg,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: tsDisplay(
+              context.type.h3,
+              c.textPrimary,
+              weight: Weight.display,
             ),
-            if (message != null) ...[
-              const Gap(Space.xs),
-              Text(
-                message!,
-                textAlign: TextAlign.center,
-                style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
-              ),
-            ],
-            const Gap(Space.lg),
-            if (sideBySide)
-              LayoutBuilder(
-                builder: (context, box) {
-                  if (box.maxWidth < 2 * _minButtonWidth + Space.sm) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [ok, const Gap(Space.sm), cancel],
-                    );
-                  }
-                  return Row(
-                    children: [
-                      Expanded(child: cancel),
-                      const Gap(Space.sm),
-                      Expanded(child: ok),
-                    ],
-                  );
-                },
-              )
-            else ...[
-              ok,
-              const Gap(Space.sm),
-              cancel,
-            ],
+          ),
+          if (message != null) ...[
+            const Gap(Space.xs),
+            Text(
+              message!,
+              textAlign: TextAlign.center,
+              style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
+            ),
           ],
-        ),
+          const Gap(Space.lg),
+          if (sideBySide)
+            LayoutBuilder(
+              builder: (context, box) {
+                if (box.maxWidth < 2 * _minButtonWidth + Space.sm) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [ok, const Gap(Space.sm), cancel],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: cancel),
+                    const Gap(Space.sm),
+                    Expanded(child: ok),
+                  ],
+                );
+              },
+            )
+          else ...[
+            ok,
+            const Gap(Space.sm),
+            cancel,
+          ],
+        ],
       ),
     );
   }

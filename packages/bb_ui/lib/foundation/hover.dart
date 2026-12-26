@@ -28,6 +28,7 @@ class Hover extends StatefulWidget {
     this.border,
     this.depth = 0,
     this.held = false,
+    this.keepFocus = false,
     this.patch,
     this.focusNode,
   });
@@ -53,6 +54,9 @@ class Hover extends StatefulWidget {
 
   /// Keeps a block's face pushed in: busy, or nothing to press.
   final bool held;
+
+  /// Keeps the keyboard focus while there is nothing to press for a moment.
+  final bool keepFocus;
 
   /// The calico patch in the corner while [selected].
   final Color? patch;
@@ -128,7 +132,7 @@ class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
         ? (widget.hoverBackground ?? widget.hoverColor ?? c.bgHover)
         : widget.background;
     return FocusableActionDetector(
-      enabled: widget.onTap != null,
+      enabled: widget.onTap != null || widget.keepFocus,
       focusNode: widget.focusNode,
       onShowFocusHighlight: (value) => setState(() => _focus = value),
       shortcuts: const {

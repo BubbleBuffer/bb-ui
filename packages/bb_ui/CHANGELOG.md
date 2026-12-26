@@ -4,6 +4,14 @@
 
 - A control whose `Run` fails shakes and wears a danger outline for a moment,
   and tells a screen reader. The error still reaches the app.
+- `Run(download, id: file)` names an action. Two `Run`s with one `id` are the
+  same action whatever their functions, and a tap runs the newest one. A control
+  stays busy while its action keeps the `id`, and is free as soon as it shows
+  another. The control inventory compares `Run`s by `id` too.
+- A control that goes busy keeps the keyboard focus.
+- The kit's own widgets use `Run`. A chat callback that returns a future, such
+  as an `async` `onTap`, now shows the button busy until it is done, and a small
+  control in the chat no longer has the identifier `LocalIntent`.
 - A `Toggle` takes taps at the full target height on a touch device, and a tap
   anywhere on a `SettingsRow` throws the switch at its end.
 - The text of a diff is drawn in the normal ink; the tint shows what changed.

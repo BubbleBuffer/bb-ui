@@ -2,15 +2,14 @@
 // "Edited usage/mod.rs +8 −3" with Review diff and Undo, opening into the
 // diff.
 
-import 'dart:async' show FutureOr;
+import 'dart:async' show FutureOr, unawaited;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'diff_view.dart';
@@ -119,24 +118,24 @@ class _FileEditRowState extends State<FileEditRow> {
         );
     final openButton = widget.onOpen == null
         ? null
-        : TouchActions(
+        : TouchRoom(
             tall: true,
             child: TextBtn(
               'Open',
               color: t.ink,
               size: ControlSize.xs,
-              intent: LocalIntent(widget.onOpen!),
+              intent: Run(widget.onOpen!),
             ),
           );
     final reviewButton = widget.onReviewDiff == null
         ? null
-        : TouchActions(
+        : TouchRoom(
             tall: true,
             child: TextBtn(
               'Review diff',
               color: t.ink,
               size: ControlSize.xs,
-              intent: LocalIntent(widget.onReviewDiff!),
+              intent: Run(widget.onReviewDiff!),
             ),
           );
     final primary = created
@@ -175,74 +174,69 @@ class _FileEditRowState extends State<FileEditRow> {
                     child: LayoutBuilder(
                       builder: (context, box) {
                         final tight = box.maxWidth < KitSizes.editRowCounts;
-                        return LocalActions(
-                          enabled: hasBody,
-                          child: Pressable(
-                            intent: hasBody
-                                ? LocalIntent(
-                                    () => setState(() => _open = !_open),
-                                  )
-                                : null,
-                            control: FileEditRow,
-                            touchTarget: false,
-                            lift: 0,
-                            radius: Radii.sm,
-                            semanticLabel:
-                                '$verb ${diff.path}, +$added −$removed',
-                            expanded: hasBody ? open : null,
-                            builder: (context, state) => ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minHeight:
-                                    (isTouch(context)
-                                            ? ControlSize.xl
-                                            : ControlSize.md)
-                                        .height,
-                              ),
-                              child: Row(
-                                children: [
-                                  if (hasBody)
-                                    DisclosureChevron(
-                                      open: open,
-                                      size: IconSize.xs,
-                                    )
-                                  else
-                                    const Gap(Space.md),
-                                  const Gap(Space.xs),
-                                  Icon20(
-                                    created ? glyphFilePlus : glyphFilePen,
+                        return Pressable(
+                          intent: hasBody
+                              ? Run(() => setState(() => _open = !_open))
+                              : null,
+                          control: FileEditRow,
+                          touchTarget: false,
+                          lift: 0,
+                          radius: Radii.sm,
+                          semanticLabel:
+                              '$verb ${diff.path}, +$added −$removed',
+                          expanded: hasBody ? open : null,
+                          builder: (context, state) => ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight:
+                                  (isTouch(context)
+                                          ? ControlSize.xl
+                                          : ControlSize.md)
+                                      .height,
+                            ),
+                            child: Row(
+                              children: [
+                                if (hasBody)
+                                  DisclosureChevron(
+                                    open: open,
                                     size: IconSize.xs,
-                                    color: t.colors.iconSecondary,
+                                  )
+                                else
+                                  const Gap(Space.md),
+                                const Gap(Space.xs),
+                                Icon20(
+                                  created ? glyphFilePlus : glyphFilePen,
+                                  size: IconSize.xs,
+                                  color: t.colors.iconSecondary,
+                                ),
+                                const Gap(Space.xs),
+                                Flexible(
+                                  child: Text(
+                                    name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: nameStyle,
                                   ),
+                                ),
+                                // The counts give way on a very narrow row.
+                                if (added > 0 && !tight) ...[
                                   const Gap(Space.xs),
-                                  Flexible(
-                                    child: Text(
-                                      name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: nameStyle,
+                                  Text(
+                                    '+$added',
+                                    style: countStyle.copyWith(
+                                      color: t.constructiveInk,
                                     ),
                                   ),
-                                  // The counts give way on a very narrow row.
-                                  if (added > 0 && !tight) ...[
-                                    const Gap(Space.xs),
-                                    Text(
-                                      '+$added',
-                                      style: countStyle.copyWith(
-                                        color: t.constructiveInk,
-                                      ),
-                                    ),
-                                  ],
-                                  if (removed > 0 && !tight) ...[
-                                    const Gap(Space.xs),
-                                    Text(
-                                      '−$removed',
-                                      style: countStyle.copyWith(
-                                        color: t.dangerInk,
-                                      ),
-                                    ),
-                                  ],
                                 ],
-                              ),
+                                if (removed > 0 && !tight) ...[
+                                  const Gap(Space.xs),
+                                  Text(
+                                    '−$removed',
+                                    style: countStyle.copyWith(
+                                      color: t.dangerInk,
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
                           ),
                         );
@@ -265,14 +259,15 @@ class _FileEditRowState extends State<FileEditRow> {
                           'Undo failed',
                           style: ts(t.typeScale.uiSmall, t.dangerInk),
                         ),
-                      TouchActions(
+                      TouchRoom(
                         tall: true,
-                        enabled: !_undoing,
                         child: TextBtn(
                           _undoing ? 'Undoing…' : 'Undo',
                           color: t.ink,
                           size: ControlSize.xs,
-                          intent: LocalIntent(_undo),
+                          intent: Run(
+                            _undoing ? null : () => unawaited(_undo()),
+                          ),
                         ),
                       ),
                     ],
@@ -307,15 +302,13 @@ class _FileEditRowState extends State<FileEditRow> {
                   if (!identical(shown, diff))
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: TouchActions(
+                      child: TouchRoom(
                         tall: true,
                         child: TextBtn(
                           'Show full diff',
                           color: t.muted,
                           size: ControlSize.xs,
-                          intent: LocalIntent(
-                            () => setState(() => _full = true),
-                          ),
+                          intent: Run(() => setState(() => _full = true)),
                         ),
                       ),
                     ),

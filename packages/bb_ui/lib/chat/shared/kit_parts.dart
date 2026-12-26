@@ -12,7 +12,6 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../foundation/local_intent.dart';
 import '../theme/theme.dart';
 import 'format.dart';
 import 'kit_icon.dart';
@@ -104,7 +103,7 @@ class KitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final touch = context.bb.touch;
     final quiet = kind == KitButtonKind.quiet;
-    final intent = LocalIntent(onTap ?? () {});
+    final intent = Run(onTap);
     final hint = touch ? null : keyHint;
     final Widget button;
     if (iconOnly && icon != null) {
@@ -163,7 +162,7 @@ class KitButton extends StatelessWidget {
         ),
       };
     }
-    return LocalActions(enabled: onTap != null, child: button);
+    return button;
   }
 }
 
@@ -189,15 +188,12 @@ class KitIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final touch = context.bb.touch;
-    return LocalActions(
-      enabled: onTap != null,
-      child: Button.icon(
-        glyph,
-        intent: LocalIntent(onTap ?? () {}),
-        size: size ?? (touch ? ControlSize.xl : ControlSize.sm),
-        glyph: IconSize.xs,
-        semanticLabel: label,
-      ),
+    return Button.icon(
+      glyph,
+      intent: Run(onTap),
+      size: size ?? (touch ? ControlSize.xl : ControlSize.sm),
+      glyph: IconSize.xs,
+      semanticLabel: label,
     );
   }
 }

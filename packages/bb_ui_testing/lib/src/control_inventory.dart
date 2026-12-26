@@ -13,6 +13,7 @@ import 'package:bb_ui/bb_ui.dart'
         EdgeStrip,
         MenuSurface,
         ModalPanelRoute,
+        Run,
         SheetSurface,
         ToolRail;
 import 'package:flutter/widgets.dart';
@@ -25,10 +26,6 @@ const toggleShadowRule = 'toggle-shadow';
 const identityIntentRule = 'identity-intent';
 
 const _secondaryRegions = {'command-palette', 'menu'};
-
-/// Intents bb_ui's own widgets send to themselves: each carries a closure and
-/// is unequal by design, so the app cannot give them equality.
-const _kitIntents = {'LocalIntent'};
 
 /// One interactive control on stage, as its `ControlMark` reports it.
 class ControlEntry {
@@ -195,11 +192,20 @@ class ControlInventory {
       }
     }
 
-    final byType = <Type, List<ControlEntry>>{};
+    // The type of a Run says nothing about its action, so there each action
+    // is a group of its own.
+    final byType = <Object, List<ControlEntry>>{};
     for (final c in primary) {
-      byType.putIfAbsent(c.intent.runtimeType, () => []).add(c);
+      final intent = c.intent;
+      byType
+          .putIfAbsent(
+            intent is Run ? c.actionId : intent.runtimeType,
+            () => [],
+          )
+          .add(c);
     }
-    for (final MapEntry(key: type, value: group) in byType.entries) {
+    for (final group in byType.values) {
+      final type = group.first.intent.runtimeType;
       if (group.any((c) => c.isValue) && group.any((c) => !c.isValue)) {
         findings.add(
           ControlFinding(
@@ -215,9 +221,7 @@ class ControlInventory {
       // rules miss the duplicate.
       final byIdentity = <int, ControlEntry>{
         for (final c in group)
-          if (!_kitIntents.contains('${c.intent.runtimeType}') &&
-              c.intent.hashCode == identityHashCode(c.intent))
-            c.actionId: c,
+          if (c.intent.hashCode == identityHashCode(c.intent)) c.actionId: c,
       };
       if (byIdentity.length > 1) {
         findings.add(

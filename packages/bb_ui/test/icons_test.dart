@@ -4,7 +4,6 @@
 import 'dart:ui' show PictureRecorder;
 
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/foundation/local_intent.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -45,11 +44,11 @@ void main() {
     // The light ink of an accent fill is the text colour, so the button has to
     // say that its icon stays in one colour.
     expect(c.accentInk, c.textPrimary);
-    const go = LocalIntent(_nothing);
+    const go = Run(_nothing);
     final onFill = Button.primary(label: 'Go', icon: Ico.home, intent: go);
     final onSheet = Button.secondary(label: 'Go', icon: Ico.home, intent: go);
-    expect(await bean(LocalActions(child: onFill)), isNull);
-    expect(await bean(LocalActions(child: onSheet)), apricot);
+    expect(await bean(onFill), isNull);
+    expect(await bean(onSheet), apricot);
   });
 }
 

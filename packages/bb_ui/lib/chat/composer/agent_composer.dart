@@ -22,7 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'mention_source.dart';
@@ -974,36 +973,33 @@ class ComposerModeToggle extends StatelessWidget {
 
   Widget _segment(BbTheme t, String label, ComposerMode value) {
     final on = mode == value;
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(() => onChanged(value)),
-        control: ComposerModeToggle,
-        touchTarget: false,
-        semanticLabel: label,
-        selected: on,
-        selectedColor: on ? t.surface : null,
-        borderRadius: BorderRadius.circular(Radii.md),
-        lift: 0,
-        background: on ? t.surface : null,
-        border: Border.all(
-          color: on ? t.colors.edge : kTransparent,
-          width: Stroke.regular,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: ControlSize.xs.height),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text(
-              label,
-              maxLines: 1,
-              style: ts(
-                t.typeScale.uiSmall,
-                on ? t.ink : t.muted,
-                weight: Weight.strong,
-              ),
+    return Pressable(
+      intent: Run(() => onChanged(value)),
+      control: ComposerModeToggle,
+      touchTarget: false,
+      semanticLabel: label,
+      selected: on,
+      selectedColor: on ? t.surface : null,
+      borderRadius: BorderRadius.circular(Radii.md),
+      lift: 0,
+      background: on ? t.surface : null,
+      border: Border.all(
+        color: on ? t.colors.edge : kTransparent,
+        width: Stroke.regular,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: ControlSize.xs.height),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: ts(
+              t.typeScale.uiSmall,
+              on ? t.ink : t.muted,
+              weight: Weight.strong,
             ),
           ),
         ),

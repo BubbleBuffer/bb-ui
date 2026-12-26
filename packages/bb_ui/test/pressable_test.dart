@@ -403,4 +403,90 @@ void main() {
     expect(value(), isEmpty);
     handle.dispose();
   });
+
+  testWidgets('a control that goes busy keeps the keyboard focus', (t) async {
+    var runs = 0;
+    var saving = Completer<void>();
+    await _pump(
+      t,
+      Button.primary(
+        label: 'Save',
+        intent: Run(() {
+          runs++;
+          return saving.future;
+        }),
+      ),
+    );
+    Focus.of(t.element(find.text('Save'))).requestFocus();
+    await t.pump();
+    final focused = FocusManager.instance.primaryFocus;
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump();
+    await t.pump();
+    expect(runs, 1);
+    expect(FocusManager.instance.primaryFocus, focused);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    expect(runs, 1, reason: 'busy');
+    saving.complete();
+    await t.pump();
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    expect(runs, 2, reason: 'the next press needs no click first');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a Run with an id is one action across rebuilds', (t) async {
+    final ran = <String>[];
+    final work = <String, Completer<void>>{};
+    late StateSetter rebuild;
+    var file = 'a', built = 1;
+    await _pump(
+      t,
+      StatefulBuilder(
+        builder: (context, setState) {
+          rebuild = setState;
+          final tag = '$file$built';
+          return Button(
+            label: 'Get',
+            intent: Run(() {
+              ran.add(tag);
+              return (work[tag] = Completer()).future;
+            }, id: file),
+          );
+        },
+      ),
+    );
+    Future<void> show(String next) async {
+      rebuild(() {
+        file = next;
+        built++;
+      });
+      await t.pump();
+    }
+
+    Future<void> tap() async {
+      await t.tap(find.text('Get'));
+      await t.pump();
+    }
+
+    await show('a');
+    await tap();
+    expect(ran, ['a2'], reason: 'the newest function');
+    await show('a');
+    expect(find.byType(Spinner), findsOneWidget, reason: 'the same action');
+    await tap();
+    expect(ran, hasLength(1));
+
+    await show('b');
+    expect(find.byType(Spinner), findsNothing, reason: 'another action');
+    await tap();
+    expect(ran, ['a2', 'b4']);
+    await show('a');
+    expect(find.byType(Spinner), findsOneWidget, reason: 'still at work');
+    work['a2']!.complete();
+    await t.pump();
+    await t.pump();
+    expect(find.byType(Spinner), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
 }

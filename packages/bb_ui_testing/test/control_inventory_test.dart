@@ -128,6 +128,19 @@ void main() {
         ],
         <String>[],
       ),
+      'one Run id with a new function on each control': (
+        [
+          TextBtn('Get it', intent: Run(() {}, id: 'download')),
+          PrimaryButton(
+            label: 'Download',
+            intent: Run(() {}, id: 'download'),
+          ),
+          TextBtn('Other', intent: Run(() {}, id: 'other')),
+          TextBtn('No id', intent: Run(() {})),
+          Toggle(value: false, intent: (on) => Run(() {})),
+        ],
+        ['duplicate-action'],
+      ),
       'distinct controls': (
         [
           IconBtn(Ico.check, intent: ItemIntent(1), semanticLabel: 'First'),

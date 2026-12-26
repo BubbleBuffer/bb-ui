@@ -9,10 +9,9 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../foundation/local_intent.dart';
 import '../outline/outline.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'history_controller.dart';
@@ -464,33 +463,33 @@ class HistoryEpisodeCard extends StatelessWidget {
         void show(HistoryEpisodeView v) => controller.setEpisodeView(id, v);
         Widget? footer;
         if (hasActions && view == HistoryEpisodeView.log && canMessages) {
-          footer = TouchActions(
+          footer = TouchRoom(
             child: TextBtn(
               'Show messages',
               key: ValueKey('history-episode-$id-messages'),
               color: t.muted,
               size: ControlSize.xs,
-              intent: LocalIntent(() => show(HistoryEpisodeView.messages)),
+              intent: Run(() => show(HistoryEpisodeView.messages)),
             ),
           );
         } else if (hasActions && view == HistoryEpisodeView.messages) {
-          footer = TouchActions(
+          footer = TouchRoom(
             child: TextBtn(
               'Show action log',
               key: ValueKey('history-episode-$id-log'),
               color: t.muted,
               size: ControlSize.xs,
-              intent: LocalIntent(() => show(HistoryEpisodeView.log)),
+              intent: Run(() => show(HistoryEpisodeView.log)),
             ),
           );
         } else if (!hasActions && !open && canMessages) {
-          footer = TouchActions(
+          footer = TouchRoom(
             child: TextBtn(
               'Show messages',
               key: ValueKey('history-episode-$id-messages'),
               color: t.muted,
               size: ControlSize.xs,
-              intent: LocalIntent(() => show(HistoryEpisodeView.messages)),
+              intent: Run(() => show(HistoryEpisodeView.messages)),
             ),
           );
         }
@@ -513,57 +512,54 @@ class HistoryEpisodeCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  LocalActions(
+                  Pressable(
                     key: ValueKey('history-episode-$id-header'),
-                    enabled: true,
-                    child: Pressable(
-                      controlKey: ValueKey('history-episode-$id-header'),
-                      intent: LocalIntent(toggle),
-                      control: HistoryEpisodeCard,
-                      touchTarget: false,
-                      lift: 0,
-                      builder: (context, state) => ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: t.metrics.listRow.height,
-                        ),
-                        child: Row(
-                          children: [
-                            DisclosureChevron(open: open, size: IconSize.xs),
-                            const Gap(Space.xs),
-                            Expanded(
-                              child: Text.rich(
-                                TextSpan(
-                                  style: monoStyle(ty.uiSmall, t.muted),
-                                  children: [
-                                    TextSpan(
-                                      text: 'Episode',
-                                      style: monoStyle(ty.uiSmall, t.ink),
-                                    ),
-                                    if (clock.isNotEmpty) ...[
-                                      sep,
-                                      TextSpan(text: clock),
-                                    ],
+                    controlKey: ValueKey('history-episode-$id-header'),
+                    intent: Run(toggle),
+                    control: HistoryEpisodeCard,
+                    touchTarget: false,
+                    lift: 0,
+                    builder: (context, state) => ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: t.metrics.listRow.height,
+                      ),
+                      child: Row(
+                        children: [
+                          DisclosureChevron(open: open, size: IconSize.xs),
+                          const Gap(Space.xs),
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                style: monoStyle(ty.uiSmall, t.muted),
+                                children: [
+                                  TextSpan(
+                                    text: 'Episode',
+                                    style: monoStyle(ty.uiSmall, t.ink),
+                                  ),
+                                  if (clock.isNotEmpty) ...[
                                     sep,
-                                    TextSpan(
-                                      text: _plural(
-                                        episode.messageCount,
-                                        'message',
-                                      ),
-                                    ),
+                                    TextSpan(text: clock),
                                   ],
-                                ),
+                                  sep,
+                                  TextSpan(
+                                    text: _plural(
+                                      episode.messageCount,
+                                      'message',
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            if (hasActions && !compact) ...[
-                              const Gap(Space.sm),
-                              Text(
-                                counts,
-                                maxLines: 1,
-                                style: monoStyle(ty.uiSmall, t.faint),
-                              ),
-                            ],
+                          ),
+                          if (hasActions && !compact) ...[
+                            const Gap(Space.sm),
+                            Text(
+                              counts,
+                              maxLines: 1,
+                              style: monoStyle(ty.uiSmall, t.faint),
+                            ),
                           ],
-                        ),
+                        ],
                       ),
                     ),
                   ),
@@ -645,13 +641,13 @@ class _ActionLog extends StatelessWidget {
             padding: EdgeInsets.only(left: Space.xxxl, top: Space.hair),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: TouchActions(
+              child: TouchRoom(
                 child: TextBtn(
                   '+$rest more',
                   key: ValueKey('history-episode-${episode.id}-more'),
                   color: t.muted,
                   size: ControlSize.xs,
-                  intent: LocalIntent(() => controller.showMore(episode.id)),
+                  intent: Run(() => controller.showMore(episode.id)),
                 ),
               ),
             ),

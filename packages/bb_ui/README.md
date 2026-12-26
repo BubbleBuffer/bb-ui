@@ -94,7 +94,9 @@ Toggle(value: on, intent: (value) => Run(() => setOn(value)))
 ```
 
 A button or row shows busy while the future of its `Run` is at work, and
-`Run(null)` is disabled. A `Run` has no name
+`Run(null)` is disabled. Where a control shows another item after a rebuild, or
+two controls do one thing, name the action: `Run(() => download(file), id:
+file.path)`. A `Run` has no type of its own
 tools can use, so give a control you want to test or address a
 `ValueKey<String>`. Name the action with an Intent of your own when a
 shortcut or the command palette runs it too, or when something above the

@@ -26,7 +26,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/kit_parts.dart';
 import '../status/status.dart';
 import '../theme/theme.dart';
@@ -626,51 +625,44 @@ class _QuestionTab extends StatelessWidget {
     final h = (isTouch(t) ? ControlSize.md : ControlSize.sm).height;
     return TouchArea(
       minHeight: isTouch(t) ? ControlSize.xl.height : 0,
-      child: LocalActions(
-        enabled: true,
-        child: Pressable(
-          intent: LocalIntent(onTap),
-          control: _QuestionTab,
-          touchTarget: false,
-          semanticLabel: done
-              ? '$header, answered'
-              : (skipped ? '$header, skipped' : header),
-          selected: active,
-          selectedColor: active ? t.colors.bgSelectedBlock : null,
-          borderRadius: Radii.pill,
-          background: active ? t.colors.bgSelectedBlock : null,
-          hoverBackground: active ? t.colors.bgSelectedBlock : t.hover,
-          lift: 0,
-          border: Border.all(color: active ? t.seam : t.colors.borderSubtle),
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          // Inside the hairline border; grows with the text size.
-          builder: (context, state) => ConstrainedBox(
-            constraints: BoxConstraints(minHeight: h - 2 * Stroke.hair),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (done) ...[
-                  KitIcon(
-                    ComposerGlyphs.check,
-                    size: IconSize.xs,
-                    color: color,
-                  ),
-                  const Gap(Space.xxs),
-                ],
-                Text(
-                  header,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: skipped
-                      ? ts(
-                          t.typeScale.uiSmall,
-                          t.faint,
-                          weight: Weight.regular,
-                        ).copyWith(fontStyle: FontStyle.italic)
-                      : style,
-                ),
+      child: Pressable(
+        intent: Run(onTap),
+        control: _QuestionTab,
+        touchTarget: false,
+        semanticLabel: done
+            ? '$header, answered'
+            : (skipped ? '$header, skipped' : header),
+        selected: active,
+        selectedColor: active ? t.colors.bgSelectedBlock : null,
+        borderRadius: Radii.pill,
+        background: active ? t.colors.bgSelectedBlock : null,
+        hoverBackground: active ? t.colors.bgSelectedBlock : t.hover,
+        lift: 0,
+        border: Border.all(color: active ? t.seam : t.colors.borderSubtle),
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        // Inside the hairline border; grows with the text size.
+        builder: (context, state) => ConstrainedBox(
+          constraints: BoxConstraints(minHeight: h - 2 * Stroke.hair),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (done) ...[
+                KitIcon(ComposerGlyphs.check, size: IconSize.xs, color: color),
+                const Gap(Space.xxs),
               ],
-            ),
+              Text(
+                header,
+                maxLines: 1,
+                softWrap: false,
+                style: skipped
+                    ? ts(
+                        t.typeScale.uiSmall,
+                        t.faint,
+                        weight: Weight.regular,
+                      ).copyWith(fontStyle: FontStyle.italic)
+                    : style,
+              ),
+            ],
           ),
         ),
       ),
@@ -1040,25 +1032,22 @@ class _SkipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(onTap),
-        control: _SkipButton,
-        touchTarget: false,
-        semanticLabel: 'Skip',
-        borderRadius: BorderRadius.circular(Radii.md),
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: t.metrics.row.height),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text(
-              'Skip',
-              maxLines: 1,
-              style: ts(t.typeScale.ui, t.muted, weight: Weight.strong),
-            ),
+    return Pressable(
+      intent: Run(onTap),
+      control: _SkipButton,
+      touchTarget: false,
+      semanticLabel: 'Skip',
+      borderRadius: BorderRadius.circular(Radii.md),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: t.metrics.row.height),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text(
+            'Skip',
+            maxLines: 1,
+            style: ts(t.typeScale.ui, t.muted, weight: Weight.strong),
           ),
         ),
       ),
