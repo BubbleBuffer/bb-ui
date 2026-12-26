@@ -1,5 +1,7 @@
 // BbTheme's roles carry the approved mockup's values (theme.css, NOTES.md).
 
+import 'dart:math' as math;
+
 import 'package:bb_ui/chat.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,5 +86,16 @@ void main() {
     );
     expect(theme.brightness, Brightness.dark);
     expect(theme.canvas, BbTheme.dark().canvas);
+  });
+
+  test('the text of a changed line reads on its tint', () {
+    for (final t in [BbTheme.light(), BbTheme.dark()]) {
+      for (final tint in [t.constructive, t.danger]) {
+        final back = Color.alphaBlend(tint, t.surface2).computeLuminance();
+        final ink = t.ink.computeLuminance();
+        final contrast = (math.max(back, ink) + .05) / (math.min(back, ink) + .05);
+        expect(contrast, greaterThan(4.5));
+      }
+    }
   });
 }

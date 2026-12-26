@@ -145,9 +145,10 @@ class _DiffRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
+    // The tint says what changed; the text stays in the ink that reads on it.
     final (bg, ink, sign) = switch (line.op) {
-      DiffOp.add => (t.constructive, t.constructiveInk, '+'),
-      DiffOp.del => (t.danger, t.dangerInk, '−'),
+      DiffOp.add => (t.constructive, t.ink, '+'),
+      DiffOp.del => (t.danger, t.ink, '−'),
       DiffOp.ctx => (t.surface2, t.muted, ''),
     };
     final text = line.text.isEmpty ? ' ' : line.text;

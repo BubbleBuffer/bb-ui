@@ -466,6 +466,14 @@ abstract final class Blocks {
   /// An avatar's ears, as shares of its width.
   static const double cornerEar = .1, cornerEarWidth = .36;
 
+  /// The shake of a control whose action failed, and how far it goes.
+  static const failSpring = SpringDescription(
+    mass: 1,
+    stiffness: 2500,
+    damping: 14,
+  );
+  static const double failShift = 6;
+
   /// A calico patch.
   static const double patchWidth = 24, patchHeight = 16;
 
@@ -920,6 +928,9 @@ class Motion {
 
   /// How long a confirmation such as "Copied" replaces a label.
   static const confirm = Duration(seconds: 2);
+
+  /// How long a control shows that its action failed.
+  static const failure = Duration(milliseconds: 1500);
 
   /// How long a toast stays before it dismisses itself.
   static const toast = Duration(seconds: 4);
