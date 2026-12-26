@@ -11,6 +11,7 @@ workspace:
   - packages/bb_agent
   - packages/bb_agent/example
   - packages/bb_ui_testing
+  - packages/bb_app
   - apps/gallery
   - apps/agent_gallery
 

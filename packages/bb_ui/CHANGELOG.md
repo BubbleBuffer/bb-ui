@@ -6,6 +6,10 @@
   `funnel`, `sort`, `status`, `letters` (Aa), `hash`, `select`, `phone` (a
   receiver; `smartphone` is the device), `arrowUpRight`, `sigma` and
   `clockPen` (time of the last edit).
+- New package `bb_app`, for what an app needs besides its UI: redaction, a log
+  buffer in memory, error hooks and the shake rule. It has no plugins.
+- `dart run bb_lints:platform_check` keeps `dart:io`, `dart:ffi` and plugins in
+  an app's `lib/platform/`, with a list of exceptions that can only shrink.
 
 ## 0.37.0
 

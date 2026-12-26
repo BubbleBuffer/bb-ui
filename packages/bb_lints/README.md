@@ -13,7 +13,8 @@ first run after enabling the plugin fetches and compiles it; in a fresh CI
 workspace `dart analyze` waits for that.
 
 It also ships `dart run bb_lints:migrate`, which moves a package to bb_ui 0.8
-in bulk.
+in bulk, and `dart run bb_lints:platform_check`, which
+[keeps system calls in one folder](#keep-system-calls-in-one-place).
 
 ## Enable
 
@@ -67,6 +68,38 @@ metrics in an icon font's units), suppress it on the line with a reason:
 // ignore: bb_lints/no_window_size
 final size = MediaQuery.sizeOf(context);
 ```
+
+## Keep system calls in one place
+
+```sh
+dart run bb_lints:platform_check /path/to/app
+```
+
+The rule `no_platform_in_app`: imports and exports of `dart:io`, `dart:ffi` and
+packages with native code (`url_launcher`, `file_picker`, ...) belong in
+`lib/platform/`, `lib/src/platform/` or `lib/main*.dart`. Generated files are
+skipped. It is a command and not an analyzer rule because an analyzer plugin
+gets no options, so it could not read an app's own packages or exceptions.
+
+`platform-exceptions.txt` beside the app's pubspec holds what is not moved yet,
+and plugins the built-in list does not know:
+
+```
+package my_native_plugin
+lib/src/config.dart dart:io
+```
+
+`--update` writes the file on the first run; after that it only takes out lines
+that are no longer needed. The check fails on an import that is not listed and
+on a line that is no longer needed. In CI, also compare with the list on the
+main branch, so nobody adds a line by hand:
+
+```sh
+git show origin/main:platform-exceptions.txt > "$RUNNER_TEMP/previous.txt"
+dart run bb_lints:platform_check . --previous "$RUNNER_TEMP/previous.txt"
+```
+
+Leave `--previous` out in the change that adds the file.
 
 ## Quick fixes
 
