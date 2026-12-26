@@ -12,9 +12,6 @@
           "action": "press"
         }
       ],
-      "tolerance": {
-        "rotate": 0.1
-      },
       "samples": [
         {
           "t": 0,

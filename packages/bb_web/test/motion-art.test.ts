@@ -12,7 +12,6 @@ interface Samples {
   cases: {
     name: string;
     start: string;
-    tolerance?: Partial<Record<(typeof channels)[number], number>>;
     changes: ({ at: number } & ({ state: string } | { action: string }))[];
     samples: { t: number; parts: Record<string, Partial<Record<(typeof channels)[number], number>>> }[];
   }[];
@@ -37,8 +36,7 @@ test('states and actions move as the shared samples say', () => {
           const row = values[art.parts.findIndex((p) => p.id === id)]!;
           channels.forEach((channel, i) => {
             const value = want[channel];
-            const room = run.tolerance?.[channel] ?? tolerance;
-            if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= room, `${art.name}: ${run.name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
+            if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= tolerance, `${art.name}: ${run.name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
           });
         }
       }

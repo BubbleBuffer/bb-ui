@@ -271,7 +271,6 @@ void main() {
       expect(cases, isNotEmpty);
       for (final run in cases) {
         final values = MotionValues(tester, art.start(run['start'] as String));
-        final room = run['tolerance'] as Map<String, dynamic>? ?? const {};
         String? playing;
         var now = 0;
         Future<void> goTo(num seconds) async {
@@ -303,10 +302,7 @@ void main() {
                 in (want as Map<String, dynamic>).entries) {
               expect(
                 pose[channels.indexOf(channel)],
-                closeTo(
-                  value as num,
-                  (room[channel] ?? data['tolerance']) as num,
-                ),
+                closeTo(value as num, data['tolerance'] as num),
                 reason: '$name: ${run['name']}, $t s, $part $channel',
               );
             }
