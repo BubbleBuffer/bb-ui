@@ -33,11 +33,12 @@ What looks different, where the call gave no size:
 | `PrimaryButton`, `SecondaryButton` | 36, was 44 | 48, was 44 |
 | `OutlineButton` | 36, was 32 | 48, was 32 |
 | `DialogButton`, `SettingsField` | 36, was 32 | 48, was 44 |
-| `TextBtn`, `IconBtn` | 28, as before | 36, was 28 |
+| `TextBtn`, `IconBtn` | 28, as before | 28, as before |
 | `ObscuredField` | 36, as before | 48, was 44 |
 
-By touch every button also takes taps at the full target height, and takes up
-that room. `touchTarget: false` gives a dense row its old height back.
+By touch every button also takes taps at the full target height. A filled or
+outlined one takes up that room; `touchTarget: false` gives a dense row its old
+height back. The area of a quiet or icon-only one takes no room.
 
 A finder such as `find.byType(IconBtn)` becomes `find.byType(Button)`, which can
 match more. Look a button up by its key, label or intent instead.

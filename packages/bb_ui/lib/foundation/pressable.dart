@@ -61,6 +61,7 @@ class Pressable extends StatefulWidget {
     this.busy = false,
     this.touchTarget = true,
     this.wideTarget = true,
+    this.reachTarget = false,
     this.enabled = true,
     this.wrapHandler,
     this.choose,
@@ -149,6 +150,10 @@ class Pressable extends StatefulWidget {
   /// Whether that hit area has a minimum width too. False for a control that
   /// stays in line with the ones above and below it.
   final bool wideTarget;
+
+  /// Whether that hit area takes no room and reaches past the layout box. For a
+  /// control without a frame, which has to line up with the text around it.
+  final bool reachTarget;
 
   /// Whether the control is enabled. When false the control is disabled even
   /// if an Action answers [intent]. For the kit's own wrappers.
@@ -325,6 +330,7 @@ class _PressableState extends State<Pressable> {
         ? TouchArea(
             minHeight: target,
             minWidth: widget.wideTarget ? target : 0,
+            reach: widget.reachTarget,
             child: shown,
           )
         : shown;

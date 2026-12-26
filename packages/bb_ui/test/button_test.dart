@@ -87,8 +87,8 @@ void main() {
     final buttons = <String, (Widget, double, double)>{
       'filled': (const Button.primary(label: 'Go', intent: go), 36, 48),
       'outlined': (const Button.secondary(label: 'Go', intent: go), 36, 48),
-      'quiet': (const Button.quiet(label: 'Go', intent: go), 28, 36),
-      'icon': (const Button.icon(Ico.plus, intent: go), 28, 36),
+      'quiet': (const Button.quiet(label: 'Go', intent: go), 28, 28),
+      'icon': (const Button.icon(Ico.plus, intent: go), 28, 28),
       'given': (
         const Button.primary(label: 'Go', intent: go, size: ControlSize.md),
         32,
@@ -101,11 +101,6 @@ void main() {
       expect(t.getSize(find.byType(Hover)).height, pointer, reason: name);
       await _pump(t, button, density: Density.touch);
       expect(t.getSize(find.byType(Hover)).height, touch, reason: name);
-      expect(
-        t.getSize(find.byType(Button)).height,
-        greaterThanOrEqualTo(Metrics.touch.target.height),
-        reason: '$name takes taps at the target height',
-      );
     }
   });
 

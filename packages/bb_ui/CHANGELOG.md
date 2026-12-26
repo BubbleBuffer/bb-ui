@@ -28,7 +28,12 @@ Moving an app: `docs/migration-0.38.md`.
   `revealed`). `FieldFrame` takes a `minHeight` to grow from, and `danger`.
 - A `Button` without a `size` fits the density. Filled and outlined buttons are
   36 px high (they were 44) and 48 on a touch device; quiet and icon-only ones
-  stay 28 and are 36 on a touch device.
+  stay 28.
+- By touch a quiet or icon-only button takes presses in an area of 44 that takes
+  no room: rows keep their height and icons their place. `AppTheme` hands a
+  press just beside such a button to it, outside the button's row too. Where two
+  areas meet the nearer button gets it, and any other control keeps its own box.
+  Your own `Pressable` does the same with `reachTarget`.
 - `Run(download, id: file)` names an action. Two `Run`s with one `id` are the
   same action whatever their functions, and a tap runs the newest one. A control
   stays busy while its action keeps the `id`, and is free as soon as it shows

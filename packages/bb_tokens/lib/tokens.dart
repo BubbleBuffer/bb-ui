@@ -7,8 +7,10 @@
 import 'package:flutter/widgets.dart';
 
 import 'src/bb_tokens.g.dart';
+import 'src/touch_reach.dart';
 
 export 'src/bb_tokens.g.dart';
+export 'src/touch_reach.dart';
 
 /// Bundled fonts used identically on every platform and in golden tests.
 String sansFamily = 'Atkinson Hyperlegible Next';
@@ -1169,12 +1171,24 @@ class AppTheme extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<AppTheme>()!;
 
   @override
+  InheritedElement createElement() => _AppThemeElement(this);
+
+  @override
   bool updateShouldNotify(AppTheme old) =>
       old.colors != colors ||
       old.density != density ||
       old.shape != shape ||
       old.typeScale != typeScale ||
       old.metricsOverride != metricsOverride;
+}
+
+/// Puts the [TouchReachHost] around the theme's child, which keeps [AppTheme]
+/// const.
+class _AppThemeElement extends InheritedElement {
+  _AppThemeElement(AppTheme super.widget);
+
+  @override
+  Widget build() => TouchReachHost(child: super.build());
 }
 
 extension ThemeX on BuildContext {

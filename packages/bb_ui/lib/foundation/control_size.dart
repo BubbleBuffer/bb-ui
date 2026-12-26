@@ -8,7 +8,4 @@ import '../tokens.dart';
 extension DefaultControlSize on BuildContext {
   /// A filled or outlined button, and a field beside one.
   ControlSize get blockSize => touch ? ControlSize.xxl : ControlSize.lg;
-
-  /// A quiet or icon-only button.
-  ControlSize get quietSize => touch ? ControlSize.lg : ControlSize.sm;
 }

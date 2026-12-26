@@ -211,7 +211,8 @@ Behaviour a component can carry itself is on once the app places one wrapper:
 its `intent` through `Actions`, owns disabled and busy state, the `Hover`
 surface (hover, press, focus and selected fill), the `ControlMark` tools read,
 the optional `AppTooltip`, one button `Semantics` node and, on touch, a
-`TouchArea` at the theme's target size. Its `builder` receives a
+`TouchArea` at the theme's target size (`reachTarget` lets that area lie over
+what is around the control instead of taking room). Its `builder` receives a
 `PressableState` and only decides the look.
 
 ```dart
@@ -233,8 +234,10 @@ Pressable(
 describe its look: `tone` (`ButtonTone.neutral`, `accent` or `danger`) picks
 the ink, border and fill colour; `fill` turns the filled surface on; and
 `outline` turns the border on. Leave `size` out: a filled or outlined button is
-then `ControlSize.lg` (36) and a quiet or icon-only one `sm` (28); on a touch
-device `xxl` (48) and `lg` (36). `Button.icon` is the icon-only form (glyph
+then `ControlSize.lg` (36), and `xxl` (48) on a touch device. A quiet or
+icon-only one is `sm` (28). By touch it takes presses in an area of 44 around
+that, which takes no room in the layout: it lies over what is beside the button,
+and another control there keeps its own box. `Button.icon` is the icon-only form (glyph
 `IconSize.lg`). `busy`
 shows a `Spinner` in the leading slot (or in place of the glyph) and disables
 the control while keeping its enabled colours.

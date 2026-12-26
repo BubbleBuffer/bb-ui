@@ -3,6 +3,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
+import '../tokens.dart';
+
 /// The distance inside the child's edge where a surplus tap is clamped, so it
 /// lands on the child rather than its boundary.
 const _hitEpsilon = 0.01;
@@ -13,12 +15,18 @@ const _hitEpsilon = 0.01;
 /// their areas without overlap, since each one's layout box is the area. A width
 /// the parent sets reaches the child, so a control fills it as it does without
 /// a touch area.
+///
+/// With [reach] the area takes no room: the layout is the child's own, and the
+/// area lies over what is around it, past the bounds of the parent too. Where
+/// two such areas meet, the nearer control gets the tap, and a neighbour that
+/// takes taps keeps its own box.
 class TouchArea extends SingleChildRenderObjectWidget {
   const TouchArea({
     super.key,
     required this.minHeight,
     this.minWidth = 0,
     this.inset = 0,
+    this.reach = false,
     super.child,
   });
 
@@ -29,20 +37,61 @@ class TouchArea extends SingleChildRenderObjectWidget {
   /// frame around the child's own tappable parts.
   final double inset;
 
+  /// Whether the area reaches past the layout box.
+  final bool reach;
+
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderTouchArea(minHeight, minWidth, inset);
+      _RenderTouchArea(minHeight, minWidth, inset, reach);
 
   @override
   void updateRenderObject(BuildContext context, RenderObject renderObject) =>
       (renderObject as _RenderTouchArea)
         ..minHeight = minHeight
         ..minWidth = minWidth
-        ..inset = inset;
+        ..inset = inset
+        ..reach = reach;
 }
 
-class _RenderTouchArea extends RenderShiftedBox {
-  _RenderTouchArea(this._minHeight, this._minWidth, this.inset) : super(null);
+class _RenderTouchArea extends RenderShiftedBox implements TouchReachTarget {
+  _RenderTouchArea(this._minHeight, this._minWidth, this.inset, this._reach)
+    : super(null);
+
+  bool _reach;
+  set reach(bool value) {
+    if (value == _reach) return;
+    _reach = value;
+    _enlist();
+    markNeedsLayout();
+  }
+
+  RenderTouchReachHost? _host;
+
+  void _enlist() {
+    _host?.remove(this);
+    _host = _reach && attached ? RenderTouchReachHost.above(this) : null;
+    _host?.add(this);
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _enlist();
+  }
+
+  @override
+  void detach() {
+    _host?.remove(this);
+    _host = null;
+    super.detach();
+  }
+
+  @override
+  Size get touchReach => Size(_minWidth, _minHeight);
+
+  /// The least size of the layout box.
+  double get _boxWidth => _reach ? 0 : _minWidth;
+  double get _boxHeight => _reach ? 0 : _minHeight;
 
   // Read by hit tests only, so a change needs no layout.
   double inset;
@@ -62,33 +111,33 @@ class _RenderTouchArea extends RenderShiftedBox {
   }
 
   BoxConstraints _forChild(BoxConstraints constraints) =>
-      constraints.copyWith(minHeight: 0);
+      _reach ? constraints : constraints.copyWith(minHeight: 0);
 
   double _atLeast(double size, double min) => size < min ? min : size;
 
   @override
   double computeMinIntrinsicWidth(double height) =>
-      _atLeast(super.computeMinIntrinsicWidth(height), _minWidth);
+      _atLeast(super.computeMinIntrinsicWidth(height), _boxWidth);
 
   @override
   double computeMaxIntrinsicWidth(double height) =>
-      _atLeast(super.computeMaxIntrinsicWidth(height), _minWidth);
+      _atLeast(super.computeMaxIntrinsicWidth(height), _boxWidth);
 
   @override
   double computeMinIntrinsicHeight(double width) =>
-      _atLeast(super.computeMinIntrinsicHeight(width), _minHeight);
+      _atLeast(super.computeMinIntrinsicHeight(width), _boxHeight);
 
   @override
   double computeMaxIntrinsicHeight(double width) =>
-      _atLeast(super.computeMaxIntrinsicHeight(width), _minHeight);
+      _atLeast(super.computeMaxIntrinsicHeight(width), _boxHeight);
 
   @override
   Size computeDryLayout(BoxConstraints constraints) {
     final size = child?.getDryLayout(_forChild(constraints)) ?? Size.zero;
     return constraints.constrain(
       Size(
-        size.width < _minWidth ? _minWidth : size.width,
-        size.height < _minHeight ? _minHeight : size.height,
+        size.width < _boxWidth ? _boxWidth : size.width,
+        size.height < _boxHeight ? _boxHeight : size.height,
       ),
     );
   }
@@ -103,8 +152,8 @@ class _RenderTouchArea extends RenderShiftedBox {
     c.layout(_forChild(constraints), parentUsesSize: true);
     size = constraints.constrain(
       Size(
-        c.size.width < _minWidth ? _minWidth : c.size.width,
-        c.size.height < _minHeight ? _minHeight : c.size.height,
+        c.size.width < _boxWidth ? _boxWidth : c.size.width,
+        c.size.height < _boxHeight ? _boxHeight : c.size.height,
       ),
     );
     (c.parentData! as BoxParentData).offset = Offset(

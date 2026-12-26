@@ -30,7 +30,7 @@ enum ButtonTone {
 /// [Button.destructive] cover the common looks; [Button.icon] is the
 /// icon-only form. Without a [size] a filled or outlined button is
 /// `ControlSize.lg`, and `xxl` on a touch device; a quiet or icon-only one is
-/// `sm`, and `lg` on a touch device.
+/// `sm`, and on a touch device its press area reaches past its layout box.
 ///
 /// [icon] is a leading icon, [keyHint] a trailing key cap and [expand] fills
 /// the available width. [color] overrides the ink on quiet and icon-only
@@ -296,6 +296,7 @@ class Button extends StatelessWidget {
       selected: selected,
       busy: busy,
       touchTarget: touchTarget,
+      reachTarget: quiet,
       radius: radius ?? Radii.md,
       padding: iconOnly
           ? EdgeInsets.zero
@@ -365,7 +366,7 @@ class Button extends StatelessWidget {
     final c = context.colors;
     final ink = on ? (color ?? c.iconSecondary) : c.textDisabled;
     final glyph = this.glyph ?? IconSize.lg;
-    final controlSize = size ?? context.quietSize;
+    final controlSize = size ?? ControlSize.sm;
     return SizedBox(
       width: (width ?? controlSize.height) - (_frame > 0 ? 2 * Stroke.bold : 0),
       height: controlSize.height - _frame,
@@ -384,7 +385,7 @@ class Button extends StatelessWidget {
   Widget _labelLook(BuildContext context, bool on, bool busy) {
     final c = context.colors;
     final controlSize =
-        size ?? (fill || outline ? context.blockSize : context.quietSize);
+        size ?? (fill || outline ? context.blockSize : ControlSize.sm);
     if (fill || outline) {
       final ink = on ? _ink(c, filled: fill) : c.textDisabled;
       return _standardRow(context, ink, controlSize, busy: busy);
