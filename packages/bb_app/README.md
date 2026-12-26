@@ -39,15 +39,15 @@ and lists. `LogBuffer` runs them on the way in. They replace, with `[redacted]`:
 - Bearer values, the rest of any other `Authorization` line, pairing keys;
 - `name=value`, `name: value` and JSON pairs whose name is sensitive
   (`isSensitiveName`): password, token, secret, key, code, cookie and the like,
-  but not keyboard, keyframe, keycode or a key's id;
+  but not keyboard, keyframe, keycode or a key's id. A number of up to three
+  digits under a `code` stays (`exit code: 3`), since pairing codes are longer;
 - hex runs of 64 or more characters.
 
 Other opaque runs of 40 or more characters become `[redacted-blob]`. That takes
 long paths and full Git hashes too. `keepPaths: true`, for stack traces and file
 lists, keeps the paths; `LogBuffer` takes it too. The home folder shows as `~`.
 
-It would rather take too much: `exit code: 3` loses its number, so write
-`exited with 3`. It is a net, not a reason to log a secret.
+It would rather take too much, and is a net, not a reason to log a secret.
 
 ## Shake
 

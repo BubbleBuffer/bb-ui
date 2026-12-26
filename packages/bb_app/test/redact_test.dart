@@ -34,6 +34,16 @@ void main() {
       // JSON.
       '{"token":"a\\"b","name":"pc"}': '{"token":"[redacted]","name":"pc"}',
       '{"pairing_code": 123456}': '{"pairing_code": "[redacted]"}',
+      '{"code": 500, "n": {"code": 5000}}':
+          '{"code": 500, "n": {"code": "[redacted]"}}',
+      '{"a":{"b":{"token":"x"}},"keys":{"c":{"d":1},"e":"f"},"g":1}':
+          '{"a":{"b":{"token":"[redacted]"}},"keys":"[redacted]","g":1}',
+      // Exit and status codes stay, longer ones may be for pairing.
+      'exit code: 3, status_code=404. code=-1':
+          'exit code: 3, status_code=404. code=-1',
+      'code: 1234 code=12a code=123 456 pairing_code=123':
+          'code: [redacted] code=[redacted] code=[redacted] 456 '
+          'pairing_code=[redacted]',
       '{"keys": ["a1","b2"], "n": 1}': '{"keys": "[redacted]", "n": 1}',
       // Opaque runs.
       'hash $hex done': 'hash [redacted] done',
@@ -87,6 +97,8 @@ void main() {
           {'ticket': 1},
           'Bearer abc',
         ],
+        'code': 1,
+        'loginCode': 1234,
         'ms': 42,
         'none': null,
         'uri': Uri.parse('https://h.example/?token=abc'),
@@ -98,6 +110,8 @@ void main() {
           {'ticket': redacted},
           'Bearer [redacted]',
         ],
+        'code': 1,
+        'loginCode': redacted,
         'ms': 42,
         'none': null,
         'uri': 'https://h.example/?token=[redacted]',

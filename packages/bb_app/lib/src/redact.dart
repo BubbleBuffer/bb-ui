@@ -39,27 +39,40 @@ final _camelHump = RegExp('(?<=[a-z0-9])(?=[A-Z])');
 final _nameBreak = RegExp(r'[_\-.\s]+');
 
 /// Whether a field called [name] holds something that must never be written.
-bool isSensitiveName(String name) {
+bool isSensitiveName(String name) => _sensitiveWords(name).isNotEmpty;
+
+List<String> _sensitiveWords(String name) {
   final words = name
       .replaceAll(_camelHump, '_')
       .toLowerCase()
       .replaceAll(_allowed, '')
       .split(_nameBreak);
-  return words.any(
-    (w) => _sensitiveWord.hasMatch(w) || _sensitivePart.hasMatch(w),
-  );
+  return [
+    for (final w in words)
+      if (_sensitiveWord.hasMatch(w) || _sensitivePart.hasMatch(w)) w,
+  ];
 }
 
+/// An exit, status or error code. A pairing code is longer, also when it is
+/// written in groups (`123 456`).
+final _shortNumber = RegExp(r'-?\d{1,3}(?=[.:]?(?:$|\s(?!\d)|[,;&}\])]))');
+
+/// Whether the value that starts at [start] in [text] may stay under [name]:
+/// a short number under a name that is sensitive for the word `code` alone.
+bool _isPlainCode(String name, String text, [int start = 0]) =>
+    _sensitiveWords(name).every((w) => w == 'code') &&
+    _shortNumber.matchAsPrefix(text, start) != null;
+
 /// URL parameters are judged more strictly: any `key` inside the name counts.
-bool _isSensitiveParam(String name) {
+bool _isSensitiveParam(String name, String value) {
   final lower = name.toLowerCase();
   return lower == 'sig' ||
       lower.replaceAll(_allowed, '').contains('key') ||
-      isSensitiveName(name);
+      isSensitiveName(name) && !_isPlainCode(name, value);
 }
 
 final _userInfo = RegExp(r'(://)[^\s/@:"]*:[^\s/@"]*@');
-final _urlParam = RegExp(r'''([?&#;]([\w.\-]+)=)[^&\s#"'<>]*''');
+final _urlParam = RegExp(r'''([?&#;]([\w.\-]+)=)([^&\s#"'<>]*)''');
 
 /// The rest of an Authorization line. A Bearer value is one word, so what
 /// follows it stays.
@@ -76,11 +89,10 @@ final _pairingKey = RegExp(
   caseSensitive: false,
 );
 
-/// `"name": value` in JSON; a list or object goes as a whole.
-final _jsonPair = RegExp(
-  r'"([\w.\-]+)"(\s*:\s*)'
-  r'("(?:[^"\\]|\\.)*"|\[[^\]]*\]|\{[^}]*\}|[^\s,}\]]+)',
-);
+/// `"name":` in JSON, and what a plain value or string there looks like.
+final _jsonName = RegExp(r'"([\w.\-]+)"\s*:\s*');
+final _jsonString = RegExp(r'"(?:[^"\\]|\\.)*"?');
+final _jsonPlain = RegExp(r'[^\s,}\]]+');
 
 /// The name and separator of `name=value` or `name: value`. The value is
 /// matched apart, so one that holds a pair itself (`failed: token=abc`) is
@@ -99,7 +111,8 @@ final _blobNoSlash = RegExp(r'[A-Za-z0-9+_=\-]{40,}');
 /// [text] without secrets: the literal [secrets], user names and passwords in
 /// URLs, URL parameters, Authorization lines, Bearer values, pairing keys,
 /// `name=value`, `name: value` and JSON pairs with a sensitive name, and long
-/// opaque runs. The folder [home] shows as `~`.
+/// opaque runs. The folder [home] shows as `~`. A number of up to three digits
+/// under a `code` stays: `exit code: 3`.
 ///
 /// [keepPaths] is for stack traces and file lists: a `/` ends an opaque run,
 /// so long paths stay readable.
@@ -116,7 +129,7 @@ String redactText(
     out = out.replaceAllMapped(_userInfo, (m) => '${m[1]}$redacted@');
     out = out.replaceAllMapped(
       _urlParam,
-      (m) => _isSensitiveParam(m[2]!) ? '${m[1]}$redacted' : m[0]!,
+      (m) => _isSensitiveParam(m[2]!, m[3]!) ? '${m[1]}$redacted' : m[0]!,
     );
     out = out.replaceAllMapped(
       _authorization,
@@ -124,10 +137,7 @@ String redactText(
     );
     out = out.replaceAll(_bearer, 'Bearer $redacted');
     out = out.replaceAllMapped(_pairingKey, (m) => '${m[1]}$redacted');
-    out = out.replaceAllMapped(
-      _jsonPair,
-      (m) => isSensitiveName(m[1]!) ? '"${m[1]}"${m[2]}"$redacted"' : m[0]!,
-    );
+    out = _withoutJsonPairs(out);
     out = _withoutPairs(out);
     out = out.replaceAll(_longHex, redacted);
     return out.replaceAll(keepPaths ? _blobNoSlash : _blob, redactedBlob);
@@ -148,7 +158,9 @@ Object? redactField(
 }) {
   Object? walk(String name, Object? value) {
     if (value == null) return null;
-    if (isSensitiveName(name)) return redacted;
+    if (isSensitiveName(name)) {
+      return value is num && _isPlainCode(name, '$value') ? value : redacted;
+    }
     return switch (value) {
       num() || bool() => value,
       Map() => {
@@ -199,6 +211,49 @@ String _withTilde(String text, String? home) {
   );
 }
 
+String _withoutJsonPairs(String text) {
+  final out = StringBuffer();
+  var done = 0;
+  for (final m in _jsonName.allMatches(text)) {
+    if (m.start < done ||
+        !isSensitiveName(m[1]!) ||
+        _isPlainCode(m[1]!, text, m.end)) {
+      continue;
+    }
+    final end = _jsonValueEnd(text, m.end);
+    if (end == m.end) continue;
+    out
+      ..write(text.substring(done, m.end))
+      ..write('"$redacted"');
+    done = end;
+  }
+  out.write(text.substring(done));
+  return out.toString();
+}
+
+/// Where the JSON value at [start] ends. A list or object goes to its own
+/// closing bracket, or to the end of a text that was cut off.
+int _jsonValueEnd(String text, int start) {
+  var depth = 0;
+  var at = start;
+  while (at < text.length) {
+    final string = _jsonString.matchAsPrefix(text, at);
+    if (string != null) {
+      at = string.end;
+    } else if ('[{'.contains(text[at])) {
+      depth++;
+      at++;
+    } else if (depth > 0) {
+      if (']}'.contains(text[at])) depth--;
+      at++;
+    } else {
+      return _jsonPlain.matchAsPrefix(text, at)?.end ?? at;
+    }
+    if (depth == 0) return at;
+  }
+  return at;
+}
+
 String _withoutPairs(String text) {
   final out = StringBuffer();
   var done = 0;
@@ -207,6 +262,7 @@ String _withoutPairs(String text) {
     final value = _pairValue.matchAsPrefix(text, m.end);
     if (value == null ||
         value[0]!.startsWith(redactionMark) ||
+        _isPlainCode(m[1]!, text, m.end) ||
         _bearerMark.matchAsPrefix(text, m.end) != null) {
       continue;
     }
