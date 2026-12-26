@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "name": "funnel",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "level",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10 7.7L14 7.7"
+    },
+    {
+      "id": "shape",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19.9 3.19L21.1 4.39L21.1 6.09L15 12.8L14.99 18.81L11.53 21.28L10.05 21.28L9 20.23L9 12.8L2.9 6.09L2.9 4.39L4.1 3.19Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "level": {
+          "id": "level",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.5 8.1L13.5 8.1"
+        },
+        "shape": {
+          "id": "shape",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.7 3.3L21.3 3.3L21.3 6.3L15.3 12.9L15.3 18.3L8.7 21.3L8.7 12.9L2.7 6.3Z"
+        }
+      }
+    }
+  }
+}
