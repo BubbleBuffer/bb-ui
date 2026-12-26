@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "name": "success",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "draw",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "draw"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "ring": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "ring": {
+              "scaleX": 0.999217,
+              "scaleY": 0.999217
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "ring": {
+              "scaleX": 0.996772,
+              "scaleY": 0.996772
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "ring": {
+              "scaleX": 0.992571,
+              "scaleY": 0.992571
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "ring": {
+              "scaleX": 0.986657,
+              "scaleY": 0.986657
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "ring": {
+              "scaleX": 0.9793,
+              "scaleY": 0.9793
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "ring": {
+              "scaleX": 0.971055,
+              "scaleY": 0.971055
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "ring": {
+              "scaleX": 0.962706,
+              "scaleY": 0.962706
+            },
+            "mark": {
+              "drawn": 0
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "ring": {
+              "scaleX": 0.955064,
+              "scaleY": 0.955064
+            },
+            "mark": {
+              "drawn": 0.006328
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "ring": {
+              "scaleX": 0.948753,
+              "scaleY": 0.948753
+            },
+            "mark": {
+              "drawn": 0.025904
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "ring": {
+              "scaleX": 0.944112,
+              "scaleY": 0.944112
+            },
+            "mark": {
+              "drawn": 0.059476
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "ring": {
+              "scaleX": 0.941233,
+              "scaleY": 0.941233
+            },
+            "mark": {
+              "drawn": 0.10746
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "ring": {
+              "scaleX": 0.940048,
+              "scaleY": 0.940048
+            },
+            "mark": {
+              "drawn": 0.169702
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "ring": {
+              "scaleX": 0.9408,
+              "scaleY": 0.9408
+            },
+            "mark": {
+              "drawn": 0.245206
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "ring": {
+              "scaleX": 0.944499,
+              "scaleY": 0.944499
+            },
+            "mark": {
+              "drawn": 0.331884
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "ring": {
+              "scaleX": 0.951391,
+              "scaleY": 0.951391
+            },
+            "mark": {
+              "drawn": 0.426453
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "ring": {
+              "scaleX": 0.961475,
+              "scaleY": 0.961475
+            },
+            "mark": {
+              "drawn": 0.524618
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "ring": {
+              "scaleX": 0.974377,
+              "scaleY": 0.974377
+            },
+            "mark": {
+              "drawn": 0.621569
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "ring": {
+              "scaleX": 0.989208,
+              "scaleY": 0.989208
+            },
+            "mark": {
+              "drawn": 0.712674
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "ring": {
+              "scaleX": 1.004612,
+              "scaleY": 1.004612
+            },
+            "mark": {
+              "drawn": 0.794101
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "ring": {
+              "scaleX": 1.019074,
+              "scaleY": 1.019074
+            },
+            "mark": {
+              "drawn": 0.863162
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "ring": {
+              "scaleX": 1.031333,
+              "scaleY": 1.031333
+            },
+            "mark": {
+              "drawn": 0.91834
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "ring": {
+              "scaleX": 1.040636,
+              "scaleY": 1.040636
+            },
+            "mark": {
+              "drawn": 0.959096
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "ring": {
+              "scaleX": 1.046719,
+              "scaleY": 1.046719
+            },
+            "mark": {
+              "drawn": 0.985593
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "ring": {
+              "scaleX": 1.049647,
+              "scaleY": 1.049647
+            },
+            "mark": {
+              "drawn": 0.998438
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "ring": {
+              "scaleX": 1.049781,
+              "scaleY": 1.049781
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "ring": {
+              "scaleX": 1.047955,
+              "scaleY": 1.047955
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "ring": {
+              "scaleX": 1.044157,
+              "scaleY": 1.044157
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "ring": {
+              "scaleX": 1.038411,
+              "scaleY": 1.038411
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "ring": {
+              "scaleX": 1.031078,
+              "scaleY": 1.031078
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "ring": {
+              "scaleX": 1.02295,
+              "scaleY": 1.02295
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "ring": {
+              "scaleX": 1.015096,
+              "scaleY": 1.015096
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "ring": {
+              "scaleX": 1.008485,
+              "scaleY": 1.008485
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "ring": {
+              "scaleX": 1.003693,
+              "scaleY": 1.003693
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "ring": {
+              "scaleX": 1.000893,
+              "scaleY": 1.000893
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "ring": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "ring": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "mark": {
+              "drawn": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

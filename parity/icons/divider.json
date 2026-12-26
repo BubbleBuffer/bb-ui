@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "name": "divider",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "line-top",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.5 5.8L15.5 5.8"
+    },
+    {
+      "id": "line-bottom",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.5 18.2L15.5 18.2"
+    },
+    {
+      "id": "rule",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.2 12L20.8 12"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "line-top": {
+          "id": "line-top",
+          "stroke": "accent",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.64 6.05L15.36 6.05"
+        },
+        "line-bottom": {
+          "id": "line-bottom",
+          "stroke": "accent",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.64 17.95L15.36 17.95"
+        },
+        "rule": {
+          "id": "rule",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.55 12L20.45 12"
+        }
+      }
+    }
+  }
+}

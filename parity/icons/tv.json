@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "tv",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "line",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.7 14.1L13.3 14.1"
+    },
+    {
+      "id": "dot",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M15.8 13.52L16.62 12.7L17.78 12.7L18.6 13.52L18.6 14.68L17.78 15.5L16.62 15.5L15.8 14.68Z"
+    },
+    {
+      "id": "screen",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.38 7.02L20.46 8.24L21.68 10.32L21.68 17.88L20.46 19.96L18.38 21.18L5.62 21.18L3.54 19.96L2.32 17.88L2.32 10.32L3.54 8.24L5.62 7.02Z"
+    },
+    {
+      "id": "antenna",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.7 2.4L12 6.6L16.3 2.4"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "line": {
+          "id": "line",
+          "stroke": "accent",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.87 14.02L13.25 14.02"
+        },
+        "dot": {
+          "id": "dot",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M15.65 13.46L16.44 12.67L17.55 12.67L18.34 13.46L18.34 14.57L17.55 15.36L16.44 15.36L15.65 14.57Z"
+        },
+        "screen": {
+          "id": "screen",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.73 7.22L21.29 9.71L21.29 18.33L18.73 20.81L5.19 20.81L2.71 18.25L2.71 9.78L5.19 7.22Z"
+        },
+        "antenna": {
+          "id": "antenna",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.87 2.78L12 6.82L16.13 2.78"
+        }
+      }
+    }
+  }
+}

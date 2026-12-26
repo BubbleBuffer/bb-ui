@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "check",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "mark",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4.8 12.8L9.5 17.5L19.2 6.9"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "mark": {
+          "id": "mark",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.09 12.77L9.6 17.28L18.91 7.1"
+        }
+      }
+    }
+  }
+}

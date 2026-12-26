@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "timer-reset",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "button",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.6 2.4L13.4 2.4"
+    },
+    {
+      "id": "ring",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4.99 9.6L6.24 7.44L9.95 5.3L14.24 5.3L17.95 7.44L20.09 11.15L20.09 15.44L17.95 19.15L14.24 21.3L9.95 21.3L6.24 19.15L4.09 15.44L4.09 15.15"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4 5.2L4 9.9L8.7 9.9"
+    },
+    {
+      "id": "hand",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 9.6L12 13.5"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "button": {
+          "id": "button",
+          "stroke": "accent",
+          "strokeWidth": 2.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.6 2.1L13.4 2.1"
+        },
+        "ring": {
+          "id": "ring",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.4 9L8.4 6L15.6 6L20.1 10.5L20.1 16.8L15.6 21.3L8.4 21.3L4.2 17.1"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.9 5.1L3.9 10.2L8.1 10.2"
+        },
+        "hand": {
+          "id": "hand",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12.6 10.8L12.6 14.4"
+        }
+      }
+    }
+  }
+}

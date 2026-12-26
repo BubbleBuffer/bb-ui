@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "name": "bell",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "ring",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "ring"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "clapper": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "clapper": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0.366819
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "clapper": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 1.521229
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "clapper": {
+              "rotate": 0.25849
+            },
+            "body": {
+              "rotate": 3.476622
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "clapper": {
+              "rotate": 1.464192
+            },
+            "body": {
+              "rotate": 6.07445
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "clapper": {
+              "rotate": 3.695441
+            },
+            "body": {
+              "rotate": 8.92555
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "clapper": {
+              "rotate": 6.817702
+            },
+            "body": {
+              "rotate": 11.523378
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "clapper": {
+              "rotate": 10.408174
+            },
+            "body": {
+              "rotate": 13.478771
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "clapper": {
+              "rotate": 13.835545
+            },
+            "body": {
+              "rotate": 14.633181
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "clapper": {
+              "rotate": 16.545923
+            },
+            "body": {
+              "rotate": 15
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "clapper": {
+              "rotate": 18.266439
+            },
+            "body": {
+              "rotate": 14.339725
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "clapper": {
+              "rotate": 18.97195
+            },
+            "body": {
+              "rotate": 12.261788
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "clapper": {
+              "rotate": 18.523834
+            },
+            "body": {
+              "rotate": 8.74208
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "clapper": {
+              "rotate": 16.302804
+            },
+            "body": {
+              "rotate": 4.06599
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "clapper": {
+              "rotate": 12.192608
+            },
+            "body": {
+              "rotate": -1.06599
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "clapper": {
+              "rotate": 6.441076
+            },
+            "body": {
+              "rotate": -5.74208
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "clapper": {
+              "rotate": -0.172951
+            },
+            "body": {
+              "rotate": -9.261788
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "clapper": {
+              "rotate": -6.48653
+            },
+            "body": {
+              "rotate": -11.339725
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "clapper": {
+              "rotate": -11.479332
+            },
+            "body": {
+              "rotate": -12
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "clapper": {
+              "rotate": -14.648703
+            },
+            "body": {
+              "rotate": -11.510908
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "clapper": {
+              "rotate": -15.948329
+            },
+            "body": {
+              "rotate": -9.971695
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "clapper": {
+              "rotate": -15.632672
+            },
+            "body": {
+              "rotate": -7.364504
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "clapper": {
+              "rotate": -13.919306
+            },
+            "body": {
+              "rotate": -3.900733
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "clapper": {
+              "rotate": -10.748583
+            },
+            "body": {
+              "rotate": -0.099267
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "clapper": {
+              "rotate": -6.311687
+            },
+            "body": {
+              "rotate": 3.364504
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "clapper": {
+              "rotate": -1.209437
+            },
+            "body": {
+              "rotate": 5.971695
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "clapper": {
+              "rotate": 3.661037
+            },
+            "body": {
+              "rotate": 7.510908
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "clapper": {
+              "rotate": 7.512628
+            },
+            "body": {
+              "rotate": 8
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "clapper": {
+              "rotate": 9.957571
+            },
+            "body": {
+              "rotate": 7.706545
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "clapper": {
+              "rotate": 10.96014
+            },
+            "body": {
+              "rotate": 6.783017
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "clapper": {
+              "rotate": 10.743276
+            },
+            "body": {
+              "rotate": 5.218702
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "clapper": {
+              "rotate": 9.544166
+            },
+            "body": {
+              "rotate": 3.14044
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "clapper": {
+              "rotate": 7.332652
+            },
+            "body": {
+              "rotate": 0.85956
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "clapper": {
+              "rotate": 4.282599
+            },
+            "body": {
+              "rotate": -1.218702
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "clapper": {
+              "rotate": 0.884377
+            },
+            "body": {
+              "rotate": -2.783017
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "clapper": {
+              "rotate": -2.197304
+            },
+            "body": {
+              "rotate": -3.706545
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "clapper": {
+              "rotate": -4.457328
+            },
+            "body": {
+              "rotate": -4
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "clapper": {
+              "rotate": -5.707217
+            },
+            "body": {
+              "rotate": -3.902182
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "clapper": {
+              "rotate": -5.991142
+            },
+            "body": {
+              "rotate": -3.594339
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "clapper": {
+              "rotate": -5.663215
+            },
+            "body": {
+              "rotate": -3.072901
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "clapper": {
+              "rotate": -4.833018
+            },
+            "body": {
+              "rotate": -2.380147
+            }
+          }
+        },
+        {
+          "t": 0.82,
+          "parts": {
+            "clapper": {
+              "rotate": -3.57022
+            },
+            "body": {
+              "rotate": -1.619853
+            }
+          }
+        },
+        {
+          "t": 0.84,
+          "parts": {
+            "clapper": {
+              "rotate": -2.152958
+            },
+            "body": {
+              "rotate": -0.927099
+            }
+          }
+        },
+        {
+          "t": 0.86,
+          "parts": {
+            "clapper": {
+              "rotate": -0.961385
+            },
+            "body": {
+              "rotate": -0.405661
+            }
+          }
+        },
+        {
+          "t": 0.88,
+          "parts": {
+            "clapper": {
+              "rotate": -0.231651
+            },
+            "body": {
+              "rotate": -0.097818
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "clapper": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 1,
+          "parts": {
+            "clapper": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

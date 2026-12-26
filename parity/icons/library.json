@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "name": "library",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "leaning-book",
+      "stroke": "accent",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.8 5.4L21.2 19.8"
+    },
+    {
+      "id": "book-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.81 3.01L6.8 3.6L7.39 4.59L7.39 19.41L6.8 20.4L5.81 20.99L3.99 20.99L3 20.4L2.41 19.41L2.41 4.59L3 3.6L3.99 3.01Z"
+    },
+    {
+      "id": "book-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M13.61 3.01L14.6 3.6L15.19 4.59L15.19 19.41L14.6 20.4L13.61 20.99L11.79 20.99L10.8 20.4L10.21 19.41L10.21 4.59L10.8 3.6L11.79 3.01Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "leaning-book": {
+          "id": "leaning-book",
+          "stroke": "accent",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.3 5L20.7 19"
+        },
+        "book-left": {
+          "id": "book-left",
+          "stroke": "ink",
+          "strokeWidth": 2.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.6 3L5.1 3L6.3 4.2L6.3 19.8L5.1 21L3.6 21L2.4 19.8L2.4 4.2Z"
+        },
+        "book-right": {
+          "id": "book-right",
+          "stroke": "ink",
+          "strokeWidth": 2.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.8 3L12.3 3L13.5 4.2L13.5 19.8L12.3 21L10.8 21L9.6 19.8L9.6 4.2Z"
+        }
+      }
+    }
+  }
+}

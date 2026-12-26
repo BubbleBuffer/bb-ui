@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "git-commit",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "dot",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.4 11.34L11.34 10.4L12.66 10.4L13.6 11.34L13.6 12.66L12.66 13.6L11.34 13.6L10.4 12.66Z"
+    },
+    {
+      "id": "ring",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M13.26 7.3L15.44 8.56L16.7 10.74L16.7 13.26L15.44 15.44L13.26 16.7L10.74 16.7L8.56 15.44L7.3 13.26L7.3 10.74L8.56 8.56L10.74 7.3Z"
+    },
+    {
+      "id": "line-left",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.3 12L6.9 12"
+    },
+    {
+      "id": "line-right",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17.1 12L21.7 12"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "dot": {
+          "id": "dot",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.46 11.37L11.37 10.46L12.63 10.46L13.54 11.37L13.54 12.63L12.63 13.54L11.37 13.54L10.46 12.63Z"
+        },
+        "ring": {
+          "id": "ring",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M13.87 7.49L16.51 10.13L16.51 13.87L13.87 16.51L10.13 16.51L7.49 13.87L7.49 10.13L10.13 7.49Z"
+        },
+        "line-left": {
+          "id": "line-left",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.69 12L7.1 12"
+        },
+        "line-right": {
+          "id": "line-right",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.9 12L21.31 12"
+        }
+      }
+    }
+  }
+}

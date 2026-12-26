@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "name": "monitor",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "screen",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.08 2.8L18.38 2.82L20.46 4.04L21.68 6.12L21.68 13.28L20.46 15.36L18.38 16.58L5.62 16.58L3.54 15.36L2.32 13.28L2.32 5.68L4.37 3.25L6.09 2.91"
+    },
+    {
+      "id": "stand",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 16.6L12 20.6"
+    },
+    {
+      "id": "base",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.2 21L15.8 21"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "screen": {
+          "id": "screen",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.7 2.7L18.3 2.7L21.3 5.7L21.3 12.3L18.3 15.3L5.7 15.3L2.7 12.3L2.7 5.7Z"
+        },
+        "stand": {
+          "id": "stand",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 15.5L12 20.5"
+        },
+        "base": {
+          "id": "base",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.8 21.3L16.2 21.3"
+        }
+      }
+    }
+  }
+}

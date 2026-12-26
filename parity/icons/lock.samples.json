@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "name": "lock",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "snap",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "snap"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.409255
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.439596
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.491471
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.560735
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.637013
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.706668
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.759155
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.790151
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.8
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.7193
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.46533
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -2.035143
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -1.463621
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -0.836379
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": -0.264857
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.002091,
+              "scaleY": 0.995121
+            },
+            "body": {
+              "scaleX": 1.002091,
+              "scaleY": 0.995121
+            },
+            "shackle": {
+              "y": 0.16533
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.008572,
+              "scaleY": 0.98
+            },
+            "body": {
+              "scaleX": 1.008572,
+              "scaleY": 0.98
+            },
+            "shackle": {
+              "y": 0.4193
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.017851,
+              "scaleY": 0.958347
+            },
+            "body": {
+              "scaleX": 1.017851,
+              "scaleY": 0.958347
+            },
+            "shackle": {
+              "y": 0.5
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.025825,
+              "scaleY": 0.939741
+            },
+            "body": {
+              "scaleX": 1.025825,
+              "scaleY": 0.939741
+            },
+            "shackle": {
+              "y": 0.493198
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.029679,
+              "scaleY": 0.93075
+            },
+            "body": {
+              "scaleX": 1.029679,
+              "scaleY": 0.93075
+            },
+            "shackle": {
+              "y": 0.471935
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.029772,
+              "scaleY": 0.930531
+            },
+            "body": {
+              "scaleX": 1.029772,
+              "scaleY": 0.930531
+            },
+            "shackle": {
+              "y": 0.435419
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.028316,
+              "scaleY": 0.933929
+            },
+            "body": {
+              "scaleX": 1.028316,
+              "scaleY": 0.933929
+            },
+            "shackle": {
+              "y": 0.384113
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.025435,
+              "scaleY": 0.940651
+            },
+            "body": {
+              "scaleX": 1.025435,
+              "scaleY": 0.940651
+            },
+            "shackle": {
+              "y": 0.320587
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.021217,
+              "scaleY": 0.950494
+            },
+            "body": {
+              "scaleX": 1.021217,
+              "scaleY": 0.950494
+            },
+            "shackle": {
+              "y": 0.25
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.016076,
+              "scaleY": 0.962488
+            },
+            "body": {
+              "scaleX": 1.016076,
+              "scaleY": 0.962488
+            },
+            "shackle": {
+              "y": 0.179413
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.010765,
+              "scaleY": 0.974882
+            },
+            "body": {
+              "scaleX": 1.010765,
+              "scaleY": 0.974882
+            },
+            "shackle": {
+              "y": 0.115887
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.006106,
+              "scaleY": 0.985752
+            },
+            "body": {
+              "scaleX": 1.006106,
+              "scaleY": 0.985752
+            },
+            "shackle": {
+              "y": 0.064581
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.002664,
+              "scaleY": 0.993783
+            },
+            "body": {
+              "scaleX": 1.002664,
+              "scaleY": 0.993783
+            },
+            "shackle": {
+              "y": 0.028065
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1.000643,
+              "scaleY": 0.9985
+            },
+            "body": {
+              "scaleX": 1.000643,
+              "scaleY": 0.9985
+            },
+            "shackle": {
+              "y": 0.006802
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": 0
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "keyhole": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "shackle": {
+              "y": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

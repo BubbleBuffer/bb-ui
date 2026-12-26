@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "quote",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "mark-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.61 11.4L9.19 12.31L10.1 13.89L10.1 15.71L9.19 17.29L7.61 18.2L5.79 18.2L4.21 17.29L3.3 15.71L3.3 13.89L4.21 12.31L5.79 11.4Z"
+    },
+    {
+      "id": "tail-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.3 14.8L3.32 10.33L5.65 6.75L7.8 5.8"
+    },
+    {
+      "id": "mark-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.31 11.4L19.89 12.31L20.8 13.89L20.8 15.71L19.89 17.29L18.31 18.2L16.49 18.2L14.91 17.29L14 15.71L14 13.89L14.91 12.31L16.49 11.4Z"
+    },
+    {
+      "id": "tail-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14 14.8L14.02 10.33L16.35 6.75L18.5 5.8"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "mark-left": {
+          "id": "mark-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.27 11.42L10.18 13.33L10.18 16.04L8.27 17.95L5.56 17.95L3.65 16.04L3.65 13.33L5.56 11.42Z"
+        },
+        "tail-left": {
+          "id": "tail-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.65 14.69L3.69 7.95L7.97 6.05"
+        },
+        "mark-right": {
+          "id": "mark-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.54 11.42L20.45 13.33L20.45 16.04L18.54 17.95L15.83 17.95L13.92 16.04L13.92 13.33L15.83 11.42Z"
+        },
+        "tail-right": {
+          "id": "tail-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M13.92 14.69L13.96 7.95L18.24 6.05"
+        }
+      }
+    }
+  }
+}

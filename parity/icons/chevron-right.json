@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "chevron-right",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "mark",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.2 5.8L15.4 12L9.2 18.2"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "mark": {
+          "id": "mark",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.31 6.05L15.26 12L9.31 17.95"
+        }
+      }
+    }
+  }
+}

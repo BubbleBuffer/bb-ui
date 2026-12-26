@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "name": "copy",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "front",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.42 8.22L20.41 9.39L21.58 11.38L21.58 18.42L20.41 20.41L18.42 21.58L11.38 21.58L9.39 20.41L8.22 18.42L8.22 11.38L9.39 9.39L11.38 8.22Z"
+    },
+    {
+      "id": "back",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4.9 15.7L3.68 15.33L2.31 13.49L2.32 5.65L3.52 3.52L5.65 2.32L13.49 2.31L15.33 3.68L15.7 4.9"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "front": {
+          "id": "front",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12.3 9.3L18.3 9.3L21.3 12.3L21.3 18.3L18.3 21.3L12.3 21.3L9.3 18.3L9.3 12.3Z"
+        },
+        "back": {
+          "id": "back",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.9 3.7L13.9 2.7L5.7 2.7L2.7 5.7L2.7 13.9L3.7 14.9"
+        }
+      }
+    }
+  }
+}

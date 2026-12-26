@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "monitor-play",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "play",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.38 6.23L9.7 6.63L9.7 12.77L10.38 13.17L15.84 10.1L15.84 9.3Z"
+    },
+    {
+      "id": "screen",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.38 2.82L20.46 4.04L21.68 6.12L21.68 13.28L20.46 15.36L18.38 16.58L5.62 16.58L3.54 15.36L2.32 13.28L2.32 6.12L3.54 4.04L5.62 2.82Z"
+    },
+    {
+      "id": "stand",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 16.6L12 20.6"
+    },
+    {
+      "id": "base",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.2 21L15.8 21"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "play": {
+          "id": "play",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.44 6.46L9.79 6.84L9.79 12.74L10.44 13.12L15.69 10.18L15.69 9.41Z"
+        },
+        "screen": {
+          "id": "screen",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.73 3.19L21.29 5.67L21.29 13.91L18.73 16.4L5.19 16.4L2.71 13.83L2.71 5.75L5.19 3.19Z"
+        },
+        "stand": {
+          "id": "stand",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 16.42L12 20.26"
+        },
+        "base": {
+          "id": "base",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.35 20.64L15.65 20.64"
+        }
+      }
+    }
+  }
+}

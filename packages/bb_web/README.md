@@ -50,7 +50,7 @@ function Save() {
   for artwork made of named parts, and the svg that shows them. It has no
   imports and is also built on its own as `dist/motion-art.js`, so a plain page
   can carry it. `src/motion/arts.ts` says which icons move; their
-  drawings are in `src/generated/motions.ts`, from `parity/motion/`.
+  drawings are in `src/generated/motions.ts`, from `parity/icons/`.
 - `src/internal/` holds helpers the components share.
 - `src/styles/components.css` holds every look; `src/generated/` is written by
   `npm run tokens` and `npm run icons` and is never edited.
@@ -76,7 +76,7 @@ function Save() {
   `role="dialog"` and its name. Where Flutter describes a control worse, fix
   Flutter or normalise in `parity/compare.mjs` (with a comment), never degrade
   the markup.
-- Icons are the Flutter kit's own, generated from `packages/bb_ui/lib/icons`.
+- Icons are the Flutter kit's own: both come from `parity/icons/`.
 
 `npm run lint` checks the rules on `src/components`.
 
@@ -101,7 +101,7 @@ it is given; with it states switch at once and actions do not play.
 | `npm run dev` | Starts the dev server; the parity page is at `/parity/index.html`. |
 | `npm run tokens` | Writes `src/generated/tokens.*` from `parity/reference/tokens.json`. |
 | `npm run tokens:check` | Fails when the generated tokens are stale. |
-| `npm run icons` | Writes `src/generated/icons.ts`. |
+| `npm run icons` | Writes the icons of both kits from `parity/icons/`. |
 | `npm run typecheck` | Type-checks source, tests and parity. |
 | `npm run lint` | Checks the house rules. |
 | `npm test` | Runs the tests: action scopes, popover placement, motion, token staleness. |

@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "name": "scan-line",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "scan",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "scan"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "line": {
+              "y": 0
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "line": {
+              "y": -0.071365
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "line": {
+              "y": -0.294828
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "line": {
+              "y": -0.678092
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "line": {
+              "y": -1.212556
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "line": {
+              "y": -1.862831
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "line": {
+              "y": -2.56362
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "line": {
+              "y": -3.233655
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "line": {
+              "y": -3.801612
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "line": {
+              "y": -4.224365
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "line": {
+              "y": -4.487509
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "line": {
+              "y": -4.595664
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "line": {
+              "y": -4.580394
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "line": {
+              "y": -4.491217
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "line": {
+              "y": -4.326616
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "line": {
+              "y": -4.083596
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "line": {
+              "y": -3.760366
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "line": {
+              "y": -3.356959
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "line": {
+              "y": -2.875958
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "line": {
+              "y": -2.323227
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "line": {
+              "y": -1.708503
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "line": {
+              "y": -1.045605
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "line": {
+              "y": -0.352047
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "line": {
+              "y": 0.352047
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "line": {
+              "y": 1.045605
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "line": {
+              "y": 1.708503
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "line": {
+              "y": 2.323227
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "line": {
+              "y": 2.875958
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "line": {
+              "y": 3.356959
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "line": {
+              "y": 3.760366
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "line": {
+              "y": 4.083596
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "line": {
+              "y": 4.326616
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "line": {
+              "y": 4.491217
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "line": {
+              "y": 4.580394
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "line": {
+              "y": 4.595664
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "line": {
+              "y": 4.487509
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "line": {
+              "y": 4.224365
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "line": {
+              "y": 3.801612
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "line": {
+              "y": 3.233655
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "line": {
+              "y": 2.56362
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "line": {
+              "y": 1.862831
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.82,
+          "parts": {
+            "line": {
+              "y": 1.212556
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.84,
+          "parts": {
+            "line": {
+              "y": 0.678092
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.86,
+          "parts": {
+            "line": {
+              "y": 0.294828
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.88,
+          "parts": {
+            "line": {
+              "y": 0.071365
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "line": {
+              "y": 0
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        },
+        {
+          "t": 1,
+          "parts": {
+            "line": {
+              "y": 0
+            },
+            "corner-1": {},
+            "corner-2": {},
+            "corner-3": {},
+            "corner-4": {}
+          }
+        }
+      ]
+    }
+  ]
+}

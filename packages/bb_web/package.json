@@ -13,7 +13,7 @@
   "scripts": {
     "tokens": "node scripts/tokens.mjs",
     "tokens:check": "node scripts/tokens.mjs --check",
-    "icons": "node scripts/icons.mjs",
+    "icons": "node ../../parity/icons.mjs",
     "dev": "vite",
     "build": "node scripts/tokens.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/dts.mjs",
     "typecheck": "tsc --noEmit",

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { bell, copyCheck } from '../src/generated/motions.ts';
-import { createMotion } from '../src/motion/motion-art.ts';
+import * as arts from '../src/generated/motions.ts';
+import { createMotion, type MotionArt } from '../src/motion/motion-art.ts';
 
+const { bell } = arts;
 const channels = ['x', 'y', 'rotate', 'scaleX', 'scaleY', 'opacity', 'drawn'] as const;
 
 interface Samples {
@@ -11,15 +12,14 @@ interface Samples {
   cases: {
     name: string;
     start: string;
-    tolerance?: Partial<Record<(typeof channels)[number], number>>;
     changes: ({ at: number } & ({ state: string } | { action: string }))[];
     samples: { t: number; parts: Record<string, Partial<Record<(typeof channels)[number], number>>> }[];
   }[];
 }
 
 test('states and actions move as the shared samples say', () => {
-  for (const [name, art] of [['copy-check', copyCheck], ['bell', bell]] as const) {
-    const file = new URL(`../../../parity/motion/${name}.samples.json`, import.meta.url);
+  for (const art of Object.values<MotionArt>(arts)) {
+    const file = new URL(`../../../parity/icons/${art.name}.samples.json`, import.meta.url);
     const { tolerance, cases } = JSON.parse(fs.readFileSync(file, 'utf8')) as Samples;
     assert.ok(cases.length > 0);
     for (const run of cases) {
@@ -36,8 +36,7 @@ test('states and actions move as the shared samples say', () => {
           const row = values[art.parts.findIndex((p) => p.id === id)]!;
           channels.forEach((channel, i) => {
             const value = want[channel];
-            const room = run.tolerance?.[channel] ?? tolerance;
-            if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= room, `${run.name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
+            if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= tolerance, `${art.name}: ${run.name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
           });
         }
       }

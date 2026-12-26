@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "name": "globe",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "spin",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "spin"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.993535
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.973412
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.938829
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.889694
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.827142
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.75402
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.675
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.59598
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.522858
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.460306
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.411171
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.376588
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.356465
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.35
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.356069
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.374891
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.407207
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.45333
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.512834
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.584217
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.664644
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.75
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.835356
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.915783
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 0.987166
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.04667
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.092793
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.125109
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.143931
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.15
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.147042
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.137751
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.121891
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.100217
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.075
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.049783
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.028109
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.012249
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1.002958
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "ring": {},
+            "equator": {},
+            "meridian": {
+              "scaleX": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

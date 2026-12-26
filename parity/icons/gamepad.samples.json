@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "name": "gamepad",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "tilt",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "tilt"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "button-left": {
+              "rotate": 0
+            },
+            "button-right": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "button-left": {
+              "rotate": -0.177502
+            },
+            "button-right": {
+              "rotate": -0.177502
+            },
+            "body": {
+              "rotate": -0.177502
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "button-left": {
+              "rotate": -0.734939
+            },
+            "button-right": {
+              "rotate": -0.734939
+            },
+            "body": {
+              "rotate": -0.734939
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "button-left": {
+              "rotate": -1.686563
+            },
+            "button-right": {
+              "rotate": -1.686563
+            },
+            "body": {
+              "rotate": -1.686563
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "button-left": {
+              "rotate": -2.986955
+            },
+            "button-right": {
+              "rotate": -2.986955
+            },
+            "body": {
+              "rotate": -2.986955
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "button-left": {
+              "rotate": -4.5
+            },
+            "button-right": {
+              "rotate": -4.5
+            },
+            "body": {
+              "rotate": -4.5
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "button-left": {
+              "rotate": -6.013045
+            },
+            "button-right": {
+              "rotate": -6.013045
+            },
+            "body": {
+              "rotate": -6.013045
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "button-left": {
+              "rotate": -7.313437
+            },
+            "button-right": {
+              "rotate": -7.313437
+            },
+            "body": {
+              "rotate": -7.313437
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "button-left": {
+              "rotate": -8.265061
+            },
+            "button-right": {
+              "rotate": -8.265061
+            },
+            "body": {
+              "rotate": -8.265061
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "button-left": {
+              "rotate": -8.822498
+            },
+            "button-right": {
+              "rotate": -8.822498
+            },
+            "body": {
+              "rotate": -8.822498
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "button-left": {
+              "rotate": -9
+            },
+            "button-right": {
+              "rotate": -9
+            },
+            "body": {
+              "rotate": -9
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "button-left": {
+              "rotate": -8.664718
+            },
+            "button-right": {
+              "rotate": -8.664718
+            },
+            "body": {
+              "rotate": -8.664718
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "button-left": {
+              "rotate": -7.611782
+            },
+            "button-right": {
+              "rotate": -7.611782
+            },
+            "body": {
+              "rotate": -7.611782
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "button-left": {
+              "rotate": -5.81427
+            },
+            "button-right": {
+              "rotate": -5.81427
+            },
+            "body": {
+              "rotate": -5.81427
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "button-left": {
+              "rotate": -3.357974
+            },
+            "button-right": {
+              "rotate": -3.357974
+            },
+            "body": {
+              "rotate": -3.357974
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "button-left": {
+              "rotate": -0.5
+            },
+            "button-right": {
+              "rotate": -0.5
+            },
+            "body": {
+              "rotate": -0.5
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "button-left": {
+              "rotate": 2.357974
+            },
+            "button-right": {
+              "rotate": 2.357974
+            },
+            "body": {
+              "rotate": 2.357974
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "button-left": {
+              "rotate": 4.81427
+            },
+            "button-right": {
+              "rotate": 4.81427
+            },
+            "body": {
+              "rotate": 4.81427
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "button-left": {
+              "rotate": 6.611782
+            },
+            "button-right": {
+              "rotate": 6.611782
+            },
+            "body": {
+              "rotate": 6.611782
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "button-left": {
+              "rotate": 7.664718
+            },
+            "button-right": {
+              "rotate": 7.664718
+            },
+            "body": {
+              "rotate": 7.664718
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "button-left": {
+              "rotate": 8
+            },
+            "button-right": {
+              "rotate": 8
+            },
+            "body": {
+              "rotate": 8
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "button-left": {
+              "rotate": 7.763331
+            },
+            "button-right": {
+              "rotate": 7.763331
+            },
+            "body": {
+              "rotate": 7.763331
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "button-left": {
+              "rotate": 7.020082
+            },
+            "button-right": {
+              "rotate": 7.020082
+            },
+            "body": {
+              "rotate": 7.020082
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "button-left": {
+              "rotate": 5.751249
+            },
+            "button-right": {
+              "rotate": 5.751249
+            },
+            "body": {
+              "rotate": 5.751249
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "button-left": {
+              "rotate": 4.017394
+            },
+            "button-right": {
+              "rotate": 4.017394
+            },
+            "body": {
+              "rotate": 4.017394
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "button-left": {
+              "rotate": 2
+            },
+            "button-right": {
+              "rotate": 2
+            },
+            "body": {
+              "rotate": 2
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "button-left": {
+              "rotate": -0.017394
+            },
+            "button-right": {
+              "rotate": -0.017394
+            },
+            "body": {
+              "rotate": -0.017394
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "button-left": {
+              "rotate": -1.751249
+            },
+            "button-right": {
+              "rotate": -1.751249
+            },
+            "body": {
+              "rotate": -1.751249
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "button-left": {
+              "rotate": -3.020082
+            },
+            "button-right": {
+              "rotate": -3.020082
+            },
+            "body": {
+              "rotate": -3.020082
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "button-left": {
+              "rotate": -3.763331
+            },
+            "button-right": {
+              "rotate": -3.763331
+            },
+            "body": {
+              "rotate": -3.763331
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "button-left": {
+              "rotate": -4
+            },
+            "button-right": {
+              "rotate": -4
+            },
+            "body": {
+              "rotate": -4
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "button-left": {
+              "rotate": -3.92111
+            },
+            "button-right": {
+              "rotate": -3.92111
+            },
+            "body": {
+              "rotate": -3.92111
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "button-left": {
+              "rotate": -3.673361
+            },
+            "button-right": {
+              "rotate": -3.673361
+            },
+            "body": {
+              "rotate": -3.673361
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "button-left": {
+              "rotate": -3.250416
+            },
+            "button-right": {
+              "rotate": -3.250416
+            },
+            "body": {
+              "rotate": -3.250416
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "button-left": {
+              "rotate": -2.672465
+            },
+            "button-right": {
+              "rotate": -2.672465
+            },
+            "body": {
+              "rotate": -2.672465
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "button-left": {
+              "rotate": -2
+            },
+            "button-right": {
+              "rotate": -2
+            },
+            "body": {
+              "rotate": -2
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "button-left": {
+              "rotate": -1.327535
+            },
+            "button-right": {
+              "rotate": -1.327535
+            },
+            "body": {
+              "rotate": -1.327535
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "button-left": {
+              "rotate": -0.749584
+            },
+            "button-right": {
+              "rotate": -0.749584
+            },
+            "body": {
+              "rotate": -0.749584
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "button-left": {
+              "rotate": -0.326639
+            },
+            "button-right": {
+              "rotate": -0.326639
+            },
+            "body": {
+              "rotate": -0.326639
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "button-left": {
+              "rotate": -0.07889
+            },
+            "button-right": {
+              "rotate": -0.07889
+            },
+            "body": {
+              "rotate": -0.07889
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "button-left": {
+              "rotate": 0
+            },
+            "button-right": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "button-left": {
+              "rotate": 0
+            },
+            "button-right": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

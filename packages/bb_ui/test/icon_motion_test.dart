@@ -12,6 +12,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'motion_arts.g.dart';
+
 const _frame = Duration(milliseconds: 4);
 const _spring = Move.spring(
   SpringDescription(mass: 1, stiffness: 420, damping: 23),
@@ -262,14 +264,13 @@ void main() {
       'opacity',
       'drawn',
     ];
-    for (final (name, art) in [('copy-check', copyCheck), ('bell', bell)]) {
-      final file = File('../../parity/motion/$name.samples.json');
+    for (final MapEntry(key: name, value: art) in motionArts.entries) {
+      final file = File('../../parity/icons/$name.samples.json');
       final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
       final cases = (data['cases'] as List).cast<Map<String, dynamic>>();
       expect(cases, isNotEmpty);
       for (final run in cases) {
         final values = MotionValues(tester, art.start(run['start'] as String));
-        final room = run['tolerance'] as Map<String, dynamic>? ?? const {};
         String? playing;
         var now = 0;
         Future<void> goTo(num seconds) async {
@@ -301,11 +302,8 @@ void main() {
                 in (want as Map<String, dynamic>).entries) {
               expect(
                 pose[channels.indexOf(channel)],
-                closeTo(
-                  value as num,
-                  (room[channel] ?? data['tolerance']) as num,
-                ),
-                reason: '${run['name']}, $t s, $part $channel',
+                closeTo(value as num, data['tolerance'] as num),
+                reason: '$name: ${run['name']}, $t s, $part $channel',
               );
             }
           }

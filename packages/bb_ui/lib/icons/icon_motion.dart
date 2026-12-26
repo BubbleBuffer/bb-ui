@@ -132,12 +132,21 @@ class MotionAction {
     if (next < 1) return next == 0 ? keys.first.$2 : keys.last.$2;
     final (from, before) = keys[next - 1];
     final (to, after) = keys[next];
-    return PartPose.lerp(
-      before,
-      after,
-      Curves.easeInOut.transform((t - from) / (to - from)),
-    );
+    return PartPose.lerp(before, after, _easeInOut((t - from) / (to - from)));
   }
+}
+
+/// CSS's ease-in-out at [x], from 0 to 1. [Curves.easeInOut] is the same curve
+/// but stops within a thousandth, which is a degree in a full turn.
+double _easeInOut(double x) {
+  // Along the bezier through (.42, 0) and (.58, 1), x is
+  // a * t^3 - b * t^2 + c * t. Newton's method finds the t of [x].
+  const a = .52, b = .78, c = 1.26, steps = 5;
+  var t = x;
+  for (var i = 0; i < steps; i++) {
+    t -= (t * (c + t * (a * t - b)) - x) / (c + 2 * b * t * (t - 1));
+  }
+  return t * t * (1 + 2 * (1 - t));
 }
 
 /// Named parts, in paint order, and the states they move between.

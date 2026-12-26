@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "server",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "light-top",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.7 5.91L6.46 5.15L7.54 5.15L8.3 5.91L8.3 6.99L7.54 7.75L6.46 7.75L5.7 6.99Z"
+    },
+    {
+      "id": "light-bottom",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.7 17.01L6.46 16.25L7.54 16.25L8.3 17.01L8.3 18.09L7.54 18.85L6.46 18.85L5.7 18.09Z"
+    },
+    {
+      "id": "unit-top",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19.31 2.91L20.68 3.72L21.49 5.09L21.49 7.81L20.68 9.18L19.31 9.99L4.69 9.99L3.32 9.18L2.51 7.81L2.51 5.09L3.32 3.72L4.69 2.91Z"
+    },
+    {
+      "id": "unit-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19.31 14.01L20.68 14.82L21.49 16.19L21.49 18.91L20.68 20.28L19.31 21.09L4.69 21.09L3.32 20.28L2.51 18.91L2.51 16.19L3.32 14.82L4.69 14.01Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "light-top": {
+          "id": "light-top",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.95 6.15L6.68 5.42L7.72 5.42L8.45 6.15L8.45 7.19L7.72 7.92L6.68 7.92L5.95 7.19Z"
+        },
+        "light-bottom": {
+          "id": "light-bottom",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.95 16.81L6.68 16.08L7.72 16.08L8.45 16.81L8.45 17.85L7.72 18.58L6.68 18.58L5.95 17.85Z"
+        },
+        "unit-top": {
+          "id": "unit-top",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M19.47 3.28L21.1 4.97L21.1 8.43L19.41 10.06L4.53 10.06L2.9 8.37L2.9 4.97L4.53 3.28Z"
+        },
+        "unit-bottom": {
+          "id": "unit-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M19.41 13.94L21.1 15.57L21.1 19.08L19.41 20.72L4.53 20.72L2.9 19.03L2.9 15.63L4.53 13.94Z"
+        }
+      }
+    }
+  }
+}

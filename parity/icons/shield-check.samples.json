@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "name": "shield-check",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "draw",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "draw"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.99875,
+              "scaleY": 0.99875
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.99483,
+              "scaleY": 0.99483
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.988121,
+              "scaleY": 0.988121
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.978865,
+              "scaleY": 0.978865
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.967869,
+              "scaleY": 0.967869
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.95649,
+              "scaleY": 0.95649
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "mark": {
+              "drawn": 0
+            },
+            "shape": {
+              "scaleX": 0.946224,
+              "scaleY": 0.946224
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "mark": {
+              "drawn": 0.005218
+            },
+            "shape": {
+              "scaleX": 0.93818,
+              "scaleY": 0.93818
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "mark": {
+              "drawn": 0.021322
+            },
+            "shape": {
+              "scaleX": 0.932863,
+              "scaleY": 0.932863
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "mark": {
+              "drawn": 0.0489
+            },
+            "shape": {
+              "scaleX": 0.930306,
+              "scaleY": 0.930306
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "mark": {
+              "drawn": 0.088338
+            },
+            "shape": {
+              "scaleX": 0.930417,
+              "scaleY": 0.930417
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "mark": {
+              "drawn": 0.139683
+            },
+            "shape": {
+              "scaleX": 0.933878,
+              "scaleY": 0.933878
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "mark": {
+              "drawn": 0.202476
+            },
+            "shape": {
+              "scaleX": 0.941066,
+              "scaleY": 0.941066
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "mark": {
+              "drawn": 0.27558
+            },
+            "shape": {
+              "scaleX": 0.952061,
+              "scaleY": 0.952061
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "mark": {
+              "drawn": 0.357058
+            },
+            "shape": {
+              "scaleX": 0.966549,
+              "scaleY": 0.966549
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "mark": {
+              "drawn": 0.444172
+            },
+            "shape": {
+              "scaleX": 0.98364,
+              "scaleY": 0.98364
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "mark": {
+              "drawn": 0.533555
+            },
+            "shape": {
+              "scaleX": 1.001845,
+              "scaleY": 1.001845
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "mark": {
+              "drawn": 0.621569
+            },
+            "shape": {
+              "scaleX": 1.019373,
+              "scaleY": 1.019373
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "mark": {
+              "drawn": 0.704742
+            },
+            "shape": {
+              "scaleX": 1.03462,
+              "scaleY": 1.03462
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "mark": {
+              "drawn": 0.780154
+            },
+            "shape": {
+              "scaleX": 1.046538,
+              "scaleY": 1.046538
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "mark": {
+              "drawn": 0.84566
+            },
+            "shape": {
+              "scaleX": 1.054682,
+              "scaleY": 1.054682
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "mark": {
+              "drawn": 0.899934
+            },
+            "shape": {
+              "scaleX": 1.059054,
+              "scaleY": 1.059054
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "mark": {
+              "drawn": 0.942361
+            },
+            "shape": {
+              "scaleX": 1.059952,
+              "scaleY": 1.059952
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "mark": {
+              "drawn": 0.972879
+            },
+            "shape": {
+              "scaleX": 1.058767,
+              "scaleY": 1.058767
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "mark": {
+              "drawn": 0.991802
+            },
+            "shape": {
+              "scaleX": 1.055888,
+              "scaleY": 1.055888
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "mark": {
+              "drawn": 0.999679
+            },
+            "shape": {
+              "scaleX": 1.051247,
+              "scaleY": 1.051247
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.044936,
+              "scaleY": 1.044936
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.037294,
+              "scaleY": 1.037294
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.028945,
+              "scaleY": 1.028945
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.0207,
+              "scaleY": 1.0207
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.013343,
+              "scaleY": 1.013343
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.007429,
+              "scaleY": 1.007429
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.003228,
+              "scaleY": 1.003228
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1.000783,
+              "scaleY": 1.000783
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "mark": {
+              "drawn": 1
+            },
+            "shape": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

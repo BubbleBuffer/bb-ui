@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "name": "calendar",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "pop",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "pop"
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "day": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "line": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "day": {
+              "scaleX": 0.992858,
+              "scaleY": 0.992858
+            },
+            "body": {
+              "scaleX": 0.999821,
+              "scaleY": 1.000714
+            },
+            "line": {
+              "scaleX": 0.999821,
+              "scaleY": 1.000714
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "day": {
+              "scaleX": 0.970455,
+              "scaleY": 0.970455
+            },
+            "body": {
+              "scaleX": 0.999261,
+              "scaleY": 1.002955
+            },
+            "line": {
+              "scaleX": 0.999261,
+              "scaleY": 1.002955
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "day": {
+              "scaleX": 0.932119,
+              "scaleY": 0.932119
+            },
+            "body": {
+              "scaleX": 0.998303,
+              "scaleY": 1.006788
+            },
+            "line": {
+              "scaleX": 0.998303,
+              "scaleY": 1.006788
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "day": {
+              "scaleX": 0.879229,
+              "scaleY": 0.879229
+            },
+            "body": {
+              "scaleX": 0.996981,
+              "scaleY": 1.012077
+            },
+            "line": {
+              "scaleX": 0.996981,
+              "scaleY": 1.012077
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "day": {
+              "scaleX": 0.816397,
+              "scaleY": 0.816397
+            },
+            "body": {
+              "scaleX": 0.99541,
+              "scaleY": 1.01836
+            },
+            "line": {
+              "scaleX": 0.99541,
+              "scaleY": 1.01836
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "day": {
+              "scaleX": 0.751372,
+              "scaleY": 0.751372
+            },
+            "body": {
+              "scaleX": 0.993784,
+              "scaleY": 1.024863
+            },
+            "line": {
+              "scaleX": 0.993784,
+              "scaleY": 1.024863
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "day": {
+              "scaleX": 0.69271,
+              "scaleY": 0.69271
+            },
+            "body": {
+              "scaleX": 0.992318,
+              "scaleY": 1.030729
+            },
+            "line": {
+              "scaleX": 0.992318,
+              "scaleY": 1.030729
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "day": {
+              "scaleX": 0.646743,
+              "scaleY": 0.646743
+            },
+            "body": {
+              "scaleX": 0.991169,
+              "scaleY": 1.035326
+            },
+            "line": {
+              "scaleX": 0.991169,
+              "scaleY": 1.035326
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "day": {
+              "scaleX": 0.616362,
+              "scaleY": 0.616362
+            },
+            "body": {
+              "scaleX": 0.990409,
+              "scaleY": 1.038364
+            },
+            "line": {
+              "scaleX": 0.990409,
+              "scaleY": 1.038364
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "day": {
+              "scaleX": 0.60175,
+              "scaleY": 0.60175
+            },
+            "body": {
+              "scaleX": 0.990044,
+              "scaleY": 1.039825
+            },
+            "line": {
+              "scaleX": 0.990044,
+              "scaleY": 1.039825
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "day": {
+              "scaleX": 0.602404,
+              "scaleY": 0.602404
+            },
+            "body": {
+              "scaleX": 0.990131,
+              "scaleY": 1.039606
+            },
+            "line": {
+              "scaleX": 0.990131,
+              "scaleY": 1.039606
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "day": {
+              "scaleX": 0.622371,
+              "scaleY": 0.622371
+            },
+            "body": {
+              "scaleX": 0.991227,
+              "scaleY": 1.036319
+            },
+            "line": {
+              "scaleX": 0.991227,
+              "scaleY": 1.036319
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "day": {
+              "scaleX": 0.663843,
+              "scaleY": 0.663843
+            },
+            "body": {
+              "scaleX": 0.993506,
+              "scaleY": 1.029483
+            },
+            "line": {
+              "scaleX": 0.993506,
+              "scaleY": 1.029483
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "day": {
+              "scaleX": 0.727276,
+              "scaleY": 0.727276
+            },
+            "body": {
+              "scaleX": 0.996953,
+              "scaleY": 1.01914
+            },
+            "line": {
+              "scaleX": 0.996953,
+              "scaleY": 1.01914
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "day": {
+              "scaleX": 0.810862,
+              "scaleY": 0.810862
+            },
+            "body": {
+              "scaleX": 1.001353,
+              "scaleY": 1.005941
+            },
+            "line": {
+              "scaleX": 1.001353,
+              "scaleY": 1.005941
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "day": {
+              "scaleX": 0.909461,
+              "scaleY": 0.909461
+            },
+            "body": {
+              "scaleX": 1.00623,
+              "scaleY": 0.991311
+            },
+            "line": {
+              "scaleX": 1.00623,
+              "scaleY": 0.991311
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "day": {
+              "scaleX": 1.01449,
+              "scaleY": 1.01449
+            },
+            "body": {
+              "scaleX": 1.010942,
+              "scaleY": 0.977174
+            },
+            "line": {
+              "scaleX": 1.010942,
+              "scaleY": 0.977174
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "day": {
+              "scaleX": 1.115613,
+              "scaleY": 1.115613
+            },
+            "body": {
+              "scaleX": 1.014909,
+              "scaleY": 0.965273
+            },
+            "line": {
+              "scaleX": 1.014909,
+              "scaleY": 0.965273
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "day": {
+              "scaleX": 1.203579,
+              "scaleY": 1.203579
+            },
+            "body": {
+              "scaleX": 1.017784,
+              "scaleY": 0.956648
+            },
+            "line": {
+              "scaleX": 1.017784,
+              "scaleY": 0.956648
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "day": {
+              "scaleX": 1.272335,
+              "scaleY": 1.272335
+            },
+            "body": {
+              "scaleX": 1.019464,
+              "scaleY": 0.951607
+            },
+            "line": {
+              "scaleX": 1.019464,
+              "scaleY": 0.951607
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "day": {
+              "scaleX": 1.319322,
+              "scaleY": 1.319322
+            },
+            "body": {
+              "scaleX": 1.02,
+              "scaleY": 0.95
+            },
+            "line": {
+              "scaleX": 1.02,
+              "scaleY": 0.95
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "day": {
+              "scaleX": 1.344543,
+              "scaleY": 1.344543
+            },
+            "body": {
+              "scaleX": 1.019801,
+              "scaleY": 0.950497
+            },
+            "line": {
+              "scaleX": 1.019801,
+              "scaleY": 0.950497
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "day": {
+              "scaleX": 1.349722,
+              "scaleY": 1.349722
+            },
+            "body": {
+              "scaleX": 1.019182,
+              "scaleY": 0.952045
+            },
+            "line": {
+              "scaleX": 1.019182,
+              "scaleY": 0.952045
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "day": {
+              "scaleX": 1.342807,
+              "scaleY": 1.342807
+            },
+            "body": {
+              "scaleX": 1.018118,
+              "scaleY": 0.954705
+            },
+            "line": {
+              "scaleX": 1.018118,
+              "scaleY": 0.954705
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "day": {
+              "scaleX": 1.326011,
+              "scaleY": 1.326011
+            },
+            "body": {
+              "scaleX": 1.016606,
+              "scaleY": 0.958485
+            },
+            "line": {
+              "scaleX": 1.016606,
+              "scaleY": 0.958485
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "day": {
+              "scaleX": 1.298943,
+              "scaleY": 1.298943
+            },
+            "body": {
+              "scaleX": 1.014681,
+              "scaleY": 0.963297
+            },
+            "line": {
+              "scaleX": 1.014681,
+              "scaleY": 0.963297
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "day": {
+              "scaleX": 1.262129,
+              "scaleY": 1.262129
+            },
+            "body": {
+              "scaleX": 1.012431,
+              "scaleY": 0.968922
+            },
+            "line": {
+              "scaleX": 1.012431,
+              "scaleY": 0.968922
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "day": {
+              "scaleX": 1.217549,
+              "scaleY": 1.217549
+            },
+            "body": {
+              "scaleX": 1.01,
+              "scaleY": 0.975
+            },
+            "line": {
+              "scaleX": 1.01,
+              "scaleY": 0.975
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "day": {
+              "scaleX": 1.168844,
+              "scaleY": 1.168844
+            },
+            "body": {
+              "scaleX": 1.007569,
+              "scaleY": 0.981078
+            },
+            "line": {
+              "scaleX": 1.007569,
+              "scaleY": 0.981078
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "day": {
+              "scaleX": 1.120751,
+              "scaleY": 1.120751
+            },
+            "body": {
+              "scaleX": 1.005319,
+              "scaleY": 0.986703
+            },
+            "line": {
+              "scaleX": 1.005319,
+              "scaleY": 0.986703
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "day": {
+              "scaleX": 1.077833,
+              "scaleY": 1.077833
+            },
+            "body": {
+              "scaleX": 1.003394,
+              "scaleY": 0.991515
+            },
+            "line": {
+              "scaleX": 1.003394,
+              "scaleY": 0.991515
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "day": {
+              "scaleX": 1.043335,
+              "scaleY": 1.043335
+            },
+            "body": {
+              "scaleX": 1.001882,
+              "scaleY": 0.995295
+            },
+            "line": {
+              "scaleX": 1.001882,
+              "scaleY": 0.995295
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "day": {
+              "scaleX": 1.018831,
+              "scaleY": 1.018831
+            },
+            "body": {
+              "scaleX": 1.000818,
+              "scaleY": 0.997955
+            },
+            "line": {
+              "scaleX": 1.000818,
+              "scaleY": 0.997955
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "day": {
+              "scaleX": 1.004566,
+              "scaleY": 1.004566
+            },
+            "body": {
+              "scaleX": 1.000199,
+              "scaleY": 0.999503
+            },
+            "line": {
+              "scaleX": 1.000199,
+              "scaleY": 0.999503
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "day": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "line": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "day": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "line": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

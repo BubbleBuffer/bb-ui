@@ -9,6 +9,13 @@
 - The text of a diff is drawn in the normal ink; the tint shows what changed.
 - `FoldableStackCard` folds at once when the system asks for less motion.
 - `TouchArea` reports its full size to parents that measure it first.
+- A moving icon follows its easing exactly. It could be about a tenth of a
+  degree off before.
+- Still and moving icons come from one data file each, in `parity/icons`, and
+  one script writes them for both kits. The drawings are the same. Both kits
+  are tested against sample values for every motion, not only two.
+- The web kit's moving icons share their outlines with the still ones, which
+  makes its bundle about a fifth smaller.
 
 ## 0.36.0
 

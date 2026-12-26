@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "name": "unplug",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "prong",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M15.6 2.5L15.6 6.8"
+    },
+    {
+      "id": "body-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12.64 7.2L17.86 7.18L19.14 8.46L19.02 12.59L18.83 13.51"
+    },
+    {
+      "id": "body-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M13.48 18.25L9.89 18.25L6.66 16.38L4.79 13.15L4.79 9.42L4.98 9.09"
+    },
+    {
+      "id": "cord",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 18.2L12 21.5"
+    },
+    {
+      "id": "slash",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4 3.2L20.5 20.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "prong": {
+          "id": "prong",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M15.3 2.7L15.3 7.2"
+        },
+        "body-right": {
+          "id": "body-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M13.8 7.5L18.9 7.5L18.9 12.6"
+        },
+        "body-left": {
+          "id": "body-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M5.1 10.8L5.1 13.8L9 17.7L11.7 17.7"
+        },
+        "cord": {
+          "id": "cord",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M11.1 18L11.1 21.3"
+        },
+        "slash": {
+          "id": "slash",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.3 3.3L20.7 20.7"
+        }
+      }
+    }
+  }
+}
