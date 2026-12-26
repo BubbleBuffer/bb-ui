@@ -92,6 +92,7 @@ void main() {
         ),
         density: density,
       );
+      await t.pump(const Duration(seconds: 1));
       expect(
         t.getSize(find.byType(FieldFrame)).height,
         t.getSize(find.widgetWithText(Hover, 'Go')).height,
