@@ -136,7 +136,7 @@ class _Column extends StatelessWidget {
   }
 }
 
-class _Sliding extends StatelessWidget {
+class _Sliding extends StatefulWidget {
   const _Sliding({
     required this.visible,
     required this.duration,
@@ -150,22 +150,82 @@ class _Sliding extends StatelessWidget {
   final Widget child;
 
   @override
+  State<_Sliding> createState() => _SlidingState();
+}
+
+/// While the rail covers the child, neither the focus nor a screen reader
+/// reaches the child, and the focus it had goes to the rail and comes back
+/// after. The child stays in its place in the tree, so it keeps its state.
+class _SlidingState extends State<_Sliding> {
+  final _rail = FocusNode(debugLabel: 'rail', skipTraversal: true);
+  final _child = FocusNode(
+    debugLabel: 'covered by the rail',
+    canRequestFocus: false,
+    skipTraversal: true,
+  );
+
+  /// What had the focus in the child when the rail came over it.
+  FocusNode? _before;
+
+  @override
+  void didUpdateWidget(_Sliding old) {
+    super.didUpdateWidget(old);
+    if (widget.visible == old.visible) return;
+    if (widget.visible) {
+      _before = _child.hasFocus ? FocusManager.instance.primaryFocus : null;
+      // Ctrl+B goes on working from in here.
+      if (_before != null) _rail.requestFocus();
+      return;
+    }
+    final before = _before;
+    _before = null;
+    // The focus that has gone elsewhere stays there.
+    if (before == null || !_rail.hasFocus) return;
+    // The child takes the focus again only after this build.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || widget.visible || _child.hasFocus) return;
+      if (before.context?.mounted ?? false) before.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _rail.dispose();
+    _child.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Positioned.fill(child: child),
         Positioned.fill(
-          child: TweenAnimationBuilder<double>(
-            tween: Tween<double>(end: visible ? 1.0 : 0.0),
-            duration: duration,
-            curve: Motion.ease,
-            builder: (context, v, _) {
-              if (v == 0) return const SizedBox.shrink();
-              return FractionalTranslation(
-                translation: Offset(v - 1, 0),
-                child: rail,
-              );
-            },
+          child: ExcludeSemantics(
+            excluding: widget.visible,
+            child: Focus(
+              focusNode: _child,
+              includeSemantics: false,
+              descendantsAreFocusable: !widget.visible,
+              child: widget.child,
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: Focus(
+            focusNode: _rail,
+            includeSemantics: false,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(end: widget.visible ? 1.0 : 0.0),
+              duration: widget.duration,
+              curve: Motion.ease,
+              builder: (context, v, _) {
+                if (v == 0) return const SizedBox.shrink();
+                return FractionalTranslation(
+                  translation: Offset(v - 1, 0),
+                  child: widget.rail,
+                );
+              },
+            ),
           ),
         ),
       ],
