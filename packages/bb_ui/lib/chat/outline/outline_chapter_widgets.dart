@@ -6,7 +6,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'decision_line.dart';
@@ -245,18 +244,15 @@ class OutlineChapterHeading extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (closed)
-                LocalActions(
+                Pressable(
                   key: ValueKey('outline-chapter-fold-${chapter.id}'),
-                  enabled: onFold != null,
-                  child: Pressable(
-                    controlKey: ValueKey('outline-chapter-fold-${chapter.id}'),
-                    intent: LocalIntent(onFold ?? () {}),
-                    control: OutlineChapterHeading,
-                    touchTarget: false,
-                    builder: (context, state) => Text(
-                      'Chapter closed · Fold',
-                      style: ts(t.typeScale.uiSmall, c.textTertiary),
-                    ),
+                  controlKey: ValueKey('outline-chapter-fold-${chapter.id}'),
+                  intent: Run(onFold),
+                  control: OutlineChapterHeading,
+                  touchTarget: false,
+                  builder: (context, state) => Text(
+                    'Chapter closed · Fold',
+                    style: ts(t.typeScale.uiSmall, c.textTertiary),
                   ),
                 )
               else
@@ -344,7 +340,7 @@ class OutlineMoreButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Actions(
     actions: {_MoreIntent: IntentAction<_MoreIntent>((_, _) => onTap())},
-    child: IconBtn(
+    child: Button.icon(
       Ico.more,
       intent: _MoreIntent(key),
       size: ControlSize.xs,

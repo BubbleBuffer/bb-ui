@@ -86,7 +86,7 @@ class _TopBar extends StatelessWidget {
             spacing: Space.lg,
             children: [
               if (showMenu)
-                IconBtn(
+                Button.icon(
                   Ico.sidebar,
                   size: ControlSize.lg,
                   semanticLabel: 'Sections',

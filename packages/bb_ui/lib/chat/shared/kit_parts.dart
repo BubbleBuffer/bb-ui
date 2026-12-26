@@ -1,5 +1,5 @@
 // Small pieces the composer widgets share: icons, the kit's buttons
-// (the mockup's .btn, .btn-text and .btn-icon), the key hint, a dashed outline
+// (the mockup's .btn and .btn-text), the key hint, a dashed outline
 // and the "waiting 12m" label.
 //
 // Everything reads BbTheme roles; sizes follow the mockup's app.css. Touch
@@ -12,7 +12,6 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../foundation/local_intent.dart';
 import '../theme/theme.dart';
 import 'format.dart';
 import 'kit_icon.dart';
@@ -104,7 +103,7 @@ class KitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final touch = context.bb.touch;
     final quiet = kind == KitButtonKind.quiet;
-    final intent = LocalIntent(onTap ?? () {});
+    final intent = Run(onTap);
     final hint = touch ? null : keyHint;
     final Widget button;
     if (iconOnly && icon != null) {
@@ -163,42 +162,7 @@ class KitButton extends StatelessWidget {
         ),
       };
     }
-    return LocalActions(enabled: onTap != null, child: button);
-  }
-}
-
-/// A small square icon button (`.btn-icon`).
-class KitIconButton extends StatelessWidget {
-  const KitIconButton(
-    this.glyph, {
-    super.key,
-    required this.label,
-    required this.onTap,
-    this.size,
-  });
-
-  final Ico glyph;
-
-  /// The semantics label.
-  final String label;
-  final VoidCallback? onTap;
-
-  /// Defaults to [ControlSize.sm], or [ControlSize.xl] on touch.
-  final ControlSize? size;
-
-  @override
-  Widget build(BuildContext context) {
-    final touch = context.bb.touch;
-    return LocalActions(
-      enabled: onTap != null,
-      child: Button.icon(
-        glyph,
-        intent: LocalIntent(onTap ?? () {}),
-        size: size ?? (touch ? ControlSize.xl : ControlSize.sm),
-        glyph: IconSize.xs,
-        semanticLabel: label,
-      ),
-    );
+    return button;
   }
 }
 

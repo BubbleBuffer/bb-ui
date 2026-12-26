@@ -55,7 +55,6 @@ void main() {
   testWidgets('a press pushes the face in and it springs back', (tester) async {
     await _pump(tester, const Button.primary(label: 'Go', intent: Ping()));
     final rest = tester.getTopLeft(find.text('Go'));
-    expect(tester.getSize(find.byType(Hover)).height, ControlSize.xl.height);
 
     final finger = await tester.startGesture(tester.getCenter(find.text('Go')));
     await tester.pump(const Duration(milliseconds: 120));

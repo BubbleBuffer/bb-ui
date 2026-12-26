@@ -7,24 +7,65 @@ const _twoLines = 2, _threeLines = 3, _fourLines = 4;
 
 final fieldsSection = CatalogSection('fields', 'Fields', [
   CatalogEntry(
-    'SettingsField',
+    'Field',
     (context, _) => Examples([
       Example(
         'Empty',
         Typed(
           builder: (context, controller, _) => Stage(
             width: Widths.dialog,
-            child: SettingsField(controller: controller, placeholder: 'Name'),
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              placeholder: 'Name of the collection',
+            ),
           ),
         ),
       ),
       Example(
-        'Filled',
+        'With hint',
         Typed(
           initial: 'Sample collection',
           builder: (context, controller, _) => Stage(
             width: Widths.dialog,
-            child: SettingsField(controller: controller),
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              hint: 'Everyone in the team sees it',
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'With error',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              hint: 'Everyone in the team sees it',
+              error: 'Already in use',
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Leading icon and trailing button',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              placeholder: 'Collection URL',
+              leading: Ico.link,
+              trailing: Button.quiet(
+                label: 'Paste',
+                intent: pressed,
+                size: ControlSize.sm,
+              ),
+            ),
           ),
         ),
       ),
@@ -34,43 +75,33 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
           initial: 'bb_ui/0.17',
           builder: (context, controller, _) => Stage(
             width: Widths.dialog,
-            child: SettingsField(controller: controller, mono: true),
+            child: Field(controller: controller, mono: true),
           ),
         ),
       ),
       Example(
-        'With label',
+        'Password',
         Typed(
-          initial: 'Sample collection',
+          initial: 'correct horse',
           builder: (context, controller, _) => Stage(
             width: Widths.dialog,
-            child: SettingsField(controller: controller, label: 'Name'),
-          ),
-        ),
-      ),
-      Example(
-        'With label and error',
-        Typed(
-          initial: 'Sample collection',
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(
+            child: Field(
               controller: controller,
-              label: 'Name',
-              error: 'Already in use',
+              label: 'Password',
+              obscured: true,
             ),
           ),
         ),
       ),
       Example(
-        'With trailing button',
+        'Busy',
         Typed(
+          initial: 'Sample collection',
           builder: (context, controller, _) => Stage(
             width: Widths.dialog,
-            child: SettingsField(
-              controller: controller,
-              placeholder: 'Collection URL',
-              trailing: TextBtn('Paste', intent: pressed),
+            child: TickerMode(
+              enabled: false,
+              child: Field(controller: controller, label: 'Name', busy: true),
             ),
           ),
         ),
@@ -81,18 +112,56 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
           initial: 'Sample collection',
           builder: (context, controller, _) => Stage(
             width: Widths.dialog,
-            child: SettingsField(
+            child: Field(controller: controller, label: 'Name', readOnly: true),
+          ),
+        ),
+      ),
+      Example(
+        'Disabled',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(controller: controller, label: 'Name', enabled: false),
+          ),
+        ),
+      ),
+      Example(
+        'Several lines',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
               controller: controller,
-              label: 'Name',
-              readOnly: true,
+              label: 'Notes',
+              placeholder: 'Notes',
+              minLines: _twoLines,
+              maxLines: _fourLines,
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Beside a button',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Field(controller: controller, placeholder: 'Address'),
+                ),
+                const Gap(Space.sm),
+                Button.primary(label: 'Add', intent: pressed),
+              ],
             ),
           ),
         ),
       ),
     ]),
     summary:
-        'A bordered single-line text field, with optional label, error '
-        'and trailing button.',
+        'The framed text field, with an optional label, hint, error, icon '
+        'and show button for a password.',
   ),
   CatalogEntry(
     'PlainField',
@@ -226,31 +295,6 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
     summary:
         'The search box with a magnifier before the text and a clear '
         'button when it has text.',
-  ),
-  CatalogEntry(
-    'ObscuredField',
-    (context, _) => Examples([
-      Example(
-        'Empty',
-        Typed(
-          builder: (context, controller, _) => SizedBox(
-            width: Widths.dialog,
-            child: ObscuredField(controller: controller),
-          ),
-        ),
-      ),
-      Example(
-        'Typed',
-        Typed(
-          initial: 'correct horse',
-          builder: (context, controller, _) => SizedBox(
-            width: Widths.dialog,
-            child: ObscuredField(controller: controller),
-          ),
-        ),
-      ),
-    ]),
-    summary: 'A field that hides what is typed, for entering a passphrase.',
   ),
   CatalogEntry(
     'CopyableText',

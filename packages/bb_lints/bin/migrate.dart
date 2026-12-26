@@ -1,12 +1,14 @@
 // dart run bb_lints:migrate <directory> [--type-scale <expr>] [--import <uri>]
 //                                      [--no-import] [--no-format] [--dry-run]
-//                                      [--only tokens|intents|imports]
+//                                      [--only tokens|intents|imports|controls]
+//                                      [--accent-ink old|new]
 //
 // Applies the mechanical part of the bb_ui 0.8 migration (tokens) to every
 // library under <directory>, marks the calls the 0.12 migration (intents)
 // leaves to you with a TODO comment, and points imports at the libraries of
-// 0.26 (imports); --only runs one of the three. Then formats the changed files. Run `dart analyze` afterwards: the bb_lints rules list
-// what is left to do by hand.
+// 0.26 (imports), and moves calls to the names of 0.38 (controls); --only runs
+// one of them. Then formats the changed files. Run `dart analyze` afterwards:
+// the bb_lints rules list what is left to do by hand.
 
 import 'dart:io';
 
@@ -16,7 +18,7 @@ Future<void> main(List<String> args) async {
   if (args.isEmpty || args.contains('-h') || args.contains('--help')) {
     stdout.writeln(
       'usage: dart run bb_lints:migrate <dir> [--type-scale <expr>] '
-      '[--import <uri>] [--no-import] [--no-format] [--dry-run] [--only tokens|intents|imports]',
+      '[--import <uri>] [--no-import] [--no-format] [--dry-run] [--only tokens|intents|imports|controls] [--accent-ink old|new]',
     );
     exit(args.isEmpty ? 64 : 0);
   }
@@ -35,6 +37,13 @@ Future<void> main(List<String> args) async {
     tokens: only == null || only == 'tokens',
     intents: only == null || only == 'intents',
     imports: only == null || only == 'imports',
+    controls: only == null || only == 'controls',
+    accentInk: switch (value('--accent-ink')) {
+      'old' => AccentNames.old,
+      'new' => AccentNames.current,
+      _ => null,
+    },
+    report: stdout.writeln,
   );
   final changed = await migrate(args.first, options);
   // A dry run writes nothing, so it must not say it did.

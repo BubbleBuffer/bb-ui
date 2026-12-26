@@ -64,7 +64,6 @@ const _allowlist = {
   'JumpToLatestButton': 'chat widget shown in the agent gallery app',
   'KitButton': 'chat widget shown in the agent gallery app',
   'KitIcon': 'chat widget shown in the agent gallery app',
-  'KitIconButton': 'chat widget shown in the agent gallery app',
   'LiveStrip': 'chat widget shown in the agent gallery app',
   'MarkdownText': 'chat widget shown in the agent gallery app',
   'NoticeLineView': 'chat widget shown in the agent gallery app',
@@ -90,7 +89,7 @@ const _allowlist = {
   'StatusMark': 'chat widget shown in the agent gallery app',
   'SystemLineView': 'chat widget shown in the agent gallery app',
   'ThoughtLine': 'chat widget shown in the agent gallery app',
-  'TouchActions': 'chat widget shown in the agent gallery app',
+  'TouchRoom': 'chat widget shown in the agent gallery app',
   'TranscriptItemView': 'chat widget shown in the agent gallery app',
   'TranscriptList': 'chat widget shown in the agent gallery app',
   'TurnEnd': 'chat widget shown in the agent gallery app',
@@ -119,7 +118,8 @@ void main() {
         final path = widget.source.replaceAll(r'\', '/');
         // Plumbing that bb_ui does not export.
         if (!const {
-          'foundation/local_intent.dart',
+          'fields/field_box.dart',
+          'foundation/run_tracker.dart',
           'icons/icon_motion.dart',
         }.contains(path)) {
           declared.add(widget.name);
@@ -244,6 +244,6 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, 'Spinner');
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Spinner'), findsWidgets);
-    expect(find.text('PrimaryButton'), findsNothing);
+    expect(find.text('Button'), findsNothing);
   });
 }

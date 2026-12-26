@@ -37,7 +37,7 @@ class FooterAction extends StatelessWidget {
       ),
       builder: (context, _) => Text(
         label,
-        style: ts(context.type.uiSmall, main ? c.accentInk : c.textPrimary),
+        style: ts(context.type.uiSmall, main ? c.onAccent : c.textPrimary),
       ),
     );
     return Opacity(

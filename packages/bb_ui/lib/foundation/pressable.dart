@@ -1,14 +1,12 @@
 // Pressable: the one base for controls the person taps or presses.
 
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../icons/icon_motion.dart';
 import '../icons/icons.dart';
 import 'hover.dart';
-import 'motion_values.dart';
+import 'run_tracker.dart';
 import '../tokens.dart';
 import '../menus/tooltip.dart';
 import 'touch_area.dart';
@@ -59,10 +57,14 @@ class Pressable extends StatefulWidget {
     this.selectable = false,
     this.expanded,
     this.toggled,
+    this.checked,
     this.busy = false,
     this.touchTarget = true,
+    this.wideTarget = true,
+    this.reachTarget = false,
     this.enabled = true,
     this.wrapHandler,
+    this.choose,
     this.radius = Radii.md,
     this.borderRadius,
     this.padding = EdgeInsets.zero,
@@ -133,12 +135,25 @@ class Pressable extends StatefulWidget {
   /// for semantics.
   final bool? toggled;
 
-  /// Whether the control is busy; a busy control is disabled.
+  /// For a box that is checked or not: whether it is checked now. The control
+  /// is then a checkbox to a screen reader, not a button.
+  final bool? checked;
+
+  /// Whether the control is busy; a busy control is disabled, and keeps the
+  /// keyboard focus.
   final bool busy;
 
   /// Whether touch density gives the control a target-sized hit area. False
   /// for rows that are already tall.
   final bool touchTarget;
+
+  /// Whether that hit area has a minimum width too. False for a control that
+  /// stays in line with the ones above and below it.
+  final bool wideTarget;
+
+  /// Whether that hit area takes no room and reaches past the layout box. For a
+  /// control without a frame, which has to line up with the text around it.
+  final bool reachTarget;
 
   /// Whether the control is enabled. When false the control is disabled even
   /// if an Action answers [intent]. For the kit's own wrappers.
@@ -147,6 +162,11 @@ class Pressable extends StatefulWidget {
   /// Turns the resolved handler into the one a tap runs. For the kit's own
   /// wrappers: `MenuItem.closesMenu` closes the menu around the action.
   final VoidCallback Function(VoidCallback handler)? wrapHandler;
+
+  /// For a control that asks first: a tap calls this with the surface's
+  /// context and runs the Intent it answers with. [intent] then only says
+  /// whether the control is enabled.
+  final Future<Intent?> Function(BuildContext surface)? choose;
 
   final double radius;
   final BorderRadius? borderRadius;
@@ -167,6 +187,23 @@ class Pressable extends StatefulWidget {
   final FocusNode? focusNode;
   final VoidCallback? onLongPress, onSecondaryTap;
 
+  /// Presses the first control below [context], as a tap on it does. Nothing
+  /// happens while that is busy or disabled.
+  static void pressIn(BuildContext context) {
+    _PressableState? found;
+    void visit(Element element) {
+      if (found != null) return;
+      if (element case StatefulElement(:final _PressableState state)) {
+        found = state;
+      } else {
+        element.visitChildElements(visit);
+      }
+    }
+
+    context.visitChildElements(visit);
+    found?._press?.call();
+  }
+
   @override
   State<Pressable> createState() => _PressableState();
 }
@@ -174,38 +211,23 @@ class Pressable extends StatefulWidget {
 class _PressableState extends State<Pressable> {
   bool _hovered = false;
   final _presses = ValueNotifier(0);
-  final _failures = ValueNotifier(0);
-  bool _running = false;
+  late final _runs = RunTracker()..addListener(_changed);
 
-  void _run(Run intent) {
-    final FutureOr<void> work;
-    try {
-      work = intent.run!();
-    } catch (_) {
-      _failures.value++;
-      rethrow;
-    }
-    if (work is! Future<void> || !mounted) return;
-    setState(() => _running = true);
-    void done() {
-      if (mounted) setState(() => _running = false);
-    }
+  /// The surface, for the menu [Pressable.choose] opens beside it.
+  final _surface = GlobalKey();
+  VoidCallback? _press;
 
-    work.then(
-      (_) => done(),
-      onError: (Object error, StackTrace stack) {
-        done();
-        if (mounted) _failures.value++;
-        // An error goes on to the zone, as from any async handler.
-        Error.throwWithStackTrace(error, stack);
-      },
-    );
+  void _changed() => setState(() {});
+
+  Future<void> _choose() async {
+    final picked = await widget.choose!(_surface.currentContext!);
+    if (picked != null && mounted) _runs.handler(context, picked)?.call();
   }
 
   @override
   void dispose() {
     _presses.dispose();
-    _failures.dispose();
+    _runs.dispose();
     super.dispose();
   }
 
@@ -217,12 +239,14 @@ class _PressableState extends State<Pressable> {
   @override
   Widget build(BuildContext context) {
     final intent = widget.intent;
-    final lookup = switch (intent) {
-      _ when !widget.enabled => null,
-      Run(run: _?) => () => _run(intent),
-      _ => intentHandler(context, intent),
-    };
-    final busy = widget.busy || _running;
+    // One action, or one for each value the control can take.
+    _runs.current = widget.isValue ? null : intent;
+    final answered = widget.enabled ? _runs.handler(context, intent) : null;
+    final lookup = answered == null || widget.choose == null
+        ? answered
+        : _choose;
+    final running = _runs.runs(_runs.current);
+    final busy = widget.busy || running;
     final wrapped = lookup == null
         ? null
         : widget.wrapHandler?.call(lookup) ?? lookup;
@@ -233,6 +257,7 @@ class _PressableState extends State<Pressable> {
             wrapped();
           };
     final enabled = handler != null && !busy;
+    _press = enabled ? handler : null;
     final tip = widget.tooltip;
     // ControlMark's identifier already introduces the button's node when it
     // has an id; a second container here would split the button into two.
@@ -241,18 +266,21 @@ class _PressableState extends State<Pressable> {
       container: !marked,
       value: failed ? 'Failed' : null,
       // Read-only content is not a disabled button.
-      button: widget.intent != null,
+      button: widget.intent != null && widget.checked == null,
       enabled: widget.intent != null ? enabled : null,
       selected: widget.selected || widget.selectable ? widget.selected : null,
       expanded: widget.expanded,
       toggled: widget.toggled,
+      checked: widget.checked,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
       // Hover already supplies the tap action when child semantics are kept;
       // a second one would conflict and split the button into two nodes.
       onTap: enabled && widget.semanticLabel != null ? handler : null,
       child: Hover(
+        key: widget.choose == null ? null : _surface,
         onTap: enabled ? handler : null,
+        keepFocus: busy && handler != null,
         cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         selected: widget.selected,
         onHoverChanged: _setHovered,
@@ -266,7 +294,7 @@ class _PressableState extends State<Pressable> {
         pressedBackground: widget.pressedBackground,
         border: widget.border,
         depth: widget.depth,
-        held: widget.held || _running,
+        held: widget.held || running,
         patch: widget.patch,
         shadow: widget.shadow,
         hoverShadow: widget.hoverShadow,
@@ -289,8 +317,9 @@ class _PressableState extends State<Pressable> {
       ),
     );
     final shown = intent is Run
-        ? _FailCue(
-            failures: _failures,
+        ? FailCue(
+            failures: _runs.failures,
+            action: _runs.current,
             borderRadius:
                 widget.borderRadius ?? BorderRadius.circular(widget.radius),
             builder: (failed) => surface(failed: failed),
@@ -298,7 +327,12 @@ class _PressableState extends State<Pressable> {
         : surface();
     final target = context.metrics.target.height;
     final hit = widget.touchTarget && context.touch
-        ? TouchArea(minHeight: target, minWidth: target, child: shown)
+        ? TouchArea(
+            minHeight: target,
+            minWidth: widget.wideTarget ? target : 0,
+            reach: widget.reachTarget,
+            child: shown,
+          )
         : shown;
     final tipped = tip != null && Overlay.maybeOf(context) != null
         ? AppTooltip(
@@ -316,93 +350,11 @@ class _PressableState extends State<Pressable> {
       enabled: enabled,
       label: widget.label,
       tooltip: widget.tooltip,
-      semanticLabel: widget.semanticLabel,
+      // A value control is told apart by its value: two switches may both read
+      // "On".
+      semanticLabel: widget.isValue ? null : widget.semanticLabel,
       icon: widget.icon,
       child: tipped,
     );
   }
-}
-
-/// Says that a [Run] failed: the control shakes and wears a danger outline for
-/// a moment. With reduced motion it only wears the outline.
-class _FailCue extends StatefulWidget {
-  const _FailCue({
-    required this.failures,
-    required this.borderRadius,
-    required this.builder,
-  });
-  final ValueNotifier<int> failures;
-  final BorderRadius borderRadius;
-  final Widget Function(bool failed) builder;
-
-  @override
-  State<_FailCue> createState() => _FailCueState();
-}
-
-class _FailCueState extends State<_FailCue>
-    with SingleTickerProviderStateMixin {
-  static const _outline = 0, _shake = 1;
-  late final MotionValues _values = MotionValues(this, [0, 0])
-    ..addListener(_moved);
-  bool _failed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    widget.failures.addListener(_play);
-  }
-
-  void _moved() {
-    final failed = _values[_outline] > 0;
-    if (failed != _failed) setState(() => _failed = failed);
-  }
-
-  void _play() {
-    _values
-      ..jump(_outline, 1)
-      ..to(
-        _outline,
-        0,
-        const Move.ease(Motion.standard, Motion.ease),
-        delay: Motion.failure,
-      );
-    if (MediaQuery.disableAnimationsOf(context)) return;
-    _values
-      ..jump(_shake, 1)
-      ..to(_shake, 0, const Move.spring(Blocks.failSpring));
-  }
-
-  @override
-  void dispose() {
-    widget.failures.removeListener(_play);
-    _values.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _values,
-    child: widget.builder(_failed),
-    builder: (context, child) {
-      final shown = _values[_outline];
-      return Transform.translate(
-        offset: Offset(_values[_shake] * Blocks.failShift, 0),
-        child: DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: BlockDecoration(
-            borderRadius: widget.borderRadius,
-            border: shown > 0
-                ? Border.all(
-                    color: context.colors.palette.dangerInk.withValues(
-                      alpha: shown.clamp(0, 1),
-                    ),
-                    width: Stroke.bold,
-                  )
-                : null,
-          ),
-          child: child,
-        ),
-      );
-    },
-  );
 }

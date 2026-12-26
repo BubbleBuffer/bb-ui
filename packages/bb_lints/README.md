@@ -137,8 +137,8 @@ It resolves every library under `lib/` and rewrites what is mechanical:
   `.pointer` / `.touch`.
 - From 0.8 to 0.9 (run it while the package still resolves against 0.8,
   then bump the pins): `Weight.medium` / `semibold` / `bold` to
-  `Weight.strong` (`displayStrong` for bold in `tsDisplay`), `onAccent` to
-  `accentInk`, and the palette's old `accentInk` (accent-coloured text) to
+  `Weight.strong` (`displayStrong` for bold in `tsDisplay`), and on the palette
+  `onAccent` to `accentInk` and the old `accentInk` (accent-coloured text) to
   `accentText`. The last two swap names, so a plain find-and-replace would
   swap colours.
 
@@ -178,6 +178,25 @@ Points every import and export of an agent kit package, or of a `bb_ui`
 library that left the root of `lib/`, at the library that has its names now,
 and removes a line that would repeat another. See
 [the 0.26 guide](../../docs/migration-0.26.md).
+
+## Migrate a package to bb_ui 0.38
+
+```sh
+dart run bb_lints:migrate /path/to/app --only controls
+```
+
+Rewrites calls to the deleted buttons and fields (`PrimaryButton`, `IconBtn`,
+`SettingsField` and the rest) to `Button` and `Field`, argument by argument, and
+the renamed colours of `AppColors`, in every folder. An explicit size stays. A
+call it cannot decide gets a `// TODO(bb_ui 0.38)`, and it prints how many of
+each it left. Run it while the app still resolves against 0.37: the colours are
+found by type.
+
+`accentInk` has another meaning since 0.38, so the step first looks at the accent
+names in the whole project. A second run changes nothing. If the names do not
+tell whether the project was moved, it leaves them and asks for
+`--accent-ink old` or `--accent-ink new`. See
+[the 0.38 guide](../../docs/migration-0.38.md).
 
 ## Develop
 

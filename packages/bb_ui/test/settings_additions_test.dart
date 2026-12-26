@@ -1,4 +1,4 @@
-// SettingsHeading takes an action, SettingsField a label, an error and a
+// SettingsHeading takes an action, Field a label, an error and a
 // trailing widget, KeyValueRow a copy button and a trailing widget.
 
 import 'package:bb_ui/bb_ui.dart';
@@ -42,12 +42,12 @@ void main() {
     expect(action.top, 0);
   });
 
-  testWidgets('SettingsField shows label, error and trailing', (tester) async {
+  testWidgets('Field shows label, error and trailing', (tester) async {
     final controller = TextEditingController(text: 'abc');
     addTearDown(controller.dispose);
     await _pump(
       tester,
-      SettingsField(
+      Field(
         controller: controller,
         label: 'Host',
         error: 'Not a host',

@@ -84,8 +84,8 @@ class BbTheme extends ThemeExtension<BbTheme> {
       pressed = colors.bgPressed,
       accent = colors.accent,
       accentHover = colors.accentHover,
-      accentInk = colors.accentText,
-      onAccent = colors.accentInk,
+      accentInk = colors.accentInk,
+      onAccent = colors.onAccent,
       constructive = colors.okBg,
       constructiveInk = inks.constructive,
       information = colors.infoBg,
@@ -99,17 +99,17 @@ class BbTheme extends ThemeExtension<BbTheme> {
       codeInk = colors.inlineCodeText,
       // The rail follows the theme: light builds it from light tokens, dark
       // uses the bb-ui rail tokens.
-      rail = colors.dark ? colors.rail : colors.bgSecondary,
-      railHover = colors.dark ? colors.rail2 : colors.bgHover,
+      rail = colors.dark ? colors.darkRail : colors.bgSecondary,
+      railHover = colors.dark ? colors.darkRail2 : colors.bgHover,
       railSelected = colors.dark
           ? Color.alphaBlend(
-              colors.railInk.withValues(alpha: KitAlpha.railSelected),
-              colors.rail2,
+              colors.darkRailInk.withValues(alpha: KitAlpha.railSelected),
+              colors.darkRail2,
             )
           : colors.bgPressed,
-      railInk = colors.dark ? colors.railInk : colors.textPrimary,
-      railMuted = colors.dark ? colors.railMuted : colors.textSecondary,
-      railLine = colors.dark ? colors.railLine : colors.border,
+      railInk = colors.dark ? colors.darkRailInk : colors.textPrimary,
+      railMuted = colors.dark ? colors.darkRailMuted : colors.textSecondary,
+      railLine = colors.dark ? colors.darkRailLine : colors.border,
       status = _statuses(colors),
       askingParent = BbStatusStyle(
         mark: colors.palette.statusAskingParentMark,

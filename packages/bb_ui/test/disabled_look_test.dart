@@ -116,32 +116,32 @@ void main() {
       (t) => t.widget<Text>(find.text('Rename')).style!.color!,
       AppColors.light.textPrimary,
     ),
-    'TextBtn': (
-      const TextBtn('Share', intent: Ping()),
+    'Button.quiet': (
+      const Button.quiet(label: 'Share', intent: Ping()),
       (t) => t.widget<Text>(find.text('Share')).style!.color!,
       AppColors.light.textPrimary,
     ),
-    'TextBtn with a colour': (
-      TextBtn(
-        'Share',
+    'quiet with a colour': (
+      Button.quiet(
+        label: 'Share',
         intent: const Ping(),
         color: AppColors.light.inlineCodeText,
       ),
       (t) => t.widget<Text>(find.text('Share')).style!.color!,
       AppColors.light.inlineCodeText,
     ),
-    'TextBtn icon': (
-      const TextBtn('Share', intent: Ping(), icon: Ico.plus),
+    'quiet with an icon': (
+      const Button.quiet(label: 'Share', intent: Ping(), icon: Ico.plus),
       (t) => t.widget<Icon20>(find.byType(Icon20)).color,
       AppColors.light.textPrimary,
     ),
-    'IconBtn': (
-      const IconBtn(Ico.plus, intent: Ping()),
+    'Button.icon': (
+      const Button.icon(Ico.plus, intent: Ping()),
       (t) => t.widget<Icon20>(find.byType(Icon20)).color,
       AppColors.light.iconSecondary,
     ),
-    'IconBtn with a colour': (
-      IconBtn(
+    'icon only with a colour': (
+      Button.icon(
         Ico.plus,
         intent: const Ping(),
         color: AppColors.light.inlineCodeText,

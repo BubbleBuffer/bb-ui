@@ -61,7 +61,7 @@ Route<T> pageRoute<T>(
           end: Offset.zero,
         ).animate(t),
         child: DecoratedBox(
-          decoration: BoxDecoration(boxShadow: c.colors.stack),
+          decoration: BoxDecoration(boxShadow: c.colors.shadowStack),
           child: child,
         ),
       );
@@ -222,7 +222,7 @@ class _SwipePageRoute<T> extends PageRoute<T> {
     return SlideTransition(
       position: Tween(begin: begin, end: Offset.zero).animate(t),
       child: DecoratedBox(
-        decoration: BoxDecoration(boxShadow: context.colors.stack),
+        decoration: BoxDecoration(boxShadow: context.colors.shadowStack),
         child: child,
       ),
     );

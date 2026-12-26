@@ -96,7 +96,7 @@ class _MovingArtState extends State<_MovingArt> {
             label: 'Sways',
             intent: (value) => Run(() => setState(() => _sways = value)),
           ),
-          SecondaryButton(
+          Button.secondary(
             label: 'Flare',
             intent: Run(() => _controller.play('flare')),
           ),
@@ -148,7 +148,7 @@ final iconsSection = CatalogSection('icons', 'Icons', [
           spacing: Space.sm,
           children: [
             for (final color in [
-              context.colors.accentText,
+              context.colors.accentInk,
               context.colors.textDisabled,
             ])
               Icon20(Ico.lock, size: IconSize.xl, color: color),

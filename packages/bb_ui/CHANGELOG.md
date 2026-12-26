@@ -2,6 +2,54 @@
 
 ## Unreleased
 
+Moving an app: `docs/migration-0.38.md`.
+
+- `Field` is the one framed text field: label, hint, error, leading icon,
+  trailing widget, several lines, busy, disabled and a secret text with a button
+  that shows it. It is as tall as a filled button, needs no controller, and
+  calls `onBlur` with the text when the focus leaves.
+- **Breaking:** one name for each control. `PrimaryButton`, `SecondaryButton`, `OutlineButton`,
+  `TextBtn`, `IconBtn` and `DialogButton` are gone; use `Button` and its presets.
+  `SettingsField` and `ObscuredField` are gone; use `Field`. `Button` no longer
+  has `markAs` and `controlKey`.
+- **Breaking:** one meaning for each colour name. In `AppColors`, accent-coloured text is
+  `accentInk` (was `accentText`) and ink on an accent fill is `onAccent` (was
+  `accentInk`), as in `BbTheme`. The shadows are `shadow`, `shadowHover` and
+  `shadowStack`, and the rail that is dark in both themes is `darkRail…`. No
+  colour value changed.
+- `dart run bb_lints:migrate --only controls` moves an app to all of these. See
+  [docs/migration-0.38.md](../../docs/migration-0.38.md).
+- `DisplayPicker` and `BbSlider` follow a `Run`: a failure shows on both, and the
+  picker shows a spinner on the picked row until it is done.
+- A hidden text in a `Field` cannot be copied, and the frame of a wrong
+  text is as thick as any other frame. A tap anywhere in the frame, a
+  `SearchField`'s too, goes to the text.
+- `PlainField` can be disabled (`enabled`) and hide its text (`obscured`,
+  `revealed`). `FieldFrame` takes a `minHeight` to grow from, and `danger`.
+- A `Button` without a `size` fits the density. Filled and outlined buttons are
+  36 px high (they were 44) and 48 on a touch device; quiet and icon-only ones
+  stay 28.
+- By touch a quiet or icon-only button takes presses in an area of 44 that takes
+  no room: rows keep their height and icons their place. `AppTheme` hands a
+  press just beside such a button to it, outside the button's row too. Where two
+  areas meet the nearer button gets it, and any other control keeps its own box.
+  Your own `Pressable` does the same with `reachTarget`.
+- `Run(download, id: file)` names an action. Two `Run`s with one `id` are the
+  same action whatever their functions, and a tap runs the newest one. A control
+  stays busy while its action keeps the `id`, and is free as soon as it shows
+  another. The control inventory compares `Run`s by `id` too.
+- `Toggle`, `StacksCheckbox`, `SelectButton` and `Segmented` follow a `Run` as
+  a button does: busy while its future is at work, a danger outline when it
+  fails, and disabled, for a screen reader too, without a function. On a touch
+  device a checkbox and a select take taps at the full target height.
+- A control that goes busy keeps the keyboard focus, and so does the segment
+  just chosen, so the arrow keys go on from it.
+- The kit's own widgets use `Run`. A chat callback that returns a future, such
+  as an `async` `onTap`, now shows the button busy until it is done, and a small
+  control in the chat no longer has the identifier `LocalIntent`.
+- While the rail covers the chat on a compact screen, the focus and a screen
+  reader stay out of the chat. The focus comes back when the rail closes.
+- By touch, a control fills a width its parent sets, as it does with a pointer.
 - Eleven more icons, for tables and the properties of a page: `messageAlert`,
   `funnel`, `sort`, `status`, `letters` (Aa), `hash`, `select`, `phone` (a
   receiver; `smartphone` is the device), `arrowUpRight`, `sigma` and

@@ -260,7 +260,7 @@ Widget opener<T>(
       spacing: Space.sm,
       children: [
         Builder(
-          builder: (anchor) => SecondaryButton(
+          builder: (anchor) => Button.secondary(
             label: label,
             icon: icon,
             intent: RunIntent((ctx) async {

@@ -7,8 +7,10 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../foundation/hover.dart';
+import '../foundation/run_tracker.dart';
 import '../icons/icons.dart';
 import '../menus/keycap.dart';
+import '../status/spinner.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
 
@@ -49,8 +51,10 @@ const _digitKeys = [
 /// A map and a list of [displays], with [selectedId] marked as the one being
 /// shown. The map is drawn to scale from the displays' positions; tiles and
 /// rows are numbered from 1 in list order, and the number keys 1 to 9 pick the
-/// display with that number while the picker has focus.
-class DisplayPicker extends StatelessWidget {
+/// display with that number while the picker has focus. While a [Run] is at work
+/// the picked row shows a spinner and nothing else can be picked; one that fails
+/// shakes the picker.
+class DisplayPicker extends StatefulWidget {
   const DisplayPicker({
     super.key,
     required this.displays,
@@ -83,12 +87,54 @@ class DisplayPicker extends StatelessWidget {
   final bool autofocus;
 
   @override
-  Widget build(BuildContext context) {
+  State<DisplayPicker> createState() => _DisplayPickerState();
+}
+
+class _DisplayPickerState extends State<DisplayPicker> {
+  late final _runs = RunTracker()..addListener(() => setState(() {}));
+
+  /// The display picked last: the one that shows the spinner.
+  String? _picked;
+
+  @override
+  void dispose() {
+    _runs.dispose();
+    super.dispose();
+  }
+
+  void _pick(DisplayInfo display) {
+    if (_runs.running) return;
+    _picked = display.id;
+    _runs.handler(context, widget.intent(display))?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) => FailCue(
+    failures: _runs.failures,
+    borderRadius: Radii.panel,
+    builder: _card,
+  );
+
+  Widget _card(bool failed) {
+    final DisplayPicker(
+      :displays,
+      :selectedId,
+      :intent,
+      :title,
+      :subtitle,
+      :shownLabel,
+      :footer,
+      :width,
+      :autofocus,
+    ) = widget;
     final c = context.colors;
     final ty = context.type;
-    final onSelect = displays.isEmpty
+    final busy = _runs.running;
+    final onSelect =
+        displays.isEmpty ||
+            intentHandler(context, intent(displays.first)) == null
         ? null
-        : valueHandler<DisplayInfo>(context, intent, displays.first);
+        : _pick;
     return Focus(
       autofocus: autofocus,
       onKeyEvent: (node, event) {
@@ -120,7 +166,7 @@ class DisplayPicker extends StatelessWidget {
                 ),
                 if (subtitle != null)
                   Text(
-                    subtitle!,
+                    subtitle,
                     style: ts(context.type.caption, c.textTertiary, mono: true),
                   ),
               ],
@@ -138,13 +184,14 @@ class DisplayPicker extends StatelessWidget {
                 number: i + 1,
                 display: displays[i],
                 selected: displays[i].id == selectedId,
+                busy: busy && displays[i].id == _picked,
                 onTap: onSelect == null ? null : () => onSelect(displays[i]),
               ),
             if (footer != null) ...[
               const Gap(Space.xs),
               Container(height: Stroke.hair, color: c.border),
               const Gap(Space.xs),
-              footer!,
+              footer,
             ],
           ],
         ),
@@ -274,7 +321,7 @@ class _Tile extends StatelessWidget {
                 Text(
                   shownLabel,
                   maxLines: 1,
-                  style: ts(context.type.micro, c.accentText),
+                  style: ts(context.type.micro, c.accentInk),
                 ),
             ],
           ),
@@ -289,11 +336,12 @@ class _Row extends StatelessWidget {
     required this.number,
     required this.display,
     required this.selected,
+    required this.busy,
     required this.onTap,
   });
   final int number;
   final DisplayInfo display;
-  final bool selected;
+  final bool selected, busy;
   final VoidCallback? onTap;
 
   @override
@@ -318,8 +366,10 @@ class _Row extends StatelessWidget {
             children: [
               SizedBox(
                 width: ControlSize.xs.height,
-                child: selected
-                    ? Icon20(Ico.check, size: IconSize.md, color: c.accentText)
+                child: busy
+                    ? Spinner(size: IconSize.md, color: c.accentInk)
+                    : selected
+                    ? Icon20(Ico.check, size: IconSize.md, color: c.accentInk)
                     : Keycap('$number', raised: true),
               ),
               const Gap(Space.sm),

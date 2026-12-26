@@ -6,9 +6,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../theme/theme.dart';
 import 'activity_group.dart';
 
@@ -111,13 +110,13 @@ class TurnEnd extends StatelessWidget {
                 child: Text.rich(TextSpan(children: parts), style: base),
               ),
               if (review != null && files > 0)
-                TouchActions(
+                TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'Review changes',
+                  child: Button.quiet(
+                    label: 'Review changes',
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: LocalIntent(() => review(summary.edits)),
+                    intent: Run(() => review(summary.edits)),
                   ),
                 ),
             ],

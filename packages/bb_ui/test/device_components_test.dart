@@ -63,7 +63,7 @@ void main() {
             meta: const ['Last mode Game'],
             selected: true,
             intent: const Ping('row'),
-            trailing: PrimaryButton(
+            trailing: Button.primary(
               label: 'Connect',
               size: ControlSize.lg,
               intent: const Ping('action'),
@@ -95,14 +95,14 @@ void main() {
         onPing: (_) => taps++,
         child: const Column(
           children: [
-            PrimaryButton(label: 'Primary', intent: _Unanswered()),
-            SecondaryButton(
+            Button.primary(label: 'Primary', intent: _Unanswered()),
+            Button.secondary(
               label: 'Secondary',
               icon: Ico.refresh,
               intent: _Unanswered(),
             ),
-            SecondaryButton(label: 'Remove', danger: true, intent: Ping()),
-            TextBtn('Rename', icon: Ico.pencil, intent: Ping()),
+            Button.danger(label: 'Remove', intent: Ping()),
+            Button.quiet(label: 'Rename', icon: Ico.pencil, intent: Ping()),
           ],
         ),
       ),
@@ -132,7 +132,7 @@ void main() {
             title: 'The stream did not start',
             message: 'The PC accepted this device, but no video arrived.',
             actions: [
-              const SecondaryButton(label: 'Try again', intent: Ping('retry')),
+              const Button.secondary(label: 'Try again', intent: Ping('retry')),
             ],
             intent: const Ping('dismiss'),
           ),
@@ -141,7 +141,9 @@ void main() {
     );
     expect(find.text('The stream did not start'), findsOneWidget);
     await tester.tap(find.text('Try again'));
-    await tester.tap(find.byType(IconBtn));
+    await tester.tap(
+      find.byWidgetPredicate((w) => w is Button && w.icon == Ico.close),
+    );
     await tester.pump();
     expect((retried, dismissed), (1, 1));
   });
@@ -322,12 +324,12 @@ void main() {
       (true, find.byWidgetPredicate((w) => w is Icon20 && w.icon == Ico.check)),
       (
         false,
-        find.byWidgetPredicate((w) => w is TextBtn && w.label == 'Copied'),
+        find.byWidgetPredicate((w) => w is Button && w.label == 'Copied'),
       ),
     ]) {
       await tester.pumpWidget(const SizedBox());
       await _pump(tester, CopyableText('ab12', inline: inline));
-      final button = find.byType(inline ? CopyButton : TextBtn);
+      final button = find.byType(inline ? CopyButton : Button);
       await tester.tap(button);
       await tester.pump();
       await tester.pump(almost);

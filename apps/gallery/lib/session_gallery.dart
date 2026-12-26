@@ -233,8 +233,10 @@ class _SessionGalleryState extends State<SessionGallery> {
                             'Session chrome',
                             style: tsDisplay(context.type.h1, c.textPrimary),
                           ),
-                          TextBtn(
-                            c.dark ? 'Use light theme' : 'Use dark theme',
+                          Button.quiet(
+                            label: c.dark
+                                ? 'Use light theme'
+                                : 'Use dark theme',
                             key: const ValueKey('theme-toggle'),
                             intent: const ToggleThemeIntent(),
                             size: ControlSize.xl,
@@ -357,7 +359,7 @@ class _SessionGalleryState extends State<SessionGallery> {
                         runSpacing: Space.md,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          SecondaryButton(
+                          Button.secondary(
                             label: 'Show a toast',
                             size: ControlSize.xl,
                             intent: const ShowToastIntent(),

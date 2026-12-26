@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
 import '../choices/settings_controls.dart';
+import '../foundation/pressable.dart';
 import '../layout/layout.dart';
 import '../layout/lines.dart';
 import '../tokens.dart';
@@ -120,9 +121,11 @@ class SettingsRow extends StatelessWidget {
       ),
     );
     final toggle = trailing;
-    if (toggle is! Toggle || toggle.pending) return row;
-    final change = valueHandler<bool>(context, toggle.intent, !toggle.value);
-    if (change == null) return row;
+    if (toggle is! Toggle ||
+        toggle.pending ||
+        intentHandler(context, toggle.intent(!toggle.value)) == null) {
+      return row;
+    }
     // The whole row throws its switch. Keys and screen readers use the switch
     // itself.
     return MouseRegion(
@@ -130,7 +133,7 @@ class SettingsRow extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         excludeFromSemantics: true,
-        onTap: () => change(!toggle.value),
+        onTap: () => Pressable.pressIn(context),
         child: row,
       ),
     );

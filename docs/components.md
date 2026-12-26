@@ -3,458 +3,225 @@
 
 ## Buttons
 
-### PrimaryButton
+### Button
 
-The primary action on a view, filled in the accent colour.
+The one button widget: tone, fill and outline properties with primary, secondary, quiet, danger and destructive presets, plus icon-only.
 
-#### Default
+#### Primary
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/default_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/default_light.png" alt="PrimaryButton, Default">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/primary_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/primary_light.png" alt="Button, Primary">
 </picture>
 
-#### With key hint
+#### Secondary
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/with-key-hint_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/with-key-hint_light.png" alt="PrimaryButton, With key hint">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/secondary_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/secondary_light.png" alt="Button, Secondary">
+</picture>
+
+#### Quiet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/quiet_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/quiet_light.png" alt="Button, Quiet">
+</picture>
+
+#### Danger
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/danger_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/danger_light.png" alt="Button, Danger">
+</picture>
+
+#### Destructive
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/destructive_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/destructive_light.png" alt="Button, Destructive">
 </picture>
 
 #### With icon
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/with-icon_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/with-icon_light.png" alt="PrimaryButton, With icon">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/with-icon_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/with-icon_light.png" alt="Button, With icon">
 </picture>
 
-#### Disabled
+#### With key hint
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/disabled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/disabled_light.png" alt="PrimaryButton, Disabled">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/with-key-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/with-key-hint_light.png" alt="Button, With key hint">
 </picture>
 
-#### size xs
+#### Icon only
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-xs_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-xs_light.png" alt="PrimaryButton, size xs">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only_light.png" alt="Button, Icon only">
 </picture>
 
-#### size sm
+#### Icon only, selected
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-sm_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-sm_light.png" alt="PrimaryButton, size sm">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only-selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only-selected_light.png" alt="Button, Icon only, selected">
 </picture>
 
-#### size md
+#### Icon only, tooltip
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-md_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-md_light.png" alt="PrimaryButton, size md">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only-tooltip_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only-tooltip_light.png" alt="Button, Icon only, tooltip">
 </picture>
 
-#### size dense
+#### Quiet, colour
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-dense_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-dense_light.png" alt="PrimaryButton, size dense">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/quiet-colour_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/quiet-colour_light.png" alt="Button, Quiet, colour">
 </picture>
 
-#### size lg
+#### No Action answers
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-lg_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-lg_light.png" alt="PrimaryButton, size lg">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/no-action-answers_light.png" alt="Button, No Action answers">
 </picture>
 
-#### size xl
+#### Secondary, no Action answers
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-xl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-xl_light.png" alt="PrimaryButton, size xl">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/secondary-no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/secondary-no-action-answers_light.png" alt="Button, Secondary, no Action answers">
 </picture>
 
-#### size standard
+#### Quiet, no Action answers
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-standard_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-standard_light.png" alt="PrimaryButton, size standard">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/quiet-no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/quiet-no-action-answers_light.png" alt="Button, Quiet, no Action answers">
 </picture>
 
-#### size xxl
+#### Icon only, no Action answers
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/size-xxl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/size-xxl_light.png" alt="PrimaryButton, size xxl">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only-no-action-answers_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only-no-action-answers_light.png" alt="Button, Icon only, no Action answers">
 </picture>
 
 #### Expand
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PrimaryButton/expand_dark.png">
-  <img src="../apps/gallery/test/goldens/components/PrimaryButton/expand_light.png" alt="PrimaryButton, Expand">
-</picture>
-
-### SecondaryButton
-
-A bordered button for a second action beside the main one.
-
-#### Default
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/default_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/default_light.png" alt="SecondaryButton, Default">
-</picture>
-
-#### With icon
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/with-icon_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/with-icon_light.png" alt="SecondaryButton, With icon">
-</picture>
-
-#### Danger
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/danger_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/danger_light.png" alt="SecondaryButton, Danger">
-</picture>
-
-#### With key hint
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/with-key-hint_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/with-key-hint_light.png" alt="SecondaryButton, With key hint">
-</picture>
-
-#### Disabled
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/disabled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/disabled_light.png" alt="SecondaryButton, Disabled">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/expand_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/expand_light.png" alt="Button, Expand">
 </picture>
 
 #### size xs
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-xs_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-xs_light.png" alt="SecondaryButton, size xs">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-xs_light.png" alt="Button, size xs">
 </picture>
 
 #### size sm
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-sm_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-sm_light.png" alt="SecondaryButton, size sm">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-sm_light.png" alt="Button, size sm">
 </picture>
 
 #### size md
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-md_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-md_light.png" alt="SecondaryButton, size md">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-md_light.png" alt="Button, size md">
 </picture>
 
 #### size dense
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-dense_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-dense_light.png" alt="SecondaryButton, size dense">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-dense_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-dense_light.png" alt="Button, size dense">
 </picture>
 
 #### size lg
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-lg_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-lg_light.png" alt="SecondaryButton, size lg">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-lg_light.png" alt="Button, size lg">
 </picture>
 
 #### size xl
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-xl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-xl_light.png" alt="SecondaryButton, size xl">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-xl_light.png" alt="Button, size xl">
 </picture>
 
 #### size standard
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-standard_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-standard_light.png" alt="SecondaryButton, size standard">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-standard_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-standard_light.png" alt="Button, size standard">
 </picture>
 
 #### size xxl
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SecondaryButton/size-xxl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SecondaryButton/size-xxl_light.png" alt="SecondaryButton, size xxl">
-</picture>
-
-### OutlineButton
-
-A secondary button with a thin outline and no fill.
-
-#### Default
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/default_dark.png">
-  <img src="../apps/gallery/test/goldens/components/OutlineButton/default_light.png" alt="OutlineButton, Default">
-</picture>
-
-#### With icon
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/with-icon_dark.png">
-  <img src="../apps/gallery/test/goldens/components/OutlineButton/with-icon_light.png" alt="OutlineButton, With icon">
-</picture>
-
-#### Danger
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/danger_dark.png">
-  <img src="../apps/gallery/test/goldens/components/OutlineButton/danger_light.png" alt="OutlineButton, Danger">
-</picture>
-
-#### With key hint
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/with-key-hint_dark.png">
-  <img src="../apps/gallery/test/goldens/components/OutlineButton/with-key-hint_light.png" alt="OutlineButton, With key hint">
-</picture>
-
-#### Disabled
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/OutlineButton/disabled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/OutlineButton/disabled_light.png" alt="OutlineButton, Disabled">
-</picture>
-
-### TextBtn
-
-A button shown as plain text, with a hover background, for quiet actions.
-
-#### Default
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/default_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/default_light.png" alt="TextBtn, Default">
-</picture>
-
-#### With icon
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/with-icon_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/with-icon_light.png" alt="TextBtn, With icon">
-</picture>
-
-#### With key hint
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/with-key-hint_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/with-key-hint_light.png" alt="TextBtn, With key hint">
-</picture>
-
-#### Colour
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/colour_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/colour_light.png" alt="TextBtn, Colour">
-</picture>
-
-#### Disabled
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/disabled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/disabled_light.png" alt="TextBtn, Disabled">
-</picture>
-
-#### size xs
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-xs_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-xs_light.png" alt="TextBtn, size xs">
-</picture>
-
-#### size sm
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-sm_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-sm_light.png" alt="TextBtn, size sm">
-</picture>
-
-#### size md
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-md_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-md_light.png" alt="TextBtn, size md">
-</picture>
-
-#### size dense
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-dense_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-dense_light.png" alt="TextBtn, size dense">
-</picture>
-
-#### size lg
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-lg_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-lg_light.png" alt="TextBtn, size lg">
-</picture>
-
-#### size xl
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-xl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-xl_light.png" alt="TextBtn, size xl">
-</picture>
-
-#### size standard
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-standard_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-standard_light.png" alt="TextBtn, size standard">
-</picture>
-
-#### size xxl
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextBtn/size-xxl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/TextBtn/size-xxl_light.png" alt="TextBtn, size xxl">
-</picture>
-
-### IconBtn
-
-A square button that shows only an icon, for compact actions.
-
-#### Default
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/default_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/default_light.png" alt="IconBtn, Default">
-</picture>
-
-#### Selected
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/selected_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/selected_light.png" alt="IconBtn, Selected">
-</picture>
-
-#### Disabled
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/disabled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/disabled_light.png" alt="IconBtn, Disabled">
-</picture>
-
-#### Tooltip
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/tooltip_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/tooltip_light.png" alt="IconBtn, Tooltip">
-</picture>
-
-#### size xs
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-xs_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-xs_light.png" alt="IconBtn, size xs">
-</picture>
-
-#### size sm
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-sm_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-sm_light.png" alt="IconBtn, size sm">
-</picture>
-
-#### size md
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-md_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-md_light.png" alt="IconBtn, size md">
-</picture>
-
-#### size dense
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-dense_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-dense_light.png" alt="IconBtn, size dense">
-</picture>
-
-#### size lg
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-lg_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-lg_light.png" alt="IconBtn, size lg">
-</picture>
-
-#### size xl
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-xl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-xl_light.png" alt="IconBtn, size xl">
-</picture>
-
-#### size standard
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-standard_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-standard_light.png" alt="IconBtn, size standard">
-</picture>
-
-#### size xxl
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/size-xxl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/size-xxl_light.png" alt="IconBtn, size xxl">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/size-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/size-xxl_light.png" alt="Button, size xxl">
 </picture>
 
 #### glyph xs
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-xs_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-xs_light.png" alt="IconBtn, glyph xs">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/glyph-xs_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/glyph-xs_light.png" alt="Button, glyph xs">
 </picture>
 
 #### glyph sm
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-sm_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-sm_light.png" alt="IconBtn, glyph sm">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/glyph-sm_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/glyph-sm_light.png" alt="Button, glyph sm">
 </picture>
 
 #### glyph md
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-md_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-md_light.png" alt="IconBtn, glyph md">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/glyph-md_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/glyph-md_light.png" alt="Button, glyph md">
 </picture>
 
 #### glyph lg
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-lg_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-lg_light.png" alt="IconBtn, glyph lg">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/glyph-lg_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/glyph-lg_light.png" alt="Button, glyph lg">
 </picture>
 
 #### glyph xl
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-xl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-xl_light.png" alt="IconBtn, glyph xl">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/glyph-xl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/glyph-xl_light.png" alt="Button, glyph xl">
 </picture>
 
 #### glyph xxl
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/IconBtn/glyph-xxl_dark.png">
-  <img src="../apps/gallery/test/goldens/components/IconBtn/glyph-xxl_light.png" alt="IconBtn, glyph xxl">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/glyph-xxl_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/glyph-xxl_light.png" alt="Button, glyph xxl">
+</picture>
+
+#### Busy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/busy_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/busy_light.png" alt="Button, Busy">
 </picture>
 
 ### CopyButton
@@ -527,140 +294,87 @@ Also: TouchArea
   <img src="../apps/gallery/test/goldens/components/Pressable/busy_light.png" alt="Pressable, Busy">
 </picture>
 
-### Button
-
-The one button widget: tone, fill and outline properties with primary, secondary, quiet, danger and destructive presets, plus icon-only.
-
-#### Primary
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/primary_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/primary_light.png" alt="Button, Primary">
-</picture>
-
-#### Secondary
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/secondary_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/secondary_light.png" alt="Button, Secondary">
-</picture>
-
-#### Quiet
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/quiet_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/quiet_light.png" alt="Button, Quiet">
-</picture>
-
-#### Danger
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/danger_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/danger_light.png" alt="Button, Danger">
-</picture>
-
-#### Destructive
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/destructive_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/destructive_light.png" alt="Button, Destructive">
-</picture>
-
-#### With icon
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/with-icon_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/with-icon_light.png" alt="Button, With icon">
-</picture>
-
-#### With key hint
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/with-key-hint_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/with-key-hint_light.png" alt="Button, With key hint">
-</picture>
-
-#### Icon only
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/icon-only_light.png" alt="Button, Icon only">
-</picture>
-
-#### Icon only, selected
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only-selected_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/icon-only-selected_light.png" alt="Button, Icon only, selected">
-</picture>
-
-#### No Action answers
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/no-action-answers_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/no-action-answers_light.png" alt="Button, No Action answers">
-</picture>
-
-#### Busy
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/busy_dark.png">
-  <img src="../apps/gallery/test/goldens/components/Button/busy_light.png" alt="Button, Busy">
-</picture>
-
 ## Fields
 
-### SettingsField
+### Field
 
-A bordered single-line text field, with optional label, error and trailing button.
+The framed text field, with an optional label, hint, error, icon and show button for a password.
 
 #### Empty
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/empty_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/empty_light.png" alt="SettingsField, Empty">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/empty_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/empty_light.png" alt="Field, Empty">
 </picture>
 
-#### Filled
+#### With hint
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/filled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/filled_light.png" alt="SettingsField, Filled">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/with-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/with-hint_light.png" alt="Field, With hint">
+</picture>
+
+#### With error
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/with-error_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/with-error_light.png" alt="Field, With error">
+</picture>
+
+#### Leading icon and trailing button
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/leading-icon-and-trailing-button_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/leading-icon-and-trailing-button_light.png" alt="Field, Leading icon and trailing button">
 </picture>
 
 #### Mono
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/mono_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/mono_light.png" alt="SettingsField, Mono">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/mono_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/mono_light.png" alt="Field, Mono">
 </picture>
 
-#### With label
+#### Password
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/with-label_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/with-label_light.png" alt="SettingsField, With label">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/password_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/password_light.png" alt="Field, Password">
 </picture>
 
-#### With label and error
+#### Busy
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/with-label-and-error_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/with-label-and-error_light.png" alt="SettingsField, With label and error">
-</picture>
-
-#### With trailing button
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/with-trailing-button_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/with-trailing-button_light.png" alt="SettingsField, With trailing button">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/busy_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/busy_light.png" alt="Field, Busy">
 </picture>
 
 #### Read only
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SettingsField/read-only_dark.png">
-  <img src="../apps/gallery/test/goldens/components/SettingsField/read-only_light.png" alt="SettingsField, Read only">
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/read-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/read-only_light.png" alt="Field, Read only">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/disabled_light.png" alt="Field, Disabled">
+</picture>
+
+#### Several lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/several-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/several-lines_light.png" alt="Field, Several lines">
+</picture>
+
+#### Beside a button
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/beside-a-button_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/beside-a-button_light.png" alt="Field, Beside a button">
 </picture>
 
 ### PlainField
@@ -720,24 +434,6 @@ The search box with a magnifier before the text and a clear button when it has t
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SearchField/with-text_dark.png">
   <img src="../apps/gallery/test/goldens/components/SearchField/with-text_light.png" alt="SearchField, With text">
-</picture>
-
-### ObscuredField
-
-A field that hides what is typed, for entering a passphrase.
-
-#### Empty
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ObscuredField/empty_dark.png">
-  <img src="../apps/gallery/test/goldens/components/ObscuredField/empty_light.png" alt="ObscuredField, Empty">
-</picture>
-
-#### Typed
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ObscuredField/typed_dark.png">
-  <img src="../apps/gallery/test/goldens/components/ObscuredField/typed_light.png" alt="ObscuredField, Typed">
 </picture>
 
 ### CopyableText
@@ -1115,38 +811,6 @@ Also: showConfirm
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ConfirmBox/static-danger_dark.png">
   <img src="../apps/gallery/test/goldens/components/ConfirmBox/static-danger_light.png" alt="ConfirmBox, Static, danger">
-</picture>
-
-### DialogButton
-
-A wide button for the bottom of a dialog, filled or outlined.
-
-#### Outlined
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/outlined_dark.png">
-  <img src="../apps/gallery/test/goldens/components/DialogButton/outlined_light.png" alt="DialogButton, Outlined">
-</picture>
-
-#### Filled
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/filled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/DialogButton/filled_light.png" alt="DialogButton, Filled">
-</picture>
-
-#### Filled, danger colour
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/filled-danger-colour_dark.png">
-  <img src="../apps/gallery/test/goldens/components/DialogButton/filled-danger-colour_light.png" alt="DialogButton, Filled, danger colour">
-</picture>
-
-#### Disabled
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButton/disabled_dark.png">
-  <img src="../apps/gallery/test/goldens/components/DialogButton/disabled_light.png" alt="DialogButton, Disabled">
 </picture>
 
 ### InputBox

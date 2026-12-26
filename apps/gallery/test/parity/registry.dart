@@ -167,8 +167,8 @@ final Map<String, Color Function(AppColors)> colorRoles = {
   'overlay': (c) => c.overlay,
   'desk': (c) => c.desk,
   'stage': (c) => c.stage,
-  'accentText': (c) => c.accentText,
   'accentInk': (c) => c.accentInk,
+  'onAccent': (c) => c.onAccent,
   'focus': (c) => c.focus,
   'thread': (c) => c.thread,
   'threadStrong': (c) => c.threadStrong,
@@ -177,18 +177,18 @@ final Map<String, Color Function(AppColors)> colorRoles = {
   'attnBg': (c) => c.attnBg,
   'dangerBg': (c) => c.dangerBg,
   'pawBg': (c) => c.pawBg,
-  'rail': (c) => c.rail,
-  'rail2': (c) => c.rail2,
-  'railInk': (c) => c.railInk,
-  'railMuted': (c) => c.railMuted,
-  'railLine': (c) => c.railLine,
+  'darkRail': (c) => c.darkRail,
+  'darkRail2': (c) => c.darkRail2,
+  'darkRailInk': (c) => c.darkRailInk,
+  'darkRailMuted': (c) => c.darkRailMuted,
+  'darkRailLine': (c) => c.darkRailLine,
 };
 
 /// The shadow roles of [AppColors].
 final Map<String, List<BoxShadow> Function(AppColors)> shadowRoles = {
-  'seam': (c) => c.seam,
-  'seamHover': (c) => c.seamHover,
-  'stack': (c) => c.stack,
+  'shadow': (c) => c.shadow,
+  'shadowHover': (c) => c.shadowHover,
+  'shadowStack': (c) => c.shadowStack,
 };
 
 /// Every role of the type scale, by name.
@@ -270,7 +270,7 @@ final Map<String, NodeBuilder> registry = {
     children: _children(c, p, run),
   ),
   // Buttons.
-  'PrimaryButton': (c, p, run) => PrimaryButton(
+  'PrimaryButton': (c, p, run) => Button.primary(
     key: _key(p),
     label: _str(p, 'label')!,
     intent: _intent(p),
@@ -278,27 +278,30 @@ final Map<String, NodeBuilder> registry = {
     icon: _ico(p, 'icon'),
     expand: _bool(p, 'expand'),
     keyHint: _str(p, 'keyHint'),
+    touchTarget: false,
   ),
-  'SecondaryButton': (c, p, run) => SecondaryButton(
+  'SecondaryButton': (c, p, run) => Button(
     key: _key(p),
     label: _str(p, 'label')!,
     intent: _intent(p),
     size: _size(p, ControlSize.xl),
     icon: _ico(p, 'icon'),
-    danger: _bool(p, 'danger'),
+    tone: _bool(p, 'danger') ? ButtonTone.danger : ButtonTone.neutral,
     expand: _bool(p, 'expand'),
     keyHint: _str(p, 'keyHint'),
+    touchTarget: false,
   ),
-  'TextBtn': (c, p, run) => TextBtn(
-    _str(p, 'label')!,
+  'TextBtn': (c, p, run) => Button.quiet(
+    label: _str(p, 'label')!,
     key: _key(p),
     intent: _intent(p),
     size: _size(p, ControlSize.sm),
     color: _color(c, p, 'color'),
     icon: _ico(p, 'icon'),
     keyHint: _str(p, 'keyHint'),
+    touchTarget: false,
   ),
-  'IconBtn': (c, p, run) => IconBtn(
+  'IconBtn': (c, p, run) => Button.icon(
     _ico(p, 'icon')!,
     key: _key(p),
     intent: _intent(p),
@@ -311,15 +314,29 @@ final Map<String, NodeBuilder> registry = {
     semanticLabel: _str(p, 'semanticLabel'),
     tooltip: _str(p, 'tooltip'),
     command: _str(p, 'command'),
+    touchTarget: false,
   ),
-  'DialogButton': (c, p, run) => DialogButton(
-    key: _key(p),
-    label: _str(p, 'label')!,
-    intent: _intent(p),
-    color: _color(c, p, 'color'),
-    filled: _bool(p, 'filled'),
-    height: _num(p, 'height'),
-  ),
+  'DialogButton': (c, p, run) {
+    final height = _num(p, 'height');
+    final filled = _bool(p, 'filled');
+    return Button(
+      key: _key(p),
+      label: _str(p, 'label')!,
+      intent: _intent(p),
+      fill: filled,
+      outline: !filled,
+      tone: !filled
+          ? ButtonTone.neutral
+          : _color(c, p, 'color') == null
+          ? ButtonTone.accent
+          : ButtonTone.danger,
+      size: height == null
+          ? c.metrics.control
+          : ControlSize.values.firstWhere((s) => s.height >= height),
+      expand: true,
+      touchTarget: false,
+    );
+  },
 
   // Menus.
   'MenuSurface': (c, p, run) => MenuSurface(
@@ -445,7 +462,7 @@ final Map<String, NodeBuilder> registry = {
   ),
   'ObscuredField': (c, p, run) {
     final (controller, focus) = _fieldState(run, p);
-    return ObscuredField(
+    return Field(
       key: _key(p),
       controller: controller,
       focusNode: focus,
@@ -454,6 +471,8 @@ final Map<String, NodeBuilder> registry = {
       onChanged: _valueCallback<String>(run, p, 'onChanged'),
       onSubmitted: _valueCallback<String>(run, p, 'onSubmitted'),
       semanticLabel: _str(p, 'semanticLabel'),
+      obscured: true,
+      size: c.metrics.listRow,
     );
   },
   'SearchField': (c, p, run) {

@@ -198,7 +198,7 @@
   --bb-hover-bg: var(--bb-accent);
   --bb-hover-bg-hover: var(--bb-accent-hover);
   --bb-hover-bg-pressed: var(--bb-accent-hover);
-  --bb-btn-ink: var(--bb-accent-ink);
+  --bb-btn-ink: var(--bb-on-accent);
 }
 .bb-btn-primary:disabled {
   --bb-hover-bg: var(--bb-bg-tertiary);
@@ -379,7 +379,7 @@
   background: var(--bb-bg-elevated);
   border: var(--bb-stroke-hair) solid var(--bb-border-subtle);
   border-radius: var(--bb-radius-md);
-  box-shadow: var(--bb-seam-hover);
+  box-shadow: var(--bb-shadow-hover);
   color: var(--bb-text-primary);
   white-space: pre-wrap;
   pointer-events: none;
@@ -731,11 +731,11 @@
   --bb-hover-bg: var(--bb-dlg-base);
   --bb-hover-bg-hover: color-mix(in srgb, var(--bb-dlg-base) calc(var(--bb-alpha-strong) * 100%), transparent);
   --bb-hover-bg-pressed: var(--bb-dlg-base);
-  color: light-dark(var(--bb-bg-primary), var(--bb-accent-ink));
+  color: light-dark(var(--bb-bg-primary), var(--bb-on-accent));
 }
 .bb-dialog-btn[data-filled][data-accent] {
   --bb-hover-bg-hover: var(--bb-accent-hover);
-  color: var(--bb-accent-ink);
+  color: var(--bb-on-accent);
 }
 .bb-dialog-btn[data-filled]:disabled {
   --bb-hover-bg: var(--bb-bg-tertiary);

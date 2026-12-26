@@ -46,10 +46,10 @@ void main() {
   ) async {
     const ping = Ping();
     final controls = <Widget Function(Intent)>[
-      (i) => IconBtn(Ico.check, intent: i, semanticLabel: 'x'),
-      (i) => PrimaryButton(label: 'x', intent: i),
-      (i) => SecondaryButton(label: 'x', intent: i),
-      (i) => TextBtn('x', intent: i),
+      (i) => Button.icon(Ico.check, intent: i, semanticLabel: 'x'),
+      (i) => Button.primary(label: 'x', intent: i),
+      (i) => Button.secondary(label: 'x', intent: i),
+      (i) => Button.quiet(label: 'x', intent: i),
       (i) => MenuItem(label: 'x', intent: i),
       (i) => ToolButton(icon: Ico.check, tooltip: 'x', intent: i),
     ];
@@ -125,7 +125,7 @@ void main() {
       ),
     );
     expect(find.text('Saved'), findsOneWidget);
-    await t.tap(find.byType(IconBtn));
+    await t.tap(find.byType(Button));
     await t.pump();
     expect(find.text('Saved'), findsNothing);
     expect(told, 1);
@@ -135,7 +135,7 @@ void main() {
     await _pump(
       t,
       Builder(
-        builder: (context) => PrimaryButton(
+        builder: (context) => Button.primary(
           label: 'Open',
           intent: const Ping(),
           size: ControlSize.md,
@@ -145,7 +145,7 @@ void main() {
     final context = t.element(find.text('Open'));
     showModalPanel<void>(
       context,
-      (_) => const IconBtn(
+      (_) => const Button.icon(
         Ico.close,
         key: ValueKey('close'),
         intent: DismissIntent(),
@@ -171,7 +171,7 @@ void main() {
             PaletteCommand(id: 'go', title: 'Go there', intent: Ping('go')),
           ],
           child: Builder(
-            builder: (context) => PrimaryButton(
+            builder: (context) => Button.primary(
               label: 'Open',
               intent: const OpenCommandPaletteIntent(),
             ),
@@ -209,7 +209,7 @@ void main() {
               child: Builder(
                 builder: (context) {
                   enabled = intentHandler(context, intent) != null;
-                  return const TextBtn('Go', intent: intent);
+                  return const Button.quiet(label: 'Go', intent: intent);
                 },
               ),
             );

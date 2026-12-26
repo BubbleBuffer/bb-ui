@@ -96,7 +96,7 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
           width: Widths.form,
           child: SettingsHeading(
             'Sync',
-            action: TextBtn('Add', icon: Ico.plus, intent: pressed),
+            action: Button.quiet(label: 'Add', icon: Ico.plus, intent: pressed),
           ),
         ),
       ),
@@ -115,7 +115,11 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
           child: SectionHeader(
             'Today',
             subtitle: 'Three things left',
-            trailing: TextBtn('Add', icon: Ico.plus, intent: pressed),
+            trailing: Button.quiet(
+              label: 'Add',
+              icon: Ico.plus,
+              intent: pressed,
+            ),
           ),
         ),
       ),

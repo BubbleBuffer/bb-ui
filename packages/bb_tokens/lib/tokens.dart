@@ -7,8 +7,10 @@
 import 'package:flutter/widgets.dart';
 
 import 'src/bb_tokens.g.dart';
+import 'src/touch_reach.dart';
 
 export 'src/bb_tokens.g.dart';
+export 'src/touch_reach.dart';
 
 /// Bundled fonts used identically on every platform and in golden tests.
 String sansFamily = 'Atkinson Hyperlegible Next';
@@ -122,8 +124,8 @@ class AppColors {
     required this.inlineCodeText,
     required this.overlay,
     required this.desk,
-    required this.accentText,
     required this.accentInk,
+    required this.onAccent,
     required this.focus,
     required this.thread,
     required this.threadStrong,
@@ -132,14 +134,14 @@ class AppColors {
     required this.attnBg,
     required this.dangerBg,
     required this.pawBg,
-    required this.rail,
-    required this.rail2,
-    required this.railInk,
-    required this.railMuted,
-    required this.railLine,
-    required this.seam,
-    required this.seamHover,
-    required this.stack,
+    required this.darkRail,
+    required this.darkRail2,
+    required this.darkRailInk,
+    required this.darkRailMuted,
+    required this.darkRailLine,
+    required this.shadow,
+    required this.shadowHover,
+    required this.shadowStack,
     ProfileColors? palette,
     Color? stage,
   }) : palette = palette ?? (dark ? ProfileColors.dark : ProfileColors.light),
@@ -181,10 +183,10 @@ class AppColors {
   final Color stage;
 
   /// Accent-coloured text on a surface.
-  final Color accentText;
+  final Color accentInk;
 
   /// Ink on an accent fill.
-  final Color accentInk;
+  final Color onAccent;
   final Color focus;
   final Color thread;
   final Color threadStrong;
@@ -193,12 +195,18 @@ class AppColors {
   final Color attnBg;
   final Color dangerBg;
   final Color pawBg;
-  final Color rail;
-  final Color rail2;
-  final Color railInk;
-  final Color railMuted;
-  final Color railLine;
-  final List<BoxShadow> seam, seamHover, stack;
+
+  /// The rail that is dark in both themes. The chat theme's `rail` follows the
+  /// theme instead.
+  final Color darkRail;
+  final Color darkRail2;
+  final Color darkRailInk;
+  final Color darkRailMuted;
+  final Color darkRailLine;
+
+  /// The shadow of a raised surface, of one under the pointer or in a popover,
+  /// and of a panel over the page.
+  final List<BoxShadow> shadow, shadowHover, shadowStack;
 
   /// The outline of a block: ink in light, a light line in dark.
   Color get edge => dark ? Color.lerp(thread, threadStrong, .3)! : textPrimary;
@@ -207,10 +215,6 @@ class AppColors {
   Color get side => dark
       ? Color.lerp(bgTertiary, const Color(0xFF000000), .25)!
       : Color.lerp(bgTertiary, textPrimary, .12)!;
-
-  // Compatibility for screens that still refer to the old shadow names.
-  List<BoxShadow> get shadowMenu => seamHover;
-  List<BoxShadow> get shadowSmall => seam;
 
   static final light = _appColors(ProfileColors.light, dark: false);
 
@@ -279,8 +283,8 @@ AppColors _pawthColors(
     inlineCodeText: f.accentText,
     overlay: p.scrim,
     desk: f.canvas,
-    accentText: f.accentText,
-    accentInk: f.accentInk,
+    accentInk: f.accentText,
+    onAccent: f.accentInk,
     focus: dark ? f.focus : f.accentText,
     thread: f.boundary,
     threadStrong: f.boundaryStrong,
@@ -289,14 +293,14 @@ AppColors _pawthColors(
     attnBg: d.attention,
     dangerBg: d.danger,
     pawBg: p.pawTint,
-    rail: p.scratchRail,
-    rail2: p.scratchRail2,
-    railInk: p.scratchRailInk,
-    railMuted: p.scratchRailMuted,
-    railLine: p.scratchRailLine,
-    seam: p.shadow,
-    seamHover: p.shadowHover,
-    stack: p.shadowStack,
+    darkRail: p.scratchRail,
+    darkRail2: p.scratchRail2,
+    darkRailInk: p.scratchRailInk,
+    darkRailMuted: p.scratchRailMuted,
+    darkRailLine: p.scratchRailLine,
+    shadow: p.shadow,
+    shadowHover: p.shadowHover,
+    shadowStack: p.shadowStack,
   );
 }
 
@@ -330,8 +334,8 @@ AppColors _appColors(ProfileColors p, {required bool dark}) => AppColors(
   inlineCodeText: p.codeInk,
   overlay: p.scrim,
   desk: p.desk,
-  accentText: p.accentText,
-  accentInk: p.accentInk,
+  accentInk: p.accentText,
+  onAccent: p.accentInk,
   focus: p.focus,
   thread: p.thread,
   threadStrong: p.threadStrong,
@@ -340,14 +344,14 @@ AppColors _appColors(ProfileColors p, {required bool dark}) => AppColors(
   attnBg: p.attention,
   dangerBg: p.danger,
   pawBg: p.pawTint,
-  rail: p.scratchRail,
-  rail2: p.scratchRail2,
-  railInk: p.scratchRailInk,
-  railMuted: p.scratchRailMuted,
-  railLine: p.scratchRailLine,
-  seam: p.shadow,
-  seamHover: p.shadowHover,
-  stack: p.shadowStack,
+  darkRail: p.scratchRail,
+  darkRail2: p.scratchRail2,
+  darkRailInk: p.scratchRailInk,
+  darkRailMuted: p.scratchRailMuted,
+  darkRailLine: p.scratchRailLine,
+  shadow: p.shadow,
+  shadowHover: p.shadowHover,
+  shadowStack: p.shadowStack,
 );
 
 // ---------------------------------------------------------------------------
@@ -1167,12 +1171,24 @@ class AppTheme extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<AppTheme>()!;
 
   @override
+  InheritedElement createElement() => _AppThemeElement(this);
+
+  @override
   bool updateShouldNotify(AppTheme old) =>
       old.colors != colors ||
       old.density != density ||
       old.shape != shape ||
       old.typeScale != typeScale ||
       old.metricsOverride != metricsOverride;
+}
+
+/// Puts the [TouchReachHost] around the theme's child, which keeps [AppTheme]
+/// const.
+class _AppThemeElement extends InheritedElement {
+  _AppThemeElement(AppTheme super.widget);
+
+  @override
+  Widget build() => TouchReachHost(child: super.build());
 }
 
 extension ThemeX on BuildContext {

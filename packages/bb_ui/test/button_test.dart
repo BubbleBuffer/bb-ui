@@ -4,11 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'ping_support.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Density density = Density.pointer,
+}) async {
   await tester.pumpWidget(
     AppTheme(
       colors: AppColors.light,
-      density: Density.pointer,
+      density: density,
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Align(alignment: Alignment.topLeft, child: child),
@@ -78,6 +82,28 @@ void main() {
     }
   });
 
+  testWidgets('without a size a button fits the density', (t) async {
+    const go = Run(null);
+    final buttons = <String, (Widget, double, double)>{
+      'filled': (const Button.primary(label: 'Go', intent: go), 36, 48),
+      'outlined': (const Button.secondary(label: 'Go', intent: go), 36, 48),
+      'quiet': (const Button.quiet(label: 'Go', intent: go), 28, 28),
+      'icon': (const Button.icon(Ico.plus, intent: go), 28, 28),
+      'given': (
+        const Button.primary(label: 'Go', intent: go, size: ControlSize.md),
+        32,
+        32,
+      ),
+    };
+    for (final MapEntry(key: name, value: (button, pointer, touch))
+        in buttons.entries) {
+      await _pump(t, button);
+      expect(t.getSize(find.byType(Hover)).height, pointer, reason: name);
+      await _pump(t, button, density: Density.touch);
+      expect(t.getSize(find.byType(Hover)).height, touch, reason: name);
+    }
+  });
+
   testWidgets('busy shows a Spinner and does not invoke', (t) async {
     var runs = 0;
     await _pump(
@@ -91,52 +117,5 @@ void main() {
     await t.tap(find.byType(Hover));
     await t.pump();
     expect(runs, 0);
-  });
-
-  testWidgets('forwards mark as their own type and a direct Button as Button', (
-    t,
-  ) async {
-    final controls = <(String, Widget, Type)>[
-      (
-        'PrimaryButton',
-        const PrimaryButton(label: 'Go', intent: Ping()),
-        PrimaryButton,
-      ),
-      (
-        'SecondaryButton',
-        const SecondaryButton(label: 'Go', intent: Ping()),
-        SecondaryButton,
-      ),
-      (
-        'OutlineButton',
-        const OutlineButton(label: 'Go', intent: Ping()),
-        OutlineButton,
-      ),
-      ('TextBtn', const TextBtn('Go', intent: Ping()), TextBtn),
-      (
-        'IconBtn',
-        const IconBtn(Ico.plus, intent: Ping(), semanticLabel: 'Go'),
-        IconBtn,
-      ),
-      (
-        'DialogButton',
-        const DialogButton(label: 'Go', intent: Ping()),
-        DialogButton,
-      ),
-      ('Button', const Button(label: 'Go', intent: Ping()), Button),
-      (
-        'Button.icon',
-        const Button.icon(Ico.plus, intent: Ping(), semanticLabel: 'Go'),
-        Button,
-      ),
-    ];
-    for (final (name, widget, control) in controls) {
-      await _pump(t, widget);
-      expect(
-        t.widget<ControlMark>(find.byType(ControlMark)).control,
-        control,
-        reason: name,
-      );
-    }
   });
 }

@@ -36,8 +36,8 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
             title: 'Offline',
             message: 'Changes are kept on this device.',
             actions: [
-              TextBtn('Retry', intent: pressed),
-              TextBtn('Details', intent: pressed),
+              Button.quiet(label: 'Retry', intent: pressed),
+              Button.quiet(label: 'Details', intent: pressed),
             ],
           ),
         ),
@@ -84,8 +84,8 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
                     ),
                   ),
                 ),
-                TextBtn(
-                  'Show again',
+                Button.quiet(
+                  label: 'Show again',
                   intent: RunIntent(
                     (ctx) => Actions.maybeInvoke(ctx, put(round + 1)),
                   ),
@@ -112,7 +112,7 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
             icon: Ico.inbox,
             title: 'Nothing here yet',
             message: 'Add a first note to start.',
-            action: PrimaryButton(label: 'New note', intent: pressed),
+            action: Button.primary(label: 'New note', intent: pressed),
           ),
         ),
       ),

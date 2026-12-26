@@ -39,7 +39,7 @@ import 'package:bb_ui/chat.dart';
 
 - Each chapter is a `MarkedRow` (key `outline-contents-chapter-<id>`) with its title, and its date range and decision or gist beneath.
 - Each section is a row under its chapter, tapping it calls `onSection`.
-- The chapter or section at `where` shows a "you're here" tag (`_HereTag`) in `accentText`. The chapter tag shows when the reader is on the chapter and not on a section.
+- The chapter or section at `where` shows a "you're here" tag (`_HereTag`) in `accentInk`. The chapter tag shows when the reader is on the chapter and not on a section.
 - Tapping a chapter closes the sheet and calls `onChapter`.
 
 `OutlineControllerContents.showContents(context)` (in `outline_list.dart`) calls it with the controller's `outline`, `where.value`, `openChapter` and `openSection`.
@@ -51,7 +51,7 @@ import 'package:bb_ui/chat.dart';
 ## Theme roles
 
 Strip: `colors.bgSecondary` (background), `colors.border` (bottom rule), `colors.textPrimary` (chapter title), `colors.textTertiary` (section, "Contents ▾"), `colors.accent` (fallback dot), `typeScale.ui`, `Layout.gutter`.
-Contents sheet: `colors.textPrimary`, `colors.textTertiary`, `colors.accentText` (the "you're here" tag), `typeScale.uiSmall`, `typeScale.ui`.
+Contents sheet: `colors.textPrimary`, `colors.textTertiary`, `colors.accentInk` (the "you're here" tag), `typeScale.uiSmall`, `typeScale.ui`.
 
 ## Size classes
 

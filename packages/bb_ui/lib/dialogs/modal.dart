@@ -11,7 +11,6 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../fields/fields.dart';
-import '../foundation/local_intent.dart';
 import '../foundation/pop_in.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
@@ -181,151 +180,75 @@ class ConfirmBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ty = context.type;
-    final ok = DialogButton(
+    final ok = Button(
       key: const ValueKey('confirm-ok'),
       label: confirmLabel,
-      color: danger ? c.palette.dangerInk : null,
-      filled: true,
-      intent: LocalIntent(() => onDone(true)),
+      tone: danger ? ButtonTone.danger : ButtonTone.accent,
+      intent: Run(() => onDone(true)),
+      fill: true,
+      outline: false,
+      expand: true,
     );
-    final cancel = DialogButton(
+    final cancel = Button.secondary(
       key: const ValueKey('confirm-cancel'),
       label: cancelLabel,
-      intent: LocalIntent(() => onDone(false)),
-    );
-    return LocalActions(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          Space.xl,
-          Space.xl,
-          Space.xl,
-          Space.lg,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: tsDisplay(
-                context.type.h3,
-                c.textPrimary,
-                weight: Weight.display,
-              ),
-            ),
-            if (message != null) ...[
-              const Gap(Space.xs),
-              Text(
-                message!,
-                textAlign: TextAlign.center,
-                style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
-              ),
-            ],
-            const Gap(Space.lg),
-            if (sideBySide)
-              LayoutBuilder(
-                builder: (context, box) {
-                  if (box.maxWidth < 2 * _minButtonWidth + Space.sm) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [ok, const Gap(Space.sm), cancel],
-                    );
-                  }
-                  return Row(
-                    children: [
-                      Expanded(child: cancel),
-                      const Gap(Space.sm),
-                      Expanded(child: ok),
-                    ],
-                  );
-                },
-              )
-            else ...[
-              ok,
-              const Gap(Space.sm),
-              cancel,
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A full-width dialog button forwarding to [Button]: [filled] without a
-/// [color] is [Button.primary], [filled] with a [color] is
-/// [Button.destructive] and an outlined button is [Button.secondary].
-class DialogButton extends StatelessWidget {
-  const DialogButton({
-    super.key,
-    required this.label,
-    required this.intent,
-    this.color,
-    this.filled = false,
-    this.height,
-  });
-  final String label;
-  final Intent intent;
-
-  /// Any colour now means the destructive look; the value itself is no longer
-  /// used.
-  final Color? color;
-  final bool filled;
-
-  /// The minimum height; null uses the theme's control size. A value is mapped
-  /// to the nearest `ControlSize` (a tie takes the smaller).
-  final double? height;
-
-  static ControlSize _nearestControlSize(double height) {
-    var nearest = ControlSize.values.first;
-    var distance = (nearest.height - height).abs();
-    for (final candidate in ControlSize.values.skip(1)) {
-      final next = (candidate.height - height).abs();
-      if (next < distance) {
-        nearest = candidate;
-        distance = next;
-      }
-    }
-    return nearest;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final requested = height;
-    final controlSize = requested == null
-        ? context.metrics.control
-        : _nearestControlSize(requested);
-    if (!filled) {
-      return Button.secondary(
-        label: label,
-        intent: intent,
-        size: controlSize,
-        expand: true,
-        touchTarget: false,
-        markAs: DialogButton,
-        controlKey: key,
-      );
-    }
-    if (color == null) {
-      return Button.primary(
-        label: label,
-        intent: intent,
-        size: controlSize,
-        expand: true,
-        touchTarget: false,
-        markAs: DialogButton,
-        controlKey: key,
-      );
-    }
-    return Button.destructive(
-      label: label,
-      intent: intent,
-      size: controlSize,
+      intent: Run(() => onDone(false)),
       expand: true,
-      touchTarget: false,
-      markAs: DialogButton,
-      controlKey: key,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Space.xl,
+        Space.xl,
+        Space.xl,
+        Space.lg,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: tsDisplay(
+              context.type.h3,
+              c.textPrimary,
+              weight: Weight.display,
+            ),
+          ),
+          if (message != null) ...[
+            const Gap(Space.xs),
+            Text(
+              message!,
+              textAlign: TextAlign.center,
+              style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
+            ),
+          ],
+          const Gap(Space.lg),
+          if (sideBySide)
+            LayoutBuilder(
+              builder: (context, box) {
+                if (box.maxWidth < 2 * _minButtonWidth + Space.sm) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [ok, const Gap(Space.sm), cancel],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: cancel),
+                    const Gap(Space.sm),
+                    Expanded(child: ok),
+                  ],
+                );
+              },
+            )
+          else ...[
+            ok,
+            const Gap(Space.sm),
+            cancel,
+          ],
+        ],
+      ),
     );
   }
 }
@@ -384,7 +307,7 @@ class ScreenScaffold extends StatelessWidget {
                 children: [
                   const Gap(Space.xxs),
                   RouteDismissActions(
-                    child: IconBtn(
+                    child: Button.icon(
                       Ico.chevronLeft,
                       key: const ValueKey('screen-back'),
                       intent: const DismissIntent(),

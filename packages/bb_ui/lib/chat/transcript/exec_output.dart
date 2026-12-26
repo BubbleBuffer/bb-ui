@@ -7,9 +7,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../theme/theme.dart';
 
 /// The default number of output lines shown before "Show all".
@@ -136,27 +135,27 @@ class _ExecOutputState extends State<ExecOutput> {
         : 'Show all $total lines';
     final buttons = <Widget>[
       if (lines.isNotEmpty && (clamped || _expanded))
-        TouchActions(
+        TouchRoom(
           tall: true,
-          child: TextBtn(
-            showAllLabel,
+          child: Button.quiet(
+            label: showAllLabel,
             color: t.muted,
             size: ControlSize.xs,
-            intent: LocalIntent(() {
+            intent: Run(() {
               setState(() => _expanded = !_expanded);
               if (_expanded) widget.onShowAll?.call();
             }),
           ),
         ),
       if (widget.onOpenFull != null)
-        TouchActions(
+        TouchRoom(
           tall: true,
-          child: TextBtn(
-            'Open full output',
+          child: Button.quiet(
+            label: 'Open full output',
             icon: Ico.terminal,
             color: t.muted,
             size: ControlSize.xs,
-            intent: LocalIntent(widget.onOpenFull!),
+            intent: Run(widget.onOpenFull!),
           ),
         ),
     ];

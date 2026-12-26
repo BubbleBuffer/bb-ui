@@ -1,3 +1,4 @@
+import 'package:bb_ui/bb_ui.dart' show PlainField;
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat/chrome/command_key.dart';
 import 'package:flutter/foundation.dart';
@@ -350,6 +351,56 @@ void main() {
       await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
       await tester.pumpAndSettle();
       expect(controller.hidden, isTrue);
+    });
+
+    testWidgets('compact: what the rail covers is out of reach, and gets its '
+        'focus back', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final controller = RailController();
+      final text = TextEditingController();
+      final focus = FocusNode();
+      addTearDown(text.dispose);
+      addTearDown(controller.dispose);
+      addTearDown(focus.dispose);
+      await pumpChrome(
+        tester,
+        RailLayout(
+          controller: controller,
+          rail: _rail(),
+          child: Align(
+            alignment: Alignment.bottomLeft,
+            child: PlainField(
+              controller: text,
+              focusNode: focus,
+              placeholder: 'Message',
+              style: const TextStyle(fontSize: 14),
+            ),
+          ),
+        ),
+        size: const Size(390, 640),
+      );
+      final field = find.byType(EditableText);
+      await tester.enterText(field, 'half a thought');
+      await tester.pump();
+      final state = tester.state(field);
+      expect(focus.hasFocus, isTrue);
+      final reader = find.semantics.byValue('half a thought');
+      expect(reader, findsOne);
+
+      controller.show(SizeClass.compact);
+      await tester.pumpAndSettle();
+      expect(reader, findsNothing);
+      for (var i = 0; i < 20; i++) {
+        expect(focus.hasFocus, isFalse);
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      }
+
+      controller.hide(SizeClass.compact);
+      await tester.pumpAndSettle();
+      expect(focus.hasFocus, isTrue);
+      expect(reader, findsOne);
+      expect(tester.state(field), same(state));
+      semantics.dispose();
     });
 
     testWidgets('compact: a sliding screen opened from the menu button and '

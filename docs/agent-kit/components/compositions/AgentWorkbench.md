@@ -50,7 +50,7 @@ import 'package:bb_ui/chat.dart';
 - `canvas`: the desk behind the sheets (`agent_workbench.dart:366`).
 - `surface`: the sheet and the compact sheet (`:497`, `:507`).
 - `radii.sheet`: the sheet's top corners (`:500`).
-- `colors.stack`: the sheet's shadow. `colors` is bb-ui's `AppColors`.
+- `colors.shadowStack`: the sheet's shadow. `colors` is bb-ui's `AppColors`.
 - `typeScale.ui`, `faint`, `muted`: the "Loading…" and empty-state text (`:565`, `:574`).
 - `dangerInk`: the ledger's cancel error (`:549`).
 

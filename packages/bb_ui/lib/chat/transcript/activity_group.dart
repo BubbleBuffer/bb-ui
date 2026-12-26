@@ -12,7 +12,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/kit_parts.dart' show shortenPath;
 import '../shared/row_parts.dart';
 import '../status/status.dart';
@@ -175,36 +174,31 @@ class _ActivityGroupViewState extends State<ActivityGroupView> {
               offset: const Offset(_summaryNudge, 0),
               child: TouchArea(
                 minHeight: isTouch(context) ? ControlSize.xl.height : 0,
-                child: LocalActions(
-                  enabled: true,
-                  child: Pressable(
-                    intent: LocalIntent(
-                      () => setState(() => _toggled = !_open),
-                    ),
-                    control: ActivityGroupView,
-                    touchTarget: false,
-                    lift: 0,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Space.xs,
-                      vertical: isTouch(context) ? Space.sm : Space.xs,
-                    ),
-                    semanticLabel: summary,
-                    expanded: _open,
-                    builder: (context, state) => Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        DisclosureChevron(open: _open),
-                        const Gap(Space.xs),
-                        Flexible(
-                          child: Text(
-                            summary,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: ts(t.typeScale.uiSmall, t.faint),
-                          ),
+                child: Pressable(
+                  intent: Run(() => setState(() => _toggled = !_open)),
+                  control: ActivityGroupView,
+                  touchTarget: false,
+                  lift: 0,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Space.xs,
+                    vertical: isTouch(context) ? Space.sm : Space.xs,
+                  ),
+                  semanticLabel: summary,
+                  expanded: _open,
+                  builder: (context, state) => Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      DisclosureChevron(open: _open),
+                      const Gap(Space.xs),
+                      Flexible(
+                        child: Text(
+                          summary,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: ts(t.typeScale.uiSmall, t.faint),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -305,20 +299,17 @@ class ThoughtLine extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: canOpen
-              ? LocalActions(
-                  enabled: true,
-                  child: Pressable(
-                    intent: LocalIntent(onToggle),
-                    control: ThoughtLine,
-                    touchTarget: false,
-                    lift: 0,
-                    padding: EdgeInsets.symmetric(
-                      vertical: isTouch(context) ? Space.sm : Space.xxs,
-                    ),
-                    semanticLabel: label,
-                    expanded: open,
-                    builder: (context, state) => line,
+              ? Pressable(
+                  intent: Run(onToggle),
+                  control: ThoughtLine,
+                  touchTarget: false,
+                  lift: 0,
+                  padding: EdgeInsets.symmetric(
+                    vertical: isTouch(context) ? Space.sm : Space.xxs,
                   ),
+                  semanticLabel: label,
+                  expanded: open,
+                  builder: (context, state) => line,
                 )
               : Semantics(
                   button: false,
@@ -406,109 +397,106 @@ class EvidenceRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        LocalActions(
-          enabled: tap != null,
-          child: Pressable(
-            intent: tap == null ? null : LocalIntent(tap),
-            control: EvidenceRow,
-            touchTarget: false,
-            lift: 0,
-            padding: const EdgeInsets.symmetric(
-              horizontal: Space.xs,
-              vertical: Space.xxs,
+        Pressable(
+          intent: tap == null ? null : Run(tap),
+          control: EvidenceRow,
+          touchTarget: false,
+          lift: 0,
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.xs,
+            vertical: Space.xxs,
+          ),
+          semanticLabel: '${spec.verb} ${spec.target}',
+          expanded: expandable ? open : null,
+          builder: (context, state) => Padding(
+            // Centres a one-line row in its minimum height.
+            padding: EdgeInsets.symmetric(
+              vertical: (rowHeight - lineHeight) / 2,
             ),
-            semanticLabel: '${spec.verb} ${spec.target}',
-            expanded: expandable ? open : null,
-            builder: (context, state) => Padding(
-              // Centres a one-line row in its minimum height.
-              padding: EdgeInsets.symmetric(
-                vertical: (rowHeight - lineHeight) / 2,
-              ),
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final chevron = SizedBox(
-                    width: _chevronSlot,
-                    height: lineHeight,
-                    child: expandable && tap != null
-                        ? Align(
-                            alignment: Alignment.centerLeft,
-                            child: DisclosureChevron(
-                              open: open,
-                              size: IconSize.xs,
-                            ),
-                          )
-                        : null,
-                  );
-                  final verbStyle = monoStyle(t.typeScale.codeSmall, t.faint);
-                  final targetText = Text(
-                    showWhole ? spec.openTarget : spec.target,
-                    maxLines: showWhole ? null : 1,
-                    overflow: showWhole
-                        ? TextOverflow.visible
-                        : TextOverflow.ellipsis,
-                    style: targetStyle,
-                  );
-                  // On a phone a name wider than its column takes the first
-                  // line with the result; the text goes below it, from the
-                  // name's left edge, across the whole width.
-                  final stacked =
-                      compact &&
-                      spec.target != spec.verb &&
-                      _textWidth(context, spec.verb, verbStyle) > verbWidth;
-                  if (stacked) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            chevron,
-                            Expanded(
-                              child: Text(
-                                spec.verb,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: verbStyle,
-                              ),
-                            ),
-                            if (meta != null) ...[const Gap(Space.sm), meta],
-                          ],
-                        ),
-                        Padding(
-                          padding: EdgeInsets.only(left: _chevronSlot),
-                          child: targetText,
-                        ),
-                      ],
-                    );
-                  }
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      chevron,
-                      // The verb keeps its whole name (a tool's own name can
-                      // be long); the target gives way to it.
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minWidth: verbWidth,
-                          maxWidth: math.max(
-                            verbWidth,
-                            box.maxWidth * KitSizes.activityVerbShare,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final chevron = SizedBox(
+                  width: _chevronSlot,
+                  height: lineHeight,
+                  child: expandable && tap != null
+                      ? Align(
+                          alignment: Alignment.centerLeft,
+                          child: DisclosureChevron(
+                            open: open,
+                            size: IconSize.xs,
                           ),
-                        ),
-                        child: Text(
-                          spec.verb,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: verbStyle,
-                        ),
+                        )
+                      : null,
+                );
+                final verbStyle = monoStyle(t.typeScale.codeSmall, t.faint);
+                final targetText = Text(
+                  showWhole ? spec.openTarget : spec.target,
+                  maxLines: showWhole ? null : 1,
+                  overflow: showWhole
+                      ? TextOverflow.visible
+                      : TextOverflow.ellipsis,
+                  style: targetStyle,
+                );
+                // On a phone a name wider than its column takes the first
+                // line with the result; the text goes below it, from the
+                // name's left edge, across the whole width.
+                final stacked =
+                    compact &&
+                    spec.target != spec.verb &&
+                    _textWidth(context, spec.verb, verbStyle) > verbWidth;
+                if (stacked) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          chevron,
+                          Expanded(
+                            child: Text(
+                              spec.verb,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: verbStyle,
+                            ),
+                          ),
+                          if (meta != null) ...[const Gap(Space.sm), meta],
+                        ],
                       ),
-                      const Gap(Space.sm),
-                      Expanded(child: targetText),
-                      if (meta != null) ...[const Gap(Space.sm), meta],
+                      Padding(
+                        padding: EdgeInsets.only(left: _chevronSlot),
+                        child: targetText,
+                      ),
                     ],
                   );
-                },
-              ),
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    chevron,
+                    // The verb keeps its whole name (a tool's own name can
+                    // be long); the target gives way to it.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minWidth: verbWidth,
+                        maxWidth: math.max(
+                          verbWidth,
+                          box.maxWidth * KitSizes.activityVerbShare,
+                        ),
+                      ),
+                      child: Text(
+                        spec.verb,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: verbStyle,
+                      ),
+                    ),
+                    const Gap(Space.sm),
+                    Expanded(child: targetText),
+                    if (meta != null) ...[const Gap(Space.sm), meta],
+                  ],
+                );
+              },
             ),
           ),
         ),

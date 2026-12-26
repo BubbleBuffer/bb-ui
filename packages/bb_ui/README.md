@@ -22,7 +22,7 @@ LayoutBuilder(
     child: AppTheme(
       colors: AppColors.light,
       density: Density.forPlatform(defaultTargetPlatform),
-      child: PrimaryButton(label: 'Save', intent: const SaveIntent()),
+      child: Button.primary(label: 'Save', intent: const SaveIntent()),
     ),
   ),
 )
@@ -135,15 +135,19 @@ Button.primary(label: 'Save', intent: Run(save))
 Toggle(value: on, intent: (value) => Run(() => setOn(value)))
 ```
 
-A button or row shows busy while the future of its `Run` is at work, and
-`Run(null)` is disabled. A `Run` has no name
+A button, row, toggle, checkbox, select or segmented control shows busy and
+ignores taps while the future of its `Run` is at work, and
+`Run(null)` is disabled. When the future fails, the control says so for a
+moment. Where a control shows another item after a rebuild, or
+two controls do one thing, name the action: `Run(() => download(file), id:
+file.path)`. A `Run` has no type of its own
 tools can use, so give a control you want to test or address a
 `ValueKey<String>`. Name the action with an Intent of your own when a
 shortcut or the command palette runs it too, or when something above the
 control decides whether it can run.
 
-A command control (`IconBtn`,
-`PrimaryButton`, `MenuItem`, `ToolButton`, rows, chips) takes an `intent`; a
+A command control (`Button`,
+`MenuItem`, `ToolButton`, rows, chips) takes an `intent`; a
 value control (`Toggle`, `Segmented`, `SelectButton`, `SwatchGrid`,
 `DisplayPicker`, `BbSlider`, `StacksCheckbox`) takes `intent: (value) =>
 Intent`. The control looks the Intent up through `Actions`: with an enabled
@@ -156,7 +160,7 @@ class SaveIntent extends Intent { const SaveIntent(); }
 
 Actions(
   actions: {SaveIntent: CallbackAction<SaveIntent>(onInvoke: (_) => save())},
-  child: PrimaryButton(label: 'Save', intent: const SaveIntent()),
+  child: Button.primary(label: 'Save', intent: const SaveIntent()),
 )
 ```
 
@@ -207,7 +211,8 @@ Behaviour a component can carry itself is on once the app places one wrapper:
 its `intent` through `Actions`, owns disabled and busy state, the `Hover`
 surface (hover, press, focus and selected fill), the `ControlMark` tools read,
 the optional `AppTooltip`, one button `Semantics` node and, on touch, a
-`TouchArea` at the theme's target size. Its `builder` receives a
+`TouchArea` at the theme's target size (`reachTarget` lets that area lie over
+what is around the control instead of taking room). Its `builder` receives a
 `PressableState` and only decides the look.
 
 ```dart
@@ -228,13 +233,14 @@ Pressable(
 `Button` is the one button widget, built on `Pressable`. Three properties
 describe its look: `tone` (`ButtonTone.neutral`, `accent` or `danger`) picks
 the ink, border and fill colour; `fill` turns the filled surface on; and
-`outline` turns the border on. `size` defaults to `ControlSize.xl` for a
-filled or outlined button and `ControlSize.sm` otherwise. `Button.icon` is
-the icon-only form (default `ControlSize.sm`, glyph `IconSize.lg`). `busy`
+`outline` turns the border on. Leave `size` out: a filled or outlined button is
+then `ControlSize.lg` (36), and `xxl` (48) on a touch device. A quiet or
+icon-only one is `sm` (28). By touch it takes presses in an area of 44 around
+that, which takes no room in the layout: it lies over what is beside the button,
+and another control there keeps its own box. `Button.icon` is the icon-only form (glyph
+`IconSize.lg`). `busy`
 shows a `Spinner` in the leading slot (or in place of the glyph) and disables
-the control while keeping its enabled colours. `PrimaryButton`,
-`SecondaryButton`, `OutlineButton`, `DialogButton`, `TextBtn` and `IconBtn`
-forward to `Button`; kept until apps have moved.
+the control while keeping its enabled colours.
 
 | Preset | `tone` | `fill` | `outline` |
 | --- | --- | --- | --- |
@@ -255,6 +261,22 @@ Button.primary(
 
 A direct `Button` takes the same three properties. `color` overrides the ink
 on quiet and icon-only buttons only.
+
+## Field
+
+`Field` is the framed text field, as tall as a filled `Button`. It keeps its own
+text and focus unless given a `controller` or a `focusNode`.
+
+```dart
+Field(label: 'Name', initialValue: name, onBlur: rename)
+Field(label: 'Password', controller: password, obscured: true)
+Field(placeholder: 'Host', leading: Ico.link, error: hostError)
+```
+
+The `label` stands above it and the `hint` below; an `error` takes the hint's
+place, turns the frame red and is announced. `obscured` hides the text and adds
+a button that shows it. `busy` shows a spinner and keeps the focus. With
+`maxLines` it grows with its text. `PlainField` is the bare input.
 
 ## ListRow
 
@@ -287,8 +309,8 @@ ListRow(
 - `InlineOrStacked(main: text, trailing: action)` puts the action beside the
   text while the text still fits at the current width and text size, and
   under it otherwise (a `DeviceRow` uses it).
-- Components take sizes as steps: `IconBtn(size: ControlSize.sm, glyph:
-  IconSize.lg)`, `Icon20(size: IconSize.md)`, `PrimaryButton(size:
+- Components take sizes as steps: `Button.icon(size: ControlSize.sm, glyph:
+  IconSize.lg)`, `Icon20(size: IconSize.md)`, `Button.primary(size:
   ControlSize.xl)`. Text-bearing controls have a minimum height, not a fixed
   one, so large text grows them instead of clipping.
 - Presentation follows the size class: a compact screen gets sheets instead
@@ -386,10 +408,9 @@ everything else, so the dark theme is the whole of a dark-first product.
   facts and a trailing action. A `selected` row has the accent seam.
   `DetailPanel` and `KeyValueRow` describe the selected item.
   `SectionHeader` and `SectionLabel` head a section.
-- Buttons: `PrimaryButton`, `SecondaryButton` (also `danger`) and `TextBtn`
-  take an `icon` from `Ico`; an `intent` with no enabled Action draws the first two disabled and
-  `PrimaryButton(expand: true)` and `SecondaryButton(expand: true)` fill the
-  width; both are as wide as their label otherwise. `CopyableText(inline: true)` and `CopyButton` copy
+- Buttons: `Button` takes an `icon` from `Ico` and is drawn disabled while no
+  enabled Action answers its `intent`. `expand: true` fills the width; it is as
+  wide as its label otherwise. `CopyableText(inline: true)` and `CopyButton` copy
   an identifier. `Keycap` and `KeyChord` draw shortcuts.
 - Code entry: `CodeField` takes upper-case letters and digits in `groups`
   (`[4, 4, 4, 4]`) and inserts the separators as the person types or pastes.
@@ -459,7 +480,7 @@ gesture, `onChangeEnd` on commit, `onChangeCancel` on Escape):
 - `BbSlider`: horizontal continuous or discrete slider with keyboard stepping,
   slider semantics, an `intent` per value and `onChangeEnd`/`onChangeCancel`.
 - `Segmented` and `SegmentOption`: mutually exclusive segment strip with
-  text and/or icon options.
+  text and/or icon options. The segment being applied shows a spinner.
 - `SwatchButton`, `SwatchGrid`, `ColorPickerPanel`, `showColorPicker`
   (`parseHexColor`, `formatHexColor`): HSVA + hex colour picker with
   checkerboard alpha, "none" state, and popover helper.

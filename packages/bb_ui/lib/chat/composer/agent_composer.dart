@@ -22,7 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'mention_source.dart';
@@ -567,7 +566,6 @@ class _AgentComposerState extends State<AgentComposer> {
                   color: c.textPrimary,
                   onKey: _onKey,
                 ),
-                const Gap(Space.sm),
                 _bar(context),
               ],
             ),
@@ -609,7 +607,7 @@ class _AgentComposerState extends State<AgentComposer> {
     final label = widget.running && !widget.showModeToggle
         ? widget.runningSendLabel
         : 'Send';
-    Widget send = PrimaryButton(
+    Widget send = Button.primary(
       key: widget.keys.send,
       label: label,
       size: ControlSize.md,
@@ -665,7 +663,7 @@ class _AgentComposerState extends State<AgentComposer> {
               enabled: widget.onStop != null,
               label: 'Stop',
               onTap: widget.onStop,
-              child: SecondaryButton(
+              child: Button.secondary(
                 key: widget.keys.stop,
                 label: 'Stop',
                 size: ControlSize.md,
@@ -736,7 +734,10 @@ class _AgentComposerState extends State<AgentComposer> {
         final compact =
             constraints.hasBoundedWidth &&
             SizeClass.forWidth(constraints.maxWidth).isCompact;
-        if ((!compact || oneRow) && picks.isNotEmpty) return buttons();
+        const above = EdgeInsets.only(top: Space.sm);
+        if ((!compact || oneRow) && picks.isNotEmpty) {
+          return Padding(padding: above, child: buttons());
+        }
         // The actions keep to the right, on one row when they fit.
         final trailing = Align(
           alignment: Alignment.centerRight,
@@ -747,19 +748,22 @@ class _AgentComposerState extends State<AgentComposer> {
             children: actions,
           ),
         );
-        if (picks.isEmpty) return trailing;
-        // Compact: the picks keep their size on a line of their own.
+        if (picks.isEmpty) return Padding(padding: above, child: trailing);
+        // Compact: the picks keep their size on a line of their own. On touch
+        // the room around their targets is the space between the lines.
+        final touch = context.bb.touch;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (!touch) const Gap(Space.sm),
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: Space.xs,
-              runSpacing: Space.xs,
+              runSpacing: touch ? 0 : Space.xs,
               children: picks,
             ),
-            const Gap(Space.xs),
+            if (!touch) const Gap(Space.xs),
             trailing,
           ],
         );
@@ -974,36 +978,33 @@ class ComposerModeToggle extends StatelessWidget {
 
   Widget _segment(BbTheme t, String label, ComposerMode value) {
     final on = mode == value;
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(() => onChanged(value)),
-        control: ComposerModeToggle,
-        touchTarget: false,
-        semanticLabel: label,
-        selected: on,
-        selectedColor: on ? t.surface : null,
-        borderRadius: BorderRadius.circular(Radii.md),
-        lift: 0,
-        background: on ? t.surface : null,
-        border: Border.all(
-          color: on ? t.colors.edge : kTransparent,
-          width: Stroke.regular,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: ControlSize.xs.height),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text(
-              label,
-              maxLines: 1,
-              style: ts(
-                t.typeScale.uiSmall,
-                on ? t.ink : t.muted,
-                weight: Weight.strong,
-              ),
+    return Pressable(
+      intent: Run(() => onChanged(value)),
+      control: ComposerModeToggle,
+      touchTarget: false,
+      semanticLabel: label,
+      selected: on,
+      selectedColor: on ? t.surface : null,
+      borderRadius: BorderRadius.circular(Radii.md),
+      lift: 0,
+      background: on ? t.surface : null,
+      border: Border.all(
+        color: on ? t.colors.edge : kTransparent,
+        width: Stroke.regular,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: ControlSize.xs.height),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: ts(
+              t.typeScale.uiSmall,
+              on ? t.ink : t.muted,
+              weight: Weight.strong,
             ),
           ),
         ),
@@ -1036,7 +1037,7 @@ class ComposerRefChip extends StatelessWidget {
     final k = key;
     final remove = onRemove;
     final xKey = k is ValueKey ? ValueKey('${k.value}-remove') : null;
-    Widget removeButton() => IconBtn(
+    Widget removeButton() => Button.icon(
       Ico.close,
       key: xKey,
       size: ControlSize.xs,

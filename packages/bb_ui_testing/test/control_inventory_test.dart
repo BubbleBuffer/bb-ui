@@ -84,22 +84,30 @@ void main() {
     final cases = <String, (List<Widget>, List<String>)>{
       'same action twice': (
         [
-          IconBtn(Ico.check, intent: ItemIntent(1), semanticLabel: 'Pick one'),
-          TextBtn('Choose', intent: ItemIntent(1)),
+          Button.icon(
+            Ico.check,
+            intent: ItemIntent(1),
+            semanticLabel: 'Pick one',
+          ),
+          Button.quiet(label: 'Choose', intent: ItemIntent(1)),
         ],
         ['duplicate-action'],
       ),
       'same label, different actions': (
         [
-          const TextBtn('Apply', intent: SaveIntent()),
-          const PrimaryButton(label: 'Apply', intent: CancelIntent()),
+          const Button.quiet(label: 'Apply', intent: SaveIntent()),
+          const Button.primary(label: 'Apply', intent: CancelIntent()),
         ],
         ['look-alike'],
       ),
       'same icon, different actions': (
         [
-          const IconBtn(Ico.check, intent: SaveIntent(), semanticLabel: 'Save'),
-          const IconBtn(
+          const Button.icon(
+            Ico.check,
+            intent: SaveIntent(),
+            semanticLabel: 'Save',
+          ),
+          const Button.icon(
             Ico.check,
             intent: CancelIntent(),
             semanticLabel: 'Cancel',
@@ -110,29 +118,52 @@ void main() {
       'a toggle and a button on one state': (
         [
           Toggle(value: false, intent: FlagIntent.new),
-          const TextBtn('Switch off', intent: FlagIntent(false)),
+          const Button.quiet(label: 'Switch off', intent: FlagIntent(false)),
         ],
         ['toggle-shadow'],
       ),
       'unequal intents of one type that hash by identity': (
         [
-          const TextBtn('Open a', intent: OpenIntent(1)),
-          const TextBtn('Open b', intent: OpenIntent(2)),
+          const Button.quiet(label: 'Open a', intent: OpenIntent(1)),
+          const Button.quiet(label: 'Open b', intent: OpenIntent(2)),
         ],
         ['identity-intent'],
       ),
       'unequal intents of one type with value equality': (
         [
-          const TextBtn('Row a', intent: RowIntent(1)),
-          const TextBtn('Row b', intent: RowIntent(2)),
+          const Button.quiet(label: 'Row a', intent: RowIntent(1)),
+          const Button.quiet(label: 'Row b', intent: RowIntent(2)),
         ],
         <String>[],
       ),
+      'one Run id with a new function on each control': (
+        [
+          Button.quiet(
+            label: 'Get it',
+            intent: Run(() {}, id: 'download'),
+          ),
+          Button.primary(
+            label: 'Download',
+            intent: Run(() {}, id: 'download'),
+          ),
+          Button.quiet(
+            label: 'Other',
+            intent: Run(() {}, id: 'other'),
+          ),
+          Button.quiet(label: 'No id', intent: Run(() {})),
+          Toggle(value: false, intent: (on) => Run(() {})),
+        ],
+        ['duplicate-action'],
+      ),
       'distinct controls': (
         [
-          IconBtn(Ico.check, intent: ItemIntent(1), semanticLabel: 'First'),
-          IconBtn(Ico.close, intent: ItemIntent(2), semanticLabel: 'Second'),
-          const TextBtn('Save', intent: SaveIntent()),
+          Button.icon(Ico.check, intent: ItemIntent(1), semanticLabel: 'First'),
+          Button.icon(
+            Ico.close,
+            intent: ItemIntent(2),
+            semanticLabel: 'Second',
+          ),
+          const Button.quiet(label: 'Save', intent: SaveIntent()),
           Toggle(value: false, intent: FlagIntent.new),
         ],
         <String>[],
@@ -148,7 +179,7 @@ void main() {
   testWidgets('a menu or palette row may repeat a primary control', (
     tester,
   ) async {
-    const save = IconBtn(
+    const save = Button.icon(
       Ico.check,
       intent: SaveIntent(),
       semanticLabel: 'Save',
@@ -167,8 +198,8 @@ void main() {
     tester,
   ) async {
     await _pump(tester, [
-      const TextBtn('Apply', intent: SaveIntent()),
-      const TextBtn('Apply', intent: CancelIntent()),
+      const Button.quiet(label: 'Apply', intent: SaveIntent()),
+      const Button.quiet(label: 'Apply', intent: CancelIntent()),
     ]);
     final inventory = takeControlInventory(tester, view: 'apply');
     final dir = Directory.systemTemp.createTempSync('control-allowlist');

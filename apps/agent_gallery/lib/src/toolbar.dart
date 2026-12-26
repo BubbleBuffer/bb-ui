@@ -79,8 +79,10 @@ class GalleryToolbar extends StatelessWidget {
                     ),
                 ],
               ),
-              TextBtn(
-                controller.brightness == Brightness.light ? 'Dark' : 'Light',
+              Button.quiet(
+                label: controller.brightness == Brightness.light
+                    ? 'Dark'
+                    : 'Light',
                 intent: const _ToggleBrightnessIntent(),
               ),
               Row(
@@ -108,9 +110,15 @@ class GalleryToolbar extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TextBtn('+10 s', intent: const _AdvanceIntent()),
-                    TextBtn('Play', intent: const _PlayIntent()),
-                    TextBtn('Replay', intent: const _ReplayIntent()),
+                    Button.quiet(
+                      label: '+10 s',
+                      intent: const _AdvanceIntent(),
+                    ),
+                    Button.quiet(label: 'Play', intent: const _PlayIntent()),
+                    Button.quiet(
+                      label: 'Replay',
+                      intent: const _ReplayIntent(),
+                    ),
                   ],
                 ),
             ],

@@ -16,7 +16,7 @@ Widget _menuButton(
     spacing: Space.sm,
     children: [
       Builder(
-        builder: (anchor) => SecondaryButton(
+        builder: (anchor) => Button.secondary(
           label: label,
           icon: Ico.more,
           intent: RunIntent((ctx) async {
@@ -128,7 +128,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
             spacing: Space.sm,
             children: [
               Builder(
-                builder: (anchor) => SecondaryButton(
+                builder: (anchor) => Button.secondary(
                   label: 'Folder',
                   icon: Ico.folder,
                   intent: RunIntent(
@@ -214,7 +214,7 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
         'Label (hover)',
         AppTooltip(
           label: 'Save',
-          child: IconBtn(Ico.save, semanticLabel: 'Save', intent: pressed),
+          child: Button.icon(Ico.save, semanticLabel: 'Save', intent: pressed),
         ),
       ),
       Example(
@@ -222,7 +222,11 @@ final menusSection = CatalogSection('menus', 'Menus and popovers', [
         AppTooltip(
           label: 'Search',
           shortcut: 'Ctrl+K',
-          child: IconBtn(Ico.search, semanticLabel: 'Search', intent: pressed),
+          child: Button.icon(
+            Ico.search,
+            semanticLabel: 'Search',
+            intent: pressed,
+          ),
         ),
       ),
     ]),

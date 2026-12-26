@@ -40,7 +40,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
               meta: const ['Last mode Game'],
               selected: selected,
               intent: put(!selected),
-              trailing: PrimaryButton(
+              trailing: Button.primary(
                 label: 'Connect',
                 size: ControlSize.lg,
                 intent: pressed,
@@ -58,7 +58,11 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
             title: 'DESKTOP',
             status: const StatusPill('Hosting', kind: StatusKind.active),
             meta: const ['Phone connected'],
-            trailing: TextBtn('Manage', icon: Ico.settings, intent: pressed),
+            trailing: Button.quiet(
+              label: 'Manage',
+              icon: Ico.settings,
+              intent: pressed,
+            ),
           ),
         ),
       ),
@@ -83,7 +87,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
             title: 'Office tower',
             status: StatusPill('Offline'),
             meta: ['Last seen 2 Oct'],
-            trailing: SecondaryButton(
+            trailing: Button.secondary(
               label: 'Connect',
               size: ControlSize.lg,
               intent: UnavailableIntent(),
@@ -111,9 +115,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
               KeyValueRow('Relay', 'play.example.net', mono: true),
               KeyValueRow('Allowed', 'View and input'),
             ],
-            actions: [
-              SecondaryButton(label: 'Forget', danger: true, intent: pressed),
-            ],
+            actions: [Button.danger(label: 'Forget', intent: pressed)],
           ),
         ),
       ),
@@ -155,7 +157,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
           child: KeyValueRow(
             'Name',
             'Studio PC',
-            trailing: IconBtn(
+            trailing: Button.icon(
               Ico.settings,
               semanticLabel: 'Settings',
               intent: pressed,

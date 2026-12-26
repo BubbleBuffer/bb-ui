@@ -5,9 +5,8 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../status/status.dart';
 import '../theme/theme.dart';
 
@@ -92,13 +91,13 @@ class ReturnLine extends StatelessWidget {
               Expanded(child: line),
               if (!compact) ...[const Gap(Space.sm), pill],
               if (open != null)
-                TouchActions(
+                TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'Open',
+                  child: Button.quiet(
+                    label: 'Open',
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: LocalIntent(() => open(result.childId)),
+                    intent: Run(() => open(result.childId)),
                   ),
                 ),
             ],
@@ -151,14 +150,14 @@ class InterruptedNotice extends StatelessWidget {
                 ),
               ),
               if (onResume != null)
-                TouchActions(
+                TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'Resume',
+                  child: Button.quiet(
+                    label: 'Resume',
                     icon: Ico.refresh,
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: LocalIntent(onResume!),
+                    intent: Run(onResume!),
                   ),
                 ),
             ],

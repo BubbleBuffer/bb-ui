@@ -193,6 +193,7 @@ Json _scales() => {
     'toast': Motion.toast.inMilliseconds,
     'warm': Motion.warm.inMilliseconds,
     'spin': Motion.spin.inMilliseconds,
+    'failure': Motion.failure.inMilliseconds,
     'ease': _cubic(Motion.ease),
     'settle': _cubic(Motion.settle),
   },

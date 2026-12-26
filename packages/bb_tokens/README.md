@@ -35,8 +35,13 @@ palette. `kTransparent` and `kMaskOpaque` are the only hand-written colour
 constants. The bb_lints `no_raw_colors` rule keeps raw colours out of every
 other library.
 
-Roles follow `tokens.json`: `accentText` is accent-coloured text and
-`accentInk` is ink on an accent fill. Weights are the contract weights (UI
+A name means the same on `AppColors` and on the chat theme, `BbTheme`:
+`accentInk` is accent-coloured text or an icon on a normal surface, `onAccent`
+is ink on an accent fill, `shadow…` is a shadow, `darkRail…` is the rail that is
+dark in both themes. The generated classes (`ProfileColors`, `ProductDialect`)
+keep the words of the design system's `tokens.json`, where those two are
+`accentText` and `accentInk`; `lib/tokens.dart` is the one place that
+translates. Weights are the contract weights (UI
 450 and 720, display 620 and 760). Atkinson Hyperlegible Next and Bricolage
 Grotesque are variable fonts, so `Weight.axis` is applied exactly through the
 `wght` axis; Fragment Mono is static and keeps 400.

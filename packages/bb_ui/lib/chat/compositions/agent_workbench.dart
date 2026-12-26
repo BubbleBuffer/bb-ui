@@ -524,7 +524,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
           decoration: BlockDecoration(
             color: t.surface,
             borderRadius: radius,
-            boxShadow: t.colors.stack,
+            boxShadow: t.colors.shadowStack,
           ),
           child: BlockClip(borderRadius: radius, child: content),
         ),

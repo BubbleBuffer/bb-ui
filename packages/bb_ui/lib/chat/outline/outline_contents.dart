@@ -188,7 +188,7 @@ class _HereTag extends StatelessWidget {
     padding: const EdgeInsets.only(left: Space.sm),
     child: Text(
       "you're here",
-      style: ts(context.bb.typeScale.uiSmall, context.bb.colors.accentText),
+      style: ts(context.bb.typeScale.uiSmall, context.bb.colors.accentInk),
     ),
   );
 }

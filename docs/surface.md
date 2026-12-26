@@ -53,7 +53,7 @@ the node below.
 | `actions` | `ActionsNode` | `children: [ButtonNode]` | `Wrap`, gaps `Space.sm` |
 | `toggle` | `ToggleNode` | `id`, `value`, `label?`, `name?`, `enabled=true`, `pending=false` | `Toggle` |
 | `choice` | `ChoiceNode` | `id`, `value?`, `options: [{value, label}]`, `style=segmented` (`segmented`, `menu`), `enabled=true` | `Segmented` or `SelectButton` |
-| `field` | `FieldNode` | `id`, `value`, `label?`, `placeholder?`, `mono=false`, `error?`, `required?`, `save="Save"`, `enabled=true` | `SettingsField`; see Field behaviour |
+| `field` | `FieldNode` | `id`, `value`, `label?`, `placeholder?`, `mono=false`, `error?`, `required?`, `save="Save"`, `enabled=true` | `Field`; see Field behaviour |
 | `button` | `ButtonNode` | `id`, `label`, `kind=secondary` (`primary`, `secondary`, `quiet`, `danger`), `icon?`, `value?`, `enabled=true`, `busy=false`, `confirm? {title, message, confirmLabel, danger}` | `Button` presets |
 | `status` | `StatusNode` | `text`, `tone` (`neutral`, `good`, `warning`, `danger`) | `StatusPill` |
 | anything else | `UnknownNode` | `fallback?` | muted text: `fallback`, or "This part needs a newer version of the app." |
@@ -119,8 +119,8 @@ when confirmed.
 
 The view holds the draft; the description holds the stored value. While
 `draft.trim()` differs from the stored value, the view shows a
-`PrimaryButton` (`save`, `ControlSize.lg`) and a `SecondaryButton` ("Cancel",
-`lg`) below the field, with `Space.lg` above and `Space.sm` between. Enter
+`Button.primary` (`save`) and a `Button.secondary` ("Cancel") below the field,
+with `Space.lg` above and `Space.sm` between. Enter
 saves too. With `SurfaceView(buttonsSaveFields: true)`, which panels in a chat
 use, a button first saves every unsaved draft and then sends its own intent.
 If `required` is set and the trimmed text is empty, saving shows

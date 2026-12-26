@@ -37,7 +37,7 @@ Future<void> _pump(
                 alignment: Alignment.topRight,
                 child: Answer(
                   onPing: (_) => onTap(),
-                  child: const IconBtn(
+                  child: const Button.icon(
                     Ico.sidebar,
                     key: ValueKey('btn'),
                     semanticLabel: 'Open sidebar',

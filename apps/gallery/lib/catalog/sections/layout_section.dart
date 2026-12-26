@@ -161,7 +161,7 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
                 'A line of text that wants room',
                 style: ts(context.type.ui, context.colors.textPrimary),
               ),
-              trailing: SecondaryButton(label: 'Action', intent: pressed),
+              trailing: Button.secondary(label: 'Action', intent: pressed),
             ),
           ),
         ),

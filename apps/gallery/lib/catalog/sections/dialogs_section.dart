@@ -82,45 +82,6 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     also: const ['showConfirm'],
   ),
   CatalogEntry(
-    'DialogButton',
-    (context, _) => Examples([
-      Example(
-        'Outlined',
-        SizedBox(
-          width: Widths.popover,
-          child: DialogButton(label: 'Cancel', intent: pressed),
-        ),
-      ),
-      Example(
-        'Filled',
-        SizedBox(
-          width: Widths.popover,
-          child: DialogButton(label: 'Save', filled: true, intent: pressed),
-        ),
-      ),
-      Example(
-        'Filled, danger colour',
-        SizedBox(
-          width: Widths.popover,
-          child: DialogButton(
-            label: 'Delete',
-            filled: true,
-            color: context.colors.palette.dangerInk,
-            intent: pressed,
-          ),
-        ),
-      ),
-      const Example(
-        'Disabled',
-        SizedBox(
-          width: Widths.popover,
-          child: DialogButton(label: 'Save', intent: UnavailableIntent()),
-        ),
-      ),
-    ]),
-    summary: 'A wide button for the bottom of a dialog, filled or outlined.',
-  ),
-  CatalogEntry(
     'InputBox',
     (context, _) => Examples([
       Example(
@@ -204,10 +165,10 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
                 children: [
                   const SectionHeader('Rename'),
                   InputBox(child: sample(context, 'Sample collection')),
-                  DialogButton(
+                  Button.primary(
                     label: 'Done',
-                    filled: true,
                     intent: const PickIntent('Panel closed'),
+                    expand: true,
                   ),
                 ],
               ),
@@ -235,7 +196,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
             (c) => ScreenScaffold(
               title: 'Details',
               actions: [
-                IconBtn(Ico.more, semanticLabel: 'More', intent: pressed),
+                Button.icon(Ico.more, semanticLabel: 'More', intent: pressed),
               ],
               body: Padding(
                 padding: const EdgeInsets.all(Space.lg),

@@ -220,7 +220,7 @@ void main() {
                   },
                   child: Row(
                     children: [
-                      const IconBtn(Ico.bell, intent: _Ring()),
+                      const Button.icon(Ico.bell, intent: _Ring()),
                       Icon20(
                         Ico.bell,
                         color: AppColors.light.textPrimary,
@@ -239,7 +239,7 @@ void main() {
     ];
 
     await show();
-    await tester.tap(find.byType(IconBtn), kind: PointerDeviceKind.mouse);
+    await tester.tap(find.byType(Button), kind: PointerDeviceKind.mouse);
     await tester.pump();
     expect(ringing(), [true, false]);
     await tester.pumpAndSettle();

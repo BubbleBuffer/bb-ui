@@ -16,7 +16,6 @@ import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
@@ -759,30 +758,27 @@ class _StickyPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final line = message.text.trim().split('\n').first;
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(onTap),
-        control: _StickyPrompt,
-        touchTarget: false,
-        lift: 0,
-        background: t.surface,
-        border: Border(bottom: BorderSide(color: t.colors.borderSubtle)),
-        padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-        semanticLabel: 'Prompt: $line',
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight:
-                (isTouch(context) ? ControlSize.xl : ControlSize.md).height,
-          ),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              line,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: ts(t.typeScale.uiSmall, t.muted),
-            ),
+    return Pressable(
+      intent: Run(onTap),
+      control: _StickyPrompt,
+      touchTarget: false,
+      lift: 0,
+      background: t.surface,
+      border: Border(bottom: BorderSide(color: t.colors.borderSubtle)),
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      semanticLabel: 'Prompt: $line',
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight:
+              (isTouch(context) ? ControlSize.xl : ControlSize.md).height,
+        ),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            line,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: ts(t.typeScale.uiSmall, t.muted),
           ),
         ),
       ),
@@ -815,34 +811,31 @@ class JumpToLatestButton extends StatelessWidget {
     final shown = newCount > 0 ? '$label · $newCount new' : label;
     return TouchArea(
       minHeight: isTouch(context) ? ControlSize.xl.height : 0,
-      child: LocalActions(
-        enabled: true,
-        child: Pressable(
-          intent: LocalIntent(onTap),
-          control: JumpToLatestButton,
-          touchTarget: false,
-          lift: 0,
-          borderRadius: Radii.pill,
-          background: color ?? t.surface,
-          border: Border.all(color: t.thread),
-          shadow: t.colors.seam,
-          padding: EdgeInsets.symmetric(
-            horizontal: Space.md,
-            vertical: isTouch(context) ? Space.sm : Space.xs,
-          ),
-          semanticLabel: shown,
-          builder: (context, state) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon20(glyphArrowDown, size: IconSize.xs, color: t.ink),
-              const Gap(Space.xs),
-              Text(
-                shown,
-                maxLines: 1,
-                style: ts(t.typeScale.uiSmall, t.ink, weight: Weight.strong),
-              ),
-            ],
-          ),
+      child: Pressable(
+        intent: Run(onTap),
+        control: JumpToLatestButton,
+        touchTarget: false,
+        lift: 0,
+        borderRadius: Radii.pill,
+        background: color ?? t.surface,
+        border: Border.all(color: t.thread),
+        shadow: t.colors.shadow,
+        padding: EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: isTouch(context) ? Space.sm : Space.xs,
+        ),
+        semanticLabel: shown,
+        builder: (context, state) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon20(glyphArrowDown, size: IconSize.xs, color: t.ink),
+            const Gap(Space.xs),
+            Text(
+              shown,
+              maxLines: 1,
+              style: ts(t.typeScale.uiSmall, t.ink, weight: Weight.strong),
+            ),
+          ],
         ),
       ),
     );

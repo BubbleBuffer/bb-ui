@@ -11,9 +11,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'context_parts.dart';
@@ -370,13 +369,13 @@ class _EpisodeBlock extends StatelessWidget {
                           ),
                         ),
                         if (sumId != null && onGoSummary != null)
-                          TouchActions(
-                            child: TextBtn(
-                              'Summary',
+                          TouchRoom(
+                            child: Button.quiet(
+                              label: 'Summary',
                               icon: Ico.layers,
                               color: t.ink,
                               size: ControlSize.xs,
-                              intent: LocalIntent(() => onGoSummary!(sumId)),
+                              intent: Run(() => onGoSummary!(sumId)),
                             ),
                           ),
                       ],

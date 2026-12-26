@@ -52,7 +52,7 @@ class ComponentsScene extends StatelessWidget {
             color: t.surface,
             borderRadius: BorderRadius.circular(Radii.sheet),
             border: Border.all(color: t.seam),
-            boxShadow: t.colors.stack,
+            boxShadow: t.colors.shadowStack,
           ),
           child: tall
               ? Padding(padding: EdgeInsets.all(Space.xl), child: sheet)

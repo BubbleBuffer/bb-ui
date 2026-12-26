@@ -30,7 +30,7 @@ export interface IconBtnProps {
   radius?: number;
   /** A wider hit area than the size, in px. */
   width?: number;
-  /** A colour role of the kit, such as `accentText`. */
+  /** A colour role of the kit, such as `accentInk`. */
   color?: string;
   selected?: boolean;
   semanticLabel?: string;
@@ -157,7 +157,7 @@ export interface TextBtnProps {
   label: string;
   intent: Intent;
   size?: ControlSizeName;
-  /** A colour role of the kit; `accent` is drawn as `accentText`. */
+  /** A colour role of the kit; `accent` is drawn as `accentInk`. */
   color?: string;
   /** A leading icon, drawn in the label's colour. */
   icon?: Ico;
@@ -168,7 +168,7 @@ export interface TextBtnProps {
 export function TextBtn(props: TextBtnProps): JSX.Element {
   const scope = useScope();
   const run = () => intentHandler(scope, props.intent);
-  const ink = () => roleColor(props.color === 'accent' ? 'accentText' : props.color);
+  const ink = () => roleColor(props.color === 'accent' ? 'accentInk' : props.color);
   // `xs` is the compact form: small type and a small icon.
   const compact = () => props.size === 'xs';
   const common = () => ({

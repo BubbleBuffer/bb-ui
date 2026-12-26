@@ -458,7 +458,7 @@ class EdgeStripButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final ink = signal ? c.accentText : c.textPrimary;
+    final ink = signal ? c.accentInk : c.textPrimary;
     final control = Pressable(
       intent: intent,
       control: runtimeType,
@@ -482,7 +482,7 @@ class EdgeStripButton extends StatelessWidget {
             Icon20(
               icon,
               size: IconSize.md,
-              color: signal ? c.accentText : c.iconSecondary,
+              color: signal ? c.accentInk : c.iconSecondary,
             ),
             if (label != null) ...[
               const Gap(Space.xs),
