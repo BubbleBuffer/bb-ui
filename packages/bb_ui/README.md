@@ -219,6 +219,24 @@ Button.primary(
 A direct `Button` takes the same three properties. `color` overrides the ink
 on quiet and icon-only buttons only.
 
+## Field
+
+`Field` is the framed text field, as tall as a filled `Button`. It keeps its own
+text and focus unless given a `controller` or a `focusNode`.
+
+```dart
+Field(label: 'Name', initialValue: name, onBlur: rename)
+Field(label: 'Password', controller: password, obscured: true)
+Field(placeholder: 'Host', leading: Ico.link, error: hostError)
+```
+
+The `label` stands above it and the `hint` below; an `error` takes the hint's
+place, turns the frame red and is announced. `obscured` hides the text and adds
+a button that shows it. `busy` shows a spinner and keeps the focus. With
+`maxLines` it grows with its text. `PlainField` is the bare input.
+`SettingsField` and `ObscuredField` forward to `Field`; kept until apps have
+moved.
+
 ## ListRow
 
 `ListRow` is one list or menu row, built on `Pressable`. A normal row is the

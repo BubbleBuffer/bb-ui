@@ -8,15 +8,11 @@ import '../buttons/buttons.dart';
 import '../buttons/settings_buttons.dart';
 import '../layout/layout.dart';
 import '../tokens.dart';
-import 'fields.dart';
+import 'field.dart';
 
-/// A bordered single-line text field (light fill, 1 px border, radius 6).
-///
-/// With a [label] the field gets its name above it, and an [error] adds a
-/// line below in the danger colour and a danger border. A [trailing] widget
-/// sits inside the frame after the text (a button, or fixed text such as a
-/// domain). A [readOnly] field is dimmed and cannot be edited.
-class SettingsField extends StatefulWidget {
+/// A [Field] at the height of a settings row; kept until apps have moved to
+/// `Field`.
+class SettingsField extends StatelessWidget {
   const SettingsField({
     super.key,
     required this.controller,
@@ -46,99 +42,20 @@ class SettingsField extends StatefulWidget {
   final bool autofocus;
 
   @override
-  State<SettingsField> createState() => _SettingsFieldState();
-}
-
-class _SettingsFieldState extends State<SettingsField> {
-  final _focus = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-    _focus.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _focus.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final ty = context.type;
-    final style = widget.mono
-        ? ts(ty.code, c.textPrimary, mono: true)
-        : ts(ty.item, c.textPrimary, weight: Weight.regular);
-    final label = widget.label;
-    final error = widget.error;
-    final trailing = widget.trailing;
-    final input = PlainField(
-      key: widget.fieldKey,
-      controller: widget.controller,
-      focusNode: _focus,
-      style: style,
-      placeholder: widget.placeholder,
-      semanticLabel: label,
-      onSubmitted: widget.onSubmitted,
-      onChanged: widget.onChanged,
-      autofocus: widget.autofocus,
-      textInputAction: TextInputAction.done,
-      readOnly: widget.readOnly,
-    );
-    Widget field = GestureDetector(
-      onTap: widget.readOnly ? null : _focus.requestFocus,
-      child: FieldFrame(
-        height: context.metrics.field.height,
-        padding: const EdgeInsets.symmetric(horizontal: Space.md),
-        child: trailing == null
-            ? input
-            : Row(
-                children: [
-                  Expanded(child: input),
-                  const Gap(Space.sm),
-                  trailing,
-                ],
-              ),
-      ),
-    );
-    if (error != null) {
-      field = DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: BlockDecoration(
-          borderRadius: context.shape.field,
-          border: Border.all(color: c.palette.dangerInk),
-        ),
-        child: field,
-      );
-    }
-    if (widget.readOnly) {
-      field = Opacity(opacity: Alpha.muted, child: field);
-    }
-    if (label == null && error == null) return field;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (label != null) ...[
-          Text(
-            label,
-            style: ts(ty.uiSmall, c.textPrimary, weight: Weight.strong),
-          ),
-          const Gap(Space.xs),
-        ],
-        field,
-        if (error != null) ...[
-          const Gap(Space.xs),
-          Text(
-            error,
-            style: ts(ty.uiSmall, c.palette.dangerInk, weight: Weight.regular),
-          ),
-        ],
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Field(
+    controller: controller,
+    placeholder: placeholder,
+    onSubmitted: onSubmitted,
+    onChanged: onChanged,
+    mono: mono,
+    fieldKey: fieldKey,
+    autofocus: autofocus,
+    label: label,
+    error: error,
+    trailing: trailing,
+    readOnly: readOnly,
+    size: context.metrics.field,
+  );
 }
 
 /// Monospace text that can be copied, with a "Copy" button. An [inline] one

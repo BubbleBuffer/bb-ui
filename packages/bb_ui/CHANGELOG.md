@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `Field` is the one framed text field: label, hint, error, leading icon,
+  trailing widget, several lines, busy, disabled and a secret text with a button
+  that shows it. It is as tall as a filled button, needs no controller, and
+  calls `onBlur` with the text when the focus leaves.
+- `SettingsField` and `ObscuredField` forward to `Field`. An `ObscuredField` has
+  the show button, a hidden text cannot be copied, and the frame of a wrong
+  text is as thick as any other frame. A tap anywhere in the frame, a
+  `SearchField`'s too, goes to the text.
+- `PlainField` can be disabled (`enabled`) and hide its text (`obscured`,
+  `revealed`). `FieldFrame` takes a `minHeight` to grow from, and `danger`.
 - A `Button` without a `size` fits the density. Filled and outlined buttons are
   36 px high (they were 44) and 48 on a touch device; quiet and icon-only ones
   stay 28 and are 36 on a touch device. The older names (`PrimaryButton`,
