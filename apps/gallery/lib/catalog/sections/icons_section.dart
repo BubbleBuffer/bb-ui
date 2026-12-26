@@ -1,8 +1,10 @@
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/motion.dart';
 import 'package:flutter/widgets.dart';
 
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
+import '../lantern.dart';
 
 /// Every [Ico], with its name, filtered by the search.
 class _IconGrid extends StatelessWidget {
@@ -50,6 +52,58 @@ class _IconGrid extends StatelessWidget {
       ],
     );
   }
+}
+
+/// An artwork whose state, loop and action are there to try. The loop is off at
+/// first, so that a picture of it is always the same.
+class _MovingArt extends StatefulWidget {
+  const _MovingArt();
+
+  @override
+  State<_MovingArt> createState() => _MovingArtState();
+}
+
+class _MovingArtState extends State<_MovingArt> {
+  final _controller = MotionArtController();
+  bool _lit = true;
+  bool _sways = false;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: Space.xl,
+    children: [
+      MotionArtView(
+        art: lantern,
+        state: _lit ? 'lit' : 'off',
+        loop: _sways ? 'sway' : null,
+        controller: _controller,
+        semanticLabel: 'A lantern',
+        height: Chrome.artHeight,
+      ),
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: Space.sm,
+        children: [
+          Toggle(
+            value: _lit,
+            label: 'Lit',
+            intent: (value) => Run(() => setState(() => _lit = value)),
+          ),
+          Toggle(
+            value: _sways,
+            label: 'Sways',
+            intent: (value) => Run(() => setState(() => _sways = value)),
+          ),
+          SecondaryButton(
+            label: 'Flare',
+            intent: Run(() => _controller.play('flare')),
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 final iconsSection = CatalogSection('icons', 'Icons', [
@@ -105,5 +159,24 @@ final iconsSection = CatalogSection('icons', 'Icons', [
     summary:
         'A named icon at a chosen size, with apricot details in plain '
         'ink.',
+  ),
+  CatalogEntry(
+    'MotionArtView',
+    (context, _) => Examples([
+      const Example('State, loop and action', _MovingArt()),
+      Example(
+        'Other ink and accent',
+        MotionArtView(
+          art: lantern,
+          height: Chrome.artHeight,
+          ink: context.colors.accent,
+          accent: context.colors.textTertiary,
+        ),
+      ),
+    ]),
+    also: const ['MotionArt', 'MotionArtController'],
+    summary:
+        'An artwork from a JSON file that moves between states, plays '
+        'actions and repeats loops.',
   ),
 ]);
