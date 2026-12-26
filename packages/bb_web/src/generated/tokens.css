@@ -93,6 +93,7 @@
   --bb-motion-toast: 4000ms;
   --bb-motion-warm: 300ms;
   --bb-motion-spin: 900ms;
+  --bb-motion-failure: 1500ms;
   --bb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --bb-settle: cubic-bezier(0.22, 1.25, 0.36, 1);
   --bb-layout-content-width: 720px;
