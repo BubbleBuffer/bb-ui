@@ -10,7 +10,9 @@ const _hitEpsilon = 0.01;
 /// Gives [child] a touch area at least [minWidth] wide and [minHeight] tall:
 /// the child keeps its drawn size and sits in the middle, and a tap in the
 /// space around it reaches the child. Neighbours in a row or a wrap stack
-/// their areas without overlap, since each one's layout box is the area.
+/// their areas without overlap, since each one's layout box is the area. A width
+/// the parent sets reaches the child, so a control fills it as it does without
+/// a touch area.
 class TouchArea extends SingleChildRenderObjectWidget {
   const TouchArea({
     super.key,
@@ -59,6 +61,9 @@ class _RenderTouchArea extends RenderShiftedBox {
     markNeedsLayout();
   }
 
+  BoxConstraints _forChild(BoxConstraints constraints) =>
+      constraints.copyWith(minHeight: 0);
+
   double _atLeast(double size, double min) => size < min ? min : size;
 
   @override
@@ -79,7 +84,7 @@ class _RenderTouchArea extends RenderShiftedBox {
 
   @override
   Size computeDryLayout(BoxConstraints constraints) {
-    final size = child?.getDryLayout(constraints.loosen()) ?? Size.zero;
+    final size = child?.getDryLayout(_forChild(constraints)) ?? Size.zero;
     return constraints.constrain(
       Size(
         size.width < _minWidth ? _minWidth : size.width,
@@ -95,7 +100,7 @@ class _RenderTouchArea extends RenderShiftedBox {
       size = constraints.constrain(Size.zero);
       return;
     }
-    c.layout(constraints.loosen(), parentUsesSize: true);
+    c.layout(_forChild(constraints), parentUsesSize: true);
     size = constraints.constrain(
       Size(
         c.size.width < _minWidth ? _minWidth : c.size.width,

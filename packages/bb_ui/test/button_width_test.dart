@@ -10,11 +10,15 @@ import 'ping_support.dart';
 
 const _width = 400.0;
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Density density = Density.pointer,
+}) async {
   await tester.pumpWidget(
     AppTheme(
       colors: AppColors.light,
-      density: Density.pointer,
+      density: density,
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Align(
@@ -44,6 +48,22 @@ void main() {
       const Button.secondary(label: 'Cancel', intent: Ping(), expand: true),
     );
     expect(tester.getSize(find.byType(Button)).width, _width);
+  });
+
+  testWidgets('a button fills a width its parent sets, by touch too', (
+    tester,
+  ) async {
+    for (final density in Density.values) {
+      await _pump(
+        tester,
+        const SizedBox(
+          width: 200,
+          child: Button.secondary(label: 'Cancel', intent: Ping()),
+        ),
+        density: density,
+      );
+      expect(tester.getSize(find.byType(Hover)).width, 200);
+    }
   });
 
   testWidgets('Segmented hugs its segments unless told to expand', (

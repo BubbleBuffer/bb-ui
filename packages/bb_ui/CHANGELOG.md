@@ -49,6 +49,7 @@ Nothing breaks: change the tag.
 - The text of a diff is drawn in the normal ink; the tint shows what changed.
 - `FoldableStackCard` folds at once when the system asks for less motion.
 - `TouchArea` reports its full size to parents that measure it first.
+- By touch, a control fills a width its parent sets, as it does with a pointer.
 - A moving icon follows its easing exactly. It could be about a tenth of a
   degree off before.
 - Still and moving icons come from one data file each, in `parity/icons`, and

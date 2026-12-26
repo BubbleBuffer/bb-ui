@@ -87,8 +87,8 @@ import 'package:bb_ui/chat.dart';
 
 ## Theme roles
 
-- `TranscriptList`: `ink` (fade mask colours), `surface` and `thread` (the pill's default fill and border, from `JumpToLatestButton`), `colors.seam` (pill shadow), `radii.pill`, `typeScale.uiSmall`. Also `Motion` (`Motion.of(context).reduced`, `Motion.standard`, `Motion.ease`).
-- `JumpToLatestButton`: `surface`, `thread`, `colors.seam`, `radii.pill`, `ink`, `typeScale.uiSmall`.
+- `TranscriptList`: `ink` (fade mask colours), `surface` and `thread` (the pill's default fill and border, from `JumpToLatestButton`), `colors.shadow` (pill shadow), `radii.pill`, `typeScale.uiSmall`. Also `Motion` (`Motion.of(context).reduced`, `Motion.standard`, `Motion.ease`).
+- `JumpToLatestButton`: `surface`, `thread`, `colors.shadow`, `radii.pill`, `ink`, `typeScale.uiSmall`.
 - `TranscriptItemView` and `TranscriptActions` read no roles; the item widgets read their own.
 
 ## Size classes
