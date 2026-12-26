@@ -31,7 +31,14 @@ void main() {
       expect(dialogs.groups.single.extensions, _notes.extensions);
 
       File(path).deleteSync();
-      await expectLater(file.readAll(), throwsA(isA<FilesException>()));
+      await expectLater(
+        file.readAll(),
+        throwsA(
+          isA<FilesException>()
+              .having((e) => e.message, 'message', isNot(contains('a.md')))
+              .having((e) => '$e', 'text', contains('a.md')),
+        ),
+      );
       await expectLater(
         file.openRead().toList(),
         throwsA(isA<FilesException>()),

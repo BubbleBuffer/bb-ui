@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.38.2
+
+- `redactText` finds the home folder in more places: after a slash, as in
+  `file:///C:/Users/…` in a Windows stack trace, and percent encoded, as a space
+  or umlaut is in a `file:` address. `sshkey=` is hidden in lower case too.
+- `FilesException.toString()` ends with the `cause`, so an uncaught one says why
+  in the log. On screen show `message`, which is unchanged.
+- `Field` and `PlainField` take `maxLines: null`, also with `minLines`: the field
+  grows with its text, without a limit.
+
 ## 0.38.1
 
 `bb_app` hides more in logs and reports. No API changed.

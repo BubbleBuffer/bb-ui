@@ -28,8 +28,8 @@ final _sensitivePart = RegExp(
 /// are not among them, `key_board` is.
 final _sensitiveWord = RegExp(
   r'^(?:auth.*|psks?|codes?'
-  r'|(?:api|access|private|session|device|encryption|signing|shared|master)?'
-  r'keys?)$',
+  r'|(?:api|access|private|session|device|encryption|signing|shared|master'
+  r'|ssh)?keys?)$',
 );
 
 final _camelHump = RegExp('(?<=[a-z0-9])(?=[A-Z])');
@@ -326,21 +326,47 @@ Iterable<_Hidden> _literals(String text, Iterable<String> secrets) sync* {
 
 const _tilde = '~';
 
-/// Where [home] is in [text], whichever way the slashes lean, and only where
-/// the folder name ends there.
+/// Where [home] is in [text], whichever way the slashes lean, plain or percent
+/// encoded as in a `file:` address, and only where the folder name ends there.
 List<_Hidden> _homes(String text, String? home) {
   final parts = (home ?? '').trim().split(RegExp(r'[/\\]+'));
   while (parts.isNotEmpty && parts.last.isEmpty) {
     parts.removeLast();
   }
   if (parts.isEmpty) return const [];
-  final folder = RegExp(
-    '(?<![/\\\\])${parts.map(RegExp.escape).join(r'[/\\]+')}(?![\\w-]|\\.\\w)',
-    caseSensitive: false,
-  );
+  final String start;
+  if (parts.first.isEmpty) {
+    // One slash, so that `file://` stays in front of it, or the two of a share.
+    parts.removeAt(0);
+    start = '(?:\\\\\\\\|$_slash)';
+  } else {
+    start = parts.first.endsWith(':') ? _beforeDrive : r'(?<![/\\])';
+  }
+  final path = parts.map(_plainOrEncoded).join('$_slash+');
+  final folder = RegExp('$start$path(?![\\w-]|\\.\\w)', caseSensitive: false);
   return [
     for (final m in folder.allMatches(text)) _Hidden(m.start, m.end, _tilde),
   ];
+}
+
+const _slash = r'(?:[/\\]|%2F|%5C)';
+
+/// No letter stands in front of a drive, but the end of an escape may.
+const _beforeDrive = r'(?:(?<![a-z])|(?<=%2F|%5C|\\[nrt]))';
+
+/// A pattern for [part] of a path in which each character other than a letter
+/// or digit may be percent encoded.
+String _plainOrEncoded(String part) =>
+    part.runes.map(String.fromCharCode).map(_charOrEncoded).join();
+
+String _charOrEncoded(String char) {
+  if (RegExp('[A-Za-z0-9]').hasMatch(char)) return char;
+  final forms = {
+    char,
+    Uri.encodeComponent(char.toLowerCase()),
+    Uri.encodeComponent(char.toUpperCase()),
+  };
+  return '(?:${forms.map(RegExp.escape).join('|')})';
 }
 
 /// The name at the start of an opaque run: `token=` is in one as well. With a
