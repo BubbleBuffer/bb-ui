@@ -3,12 +3,13 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../motion/motion_data.dart';
 import '../tokens.dart';
 import 'bubble_icons.dart';
 import 'bubble_paths.g.dart' as drawn;
 import 'bubble_paths.g.dart' show BubbleDrawing;
 import 'icon_motion.dart' as motion;
-import 'icon_motion.dart' show MotionArt, MovingIcon;
+import 'icon_motion.dart' show MovingIcon;
 
 /// Every icon holds its own drawing and motion, so an app's build carries only
 /// the icons it names. Going through [values] in an app brings all of them.
@@ -204,7 +205,7 @@ enum Ico {
   final BubbleDrawing drawing;
 
   /// The moving drawing the icon is a [state] of, when it can move.
-  final MotionArt? art;
+  final MotionData? art;
   final String state;
 
   /// What a press plays.

@@ -58,7 +58,7 @@ function pose({ x, y, rotate, scale, opacity, drawn }) {
 }
 
 function dart(art) {
-  if (art.loops && Object.keys(art.loops).length) fail(art, 'loops in Dart');
+  if (art.loops && Object.keys(art.loops).length) fail(art, 'icons with loops');
   if (art.sizes?.small?.without) fail(art, 'moving parts left out at small sizes in Dart');
   const small = art.sizes?.small?.parts ?? {};
   for (const [id, s] of Object.entries(small)) {
@@ -72,8 +72,9 @@ function dart(art) {
       call('MotionPart', [`'${p.d}'`], {
         small: small[p.id] && small[p.id].d !== p.d ? `'${small[p.id].d}'` : undefined,
         smallWidth: p.stroke && small[p.id]?.strokeWidth !== p.strokeWidth ? small[p.id]?.strokeWidth : undefined,
+        stroke: p.stroke && `PartColor.${p.stroke}`,
         width: p.stroke && p.strokeWidth,
-        role: (p.stroke ?? p.fill) === 'accent' ? 'PartRole.accent' : undefined,
+        fill: p.fill && `PartColor.${p.fill}`,
         pivot: px === 12 && py === 12 ? undefined : `Offset(${px}, ${py})`,
       }),
     ];
@@ -90,12 +91,12 @@ function dart(art) {
     name,
     `MotionAction(${ms(a.duration)}, ${map(
       Object.entries(a.parts).map(([id, keys]) => {
-        if (keys.some((k) => k.easing && k.easing !== 'ease-in-out')) fail(art, 'other easing than ease-in-out in Dart');
-        return [id, `[${keys.map((k) => `(${k.t}, ${pose(k)})`).join(', ')}]`];
+        const easing = (k) => (k.easing && k.easing !== 'ease-in-out' ? [`MotionEasing.${camel(k.easing)}`] : []);
+        return [id, `[${keys.map((k) => call('MotionKey', [k.t, pose(k), ...easing(k)], {})).join(', ')}]`];
       }),
     )})`,
   ]);
-  return `const ${camel(art.name)} = ${call('MotionArt', [], {
+  return `const ${camel(art.name)} = ${call('MotionData', [], {
     spring: spring(art.enter.spring),
     parts: map(parts),
     states: map(states),

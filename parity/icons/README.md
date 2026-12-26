@@ -14,3 +14,5 @@ times. Both players are tested against all of them (`icon_motion_test.dart`,
 
 The design repository writes these files (`kit/` next to its icon set), except
 `copy-check`, which is kept here.
+
+An artwork with what no icon has, a loop for one, is in `../motion`.
