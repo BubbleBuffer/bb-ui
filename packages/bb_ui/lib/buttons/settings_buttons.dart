@@ -1,7 +1,9 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/local_intent.dart';
+import '../actions.dart';
 import '../icons/icons.dart';
 import '../tokens.dart';
 import 'buttons.dart';
@@ -86,13 +88,12 @@ class _CopyButtonState extends State<CopyButton> {
   }
 
   @override
-  Widget build(BuildContext context) => LocalActions(
-    child: IconBtn(
-      _copied ? Ico.check : Ico.copy,
-      size: widget.size,
-      glyph: widget.glyph,
-      semanticLabel: _copied ? 'Copied' : 'Copy',
-      intent: LocalIntent(_copy),
-    ),
+  Widget build(BuildContext context) => IconBtn(
+    _copied ? Ico.check : Ico.copy,
+    size: widget.size,
+    glyph: widget.glyph,
+    semanticLabel: _copied ? 'Copied' : 'Copy',
+    // Not busy while it shows the tick.
+    intent: Run(() => unawaited(_copy())),
   );
 }

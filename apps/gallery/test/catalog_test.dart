@@ -90,7 +90,7 @@ const _allowlist = {
   'StatusMark': 'chat widget shown in the agent gallery app',
   'SystemLineView': 'chat widget shown in the agent gallery app',
   'ThoughtLine': 'chat widget shown in the agent gallery app',
-  'TouchActions': 'chat widget shown in the agent gallery app',
+  'TouchRoom': 'chat widget shown in the agent gallery app',
   'TranscriptItemView': 'chat widget shown in the agent gallery app',
   'TranscriptList': 'chat widget shown in the agent gallery app',
   'TurnEnd': 'chat widget shown in the agent gallery app',
@@ -119,7 +119,7 @@ void main() {
         final path = widget.source.replaceAll(r'\', '/');
         // Plumbing that bb_ui does not export.
         if (!const {
-          'foundation/local_intent.dart',
+          'foundation/run_tracker.dart',
           'icons/icon_motion.dart',
         }.contains(path)) {
           declared.add(widget.name);

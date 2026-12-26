@@ -6,7 +6,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/row_parts.dart';
 import '../status/status.dart';
 import '../theme/theme.dart';
@@ -41,46 +40,37 @@ class _PlanChecklistState extends State<PlanChecklist> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          LocalActions(
-            enabled: true,
-            child: Pressable(
-              intent: LocalIntent(() => setState(() => _open = !_open)),
-              control: PlanChecklist,
-              touchTarget: false,
-              lift: 0,
-              borderRadius: Radii.field,
-              padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.sm, 0),
-              semanticLabel: 'Plan, $done of ${items.length} done',
-              expanded: _open,
-              builder: (context, state) => ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: t.metrics.listRow.height,
-                ),
-                child: Row(
-                  children: [
-                    Icon20(
-                      glyphListChecks,
-                      size: IconSize.xs,
-                      color: t.colors.iconSecondary,
-                    ),
-                    const Gap(Space.sm),
-                    Text(
-                      'Plan',
-                      style: ts(t.typeScale.ui, t.ink, weight: Weight.strong),
-                    ),
-                    const Gap(Space.sm),
-                    Text(
-                      count,
-                      style: ts(
-                        t.typeScale.ui,
-                        t.faint,
-                        weight: Weight.regular,
-                      ),
-                    ),
-                    const Spacer(),
-                    DisclosureChevron(open: _open),
-                  ],
-                ),
+          Pressable(
+            intent: Run(() => setState(() => _open = !_open)),
+            control: PlanChecklist,
+            touchTarget: false,
+            lift: 0,
+            borderRadius: Radii.field,
+            padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.sm, 0),
+            semanticLabel: 'Plan, $done of ${items.length} done',
+            expanded: _open,
+            builder: (context, state) => ConstrainedBox(
+              constraints: BoxConstraints(minHeight: t.metrics.listRow.height),
+              child: Row(
+                children: [
+                  Icon20(
+                    glyphListChecks,
+                    size: IconSize.xs,
+                    color: t.colors.iconSecondary,
+                  ),
+                  const Gap(Space.sm),
+                  Text(
+                    'Plan',
+                    style: ts(t.typeScale.ui, t.ink, weight: Weight.strong),
+                  ),
+                  const Gap(Space.sm),
+                  Text(
+                    count,
+                    style: ts(t.typeScale.ui, t.faint, weight: Weight.regular),
+                  ),
+                  const Spacer(),
+                  DisclosureChevron(open: _open),
+                ],
               ),
             ),
           ),

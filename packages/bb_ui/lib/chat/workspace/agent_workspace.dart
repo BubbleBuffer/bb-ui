@@ -41,8 +41,8 @@ import 'package:bb_ui/bb_ui.dart'
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../actions.dart';
 import '../../foundation/block.dart';
-import '../../foundation/local_intent.dart';
 import '../../foundation/pressable.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
@@ -701,7 +701,6 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                   label: _nodeLabel(node),
                   icon: _nodeIcon(node),
                   vertical: e.axis.isRow,
-                  enabled: true,
                   onTap: () => _c.unfold(e.nodeId, geo.nodes.keys.toSet()),
                 ),
               ),
@@ -1118,38 +1117,35 @@ class _TabChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(onTap),
-        control: _TabChip,
-        touchTarget: false,
-        selected: selected,
-        selectedColor: t.pressed,
-        hoverBackground: t.hover,
-        lift: 0,
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: height.height),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon20(icon, size: IconSize.xs, color: t.faint),
-              const Gap(Space.xs),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: ts(
-                    t.typeScale.uiSmall,
-                    selected ? t.ink : t.muted,
-                    weight: selected ? Weight.strong : Weight.strong,
-                  ),
+    return Pressable(
+      intent: Run(onTap),
+      control: _TabChip,
+      touchTarget: false,
+      selected: selected,
+      selectedColor: t.pressed,
+      hoverBackground: t.hover,
+      lift: 0,
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: height.height),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon20(icon, size: IconSize.xs, color: t.faint),
+            const Gap(Space.xs),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ts(
+                  t.typeScale.uiSmall,
+                  selected ? t.ink : t.muted,
+                  weight: selected ? Weight.strong : Weight.strong,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -1214,7 +1210,6 @@ class _EdgeTab extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.vertical,
-    required this.enabled,
     required this.onTap,
   });
 
@@ -1223,7 +1218,6 @@ class _EdgeTab extends StatelessWidget {
 
   /// A tab on the side of a row split reads top to bottom.
   final bool vertical;
-  final bool enabled;
   final VoidCallback onTap;
 
   @override
@@ -1237,41 +1231,38 @@ class _EdgeTab extends StatelessWidget {
       style: ts(t.typeScale.uiSmall, t.muted, weight: Weight.strong),
     );
     final glyph = Icon20(icon, size: IconSize.xs, color: t.faint);
-    return LocalActions(
-      enabled: enabled,
-      child: Pressable(
-        intent: LocalIntent(onTap),
-        control: _EdgeTab,
-        touchTarget: false,
-        semanticLabel: 'Show $label',
-        lift: 0,
-        background: t.surface,
-        hoverBackground: t.hover,
-        borderRadius: Radii.field,
-        border: Border.all(color: t.seam),
-        builder: (context, state) => ClipRect(
-          child: vertical
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Space.md),
-                  child: Column(
-                    children: [
-                      glyph,
-                      const Gap(Space.sm),
-                      Flexible(child: RotatedBox(quarterTurns: 1, child: text)),
-                    ],
-                  ),
-                )
-              : Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.md),
-                  child: Row(
-                    children: [
-                      glyph,
-                      const Gap(Space.sm),
-                      Flexible(child: text),
-                    ],
-                  ),
+    return Pressable(
+      intent: Run(onTap),
+      control: _EdgeTab,
+      touchTarget: false,
+      semanticLabel: 'Show $label',
+      lift: 0,
+      background: t.surface,
+      hoverBackground: t.hover,
+      borderRadius: Radii.field,
+      border: Border.all(color: t.seam),
+      builder: (context, state) => ClipRect(
+        child: vertical
+            ? Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.md),
+                child: Column(
+                  children: [
+                    glyph,
+                    const Gap(Space.sm),
+                    Flexible(child: RotatedBox(quarterTurns: 1, child: text)),
+                  ],
                 ),
-        ),
+              )
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.md),
+                child: Row(
+                  children: [
+                    glyph,
+                    const Gap(Space.sm),
+                    Flexible(child: text),
+                  ],
+                ),
+              ),
       ),
     );
   }

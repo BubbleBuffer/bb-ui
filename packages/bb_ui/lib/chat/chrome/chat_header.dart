@@ -10,7 +10,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
 import '../status/status.dart';
 import '../theme/kit_tokens.dart';
@@ -358,23 +357,20 @@ class ContextMeter extends StatelessWidget {
         ),
       );
     }
-    return LocalActions(
+    return Pressable(
       key: const ValueKey('header-context'),
-      enabled: true,
-      child: Pressable(
-        controlKey: const ValueKey('header-context'),
-        intent: LocalIntent(tap),
-        control: ContextMeter,
-        semanticLabel: '$percent% context used. Open the context view',
-        tooltip: tip,
-        borderRadius: Radii.ctl,
-        hoverBackground: theme.hover,
-        pressedBackground: theme.pressed,
-        lift: 0,
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: theme.metrics.control.height),
-          child: Center(heightFactor: 1, child: readout),
-        ),
+      controlKey: const ValueKey('header-context'),
+      intent: Run(tap),
+      control: ContextMeter,
+      semanticLabel: '$percent% context used. Open the context view',
+      tooltip: tip,
+      borderRadius: Radii.ctl,
+      hoverBackground: theme.hover,
+      pressedBackground: theme.pressed,
+      lift: 0,
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: theme.metrics.control.height),
+        child: Center(heightFactor: 1, child: readout),
       ),
     );
   }

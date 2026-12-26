@@ -4,7 +4,6 @@
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../foundation/local_intent.dart';
 import '../theme/theme.dart';
 import 'chrome_icons.dart';
 
@@ -44,31 +43,28 @@ class ChromeIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    return LocalActions(
-      enabled: onTap != null,
-      child: Pressable(
-        intent: LocalIntent(onTap ?? () {}),
-        control: ChromeIconButton,
-        controlKey: key,
-        semanticLabel: label,
-        tooltip: label,
-        shortcut: shortcut,
-        toggled: toggled,
-        borderRadius: Radii.ctl,
-        selected: selected,
-        selectedColor: theme.pressed,
-        hoverBackground: hoverColor ?? theme.hover,
-        pressedBackground: theme.pressed,
-        lift: 0,
-        builder: (context, state) => SizedBox(
-          width: size.height,
-          height: size.height,
-          child: Center(
-            child: ChromeIcon(
-              glyph,
-              size: glyphSize,
-              color: color ?? theme.colors.iconSecondary,
-            ),
+    return Pressable(
+      intent: Run(onTap),
+      control: ChromeIconButton,
+      controlKey: key,
+      semanticLabel: label,
+      tooltip: label,
+      shortcut: shortcut,
+      toggled: toggled,
+      borderRadius: Radii.ctl,
+      selected: selected,
+      selectedColor: theme.pressed,
+      hoverBackground: hoverColor ?? theme.hover,
+      pressedBackground: theme.pressed,
+      lift: 0,
+      builder: (context, state) => SizedBox(
+        width: size.height,
+        height: size.height,
+        child: Center(
+          child: ChromeIcon(
+            glyph,
+            size: glyphSize,
+            color: color ?? theme.colors.iconSecondary,
           ),
         ),
       ),

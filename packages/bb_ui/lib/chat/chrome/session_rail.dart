@@ -7,7 +7,6 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../status/status.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
@@ -280,38 +279,35 @@ class SessionRow extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-          child: LocalActions(
-            enabled: onTap != null,
-            child: Pressable(
-              intent: LocalIntent(onTap ?? () {}),
-              control: SessionRow,
-              borderRadius: Radii.ctl,
-              patch: theme.accent,
-              selected: selected,
-              selectedColor: theme.railSelected,
-              hoverBackground: theme.railHover,
-              pressedBackground: theme.railSelected,
-              lift: 0,
-              padding: const EdgeInsets.fromLTRB(
-                Space.md,
-                Space.xs,
-                Space.sm,
-                Space.xs,
-              ),
-              builder: (context, state) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    chat.title,
-                    style: title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const Gap(Space.hair),
-                  StatusMark(chat.status, detail: detail),
-                ],
-              ),
+          child: Pressable(
+            intent: Run(onTap),
+            control: SessionRow,
+            borderRadius: Radii.ctl,
+            patch: theme.accent,
+            selected: selected,
+            selectedColor: theme.railSelected,
+            hoverBackground: theme.railHover,
+            pressedBackground: theme.railSelected,
+            lift: 0,
+            padding: const EdgeInsets.fromLTRB(
+              Space.md,
+              Space.xs,
+              Space.sm,
+              Space.xs,
+            ),
+            builder: (context, state) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  chat.title,
+                  style: title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const Gap(Space.hair),
+                StatusMark(chat.status, detail: detail),
+              ],
             ),
           ),
         ),
@@ -345,34 +341,29 @@ class _LoadMoreRow extends StatelessWidget {
     final enabled = !loading && onTap != null;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.sm, Space.xxs, Space.sm, 0),
-      child: LocalActions(
+      child: Pressable(
         key: const ValueKey('rail-load-more'),
-        enabled: enabled,
-        child: Pressable(
-          controlKey: const ValueKey('rail-load-more'),
-          intent: LocalIntent(onTap ?? () {}),
-          control: _LoadMoreRow,
-          semanticLabel: label,
-          borderRadius: Radii.ctl,
-          hoverBackground: theme.railHover,
-          pressedBackground: theme.railSelected,
-          lift: 0,
-          padding: const EdgeInsets.symmetric(horizontal: Space.md),
-          builder: (context, state) => ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: theme.metrics.control.height,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.xs),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  label,
-                  style: ts(
-                    theme.typeScale.ui,
-                    failed ? theme.dangerInk : theme.railMuted,
-                    weight: Weight.strong,
-                  ),
+        controlKey: const ValueKey('rail-load-more'),
+        intent: Run(enabled ? onTap : null),
+        control: _LoadMoreRow,
+        semanticLabel: label,
+        borderRadius: Radii.ctl,
+        hoverBackground: theme.railHover,
+        pressedBackground: theme.railSelected,
+        lift: 0,
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        builder: (context, state) => ConstrainedBox(
+          constraints: BoxConstraints(minHeight: theme.metrics.control.height),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: Space.xs),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                label,
+                style: ts(
+                  theme.typeScale.ui,
+                  failed ? theme.dangerInk : theme.railMuted,
+                  weight: Weight.strong,
                 ),
               ),
             ),
@@ -423,45 +414,42 @@ class _WorkspaceButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    return LocalActions(
+    return Pressable(
       key: const ValueKey('rail-workspace'),
-      enabled: onTap != null,
-      child: Pressable(
-        controlKey: const ValueKey('rail-workspace'),
-        intent: LocalIntent(onTap ?? () {}),
-        control: _WorkspaceButton,
-        semanticLabel: 'Switch project, $name',
-        borderRadius: Radii.ctl,
-        hoverBackground: theme.railHover,
-        pressedBackground: theme.railSelected,
-        lift: 0,
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: theme.metrics.control.height),
-          child: Row(
-            children: [
-              ChromeIcon(glyphFolderPen, color: theme.railInk),
-              const Gap(Space.sm),
-              Expanded(
-                child: Text(
-                  name,
-                  style: ts(
-                    theme.typeScale.ui,
-                    theme.railInk,
-                    weight: Weight.strong,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+      controlKey: const ValueKey('rail-workspace'),
+      intent: Run(onTap),
+      control: _WorkspaceButton,
+      semanticLabel: 'Switch project, $name',
+      borderRadius: Radii.ctl,
+      hoverBackground: theme.railHover,
+      pressedBackground: theme.railSelected,
+      lift: 0,
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: theme.metrics.control.height),
+        child: Row(
+          children: [
+            ChromeIcon(glyphFolderPen, color: theme.railInk),
+            const Gap(Space.sm),
+            Expanded(
+              child: Text(
+                name,
+                style: ts(
+                  theme.typeScale.ui,
+                  theme.railInk,
+                  weight: Weight.strong,
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              const Gap(Space.sm),
-              ChromeIcon(
-                glyphChevronDown,
-                size: IconSize.xs,
-                color: theme.railMuted,
-              ),
-            ],
-          ),
+            ),
+            const Gap(Space.sm),
+            ChromeIcon(
+              glyphChevronDown,
+              size: IconSize.xs,
+              color: theme.railMuted,
+            ),
+          ],
         ),
       ),
     );
@@ -477,47 +465,44 @@ class _SearchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.bb;
     final showKey = !theme.touch;
-    return LocalActions(
+    return Pressable(
       key: const ValueKey('rail-search'),
-      enabled: onTap != null,
-      child: Pressable(
-        controlKey: const ValueKey('rail-search'),
-        intent: LocalIntent(onTap ?? () {}),
-        control: _SearchRow,
-        semanticLabel: 'Search',
-        borderRadius: Radii.ctl,
-        hoverBackground: theme.railHover,
-        pressedBackground: theme.railSelected,
-        lift: 0,
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: theme.metrics.row.height),
-          child: Row(
-            children: [
-              ChromeIcon(glyphSearch, color: theme.railMuted),
-              const Gap(Space.md),
-              Expanded(
-                child: Text(
-                  'Search',
-                  style: ts(
-                    theme.typeScale.ui,
-                    theme.railMuted,
-                    weight: Weight.strong,
-                  ),
-                  maxLines: 1,
+      controlKey: const ValueKey('rail-search'),
+      intent: Run(onTap),
+      control: _SearchRow,
+      semanticLabel: 'Search',
+      borderRadius: Radii.ctl,
+      hoverBackground: theme.railHover,
+      pressedBackground: theme.railSelected,
+      lift: 0,
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: theme.metrics.row.height),
+        child: Row(
+          children: [
+            ChromeIcon(glyphSearch, color: theme.railMuted),
+            const Gap(Space.md),
+            Expanded(
+              child: Text(
+                'Search',
+                style: ts(
+                  theme.typeScale.ui,
+                  theme.railMuted,
+                  weight: Weight.strong,
+                ),
+                maxLines: 1,
+              ),
+            ),
+            if (showKey)
+              Text(
+                commandKeyHint('Ctrl K'),
+                style: ts(
+                  theme.typeScale.caption,
+                  theme.railMuted.withValues(alpha: Alpha.strong),
+                  mono: true,
                 ),
               ),
-              if (showKey)
-                Text(
-                  commandKeyHint('Ctrl K'),
-                  style: ts(
-                    theme.typeScale.caption,
-                    theme.railMuted.withValues(alpha: Alpha.strong),
-                    mono: true,
-                  ),
-                ),
-            ],
-          ),
+          ],
         ),
       ),
     );
@@ -532,35 +517,32 @@ class _SettingsLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.bb;
-    return LocalActions(
+    return Pressable(
       key: const ValueKey('rail-settings'),
-      enabled: onTap != null,
-      child: Pressable(
-        controlKey: const ValueKey('rail-settings'),
-        intent: LocalIntent(onTap ?? () {}),
-        control: _SettingsLink,
-        semanticLabel: 'Settings',
-        borderRadius: Radii.ctl,
-        hoverBackground: theme.railHover,
-        pressedBackground: theme.railSelected,
-        lift: 0,
-        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-        builder: (context, state) => ConstrainedBox(
-          constraints: BoxConstraints(minHeight: theme.metrics.row.height),
-          child: Row(
-            children: [
-              ChromeIcon(glyphSettings, color: theme.railMuted),
-              const Gap(Space.md),
-              Text(
-                'Settings',
-                style: ts(
-                  theme.typeScale.ui,
-                  theme.railMuted,
-                  weight: Weight.strong,
-                ),
+      controlKey: const ValueKey('rail-settings'),
+      intent: Run(onTap),
+      control: _SettingsLink,
+      semanticLabel: 'Settings',
+      borderRadius: Radii.ctl,
+      hoverBackground: theme.railHover,
+      pressedBackground: theme.railSelected,
+      lift: 0,
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(minHeight: theme.metrics.row.height),
+        child: Row(
+          children: [
+            ChromeIcon(glyphSettings, color: theme.railMuted),
+            const Gap(Space.md),
+            Text(
+              'Settings',
+              style: ts(
+                theme.typeScale.ui,
+                theme.railMuted,
+                weight: Weight.strong,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

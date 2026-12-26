@@ -6,10 +6,9 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import '../transcript/transcript.dart';
@@ -155,31 +154,28 @@ class _ContextRowState extends State<ContextRow> {
     }
 
     Widget row = button
-        ? LocalActions(
-            enabled: widget.onTap != null,
-            child: Focus(
-              canRequestFocus: false,
-              skipTraversal: true,
-              onFocusChange: (v) => setState(() => _focused = v),
-              child: Pressable(
-                intent: LocalIntent(widget.onTap ?? () {}),
-                control: ContextRow,
-                touchTarget: false,
-                semanticLabel: [
-                  widget.name,
-                  if (widget.sub != null) widget.sub!,
-                  if (widget.tokens != null) '${widget.tokens} tokens',
-                  if (widget.from != null) 'from ${widget.from}',
-                ].join(', '),
-                borderRadius: radius,
-                selected: widget.selected,
-                selectedColor: t.colors.bgSelectedBlock,
-                hoverBackground: t.hover,
-                pressedBackground: t.pressed,
-                border: border,
-                lift: 0,
-                builder: (context, state) => box(state.hovered),
-              ),
+        ? Focus(
+            canRequestFocus: false,
+            skipTraversal: true,
+            onFocusChange: (v) => setState(() => _focused = v),
+            child: Pressable(
+              intent: Run(widget.onTap),
+              control: ContextRow,
+              touchTarget: false,
+              semanticLabel: [
+                widget.name,
+                if (widget.sub != null) widget.sub!,
+                if (widget.tokens != null) '${widget.tokens} tokens',
+                if (widget.from != null) 'from ${widget.from}',
+              ].join(', '),
+              borderRadius: radius,
+              selected: widget.selected,
+              selectedColor: t.colors.bgSelectedBlock,
+              hoverBackground: t.hover,
+              pressedBackground: t.pressed,
+              border: border,
+              lift: 0,
+              builder: (context, state) => box(state.hovered),
             ),
           )
         : Semantics(
@@ -587,13 +583,13 @@ class ContextDetail extends StatelessWidget {
               padding: const EdgeInsets.only(top: Space.lg),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: TouchActions(
+                child: TouchRoom(
                   child: TextBtn(
                     'Show the original messages',
                     icon: Ico.history,
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: LocalIntent(() => onGoEpisode(episodes.first.id)),
+                    intent: Run(() => onGoEpisode(episodes.first.id)),
                   ),
                 ),
               ),
@@ -677,54 +673,51 @@ class _Covered extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final small = ts(t.typeScale.ui, t.muted, weight: Weight.regular);
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(onTap),
-        control: _Covered,
-        touchTarget: false,
-        semanticLabel:
-            '${episodeTag(episode)} ${episode.title}, messages '
-            '${seqRange(episode.firstSeq, episode.lastSeq)}. Show in history.',
-        radius: Radii.md,
-        hoverBackground: t.hover,
-        pressedBackground: t.pressed,
-        lift: 0,
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.sm,
-          vertical: Space.xs,
-        ),
-        builder: (context, state) => Row(
-          children: [
-            CxTag(episodeTag(episode)),
-            const Gap(Space.sm),
-            Expanded(
-              child: Text(
-                episode.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: ts(t.typeScale.ui, t.ink, weight: Weight.regular),
-              ),
+    return Pressable(
+      intent: Run(onTap),
+      control: _Covered,
+      touchTarget: false,
+      semanticLabel:
+          '${episodeTag(episode)} ${episode.title}, messages '
+          '${seqRange(episode.firstSeq, episode.lastSeq)}. Show in history.',
+      radius: Radii.md,
+      hoverBackground: t.hover,
+      pressedBackground: t.pressed,
+      lift: 0,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.sm,
+        vertical: Space.xs,
+      ),
+      builder: (context, state) => Row(
+        children: [
+          CxTag(episodeTag(episode)),
+          const Gap(Space.sm),
+          Expanded(
+            child: Text(
+              episode.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: ts(t.typeScale.ui, t.ink, weight: Weight.regular),
             ),
-            const Gap(Space.sm),
-            Flexible(
-              child: Text(
-                seqRange(episode.firstSeq, episode.lastSeq),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: small,
-              ),
+          ),
+          const Gap(Space.sm),
+          Flexible(
+            child: Text(
+              seqRange(episode.firstSeq, episode.lastSeq),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: small,
             ),
-            const Gap(Space.sm),
-            Text(ctxTokens(episode.sourceTokens), style: tabular(small)),
-            const Gap(Space.xs),
-            Icon20(
-              glyphChevronRight,
-              size: IconSize.xs,
-              color: t.colors.iconTertiary,
-            ),
-          ],
-        ),
+          ),
+          const Gap(Space.sm),
+          Text(ctxTokens(episode.sourceTokens), style: tabular(small)),
+          const Gap(Space.xs),
+          Icon20(
+            glyphChevronRight,
+            size: IconSize.xs,
+            color: t.colors.iconTertiary,
+          ),
+        ],
       ),
     );
   }
@@ -738,25 +731,22 @@ class _BackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    return LocalActions(
-      enabled: true,
-      child: Pressable(
-        intent: LocalIntent(onTap),
-        control: _BackButton,
-        touchTarget: false,
-        semanticLabel: 'Back to the list',
-        borderRadius: Radii.ctl,
-        hoverBackground: t.hover,
-        pressedBackground: t.pressed,
-        lift: 0,
-        builder: (context, state) => SizedBox.square(
-          dimension: t.metrics.row.height,
-          child: Center(
-            child: Icon20(
-              glyphChevronLeft,
-              size: IconSize.md,
-              color: t.colors.iconSecondary,
-            ),
+    return Pressable(
+      intent: Run(onTap),
+      control: _BackButton,
+      touchTarget: false,
+      semanticLabel: 'Back to the list',
+      borderRadius: Radii.ctl,
+      hoverBackground: t.hover,
+      pressedBackground: t.pressed,
+      lift: 0,
+      builder: (context, state) => SizedBox.square(
+        dimension: t.metrics.row.height,
+        child: Center(
+          child: Icon20(
+            glyphChevronLeft,
+            size: IconSize.md,
+            color: t.colors.iconSecondary,
           ),
         ),
       ),

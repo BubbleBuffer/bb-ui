@@ -10,7 +10,6 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../dialogs/sheet.dart';
 import '../foundation/hover.dart';
-import '../foundation/local_intent.dart';
 import '../foundation/motion_values.dart';
 import '../foundation/sliding_mark.dart';
 import '../foundation/touch_area.dart';
@@ -235,48 +234,44 @@ class SelectButton<T> extends StatelessWidget {
     if (context.windowSizeClass.isCompact) {
       picked = await showSheet<T>(
         context,
-        (ctx) => LocalActions(
-          child: SheetSurface(
-            children: [
-              if ((menuHeader ?? title) != null)
-                SheetHeader((menuHeader ?? title)!),
-              for (final o in options)
-                SheetItem(
-                  key: ValueKey('option-${labelOf(o)}'),
-                  label: labelOf(o),
-                  detail: _detail(o),
-                  selected: o == value,
-                  intent: LocalIntent(() => Navigator.of(ctx).pop(o)),
-                ),
-            ],
-          ),
+        (ctx) => SheetSurface(
+          children: [
+            if ((menuHeader ?? title) != null)
+              SheetHeader((menuHeader ?? title)!),
+            for (final o in options)
+              SheetItem(
+                key: ValueKey('option-${labelOf(o)}'),
+                label: labelOf(o),
+                detail: _detail(o),
+                selected: o == value,
+                intent: Run(() => Navigator.of(ctx).pop(o)),
+              ),
+          ],
         ),
       );
     } else {
       picked = await showPopover<T>(
         context,
         globalRectOf(context),
-        (ctx) => LocalActions(
-          child: MenuList(
-            width: Widths.popover,
-            header: menuHeader,
-            children: [
-              for (final o in options)
-                MenuItem(
-                  key: ValueKey('option-${labelOf(o)}'),
-                  label: labelOf(o),
-                  detail: _detail(o),
-                  intent: LocalIntent(() => Navigator.of(ctx).pop(o)),
-                  trailing: o == value
-                      ? Icon20(
-                          Ico.check,
-                          size: IconSize.sm,
-                          color: ctx.colors.iconPrimary,
-                        )
-                      : null,
-                ),
-            ],
-          ),
+        (ctx) => MenuList(
+          width: Widths.popover,
+          header: menuHeader,
+          children: [
+            for (final o in options)
+              MenuItem(
+                key: ValueKey('option-${labelOf(o)}'),
+                label: labelOf(o),
+                detail: _detail(o),
+                intent: Run(() => Navigator.of(ctx).pop(o)),
+                trailing: o == value
+                    ? Icon20(
+                        Ico.check,
+                        size: IconSize.sm,
+                        color: ctx.colors.iconPrimary,
+                      )
+                    : null,
+              ),
+          ],
         ),
       );
     }

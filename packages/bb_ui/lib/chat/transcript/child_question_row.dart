@@ -22,11 +22,10 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
 import '../shared/kit_parts.dart' show KitButton, KitButtonKind;
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../status/status.dart';
 import '../theme/theme.dart';
 
@@ -159,26 +158,26 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
     final canAnswer = widget.onAnswer != null;
     final actions = <Widget>[
       if (widget.onOpenChild != null)
-        TouchActions(
+        TouchRoom(
           tall: true,
           child: TextBtn(
             'Open child',
             icon: Ico.arrowRight,
             color: t.muted,
             size: ControlSize.xs,
-            intent: LocalIntent(() => widget.onOpenChild!(q.childId)),
+            intent: Run(() => widget.onOpenChild!(q.childId)),
           ),
         ),
       if (canAnswer)
         _Expandable(
           expanded: _composing,
-          child: TouchActions(
+          child: TouchRoom(
             tall: true,
             child: TextBtn(
               'Answer yourself',
               color: t.muted,
               size: ControlSize.xs,
-              intent: LocalIntent(_toggle),
+              intent: Run(_toggle),
             ),
           ),
         ),

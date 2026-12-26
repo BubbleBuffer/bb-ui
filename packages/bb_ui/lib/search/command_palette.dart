@@ -10,7 +10,6 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../fields/fields.dart';
-import '../foundation/local_intent.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../layout/lines.dart';
@@ -294,13 +293,11 @@ class _CommandPaletteState extends State<CommandPalette> {
                           ),
                         ),
                         if (full)
-                          LocalActions(
-                            child: TextBtn(
-                              'Cancel',
-                              key: const ValueKey('palette-cancel'),
-                              size: ControlSize.xl,
-                              intent: LocalIntent(widget.onClose),
-                            ),
+                          TextBtn(
+                            'Cancel',
+                            key: const ValueKey('palette-cancel'),
+                            size: ControlSize.xl,
+                            intent: Run(widget.onClose),
                           )
                         else
                           const Keycap('Esc'),

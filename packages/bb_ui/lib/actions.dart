@@ -11,7 +11,11 @@
 import 'dart:async' show FutureOr;
 
 import 'package:flutter/foundation.dart'
-    show DiagnosticPropertiesBuilder, IterableProperty, listEquals;
+    show
+        DiagnosticPropertiesBuilder,
+        DiagnosticsProperty,
+        IterableProperty,
+        listEquals;
 import 'package:flutter/widgets.dart';
 
 import 'icons/icons.dart';
@@ -203,21 +207,45 @@ abstract class ValueIntent extends Intent {
 /// ```
 ///
 /// It needs no Action above the control. A null [run] draws the control
-/// disabled. While a [run] that returns a future is at work, a button or row
-/// shows busy and ignores taps.
+/// disabled. While a [run] that returns a future is at work, the control shows
+/// busy and ignores taps; if it fails, the control says so.
+///
+/// Two of them are equal when their functions are. A function written in
+/// `build` is a new one each time, so give the action an [id] where it matters
+/// that it is still the same one: a control that shows another item after a
+/// rebuild, or two controls for one action.
+///
+/// ```dart
+/// Button(label: 'Download', intent: Run(() => download(file), id: file.path))
+/// ```
+///
+/// With an [id] two are equal when the ids are, whatever the function, and a
+/// tap runs the newest function. A control whose id changed while the old
+/// action was at work is free again. In a toggle or a select, put the value in
+/// the id: `(value) => Run(() => setOn(value), id: ('wifi', value))`.
 ///
 /// Write an Intent of your own instead when a shortcut or the command palette
 /// runs the same action, or when something above the control decides whether
-/// it can run. Two of them are equal when their functions are.
+/// it can run.
 class Run extends Intent {
-  const Run(this.run);
+  const Run(this.run, {this.id});
   final FutureOr<void> Function()? run;
 
-  @override
-  bool operator ==(Object other) => other is Run && other.run == run;
+  /// Names the action, so it stays the same one across rebuilds.
+  final Object? id;
 
   @override
-  int get hashCode => Object.hash(Run, run);
+  bool operator ==(Object other) =>
+      other is Run && other.id == id && (id != null || other.run == run);
+
+  @override
+  int get hashCode => Object.hash(Run, id ?? run);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    if (id != null) properties.add(DiagnosticsProperty<Object>('id', id));
+  }
 }
 
 /// Picks [value]. Inside a popover opened with `showPopover`, a control whose

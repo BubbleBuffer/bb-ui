@@ -7,10 +7,9 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
-import '../../foundation/local_intent.dart';
 import '../shared/format.dart';
 import '../shared/row_parts.dart';
-import '../shared/touch_actions.dart';
+import '../shared/touch_room.dart';
 import '../status/status.dart';
 import '../theme/theme.dart';
 import 'context_support.dart';
@@ -112,13 +111,13 @@ class CompactionMarker extends StatelessWidget {
               else
                 const Spacer(),
               if (onView != null && !running)
-                TouchActions(
+                TouchRoom(
                   tall: true,
                   child: TextBtn(
                     'View',
                     color: t.ink,
                     size: ControlSize.xs,
-                    intent: LocalIntent(onView!),
+                    intent: Run(onView!),
                   ),
                 ),
             ],
