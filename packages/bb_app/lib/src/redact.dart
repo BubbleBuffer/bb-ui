@@ -33,7 +33,10 @@ final _sensitiveWord = RegExp(
 );
 
 final _camelHump = RegExp('(?<=[a-z0-9])(?=[A-Z])');
-final _nameBreak = RegExp(r'[_\-.\s]+');
+
+/// `SSH` and `Key` in `SSHKey`.
+final _acronymEnd = RegExp('(?<=[A-Z])(?=[A-Z][a-z])');
+final _nameBreak = RegExp(r'[_\-.\s\d]+');
 
 /// Whether a field called [name] holds something that must never be written.
 bool isSensitiveName(String name) => _sensitiveWords(name).isNotEmpty;
@@ -41,9 +44,14 @@ bool isSensitiveName(String name) => _sensitiveWords(name).isNotEmpty;
 /// The name is judged by its words and as one word, so that neither `passWord`
 /// nor `to_ken` gets through.
 List<String> _sensitiveWords(String name) {
-  final words = name.replaceAll(_camelHump, '_').toLowerCase();
+  final humps = name.replaceAll(_camelHump, '_');
   return [
-    for (final w in {...words.split(_nameBreak), _asOneWord(name)})
+    for (final w in {
+      // Both ways, since `KEy` is a word as well.
+      ...humps.toLowerCase().split(_nameBreak),
+      ...humps.replaceAll(_acronymEnd, '_').toLowerCase().split(_nameBreak),
+      _asOneWord(name),
+    })
       if (_sensitiveWord.hasMatch(w) || _sensitivePart.hasMatch(w)) w,
   ];
 }
@@ -98,6 +106,13 @@ class _Labelled {
   final bool Function(String name)? hides;
 }
 
+/// A value with spaces. A quote that never closes takes the rest of the line,
+/// and a code may be written in groups: `123 456`.
+final _spaced = RegExp(
+  r"""\\*"(?:[^"]*"|[^\r\n]*)|\\*'(?:[^']*'|[^\r\n]*)"""
+  r'|\d{1,4}(?:[ \t,]\d{1,4})+(?!\w)',
+);
+
 final _labelled = [
   // The rest of the line, whatever the scheme.
   _Labelled(
@@ -129,14 +144,16 @@ final _labelled = [
   // `name=value` and `name: value`. A mark belongs to the value, so text that
   // was redacted before is read the same way again.
   _Labelled(
-    RegExp(r'(?<![\w.\-])([A-Za-z][\w.\-]*)\s*[=:]\s*'),
+    RegExp(r'(?<![\w.\-])([\w.\-]+)\s*[=:]\s*'),
     RegExp(r"""["']?(?:\[redacted(?:-blob)?\]|[^\s,;&}\])"'])+"""),
-    // A quote that never closes takes the rest of the line, and a code may be
-    // written in groups: `123 456`.
-    quoted: RegExp(
-      r"""\\*"(?:[^"]*"|[^\r\n]*)|\\*'(?:[^']*'|[^\r\n]*)"""
-      r'|\d{1,4}(?:[ \t,]\d{1,4})+(?!\w)',
-    ),
+    quoted: _spaced,
+    hides: isSensitiveName,
+  ),
+  // `--name value` on a command line, unless another option follows.
+  _Labelled(
+    RegExp(r'(?<![\w.\-])--([\w.\-]+)[ \t]+(?![\s=:\-])'),
+    RegExp(r'[^\s"]+'),
+    quoted: _spaced,
     hides: isSensitiveName,
   ),
 ];
@@ -148,9 +165,9 @@ final _jsonPlain = RegExp(r'(?:\[redacted(?:-blob)?\]|[^\s,}\]])+');
 
 /// [text] without secrets: the literal [secrets], user names and passwords in
 /// URLs, URL parameters, Authorization lines, Bearer values, pairing keys,
-/// `name=value`, `name: value` and JSON pairs with a sensitive name, and long
-/// opaque runs. The folder [home] shows as `~`. A number of up to three digits
-/// under a `code` stays: `exit code: 3`.
+/// `name=value`, `name: value`, `--name value` and JSON pairs with a sensitive
+/// name, and long opaque runs. The folder [home] shows as `~`. A number of up
+/// to three digits under a `code` stays: `exit code: 3`.
 ///
 /// [secrets] of 1 to 3 characters are ignored, see [minSecretLength].
 ///

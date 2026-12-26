@@ -9,9 +9,12 @@
   quoted JSON.
 - An `Authorization` line loses everything after the colon, whatever the scheme.
   `myBearer abc` is hidden like `Bearer abc`.
-- Names count however they are spelled: `passWord`, `to_ken`. Key codes and key
-  ids are hidden (`keyCode`, `key_id`); only `keyboard` and `keyframe`, written
-  as one word, stay. In a URL every parameter with `key` in its name is hidden.
+- Names count however they are spelled: `passWord`, `to_ken`, `SSHKey`,
+  `_token`, `2fa_token`, `key2`. Key codes and key ids are hidden (`keyCode`,
+  `key_id`); only `keyboard` and `keyframe`, written as one word, stay. In a URL
+  every parameter with `key` in its name is hidden.
+- Command-line options are hidden: `--token=abc`, `--token abc`,
+  `--password "a b"`.
 - A registered secret of 1 to 3 characters is still ignored, since hiding every
   `a` would ruin the text. Debug builds now assert, so an app notices.
 

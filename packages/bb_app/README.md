@@ -39,9 +39,9 @@ and lists. `LogBuffer` runs them on the way in. They replace, with `[redacted]`:
 - user name and password in a URL, and sensitive URL parameters;
 - the rest of an `Authorization` line, whatever the scheme; Bearer values
   elsewhere; pairing keys;
-- `name=value`, `name: value` and JSON pairs whose name is sensitive
-  (`isSensitiveName`): password, token, secret, key, code, cookie and the like,
-  however it is spelled (`passWord`, `to_ken`);
+- `name=value`, `name: value`, `--name value` and JSON pairs whose name is
+  sensitive (`isSensitiveName`): password, token, secret, key, code, cookie and
+  the like, however it is spelled (`passWord`, `to_ken`, `SSHKey`, `key2`);
 - hex runs of 64 or more characters.
 
 What stays although its name looks sensitive:

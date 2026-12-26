@@ -44,6 +44,15 @@ void main() {
           'keyCode=[redacted] key_code: [redacted] key.frame=[redacted] '
           'keycode=[redacted] device_key_id=[redacted]',
       'password="two words\nnext': 'password=[redacted]\nnext',
+      '--token=a -token=b _token: c .token=d 2fa_token=e --api-key=f':
+          '--token=[redacted] -token=[redacted] _token: [redacted] '
+          '.token=[redacted] 2fa_token=[redacted] --api-key=[redacted]',
+      'x _authToken: a SSHKey=b deviceSSHKey: c api_key2=d':
+          'x _authToken: [redacted] SSHKey=[redacted] '
+          'deviceSSHKey: [redacted] api_key2=[redacted]',
+      'run --token abc --api-key a,b --password "a b" --secret -v':
+          'run --token [redacted] --api-key [redacted] '
+          '--password [redacted] --secret -v',
       'token=[redacted]abc, n=1': 'token=[redacted], n=1',
       'the pairing key Zk3-9f is set': 'the pairing key [redacted] is set',
       // JSON.
@@ -70,6 +79,7 @@ void main() {
       // Not secrets.
       for (final plain in [
         'keyboard=us keyframe: 2',
+        'at 12:30 --port=80 --keyboard=de --code 3 --name ann',
         'at /usr/lib/some_app/main.dart:12:3 (exit code: 3)',
         'Connected in 120 ms (h264, 1920x1080), sha 0123456789abcdef',
       ])
@@ -154,6 +164,8 @@ void main() {
       r'\',
       ' ',
       'a ',
+      '-_.1',
+      '--token ',
       '/',
       'bearer ', //
     ]) {
