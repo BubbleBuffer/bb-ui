@@ -85,7 +85,7 @@ class Toggle extends StatelessWidget {
         ),
       ),
     );
-    return ControlMark(
+    final face = ControlMark(
       intent: intent(!value),
       control: runtimeType,
       controlKey: key,
@@ -128,6 +128,10 @@ class Toggle extends StatelessWidget {
         ),
       ),
     );
+    if (!context.touch) return face;
+    // No wider than the switch, so it stays in line with the controls above and
+    // below it; in a SettingsRow the whole row takes the tap.
+    return TouchArea(minHeight: context.metrics.target.height, child: face);
   }
 }
 

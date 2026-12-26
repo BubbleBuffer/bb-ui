@@ -1,11 +1,14 @@
 // Pressable: the one base for controls the person taps or presses.
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import 'hover.dart';
 import '../icons/icon_motion.dart';
 import '../icons/icons.dart';
+import 'hover.dart';
+import 'motion_values.dart';
 import '../tokens.dart';
 import '../menus/tooltip.dart';
 import 'touch_area.dart';
@@ -171,21 +174,38 @@ class Pressable extends StatefulWidget {
 class _PressableState extends State<Pressable> {
   bool _hovered = false;
   final _presses = ValueNotifier(0);
+  final _failures = ValueNotifier(0);
   bool _running = false;
 
   void _run(Run intent) {
-    final work = intent.run!();
+    final FutureOr<void> work;
+    try {
+      work = intent.run!();
+    } catch (_) {
+      _failures.value++;
+      rethrow;
+    }
     if (work is! Future<void> || !mounted) return;
     setState(() => _running = true);
-    // An error goes on to the zone, as from any async handler.
-    work.whenComplete(() {
+    void done() {
       if (mounted) setState(() => _running = false);
-    });
+    }
+
+    work.then(
+      (_) => done(),
+      onError: (Object error, StackTrace stack) {
+        done();
+        if (mounted) _failures.value++;
+        // An error goes on to the zone, as from any async handler.
+        Error.throwWithStackTrace(error, stack);
+      },
+    );
   }
 
   @override
   void dispose() {
     _presses.dispose();
+    _failures.dispose();
     super.dispose();
   }
 
@@ -217,8 +237,9 @@ class _PressableState extends State<Pressable> {
     // ControlMark's identifier already introduces the button's node when it
     // has an id; a second container here would split the button into two.
     final marked = ControlMark.identifierOf(widget.controlKey, intent) != null;
-    final surface = Semantics(
+    Widget surface({bool failed = false}) => Semantics(
       container: !marked,
+      value: failed ? 'Failed' : null,
       // Read-only content is not a disabled button.
       button: widget.intent != null,
       enabled: widget.intent != null ? enabled : null,
@@ -267,10 +288,18 @@ class _PressableState extends State<Pressable> {
         ),
       ),
     );
+    final shown = intent is Run
+        ? _FailCue(
+            failures: _failures,
+            borderRadius:
+                widget.borderRadius ?? BorderRadius.circular(widget.radius),
+            builder: (failed) => surface(failed: failed),
+          )
+        : surface();
     final target = context.metrics.target.height;
     final hit = widget.touchTarget && context.touch
-        ? TouchArea(minHeight: target, minWidth: target, child: surface)
-        : surface;
+        ? TouchArea(minHeight: target, minWidth: target, child: shown)
+        : shown;
     final tipped = tip != null && Overlay.maybeOf(context) != null
         ? AppTooltip(
             label: tip,
@@ -292,4 +321,88 @@ class _PressableState extends State<Pressable> {
       child: tipped,
     );
   }
+}
+
+/// Says that a [Run] failed: the control shakes and wears a danger outline for
+/// a moment. With reduced motion it only wears the outline.
+class _FailCue extends StatefulWidget {
+  const _FailCue({
+    required this.failures,
+    required this.borderRadius,
+    required this.builder,
+  });
+  final ValueNotifier<int> failures;
+  final BorderRadius borderRadius;
+  final Widget Function(bool failed) builder;
+
+  @override
+  State<_FailCue> createState() => _FailCueState();
+}
+
+class _FailCueState extends State<_FailCue>
+    with SingleTickerProviderStateMixin {
+  static const _outline = 0, _shake = 1;
+  late final MotionValues _values = MotionValues(this, [0, 0])
+    ..addListener(_moved);
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.failures.addListener(_play);
+  }
+
+  void _moved() {
+    final failed = _values[_outline] > 0;
+    if (failed != _failed) setState(() => _failed = failed);
+  }
+
+  void _play() {
+    _values
+      ..jump(_outline, 1)
+      ..to(
+        _outline,
+        0,
+        const Move.ease(Motion.standard, Motion.ease),
+        delay: Motion.failure,
+      );
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _values
+      ..jump(_shake, 1)
+      ..to(_shake, 0, const Move.spring(Blocks.failSpring));
+  }
+
+  @override
+  void dispose() {
+    widget.failures.removeListener(_play);
+    _values.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _values,
+    child: widget.builder(_failed),
+    builder: (context, child) {
+      final shown = _values[_outline];
+      return Transform.translate(
+        offset: Offset(_values[_shake] * Blocks.failShift, 0),
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BlockDecoration(
+            borderRadius: widget.borderRadius,
+            border: shown > 0
+                ? Border.all(
+                    color: context.colors.palette.dangerInk.withValues(
+                      alpha: shown.clamp(0, 1),
+                    ),
+                    width: Stroke.bold,
+                  )
+                : null,
+          ),
+          child: child,
+        ),
+      );
+    },
+  );
 }

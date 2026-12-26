@@ -92,4 +92,40 @@ void main() {
     expect(changes, 1);
     expect(find.byType(Spinner), findsOneWidget);
   });
+
+  testWidgets('a switch is big enough for a finger, and its row throws it', (
+    tester,
+  ) async {
+    var changes = 0;
+    await tester.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.touch,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: SizedBox(
+              width: 360,
+              child: SettingsRow(
+                label: 'Wi-Fi',
+                trailing: Toggle(
+                  value: false,
+                  intent: (value) => Run(() => changes++),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final target = Metrics.touch.target.height;
+    expect(
+      tester.getSize(find.byType(Toggle)).height,
+      greaterThanOrEqualTo(target),
+    );
+    await tester.tap(find.text('Wi-Fi'));
+    expect(changes, 1);
+    await tester.tap(find.byType(Toggle));
+    expect(changes, 2);
+  });
 }

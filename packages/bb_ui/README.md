@@ -1,7 +1,7 @@
 # bb_ui
 
 Flutter primitives without Material, using `bb_tokens`, plus the agent kit's
-chat model and widgets. Version 0.16.0 builds every
+chat model and widgets. It builds every
 primitive from token scales only, adapts by density and by its own
 width, and grows with the system text size. Moving from 0.7 is in the
 [0.8 migration guide](../../docs/migration-0.8.md); moving to the intents of

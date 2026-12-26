@@ -441,7 +441,7 @@ void main() {
       final added = tester.widget<Text>(
         find.text('    pub last: Option<UsageSnapshot>,'),
       );
-      expect(added.style!.color, BbTheme.light().constructiveInk);
+      expect(added.style!.color, BbTheme.light().ink);
     });
   });
 

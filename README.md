@@ -2,7 +2,7 @@
 
 Shared BubbleBuffer Flutter primitives, design tokens and the agent kit's chat
 model and widgets. Every package in the repository has one version,
-**0.36.1**; moving from 0.7 is in
+**0.36.0**; moving from 0.7 is in
 the [0.8 migration guide](docs/migration-0.8.md), and moving to the intents of
 0.12 in the [0.12 migration guide](docs/migration-0.12.md). The 0.13 and 0.14
 guides cover the button width change and the new command and menu APIs
@@ -16,7 +16,7 @@ chat without a protocol in the [0.36 migration guide](docs/migration-0.36.md).
 | --- | --- |
 | `packages/bb_tokens` | Colours, typography, spacing, radii, motion and themes |
 | `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, editor controls, and the agent kit's chat model and widgets |
-| `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)), held to the Flutter kit by [parity checks](parity/README.md) |
+| `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)); its [parity checks](parity/README.md) are switched off for now |
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, and the 0.8 migrate tool |
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
@@ -41,7 +41,7 @@ dependencies:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.36.1
+      ref: v0.36.0
       path: packages/bb_ui
 ```
 
@@ -66,7 +66,7 @@ plugins:
   bb_lints:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.36.1
+      ref: v0.36.0
       path: packages/bb_lints
 ```
 

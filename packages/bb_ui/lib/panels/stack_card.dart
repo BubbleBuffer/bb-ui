@@ -127,7 +127,7 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
             padding: const EdgeInsets.only(top: Space.hair),
             child: AnimatedRotation(
               turns: open ? _halfTurn : 0,
-              duration: Motion.standard,
+              duration: Motion.of(context).standard,
               child: Container(
                 width: ControlSize.xs.height,
                 height: ControlSize.xs.height,
@@ -188,12 +188,16 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   header,
-                  AnimatedSize(
-                    duration: Motion.standard,
-                    curve: Motion.ease,
-                    alignment: Alignment.topCenter,
-                    child: below,
-                  ),
+                  // AnimatedSize breaks layout with a zero duration.
+                  if (Motion.of(context).reduced)
+                    below
+                  else
+                    AnimatedSize(
+                      duration: Motion.standard,
+                      curve: Motion.ease,
+                      alignment: Alignment.topCenter,
+                      child: below,
+                    ),
                 ],
               ),
             ),

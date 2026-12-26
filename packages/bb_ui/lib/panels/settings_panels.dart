@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
+import '../choices/settings_controls.dart';
 import '../layout/layout.dart';
 import '../layout/lines.dart';
 import '../tokens.dart';
@@ -105,7 +107,7 @@ class SettingsRow extends StatelessWidget {
         ),
       );
     }
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.sm),
       // The control keeps its own width at the right edge while the label
       // still fits beside it; on a narrow row or with large text it moves
@@ -115,6 +117,21 @@ class SettingsRow extends StatelessWidget {
         trailing: trailing!,
         gap: Space.lg,
         runGap: Space.md,
+      ),
+    );
+    final toggle = trailing;
+    if (toggle is! Toggle || toggle.pending) return row;
+    final change = valueHandler<bool>(context, toggle.intent, !toggle.value);
+    if (change == null) return row;
+    // The whole row throws its switch. Keys and screen readers use the switch
+    // itself.
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: () => change(!toggle.value),
+        child: row,
       ),
     );
   }
