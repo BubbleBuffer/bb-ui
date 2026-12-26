@@ -18,6 +18,7 @@ chat without a protocol in the [0.36 migration guide](docs/migration-0.36.md).
 | `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, editor controls, and the agent kit's chat model and widgets |
 | `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)); its [parity checks](parity/README.md) are switched off for now |
 | `packages/bb_app` | What an app needs besides its UI: redaction, a log buffer, error hooks and the shake rule ([readme](packages/bb_app/README.md)) |
+| `packages/bb_files` | Picking and saving files on Windows, Linux, Android and in a browser ([readme](packages/bb_files/README.md)) |
 | `packages/bb_lints` | Analyzer plugin that keeps UI code on the tokens, the 0.8 migrate tool, and a check that keeps system calls in one folder |
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
@@ -84,6 +85,7 @@ dart analyze --fatal-infos   # with the bb_lints rules; flutter analyze skips pl
 (cd packages/bb_ui && flutter test)
 (cd packages/bb_ui_testing && flutter test)
 (cd packages/bb_app && flutter test)
+(cd packages/bb_files && flutter test && dart test -p chrome test/browser_files_test.dart)
 (cd packages/bb_release && dart pub get && dart analyze && dart test)
 (cd apps/gallery && flutter test --exclude-tags golden)
 (cd apps/gallery && flutter test --tags golden)

@@ -12,6 +12,7 @@ workspace:
   - packages/bb_agent/example
   - packages/bb_ui_testing
   - packages/bb_app
+  - packages/bb_files
   - apps/gallery
   - apps/agent_gallery
 

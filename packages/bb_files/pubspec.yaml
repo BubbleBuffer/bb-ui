@@ -1,0 +1,28 @@
+name: bb_files
+description: Picking and saving files on Windows, Linux, Android and in a browser.
+version: 0.37.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  # The plugins of one system each. The packages file_selector and file_picker
+  # would add the plugins of every system to every build.
+  android_file_picker: ^2.4.1
+  file_picker_platform_interface: ^4.5.0
+  file_selector_linux: ^0.9.4
+  file_selector_platform_interface: ^2.7.0
+  file_selector_windows: ^0.9.3
+  # For the plugins only; this package draws nothing.
+  flutter:
+    sdk: flutter
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  # The browser half is tested without Flutter: dart test -p chrome.
+  test: ^1.29.0
