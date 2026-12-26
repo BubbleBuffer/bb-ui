@@ -932,6 +932,42 @@ void main() {
     });
   });
 
+  testWidgets('a short prompt ends at the same edge as a long one', (
+    tester,
+  ) async {
+    final long = [for (var i = 0; i < 40; i++) 'word'].join(' ');
+    for (final (width, onRewind) in <(double, void Function(UserMessage)?)>[
+      (390, (_) {}),
+      (390, null),
+      (800, (_) {}),
+      (800, null),
+    ]) {
+      await pumpTranscript(
+        tester,
+        TranscriptList(
+          items: [
+            UserMessage(id: 'long', text: long),
+            UserMessage(id: 'short', text: 'Hi'),
+          ],
+          actions: TranscriptActions(onRewind: onRewind),
+        ),
+        width: width,
+      );
+      await tester.pumpAndSettle();
+      double end(String text) => tester
+          .getRect(
+            find
+                .ancestor(
+                  of: find.text(text),
+                  matching: find.byType(DecoratedBox),
+                )
+                .first,
+          )
+          .right;
+      expect(end('Hi'), end(long), reason: '$width, ${onRewind != null}');
+    }
+  });
+
   group('edits', () {
     FileEdit longEdit(String id, String path) => FileEdit(
       id: id,
