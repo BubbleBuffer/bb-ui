@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "clock-edit",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hour",
+      "stroke": "accent",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 12L9 13.8"
+    },
+    {
+      "id": "arc",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M20.76 8.18L18.94 5.03L14.53 2.49L9.44 2.49L5.03 5.03L2.49 9.44L2.49 14.53L5.03 18.94L9.22 21.36"
+    },
+    {
+      "id": "minute",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 7L12 12"
+    },
+    {
+      "id": "pencil",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.41 11.39L20.4 11.39L21.81 12.8L21.81 14.79L15.95 20.65L12.83 21.22L12.28 20.67L12.85 17.55Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "hour": {
+          "id": "hour",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.5 10.8L8.2 12.2"
+        },
+        "arc": {
+          "id": "arc",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.6 7.5L13.8 2.7L7.5 2.7L2.7 7.5L2.7 13.8L7.5 18.6L8.1 18.6"
+        },
+        "minute": {
+          "id": "minute",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.5 7.2L10.5 10.8"
+        },
+        "pencil": {
+          "id": "pencil",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.3 11.7L21.3 14.7L15.3 20.7L11.7 21.3L12.3 17.7Z"
+        }
+      }
+    }
+  }
+}

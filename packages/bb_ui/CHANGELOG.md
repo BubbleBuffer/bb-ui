@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Eleven more icons, for tables and the properties of a page: `messageAlert`,
+  `funnel`, `sort`, `status`, `letters` (Aa), `hash`, `select`, `phone` (a
+  receiver; `smartphone` is the device), `arrowUpRight`, `sigma` and
+  `clockPen` (time of the last edit).
+
 ## 0.37.0
 
 Nothing breaks: change the tag.

@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "sort",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "shaft-left",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7 20L7 4.4"
+    },
+    {
+      "id": "head-left",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.1 8.1L7 4.2L10.9 8.1"
+    },
+    {
+      "id": "shaft-right",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17 4L17 19.6"
+    },
+    {
+      "id": "head-right",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M20.9 15.9L17 19.8L13.1 15.9"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "shaft-left": {
+          "id": "shaft-left",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.2 19.68L7.2 4.7"
+        },
+        "head-left": {
+          "id": "head-left",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.46 8.26L7.2 4.51L10.94 8.26"
+        },
+        "shaft-right": {
+          "id": "shaft-right",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.8 4.32L16.8 19.3"
+        },
+        "head-right": {
+          "id": "head-right",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M20.54 15.74L16.8 19.49L13.06 15.74"
+        }
+      }
+    }
+  }
+}
