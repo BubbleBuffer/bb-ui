@@ -14,6 +14,8 @@ that recording. Flutter is the reference.
 | `tolerance.json` | How far the web kit may be off, per kind of value. |
 | `exceptions.json` | Components and props only one kit has, each with a reason. |
 | `backlog.json` | Flutter components the web kit does not have yet. It can only get shorter. |
+| `icons/` | The icons of both kits, how they move and where their parts must be at given times. |
+| `motion/` | An artwork both motion players are tested with, beyond what icons need. |
 
 ## Scenarios
 

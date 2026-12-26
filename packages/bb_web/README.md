@@ -88,11 +88,13 @@ import { createMotionArt } from 'bb-web';
 const icon = createMotionArt(host, art, { state: 'rest' });
 icon.to('done'); // from wherever the parts are, at the speed they have
 icon.play('ring'); // on top of the state
+icon.loop('sway'); // repeats until it is given another loop, or null
 icon.destroy();
 ```
 
 `MotionArt` describes the data. `reduced` follows the system's setting unless
-it is given; with it states switch at once and actions do not play.
+it is given, also when that changes; with it states switch at once and actions
+and loops do not play.
 
 ## Commands
 

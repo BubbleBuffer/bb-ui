@@ -13,6 +13,10 @@ sealed class Move {
   /// Along a curve in a fixed time.
   const factory Move.ease(Duration duration, Curve curve) = _EaseMove;
 
+  /// Around and around, once per [round]: from where the value is up to 1, on
+  /// from 0, until something else is asked of it.
+  const factory Move.repeat(Duration round) = _RepeatMove;
+
   Simulation _from(double value, double velocity, double target);
 }
 
@@ -33,6 +37,30 @@ class _EaseMove extends Move {
   @override
   Simulation _from(double value, double velocity, double target) =>
       _Ease(value, target, _seconds(duration), curve);
+}
+
+class _RepeatMove extends Move {
+  const _RepeatMove(this.round);
+  final Duration round;
+
+  @override
+  Simulation _from(double value, double velocity, double target) =>
+      _Repeat(value, _seconds(round));
+}
+
+class _Repeat extends Simulation {
+  _Repeat(this.begin, this.round);
+  final double begin;
+  final double round;
+
+  @override
+  double x(double time) => (begin + time / round) % 1;
+
+  @override
+  double dx(double time) => 1 / round;
+
+  @override
+  bool isDone(double time) => false;
 }
 
 class _Ease extends Simulation {

@@ -42,6 +42,9 @@ abstract final class Chrome {
   static const double iconCellHeight = 76;
   static const double swatchCell = 168;
 
+  /// Height of a moving artwork.
+  static const double artHeight = 120;
+
   /// Name and value columns of the token tables.
   static const double nameColumn = 120;
   static const double valueColumn = 90;

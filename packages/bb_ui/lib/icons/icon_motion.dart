@@ -1,218 +1,16 @@
-// Icons that move from one drawing to another. Internal until the format the
-// drawings and their motion come in is settled; Icon20 is the way in.
-
-import 'dart:math' as math;
+// Icons that move from one drawing to another: the kit's motion player with an
+// icon's colours, triggers and reduced motion. Internal; Icon20 is the way in.
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/motion_values.dart';
+import '../motion/motion_data.dart';
+import '../motion/motion_player.dart';
 import '../tokens.dart';
 import 'bubble_icons.dart';
 import 'icons.dart';
 import 'stroke_path.dart';
 
 part 'motions.g.dart';
-
-/// The middle of the drawings' grid.
-const _centre = Offset(12, 12);
-const _halfTurn = 180;
-
-/// How much stiffer a fade is than the move it goes with: gone before the next
-/// part is there.
-const _quick = 3;
-
-/// Where a part is, as changes from its drawing: scaled, then turned around
-/// its pivot, then moved. Moves are in grid units (24 to an icon), turns in
-/// degrees clockwise.
-class PartPose {
-  const PartPose({
-    this.x = 0,
-    this.y = 0,
-    this.rotate = 0,
-    double scale = 1,
-    double? scaleX,
-    double? scaleY,
-    this.opacity = 1,
-    this.drawn = 1,
-  }) : scaleX = scaleX ?? scale,
-       scaleY = scaleY ?? scale;
-  final double x;
-  final double y;
-  final double rotate;
-  final double scaleX;
-  final double scaleY;
-  final double opacity;
-
-  /// How much of the line is there, from its start. At 0 there is nothing.
-  final double drawn;
-
-  static const channels = 7;
-  static const _shares = 5;
-
-  /// Whether a channel is a share. It must not bounce: something faded out
-  /// would flicker back.
-  static bool isShare(int channel) => channel >= _shares;
-
-  List<double> get values => [x, y, rotate, scaleX, scaleY, opacity, drawn];
-
-  PartPose._of(List<double> v)
-    : this(
-        x: v[0],
-        y: v[1],
-        rotate: v[2],
-        scaleX: v[3],
-        scaleY: v[4],
-        opacity: v[5],
-        drawn: v[6],
-      );
-
-  static PartPose lerp(PartPose a, PartPose b, double t) => PartPose._of([
-    for (final (i, from) in a.values.indexed) from + (b.values[i] - from) * t,
-  ]);
-
-  /// This with [action] on top: moves and turns add up, the rest multiplies.
-  PartPose under(PartPose action) => PartPose(
-    x: x + action.x,
-    y: y + action.y,
-    rotate: rotate + action.rotate,
-    scaleX: scaleX * action.scaleX,
-    scaleY: scaleY * action.scaleY,
-    opacity: opacity * action.opacity,
-    drawn: drawn * action.drawn,
-  );
-}
-
-enum PartRole { ink, accent }
-
-/// One path of a [MotionArt]: a stroke, or a filled shape without a width.
-class MotionPart {
-  const MotionPart(
-    this.d, {
-    this.width,
-    this.role = PartRole.ink,
-    this.small,
-    this.smallWidth,
-    this.pivot = _centre,
-  });
-  final String d;
-  final double? width;
-  final PartRole role;
-
-  /// The outline and line width below 24 px, where they differ.
-  final String? small;
-  final double? smallWidth;
-
-  /// The point the part turns and scales around.
-  final Offset pivot;
-}
-
-/// A state of a [MotionArt], and how it is entered from any other one. A part
-/// that is not named is where it was drawn.
-class MotionState {
-  const MotionState({this.set = const {}, this.spring, this.delays = const {}});
-  final Map<String, PartPose> set;
-
-  /// Null uses the art's own.
-  final SpringDescription? spring;
-  final Map<String, Duration> delays;
-}
-
-/// Something that plays on top of the state and ends where it began. The keys
-/// of a part run from 0 to 1, with ease-in-out from each to the next.
-class MotionAction {
-  const MotionAction(this.duration, this.parts);
-  final Duration duration;
-  final Map<String, List<(double, PartPose)>> parts;
-
-  /// The pose of [part] at [t].
-  PartPose at(String part, double t) {
-    final keys = parts[part];
-    if (keys == null) return const PartPose();
-    final next = keys.indexWhere((key) => key.$1 > t);
-    if (next < 1) return next == 0 ? keys.first.$2 : keys.last.$2;
-    final (from, before) = keys[next - 1];
-    final (to, after) = keys[next];
-    return PartPose.lerp(before, after, _easeInOut((t - from) / (to - from)));
-  }
-}
-
-/// CSS's ease-in-out at [x], from 0 to 1. [Curves.easeInOut] is the same curve
-/// but stops within a thousandth, which is a degree in a full turn.
-double _easeInOut(double x) {
-  // Along the bezier through (.42, 0) and (.58, 1), x is
-  // a * t^3 - b * t^2 + c * t. Newton's method finds the t of [x].
-  const a = .52, b = .78, c = 1.26, steps = 5;
-  var t = x;
-  for (var i = 0; i < steps; i++) {
-    t -= (t * (c + t * (a * t - b)) - x) / (c + 2 * b * t * (t - 1));
-  }
-  return t * t * (1 + 2 * (1 - t));
-}
-
-/// Named parts, in paint order, and the states they move between.
-class MotionArt {
-  const MotionArt({
-    required this.spring,
-    required this.parts,
-    required this.states,
-    this.actions = const {},
-  });
-  final SpringDescription spring;
-  final Map<String, MotionPart> parts;
-  final Map<String, MotionState> states;
-  final Map<String, MotionAction> actions;
-
-  /// Which value is how far an action has played, after those of the parts.
-  int get clock => parts.length * PartPose.channels;
-
-  List<double> start(String state) => [...valuesOf(state), 1];
-
-  /// Plays [action] from its start.
-  void play(MotionValues values, String action) => values
-    ..jump(clock, 0)
-    ..to(clock, 1, Move.ease(actions[action]!.duration, Curves.linear));
-
-  /// Where [part] is now, with what is left of [action] on top.
-  PartPose poseOf(MotionValues values, String part, {String? action}) {
-    final at = parts.keys.toList().indexOf(part) * PartPose.channels;
-    final pose = PartPose._of([
-      for (var i = 0; i < PartPose.channels; i++) values[at + i],
-    ]);
-    final played = actions[action];
-    return played == null ? pose : pose.under(played.at(part, values[clock]));
-  }
-
-  List<double> valuesOf(String state) => [
-    for (final part in parts.keys)
-      ...(states[state]!.set[part] ?? const PartPose()).values,
-  ];
-
-  /// Sends [values] to [state], or puts them there when [reduced].
-  void enter(MotionValues values, String state, {required bool reduced}) {
-    final to = states[state]!;
-    final spring = to.spring ?? this.spring;
-    final move = Move.spring(spring);
-    final calm = Move.spring(
-      SpringDescription.withDampingRatio(
-        mass: spring.mass,
-        stiffness: spring.stiffness * _quick,
-      ),
-    );
-    final names = parts.keys.toList();
-    for (final (i, target) in valuesOf(state).indexed) {
-      if (reduced) {
-        values.jump(i, target);
-      } else {
-        values.to(
-          i,
-          target,
-          PartPose.isShare(i % PartPose.channels) ? calm : move,
-          delay: to.delays[names[i ~/ PartPose.channels]] ?? Duration.zero,
-        );
-      }
-    }
-  }
-}
 
 /// Tells the icons inside a control that it was pressed.
 class PressCue extends InheritedWidget {
@@ -239,7 +37,7 @@ class MovingIcon extends StatefulWidget {
   });
   final Ico icon;
   final Object? playOn;
-  final MotionArt art;
+  final MotionData art;
   final double size;
   final Color color;
   final Color? bean;
@@ -250,13 +48,13 @@ class MovingIcon extends StatefulWidget {
 
 class _MovingIconState extends State<MovingIcon>
     with SingleTickerProviderStateMixin {
-  late final MotionValues _values;
+  late final MotionPlayer _player;
   Listenable? _presses;
 
   @override
   void initState() {
     super.initState();
-    _values = MotionValues(this, widget.art.start(widget.icon.state));
+    _player = MotionPlayer(this, widget.art, widget.icon.state);
   }
 
   @override
@@ -274,7 +72,7 @@ class _MovingIconState extends State<MovingIcon>
   void _play() {
     final action = widget.icon.action;
     if (action == null || Motion.of(context).reduced) return;
-    widget.art.play(_values, action);
+    _player.play(action);
   }
 
   @override
@@ -282,17 +80,13 @@ class _MovingIconState extends State<MovingIcon>
     super.didUpdateWidget(old);
     if (old.playOn != widget.playOn) _play();
     if (old.icon == widget.icon) return;
-    widget.art.enter(
-      _values,
-      widget.icon.state,
-      reduced: Motion.of(context).reduced,
-    );
+    _player.enter(widget.icon.state, atOnce: Motion.of(context).reduced);
   }
 
   @override
   void dispose() {
     _listen(null);
-    _values.dispose();
+    _player.dispose();
     super.dispose();
   }
 
@@ -303,8 +97,7 @@ class _MovingIconState extends State<MovingIcon>
       widget.icon,
       widget.color,
       bean: widget.bean,
-      art: widget.art,
-      values: _values,
+      player: _player,
     ),
   );
 }
@@ -314,54 +107,25 @@ class MovingIcoPainter extends IcoPainter {
     super.icon,
     super.color, {
     super.bean,
-    required this.art,
-    required this.values,
-  }) : super(repaint: values);
+    required this.player,
+  }) : super(repaint: player);
 
-  final MotionArt art;
-  final MotionValues values;
+  final MotionPlayer player;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!values.moving) return super.paint(canvas, size);
-    final small = isSmallIcon(size.height);
-    final action = icon.action;
-    paintInk(canvas, Offset.zero & size, color, (ink) {
-      for (final MapEntry(key: name, value: part) in art.parts.entries) {
-        final PartPose(:x, :y, :rotate, :scaleX, :scaleY, :opacity, :drawn) =
-            art.poseOf(values, name, action: action);
-        // Turned around at speed, even a calm spring can run past its target.
-        final shown = opacity.clamp(0.0, 1.0);
-        final length = drawn.clamp(0.0, 1.0);
-        if (shown == 0 || length == 0) continue;
-        final base = part.role == PartRole.accent ? bean ?? ink : ink;
-        // The caller's own colour, fading.
-        // ignore: bb_lints/no_raw_colors
-        final faded = base.withValues(alpha: shown);
-        final path = strokePath(small ? part.small ?? part.d : part.d);
-        final width = small ? part.smallWidth ?? part.width : part.width;
-        canvas
-          ..save()
-          ..translate(part.pivot.dx + x, part.pivot.dy + y)
-          ..rotate(rotate * math.pi / _halfTurn)
-          ..scale(scaleX, scaleY)
-          ..translate(-part.pivot.dx, -part.pivot.dy)
-          ..drawPath(
-            length == 1 ? path : _start(path, length),
-            width == null
-                ? (Paint()..color = faded)
-                : strokePaint(faded, width),
-          )
-          ..restore();
-      }
-    });
-  }
-
-  Path _start(Path path, double share) {
-    final out = Path();
-    for (final metric in path.computeMetrics()) {
-      out.addPath(metric.extractPath(0, metric.length * share), Offset.zero);
-    }
-    return out;
+    if (!player.moving) return super.paint(canvas, size);
+    paintInk(
+      canvas,
+      Offset.zero & size,
+      color,
+      (ink) => paintMotion(
+        canvas,
+        player,
+        ink: ink,
+        accent: bean ?? ink,
+        small: isSmallIcon(size.height),
+      ),
+    );
   }
 }

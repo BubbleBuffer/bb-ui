@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.37.0
+
+Nothing breaks: change the tag.
 
 - A control whose `Run` fails shakes and wears a danger outline for a moment,
   and tells a screen reader. The error still reaches the app.
@@ -14,6 +16,13 @@
 - Still and moving icons come from one data file each, in `parity/icons`, and
   one script writes them for both kits. The drawings are the same. Both kits
   are tested against sample values for every motion, not only two.
+- `package:bb_ui/motion.dart` shows artwork that moves: `MotionArt.fromJson`
+  reads it, `MotionArtView` draws it and `MotionArtController` plays its
+  actions. It has states, actions and loops, colours of its own and any view
+  box. A loop rests while nobody can see it. It is the player of the kit's
+  icons, which look and move as before.
+- A loop of the web kit's `createMotionArt` stops when the system starts asking
+  for less motion, and comes back after.
 - The web kit's moving icons share their outlines with the still ones, which
   makes its bundle about a fifth smaller.
 

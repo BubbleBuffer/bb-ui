@@ -58,6 +58,7 @@ jobs:
       - run: npm ci
       - run: npm run tokens:check
       - run: npm run icons -- --check
+      - run: node ../../parity/motion/samples.mjs --check
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

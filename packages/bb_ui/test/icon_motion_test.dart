@@ -1,18 +1,18 @@
 // The motion engine, and an icon that moves to another one.
 
-import 'dart:convert';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/foundation/motion_values.dart';
 import 'package:bb_ui/icons/icon_motion.dart';
+import 'package:bb_ui/motion/motion_data.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'motion_arts.g.dart';
+import 'motion_samples.dart';
 
 const _frame = Duration(milliseconds: 4);
 const _spring = Move.spring(
@@ -65,7 +65,7 @@ MotionValues _values(WidgetTester tester) => tester
     .map((p) => p.painter)
     .whereType<MovingIcoPainter>()
     .single
-    .values;
+    .player;
 
 void main() {
   test('an icon with an action is drawn like the still one', () {
@@ -235,7 +235,7 @@ void main() {
         );
     List<bool> ringing() => [
       for (final p in tester.widgetList<CustomPaint>(find.byType(CustomPaint)))
-        if (p.painter case final MovingIcoPainter p) p.values.moving,
+        if (p.painter case final MovingIcoPainter p) p.player.moving,
     ];
 
     await show();
@@ -255,62 +255,8 @@ void main() {
   testWidgets('states and actions move as the shared samples say', (
     tester,
   ) async {
-    const channels = [
-      'x',
-      'y',
-      'rotate',
-      'scaleX',
-      'scaleY',
-      'opacity',
-      'drawn',
-    ];
     for (final MapEntry(key: name, value: art) in motionArts.entries) {
-      final file = File('../../parity/icons/$name.samples.json');
-      final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-      final cases = (data['cases'] as List).cast<Map<String, dynamic>>();
-      expect(cases, isNotEmpty);
-      for (final run in cases) {
-        final values = MotionValues(tester, art.start(run['start'] as String));
-        String? playing;
-        var now = 0;
-        Future<void> goTo(num seconds) async {
-          final at = (seconds * Duration.microsecondsPerSecond).round();
-          await tester.pump(Duration(microseconds: at - now));
-          now = at;
-        }
-
-        final changes = [
-          ...(run['changes'] as List).cast<Map<String, dynamic>>(),
-        ];
-        for (final sample
-            in (run['samples'] as List).cast<Map<String, dynamic>>()) {
-          final t = sample['t'] as num;
-          while (changes.isNotEmpty && (changes.first['at'] as num) <= t) {
-            final change = changes.removeAt(0);
-            await goTo(change['at'] as num);
-            if (change['action'] case final String action) {
-              art.play(values, playing = action);
-            } else {
-              art.enter(values, change['state'] as String, reduced: false);
-            }
-          }
-          await goTo(t);
-          final parts = sample['parts'] as Map<String, dynamic>;
-          for (final MapEntry(key: part, value: want) in parts.entries) {
-            final pose = art.poseOf(values, part, action: playing).values;
-            for (final MapEntry(key: channel, value: value)
-                in (want as Map<String, dynamic>).entries) {
-              expect(
-                pose[channels.indexOf(channel)],
-                closeTo(value as num, data['tolerance'] as num),
-                reason: '$name: ${run['name']}, $t s, $part $channel',
-              );
-            }
-          }
-        }
-        await tester.pumpAndSettle();
-        values.dispose();
-      }
+      await expectSamples(tester, art, 'icons/$name.samples.json');
     }
   });
 

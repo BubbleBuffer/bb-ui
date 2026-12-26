@@ -36,7 +36,16 @@ Set<String> _reach(String entry) {
 
 void main() {
   for (final (entry, kept) in [
-    ('bb_ui.dart', ['chat/', 'chat_model/', 'surface/']),
+    (
+      'bb_ui.dart',
+      [
+        'chat/',
+        'chat_model/',
+        'surface/',
+        'motion/motion_art.dart',
+        'motion/motion_json.dart',
+      ],
+    ),
     (
       'buttons/buttons.dart',
       ['search/', 'canvas/', 'editor/', 'devices/', 'chat/', 'surface/'],

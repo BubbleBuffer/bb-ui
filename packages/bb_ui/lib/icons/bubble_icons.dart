@@ -3,6 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 
+import '../motion/path_data.dart';
 import '../tokens.dart';
 import 'icons.dart';
 import 'stroke_path.dart';
@@ -39,7 +40,7 @@ void paintIco(
   final strokes = isSmallIcon(rect.height) ? small : regular;
   paintInk(canvas, rect, color, (ink) {
     for (final (width, d, bean: isBean) in strokes) {
-      var path = strokePath(d);
+      var path = pathOf(d);
       // A filled shape has no gap in its outline.
       if (filled && width > 0) path = Path.from(path)..close();
       final color = isBean ? bean ?? ink : ink;

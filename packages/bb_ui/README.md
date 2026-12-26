@@ -40,16 +40,17 @@ medium: ..., expanded: ...)`.
 
 `lib/` has one folder per component group (`buttons/`, `choices/`, `canvas/`,
 `devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `icons/`,
-`layout/`, `lists/`, `menus/`, `navigation/`, `panels/`, `search/` and
-`status/`). `foundation/` holds the shared base every group builds on:
+`layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`, `search/`
+and `status/`). `foundation/` holds the shared base every group builds on:
 `Hover`, `Pressable`, `TouchArea`, `selection` and the local intents.
 
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
-`viewport.dart`, `devices.dart`, `pairing.dart` and `session.dart`. Apps import only those public libraries, never a file
-inside a group folder; files inside `lib/<group>/` may move between releases.
+`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart` and
+`motion.dart`. Apps import only those public libraries, never a file inside a
+group folder; files inside `lib/<group>/` may move between releases.
 
 ## Shape and press
 
@@ -62,6 +63,47 @@ marks one that waits for an answer.
 `Pressable` and `Hover` take the same `depth`. The face then sinks while it is
 pressed and springs back, for a pointer and for a key; `held` keeps it down
 while the control is busy or disabled. The sizes and springs are in `Blocks`.
+
+## Moving artwork
+
+`package:bb_ui/motion.dart` plays an artwork made of parts that move, read from
+a JSON file. `bb_ui.dart` does not export it, so only an app that imports it
+carries it.
+
+```dart
+import 'package:bb_ui/motion.dart';
+
+final lantern = MotionArt.fromJson(jsonDecode(text) as Map<String, Object?>);
+final controller = MotionArtController();
+
+MotionArtView(
+  art: lantern, // read once and kept
+  state: isOn ? 'lit' : 'off', // moves there when it changes
+  loop: 'sway', // repeats on top of the state
+  controller: controller,
+  height: 120,
+  semanticLabel: 'A lantern',
+)
+
+controller.play('flare'); // once, on top of both
+```
+
+A part is drawn in `ink`, in `accent` or in a colour of its own, and may have a
+line and a fill. Left out, `ink` is the text colour and `accent` the apricot of
+the icons' details. The size follows the view box when only `width` or `height`
+is given.
+
+States move on springs and can be turned around at any moment. A loop rests
+while it is scrolled away or its page is covered, and goes on by itself. When
+the system asks for less motion, states switch at once and nothing else plays.
+A wrong name throws in debug builds and is ignored in release. A faulty file
+throws a `FormatException` that starts with the field:
+`parts[2].strokeWidth: must be above 0`.
+
+The kit's icons move with the same player. The format's fields are described by
+the types in `packages/bb_web/src/motion/motion-art.ts`; the web kit plays the
+same files with `createMotionArt`. The `sizes` of a file, its outlines for small
+drawings, are left out here.
 
 ## Chat
 
