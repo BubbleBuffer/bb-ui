@@ -31,7 +31,7 @@ view models (`Outline`, `OutlineChapter`, `OutlineSection`) and host-supplied
 `OutlineAction`s, needs nothing in `chat_model`, and is exported through
 `lib/chat.dart` (README: `packages/bb_ui/lib/chat/outline/README.md`).
 
-Every package has the same version, `0.37.0`. Members depend on each other
+Every package has the same version, `0.38.0`. Members depend on each other
 by relative `path:`. The pure Dart chat code (`lib/chat_model`
 and its tests) keeps its strict analysis options in scoped
 `analysis_options.yaml` files; the root Flutter lint rules, with the `bb_lints`
@@ -65,10 +65,10 @@ The chat widgets (`package:bb_ui/chat.dart`) and the chat model
 (`package:bb_ui/chat_model.dart`) come from that one package. A host that needs `bb_ui_testing` or `bb_lints` adds them as dev
 dependencies by the same ref. Do not copy `bb_ui` sources into an application.
 
-CI's `git dependency resolves` job resolves `bb_ui` and `bb_ui_testing` at the
-pushed commit and analyzes imports of the chat widgets,
-the primitives and the tokens. The pins job checks a consumer naming `bb_ui`
-and its dev tools by one named ref.
+CI's `git dependency resolves` job resolves `bb_ui`, `bb_app`, `bb_files` and
+`bb_ui_testing` at the pushed commit and analyzes imports of the chat widgets,
+the primitives, the tokens and the two app packages. The pins job checks a
+consumer naming all of these and `bb_lints` by one named ref.
 
 ## Fonts and goldens
 
@@ -82,7 +82,7 @@ neutral gallery's goldens are under `apps/gallery/test/goldens`.
 ## Releasing
 
 The repository has one version, set in every package's `pubspec.yaml` (the
-current value is `0.37.0`). A release bumps all of them together and tags
+current value is `0.38.0`). A release bumps all of them together and tags
 the green commit on `main`. [Release history, notes and
 consumers](../release.md) describes the tooling.
 

@@ -1,24 +1,25 @@
 # Changelog
 
-## Unreleased
+## 0.38.0
 
 Moving an app: `docs/migration-0.38.md`.
 
+- **Breaking:** one name for each control. `PrimaryButton`, `SecondaryButton`,
+  `OutlineButton`, `TextBtn`, `IconBtn` and `DialogButton` are gone; use `Button`
+  and its presets. `SettingsField` and `ObscuredField` are gone; use `Field`.
+  `Button` no longer has `markAs` and `controlKey`.
+- **Breaking:** one meaning for each colour name. In `AppColors`,
+  accent-coloured text is `accentInk` (was `accentText`) and ink on an accent
+  fill is `onAccent` (was `accentInk`), as in `BbTheme`. The shadows are
+  `shadow`, `shadowHover` and `shadowStack`, and the rail that is dark in both
+  themes is `darkRail…`. The variables of the web kit are renamed the same way.
+  No colour value changed.
+- `dart run bb_lints:migrate --only controls` moves an app to all of these. See
+  [docs/migration-0.38.md](../../docs/migration-0.38.md).
 - `Field` is the one framed text field: label, hint, error, leading icon,
   trailing widget, several lines, busy, disabled and a secret text with a button
   that shows it. It is as tall as a filled button, needs no controller, and
   calls `onBlur` with the text when the focus leaves.
-- **Breaking:** one name for each control. `PrimaryButton`, `SecondaryButton`, `OutlineButton`,
-  `TextBtn`, `IconBtn` and `DialogButton` are gone; use `Button` and its presets.
-  `SettingsField` and `ObscuredField` are gone; use `Field`. `Button` no longer
-  has `markAs` and `controlKey`.
-- **Breaking:** one meaning for each colour name. In `AppColors`, accent-coloured text is
-  `accentInk` (was `accentText`) and ink on an accent fill is `onAccent` (was
-  `accentInk`), as in `BbTheme`. The shadows are `shadow`, `shadowHover` and
-  `shadowStack`, and the rail that is dark in both themes is `darkRail…`. No
-  colour value changed.
-- `dart run bb_lints:migrate --only controls` moves an app to all of these. See
-  [docs/migration-0.38.md](../../docs/migration-0.38.md).
 - `DisplayPicker` and `BbSlider` follow a `Run`: a failure shows on both, and the
   picker shows a spinner on the picked row until it is done.
 - A hidden text in a `Field` cannot be copied, and the frame of a wrong
@@ -47,6 +48,8 @@ Moving an app: `docs/migration-0.38.md`.
 - The kit's own widgets use `Run`. A chat callback that returns a future, such
   as an `async` `onTap`, now shows the button busy until it is done, and a small
   control in the chat no longer has the identifier `LocalIntent`.
+- A short message of the user in a chat ends at the right edge, as a long one
+  does. On a phone it sat in the middle.
 - While the rail covers the chat on a compact screen, the focus and a screen
   reader stay out of the chat. The focus comes back when the rail closes.
 - By touch, a control fills a width its parent sets, as it does with a pointer.
