@@ -1,5 +1,5 @@
 // The web kit's motion engine: draws an artwork made of named parts and moves
-// it between its states. The twin of motion_values.dart and icon_motion.dart.
+// it between its states. The twin of lib/motion in the Flutter kit.
 //
 // This file has no imports and only erasable types, so a page can carry a copy
 // of it on its own. Keep it that way.
@@ -349,19 +349,30 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
   const wake = () => {
     if (!frame) frame = page.requestAnimationFrame(draw);
   };
-  const reduced = () => options.reduced ?? page.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setting = page.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => options.reduced ?? setting.matches;
+  let state = options.state ?? art.initial;
+  let loop: string | null = null;
+  // The setting can change while something plays.
+  const settingChanged = () => {
+    if (reduced()) motion.jump(state);
+    motion.loop(reduced() ? null : loop, now);
+    wake();
+  };
+  if (options.reduced === undefined) setting.addEventListener('change', settingChanged);
 
   paint(motion.at(now).values);
   host.append(root);
   return {
-    to(state) {
+    to(name) {
       if (reduced()) {
-        motion.jump(state);
+        motion.jump(name);
         paint(motion.at(now).values);
       } else {
-        motion.to(state, now);
+        motion.to(name, now);
         wake();
       }
+      state = name;
     },
     play(action) {
       if (reduced()) return;
@@ -370,9 +381,11 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
     },
     loop(name) {
       motion.loop(reduced() ? null : name, now);
+      loop = name;
       wake();
     },
     destroy() {
+      setting.removeEventListener('change', settingChanged);
       page.cancelAnimationFrame(frame);
       root.remove();
     },
