@@ -1,0 +1,18 @@
+name: bb_app
+description: The parts every BubbleBuffer app needs besides its UI (redaction, a log buffer, error hooks, the shake rule).
+version: 0.37.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  # For lib/error_hooks.dart only; the rest is pure Dart.
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
