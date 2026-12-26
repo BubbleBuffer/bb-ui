@@ -566,7 +566,6 @@ class _AgentComposerState extends State<AgentComposer> {
                   color: c.textPrimary,
                   onKey: _onKey,
                 ),
-                const Gap(Space.sm),
                 _bar(context),
               ],
             ),
@@ -735,7 +734,10 @@ class _AgentComposerState extends State<AgentComposer> {
         final compact =
             constraints.hasBoundedWidth &&
             SizeClass.forWidth(constraints.maxWidth).isCompact;
-        if ((!compact || oneRow) && picks.isNotEmpty) return buttons();
+        const above = EdgeInsets.only(top: Space.sm);
+        if ((!compact || oneRow) && picks.isNotEmpty) {
+          return Padding(padding: above, child: buttons());
+        }
         // The actions keep to the right, on one row when they fit.
         final trailing = Align(
           alignment: Alignment.centerRight,
@@ -746,19 +748,22 @@ class _AgentComposerState extends State<AgentComposer> {
             children: actions,
           ),
         );
-        if (picks.isEmpty) return trailing;
-        // Compact: the picks keep their size on a line of their own.
+        if (picks.isEmpty) return Padding(padding: above, child: trailing);
+        // Compact: the picks keep their size on a line of their own. On touch
+        // the room around their targets is the space between the lines.
+        final touch = context.bb.touch;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (!touch) const Gap(Space.sm),
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: Space.xs,
-              runSpacing: Space.xs,
+              runSpacing: touch ? 0 : Space.xs,
               children: picks,
             ),
-            const Gap(Space.xs),
+            if (!touch) const Gap(Space.xs),
             trailing,
           ],
         );
