@@ -2,7 +2,7 @@
 // tooltip, ControlMark and the touch target size, and leaves the look to its
 // builder.
 
-import 'dart:async' show Completer;
+import 'dart:async' show Completer, runZonedGuarded;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
@@ -373,5 +373,34 @@ void main() {
     await t.tap(find.text('Save'));
     expect(saves, 2);
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a failed Run says so for a moment', (t) async {
+    final handle = t.ensureSemantics();
+    late Completer<void> saving;
+    await _pump(
+      t,
+      Button.primary(
+        label: 'Save',
+        intent: Run(() => (saving = Completer()).future),
+      ),
+    );
+    String value() => t.getSemantics(find.text('Save')).value;
+    final errors = <Object>[];
+    runZonedGuarded(
+      t.widget<Hover>(find.byType(Hover)).onTap!,
+      (error, _) => errors.add(error),
+    );
+    await t.pump();
+    expect(value(), isEmpty);
+    saving.completeError(StateError('offline'));
+    await t.pump();
+    expect(errors.single, isStateError, reason: 'the app still hears of it');
+    await t.pump(const Duration(milliseconds: 50));
+    expect(find.byType(Spinner), findsNothing);
+    expect(value(), 'Failed');
+    await t.pumpAndSettle();
+    expect(value(), isEmpty);
+    handle.dispose();
   });
 }

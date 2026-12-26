@@ -59,6 +59,24 @@ class _RenderTouchArea extends RenderShiftedBox {
     markNeedsLayout();
   }
 
+  double _atLeast(double size, double min) => size < min ? min : size;
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      _atLeast(super.computeMinIntrinsicWidth(height), _minWidth);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      _atLeast(super.computeMaxIntrinsicWidth(height), _minWidth);
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      _atLeast(super.computeMinIntrinsicHeight(width), _minHeight);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      _atLeast(super.computeMaxIntrinsicHeight(width), _minHeight);
+
   @override
   Size computeDryLayout(BoxConstraints constraints) {
     final size = child?.getDryLayout(constraints.loosen()) ?? Size.zero;

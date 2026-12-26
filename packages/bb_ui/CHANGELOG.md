@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- A control whose `Run` fails shakes and wears a danger outline for a moment,
+  and tells a screen reader. The error still reaches the app.
+- A `Toggle` takes taps at the full target height on a touch device, and a tap
+  anywhere on a `SettingsRow` throws the switch at its end.
+- The text of a diff is drawn in the normal ink; the tint shows what changed.
+- `FoldableStackCard` folds at once when the system asks for less motion.
+- `TouchArea` reports its full size to parents that measure it first.
+
 ## 0.36.0
 
 Moving an app: `docs/migration-0.36.md`.
