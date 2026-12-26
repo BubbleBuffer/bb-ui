@@ -119,8 +119,8 @@ when confirmed.
 
 The view holds the draft; the description holds the stored value. While
 `draft.trim()` differs from the stored value, the view shows a
-`PrimaryButton` (`save`, `ControlSize.lg`) and a `SecondaryButton` ("Cancel",
-`lg`) below the field, with `Space.lg` above and `Space.sm` between. Enter
+`Button.primary` (`save`) and a `Button.secondary` ("Cancel") below the field,
+with `Space.lg` above and `Space.sm` between. Enter
 saves too. With `SurfaceView(buttonsSaveFields: true)`, which panels in a chat
 use, a button first saves every unsaved draft and then sends its own intent.
 If `required` is set and the trimmed text is empty, saving shows

@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
+import '../foundation/control_size.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
@@ -27,8 +28,9 @@ enum ButtonTone {
 /// the fill on and [outline] turns the border on. The presets
 /// [Button.primary], [Button.secondary], [Button.quiet], [Button.danger] and
 /// [Button.destructive] cover the common looks; [Button.icon] is the
-/// icon-only form. [size] defaults to `ControlSize.xl` for a filled or
-/// outlined button and `ControlSize.sm` otherwise.
+/// icon-only form. Without a [size] a filled or outlined button is
+/// `ControlSize.lg`, and `xxl` on a touch device; a quiet or icon-only one is
+/// `sm`, and `lg` on a touch device.
 ///
 /// [icon] is a leading icon, [keyHint] a trailing key cap and [expand] fills
 /// the available width. [color] overrides the ink on quiet and icon-only
@@ -233,7 +235,7 @@ class Button extends StatelessWidget {
   /// Whether the button has a border.
   final bool outline;
 
-  /// The minimum height; null uses the look's default.
+  /// The minimum height; null fits the look and the density.
   final ControlSize? size;
 
   /// A leading icon.
@@ -387,7 +389,7 @@ class Button extends StatelessWidget {
     final c = context.colors;
     final ink = on ? (color ?? c.iconSecondary) : c.textDisabled;
     final glyph = this.glyph ?? IconSize.lg;
-    final controlSize = size ?? ControlSize.sm;
+    final controlSize = size ?? context.quietSize;
     return SizedBox(
       width: (width ?? controlSize.height) - (_frame > 0 ? 2 * Stroke.bold : 0),
       height: controlSize.height - _frame,
@@ -406,7 +408,7 @@ class Button extends StatelessWidget {
   Widget _labelLook(BuildContext context, bool on, bool busy) {
     final c = context.colors;
     final controlSize =
-        size ?? ((fill || outline) ? ControlSize.xl : ControlSize.sm);
+        size ?? (fill || outline ? context.blockSize : context.quietSize);
     if (fill || outline) {
       final ink = on ? _ink(c, filled: fill) : c.textDisabled;
       return _standardRow(context, ink, controlSize, busy: busy);

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A `Button` without a `size` fits the density. Filled and outlined buttons are
+  36 px high (they were 44) and 48 on a touch device; quiet and icon-only ones
+  stay 28 and are 36 on a touch device. The older names (`PrimaryButton`,
+  `TextBtn`, `IconBtn`) keep their sizes.
 - A control whose `Run` fails shakes and wears a danger outline for a moment,
   and tells a screen reader. The error still reaches the app.
 - `Run(download, id: file)` names an action. Two `Run`s with one `id` are the

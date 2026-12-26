@@ -188,9 +188,10 @@ Pressable(
 `Button` is the one button widget, built on `Pressable`. Three properties
 describe its look: `tone` (`ButtonTone.neutral`, `accent` or `danger`) picks
 the ink, border and fill colour; `fill` turns the filled surface on; and
-`outline` turns the border on. `size` defaults to `ControlSize.xl` for a
-filled or outlined button and `ControlSize.sm` otherwise. `Button.icon` is
-the icon-only form (default `ControlSize.sm`, glyph `IconSize.lg`). `busy`
+`outline` turns the border on. Leave `size` out: a filled or outlined button is
+then `ControlSize.lg` (36) and a quiet or icon-only one `sm` (28); on a touch
+device `xxl` (48) and `lg` (36). `Button.icon` is the icon-only form (glyph
+`IconSize.lg`). `busy`
 shows a `Spinner` in the leading slot (or in place of the glyph) and disables
 the control while keeping its enabled colours. `PrimaryButton`,
 `SecondaryButton`, `OutlineButton`, `DialogButton`, `TextBtn` and `IconBtn`

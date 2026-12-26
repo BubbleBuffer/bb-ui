@@ -4,11 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'ping_support.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Density density = Density.pointer,
+}) async {
   await tester.pumpWidget(
     AppTheme(
       colors: AppColors.light,
-      density: Density.pointer,
+      density: density,
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Align(alignment: Alignment.topLeft, child: child),
@@ -75,6 +79,33 @@ void main() {
       expect(size(), fitted, reason: name);
       await _pump(t, SizedBox(width: 300, child: build(expand: true)));
       expect(size(), Size(300, fitted.height), reason: name);
+    }
+  });
+
+  testWidgets('without a size a button fits the density', (t) async {
+    const go = Run(null);
+    final buttons = <String, (Widget, double, double)>{
+      'filled': (const Button.primary(label: 'Go', intent: go), 36, 48),
+      'outlined': (const Button.secondary(label: 'Go', intent: go), 36, 48),
+      'quiet': (const Button.quiet(label: 'Go', intent: go), 28, 36),
+      'icon': (const Button.icon(Ico.plus, intent: go), 28, 36),
+      'given': (
+        const Button.primary(label: 'Go', intent: go, size: ControlSize.md),
+        32,
+        32,
+      ),
+    };
+    for (final MapEntry(key: name, value: (button, pointer, touch))
+        in buttons.entries) {
+      await _pump(t, button);
+      expect(t.getSize(find.byType(Hover)).height, pointer, reason: name);
+      await _pump(t, button, density: Density.touch);
+      expect(t.getSize(find.byType(Hover)).height, touch, reason: name);
+      expect(
+        t.getSize(find.byType(Button)).height,
+        greaterThanOrEqualTo(Metrics.touch.target.height),
+        reason: '$name takes taps at the target height',
+      );
     }
   });
 
