@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "name": "fold",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "line",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4 12L20 12"
+    },
+    {
+      "id": "shaft-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 2.3L12 7.8"
+    },
+    {
+      "id": "head-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.3 4.7L12 8.2L15.7 4.7"
+    },
+    {
+      "id": "shaft-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 21.7L12 16.2"
+    },
+    {
+      "id": "head-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.3 19.3L12 15.8L15.7 19.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "line": {
+          "id": "line",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M4.32 12L19.68 12"
+        },
+        "shaft-top": {
+          "id": "shaft-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 2.69L12 7.97"
+        },
+        "head-top": {
+          "id": "head-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.45 4.99L12 8.35L15.55 4.99"
+        },
+        "shaft-bottom": {
+          "id": "shaft-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 21.31L12 16.03"
+        },
+        "head-bottom": {
+          "id": "head-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.45 19.01L12 15.65L15.55 19.01"
+        }
+      }
+    }
+  }
+}

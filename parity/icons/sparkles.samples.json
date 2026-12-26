@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "name": "sparkles",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "twinkle",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "twinkle"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "spark-large": {
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.989116,
+              "scaleY": 0.989116
+            },
+            "spark-large": {
+              "rotate": -0.244886,
+              "scaleX": 0.996191,
+              "scaleY": 0.996191
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.955095,
+              "scaleY": 0.955095
+            },
+            "spark-large": {
+              "rotate": -1.010355,
+              "scaleX": 0.984283,
+              "scaleY": 0.984283
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.89667,
+              "scaleY": 0.89667
+            },
+            "spark-large": {
+              "rotate": -2.324915,
+              "scaleX": 0.963835,
+              "scaleY": 0.963835
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.81458,
+              "scaleY": 0.81458
+            },
+            "spark-large": {
+              "rotate": -4.171947,
+              "scaleX": 0.935103,
+              "scaleY": 0.935103
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.712939,
+              "scaleY": 0.712939
+            },
+            "spark-large": {
+              "rotate": -6.458875,
+              "scaleX": 0.899529,
+              "scaleY": 0.899529
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.6,
+              "scaleY": 0.6
+            },
+            "spark-large": {
+              "rotate": -9,
+              "scaleX": 0.86,
+              "scaleY": 0.86
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.487061,
+              "scaleY": 0.487061
+            },
+            "spark-large": {
+              "rotate": -11.541125,
+              "scaleX": 0.820471,
+              "scaleY": 0.820471
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.38542,
+              "scaleY": 0.38542
+            },
+            "spark-large": {
+              "rotate": -13.828053,
+              "scaleX": 0.784897,
+              "scaleY": 0.784897
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.30333,
+              "scaleY": 0.30333
+            },
+            "spark-large": {
+              "rotate": -15.675085,
+              "scaleX": 0.756165,
+              "scaleY": 0.756165
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.244905,
+              "scaleY": 0.244905
+            },
+            "spark-large": {
+              "rotate": -16.989645,
+              "scaleX": 0.735717,
+              "scaleY": 0.735717
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.210884,
+              "scaleY": 0.210884
+            },
+            "spark-large": {
+              "rotate": -17.755114,
+              "scaleX": 0.723809,
+              "scaleY": 0.723809
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -18,
+              "scaleX": 0.72,
+              "scaleY": 0.72
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -17.761286,
+              "scaleX": 0.723581,
+              "scaleY": 0.723581
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -17.018299,
+              "scaleX": 0.734726,
+              "scaleY": 0.734726
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -15.741381,
+              "scaleX": 0.753879,
+              "scaleY": 0.753879
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -13.927156,
+              "scaleX": 0.781093,
+              "scaleY": 0.781093
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -11.617537,
+              "scaleX": 0.815737,
+              "scaleY": 0.815737
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -8.91765,
+              "scaleX": 0.856235,
+              "scaleY": 0.856235
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -6,
+              "scaleX": 0.9,
+              "scaleY": 0.9
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.2,
+              "scaleY": 0.2
+            },
+            "spark-large": {
+              "rotate": -3.08235,
+              "scaleX": 0.943765,
+              "scaleY": 0.943765
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.214965,
+              "scaleY": 0.214965
+            },
+            "spark-large": {
+              "rotate": -0.382463,
+              "scaleX": 0.984263,
+              "scaleY": 0.984263
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.261744,
+              "scaleY": 0.261744
+            },
+            "spark-large": {
+              "rotate": 1.927156,
+              "scaleX": 1.018907,
+              "scaleY": 1.018907
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.342078,
+              "scaleY": 0.342078
+            },
+            "spark-large": {
+              "rotate": 3.741381,
+              "scaleX": 1.046121,
+              "scaleY": 1.046121
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.454952,
+              "scaleY": 0.454952
+            },
+            "spark-large": {
+              "rotate": 5.018299,
+              "scaleX": 1.065274,
+              "scaleY": 1.065274
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.594709,
+              "scaleY": 0.594709
+            },
+            "spark-large": {
+              "rotate": 5.761286,
+              "scaleX": 1.076419,
+              "scaleY": 1.076419
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.75,
+              "scaleY": 0.75
+            },
+            "spark-large": {
+              "rotate": 6,
+              "scaleX": 1.08,
+              "scaleY": 1.08
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "spark-small": {
+              "scaleX": 0.905291,
+              "scaleY": 0.905291
+            },
+            "spark-large": {
+              "rotate": 5.940322,
+              "scaleX": 1.079204,
+              "scaleY": 1.079204
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.045048,
+              "scaleY": 1.045048
+            },
+            "spark-large": {
+              "rotate": 5.754575,
+              "scaleX": 1.076728,
+              "scaleY": 1.076728
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.157922,
+              "scaleY": 1.157922
+            },
+            "spark-large": {
+              "rotate": 5.435345,
+              "scaleX": 1.072471,
+              "scaleY": 1.072471
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.238256,
+              "scaleY": 1.238256
+            },
+            "spark-large": {
+              "rotate": 4.981789,
+              "scaleX": 1.066424,
+              "scaleY": 1.066424
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.285035,
+              "scaleY": 1.285035
+            },
+            "spark-large": {
+              "rotate": 4.404384,
+              "scaleX": 1.058725,
+              "scaleY": 1.058725
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.3,
+              "scaleY": 1.3
+            },
+            "spark-large": {
+              "rotate": 3.729413,
+              "scaleX": 1.049726,
+              "scaleY": 1.049726
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.290666,
+              "scaleY": 1.290666
+            },
+            "spark-large": {
+              "rotate": 3,
+              "scaleX": 1.04,
+              "scaleY": 1.04
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.261251,
+              "scaleY": 1.261251
+            },
+            "spark-large": {
+              "rotate": 2.270587,
+              "scaleX": 1.030274,
+              "scaleY": 1.030274
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.212169,
+              "scaleY": 1.212169
+            },
+            "spark-large": {
+              "rotate": 1.595616,
+              "scaleX": 1.021275,
+              "scaleY": 1.021275
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.15,
+              "scaleY": 1.15
+            },
+            "spark-large": {
+              "rotate": 1.018211,
+              "scaleX": 1.013576,
+              "scaleY": 1.013576
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.087831,
+              "scaleY": 1.087831
+            },
+            "spark-large": {
+              "rotate": 0.564655,
+              "scaleX": 1.007529,
+              "scaleY": 1.007529
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.038749,
+              "scaleY": 1.038749
+            },
+            "spark-large": {
+              "rotate": 0.245425,
+              "scaleX": 1.003272,
+              "scaleY": 1.003272
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1.009334,
+              "scaleY": 1.009334
+            },
+            "spark-large": {
+              "rotate": 0.059678,
+              "scaleX": 1.000796,
+              "scaleY": 1.000796
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "spark-large": {
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "spark-small": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "spark-large": {
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

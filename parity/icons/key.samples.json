@@ -1,0 +1,736 @@
+{
+  "version": 1,
+  "name": "key",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "turn",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "turn"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "hole": {
+              "rotate": 0
+            },
+            "bow": {
+              "rotate": 0
+            },
+            "blade": {
+              "rotate": 0
+            },
+            "tooth": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "hole": {
+              "rotate": 0.258606
+            },
+            "bow": {
+              "rotate": 0.258606
+            },
+            "blade": {
+              "rotate": 0.258606
+            },
+            "tooth": {
+              "rotate": 0.258606
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "hole": {
+              "rotate": 1.063509
+            },
+            "bow": {
+              "rotate": 1.063509
+            },
+            "blade": {
+              "rotate": 1.063509
+            },
+            "tooth": {
+              "rotate": 1.063509
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "hole": {
+              "rotate": 2.446837
+            },
+            "bow": {
+              "rotate": 2.446837
+            },
+            "blade": {
+              "rotate": 2.446837
+            },
+            "tooth": {
+              "rotate": 2.446837
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "hole": {
+              "rotate": 4.412247
+            },
+            "bow": {
+              "rotate": 4.412247
+            },
+            "blade": {
+              "rotate": 4.412247
+            },
+            "tooth": {
+              "rotate": 4.412247
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "hole": {
+              "rotate": 6.914335
+            },
+            "bow": {
+              "rotate": 6.914335
+            },
+            "blade": {
+              "rotate": 6.914335
+            },
+            "tooth": {
+              "rotate": 6.914335
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "hole": {
+              "rotate": 9.839212
+            },
+            "bow": {
+              "rotate": 9.839212
+            },
+            "blade": {
+              "rotate": 9.839212
+            },
+            "tooth": {
+              "rotate": 9.839212
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "hole": {
+              "rotate": 13
+            },
+            "bow": {
+              "rotate": 13
+            },
+            "blade": {
+              "rotate": 13
+            },
+            "tooth": {
+              "rotate": 13
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "hole": {
+              "rotate": 16.160788
+            },
+            "bow": {
+              "rotate": 16.160788
+            },
+            "blade": {
+              "rotate": 16.160788
+            },
+            "tooth": {
+              "rotate": 16.160788
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "hole": {
+              "rotate": 19.085665
+            },
+            "bow": {
+              "rotate": 19.085665
+            },
+            "blade": {
+              "rotate": 19.085665
+            },
+            "tooth": {
+              "rotate": 19.085665
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "hole": {
+              "rotate": 21.587753
+            },
+            "bow": {
+              "rotate": 21.587753
+            },
+            "blade": {
+              "rotate": 21.587753
+            },
+            "tooth": {
+              "rotate": 21.587753
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "hole": {
+              "rotate": 23.553163
+            },
+            "bow": {
+              "rotate": 23.553163
+            },
+            "blade": {
+              "rotate": 23.553163
+            },
+            "tooth": {
+              "rotate": 23.553163
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "hole": {
+              "rotate": 24.936491
+            },
+            "bow": {
+              "rotate": 24.936491
+            },
+            "blade": {
+              "rotate": 24.936491
+            },
+            "tooth": {
+              "rotate": 24.936491
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "hole": {
+              "rotate": 25.741394
+            },
+            "bow": {
+              "rotate": 25.741394
+            },
+            "blade": {
+              "rotate": 25.741394
+            },
+            "tooth": {
+              "rotate": 25.741394
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "hole": {
+              "rotate": 26
+            },
+            "bow": {
+              "rotate": 26
+            },
+            "blade": {
+              "rotate": 26
+            },
+            "tooth": {
+              "rotate": 26
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "hole": {
+              "rotate": 25.591857
+            },
+            "bow": {
+              "rotate": 25.591857
+            },
+            "blade": {
+              "rotate": 25.591857
+            },
+            "tooth": {
+              "rotate": 25.591857
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "hole": {
+              "rotate": 24.316075
+            },
+            "bow": {
+              "rotate": 24.316075
+            },
+            "blade": {
+              "rotate": 24.316075
+            },
+            "tooth": {
+              "rotate": 24.316075
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "hole": {
+              "rotate": 22.125142
+            },
+            "bow": {
+              "rotate": 22.125142
+            },
+            "blade": {
+              "rotate": 22.125142
+            },
+            "tooth": {
+              "rotate": 22.125142
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "hole": {
+              "rotate": 19.046756
+            },
+            "bow": {
+              "rotate": 19.046756
+            },
+            "blade": {
+              "rotate": 19.046756
+            },
+            "tooth": {
+              "rotate": 19.046756
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "hole": {
+              "rotate": 15.235208
+            },
+            "bow": {
+              "rotate": 15.235208
+            },
+            "blade": {
+              "rotate": 15.235208
+            },
+            "tooth": {
+              "rotate": 15.235208
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "hole": {
+              "rotate": 11
+            },
+            "bow": {
+              "rotate": 11
+            },
+            "blade": {
+              "rotate": 11
+            },
+            "tooth": {
+              "rotate": 11
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "hole": {
+              "rotate": 6.764792
+            },
+            "bow": {
+              "rotate": 6.764792
+            },
+            "blade": {
+              "rotate": 6.764792
+            },
+            "tooth": {
+              "rotate": 6.764792
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "hole": {
+              "rotate": 2.953244
+            },
+            "bow": {
+              "rotate": 2.953244
+            },
+            "blade": {
+              "rotate": 2.953244
+            },
+            "tooth": {
+              "rotate": 2.953244
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "hole": {
+              "rotate": -0.125142
+            },
+            "bow": {
+              "rotate": -0.125142
+            },
+            "blade": {
+              "rotate": -0.125142
+            },
+            "tooth": {
+              "rotate": -0.125142
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "hole": {
+              "rotate": -2.316075
+            },
+            "bow": {
+              "rotate": -2.316075
+            },
+            "blade": {
+              "rotate": -2.316075
+            },
+            "tooth": {
+              "rotate": -2.316075
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "hole": {
+              "rotate": -3.591857
+            },
+            "bow": {
+              "rotate": -3.591857
+            },
+            "blade": {
+              "rotate": -3.591857
+            },
+            "tooth": {
+              "rotate": -3.591857
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "hole": {
+              "rotate": -4
+            },
+            "bow": {
+              "rotate": -4
+            },
+            "blade": {
+              "rotate": -4
+            },
+            "tooth": {
+              "rotate": -4
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "hole": {
+              "rotate": -3.775477
+            },
+            "bow": {
+              "rotate": -3.775477
+            },
+            "blade": {
+              "rotate": -3.775477
+            },
+            "tooth": {
+              "rotate": -3.775477
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "hole": {
+              "rotate": -3.072901
+            },
+            "bow": {
+              "rotate": -3.072901
+            },
+            "blade": {
+              "rotate": -3.072901
+            },
+            "tooth": {
+              "rotate": -3.072901
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "hole": {
+              "rotate": -2
+            },
+            "bow": {
+              "rotate": -2
+            },
+            "blade": {
+              "rotate": -2
+            },
+            "tooth": {
+              "rotate": -2
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "hole": {
+              "rotate": -0.927099
+            },
+            "bow": {
+              "rotate": -0.927099
+            },
+            "blade": {
+              "rotate": -0.927099
+            },
+            "tooth": {
+              "rotate": -0.927099
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "hole": {
+              "rotate": -0.224523
+            },
+            "bow": {
+              "rotate": -0.224523
+            },
+            "blade": {
+              "rotate": -0.224523
+            },
+            "tooth": {
+              "rotate": -0.224523
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "hole": {
+              "rotate": 0
+            },
+            "bow": {
+              "rotate": 0
+            },
+            "blade": {
+              "rotate": 0
+            },
+            "tooth": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "hole": {
+              "rotate": 0
+            },
+            "bow": {
+              "rotate": 0
+            },
+            "blade": {
+              "rotate": 0
+            },
+            "tooth": {
+              "rotate": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

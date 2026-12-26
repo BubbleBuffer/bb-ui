@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "name": "heart",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "beat",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "beat"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "shape": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "shape": {
+              "scaleX": 0.981303,
+              "scaleY": 0.981303
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "shape": {
+              "scaleX": 0.926559,
+              "scaleY": 0.926559
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "shape": {
+              "scaleX": 0.867152,
+              "scaleY": 0.867152
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "shape": {
+              "scaleX": 0.8407,
+              "scaleY": 0.8407
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "shape": {
+              "scaleX": 0.852073,
+              "scaleY": 0.852073
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "shape": {
+              "scaleX": 0.903715,
+              "scaleY": 0.903715
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "shape": {
+              "scaleX": 0.990515,
+              "scaleY": 0.990515
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "shape": {
+              "scaleX": 1.084757,
+              "scaleY": 1.084757
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "shape": {
+              "scaleX": 1.152236,
+              "scaleY": 1.152236
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "shape": {
+              "scaleX": 1.179275,
+              "scaleY": 1.179275
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "shape": {
+              "scaleX": 1.166529,
+              "scaleY": 1.166529
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "shape": {
+              "scaleX": 1.109735,
+              "scaleY": 1.109735
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "shape": {
+              "scaleX": 1.026118,
+              "scaleY": 1.026118
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "shape": {
+              "scaleX": 0.961315,
+              "scaleY": 0.961315
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "shape": {
+              "scaleX": 0.94,
+              "scaleY": 0.94
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "shape": {
+              "scaleX": 0.951153,
+              "scaleY": 0.951153
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "shape": {
+              "scaleX": 0.985715,
+              "scaleY": 0.985715
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "shape": {
+              "scaleX": 1.035206,
+              "scaleY": 1.035206
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "shape": {
+              "scaleX": 1.077735,
+              "scaleY": 1.077735
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "shape": {
+              "scaleX": 1.098287,
+              "scaleY": 1.098287
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "shape": {
+              "scaleX": 1.097065,
+              "scaleY": 1.097065
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "shape": {
+              "scaleX": 1.078072,
+              "scaleY": 1.078072
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "shape": {
+              "scaleX": 1.043828,
+              "scaleY": 1.043828
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "shape": {
+              "scaleX": 1.007813,
+              "scaleY": 1.007813
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "shape": {
+              "scaleX": 0.985289,
+              "scaleY": 0.985289
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "shape": {
+              "scaleX": 0.980088,
+              "scaleY": 0.980088
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "shape": {
+              "scaleX": 0.983394,
+              "scaleY": 0.983394
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "shape": {
+              "scaleX": 0.99082,
+              "scaleY": 0.99082
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "shape": {
+              "scaleX": 0.997663,
+              "scaleY": 0.997663
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "shape": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "shape": {
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

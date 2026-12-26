@@ -1,0 +1,778 @@
+{
+  "version": 1,
+  "name": "bot",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "blink",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "blink"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "antenna": {
+              "rotate": 0
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "antenna": {
+              "rotate": 0.315559
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0.315559
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "antenna": {
+              "rotate": 1.306558
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 1.306558
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "antenna": {
+              "rotate": 2.998335
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 2.998335
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "antenna": {
+              "rotate": 5.310142
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 5.310142
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "antenna": {
+              "rotate": 8
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 8
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "antenna": {
+              "rotate": 10.689858
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 10.689858
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "antenna": {
+              "rotate": 13.001665
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 13.001665
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "antenna": {
+              "rotate": 14.693442
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 14.693442
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "antenna": {
+              "rotate": 15.684441
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 15.684441
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "antenna": {
+              "rotate": 16
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 16
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "antenna": {
+              "rotate": 15.428049
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 15.428049
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "antenna": {
+              "rotate": 13.631864
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 13.631864
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "antenna": {
+              "rotate": 10.565519
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 10.565519
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "antenna": {
+              "rotate": 6.375368
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 6.375368
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "antenna": {
+              "rotate": 1.5
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 1.5
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "antenna": {
+              "rotate": -3.375368
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -3.375368
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "antenna": {
+              "rotate": -7.565519
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -7.565519
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "antenna": {
+              "rotate": -10.631864
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -10.631864
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "antenna": {
+              "rotate": -12.428049
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -12.428049
+            },
+            "eye-left": {
+              "scaleY": 0.950605
+            },
+            "eye-right": {
+              "scaleY": 0.950605
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "antenna": {
+              "rotate": -13
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -13
+            },
+            "eye-left": {
+              "scaleY": 0.796038
+            },
+            "eye-right": {
+              "scaleY": 0.796038
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "antenna": {
+              "rotate": -12.605551
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -12.605551
+            },
+            "eye-left": {
+              "scaleY": 0.56
+            },
+            "eye-right": {
+              "scaleY": 0.56
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "antenna": {
+              "rotate": -11.366803
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -11.366803
+            },
+            "eye-left": {
+              "scaleY": 0.323962
+            },
+            "eye-right": {
+              "scaleY": 0.323962
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "antenna": {
+              "rotate": -9.252082
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -9.252082
+            },
+            "eye-left": {
+              "scaleY": 0.169395
+            },
+            "eye-right": {
+              "scaleY": 0.169395
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "antenna": {
+              "rotate": -6.362323
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -6.362323
+            },
+            "eye-left": {
+              "scaleY": 0.12
+            },
+            "eye-right": {
+              "scaleY": 0.12
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "antenna": {
+              "rotate": -3
+            },
+            "head": {},
+            "stalk": {
+              "rotate": -3
+            },
+            "eye-left": {
+              "scaleY": 0.169395
+            },
+            "eye-right": {
+              "scaleY": 0.169395
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "antenna": {
+              "rotate": 0.362323
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0.362323
+            },
+            "eye-left": {
+              "scaleY": 0.323962
+            },
+            "eye-right": {
+              "scaleY": 0.323962
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "antenna": {
+              "rotate": 3.252082
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 3.252082
+            },
+            "eye-left": {
+              "scaleY": 0.56
+            },
+            "eye-right": {
+              "scaleY": 0.56
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "antenna": {
+              "rotate": 5.366803
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 5.366803
+            },
+            "eye-left": {
+              "scaleY": 0.796038
+            },
+            "eye-right": {
+              "scaleY": 0.796038
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "antenna": {
+              "rotate": 6.605551
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 6.605551
+            },
+            "eye-left": {
+              "scaleY": 0.950605
+            },
+            "eye-right": {
+              "scaleY": 0.950605
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "antenna": {
+              "rotate": 7
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 7
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "antenna": {
+              "rotate": 6.861943
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 6.861943
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "antenna": {
+              "rotate": 6.428381
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 6.428381
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "antenna": {
+              "rotate": 5.688229
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 5.688229
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "antenna": {
+              "rotate": 4.676813
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 4.676813
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "antenna": {
+              "rotate": 3.5
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 3.5
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "antenna": {
+              "rotate": 2.323187
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 2.323187
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "antenna": {
+              "rotate": 1.311771
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 1.311771
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "antenna": {
+              "rotate": 0.571619
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0.571619
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "antenna": {
+              "rotate": 0.138057
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0.138057
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "antenna": {
+              "rotate": 0
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "antenna": {
+              "rotate": 0
+            },
+            "head": {},
+            "stalk": {
+              "rotate": 0
+            },
+            "eye-left": {
+              "scaleY": 1
+            },
+            "eye-right": {
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

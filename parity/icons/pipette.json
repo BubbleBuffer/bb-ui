@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "name": "pipette",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "bulb",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.8 7.74L14.8 5.66L17.56 2.9L19.64 2.9L21.1 4.36L21.1 6.44L18.34 9.2L16.26 9.2Z"
+    },
+    {
+      "id": "glass",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12.9 7.5L3.75 16.66L3.4 20.6L7.34 20.25L16.5 11.1"
+    },
+    {
+      "id": "collar",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M11.3 5.9L18.1 12.7"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "bulb": {
+          "id": "bulb",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.69 7.91L14.69 5.91L17.34 3.26L19.33 3.26L20.74 4.67L20.74 6.66L18.09 9.31L16.09 9.31Z"
+        },
+        "glass": {
+          "id": "glass",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12.86 7.68L4.08 16.47L3.74 20.26L7.53 19.92L16.32 11.14"
+        },
+        "collar": {
+          "id": "collar",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M11.33 6.14L17.86 12.67"
+        }
+      }
+    }
+  }
+}

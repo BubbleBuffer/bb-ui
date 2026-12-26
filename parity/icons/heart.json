@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "heart",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "shape",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        13
+      ],
+      "d": "M5.06 4.05L6.22 3.41L8.83 3.41L11.06 4.54L11.99 5.8L12.55 4.83L15 3.42L17.82 3.42L20.27 4.83L21.68 7.28L21.68 10.86L19.63 15.29L12.94 20.89L11.06 20.89L4.37 15.29L2.32 10.86L2.3 8.08L2.62 7.1"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "actions": {
+    "beat": {
+      "duration": 0.6,
+      "parts": {
+        "shape": [
+          {
+            "t": 0
+          },
+          {
+            "t": 0.14,
+            "scale": 0.84
+          },
+          {
+            "t": 0.34,
+            "scale": 1.18
+          },
+          {
+            "t": 0.5,
+            "scale": 0.94
+          },
+          {
+            "t": 0.68,
+            "scale": 1.1
+          },
+          {
+            "t": 0.86,
+            "scale": 0.98
+          },
+          {
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "shape": {
+          "id": "shape",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            13
+          ],
+          "d": "M12 20.7L2.7 11.4L2.7 7.5L6.3 3.9L8.7 3.9L12 7.2L15.3 3.9L17.7 3.9L21.3 7.5L21.3 11.4Z"
+        }
+      }
+    }
+  }
+}

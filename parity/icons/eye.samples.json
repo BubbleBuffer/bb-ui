@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "name": "eye",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "blink",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "blink"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "pupil": {
+              "scaleY": 1
+            },
+            "shape": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.982644
+            },
+            "shape": {
+              "scaleY": 0.982644
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.928139
+            },
+            "shape": {
+              "scaleY": 0.928139
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.835092
+            },
+            "shape": {
+              "scaleY": 0.835092
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.707942
+            },
+            "shape": {
+              "scaleY": 0.707942
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.56
+            },
+            "shape": {
+              "scaleY": 0.56
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.412058
+            },
+            "shape": {
+              "scaleY": 0.412058
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.284908
+            },
+            "shape": {
+              "scaleY": 0.284908
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.191861
+            },
+            "shape": {
+              "scaleY": 0.191861
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.137356
+            },
+            "shape": {
+              "scaleY": 0.137356
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.12
+            },
+            "shape": {
+              "scaleY": 0.12
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.12
+            },
+            "shape": {
+              "scaleY": 0.12
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.12
+            },
+            "shape": {
+              "scaleY": 0.12
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.122708
+            },
+            "shape": {
+              "scaleY": 0.122708
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.145186
+            },
+            "shape": {
+              "scaleY": 0.145186
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.191861
+            },
+            "shape": {
+              "scaleY": 0.191861
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.263314
+            },
+            "shape": {
+              "scaleY": 0.263314
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.357743
+            },
+            "shape": {
+              "scaleY": 0.357743
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.469795
+            },
+            "shape": {
+              "scaleY": 0.469795
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.590314
+            },
+            "shape": {
+              "scaleY": 0.590314
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.707942
+            },
+            "shape": {
+              "scaleY": 0.707942
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.812103
+            },
+            "shape": {
+              "scaleY": 0.812103
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.895469
+            },
+            "shape": {
+              "scaleY": 0.895469
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.954578
+            },
+            "shape": {
+              "scaleY": 0.954578
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "pupil": {
+              "scaleY": 0.988981
+            },
+            "shape": {
+              "scaleY": 0.988981
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "pupil": {
+              "scaleY": 1
+            },
+            "shape": {
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "pupil": {
+              "scaleY": 1
+            },
+            "shape": {
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

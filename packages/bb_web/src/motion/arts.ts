@@ -1,5 +1,5 @@
 // Which of the kit's icons move. Their drawings and motion are generated from
-// parity/motion, as are those of icon_motion.dart.
+// parity/icons, as are those of icon_motion.dart.
 import type { Ico } from '../generated/icons.ts';
 import {
   activity, add, arrowDown, arrowUp, attach, back, baron, bell, bookmark, bot, bubbles, calendar, camera, checklist,

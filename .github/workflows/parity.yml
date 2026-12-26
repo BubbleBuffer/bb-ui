@@ -3,7 +3,7 @@ name: parity
 # The web kit against the Flutter kit. How it works: parity/README.md. The
 # recording of the Flutter kit is checked by the job parity-flutter in ci.yml.
 #
-# Paused during the kit cleanup: both jobs below (and parity-flutter in
+# Paused during the kit cleanup: the two that compare the kits (and parity-flutter in
 # ci.yml) are skipped with `if: false`. Remove those lines to switch the
 # checks back on.
 
@@ -39,6 +39,30 @@ jobs:
           APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'parity-exception-approved') && '--approved' || '' }}
         run: node parity/pairs.mjs ${BASE:+--base "$BASE"} $APPROVED
 
+  web-kit:
+    name: web kit and icon data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/bb_web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/bb_web/package-lock.json
+      - run: npm ci
+      - run: npm run tokens:check
+      - run: npm run icons -- --check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
   web:
     name: web kit matches the recording
     if: false # paused during the kit cleanup
@@ -57,11 +81,6 @@ jobs:
           cache: npm
           cache-dependency-path: packages/bb_web/package-lock.json
       - run: npm ci
-      - run: npm run tokens:check
-      - run: node ../../parity/motions.mjs --check
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run parity

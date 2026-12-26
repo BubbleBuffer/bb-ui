@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "name": "cpu",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "core",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.5 10.96L10.96 9.5L13.04 9.5L14.5 10.96L14.5 13.04L13.04 14.5L10.96 14.5L9.5 13.04Z"
+    },
+    {
+      "id": "chip",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M15.75 5.22L17.66 6.34L18.78 8.25L18.78 15.75L17.66 17.66L15.75 18.78L8.25 18.78L6.34 17.66L5.22 15.75L5.22 8.25L6.34 6.34L8.25 5.22Z"
+    },
+    {
+      "id": "pin-top-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.1 2.2L9.1 4.8"
+    },
+    {
+      "id": "pin-bottom-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.1 19.2L9.1 21.8"
+    },
+    {
+      "id": "pin-left-top",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.2 9.1L4.8 9.1"
+    },
+    {
+      "id": "pin-right-top",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19.2 9.1L21.8 9.1"
+    },
+    {
+      "id": "pin-top-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.9 2.2L14.9 4.8"
+    },
+    {
+      "id": "pin-bottom-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.9 19.2L14.9 21.8"
+    },
+    {
+      "id": "pin-left-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.2 14.9L4.8 14.9"
+    },
+    {
+      "id": "pin-right-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M19.2 14.9L21.8 14.9"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "core": {
+          "id": "core",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.7 11.05L11.05 9.7L12.95 9.7L14.3 11.05L14.3 12.95L12.95 14.3L11.05 14.3L9.7 12.95Z"
+        },
+        "chip": {
+          "id": "chip",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M8.4 5.4L15.6 5.4L18.6 8.4L18.6 15.6L15.6 18.6L8.4 18.6L5.4 15.6L5.4 8.4Z"
+        },
+        "pin-top-left": {
+          "id": "pin-top-left",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.1 2.3L9.1 5.7"
+        },
+        "pin-bottom-left": {
+          "id": "pin-bottom-left",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.1 18.3L9.1 21.7"
+        },
+        "pin-left-top": {
+          "id": "pin-left-top",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.3 9.1L5.7 9.1"
+        },
+        "pin-right-top": {
+          "id": "pin-right-top",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.3 9.1L21.7 9.1"
+        },
+        "pin-top-right": {
+          "id": "pin-top-right",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.9 2.3L14.9 5.7"
+        },
+        "pin-bottom-right": {
+          "id": "pin-bottom-right",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.9 18.3L14.9 21.7"
+        },
+        "pin-left-bottom": {
+          "id": "pin-left-bottom",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.3 14.9L5.7 14.9"
+        },
+        "pin-right-bottom": {
+          "id": "pin-right-bottom",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M18.3 14.9L21.7 14.9"
+        }
+      }
+    }
+  }
+}

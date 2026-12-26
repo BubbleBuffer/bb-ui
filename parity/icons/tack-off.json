@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "name": "tack-off",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "pin",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12.54 17.2L13.3 17.96L13.3 21.64L12.54 22.4L11.46 22.4L10.7 21.64L10.7 17.96L11.46 17.2Z"
+    },
+    {
+      "id": "head",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M8.33 2.7L15.8 2.7"
+    },
+    {
+      "id": "body-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.11 11.36L5.67 12.65L5.67 14.32L6.75 15.4L11.02 15.4"
+    },
+    {
+      "id": "body-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M18.27 13.08L17.95 12.43L15.33 9.89L14.82 8.58L14.8 3"
+    },
+    {
+      "id": "slash",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4 3.2L20.5 20.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "pin": {
+          "id": "pin",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12.54 18L13.3 18.76L13.3 21.54L12.54 22.3L11.46 22.3L10.7 21.54L10.7 18.76L11.46 18Z"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.3 2.7L15.9 2.7"
+        },
+        "body-left": {
+          "id": "body-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.7 3L14.7 8.4"
+        },
+        "body-right": {
+          "id": "body-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.2 12.9L5.1 15L5.1 15.9L9.9 15.9"
+        },
+        "slash": {
+          "id": "slash",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.3 3.3L20.7 20.7"
+        }
+      }
+    }
+  }
+}

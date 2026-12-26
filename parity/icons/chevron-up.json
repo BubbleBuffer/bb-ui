@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "chevron-up",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "mark",
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M5.8 14.8L12 8.6L18.2 14.8"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "mark": {
+          "id": "mark",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M6.05 14.69L12 8.74L17.95 14.69"
+        }
+      }
+    }
+  }
+}

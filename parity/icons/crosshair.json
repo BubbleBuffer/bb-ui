@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "name": "crosshair",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "dot",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.1 11.21L11.21 10.1L12.79 10.1L13.9 11.21L13.9 12.79L12.79 13.9L11.21 13.9L10.1 12.79Z"
+    },
+    {
+      "id": "ring",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.04 4.4L17.56 6.44L19.6 9.96L19.6 14.04L17.56 17.56L14.04 19.6L9.96 19.6L6.44 17.56L4.4 14.04L4.4 9.96L6.44 6.44L9.96 4.4Z"
+    },
+    {
+      "id": "line-top",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 2.3L12 6.2"
+    },
+    {
+      "id": "line-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 17.8L12 21.7"
+    },
+    {
+      "id": "line-left",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.3 12L6.2 12"
+    },
+    {
+      "id": "line-right",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17.8 12L21.7 12"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "dot": {
+          "id": "dot",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.18 11.24L11.24 10.18L12.76 10.18L13.82 11.24L13.82 12.76L12.76 13.82L11.24 13.82L10.18 12.76Z"
+        },
+        "ring": {
+          "id": "ring",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M15.02 4.7L19.3 8.98L19.3 15.02L15.02 19.3L8.98 19.3L4.7 15.02L4.7 8.98L8.98 4.7Z"
+        },
+        "line-top": {
+          "id": "line-top",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 2.69L12 6.43"
+        },
+        "line-bottom": {
+          "id": "line-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 17.57L12 21.31"
+        },
+        "line-left": {
+          "id": "line-left",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.69 12L6.43 12"
+        },
+        "line-right": {
+          "id": "line-right",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M17.57 12L21.31 12"
+        }
+      }
+    }
+  }
+}

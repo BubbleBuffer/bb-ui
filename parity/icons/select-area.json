@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "name": "select-area",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "top-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2.6 7.3L2.61 5.38L3.62 3.62L5.38 2.61L7.3 2.6"
+    },
+    {
+      "id": "top-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M16.7 2.6L18.62 2.61L20.38 3.62L21.39 5.38L21.4 7.3"
+    },
+    {
+      "id": "bottom-right",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M21.4 16.7L21.39 18.62L20.38 20.38L18.62 21.39L16.7 21.4"
+    },
+    {
+      "id": "bottom-left",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.3 21.4L5.38 21.39L3.62 20.38L2.61 18.62L2.6 16.7"
+    },
+    {
+      "id": "mark-top",
+      "fill": "ink",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10 2.1L10.7 1.4L13.3 1.4L14 2.1L14 3.1L13.3 3.8L10.7 3.8L10 3.1Z"
+    },
+    {
+      "id": "mark-bottom",
+      "fill": "ink",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10 20.9L10.7 20.2L13.3 20.2L14 20.9L14 21.9L13.3 22.6L10.7 22.6L10 21.9Z"
+    },
+    {
+      "id": "mark-left",
+      "fill": "ink",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.1 10L3.8 10.7L3.8 13.3L3.1 14L2.1 14L1.4 13.3L1.4 10.7L2.1 10Z"
+    },
+    {
+      "id": "mark-right",
+      "fill": "ink",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M21.9 10L22.6 10.7L22.6 13.3L21.9 14L20.9 14L20.2 13.3L20.2 10.7L20.9 10Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "top-left": {
+          "id": "top-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.98 7.49L3 5.11L5.04 3L7.49 2.98"
+        },
+        "top-right": {
+          "id": "top-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.51 2.98L18.96 3L21 5.11L21.02 7.49"
+        },
+        "bottom-right": {
+          "id": "bottom-right",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M21.02 16.51L21 18.96L18.89 21L16.51 21.02"
+        },
+        "bottom-left": {
+          "id": "bottom-left",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.49 21.02L5.04 21L3 18.89L2.98 16.51"
+        },
+        "mark-top": {
+          "id": "mark-top",
+          "fill": "ink",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.79 2.38L10.64 1.54L13.36 1.54L14.21 2.38L14.21 3.57L13.36 4.42L10.64 4.42L9.79 3.57Z"
+        },
+        "mark-bottom": {
+          "id": "mark-bottom",
+          "fill": "ink",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.79 20.43L10.64 19.58L13.36 19.58L14.21 20.43L14.21 21.62L13.36 22.46L10.64 22.46L9.79 21.62Z"
+        },
+        "mark-left": {
+          "id": "mark-left",
+          "fill": "ink",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.57 9.79L4.42 10.64L4.42 13.36L3.57 14.21L2.38 14.21L1.54 13.36L1.54 10.64L2.38 9.79Z"
+        },
+        "mark-right": {
+          "id": "mark-right",
+          "fill": "ink",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M21.62 9.79L22.46 10.64L22.46 13.36L21.62 14.21L20.43 14.21L19.58 13.36L19.58 10.64L20.43 9.79Z"
+        }
+      }
+    }
+  }
+}

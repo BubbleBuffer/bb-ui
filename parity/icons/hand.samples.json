@@ -1,0 +1,821 @@
+{
+  "version": 1,
+  "name": "hand",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "wave",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "wave"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "palm": {
+              "rotate": 0
+            },
+            "finger-left": {
+              "rotate": 0
+            },
+            "finger-middle": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "palm": {
+              "rotate": 0.342365
+            },
+            "finger-left": {
+              "rotate": 0.342365
+            },
+            "finger-middle": {
+              "rotate": 0.342365
+            },
+            "body": {
+              "rotate": 0.342365
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "palm": {
+              "rotate": 1.419814
+            },
+            "finger-left": {
+              "rotate": 1.419814
+            },
+            "finger-middle": {
+              "rotate": 1.419814
+            },
+            "body": {
+              "rotate": 1.419814
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "palm": {
+              "rotate": 3.244847
+            },
+            "finger-left": {
+              "rotate": 3.244847
+            },
+            "finger-middle": {
+              "rotate": 3.244847
+            },
+            "body": {
+              "rotate": 3.244847
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "palm": {
+              "rotate": 5.669487
+            },
+            "finger-left": {
+              "rotate": 5.669487
+            },
+            "finger-middle": {
+              "rotate": 5.669487
+            },
+            "body": {
+              "rotate": 5.669487
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "palm": {
+              "rotate": 8.330513
+            },
+            "finger-left": {
+              "rotate": 8.330513
+            },
+            "finger-middle": {
+              "rotate": 8.330513
+            },
+            "body": {
+              "rotate": 8.330513
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "palm": {
+              "rotate": 10.755153
+            },
+            "finger-left": {
+              "rotate": 10.755153
+            },
+            "finger-middle": {
+              "rotate": 10.755153
+            },
+            "body": {
+              "rotate": 10.755153
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "palm": {
+              "rotate": 12.580186
+            },
+            "finger-left": {
+              "rotate": 12.580186
+            },
+            "finger-middle": {
+              "rotate": 12.580186
+            },
+            "body": {
+              "rotate": 12.580186
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "palm": {
+              "rotate": 13.657635
+            },
+            "finger-left": {
+              "rotate": 13.657635
+            },
+            "finger-middle": {
+              "rotate": 13.657635
+            },
+            "body": {
+              "rotate": 13.657635
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "palm": {
+              "rotate": 14
+            },
+            "finger-left": {
+              "rotate": 14
+            },
+            "finger-middle": {
+              "rotate": 14
+            },
+            "body": {
+              "rotate": 14
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "palm": {
+              "rotate": 13.413089
+            },
+            "finger-left": {
+              "rotate": 13.413089
+            },
+            "finger-middle": {
+              "rotate": 13.413089
+            },
+            "body": {
+              "rotate": 13.413089
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "palm": {
+              "rotate": 11.566033
+            },
+            "finger-left": {
+              "rotate": 11.566033
+            },
+            "finger-middle": {
+              "rotate": 11.566033
+            },
+            "body": {
+              "rotate": 11.566033
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "palm": {
+              "rotate": 8.437404
+            },
+            "finger-left": {
+              "rotate": 8.437404
+            },
+            "finger-middle": {
+              "rotate": 8.437404
+            },
+            "body": {
+              "rotate": 8.437404
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "palm": {
+              "rotate": 4.28088
+            },
+            "finger-left": {
+              "rotate": 4.28088
+            },
+            "finger-middle": {
+              "rotate": 4.28088
+            },
+            "body": {
+              "rotate": 4.28088
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "palm": {
+              "rotate": -0.28088
+            },
+            "finger-left": {
+              "rotate": -0.28088
+            },
+            "finger-middle": {
+              "rotate": -0.28088
+            },
+            "body": {
+              "rotate": -0.28088
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "palm": {
+              "rotate": -4.437404
+            },
+            "finger-left": {
+              "rotate": -4.437404
+            },
+            "finger-middle": {
+              "rotate": -4.437404
+            },
+            "body": {
+              "rotate": -4.437404
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "palm": {
+              "rotate": -7.566033
+            },
+            "finger-left": {
+              "rotate": -7.566033
+            },
+            "finger-middle": {
+              "rotate": -7.566033
+            },
+            "body": {
+              "rotate": -7.566033
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "palm": {
+              "rotate": -9.413089
+            },
+            "finger-left": {
+              "rotate": -9.413089
+            },
+            "finger-middle": {
+              "rotate": -9.413089
+            },
+            "body": {
+              "rotate": -9.413089
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "palm": {
+              "rotate": -10
+            },
+            "finger-left": {
+              "rotate": -10
+            },
+            "finger-middle": {
+              "rotate": -10
+            },
+            "body": {
+              "rotate": -10
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "palm": {
+              "rotate": -9.461998
+            },
+            "finger-left": {
+              "rotate": -9.461998
+            },
+            "finger-middle": {
+              "rotate": -9.461998
+            },
+            "body": {
+              "rotate": -9.461998
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "palm": {
+              "rotate": -7.768864
+            },
+            "finger-left": {
+              "rotate": -7.768864
+            },
+            "finger-middle": {
+              "rotate": -7.768864
+            },
+            "body": {
+              "rotate": -7.768864
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "palm": {
+              "rotate": -4.900954
+            },
+            "finger-left": {
+              "rotate": -4.900954
+            },
+            "finger-middle": {
+              "rotate": -4.900954
+            },
+            "body": {
+              "rotate": -4.900954
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "palm": {
+              "rotate": -1.090807
+            },
+            "finger-left": {
+              "rotate": -1.090807
+            },
+            "finger-middle": {
+              "rotate": -1.090807
+            },
+            "body": {
+              "rotate": -1.090807
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "palm": {
+              "rotate": 3.090807
+            },
+            "finger-left": {
+              "rotate": 3.090807
+            },
+            "finger-middle": {
+              "rotate": 3.090807
+            },
+            "body": {
+              "rotate": 3.090807
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "palm": {
+              "rotate": 6.900954
+            },
+            "finger-left": {
+              "rotate": 6.900954
+            },
+            "finger-middle": {
+              "rotate": 6.900954
+            },
+            "body": {
+              "rotate": 6.900954
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "palm": {
+              "rotate": 9.768864
+            },
+            "finger-left": {
+              "rotate": 9.768864
+            },
+            "finger-middle": {
+              "rotate": 9.768864
+            },
+            "body": {
+              "rotate": 9.768864
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "palm": {
+              "rotate": 11.461998
+            },
+            "finger-left": {
+              "rotate": 11.461998
+            },
+            "finger-middle": {
+              "rotate": 11.461998
+            },
+            "body": {
+              "rotate": 11.461998
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "palm": {
+              "rotate": 12
+            },
+            "finger-left": {
+              "rotate": 12
+            },
+            "finger-middle": {
+              "rotate": 12
+            },
+            "body": {
+              "rotate": 12
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "palm": {
+              "rotate": 11.559817
+            },
+            "finger-left": {
+              "rotate": 11.559817
+            },
+            "finger-middle": {
+              "rotate": 11.559817
+            },
+            "body": {
+              "rotate": 11.559817
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "palm": {
+              "rotate": 10.174525
+            },
+            "finger-left": {
+              "rotate": 10.174525
+            },
+            "finger-middle": {
+              "rotate": 10.174525
+            },
+            "body": {
+              "rotate": 10.174525
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "palm": {
+              "rotate": 7.828053
+            },
+            "finger-left": {
+              "rotate": 7.828053
+            },
+            "finger-middle": {
+              "rotate": 7.828053
+            },
+            "body": {
+              "rotate": 7.828053
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "palm": {
+              "rotate": 4.71066
+            },
+            "finger-left": {
+              "rotate": 4.71066
+            },
+            "finger-middle": {
+              "rotate": 4.71066
+            },
+            "body": {
+              "rotate": 4.71066
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "palm": {
+              "rotate": 1.28934
+            },
+            "finger-left": {
+              "rotate": 1.28934
+            },
+            "finger-middle": {
+              "rotate": 1.28934
+            },
+            "body": {
+              "rotate": 1.28934
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "palm": {
+              "rotate": -1.828053
+            },
+            "finger-left": {
+              "rotate": -1.828053
+            },
+            "finger-middle": {
+              "rotate": -1.828053
+            },
+            "body": {
+              "rotate": -1.828053
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "palm": {
+              "rotate": -4.174525
+            },
+            "finger-left": {
+              "rotate": -4.174525
+            },
+            "finger-middle": {
+              "rotate": -4.174525
+            },
+            "body": {
+              "rotate": -4.174525
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "palm": {
+              "rotate": -5.559817
+            },
+            "finger-left": {
+              "rotate": -5.559817
+            },
+            "finger-middle": {
+              "rotate": -5.559817
+            },
+            "body": {
+              "rotate": -5.559817
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "palm": {
+              "rotate": -6
+            },
+            "finger-left": {
+              "rotate": -6
+            },
+            "finger-middle": {
+              "rotate": -6
+            },
+            "body": {
+              "rotate": -6
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "palm": {
+              "rotate": -5.853272
+            },
+            "finger-left": {
+              "rotate": -5.853272
+            },
+            "finger-middle": {
+              "rotate": -5.853272
+            },
+            "body": {
+              "rotate": -5.853272
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "palm": {
+              "rotate": -5.391508
+            },
+            "finger-left": {
+              "rotate": -5.391508
+            },
+            "finger-middle": {
+              "rotate": -5.391508
+            },
+            "body": {
+              "rotate": -5.391508
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "palm": {
+              "rotate": -4.609351
+            },
+            "finger-left": {
+              "rotate": -4.609351
+            },
+            "finger-middle": {
+              "rotate": -4.609351
+            },
+            "body": {
+              "rotate": -4.609351
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "palm": {
+              "rotate": -3.57022
+            },
+            "finger-left": {
+              "rotate": -3.57022
+            },
+            "finger-middle": {
+              "rotate": -3.57022
+            },
+            "body": {
+              "rotate": -3.57022
+            }
+          }
+        },
+        {
+          "t": 0.82,
+          "parts": {
+            "palm": {
+              "rotate": -2.42978
+            },
+            "finger-left": {
+              "rotate": -2.42978
+            },
+            "finger-middle": {
+              "rotate": -2.42978
+            },
+            "body": {
+              "rotate": -2.42978
+            }
+          }
+        },
+        {
+          "t": 0.84,
+          "parts": {
+            "palm": {
+              "rotate": -1.390649
+            },
+            "finger-left": {
+              "rotate": -1.390649
+            },
+            "finger-middle": {
+              "rotate": -1.390649
+            },
+            "body": {
+              "rotate": -1.390649
+            }
+          }
+        },
+        {
+          "t": 0.86,
+          "parts": {
+            "palm": {
+              "rotate": -0.608492
+            },
+            "finger-left": {
+              "rotate": -0.608492
+            },
+            "finger-middle": {
+              "rotate": -0.608492
+            },
+            "body": {
+              "rotate": -0.608492
+            }
+          }
+        },
+        {
+          "t": 0.88,
+          "parts": {
+            "palm": {
+              "rotate": -0.146728
+            },
+            "finger-left": {
+              "rotate": -0.146728
+            },
+            "finger-middle": {
+              "rotate": -0.146728
+            },
+            "body": {
+              "rotate": -0.146728
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "palm": {
+              "rotate": 0
+            },
+            "finger-left": {
+              "rotate": 0
+            },
+            "finger-middle": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 1,
+          "parts": {
+            "palm": {
+              "rotate": 0
+            },
+            "finger-left": {
+              "rotate": 0
+            },
+            "finger-middle": {
+              "rotate": 0
+            },
+            "body": {
+              "rotate": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

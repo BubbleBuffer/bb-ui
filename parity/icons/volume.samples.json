@@ -1,0 +1,736 @@
+{
+  "version": 1,
+  "name": "volume",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "pulse",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "pulse"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "wave-inner": {
+              "x": -0.056131,
+              "opacity": 0.955095
+            },
+            "speaker": {
+              "scaleX": 0.998444,
+              "scaleY": 0.998444
+            },
+            "wave-outer": {
+              "x": -0.056131,
+              "opacity": 0.955095
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "wave-inner": {
+              "x": -0.231775,
+              "opacity": 0.81458
+            },
+            "speaker": {
+              "scaleX": 0.993542,
+              "scaleY": 0.993542
+            },
+            "wave-outer": {
+              "x": -0.231775,
+              "opacity": 0.81458
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "wave-inner": {
+              "x": -0.5,
+              "opacity": 0.6
+            },
+            "speaker": {
+              "scaleX": 0.985361,
+              "scaleY": 0.985361
+            },
+            "wave-outer": {
+              "x": -0.5,
+              "opacity": 0.6
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "wave-inner": {
+              "x": -0.768225,
+              "opacity": 0.38542
+            },
+            "speaker": {
+              "scaleX": 0.975,
+              "scaleY": 0.975
+            },
+            "wave-outer": {
+              "x": -0.768225,
+              "opacity": 0.38542
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "wave-inner": {
+              "x": -0.943869,
+              "opacity": 0.244905
+            },
+            "speaker": {
+              "scaleX": 0.964639,
+              "scaleY": 0.964639
+            },
+            "wave-outer": {
+              "x": -0.943869,
+              "opacity": 0.244905
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.956458,
+              "scaleY": 0.956458
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.951556,
+              "scaleY": 0.951556
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.95,
+              "scaleY": 0.95
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.952489,
+              "scaleY": 0.952489
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.960333,
+              "scaleY": 0.960333
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.973422,
+              "scaleY": 0.973422
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "wave-inner": {
+              "x": -1,
+              "opacity": 0.2
+            },
+            "speaker": {
+              "scaleX": 0.99,
+              "scaleY": 0.99
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "wave-inner": {
+              "x": -0.980278,
+              "opacity": 0.215778
+            },
+            "speaker": {
+              "scaleX": 1.006578,
+              "scaleY": 1.006578
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "wave-inner": {
+              "x": -0.91834,
+              "opacity": 0.265328
+            },
+            "speaker": {
+              "scaleX": 1.019667,
+              "scaleY": 1.019667
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "wave-inner": {
+              "x": -0.812604,
+              "opacity": 0.349917
+            },
+            "speaker": {
+              "scaleX": 1.027511,
+              "scaleY": 1.027511
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "wave-inner": {
+              "x": -0.668116,
+              "opacity": 0.465507
+            },
+            "speaker": {
+              "scaleX": 1.03,
+              "scaleY": 1.03
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "wave-inner": {
+              "x": -0.5,
+              "opacity": 0.6
+            },
+            "speaker": {
+              "scaleX": 1.0299,
+              "scaleY": 1.0299
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "wave-inner": {
+              "x": -0.331884,
+              "opacity": 0.734493
+            },
+            "speaker": {
+              "scaleX": 1.029592,
+              "scaleY": 1.029592
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "wave-inner": {
+              "x": -0.187396,
+              "opacity": 0.850083
+            },
+            "speaker": {
+              "scaleX": 1.029067,
+              "scaleY": 1.029067
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "wave-inner": {
+              "x": -0.08166,
+              "opacity": 0.934672
+            },
+            "speaker": {
+              "scaleX": 1.028316,
+              "scaleY": 1.028316
+            },
+            "wave-outer": {
+              "x": -1,
+              "opacity": 0.2
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "wave-inner": {
+              "x": -0.019722,
+              "opacity": 0.984222
+            },
+            "speaker": {
+              "scaleX": 1.027336,
+              "scaleY": 1.027336
+            },
+            "wave-outer": {
+              "x": -0.986395,
+              "opacity": 0.210884
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.026125,
+              "scaleY": 1.026125
+            },
+            "wave-outer": {
+              "x": -0.943869,
+              "opacity": 0.244905
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.024691,
+              "scaleY": 1.024691
+            },
+            "wave-outer": {
+              "x": -0.870838,
+              "opacity": 0.30333
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.023047,
+              "scaleY": 1.023047
+            },
+            "wave-outer": {
+              "x": -0.768225,
+              "opacity": 0.38542
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.021217,
+              "scaleY": 1.021217
+            },
+            "wave-outer": {
+              "x": -0.641174,
+              "opacity": 0.487061
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.019235,
+              "scaleY": 1.019235
+            },
+            "wave-outer": {
+              "x": -0.5,
+              "opacity": 0.6
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.017146,
+              "scaleY": 1.017146
+            },
+            "wave-outer": {
+              "x": -0.358826,
+              "opacity": 0.712939
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.015,
+              "scaleY": 1.015
+            },
+            "wave-outer": {
+              "x": -0.231775,
+              "opacity": 0.81458
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.012854,
+              "scaleY": 1.012854
+            },
+            "wave-outer": {
+              "x": -0.129162,
+              "opacity": 0.89667
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.010765,
+              "scaleY": 1.010765
+            },
+            "wave-outer": {
+              "x": -0.056131,
+              "opacity": 0.955095
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.008783,
+              "scaleY": 1.008783
+            },
+            "wave-outer": {
+              "x": -0.013605,
+              "opacity": 0.989116
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.006953,
+              "scaleY": 1.006953
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.005309,
+              "scaleY": 1.005309
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.003875,
+              "scaleY": 1.003875
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.002664,
+              "scaleY": 1.002664
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.001684,
+              "scaleY": 1.001684
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.000933,
+              "scaleY": 1.000933
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.000408,
+              "scaleY": 1.000408
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1.0001,
+              "scaleY": 1.0001
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "wave-inner": {
+              "x": 0,
+              "opacity": 1
+            },
+            "speaker": {
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "wave-outer": {
+              "x": 0,
+              "opacity": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "paste",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "shaft",
+      "stroke": "accent",
+      "strokeWidth": 2.5,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 10.9L12 16.5"
+    },
+    {
+      "id": "head",
+      "stroke": "accent",
+      "strokeWidth": 2.5,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M9.5 14.2L12 16.7L14.5 14.2"
+    },
+    {
+      "id": "board",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.8 4.3L6.01 4.61L4.02 6.97L4.02 17.97L5.34 20.16L7.53 21.48L16.47 21.48L18.66 20.16L19.98 17.97L19.98 6.97L17.99 4.61L16.2 4.3"
+    },
+    {
+      "id": "clip",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M14.14 2.21L15.05 2.75L15.59 3.66L15.59 5.34L15.05 6.25L14.14 6.79L9.86 6.79L8.95 6.25L8.41 5.34L8.41 3.66L8.95 2.75L9.86 2.21Z"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "shaft": {
+          "id": "shaft",
+          "stroke": "accent",
+          "strokeWidth": 2.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 11L12 16.2"
+        },
+        "head": {
+          "id": "head",
+          "stroke": "accent",
+          "strokeWidth": 2.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.5 14.2L12 16.7L14.5 14.2"
+        },
+        "board": {
+          "id": "board",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.5 4.5L5.7 4.5L3.9 6.3L3.9 19.5L5.7 21.3L18.3 21.3L20.1 19.5L20.1 6.3L18.3 4.5L16.5 4.5"
+        },
+        "clip": {
+          "id": "clip",
+          "stroke": "ink",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M9.6 2.3L14.4 2.3L15.6 3.5L15.6 5.5L14.4 6.7L9.6 6.7L8.4 5.5L8.4 3.5Z"
+        }
+      }
+    }
+  }
+}

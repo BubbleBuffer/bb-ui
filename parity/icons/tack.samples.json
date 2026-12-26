@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "name": "tack",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "pin",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "pin"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "needle": {
+              "y": -0.035372,
+              "rotate": 0.108838,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -0.035372,
+              "rotate": 0.108838,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -0.035372,
+              "rotate": 0.108838,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "needle": {
+              "y": -0.14594,
+              "rotate": 0.449047,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -0.14594,
+              "rotate": 0.449047,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -0.14594,
+              "rotate": 0.449047,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "needle": {
+              "y": -0.335821,
+              "rotate": 1.033295,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -0.335821,
+              "rotate": 1.033295,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -0.335821,
+              "rotate": 1.033295,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "needle": {
+              "y": -0.602615,
+              "rotate": 1.854199,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -0.602615,
+              "rotate": 1.854199,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -0.602615,
+              "rotate": 1.854199,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "needle": {
+              "y": -0.932949,
+              "rotate": 2.870611,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -0.932949,
+              "rotate": 2.870611,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -0.932949,
+              "rotate": 2.870611,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "needle": {
+              "y": -1.3,
+              "rotate": 4,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -1.3,
+              "rotate": 4,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -1.3,
+              "rotate": 4,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "needle": {
+              "y": -1.667051,
+              "rotate": 5.129389,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -1.667051,
+              "rotate": 5.129389,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -1.667051,
+              "rotate": 5.129389,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "needle": {
+              "y": -1.997385,
+              "rotate": 6.145801,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -1.997385,
+              "rotate": 6.145801,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -1.997385,
+              "rotate": 6.145801,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "needle": {
+              "y": -2.264179,
+              "rotate": 6.966705,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -2.264179,
+              "rotate": 6.966705,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -2.264179,
+              "rotate": 6.966705,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "needle": {
+              "y": -2.45406,
+              "rotate": 7.550953,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -2.45406,
+              "rotate": 7.550953,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -2.45406,
+              "rotate": 7.550953,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "needle": {
+              "y": -2.564628,
+              "rotate": 7.891162,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -2.564628,
+              "rotate": 7.891162,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -2.564628,
+              "rotate": 7.891162,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "needle": {
+              "y": -2.6,
+              "rotate": 8,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": -2.6,
+              "rotate": 8,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": -2.6,
+              "rotate": 8,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "needle": {
+              "y": -2.526789,
+              "rotate": 7.774734,
+              "scaleX": 1.000845,
+              "scaleY": 0.997184
+            },
+            "head": {
+              "y": -2.526789,
+              "rotate": 7.774734,
+              "scaleX": 1.000845,
+              "scaleY": 0.997184
+            },
+            "body": {
+              "y": -2.526789,
+              "rotate": 7.774734,
+              "scaleX": 1.000845,
+              "scaleY": 0.997184
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "needle": {
+              "y": -2.296168,
+              "rotate": 7.065133,
+              "scaleX": 1.003506,
+              "scaleY": 0.988314
+            },
+            "head": {
+              "y": -2.296168,
+              "rotate": 7.065133,
+              "scaleX": 1.003506,
+              "scaleY": 0.988314
+            },
+            "body": {
+              "y": -2.296168,
+              "rotate": 7.065133,
+              "scaleX": 1.003506,
+              "scaleY": 0.988314
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "needle": {
+              "y": -1.908566,
+              "rotate": 5.872512,
+              "scaleX": 1.007978,
+              "scaleY": 0.973406
+            },
+            "head": {
+              "y": -1.908566,
+              "rotate": 5.872512,
+              "scaleX": 1.007978,
+              "scaleY": 0.973406
+            },
+            "body": {
+              "y": -1.908566,
+              "rotate": 5.872512,
+              "scaleX": 1.007978,
+              "scaleY": 0.973406
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "needle": {
+              "y": -1.406578,
+              "rotate": 4.327933,
+              "scaleX": 1.01377,
+              "scaleY": 0.954099
+            },
+            "head": {
+              "y": -1.406578,
+              "rotate": 4.327933,
+              "scaleX": 1.01377,
+              "scaleY": 0.954099
+            },
+            "body": {
+              "y": -1.406578,
+              "rotate": 4.327933,
+              "scaleX": 1.01377,
+              "scaleY": 0.954099
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "needle": {
+              "y": -0.882744,
+              "rotate": 2.716134,
+              "scaleX": 1.019814,
+              "scaleY": 0.933952
+            },
+            "head": {
+              "y": -0.882744,
+              "rotate": 2.716134,
+              "scaleX": 1.019814,
+              "scaleY": 0.933952
+            },
+            "body": {
+              "y": -0.882744,
+              "rotate": 2.716134,
+              "scaleX": 1.019814,
+              "scaleY": 0.933952
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "needle": {
+              "y": -0.441225,
+              "rotate": 1.357615,
+              "scaleX": 1.024909,
+              "scaleY": 0.91697
+            },
+            "head": {
+              "y": -0.441225,
+              "rotate": 1.357615,
+              "scaleX": 1.024909,
+              "scaleY": 0.91697
+            },
+            "body": {
+              "y": -0.441225,
+              "rotate": 1.357615,
+              "scaleX": 1.024909,
+              "scaleY": 0.91697
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "needle": {
+              "y": -0.14594,
+              "rotate": 0.449047,
+              "scaleX": 1.028316,
+              "scaleY": 0.905613
+            },
+            "head": {
+              "y": -0.14594,
+              "rotate": 0.449047,
+              "scaleX": 1.028316,
+              "scaleY": 0.905613
+            },
+            "body": {
+              "y": -0.14594,
+              "rotate": 0.449047,
+              "scaleX": 1.028316,
+              "scaleY": 0.905613
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "needle": {
+              "y": -0.011378,
+              "rotate": 0.03501,
+              "scaleX": 1.029869,
+              "scaleY": 0.900438
+            },
+            "head": {
+              "y": -0.011378,
+              "rotate": 0.03501,
+              "scaleX": 1.029869,
+              "scaleY": 0.900438
+            },
+            "body": {
+              "y": -0.011378,
+              "rotate": 0.03501,
+              "scaleX": 1.029869,
+              "scaleY": 0.900438
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.029772,
+              "scaleY": 0.900759
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.029772,
+              "scaleY": 0.900759
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.029772,
+              "scaleY": 0.900759
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.028316,
+              "scaleY": 0.905613
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.028316,
+              "scaleY": 0.905613
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.028316,
+              "scaleY": 0.905613
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.025435,
+              "scaleY": 0.915216
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.025435,
+              "scaleY": 0.915216
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.025435,
+              "scaleY": 0.915216
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.021217,
+              "scaleY": 0.929277
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.021217,
+              "scaleY": 0.929277
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.021217,
+              "scaleY": 0.929277
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.016076,
+              "scaleY": 0.946412
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.016076,
+              "scaleY": 0.946412
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.016076,
+              "scaleY": 0.946412
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.010765,
+              "scaleY": 0.964117
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.010765,
+              "scaleY": 0.964117
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.010765,
+              "scaleY": 0.964117
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.006106,
+              "scaleY": 0.979646
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.006106,
+              "scaleY": 0.979646
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.006106,
+              "scaleY": 0.979646
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.002664,
+              "scaleY": 0.991119
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.002664,
+              "scaleY": 0.991119
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.002664,
+              "scaleY": 0.991119
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.000643,
+              "scaleY": 0.997856
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.000643,
+              "scaleY": 0.997856
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1.000643,
+              "scaleY": 0.997856
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "needle": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "head": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "body": {
+              "y": 0,
+              "rotate": 0,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "name": "gauge",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "swing",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "swing"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -1.222792
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -5.062911
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -11.618546
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -20.5768
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -31
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -41.4232
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -50.381454
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -56.937089
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -60.777208
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -62
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -60.501094
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -55.793851
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -47.757911
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -36.776826
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -24
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -11.223174
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -0.242089
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 7.793851
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 12.501094
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 14
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 13.566106
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 12.203483
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 9.87729
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 6.698555
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 3
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -0.698555
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -3.87729
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -6.203483
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -7.566106
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -8
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -7.84222
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -7.346721
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -6.500833
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -5.344929
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -4
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -2.655071
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -1.499167
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -0.653279
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": -0.15778
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "hub": {},
+            "dial": {},
+            "needle": {
+              "rotate": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

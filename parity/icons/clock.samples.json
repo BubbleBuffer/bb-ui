@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "name": "clock",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "turn",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "turn"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "hour": {
+              "rotate": 0
+            },
+            "face": {},
+            "minute": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "hour": {
+              "rotate": 0.47567
+            },
+            "face": {},
+            "minute": {
+              "rotate": 0.95134
+            }
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "hour": {
+              "rotate": 1.924461
+            },
+            "face": {},
+            "minute": {
+              "rotate": 3.848923
+            }
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "hour": {
+              "rotate": 4.377859
+            },
+            "face": {},
+            "minute": {
+              "rotate": 8.755718
+            }
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "hour": {
+              "rotate": 7.865042
+            },
+            "face": {},
+            "minute": {
+              "rotate": 15.730084
+            }
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "hour": {
+              "rotate": 12.411822
+            },
+            "face": {},
+            "minute": {
+              "rotate": 24.823644
+            }
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "hour": {
+              "rotate": 18.039362
+            },
+            "face": {},
+            "minute": {
+              "rotate": 36.078723
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "hour": {
+              "rotate": 24.762671
+            },
+            "face": {},
+            "minute": {
+              "rotate": 49.525342
+            }
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "hour": {
+              "rotate": 32.588875
+            },
+            "face": {},
+            "minute": {
+              "rotate": 65.177749
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "hour": {
+              "rotate": 41.515279
+            },
+            "face": {},
+            "minute": {
+              "rotate": 83.030558
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "hour": {
+              "rotate": 51.527295
+            },
+            "face": {},
+            "minute": {
+              "rotate": 103.05459
+            }
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "hour": {
+              "rotate": 62.596307
+            },
+            "face": {},
+            "minute": {
+              "rotate": 125.192614
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "hour": {
+              "rotate": 74.677625
+            },
+            "face": {},
+            "minute": {
+              "rotate": 149.355251
+            }
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "hour": {
+              "rotate": 87.708716
+            },
+            "face": {},
+            "minute": {
+              "rotate": 175.417433
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "hour": {
+              "rotate": 101.607923
+            },
+            "face": {},
+            "minute": {
+              "rotate": 203.215846
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "hour": {
+              "rotate": 116.273935
+            },
+            "face": {},
+            "minute": {
+              "rotate": 232.54787
+            }
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "hour": {
+              "rotate": 131.586228
+            },
+            "face": {},
+            "minute": {
+              "rotate": 263.172457
+            }
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "hour": {
+              "rotate": 147.406653
+            },
+            "face": {},
+            "minute": {
+              "rotate": 294.813305
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "hour": {
+              "rotate": 163.582236
+            },
+            "face": {},
+            "minute": {
+              "rotate": 327.164472
+            }
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "hour": {
+              "rotate": 179.949121
+            },
+            "face": {},
+            "minute": {
+              "rotate": 359.898241
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "hour": {
+              "rotate": 196.337404
+            },
+            "face": {},
+            "minute": {
+              "rotate": 392.674808
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "hour": {
+              "rotate": 212.576498
+            },
+            "face": {},
+            "minute": {
+              "rotate": 425.152997
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "hour": {
+              "rotate": 228.500554
+            },
+            "face": {},
+            "minute": {
+              "rotate": 457.001108
+            }
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "hour": {
+              "rotate": 243.953468
+            },
+            "face": {},
+            "minute": {
+              "rotate": 487.906936
+            }
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "hour": {
+              "rotate": 258.793074
+            },
+            "face": {},
+            "minute": {
+              "rotate": 517.586148
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "hour": {
+              "rotate": 272.894247
+            },
+            "face": {},
+            "minute": {
+              "rotate": 545.788493
+            }
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "hour": {
+              "rotate": 286.150787
+            },
+            "face": {},
+            "minute": {
+              "rotate": 572.301574
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "hour": {
+              "rotate": 298.476141
+            },
+            "face": {},
+            "minute": {
+              "rotate": 596.952283
+            }
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "hour": {
+              "rotate": 309.803089
+            },
+            "face": {},
+            "minute": {
+              "rotate": 619.606178
+            }
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "hour": {
+              "rotate": 320.082631
+            },
+            "face": {},
+            "minute": {
+              "rotate": 640.165262
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "hour": {
+              "rotate": 329.282318
+            },
+            "face": {},
+            "minute": {
+              "rotate": 658.564636
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "hour": {
+              "rotate": 337.384252
+            },
+            "face": {},
+            "minute": {
+              "rotate": 674.768505
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "hour": {
+              "rotate": 344.382967
+            },
+            "face": {},
+            "minute": {
+              "rotate": 688.765933
+            }
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "hour": {
+              "rotate": 350.283319
+            },
+            "face": {},
+            "minute": {
+              "rotate": 700.566637
+            }
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "hour": {
+              "rotate": 355.098517
+            },
+            "face": {},
+            "minute": {
+              "rotate": 710.197034
+            }
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "hour": {
+              "rotate": 358.848337
+            },
+            "face": {},
+            "minute": {
+              "rotate": 717.696675
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "hour": {
+              "rotate": 361.557558
+            },
+            "face": {},
+            "minute": {
+              "rotate": 723.115115
+            }
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "hour": {
+              "rotate": 363.254623
+            },
+            "face": {},
+            "minute": {
+              "rotate": 726.509246
+            }
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "hour": {
+              "rotate": 363.97053
+            },
+            "face": {},
+            "minute": {
+              "rotate": 727.94106
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "hour": {
+              "rotate": 363.900836
+            },
+            "face": {},
+            "minute": {
+              "rotate": 727.801671
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "hour": {
+              "rotate": 363.435709
+            },
+            "face": {},
+            "minute": {
+              "rotate": 726.871418
+            }
+          }
+        },
+        {
+          "t": 0.82,
+          "parts": {
+            "hour": {
+              "rotate": 362.607185
+            },
+            "face": {},
+            "minute": {
+              "rotate": 725.214369
+            }
+          }
+        },
+        {
+          "t": 0.84,
+          "parts": {
+            "hour": {
+              "rotate": 361.59478
+            },
+            "face": {},
+            "minute": {
+              "rotate": 723.18956
+            }
+          }
+        },
+        {
+          "t": 0.86,
+          "parts": {
+            "hour": {
+              "rotate": 360.707437
+            },
+            "face": {},
+            "minute": {
+              "rotate": 721.414875
+            }
+          }
+        },
+        {
+          "t": 0.88,
+          "parts": {
+            "hour": {
+              "rotate": 360.162618
+            },
+            "face": {},
+            "minute": {
+              "rotate": 720.325235
+            }
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "hour": {
+              "rotate": 0
+            },
+            "face": {},
+            "minute": {
+              "rotate": 0
+            }
+          }
+        },
+        {
+          "t": 1,
+          "parts": {
+            "hour": {
+              "rotate": 0
+            },
+            "face": {},
+            "minute": {
+              "rotate": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "pentagon",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "shape",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.99 2.96L11.75 2.72L13.31 2.96L21.3 8.77L21.94 10.82L18.82 20.43L17.09 21.71L6.91 21.71L5.18 20.43L2.06 10.82L2.7 8.77L7.66 5.15"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "shape": {
+          "id": "shape",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.95 3.18L13.02 3.15L20.93 8.9L21.54 10.87L18.55 20.08L16.89 21.32L7.11 21.32L5.45 20.08L2.46 10.87L3.07 8.9Z"
+        }
+      }
+    }
+  }
+}

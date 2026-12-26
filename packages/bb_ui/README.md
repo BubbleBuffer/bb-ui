@@ -398,9 +398,10 @@ draws one; most controls take an `Ico` themselves.
 - An app's build carries only the icons it names. `Ico.values` in an app brings
   all of them, and so does a surface, whose description can name any icon.
 - A painter uses `paintIco`, with `bean: beanColor(context.colors, color)`.
-- The drawings come from the design repository through
-  `tool/bubble_icons.py`; never edit `bubble_paths.g.dart`. An app that needs
-  an icon the set lacks asks for a drawing there.
+- The drawings and their motion come from the design repository as data
+  ([`parity/icons`](../../parity/icons/README.md)); never edit
+  `bubble_paths.g.dart` or `motions.g.dart`. An app that needs an icon the set
+  lacks asks for a drawing there.
 
 ## Editor controls (0.10.0)
 

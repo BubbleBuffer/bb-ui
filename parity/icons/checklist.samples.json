@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "name": "checklist",
+  "tolerance": 0.002,
+  "cases": [
+    {
+      "name": "draw",
+      "start": "rest",
+      "changes": [
+        {
+          "at": 0,
+          "action": "draw"
+        }
+      ],
+      "tolerance": {
+        "rotate": 0.1
+      },
+      "samples": [
+        {
+          "t": 0,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.02,
+          "parts": {
+            "mark-top": {
+              "drawn": 0
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.04,
+          "parts": {
+            "mark-top": {
+              "drawn": 0
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.06,
+          "parts": {
+            "mark-top": {
+              "drawn": 0
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.08,
+          "parts": {
+            "mark-top": {
+              "drawn": 0
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.1,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.007587
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.12,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.031114
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.14,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.071509
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.16,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.129162
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.18,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.203543
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.2,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.292771
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.22,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.393305
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.24,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.5
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.26,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.606695
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.28,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.707229
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.3,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.796457
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.32,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.870838
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.34,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.928491
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.36,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.968886
+            },
+            "mark-bottom": {
+              "drawn": 0
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.38,
+          "parts": {
+            "mark-top": {
+              "drawn": 0.992413
+            },
+            "mark-bottom": {
+              "drawn": 0.005977
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.4,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.024455
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.42,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.056131
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.44,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.101415
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.46,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.160231
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.48,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.231775
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.5,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.314293
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.52,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.404963
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.54,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.5
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.56,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.595037
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.58,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.685707
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.6,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.768225
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.62,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.839769
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.64,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.898585
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.66,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.943869
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.68,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.975545
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.7,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 0.994023
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.72,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.74,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.76,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.78,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.8,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        },
+        {
+          "t": 0.9,
+          "parts": {
+            "mark-top": {
+              "drawn": 1
+            },
+            "mark-bottom": {
+              "drawn": 1
+            },
+            "line-top": {},
+            "line-bottom": {}
+          }
+        }
+      ]
+    }
+  ]
+}

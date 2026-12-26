@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "pen-tool",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "hole",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10 11.17L11.17 10L12.83 10L14 11.17L14 12.83L12.83 14L11.17 14L10 12.83Z"
+    },
+    {
+      "id": "nib",
+      "stroke": "ink",
+      "strokeWidth": 2.4,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M10.27 3.28L11.15 2.4L12.85 2.4L13.73 3.28L18.86 11.4L19.08 13.04L17.5 17.5L6.5 17.5L4.92 13.04L5.14 11.4Z"
+    },
+    {
+      "id": "foot",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M7.5 21.3L16.5 21.3"
+    },
+    {
+      "id": "crease",
+      "stroke": "ink",
+      "strokeWidth": 2.2,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M12 3L12 7.3"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "hole": {
+          "id": "hole",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M10.08 11.2L11.2 10.08L12.8 10.08L13.92 11.2L13.92 12.8L12.8 13.92L11.2 13.92L10.08 12.8Z"
+        },
+        "nib": {
+          "id": "nib",
+          "stroke": "ink",
+          "strokeWidth": 3,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M11.18 2.78L12.82 2.78L19.07 12.17L17.28 17.28L6.72 17.28L4.93 12.17Z"
+        },
+        "foot": {
+          "id": "foot",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M7.68 20.93L16.32 20.93"
+        },
+        "crease": {
+          "id": "crease",
+          "stroke": "ink",
+          "strokeWidth": 2.8,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M12 3.36L12 7.49"
+        }
+      }
+    }
+  }
+}

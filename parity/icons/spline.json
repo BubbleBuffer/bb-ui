@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "spline",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "node-start",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M2 18.18L3.58 16.6L5.82 16.6L7.4 18.18L7.4 20.42L5.82 22L3.58 22L2 20.42Z"
+    },
+    {
+      "id": "node-end",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M16.6 3.58L18.18 2L20.42 2L22 3.58L22 5.82L20.42 7.4L18.18 7.4L16.6 5.82Z"
+    },
+    {
+      "id": "curve",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M4.7 15.5L4.74 12.14L7.41 7.41L12.14 4.74L15.5 4.7"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "node-start": {
+          "id": "node-start",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M2.4 17.93L3.92 16.42L6.07 16.42L7.58 17.93L7.58 20.08L6.07 21.6L3.92 21.6L2.4 20.08Z"
+        },
+        "node-end": {
+          "id": "node-end",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M16.42 3.92L17.93 2.4L20.08 2.4L21.6 3.92L21.6 6.07L20.08 7.58L17.93 7.58L16.42 6.07Z"
+        },
+        "curve": {
+          "id": "curve",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M4.99 15.36L5.04 10.71L10.55 5.05L15.36 4.99"
+        }
+      }
+    }
+  }
+}

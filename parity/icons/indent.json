@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "indent",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "arrow",
+      "stroke": "accent",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.9 9.6L6.5 12L3.9 14.4"
+    },
+    {
+      "id": "line-top",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.5 5.2L20.5 5.2"
+    },
+    {
+      "id": "line-middle",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M11.5 12L20.5 12"
+    },
+    {
+      "id": "line-bottom",
+      "stroke": "ink",
+      "strokeWidth": 2.8,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.5 18.8L20.5 18.8"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "arrow": {
+          "id": "arrow",
+          "stroke": "accent",
+          "strokeWidth": 2.6,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M4.22 9.7L6.72 12L4.22 14.3"
+        },
+        "line-top": {
+          "id": "line-top",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.84 5.47L20.16 5.47"
+        },
+        "line-middle": {
+          "id": "line-middle",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M11.52 12L20.16 12"
+        },
+        "line-bottom": {
+          "id": "line-bottom",
+          "stroke": "ink",
+          "strokeWidth": 3.4,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.84 18.53L20.16 18.53"
+        }
+      }
+    }
+  }
+}

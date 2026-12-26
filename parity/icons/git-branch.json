@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "git-branch",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "stroke": {
+    "cap": "round",
+    "join": "miter",
+    "miterLimit": 1.25
+  },
+  "enter": {
+    "spring": {
+      "stiffness": 520,
+      "damping": 24,
+      "mass": 1
+    }
+  },
+  "parts": [
+    {
+      "id": "node-start",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M3.2 17.24L4.84 15.6L7.16 15.6L8.8 17.24L8.8 19.56L7.16 21.2L4.84 21.2L3.2 19.56Z"
+    },
+    {
+      "id": "node-end",
+      "fill": "accent",
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M15 4.44L16.64 2.8L18.96 2.8L20.6 4.44L20.6 6.76L18.96 8.4L16.64 8.4L15 6.76Z"
+    },
+    {
+      "id": "trunk",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M6 3L6 13.8"
+    },
+    {
+      "id": "branch",
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "pivot": [
+        12,
+        12
+      ],
+      "d": "M17.7 9.5L17.57 11.92L15.63 15.24L12.32 17.4L9.8 17.7"
+    }
+  ],
+  "initial": "rest",
+  "states": {
+    "rest": {
+      "set": {}
+    }
+  },
+  "sizes": {
+    "small": {
+      "parts": {
+        "node-start": {
+          "id": "node-start",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M3.55 17.03L5.13 15.46L7.35 15.46L8.93 17.03L8.93 19.26L7.35 20.83L5.13 20.83L3.55 19.26Z"
+        },
+        "node-end": {
+          "id": "node-end",
+          "fill": "accent",
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M14.88 4.74L16.45 3.17L18.68 3.17L20.26 4.74L20.26 6.97L18.68 8.54L16.45 8.54L14.88 6.97Z"
+        },
+        "trunk": {
+          "id": "trunk",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M6.24 3.36L6.24 13.73"
+        },
+        "branch": {
+          "id": "branch",
+          "stroke": "ink",
+          "strokeWidth": 3.2,
+          "pivot": [
+            12,
+            12
+          ],
+          "d": "M17.47 9.6L17.3 12.92L13.33 17.06L9.89 17.47"
+        }
+      }
+    }
+  }
+}
