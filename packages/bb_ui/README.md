@@ -135,8 +135,10 @@ Button.primary(label: 'Save', intent: Run(save))
 Toggle(value: on, intent: (value) => Run(() => setOn(value)))
 ```
 
-A button or row shows busy while the future of its `Run` is at work, and
-`Run(null)` is disabled. Where a control shows another item after a rebuild, or
+A button, row, toggle, checkbox, select or segmented control shows busy and
+ignores taps while the future of its `Run` is at work, and
+`Run(null)` is disabled. When the future fails, the control says so for a
+moment. Where a control shows another item after a rebuild, or
 two controls do one thing, name the action: `Run(() => download(file), id:
 file.path)`. A `Run` has no type of its own
 tools can use, so give a control you want to test or address a
@@ -462,7 +464,7 @@ gesture, `onChangeEnd` on commit, `onChangeCancel` on Escape):
 - `BbSlider`: horizontal continuous or discrete slider with keyboard stepping,
   slider semantics, an `intent` per value and `onChangeEnd`/`onChangeCancel`.
 - `Segmented` and `SegmentOption`: mutually exclusive segment strip with
-  text and/or icon options.
+  text and/or icon options. The segment being applied shows a spinner.
 - `SwatchButton`, `SwatchGrid`, `ColorPickerPanel`, `showColorPicker`
   (`parseHexColor`, `formatHexColor`): HSVA + hex colour picker with
   checkerboard alpha, "none" state, and popover helper.

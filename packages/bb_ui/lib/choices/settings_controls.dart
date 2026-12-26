@@ -11,6 +11,8 @@ import '../actions.dart';
 import '../dialogs/sheet.dart';
 import '../foundation/hover.dart';
 import '../foundation/motion_values.dart';
+import '../foundation/pressable.dart';
+import '../foundation/run_tracker.dart';
 import '../foundation/sliding_mark.dart';
 import '../foundation/touch_area.dart';
 import '../icons/icons.dart';
@@ -39,7 +41,8 @@ class Toggle extends StatelessWidget {
   final String? label;
 
   /// The new state is on its way: the thumb shows a spinner and a tap does
-  /// nothing until it arrives. The switch keeps showing [value].
+  /// nothing until it arrives. The switch keeps showing [value]. An [intent]
+  /// that is a [Run] with a future does this by itself.
   final bool pending;
 
   /// What the switch is for, read by a screen reader ("Wi-Fi"). Without it
@@ -53,12 +56,10 @@ class Toggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final answered = valueHandler<bool>(context, intent, !value);
-    final change = pending ? null : answered;
     final off = c.palette.switchOff;
     final clear = c.bgHover.withValues(alpha: 0);
     final label = this.label;
-    final switchBox = AnimatedContainer(
+    Widget switchBox({required bool busy}) => AnimatedContainer(
       duration: Motion.of(context).fast,
       width: Sizes.switchWidth,
       height: Sizes.switchHeight,
@@ -78,59 +79,49 @@ class Toggle extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: c.edge, width: Stroke.regular),
           ),
-          child: pending
+          child: busy
               ? Spinner(size: IconSize.xs, color: c.iconTertiary)
               : null,
         ),
       ),
     );
-    final face = ControlMark(
+    return Pressable(
       intent: intent(!value),
       control: runtimeType,
       controlKey: key,
       isValue: true,
-      enabled: change != null,
-      child: Semantics(
-        toggled: value,
-        button: true,
-        enabled: change != null,
-        label: semanticLabel ?? label,
-        excludeSemantics: label != null,
-        onTap: label == null || change == null ? null : () => change(!value),
-        child: Opacity(
-          opacity: answered == null ? Alpha.muted : 1,
-          child: Hover(
-            onTap: change == null ? null : () => change(!value),
-            borderRadius: Radii.pill,
-            // The switch moves its thumb; nothing lights up behind it.
-            hoverColor: clear,
-            pressedBackground: clear,
-            lift: 0,
-            child: label == null
-                ? switchBox
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      switchBox,
-                      const Gap(Space.sm),
-                      Text(
-                        label,
-                        style: ts(
-                          context.type.uiSmall,
-                          c.textSecondary,
-                          weight: Weight.strong,
-                        ),
-                      ),
-                    ],
+      toggled: value,
+      busy: pending,
+      semanticLabel: semanticLabel ?? label,
+      // No wider than the switch, so it stays in line with the controls above
+      // and below it; in a SettingsRow the whole row takes the tap.
+      wideTarget: false,
+      borderRadius: Radii.pill,
+      // The switch moves its thumb; nothing lights up behind it.
+      hoverColor: clear,
+      pressedBackground: clear,
+      lift: 0,
+      builder: (context, state) => Opacity(
+        opacity: state.enabled || state.busy ? 1 : Alpha.muted,
+        child: label == null
+            ? switchBox(busy: state.busy)
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  switchBox(busy: state.busy),
+                  const Gap(Space.sm),
+                  Text(
+                    label,
+                    style: ts(
+                      context.type.uiSmall,
+                      c.textSecondary,
+                      weight: Weight.strong,
+                    ),
                   ),
-          ),
-        ),
+                ],
+              ),
       ),
     );
-    if (!context.touch) return face;
-    // No wider than the switch, so it stays in line with the controls above and
-    // below it; in a SettingsRow the whole row takes the tap.
-    return TouchArea(minHeight: context.metrics.target.height, child: face);
   }
 }
 
@@ -227,7 +218,7 @@ class SelectButton<T> extends StatelessWidget {
     return d == null || d.isEmpty ? null : d;
   }
 
-  Future<void> _open(BuildContext context, ValueChanged<T> change) async {
+  Future<Intent?> _open(BuildContext context) async {
     T? picked;
     // A sheet on a phone-sized window, even from inside a narrow pane or
     // dialog; a popover elsewhere.
@@ -275,7 +266,7 @@ class SelectButton<T> extends StatelessWidget {
         ),
       );
     }
-    if (picked != null && picked != value && context.mounted) change(picked);
+    return picked == null || picked == value ? null : intent(picked);
   }
 
   @override
@@ -284,66 +275,57 @@ class SelectButton<T> extends StatelessWidget {
     final current = value;
     // Which option the Intent is asked about while nothing is chosen.
     final probe = current ?? (options.isEmpty ? null : options.first);
-    final change = probe == null
-        ? null
-        : valueHandler<T>(context, intent, probe);
+    final can = probe != null && intentHandler(context, intent(probe)) != null;
     final text = current == null ? placeholder : labelOf(current);
-    return ControlMark(
-      intent: probe == null ? null : intent(probe),
+    return Pressable(
+      intent: probe == null ? const Run(null) : intent(probe),
       control: runtimeType,
       controlKey: key,
       isValue: true,
-      enabled: change != null,
       label: text,
-      child: Semantics(
-        button: true,
-        enabled: change != null,
-        child: Builder(
-          builder: (b) => Hover(
-            onTap: change == null ? null : () => _open(b, change),
-            radius: Radii.md,
-            background: c.bgElevated,
-            border: Border.all(
-              color: change == null ? c.borderStrong : c.edge,
-              width: Stroke.regular,
-            ),
-            depth: Space.hair,
-            held: change == null,
-            padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xs, 0),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight:
-                    ControlSize.sm.height - Space.hair - Stroke.regular * 2,
+      choose: _open,
+      wideTarget: false,
+      radius: Radii.md,
+      background: c.bgElevated,
+      border: Border.all(
+        color: can ? c.edge : c.borderStrong,
+        width: Stroke.regular,
+      ),
+      depth: Space.hair,
+      held: !can,
+      padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xs, 0),
+      builder: (context, state) => ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: ControlSize.sm.height - Space.hair - Stroke.regular * 2,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ts(
+                  context.type.ui,
+                  !can
+                      ? c.textDisabled
+                      : current == null
+                      ? c.textTertiary
+                      : c.textSecondary,
+                  weight: Weight.regular,
+                ),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      text,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: ts(
-                        context.type.ui,
-                        change == null
-                            ? c.textDisabled
-                            : current == null
-                            ? c.textTertiary
-                            : c.textSecondary,
-                        weight: Weight.regular,
-                      ),
-                    ),
-                  ),
-                  const Gap(Space.xs),
-                  Icon20(
+            ),
+            const Gap(Space.xs),
+            state.busy
+                ? Spinner(size: IconSize.xs, color: c.iconTertiary)
+                : Icon20(
                     Ico.chevronDown,
                     size: IconSize.xs,
-                    color: change == null ? c.textDisabled : c.iconTertiary,
+                    color: can ? c.iconTertiary : c.textDisabled,
                   ),
-                ],
-              ),
-            ),
-          ),
+          ],
         ),
       ),
     );
@@ -384,7 +366,7 @@ class SegmentOption<T> {
 
 /// A row of mutually exclusive segments, lifted from Scratch's segmented
 /// control and styled with `bb_tokens`.
-class Segmented<T> extends StatelessWidget {
+class Segmented<T> extends StatefulWidget {
   const Segmented({
     super.key,
     this.value,
@@ -412,7 +394,29 @@ class Segmented<T> extends StatelessWidget {
   /// Intent again), for a choice that opens something each time.
   final bool reselect;
 
+  @override
+  State<Segmented<T>> createState() => _SegmentedState<T>();
+}
+
+class _SegmentedState<T> extends State<Segmented<T>> {
+  late final _runs = RunTracker()..addListener(() => setState(() {}));
+
+  /// The segment pressed last: the one that shows the spinner.
+  T? _picked;
+
+  @override
+  void dispose() {
+    _runs.dispose();
+    super.dispose();
+  }
+
+  void _change(T value) {
+    _picked = value;
+    _runs.handler(context, widget.intent(value))?.call();
+  }
+
   KeyEventResult _handleKey(ValueChanged<T>? change, KeyEvent event) {
+    final Segmented(:options, :value) = widget;
     if (change == null || options.length < 2) {
       return KeyEventResult.ignored;
     }
@@ -438,15 +442,18 @@ class Segmented<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Segmented(:options, :value, :intent, :expand, :reselect) = widget;
     final c = context.colors;
-    final change = options.isEmpty
-        ? null
-        : valueHandler<T>(context, intent, value ?? options.first.value);
-    final enabled = change != null;
+    // Whether an Action answers, and whether a tap does something now.
+    final enabled =
+        options.isNotEmpty &&
+        intentHandler(context, intent(value ?? options.first.value)) != null;
+    final busy = _runs.running;
+    final change = enabled && !busy ? _change : null;
     final iconSize = context.touch ? IconSize.md : IconSize.sm;
     final padY = context.touch ? Space.sm : Space.xs;
 
-    Widget buildOption(SegmentOption<T> option, Key place) {
+    Widget buildOption(SegmentOption<T> option, Key place, bool failed) {
       final selected = option.value == value;
       final fg = !enabled
           ? c.textDisabled
@@ -469,20 +476,45 @@ class Segmented<T> extends StatelessWidget {
               ),
             );
 
+      final press = change != null && (reselect || !selected)
+          ? () => change(option.value)
+          : null;
+      final picked = option.value == _picked;
+      Widget content = Row(
+        mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (option.icon != null)
+            Icon20(option.icon!, size: iconSize, color: fg),
+          if (option.icon != null && textWidget != null) const Gap(Space.xs),
+          if (textWidget != null)
+            expand ? Flexible(child: textWidget) : textWidget,
+        ],
+      );
+      if (busy && picked) {
+        // In place of the label, at the label's width.
+        content = Stack(
+          alignment: Alignment.center,
+          children: [
+            Opacity(opacity: 0, child: content),
+            Spinner(size: IconSize.xs, color: fg),
+          ],
+        );
+      }
+
       Widget segment = Semantics(
         button: true,
         selected: selected,
-        enabled: enabled,
+        enabled: change != null,
         label: label,
+        value: failed && picked ? 'Failed' : null,
         excludeSemantics: true,
-        onTap: enabled && (reselect || !selected)
-            ? () => change(option.value)
-            : null,
+        onTap: press,
         child: Hover(
           key: option.key,
-          onTap: enabled && (reselect || !selected)
-              ? () => change(option.value)
-              : null,
+          onTap: press,
+          // The chosen segment too, so the arrow keys go on from it.
+          keepFocus: enabled && (busy || selected),
           borderRadius: context.shape.ctl,
           lift: 0,
           // Room for the mark's outline, which slides behind the segments.
@@ -491,18 +523,7 @@ class Segmented<T> extends StatelessWidget {
             horizontal: option.label == null ? Space.sm : Space.md,
             vertical: padY,
           ),
-          child: Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (option.icon != null)
-                Icon20(option.icon!, size: iconSize, color: fg),
-              if (option.icon != null && textWidget != null)
-                const Gap(Space.xs),
-              if (textWidget != null)
-                expand ? Flexible(child: textWidget) : textWidget,
-            ],
-          ),
+          child: content,
         ),
       );
 
@@ -511,10 +532,10 @@ class Segmented<T> extends StatelessWidget {
       }
       segment = ControlMark(
         intent: intent(option.value),
-        control: runtimeType,
+        control: widget.runtimeType,
         controlKey: option.key,
         isValue: true,
-        enabled: enabled && (reselect || !selected),
+        enabled: press != null,
         label: option.label,
         tooltip: tip,
         semanticLabel: option.semanticLabel,
@@ -525,7 +546,7 @@ class Segmented<T> extends StatelessWidget {
       return expand ? Expanded(child: segment) : segment;
     }
 
-    final track = Focus(
+    Widget track({required bool failed}) => Focus(
       skipTraversal: true,
       onKeyEvent: (node, event) => _handleKey(change, event),
       child: Container(
@@ -550,18 +571,23 @@ class Segmented<T> extends StatelessWidget {
             mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
             children: [
               for (final (i, option) in options.indexed)
-                buildOption(option, places[i]),
+                buildOption(option, places[i], failed),
             ],
           ),
         ),
       ),
     );
-    if (!context.touch) return track;
+    final shown = FailCue(
+      failures: _runs.failures,
+      borderRadius: context.shape.ctl,
+      builder: (failed) => track(failed: failed),
+    );
+    if (!context.touch) return shown;
     return TouchArea(
       minHeight: context.metrics.target.height,
       // The track's padding and border, and a segment's outline.
       inset: Space.hair + Stroke.hair + Stroke.regular,
-      child: track,
+      child: shown,
     );
   }
 }
