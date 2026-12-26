@@ -55,7 +55,7 @@ Spacing is bb-ui's `Space` scale; there is no spacing field. Also `BbTheme.light
 | `pressed` | `Color` | `colors.bgPressed` |
 | `accent` | `Color` | `colors.accent` (primary action, selection, live marks) |
 | `accentHover` | `Color` | `colors.accentHover` |
-| `accentInk` | `Color` | `colors.accentText` |
+| `accentInk` | `Color` | `colors.accentInk` |
 | `onAccent` | `Color` | `colors.onAccent` |
 | `constructive` | `Color` | `colors.okBg` |
 | `constructiveInk` | `Color` | `KitInks` constructive (text on the fill) |
@@ -68,12 +68,12 @@ Spacing is bb-ui's `Space` scale; there is no spacing field. Also `BbTheme.light
 | `focus` | `Color` | `colors.focus` |
 | `codeBackground` | `Color` | `colors.inlineCodeBg` |
 | `codeInk` | `Color` | `colors.inlineCodeText` |
-| `rail` | `Color` | dark: `colors.rail`; light: `colors.bgSecondary` |
-| `railHover` | `Color` | dark: `colors.rail2`; light: `colors.bgHover` |
-| `railSelected` | `Color` | dark: `railInk` at 10% alpha blended over `rail2`; light: `colors.bgPressed` |
-| `railInk` | `Color` | dark: `colors.railInk`; light: `colors.textPrimary` |
-| `railMuted` | `Color` | dark: `colors.railMuted`; light: `colors.textSecondary` |
-| `railLine` | `Color` | dark: `colors.railLine`; light: `colors.border` |
+| `rail` | `Color` | dark: `colors.darkRail`; light: `colors.bgSecondary` |
+| `railHover` | `Color` | dark: `colors.darkRail2`; light: `colors.bgHover` |
+| `railSelected` | `Color` | dark: `darkRailInk` at 10% alpha blended over `darkRail2`; light: `colors.bgPressed` |
+| `railInk` | `Color` | dark: `colors.darkRailInk`; light: `colors.textPrimary` |
+| `railMuted` | `Color` | dark: `colors.darkRailMuted`; light: `colors.textSecondary` |
+| `railLine` | `Color` | dark: `colors.darkRailLine`; light: `colors.border` |
 | `status` | `Map<ChatStatus, BbStatusStyle>` | one style for each `ChatStatus`: `needsYou`, `running`, `failed`, `done`, `idle`, `interrupted` |
 | `askingParent` | `BbStatusStyle` | `colors.palette.statusAskingParentMark` and `...Ink`; no fill |
 | `ctxOpening` | `Color` | `colors.palette.ctxOpening` |

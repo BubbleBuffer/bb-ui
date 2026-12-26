@@ -63,7 +63,7 @@ class _ExampleAppState extends State<ExampleApp> {
                 style: ts(context.type.title, context.colors.textPrimary),
               ),
               const SizedBox(height: 12),
-              const PrimaryButton(label: 'Add sample', intent: AddIntent()),
+              const Button.primary(label: 'Add sample', intent: AddIntent()),
               const SizedBox(height: 12),
               // Plain controls with a Semantics identifier or tooltip, which
               // the journeys in journeys/ address.

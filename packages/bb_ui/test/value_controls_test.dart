@@ -6,6 +6,7 @@ import 'dart:async' show Completer, runZonedGuarded;
 import 'dart:ui' show Tristate;
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/foundation/run_tracker.dart' show FailCue;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -153,6 +154,82 @@ void main() {
       semantics.dispose();
     });
   }
+
+  testWidgets('a screen picker, a swatch and a slider follow their action', (
+    t,
+  ) async {
+    const screens = [
+      DisplayInfo(id: 'a', label: 'Left', width: 1920, height: 1080),
+      DisplayInfo(id: 'b', label: 'Right', width: 1920, height: 1080, x: 1920),
+    ];
+    final cases = <(Widget Function(Run run), Finder, int)>[
+      (
+        (run) => DisplayPicker(
+          displays: screens,
+          selectedId: 'a',
+          intent: (_) => run,
+        ),
+        find.text('Right'),
+        1,
+      ),
+      (
+        (run) =>
+            SwatchGrid(colors: [AppColors.light.accent], intent: (_) => run),
+        find.byType(SwatchButton),
+        1,
+      ),
+      // The next value of a slider replaces the one at work.
+      (
+        (run) => BbSlider(value: 0.5, intent: (_) => run),
+        find.byType(BbSlider),
+        2,
+      ),
+    ];
+    for (final (build, target, taps) in cases) {
+      var runs = 0;
+      late Completer<void> work;
+      await _pump(
+        t,
+        build(
+          Run(() {
+            runs++;
+            return (work = Completer()).future;
+          }),
+        ),
+      );
+      bool failed() => t
+          .widgetList<DecoratedBox>(
+            find.descendant(
+              of: find.byType(FailCue),
+              matching: find.byType(DecoratedBox),
+            ),
+          )
+          .any(
+            (box) => switch (box.decoration) {
+              BlockDecoration(border: Border(:final top)) =>
+                box.position == DecorationPosition.foreground &&
+                    top.color == AppColors.light.palette.dangerInk,
+              _ => false,
+            },
+          );
+      final errors = <Object>[];
+      await runZonedGuarded(() async {
+        await t.tap(target);
+        await t.pump();
+        await t.tap(target);
+        await t.pump();
+      }, (error, _) => errors.add(error));
+      expect(runs, taps);
+      expect(failed(), isFalse);
+      work.completeError(StateError('offline'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 50));
+      expect(errors.single, isStateError);
+      expect(failed(), isTrue);
+      await t.pumpAndSettle();
+      expect(failed(), isFalse);
+    }
+  });
 
   testWidgets('a tap on its row makes a switch busy too', (t) async {
     var runs = 0;

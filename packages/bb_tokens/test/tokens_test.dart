@@ -17,7 +17,7 @@ void main() {
     expect(AppColors.light.bgPrimary, ProfileColors.light.surface);
     expect(AppColors.light.bgTertiary, ProfileColors.light.desk);
     expect(AppColors.darkTheme.okBg, ProfileColors.dark.constructive);
-    expect(AppColors.light.seam, same(ProfileColors.light.shadow));
+    expect(AppColors.light.shadow, same(ProfileColors.light.shadow));
     // Translucent values stay translucent.
     expect(AppColors.darkTheme.okBg.a, lessThan(1));
     expect(ProfileColors.dark.statusNeedsYouLine.a, lessThan(1));
@@ -44,7 +44,8 @@ void main() {
     expect(ControlSize.xs.height, 24);
     expect(ProfileColors.light.accentText, const Color(0xFF874016));
     expect(ProfileColors.light.accentInk, const Color(0xFF282A2F));
-    expect(AppColors.light.accentInk, ProfileColors.light.accentInk);
+    expect(AppColors.light.accentInk, ProfileColors.light.accentText);
+    expect(AppColors.light.onAccent, ProfileColors.light.accentInk);
     expect(ProfileColors.dark.desk, FamilyColors.dark.desk);
     expect(ProfileColors.light.shadow, Contract.shadowLightSeam);
     expect(ProfileColors.dark.shadowHover, Contract.shadowDarkSeamHover);

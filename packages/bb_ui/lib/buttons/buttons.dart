@@ -1,4 +1,4 @@
-// Buttons: the one button widget, its forwards and the shared task box.
+// The one button widget.
 
 import 'package:flutter/widgets.dart';
 
@@ -41,10 +41,7 @@ enum ButtonTone {
 /// An icon-only button takes its semantics label as
 /// `semanticLabel ?? tooltip ?? icon.name` and shows `tooltip ?? semanticLabel`
 /// in its tooltip. On a labelled button [semanticLabel] is read instead of the
-/// label. [markAs] is for the kit's forwards only: it sets the type the control
-/// inventory sees, so `PrimaryButton`, `SecondaryButton`, `TextBtn`, `IconBtn`,
-/// `OutlineButton` and `DialogButton` keep their old names. A direct [Button]
-/// marks as [Button].
+/// label.
 class Button extends StatelessWidget {
   const Button({
     super.key,
@@ -63,8 +60,6 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
-    this.markAs,
-    this.controlKey,
   }) : glyph = null,
        radius = null,
        width = null,
@@ -84,8 +79,6 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
-    this.markAs,
-    this.controlKey,
   }) : tone = ButtonTone.accent,
        fill = true,
        outline = false,
@@ -109,8 +102,6 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
-    this.markAs,
-    this.controlKey,
   }) : tone = ButtonTone.neutral,
        fill = false,
        outline = true,
@@ -135,8 +126,6 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
-    this.markAs,
-    this.controlKey,
   }) : tone = ButtonTone.neutral,
        fill = false,
        outline = false,
@@ -159,8 +148,6 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
-    this.markAs,
-    this.controlKey,
   }) : tone = ButtonTone.danger,
        fill = false,
        outline = true,
@@ -184,8 +171,6 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
-    this.markAs,
-    this.controlKey,
   }) : tone = ButtonTone.danger,
        fill = true,
        outline = false,
@@ -211,8 +196,6 @@ class Button extends StatelessWidget {
     this.command,
     this.busy = false,
     this.touchTarget = true,
-    this.markAs,
-    this.controlKey,
   }) : label = null,
        tone = ButtonTone.neutral,
        fill = false,
@@ -280,13 +263,6 @@ class Button extends StatelessWidget {
   /// shortcut.
   final String? command;
 
-  /// The type `ControlMark.control` reports. For the kit's forwards only.
-  final Type? markAs;
-
-  /// The key `ControlMark` reports; defaults to the widget's [key]. For the
-  /// kit's forwards only, so a forward's key is not duplicated on its child.
-  final Key? controlKey;
-
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -308,8 +284,8 @@ class Button extends StatelessWidget {
         : null;
     return Pressable(
       intent: intent,
-      control: markAs ?? Button,
-      controlKey: controlKey ?? key,
+      control: Button,
+      controlKey: key,
       label: label,
       semanticLabel: iconOnly
           ? semanticLabel ?? tooltip ?? icon!.name
@@ -367,13 +343,13 @@ class Button extends StatelessWidget {
     if (filled) {
       return switch (tone) {
         ButtonTone.neutral => c.textPrimary,
-        ButtonTone.accent => c.accentInk,
-        ButtonTone.danger => c.dark ? c.accentInk : c.bgPrimary,
+        ButtonTone.accent => c.onAccent,
+        ButtonTone.danger => c.dark ? c.onAccent : c.bgPrimary,
       };
     }
     return switch (tone) {
       ButtonTone.neutral => c.textPrimary,
-      ButtonTone.accent => c.accentText,
+      ButtonTone.accent => c.accentInk,
       ButtonTone.danger => c.palette.dangerInk,
     };
   }
@@ -420,7 +396,7 @@ class Button extends StatelessWidget {
     if (!on) {
       ink = c.textDisabled;
     } else if (inkOverride != null) {
-      ink = inkOverride == c.accent ? c.accentText : inkOverride;
+      ink = inkOverride == c.accent ? c.accentInk : inkOverride;
     } else {
       ink = _ink(c, filled: false);
     }
@@ -497,192 +473,4 @@ class Button extends StatelessWidget {
       child: expand ? Center(heightFactor: 1, child: row) : row,
     );
   }
-}
-
-/// A square icon button: a [size] hit area with a [glyph]-sized icon.
-/// Forwards to [Button]; kept until apps have moved.
-class IconBtn extends StatelessWidget {
-  const IconBtn(
-    this.icon, {
-    super.key,
-    required this.intent,
-    this.size = ControlSize.sm,
-    this.glyph = IconSize.lg,
-    this.color,
-    this.radius = Radii.md,
-    this.selected = false,
-    this.width,
-    this.semanticLabel,
-    this.tooltip,
-    this.command,
-  });
-  final Ico icon;
-
-  /// What a tap does. With no enabled Action for it the button is disabled.
-  final Intent intent;
-  final ControlSize size;
-  final IconSize glyph;
-  final double radius;
-
-  /// A wider hit area than [size], for a button with a label beside it.
-  final double? width;
-  final Color? color;
-  final bool selected;
-  final String? semanticLabel;
-
-  /// Tooltip text; defaults to [semanticLabel]. Buttons without either
-  /// get no tooltip.
-  final String? tooltip;
-
-  /// The registered command this button runs; the tooltip shows its shortcut.
-  final String? command;
-
-  @override
-  Widget build(BuildContext context) => Button.icon(
-    icon,
-    intent: intent,
-    markAs: IconBtn,
-    controlKey: key,
-    size: size,
-    glyph: glyph,
-    color: color,
-    radius: radius,
-    selected: selected,
-    width: width,
-    semanticLabel: semanticLabel,
-    tooltip: tooltip,
-    command: command,
-    touchTarget: false,
-  );
-}
-
-/// The accent-coloured button (for example "New page" on desktop home). With
-/// no enabled Action for [intent] it is drawn disabled. [expand] fills the
-/// available width.
-/// Forwards to [Button]; kept until apps have moved.
-class PrimaryButton extends StatelessWidget {
-  const PrimaryButton({
-    super.key,
-    required this.label,
-    required this.intent,
-    this.size = ControlSize.xl,
-    this.icon,
-    this.expand = false,
-    this.keyHint,
-  });
-  final String label;
-  final Intent intent;
-  final ControlSize size;
-  final Ico? icon;
-  final bool expand;
-
-  /// The shortcut that does the same, shown after the label as a key cap.
-  final String? keyHint;
-  @override
-  Widget build(BuildContext context) => Button.primary(
-    label: label,
-    intent: intent,
-    markAs: PrimaryButton,
-    controlKey: key,
-    size: size,
-    icon: icon,
-    expand: expand,
-    keyHint: keyHint,
-    touchTarget: false,
-  );
-}
-
-/// A sheet-coloured, thread-bordered secondary action. With no enabled Action
-/// for [intent] it is drawn disabled; [danger] colours the label and border for a destructive step.
-/// It is as wide as its content unless the parent forces a width; [expand]
-/// fills the available width.
-/// Forwards to [Button]; kept until apps have moved.
-class SecondaryButton extends StatelessWidget {
-  const SecondaryButton({
-    super.key,
-    required this.label,
-    required this.intent,
-    this.size = ControlSize.xl,
-    this.icon,
-    this.danger = false,
-    this.expand = false,
-    this.keyHint,
-  });
-  final String label;
-  final Intent intent;
-  final ControlSize size;
-  final Ico? icon;
-  final bool danger;
-  final bool expand;
-
-  /// The shortcut that does the same, shown after the label as a key cap.
-  final String? keyHint;
-  @override
-  Widget build(BuildContext context) {
-    if (danger) {
-      return Button.danger(
-        label: label,
-        intent: intent,
-        markAs: SecondaryButton,
-        controlKey: key,
-        size: size,
-        icon: icon,
-        expand: expand,
-        keyHint: keyHint,
-        touchTarget: false,
-      );
-    }
-    return Button.secondary(
-      label: label,
-      intent: intent,
-      markAs: SecondaryButton,
-      controlKey: key,
-      size: size,
-      icon: icon,
-      expand: expand,
-      keyHint: keyHint,
-      touchTarget: false,
-    );
-  }
-}
-
-/// A text-only button on a hover surface (for example "Share").
-///
-/// [size] `ControlSize.xs` is the compact form for a button in a row of small
-/// text: the label is set in the small type and the icon is 14 px. The label
-/// ends in an ellipsis when the button is narrower than it.
-/// Forwards to [Button]; kept until apps have moved.
-class TextBtn extends StatelessWidget {
-  const TextBtn(
-    this.label, {
-    super.key,
-    required this.intent,
-    this.size = ControlSize.sm,
-    this.color,
-    this.icon,
-    this.keyHint,
-  });
-  final String label;
-  final Intent intent;
-  final ControlSize size;
-  final Color? color;
-
-  /// A leading icon, drawn in the label's colour.
-  final Ico? icon;
-
-  /// The shortcut that does the same, shown after the label as a key cap.
-  final String? keyHint;
-
-  @override
-  Widget build(BuildContext context) => Button.quiet(
-    label: label,
-    intent: intent,
-    markAs: TextBtn,
-    controlKey: key,
-    size: size,
-    icon: icon,
-    keyHint: keyHint,
-    color: color,
-    touchTarget: false,
-  );
 }

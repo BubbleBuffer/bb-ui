@@ -164,8 +164,10 @@ class _PaletteGalleryState extends State<PaletteGallery> {
                               'Command palette',
                               style: tsDisplay(context.type.h1, c.textPrimary),
                             ),
-                            TextBtn(
-                              c.dark ? 'Use light theme' : 'Use dark theme',
+                            Button.quiet(
+                              label: c.dark
+                                  ? 'Use light theme'
+                                  : 'Use dark theme',
                               key: const ValueKey('theme-toggle'),
                               intent: const ToggleThemeIntent(),
                               size: ControlSize.xl,
@@ -222,7 +224,7 @@ class _PaletteGalleryState extends State<PaletteGallery> {
                         const _Heading('Over the page'),
                         Align(
                           alignment: Alignment.topLeft,
-                          child: SecondaryButton(
+                          child: Button.secondary(
                             label: 'Open the palette',
                             key: const ValueKey('palette-open'),
                             intent: const OpenCommandPaletteIntent(),

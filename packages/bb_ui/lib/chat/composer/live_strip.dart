@@ -245,7 +245,7 @@ class _LiveStripState extends State<LiveStrip> {
                       ],
                     ),
                   ),
-                  const IconBtn(
+                  const Button.icon(
                     Ico.stop,
                     key: LiveStrip.stopKey,
                     size: ControlSize.xl,

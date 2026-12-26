@@ -29,8 +29,8 @@ List<(String, Color)> _roles(AppColors c) => [
   ('divider', c.divider),
   ('accent', c.accent),
   ('accentHover', c.accentHover),
-  ('accentText', c.accentText),
   ('accentInk', c.accentInk),
+  ('onAccent', c.onAccent),
   ('focus', c.focus),
   ('thread', c.thread),
   ('threadStrong', c.threadStrong),
@@ -44,11 +44,11 @@ List<(String, Color)> _roles(AppColors c) => [
   ('overlay', c.overlay),
   ('desk', c.desk),
   ('stage', c.stage),
-  ('rail', c.rail),
-  ('rail2', c.rail2),
-  ('railInk', c.railInk),
-  ('railMuted', c.railMuted),
-  ('railLine', c.railLine),
+  ('darkRail', c.darkRail),
+  ('darkRail2', c.darkRail2),
+  ('darkRailInk', c.darkRailInk),
+  ('darkRailMuted', c.darkRailMuted),
+  ('darkRailLine', c.darkRailLine),
 ];
 
 class _Swatch extends StatelessWidget {

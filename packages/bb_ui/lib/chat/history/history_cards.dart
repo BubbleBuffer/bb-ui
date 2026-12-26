@@ -464,8 +464,8 @@ class HistoryEpisodeCard extends StatelessWidget {
         Widget? footer;
         if (hasActions && view == HistoryEpisodeView.log && canMessages) {
           footer = TouchRoom(
-            child: TextBtn(
-              'Show messages',
+            child: Button.quiet(
+              label: 'Show messages',
               key: ValueKey('history-episode-$id-messages'),
               color: t.muted,
               size: ControlSize.xs,
@@ -474,8 +474,8 @@ class HistoryEpisodeCard extends StatelessWidget {
           );
         } else if (hasActions && view == HistoryEpisodeView.messages) {
           footer = TouchRoom(
-            child: TextBtn(
-              'Show action log',
+            child: Button.quiet(
+              label: 'Show action log',
               key: ValueKey('history-episode-$id-log'),
               color: t.muted,
               size: ControlSize.xs,
@@ -484,8 +484,8 @@ class HistoryEpisodeCard extends StatelessWidget {
           );
         } else if (!hasActions && !open && canMessages) {
           footer = TouchRoom(
-            child: TextBtn(
-              'Show messages',
+            child: Button.quiet(
+              label: 'Show messages',
               key: ValueKey('history-episode-$id-messages'),
               color: t.muted,
               size: ControlSize.xs,
@@ -642,8 +642,8 @@ class _ActionLog extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: TouchRoom(
-                child: TextBtn(
-                  '+$rest more',
+                child: Button.quiet(
+                  label: '+$rest more',
                   key: ValueKey('history-episode-${episode.id}-more'),
                   color: t.muted,
                   size: ControlSize.xs,

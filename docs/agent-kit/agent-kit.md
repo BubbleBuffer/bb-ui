@@ -139,10 +139,10 @@ Roles (the mockup's `theme.css` names; values from `bb_tokens`'
 | `surface`, `surface2` | `bgPrimary`, `bgSecondary` |
 | `ink`, `muted`, `faint` | `textPrimary`, `textSecondary`, `textTertiary` |
 | `seam`, `thread`, `threadStrong` | `border`, `thread`, `threadStrong` |
-| `accent`, `accentInk`, `onAccent` | `accent`, `accentText`, `onAccent` |
+| `accent`, `accentInk`, `onAccent` | `accent`, `accentInk`, `onAccent` |
 | `constructive`, `information`, `attention`, `danger` | `okBg`, `infoBg`, `attnBg`, `dangerBg` |
 | `constructiveInk`, `informationInk`, `attentionInk`, `dangerInk` | `KitInks` (see below) |
-| `rail*` | follows the theme: light from `bgSecondary` and friends, dark Scratch's `rail*` |
+| `rail*` | follows the theme: light from `bgSecondary` and friends, dark Scratch's `darkRail*` |
 
 Also on the theme: `density` (bb-ui's `Density`, pointer or touch, set by the
 host; default pointer), `typeScale` and `metrics` (bb-ui's type ramp and control

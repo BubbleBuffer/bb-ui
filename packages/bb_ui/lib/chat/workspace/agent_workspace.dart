@@ -21,7 +21,7 @@ import 'package:bb_ui/bb_ui.dart'
         Gap,
         Ico,
         Icon20,
-        IconBtn,
+        Button,
         IconSize,
         IntentAction,
         MenuItem,
@@ -312,7 +312,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     required Intent intent,
     IconSize size = IconSize.sm,
     ControlSize box = ControlSize.sm,
-  }) => IconBtn(
+  }) => Button.icon(
     icon,
     key: key,
     intent: intent,
@@ -806,7 +806,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
         color: t.surface,
         border: Border.all(color: t.thread, width: Stroke.regular),
         borderRadius: Radii.panel,
-        boxShadow: maximised ? t.colors.seamHover : null,
+        boxShadow: maximised ? t.colors.shadowHover : null,
       ),
       child: Column(
         children: [
@@ -1177,7 +1177,7 @@ class _Pill extends StatelessWidget {
         color: inverse ? t.ink : t.surface,
         borderRadius: Radii.pill,
         border: inverse ? null : Border.all(color: ghost ? t.thread : t.seam),
-        boxShadow: ghost ? t.colors.seamHover : null,
+        boxShadow: ghost ? t.colors.shadowHover : null,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(

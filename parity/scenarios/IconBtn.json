@@ -23,7 +23,7 @@
           "gap": 8,
           "children": [
             { "IconBtn": { "key": "selected", "icon": "star", "selected": true, "semanticLabel": "Starred", "intent": "Star" } },
-            { "IconBtn": { "key": "large", "icon": "plus", "size": "xl", "glyph": "xl", "color": "accentText", "radius": 4, "intent": "Add" } },
+            { "IconBtn": { "key": "large", "icon": "plus", "size": "xl", "glyph": "xl", "color": "accentInk", "radius": 4, "intent": "Add" } },
             { "IconBtn": { "key": "wide", "icon": "chevronDown", "width": 60, "glyph": "xs", "intent": "Menu" } },
             { "IconBtn": { "key": "off", "icon": "close", "intent": "Off" } }
           ]

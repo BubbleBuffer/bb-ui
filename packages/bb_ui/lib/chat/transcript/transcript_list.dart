@@ -819,7 +819,7 @@ class JumpToLatestButton extends StatelessWidget {
         borderRadius: Radii.pill,
         background: color ?? t.surface,
         border: Border.all(color: t.thread),
-        shadow: t.colors.seam,
+        shadow: t.colors.shadow,
         padding: EdgeInsets.symmetric(
           horizontal: Space.md,
           vertical: isTouch(context) ? Space.sm : Space.xs,

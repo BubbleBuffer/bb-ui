@@ -260,8 +260,8 @@ class _KitState extends State<_Kit> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Added: $count'),
-        const PrimaryButton(label: 'Add', intent: _AddIntent()),
-        PrimaryButton(
+        const Button.primary(label: 'Add', intent: _AddIntent()),
+        Button.primary(
           key: const ValueKey('save'),
           label: 'Save',
           intent: const _AddIntent(),

@@ -266,7 +266,7 @@ class _EditorGalleryState extends State<EditorGallery> {
       trailing: id == 'text'
           ? const []
           : [
-              IconBtn(
+              Button.icon(
                 _itemVisible ? Ico.eye : Ico.eyeOff,
                 size: ControlSize.xs,
                 glyph: IconSize.xs,
@@ -634,8 +634,10 @@ class _EditorGalleryState extends State<EditorGallery> {
                             'Editor controls',
                             style: tsDisplay(context.type.h1, c.textPrimary),
                           ),
-                          TextBtn(
-                            c.dark ? 'Use light theme' : 'Use dark theme',
+                          Button.quiet(
+                            label: c.dark
+                                ? 'Use light theme'
+                                : 'Use dark theme',
                             key: const ValueKey('theme-toggle'),
                             intent: const ToggleThemeIntent(),
                             size: ControlSize.xl,
@@ -857,7 +859,7 @@ class _EditorGalleryState extends State<EditorGallery> {
                                   allowNone: true,
                                   intent: SetSampleColorIntent.new,
                                 ),
-                                const SecondaryButton(
+                                const Button.secondary(
                                   label: 'Open picker popover',
                                   intent: OpenPickerIntent(PickerTarget.sample),
                                 ),

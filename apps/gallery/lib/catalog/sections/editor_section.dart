@@ -175,7 +175,7 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
           Live<Color?>(
             initial: c.accent,
             builder: (context, value, put) => Builder(
-              builder: (anchor) => SecondaryButton(
+              builder: (anchor) => Button.secondary(
                 label: 'Colour',
                 icon: Ico.palette,
                 intent: RunIntent(

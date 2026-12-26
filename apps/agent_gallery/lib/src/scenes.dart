@@ -175,7 +175,7 @@ class ScenePlaceholder extends StatelessWidget {
             color: t.surface,
             borderRadius: BorderRadius.circular(Radii.sheet),
             border: Border.all(color: t.seam),
-            boxShadow: t.colors.stack,
+            boxShadow: t.colors.shadowStack,
           ),
           child: SizedBox.expand(
             child: SingleChildScrollView(

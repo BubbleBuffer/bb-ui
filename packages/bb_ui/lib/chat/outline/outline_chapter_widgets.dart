@@ -340,7 +340,7 @@ class OutlineMoreButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Actions(
     actions: {_MoreIntent: IntentAction<_MoreIntent>((_, _) => onTap())},
-    child: IconBtn(
+    child: Button.icon(
       Ico.more,
       intent: _MoreIntent(key),
       size: ControlSize.xs,

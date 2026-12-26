@@ -370,8 +370,8 @@ class _EpisodeBlock extends StatelessWidget {
                         ),
                         if (sumId != null && onGoSummary != null)
                           TouchRoom(
-                            child: TextBtn(
-                              'Summary',
+                            child: Button.quiet(
+                              label: 'Summary',
                               icon: Ico.layers,
                               color: t.ink,
                               size: ControlSize.xs,

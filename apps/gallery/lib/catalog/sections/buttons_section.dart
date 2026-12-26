@@ -13,7 +13,7 @@ Widget _pressableLook(BuildContext context, PressableState state, String text) {
       : state.hovered
       ? c.accentHover
       : c.accent;
-  final ink = state.enabled ? c.accentInk : c.textDisabled;
+  final ink = state.enabled ? c.onAccent : c.textDisabled;
   return Container(
     padding: const EdgeInsets.symmetric(
       horizontal: Space.md,
@@ -26,157 +26,106 @@ Widget _pressableLook(BuildContext context, PressableState state, String text) {
 
 final buttonsSection = CatalogSection('buttons', 'Buttons', [
   CatalogEntry(
-    'PrimaryButton',
+    'Button',
     (context, _) => Examples([
-      Example('Default', PrimaryButton(label: 'Save', intent: pressed)),
+      Example('Primary', Button.primary(label: 'Save', intent: pressed)),
+      Example('Secondary', Button.secondary(label: 'Cancel', intent: pressed)),
+      Example('Quiet', Button.quiet(label: 'Share', intent: pressed)),
+      Example('Danger', Button.danger(label: 'Delete', intent: pressed)),
       Example(
-        'With key hint',
-        PrimaryButton(label: 'Save', keyHint: 'Ctrl+S', intent: pressed),
+        'Destructive',
+        Button.destructive(label: 'Delete', intent: pressed),
       ),
       Example(
         'With icon',
-        PrimaryButton(label: 'Add', icon: Ico.plus, intent: pressed),
-      ),
-      const Example(
-        'Disabled',
-        PrimaryButton(label: 'Save', intent: _unavailable),
-      ),
-      for (final size in ControlSize.values)
-        Example(
-          'size ${size.name}',
-          PrimaryButton(label: 'Save', size: size, intent: pressed),
-        ),
-      Example(
-        'Expand',
-        Stage(
-          width: Widths.popover,
-          child: PrimaryButton(
-            label: 'Continue',
-            expand: true,
-            intent: pressed,
-          ),
-        ),
-      ),
-    ]),
-    summary: 'The primary action on a view, filled in the accent colour.',
-  ),
-  CatalogEntry(
-    'SecondaryButton',
-    (context, _) => Examples([
-      Example('Default', SecondaryButton(label: 'Cancel', intent: pressed)),
-      Example(
-        'With icon',
-        SecondaryButton(label: 'Copy', icon: Ico.copy, intent: pressed),
-      ),
-      Example(
-        'Danger',
-        SecondaryButton(label: 'Delete', danger: true, intent: pressed),
+        Button.primary(label: 'Add', icon: Ico.plus, intent: pressed),
       ),
       Example(
         'With key hint',
-        SecondaryButton(label: 'Cancel', keyHint: 'Esc', intent: pressed),
-      ),
-      const Example(
-        'Disabled',
-        SecondaryButton(label: 'Cancel', intent: _unavailable),
-      ),
-      for (final size in ControlSize.values)
-        Example(
-          'size ${size.name}',
-          SecondaryButton(label: 'Cancel', size: size, intent: pressed),
-        ),
-    ]),
-    summary: 'A bordered button for a second action beside the main one.',
-  ),
-  CatalogEntry(
-    'OutlineButton',
-    (context, _) => Examples([
-      Example('Default', OutlineButton(label: 'Manage', intent: pressed)),
-      Example(
-        'With icon',
-        OutlineButton(label: 'Export', icon: Ico.download, intent: pressed),
+        Button.primary(label: 'Save', keyHint: 'Ctrl+S', intent: pressed),
       ),
       Example(
-        'Danger',
-        OutlineButton(label: 'Remove', danger: true, intent: pressed),
+        'Icon only',
+        Button.icon(Ico.settings, semanticLabel: 'Settings', intent: pressed),
       ),
       Example(
-        'With key hint',
-        OutlineButton(label: 'Manage', keyHint: 'Ctrl+M', intent: pressed),
-      ),
-      const Example(
-        'Disabled',
-        OutlineButton(label: 'Manage', intent: _unavailable),
-      ),
-    ]),
-    summary: 'A secondary button with a thin outline and no fill.',
-  ),
-  CatalogEntry(
-    'TextBtn',
-    (context, _) => Examples([
-      Example('Default', TextBtn('Share', intent: pressed)),
-      Example('With icon', TextBtn('Link', icon: Ico.link, intent: pressed)),
-      Example(
-        'With key hint',
-        TextBtn('Share', keyHint: 'Ctrl+S', intent: pressed),
-      ),
-      Example(
-        'Colour',
-        TextBtn(
-          'Delete',
-          color: KitInks.of(context.colors).danger,
-          intent: pressed,
-        ),
-      ),
-      Example('Disabled', TextBtn('Share', intent: _unavailable)),
-      for (final size in ControlSize.values)
-        Example(
-          'size ${size.name}',
-          TextBtn('Share', size: size, intent: pressed),
-        ),
-    ]),
-    summary:
-        'A button shown as plain text, with a hover background, for quiet '
-        'actions.',
-  ),
-  CatalogEntry(
-    'IconBtn',
-    (context, _) => Examples([
-      Example(
-        'Default',
-        IconBtn(Ico.settings, semanticLabel: 'Settings', intent: pressed),
-      ),
-      Example(
-        'Selected',
-        IconBtn(
+        'Icon only, selected',
+        Button.icon(
           Ico.star,
           selected: true,
           semanticLabel: 'Starred',
           intent: pressed,
         ),
       ),
-      const Example(
-        'Disabled',
-        IconBtn(Ico.trash, semanticLabel: 'Delete', intent: _unavailable),
-      ),
       Example(
-        'Tooltip',
-        IconBtn(
+        'Icon only, tooltip',
+        Button.icon(
           Ico.copy,
           semanticLabel: 'Copy',
           tooltip: 'Copy',
           intent: pressed,
         ),
       ),
+      Example(
+        'Quiet, colour',
+        Button.quiet(
+          label: 'Delete',
+          color: KitInks.of(context.colors).danger,
+          intent: pressed,
+        ),
+      ),
+      const Example(
+        'No Action answers',
+        Button.primary(label: 'Save', intent: _unavailable),
+      ),
+      const Example(
+        'Secondary, no Action answers',
+        Button.secondary(label: 'Cancel', intent: _unavailable),
+      ),
+      const Example(
+        'Quiet, no Action answers',
+        Button.quiet(label: 'Share', intent: _unavailable),
+      ),
+      const Example(
+        'Icon only, no Action answers',
+        Button.icon(Ico.trash, semanticLabel: 'Delete', intent: _unavailable),
+      ),
+      Example(
+        'Expand',
+        Stage(
+          width: Widths.popover,
+          child: Button.primary(
+            label: 'Continue',
+            expand: true,
+            intent: pressed,
+          ),
+        ),
+      ),
       for (final size in ControlSize.values)
         Example(
           'size ${size.name}',
-          IconBtn(Ico.plus, size: size, semanticLabel: 'Add', intent: pressed),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Button.primary(label: 'Save', size: size, intent: pressed),
+              const Gap(Space.sm),
+              Button.secondary(label: 'Cancel', size: size, intent: pressed),
+              const Gap(Space.sm),
+              Button.quiet(label: 'Share', size: size, intent: pressed),
+              const Gap(Space.sm),
+              Button.icon(
+                Ico.plus,
+                size: size,
+                semanticLabel: 'Add',
+                intent: pressed,
+              ),
+            ],
+          ),
         ),
       for (final glyph in IconSize.values)
         Example(
           'glyph ${glyph.name}',
-          IconBtn(
+          Button.icon(
             Ico.plus,
             glyph: glyph,
             size: ControlSize.xxl,
@@ -184,8 +133,18 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
             intent: pressed,
           ),
         ),
+      Example(
+        'Busy',
+        TickerMode(
+          enabled: false,
+          child: Button.primary(label: 'Save', intent: pressed, busy: true),
+        ),
+      ),
     ]),
-    summary: 'A square button that shows only an icon, for compact actions.',
+    summary:
+        'The one button widget: tone, fill and outline properties with '
+        'primary, secondary, quiet, danger and destructive presets, plus '
+        'icon-only.',
   ),
   CatalogEntry(
     'CopyButton',
@@ -255,54 +214,5 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
     summary:
         'The one base for pressable controls: state, semantics, tooltip and '
         'touch size.',
-  ),
-  CatalogEntry(
-    'Button',
-    (context, _) => Examples([
-      Example('Primary', Button.primary(label: 'Save', intent: pressed)),
-      Example('Secondary', Button.secondary(label: 'Cancel', intent: pressed)),
-      Example('Quiet', Button.quiet(label: 'Share', intent: pressed)),
-      Example('Danger', Button.danger(label: 'Delete', intent: pressed)),
-      Example(
-        'Destructive',
-        Button.destructive(label: 'Delete', intent: pressed),
-      ),
-      Example(
-        'With icon',
-        Button.primary(label: 'Add', icon: Ico.plus, intent: pressed),
-      ),
-      Example(
-        'With key hint',
-        Button.primary(label: 'Save', keyHint: 'Ctrl+S', intent: pressed),
-      ),
-      Example(
-        'Icon only',
-        Button.icon(Ico.settings, semanticLabel: 'Settings', intent: pressed),
-      ),
-      Example(
-        'Icon only, selected',
-        Button.icon(
-          Ico.star,
-          selected: true,
-          semanticLabel: 'Starred',
-          intent: pressed,
-        ),
-      ),
-      const Example(
-        'No Action answers',
-        Button.primary(label: 'Save', intent: _unavailable),
-      ),
-      Example(
-        'Busy',
-        TickerMode(
-          enabled: false,
-          child: Button.primary(label: 'Save', intent: pressed, busy: true),
-        ),
-      ),
-    ]),
-    summary:
-        'The one button widget: tone, fill and outline properties with '
-        'primary, secondary, quiet, danger and destructive presets, plus '
-        'icon-only.',
   ),
 ]);

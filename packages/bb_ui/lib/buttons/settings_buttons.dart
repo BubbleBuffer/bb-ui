@@ -8,55 +8,6 @@ import '../icons/icons.dart';
 import '../tokens.dart';
 import 'buttons.dart';
 
-/// A secondary button: 1 px border, text in the primary colour.
-/// Forwards to [Button.secondary], or [Button.danger] when [danger], at
-/// `ControlSize.md`; kept until apps have moved.
-class OutlineButton extends StatelessWidget {
-  const OutlineButton({
-    super.key,
-    required this.label,
-    required this.intent,
-    this.danger = false,
-    this.icon,
-    this.keyHint,
-  });
-  final String label;
-  final Intent intent;
-  final bool danger;
-
-  /// A leading icon, drawn in the label's colour.
-  final Ico? icon;
-
-  /// The shortcut that does the same, shown after the label as a key cap.
-  final String? keyHint;
-
-  @override
-  Widget build(BuildContext context) {
-    if (danger) {
-      return Button.danger(
-        label: label,
-        intent: intent,
-        size: ControlSize.md,
-        icon: icon,
-        keyHint: keyHint,
-        touchTarget: false,
-        markAs: OutlineButton,
-        controlKey: key,
-      );
-    }
-    return Button.secondary(
-      label: label,
-      intent: intent,
-      size: ControlSize.md,
-      icon: icon,
-      keyHint: keyHint,
-      touchTarget: false,
-      markAs: OutlineButton,
-      controlKey: key,
-    );
-  }
-}
-
 /// A small icon button that copies [text] to the clipboard and shows a check
 /// for two seconds.
 class CopyButton extends StatefulWidget {
@@ -88,7 +39,7 @@ class _CopyButtonState extends State<CopyButton> {
   }
 
   @override
-  Widget build(BuildContext context) => IconBtn(
+  Widget build(BuildContext context) => Button.icon(
     _copied ? Ico.check : Ico.copy,
     size: widget.size,
     glyph: widget.glyph,

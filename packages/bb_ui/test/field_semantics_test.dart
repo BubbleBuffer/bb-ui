@@ -190,7 +190,15 @@ void main() {
     final focus = FocusNode();
     addTearDown(controller.dispose);
     addTearDown(focus.dispose);
-    await _pump(t, ObscuredField(controller: controller, focusNode: focus));
+    await _pump(
+      t,
+      Field(
+        controller: controller,
+        focusNode: focus,
+        obscured: true,
+        placeholder: 'Passphrase',
+      ),
+    );
     _expectOneField(t, 'Passphrase', focus: focus);
     handle.dispose();
   });

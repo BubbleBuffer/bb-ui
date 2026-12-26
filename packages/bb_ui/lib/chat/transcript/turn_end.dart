@@ -112,8 +112,8 @@ class TurnEnd extends StatelessWidget {
               if (review != null && files > 0)
                 TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'Review changes',
+                  child: Button.quiet(
+                    label: 'Review changes',
                     color: t.ink,
                     size: ControlSize.xs,
                     intent: Run(() => review(summary.edits)),

@@ -128,8 +128,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           title: 'DESKTOP-K9TR',
           status: const StatusPill('Hosting', kind: StatusKind.active),
           meta: const ['Pixel 8 connected', 'Admin mode off'],
-          trailing: TextBtn(
-            'Manage',
+          trailing: Button.quiet(
+            label: 'Manage',
             icon: Ico.settings,
             intent: const ManageHostIntent(),
           ),
@@ -138,7 +138,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
         SectionHeader(
           'Your PCs',
           subtitle: 'Other PCs paired with this device.',
-          trailing: SecondaryButton(
+          trailing: Button.secondary(
             label: 'Pair a new PC',
             icon: Ico.plus,
             size: ControlSize.xl,
@@ -155,7 +155,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           meta: const ['Last mode Game'],
           selected: _selected == 'studio',
           intent: const SelectDeviceIntent('studio'),
-          trailing: PrimaryButton(
+          trailing: Button.primary(
             label: 'Connect',
             icon: Ico.monitorPlay,
             size: ControlSize.lg,
@@ -171,7 +171,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           meta: const ['Last mode Work'],
           selected: _selected == 'living',
           intent: const SelectDeviceIntent('living'),
-          trailing: SecondaryButton(
+          trailing: Button.secondary(
             label: 'Connect',
             size: ControlSize.lg,
             intent: const ConnectIntent(),
@@ -186,7 +186,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           meta: const ['Last seen 2 Oct'],
           selected: _selected == 'office',
           intent: const SelectDeviceIntent('office'),
-          trailing: const SecondaryButton(
+          trailing: const Button.secondary(
             label: 'Connect',
             size: ControlSize.lg,
             intent: UnavailableIntent(),
@@ -212,7 +212,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
         KeyValueRow('Last session', 'Today 09:12, Game mode'),
       ],
       actions: [
-        PrimaryButton(
+        Button.primary(
           label: 'Connect to Studio PC',
           icon: Ico.monitorPlay,
           size: ControlSize.xxl,
@@ -223,14 +223,14 @@ class _DevicesGalleryState extends State<DevicesGallery> {
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           children: [
-            TextBtn(
-              'Rename',
+            Button.quiet(
+              label: 'Rename',
               icon: Ico.pencil,
               size: ControlSize.lg,
               intent: const RenameDeviceIntent(),
             ),
-            TextBtn(
-              'Forget',
+            Button.quiet(
+              label: 'Forget',
               icon: Ico.trash,
               size: ControlSize.lg,
               color: c.inlineCodeText,
@@ -264,8 +264,10 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                             'Devices and pairing',
                             style: tsDisplay(context.type.h1, c.textPrimary),
                           ),
-                          TextBtn(
-                            c.dark ? 'Use light theme' : 'Use dark theme',
+                          Button.quiet(
+                            label: c.dark
+                                ? 'Use light theme'
+                                : 'Use dark theme',
                             key: const ValueKey('theme-toggle'),
                             intent: const ToggleThemeIntent(),
                             size: ControlSize.xl,
@@ -316,32 +318,31 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                         runSpacing: Space.md,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          PrimaryButton(
+                          Button.primary(
                             label: 'Connect',
                             icon: Ico.monitorPlay,
                             intent: const ConnectIntent(),
                           ),
-                          const PrimaryButton(
+                          const Button.primary(
                             label: 'Connect',
                             intent: UnavailableIntent(),
                           ),
-                          SecondaryButton(
+                          Button.secondary(
                             label: 'Try again',
                             icon: Ico.refresh,
                             intent: const TryAgainIntent(),
                           ),
-                          SecondaryButton(
+                          Button.danger(
                             label: 'Remove',
                             icon: Ico.trash,
-                            danger: true,
                             intent: const RemoveDeviceIntent(),
                           ),
-                          const SecondaryButton(
+                          const Button.secondary(
                             label: 'Unavailable',
                             intent: UnavailableIntent(),
                           ),
-                          TextBtn(
-                            'Back to your PCs',
+                          Button.quiet(
+                            label: 'Back to your PCs',
                             intent: const BackToPcsIntent(),
                           ),
                         ],
@@ -461,13 +462,13 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                               'Studio PC accepted this device, but no video '
                               'arrived within 8 seconds.',
                           actions: [
-                            PrimaryButton(
+                            Button.primary(
                               label: 'Try again',
                               icon: Ico.refresh,
                               size: ControlSize.lg,
                               intent: const TryAgainIntent(),
                             ),
-                            SecondaryButton(
+                            Button.secondary(
                               label: 'Back to your PCs',
                               size: ControlSize.lg,
                               intent: const BackToPcsIntent(),
@@ -489,7 +490,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                               message:
                                   'Open the pairing screen on the PC, then '
                                   'enter its ID and code here.',
-                              action: PrimaryButton(
+                              action: Button.primary(
                                 label: 'Pair a PC',
                                 icon: Ico.plus,
                                 intent: const PairPcIntent(),

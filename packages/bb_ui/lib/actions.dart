@@ -331,7 +331,7 @@ class IntentAction<T extends Intent> extends ContextAction<T> {
 
 /// Makes Flutter's [DismissIntent] close the route [child] is in. bb_ui's
 /// modal, sheet, popover and palette routes place it, so a close button
-/// (`IconBtn(intent: DismissIntent())`) inside them works as is.
+/// (`Button.icon(Ico.close, intent: DismissIntent())`) inside them works as is.
 class RouteDismissActions extends StatelessWidget {
   const RouteDismissActions({super.key, required this.child});
   final Widget child;

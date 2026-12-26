@@ -12,6 +12,7 @@ import '../choices/stacks_checkbox.dart';
 import '../devices/detail_panel.dart';
 import '../devices/metrics_panel.dart';
 import '../dialogs/modal.dart';
+import '../fields/field.dart';
 import '../fields/settings_fields.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
@@ -909,7 +910,7 @@ class _FieldViewState extends State<_FieldView> {
               SurfaceIntent(node.id, _controller.text.trim()),
             ) !=
             null;
-    Widget field = SettingsField(
+    Widget field = Field(
       controller: _controller,
       fieldKey: ValueKey(node.id),
       label: node.label,

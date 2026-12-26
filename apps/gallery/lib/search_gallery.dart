@@ -214,8 +214,10 @@ class _SearchGalleryState extends State<SearchGallery> {
                             'Search',
                             style: tsDisplay(context.type.h1, c.textPrimary),
                           ),
-                          TextBtn(
-                            c.dark ? 'Use light theme' : 'Use dark theme',
+                          Button.quiet(
+                            label: c.dark
+                                ? 'Use light theme'
+                                : 'Use dark theme',
                             key: const ValueKey('theme-toggle'),
                             intent: const ToggleThemeIntent(),
                             size: ControlSize.xl,

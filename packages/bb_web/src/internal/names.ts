@@ -15,7 +15,7 @@ export type TypeRole =
 /** `bgPrimary` becomes `bg-primary`. */
 export const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
-/** The CSS value of a colour role of the kit (`accentText`, `iconTertiary`), or undefined. */
+/** The CSS value of a colour role of the kit (`accentInk`, `iconTertiary`), or undefined. */
 export function roleColor(role: string | undefined): string | undefined {
   return role ? `var(--bb-${kebab(role)})` : undefined;
 }

@@ -8,55 +8,6 @@ import '../buttons/buttons.dart';
 import '../buttons/settings_buttons.dart';
 import '../layout/layout.dart';
 import '../tokens.dart';
-import 'field.dart';
-
-/// A [Field] at the height of a settings row; kept until apps have moved to
-/// `Field`.
-class SettingsField extends StatelessWidget {
-  const SettingsField({
-    super.key,
-    required this.controller,
-    this.placeholder = '',
-    this.onSubmitted,
-    this.onChanged,
-    this.mono = false,
-    this.fieldKey,
-    this.autofocus = false,
-    this.label,
-    this.error,
-    this.trailing,
-    this.readOnly = false,
-  });
-  final TextEditingController controller;
-  final String placeholder;
-  final String? label;
-
-  /// What is wrong with the text; null when nothing is.
-  final String? error;
-  final Widget? trailing;
-  final bool readOnly;
-  final ValueChanged<String>? onSubmitted;
-  final ValueChanged<String>? onChanged;
-  final bool mono;
-  final Key? fieldKey;
-  final bool autofocus;
-
-  @override
-  Widget build(BuildContext context) => Field(
-    controller: controller,
-    placeholder: placeholder,
-    onSubmitted: onSubmitted,
-    onChanged: onChanged,
-    mono: mono,
-    fieldKey: fieldKey,
-    autofocus: autofocus,
-    label: label,
-    error: error,
-    trailing: trailing,
-    readOnly: readOnly,
-    size: context.metrics.field,
-  );
-}
 
 /// Monospace text that can be copied, with a "Copy" button. An [inline] one
 /// has no box: the text with a small copy icon after it, for identifiers
@@ -133,8 +84,8 @@ class _CopyableTextState extends State<CopyableText> {
             child: Text(widget.text, key: widget.textKey, style: style),
           ),
           const Gap(Space.sm),
-          TextBtn(
-            _copied ? 'Copied' : 'Copy',
+          Button.quiet(
+            label: _copied ? 'Copied' : 'Copy',
             // Not busy while it says "Copied".
             intent: Run(() => unawaited(_copy())),
             color: c.textSecondary,

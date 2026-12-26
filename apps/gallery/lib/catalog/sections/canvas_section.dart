@@ -220,7 +220,7 @@ class _TransformDemoState extends State<_TransformDemo> {
                               ),
                             ],
                           ),
-                        PrimaryButton(label: 'Publish', intent: pressed),
+                        Button.primary(label: 'Publish', intent: pressed),
                       ],
                     ),
                   ),

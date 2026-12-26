@@ -11,10 +11,9 @@ class _Go extends Intent {
 
 void main() {
   const controls = <String, Widget>{
-    'IconBtn': IconBtn(Ico.plus, intent: _Go(), semanticLabel: 'Go'),
-    'TextBtn': TextBtn('Go', intent: _Go()),
+    'Button.icon': Button.icon(Ico.plus, intent: _Go(), semanticLabel: 'Go'),
+    'Button.quiet': Button.quiet(label: 'Go', intent: _Go()),
     'MenuItem': MenuItem(label: 'Go', intent: _Go()),
-    'DialogButton': DialogButton(label: 'Go', intent: _Go()),
   };
   for (final entry in controls.entries) {
     testWidgets('${entry.key} reports whether it is enabled', (t) async {

@@ -148,7 +148,7 @@ final iconsSection = CatalogSection('icons', 'Icons', [
           spacing: Space.sm,
           children: [
             for (final color in [
-              context.colors.accentText,
+              context.colors.accentInk,
               context.colors.textDisabled,
             ])
               Icon20(Ico.lock, size: IconSize.xl, color: color),

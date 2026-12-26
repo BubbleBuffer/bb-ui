@@ -1,5 +1,5 @@
 // Small pieces the composer widgets share: icons, the kit's buttons
-// (the mockup's .btn, .btn-text and .btn-icon), the key hint, a dashed outline
+// (the mockup's .btn and .btn-text), the key hint, a dashed outline
 // and the "waiting 12m" label.
 //
 // Everything reads BbTheme roles; sizes follow the mockup's app.css. Touch
@@ -163,38 +163,6 @@ class KitButton extends StatelessWidget {
       };
     }
     return button;
-  }
-}
-
-/// A small square icon button (`.btn-icon`).
-class KitIconButton extends StatelessWidget {
-  const KitIconButton(
-    this.glyph, {
-    super.key,
-    required this.label,
-    required this.onTap,
-    this.size,
-  });
-
-  final Ico glyph;
-
-  /// The semantics label.
-  final String label;
-  final VoidCallback? onTap;
-
-  /// Defaults to [ControlSize.sm], or [ControlSize.xl] on touch.
-  final ControlSize? size;
-
-  @override
-  Widget build(BuildContext context) {
-    final touch = context.bb.touch;
-    return Button.icon(
-      glyph,
-      intent: Run(onTap),
-      size: size ?? (touch ? ControlSize.xl : ControlSize.sm),
-      glyph: IconSize.xs,
-      semanticLabel: label,
-    );
   }
 }
 

@@ -160,8 +160,8 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
       if (widget.onOpenChild != null)
         TouchRoom(
           tall: true,
-          child: TextBtn(
-            'Open child',
+          child: Button.quiet(
+            label: 'Open child',
             icon: Ico.arrowRight,
             color: t.muted,
             size: ControlSize.xs,
@@ -173,8 +173,8 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
           expanded: _composing,
           child: TouchRoom(
             tall: true,
-            child: TextBtn(
-              'Answer yourself',
+            child: Button.quiet(
+              label: 'Answer yourself',
               color: t.muted,
               size: ControlSize.xs,
               intent: Run(_toggle),

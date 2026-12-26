@@ -607,7 +607,7 @@ class _AgentComposerState extends State<AgentComposer> {
     final label = widget.running && !widget.showModeToggle
         ? widget.runningSendLabel
         : 'Send';
-    Widget send = PrimaryButton(
+    Widget send = Button.primary(
       key: widget.keys.send,
       label: label,
       size: ControlSize.md,
@@ -663,7 +663,7 @@ class _AgentComposerState extends State<AgentComposer> {
               enabled: widget.onStop != null,
               label: 'Stop',
               onTap: widget.onStop,
-              child: SecondaryButton(
+              child: Button.secondary(
                 key: widget.keys.stop,
                 label: 'Stop',
                 size: ControlSize.md,
@@ -1037,7 +1037,7 @@ class ComposerRefChip extends StatelessWidget {
     final k = key;
     final remove = onRemove;
     final xKey = k is ValueKey ? ValueKey('${k.value}-remove') : null;
-    Widget removeButton() => IconBtn(
+    Widget removeButton() => Button.icon(
       Ico.close,
       key: xKey,
       size: ControlSize.xs,

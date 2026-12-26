@@ -62,7 +62,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NoticeBanner).last,
-        matching: find.byType(IconBtn),
+        matching: find.byType(Button),
       ),
     );
     await tester.pumpAndSettle();

@@ -137,8 +137,8 @@ class _ExecOutputState extends State<ExecOutput> {
       if (lines.isNotEmpty && (clamped || _expanded))
         TouchRoom(
           tall: true,
-          child: TextBtn(
-            showAllLabel,
+          child: Button.quiet(
+            label: showAllLabel,
             color: t.muted,
             size: ControlSize.xs,
             intent: Run(() {
@@ -150,8 +150,8 @@ class _ExecOutputState extends State<ExecOutput> {
       if (widget.onOpenFull != null)
         TouchRoom(
           tall: true,
-          child: TextBtn(
-            'Open full output',
+          child: Button.quiet(
+            label: 'Open full output',
             icon: Ico.terminal,
             color: t.muted,
             size: ControlSize.xs,

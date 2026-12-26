@@ -160,13 +160,16 @@ class _QueuedRowState extends State<QueuedRow> {
             ],
             if (_show(widget.onRemove)) ...[
               const Gap(Space.sm),
-              KitIconButton(
+              Button.icon(
                 Ico.close,
-                label: 'Remove',
+                semanticLabel: 'Remove',
                 size: buttonHeight,
-                onTap: widget.onRemove == null
-                    ? null
-                    : () => widget.onRemove!(widget.input),
+                glyph: IconSize.xs,
+                intent: Run(
+                  widget.onRemove == null
+                      ? null
+                      : () => widget.onRemove!(widget.input),
+                ),
               ),
             ],
           ],
@@ -224,11 +227,12 @@ class _QueuedRowState extends State<QueuedRow> {
           onTap: _save,
         ),
         const Gap(Space.sm),
-        KitIconButton(
+        Button.icon(
           Ico.close,
-          label: 'Cancel edit',
+          semanticLabel: 'Cancel edit',
           size: touch ? ControlSize.xl : ControlSize.xs,
-          onTap: _cancel,
+          glyph: IconSize.xs,
+          intent: Run(_cancel),
         ),
       ],
     );

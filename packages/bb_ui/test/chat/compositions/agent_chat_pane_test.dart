@@ -6,7 +6,7 @@ import 'dart:async';
 
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat_fake.dart';
-import 'package:bb_ui/bb_ui.dart' show IconBtn;
+import 'package:bb_ui/bb_ui.dart' show Button;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -506,7 +506,7 @@ void main() {
 
       await tester.tap(
         find.byWidgetPredicate(
-          (w) => w is IconBtn && w.semanticLabel == 'Dismiss',
+          (w) => w is Button && w.semanticLabel == 'Dismiss',
         ),
       );
       await tester.pump();

@@ -35,10 +35,9 @@ Future<void> _pump(
 void main() {
   testWidgets('a label button shows its key hint after the label', (t) async {
     final buttons = <Widget>[
-      PrimaryButton(label: 'Save', keyHint: 'Ctrl+S', intent: const Ping()),
-      SecondaryButton(label: 'Save', keyHint: 'Ctrl+S', intent: const Ping()),
-      OutlineButton(label: 'Save', keyHint: 'Ctrl+S', intent: const Ping()),
-      TextBtn('Save', keyHint: 'Ctrl+S', intent: const Ping()),
+      Button.primary(label: 'Save', keyHint: 'Ctrl+S', intent: const Ping()),
+      Button.secondary(label: 'Save', keyHint: 'Ctrl+S', intent: const Ping()),
+      Button.quiet(label: 'Save', keyHint: 'Ctrl+S', intent: const Ping()),
     ];
     for (final button in buttons) {
       await _pump(t, button);
@@ -235,13 +234,16 @@ void main() {
       'label with an ellipsis', (t) async {
     double fontOf() => t.widget<Text>(find.text('Open')).style!.fontSize!;
 
-    await _pump(t, TextBtn('Open', icon: Ico.plus, intent: const Ping()));
+    await _pump(
+      t,
+      Button.quiet(label: 'Open', icon: Ico.plus, intent: const Ping()),
+    );
     final normalFont = fontOf();
     final normalIcon = t.getSize(find.byType(Icon20)).width;
     await _pump(
       t,
-      TextBtn(
-        'Open',
+      Button.quiet(
+        label: 'Open',
         icon: Ico.plus,
         size: ControlSize.xs,
         intent: const Ping(),
@@ -254,8 +256,8 @@ void main() {
       t,
       SizedBox(
         width: 70,
-        child: TextBtn(
-          'Show the original messages',
+        child: Button.quiet(
+          label: 'Show the original messages',
           icon: Ico.plus,
           size: ControlSize.xs,
           intent: const Ping(),
@@ -263,7 +265,7 @@ void main() {
       ),
     );
     expect(t.takeException(), isNull);
-    expect(t.getSize(find.byType(TextBtn)).width, lessThanOrEqualTo(70));
+    expect(t.getSize(find.byType(Button)).width, lessThanOrEqualTo(70));
   });
 
   testWidgets('SelectButton shows a menu header and a detail per option', (

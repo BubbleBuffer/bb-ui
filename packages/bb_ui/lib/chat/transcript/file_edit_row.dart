@@ -120,8 +120,8 @@ class _FileEditRowState extends State<FileEditRow> {
         ? null
         : TouchRoom(
             tall: true,
-            child: TextBtn(
-              'Open',
+            child: Button.quiet(
+              label: 'Open',
               color: t.ink,
               size: ControlSize.xs,
               intent: Run(widget.onOpen!),
@@ -131,8 +131,8 @@ class _FileEditRowState extends State<FileEditRow> {
         ? null
         : TouchRoom(
             tall: true,
-            child: TextBtn(
-              'Review diff',
+            child: Button.quiet(
+              label: 'Review diff',
               color: t.ink,
               size: ControlSize.xs,
               intent: Run(widget.onReviewDiff!),
@@ -261,8 +261,8 @@ class _FileEditRowState extends State<FileEditRow> {
                         ),
                       TouchRoom(
                         tall: true,
-                        child: TextBtn(
-                          _undoing ? 'Undoing…' : 'Undo',
+                        child: Button.quiet(
+                          label: _undoing ? 'Undoing…' : 'Undo',
                           color: t.ink,
                           size: ControlSize.xs,
                           intent: Run(
@@ -304,8 +304,8 @@ class _FileEditRowState extends State<FileEditRow> {
                       alignment: Alignment.centerLeft,
                       child: TouchRoom(
                         tall: true,
-                        child: TextBtn(
-                          'Show full diff',
+                        child: Button.quiet(
+                          label: 'Show full diff',
                           color: t.muted,
                           size: ControlSize.xs,
                           intent: Run(() => setState(() => _full = true)),

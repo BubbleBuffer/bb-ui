@@ -9,7 +9,6 @@ import '../icons/icons.dart';
 import '../foundation/selection.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
-import 'field.dart';
 import 'field_box.dart';
 
 /// A text field with a placeholder, built on EditableText. One line by
@@ -252,7 +251,7 @@ class SearchField extends StatelessWidget {
         ),
         trailing: controller.text.isEmpty
             ? null
-            : IconBtn(
+            : Button.icon(
                 Ico.close,
                 intent: Run(() {
                   controller.clear();
@@ -357,44 +356,4 @@ class _FieldFocusRing extends CustomPainter {
   @override
   bool shouldRepaint(_FieldFocusRing old) =>
       old.color != color || old.radius != radius;
-}
-
-/// A [Field] for a passphrase; kept until apps have moved to
-/// `Field(obscured: true)`.
-class ObscuredField extends StatelessWidget {
-  const ObscuredField({
-    super.key,
-    required this.controller,
-    this.focusNode,
-    this.placeholder = 'Passphrase',
-    this.autofocus = false,
-    this.onChanged,
-    this.onSubmitted,
-    this.textInputAction = TextInputAction.done,
-    this.semanticLabel,
-  });
-  final TextEditingController controller;
-  final FocusNode? focusNode;
-  final String placeholder;
-  final bool autofocus;
-  final ValueChanged<String>? onChanged;
-  final ValueChanged<String>? onSubmitted;
-  final TextInputAction textInputAction;
-
-  /// Read out by screen readers; defaults to [placeholder].
-  final String? semanticLabel;
-
-  @override
-  Widget build(BuildContext context) => Field(
-    controller: controller,
-    focusNode: focusNode,
-    placeholder: placeholder,
-    autofocus: autofocus,
-    onChanged: onChanged,
-    onSubmitted: onSubmitted,
-    textInputAction: textInputAction,
-    semanticLabel: semanticLabel,
-    obscured: true,
-    size: context.metrics.listRow,
-  );
 }

@@ -93,8 +93,8 @@ class ReturnLine extends StatelessWidget {
               if (open != null)
                 TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'Open',
+                  child: Button.quiet(
+                    label: 'Open',
                     color: t.ink,
                     size: ControlSize.xs,
                     intent: Run(() => open(result.childId)),
@@ -152,8 +152,8 @@ class InterruptedNotice extends StatelessWidget {
               if (onResume != null)
                 TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'Resume',
+                  child: Button.quiet(
+                    label: 'Resume',
                     icon: Ico.refresh,
                     color: t.ink,
                     size: ControlSize.xs,

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
+import '../foundation/run_tracker.dart';
 import '../tokens.dart';
 
 const _keyboardStepFraction = 0.05;
@@ -19,6 +20,9 @@ const _percentScale = 100;
 /// [onChangeEnd] once on release. Pressing Escape during a drag restores the starting value and
 /// fires [onChangeCancel]. Tap and keyboard steps run [intent] followed by
 /// [onChangeEnd].
+///
+/// A [Run] that fails shakes the slider and outlines it for a moment. The
+/// slider stays usable while one is at work: the next value replaces it.
 class BbSlider extends StatefulWidget {
   const BbSlider({
     super.key,
@@ -74,6 +78,7 @@ class _BbSliderState extends State<BbSlider> {
   bool _focused = false;
   bool _dragging = false;
   bool _hasKeyHandler = false;
+  final _runs = RunTracker();
 
   double _dragStartValue = 0;
   double _lastEmitted = 0;
@@ -86,12 +91,13 @@ class _BbSliderState extends State<BbSlider> {
 
   void _emit(double value) {
     final intent = widget.intent;
-    if (intent != null) intentHandler(context, intent(value))?.call();
+    if (intent != null) _runs.handler(context, intent(value))?.call();
   }
 
   @override
   void dispose() {
     _detachKeyHandler();
+    _runs.dispose();
     super.dispose();
   }
 
@@ -246,7 +252,7 @@ class _BbSliderState extends State<BbSlider> {
     final increased = _snap(current + step);
     final decreased = _snap(current - step);
 
-    return ControlMark(
+    Widget slider({required bool failed}) => ControlMark(
       intent: widget.intent?.call(widget.value),
       control: widget.runtimeType,
       controlKey: widget.key,
@@ -257,7 +263,9 @@ class _BbSliderState extends State<BbSlider> {
         slider: true,
         enabled: enabled,
         label: widget.semanticLabel,
-        value: _formatSemantic(current),
+        value: failed
+            ? '${_formatSemantic(current)}, failed'
+            : _formatSemantic(current),
         increasedValue: _formatSemantic(increased),
         decreasedValue: _formatSemantic(decreased),
         onIncrease: enabled ? () => _commitValue(increased) : null,
@@ -306,7 +314,7 @@ class _BbSliderState extends State<BbSlider> {
                         thumbStroke: !enabled
                             ? c.borderStrong
                             : (_hover || _dragging)
-                            ? c.accentText
+                            ? c.accentInk
                             : c.edge,
                         focusColor: _focused ? c.focus : null,
                         edgeColor: enabled ? c.edge : c.borderStrong,
@@ -319,6 +327,11 @@ class _BbSliderState extends State<BbSlider> {
           ),
         ),
       ),
+    );
+    return FailCue(
+      failures: _runs.failures,
+      borderRadius: context.shape.ctl,
+      builder: (failed) => slider(failed: failed),
     );
   }
 }

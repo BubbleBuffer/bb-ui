@@ -57,13 +57,13 @@ class StacksCheckbox extends StatelessWidget {
             child: state.busy
                 ? Spinner(
                     size: IconSize.sm,
-                    color: checked ? ink ?? c.accentInk : c.iconTertiary,
+                    color: checked ? ink ?? c.onAccent : c.iconTertiary,
                   )
                 : checked
                 ? Icon20(
                     Ico.check,
                     size: IconSize.sm,
-                    color: ink ?? c.accentInk,
+                    color: ink ?? c.onAccent,
                     mono: true,
                   )
                 : null,

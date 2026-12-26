@@ -254,7 +254,7 @@ class TreeRowState extends State<TreeRow> {
             : Icon20(
                 widget.icon!,
                 size: m.iconSmall,
-                color: widget.selected ? c.accentText : c.iconSecondary,
+                color: widget.selected ? c.accentInk : c.iconSecondary,
               ));
 
     final Widget chevronSlot;

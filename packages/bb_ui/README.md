@@ -22,7 +22,7 @@ LayoutBuilder(
     child: AppTheme(
       colors: AppColors.light,
       density: Density.forPlatform(defaultTargetPlatform),
-      child: PrimaryButton(label: 'Save', intent: const SaveIntent()),
+      child: Button.primary(label: 'Save', intent: const SaveIntent()),
     ),
   ),
 )
@@ -146,8 +146,8 @@ tools can use, so give a control you want to test or address a
 shortcut or the command palette runs it too, or when something above the
 control decides whether it can run.
 
-A command control (`IconBtn`,
-`PrimaryButton`, `MenuItem`, `ToolButton`, rows, chips) takes an `intent`; a
+A command control (`Button`,
+`MenuItem`, `ToolButton`, rows, chips) takes an `intent`; a
 value control (`Toggle`, `Segmented`, `SelectButton`, `SwatchGrid`,
 `DisplayPicker`, `BbSlider`, `StacksCheckbox`) takes `intent: (value) =>
 Intent`. The control looks the Intent up through `Actions`: with an enabled
@@ -160,7 +160,7 @@ class SaveIntent extends Intent { const SaveIntent(); }
 
 Actions(
   actions: {SaveIntent: CallbackAction<SaveIntent>(onInvoke: (_) => save())},
-  child: PrimaryButton(label: 'Save', intent: const SaveIntent()),
+  child: Button.primary(label: 'Save', intent: const SaveIntent()),
 )
 ```
 
@@ -237,9 +237,7 @@ then `ControlSize.lg` (36) and a quiet or icon-only one `sm` (28); on a touch
 device `xxl` (48) and `lg` (36). `Button.icon` is the icon-only form (glyph
 `IconSize.lg`). `busy`
 shows a `Spinner` in the leading slot (or in place of the glyph) and disables
-the control while keeping its enabled colours. `PrimaryButton`,
-`SecondaryButton`, `OutlineButton`, `DialogButton`, `TextBtn` and `IconBtn`
-forward to `Button`; kept until apps have moved.
+the control while keeping its enabled colours.
 
 | Preset | `tone` | `fill` | `outline` |
 | --- | --- | --- | --- |
@@ -276,8 +274,6 @@ The `label` stands above it and the `hint` below; an `error` takes the hint's
 place, turns the frame red and is announced. `obscured` hides the text and adds
 a button that shows it. `busy` shows a spinner and keeps the focus. With
 `maxLines` it grows with its text. `PlainField` is the bare input.
-`SettingsField` and `ObscuredField` forward to `Field`; kept until apps have
-moved.
 
 ## ListRow
 
@@ -310,8 +306,8 @@ ListRow(
 - `InlineOrStacked(main: text, trailing: action)` puts the action beside the
   text while the text still fits at the current width and text size, and
   under it otherwise (a `DeviceRow` uses it).
-- Components take sizes as steps: `IconBtn(size: ControlSize.sm, glyph:
-  IconSize.lg)`, `Icon20(size: IconSize.md)`, `PrimaryButton(size:
+- Components take sizes as steps: `Button.icon(size: ControlSize.sm, glyph:
+  IconSize.lg)`, `Icon20(size: IconSize.md)`, `Button.primary(size:
   ControlSize.xl)`. Text-bearing controls have a minimum height, not a fixed
   one, so large text grows them instead of clipping.
 - Presentation follows the size class: a compact screen gets sheets instead
@@ -409,10 +405,9 @@ everything else, so the dark theme is the whole of a dark-first product.
   facts and a trailing action. A `selected` row has the accent seam.
   `DetailPanel` and `KeyValueRow` describe the selected item.
   `SectionHeader` and `SectionLabel` head a section.
-- Buttons: `PrimaryButton`, `SecondaryButton` (also `danger`) and `TextBtn`
-  take an `icon` from `Ico`; an `intent` with no enabled Action draws the first two disabled and
-  `PrimaryButton(expand: true)` and `SecondaryButton(expand: true)` fill the
-  width; both are as wide as their label otherwise. `CopyableText(inline: true)` and `CopyButton` copy
+- Buttons: `Button` takes an `icon` from `Ico` and is drawn disabled while no
+  enabled Action answers its `intent`. `expand: true` fills the width; it is as
+  wide as its label otherwise. `CopyableText(inline: true)` and `CopyButton` copy
   an identifier. `Keycap` and `KeyChord` draw shortcuts.
 - Code entry: `CodeField` takes upper-case letters and digits in `groups`
   (`[4, 4, 4, 4]`) and inserts the separators as the person types or pastes.

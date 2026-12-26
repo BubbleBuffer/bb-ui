@@ -264,7 +264,7 @@ class ListRow extends StatelessWidget {
             Icon20(
               Ico.check,
               size: IconSize.md,
-              color: on ? c.accentText : c.textDisabled,
+              color: on ? c.accentInk : c.textDisabled,
             ),
           ],
         ],

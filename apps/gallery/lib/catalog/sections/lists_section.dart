@@ -193,7 +193,7 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
               icon: Ico.page,
               trailingAlwaysVisible: true,
               trailing: [
-                IconBtn(
+                Button.icon(
                   Ico.more,
                   size: ControlSize.xs,
                   semanticLabel: 'More',

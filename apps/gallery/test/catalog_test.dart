@@ -245,6 +245,6 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, 'Spinner');
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Spinner'), findsWidgets);
-    expect(find.text('PrimaryButton'), findsNothing);
+    expect(find.text('Button'), findsNothing);
   });
 }

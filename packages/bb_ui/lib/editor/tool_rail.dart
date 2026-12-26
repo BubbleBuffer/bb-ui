@@ -153,7 +153,7 @@ class ToolButton extends StatelessWidget {
     final ink = !enabled
         ? c.textDisabled
         : selected
-        ? c.accentText
+        ? c.accentInk
         : c.iconSecondary;
     return Pressable(
       intent: intent,

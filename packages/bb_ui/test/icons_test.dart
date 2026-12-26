@@ -39,11 +39,11 @@ void main() {
 
     final apricot = c.palette.spaceApricot;
     expect(await bean(Icon20(Ico.home, color: c.textPrimary)), apricot);
-    expect(await bean(Icon20(Ico.home, color: c.accentText)), isNull);
+    expect(await bean(Icon20(Ico.home, color: c.accentInk)), isNull);
     expect(await bean(Icon20(Ico.home, color: c.textDisabled)), isNull);
     // The light ink of an accent fill is the text colour, so the button has to
     // say that its icon stays in one colour.
-    expect(c.accentInk, c.textPrimary);
+    expect(c.onAccent, c.textPrimary);
     const go = Run(_nothing);
     final onFill = Button.primary(label: 'Go', icon: Ico.home, intent: go);
     final onSheet = Button.secondary(label: 'Go', icon: Ico.home, intent: go);

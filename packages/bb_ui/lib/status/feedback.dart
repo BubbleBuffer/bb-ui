@@ -117,7 +117,7 @@ class NoticeBanner extends StatelessWidget {
             if (intent != null)
               Padding(
                 padding: const EdgeInsets.only(left: Space.xxs),
-                child: IconBtn(
+                child: Button.icon(
                   Ico.close,
                   glyph: IconSize.sm,
                   semanticLabel: 'Dismiss',
@@ -259,9 +259,7 @@ class ToastCard extends StatelessWidget {
                           color: c.pawBg,
                           borderRadius: context.shape.field,
                         ),
-                        child: Center(
-                          child: Icon20(icon!, color: c.accentText),
-                        ),
+                        child: Center(child: Icon20(icon!, color: c.accentInk)),
                       ),
                       const Gap(Space.md),
                     ],

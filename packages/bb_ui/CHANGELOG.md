@@ -8,16 +8,27 @@ Nothing breaks: change the tag.
   trailing widget, several lines, busy, disabled and a secret text with a button
   that shows it. It is as tall as a filled button, needs no controller, and
   calls `onBlur` with the text when the focus leaves.
-- `SettingsField` and `ObscuredField` forward to `Field`. An `ObscuredField` has
-  the show button, a hidden text cannot be copied, and the frame of a wrong
+- One name for each control. `PrimaryButton`, `SecondaryButton`, `OutlineButton`,
+  `TextBtn`, `IconBtn` and `DialogButton` are gone; use `Button` and its presets.
+  `SettingsField` and `ObscuredField` are gone; use `Field`. `Button` no longer
+  has `markAs` and `controlKey`.
+- One meaning for each colour name. In `AppColors`, accent-coloured text is
+  `accentInk` (was `accentText`) and ink on an accent fill is `onAccent` (was
+  `accentInk`), as in `BbTheme`. The shadows are `shadow`, `shadowHover` and
+  `shadowStack`, and the rail that is dark in both themes is `darkRail…`. No
+  colour value changed.
+- `dart run bb_lints:migrate --only controls` moves an app to all of these. See
+  [docs/migration-0.37.md](../../docs/migration-0.37.md).
+- `DisplayPicker` and `BbSlider` follow a `Run`: a failure shows on both, and the
+  picker shows a spinner on the picked row until it is done.
+- A hidden text in a `Field` cannot be copied, and the frame of a wrong
   text is as thick as any other frame. A tap anywhere in the frame, a
   `SearchField`'s too, goes to the text.
 - `PlainField` can be disabled (`enabled`) and hide its text (`obscured`,
   `revealed`). `FieldFrame` takes a `minHeight` to grow from, and `danger`.
 - A `Button` without a `size` fits the density. Filled and outlined buttons are
   36 px high (they were 44) and 48 on a touch device; quiet and icon-only ones
-  stay 28 and are 36 on a touch device. The older names (`PrimaryButton`,
-  `TextBtn`, `IconBtn`) keep their sizes.
+  stay 28 and are 36 on a touch device.
 - A control whose `Run` fails shakes and wears a danger outline for a moment,
   and tells a screen reader. The error still reaches the app.
 - `Run(download, id: file)` names an action. Two `Run`s with one `id` are the

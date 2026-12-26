@@ -164,94 +164,6 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
         'and show button for a password.',
   ),
   CatalogEntry(
-    'SettingsField',
-    (context, _) => Examples([
-      Example(
-        'Empty',
-        Typed(
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(controller: controller, placeholder: 'Name'),
-          ),
-        ),
-      ),
-      Example(
-        'Filled',
-        Typed(
-          initial: 'Sample collection',
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(controller: controller),
-          ),
-        ),
-      ),
-      Example(
-        'Mono',
-        Typed(
-          initial: 'bb_ui/0.17',
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(controller: controller, mono: true),
-          ),
-        ),
-      ),
-      Example(
-        'With label',
-        Typed(
-          initial: 'Sample collection',
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(controller: controller, label: 'Name'),
-          ),
-        ),
-      ),
-      Example(
-        'With label and error',
-        Typed(
-          initial: 'Sample collection',
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(
-              controller: controller,
-              label: 'Name',
-              error: 'Already in use',
-            ),
-          ),
-        ),
-      ),
-      Example(
-        'With trailing button',
-        Typed(
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(
-              controller: controller,
-              placeholder: 'Collection URL',
-              trailing: TextBtn('Paste', intent: pressed),
-            ),
-          ),
-        ),
-      ),
-      Example(
-        'Read only',
-        Typed(
-          initial: 'Sample collection',
-          builder: (context, controller, _) => Stage(
-            width: Widths.dialog,
-            child: SettingsField(
-              controller: controller,
-              label: 'Name',
-              readOnly: true,
-            ),
-          ),
-        ),
-      ),
-    ]),
-    summary:
-        'The older field of the settings screens: a Field at the height of '
-        'a settings row.',
-  ),
-  CatalogEntry(
     'PlainField',
     (context, _) => Examples([
       Example(
@@ -383,31 +295,6 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
     summary:
         'The search box with a magnifier before the text and a clear '
         'button when it has text.',
-  ),
-  CatalogEntry(
-    'ObscuredField',
-    (context, _) => Examples([
-      Example(
-        'Empty',
-        Typed(
-          builder: (context, controller, _) => SizedBox(
-            width: Widths.dialog,
-            child: ObscuredField(controller: controller),
-          ),
-        ),
-      ),
-      Example(
-        'Typed',
-        Typed(
-          initial: 'correct horse',
-          builder: (context, controller, _) => SizedBox(
-            width: Widths.dialog,
-            child: ObscuredField(controller: controller),
-          ),
-        ),
-      ),
-    ]),
-    summary: 'The older field for a passphrase: a Field that hides its text.',
   ),
   CatalogEntry(
     'CopyableText',

@@ -239,7 +239,7 @@ class _AppTooltipState extends State<AppTooltip>
                   color: c.bgElevated,
                   borderRadius: BorderRadius.circular(Radii.md),
                   border: Border.all(color: c.borderSubtle),
-                  boxShadow: c.seamHover,
+                  boxShadow: c.shadowHover,
                 ),
                 child: Text.rich(
                   TextSpan(

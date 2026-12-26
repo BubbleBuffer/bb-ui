@@ -293,8 +293,8 @@ class _CommandPaletteState extends State<CommandPalette> {
                           ),
                         ),
                         if (full)
-                          TextBtn(
-                            'Cancel',
+                          Button.quiet(
+                            label: 'Cancel',
                             key: const ValueKey('palette-cancel'),
                             size: ControlSize.xl,
                             intent: Run(widget.onClose),

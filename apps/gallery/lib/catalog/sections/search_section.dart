@@ -91,7 +91,7 @@ final searchSection = CatalogSection('search', 'Search', [
         Live<bool>(
           initial: false,
           builder: (context, shown, show) => !shown
-              ? SecondaryButton(label: 'Show panel', intent: show(true))
+              ? Button.secondary(label: 'Show panel', intent: show(true))
               : Stage(
                   width: Widths.palette,
                   height: Sample.panelStage,
@@ -340,7 +340,7 @@ final searchSection = CatalogSection('search', 'Search', [
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: Space.sm,
               children: [
-                SecondaryButton(
+                Button.secondary(
                   label: 'Open palette',
                   intent: const OpenCommandPaletteIntent(),
                 ),

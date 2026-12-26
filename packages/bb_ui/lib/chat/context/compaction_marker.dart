@@ -113,8 +113,8 @@ class CompactionMarker extends StatelessWidget {
               if (onView != null && !running)
                 TouchRoom(
                   tall: true,
-                  child: TextBtn(
-                    'View',
+                  child: Button.quiet(
+                    label: 'View',
                     color: t.ink,
                     size: ControlSize.xs,
                     intent: Run(onView!),

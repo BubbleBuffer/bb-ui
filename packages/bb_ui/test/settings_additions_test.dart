@@ -47,7 +47,7 @@ void main() {
     addTearDown(controller.dispose);
     await _pump(
       tester,
-      SettingsField(
+      Field(
         controller: controller,
         label: 'Host',
         error: 'Not a host',

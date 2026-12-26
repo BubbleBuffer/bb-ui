@@ -190,8 +190,10 @@ class _PrimitiveGalleryState extends State<PrimitiveGallery> {
                             'UI primitives',
                             style: tsDisplay(context.type.h1, c.textPrimary),
                           ),
-                          TextBtn(
-                            c.dark ? 'Use light theme' : 'Use dark theme',
+                          Button.quiet(
+                            label: c.dark
+                                ? 'Use light theme'
+                                : 'Use dark theme',
                             key: const ValueKey('theme-toggle'),
                             intent: const ToggleThemeIntent(),
                             size: ControlSize.xl,
@@ -210,24 +212,24 @@ class _PrimitiveGalleryState extends State<PrimitiveGallery> {
                         runSpacing: Space.md,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          PrimaryButton(
+                          Button.primary(
                             label: 'Add sample',
                             size: ControlSize.xxl,
                             intent: const AddSampleIntent(),
                           ),
                           SizedBox(
                             width: Specimen.buttonWidth,
-                            child: SecondaryButton(
+                            child: Button.secondary(
                               label: 'Reset',
                               size: ControlSize.xxl,
                               intent: const ResetSamplesIntent(),
                             ),
                           ),
-                          const OutlineButton(
+                          const Button.secondary(
                             label: 'Unavailable',
                             intent: UnavailableIntent(),
                           ),
-                          IconBtn(
+                          Button.icon(
                             Ico.check,
                             size: ControlSize.xxl,
                             semanticLabel: 'Add with icon',
@@ -249,7 +251,7 @@ class _PrimitiveGalleryState extends State<PrimitiveGallery> {
                       Semantics(
                         label: 'Collection name',
                         textField: true,
-                        child: SettingsField(
+                        child: Field(
                           controller: _name,
                           placeholder: 'Name a collection',
                           onChanged: (_) => setState(() {}),

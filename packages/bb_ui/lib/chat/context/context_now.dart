@@ -584,8 +584,8 @@ class ContextDetail extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: TouchRoom(
-                  child: TextBtn(
-                    'Show the original messages',
+                  child: Button.quiet(
+                    label: 'Show the original messages',
                     icon: Ico.history,
                     color: t.ink,
                     size: ControlSize.xs,
