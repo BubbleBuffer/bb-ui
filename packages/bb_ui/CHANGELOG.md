@@ -48,8 +48,8 @@ Moving an app: `docs/migration-0.38.md`.
 - The kit's own widgets use `Run`. A chat callback that returns a future, such
   as an `async` `onTap`, now shows the button busy until it is done, and a small
   control in the chat no longer has the identifier `LocalIntent`.
-- A short message of the user in a chat ends at the right edge, as a long one
-  does. On a phone it sat in the middle.
+- A message of the user in a chat ends at the right edge at every width. On a
+  phone, and without "Rewind from here" beside it, it sat in the middle.
 - While the rail covers the chat on a compact screen, the focus and a screen
   reader stay out of the chat. The focus comes back when the rail closes.
 - By touch, a control fills a width its parent sets, as it does with a pointer.
