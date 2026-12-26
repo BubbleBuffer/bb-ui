@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.37.0
+
+Nothing breaks: change the tag.
 
 - A control whose `Run` fails shakes and wears a danger outline for a moment,
   and tells a screen reader. The error still reaches the app.
