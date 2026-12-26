@@ -50,6 +50,10 @@ Moving an app: `docs/migration-0.38.md`.
 - While the rail covers the chat on a compact screen, the focus and a screen
   reader stay out of the chat. The focus comes back when the rail closes.
 - By touch, a control fills a width its parent sets, as it does with a pointer.
+- Eleven more icons, for tables and the properties of a page: `messageAlert`,
+  `funnel`, `sort`, `status`, `letters` (Aa), `hash`, `select`, `phone` (a
+  receiver; `smartphone` is the device), `arrowUpRight`, `sigma` and
+  `clockPen` (time of the last edit).
 
 ## 0.37.0
 

@@ -196,6 +196,17 @@ enum Ico {
   user(drawn.user, art: motion.user, action: 'nod'),
   users(drawn.users, art: motion.users, action: 'hop'),
   wifi(drawn.wifi, art: motion.wifi, action: 'pulse'),
+  messageAlert(drawn.messageAlert),
+  funnel(drawn.funnel),
+  sort(drawn.sort),
+  status(drawn.status),
+  letters(drawn.letters),
+  hash(drawn.hash),
+  select(drawn.select),
+  phone(drawn.handset),
+  arrowUpRight(drawn.arrowUpRight),
+  sigma(drawn.sigma),
+  clockPen(drawn.clockEdit),
   bubbles(drawn.bubbles, art: motion.bubbles, action: 'tilt'),
   baron(drawn.baron, art: motion.baron, action: 'slow-blink');
 
