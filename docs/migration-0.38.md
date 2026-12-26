@@ -43,6 +43,9 @@ height back. The area of a quiet or icon-only one takes no room.
 A finder such as `find.byType(IconBtn)` becomes `find.byType(Button)`, which can
 match more. Look a button up by its key, label or intent instead.
 
+A small control in the chat no longer has the identifier `LocalIntent`. A test
+that looks one up by it uses the control's label or key.
+
 ## Colours
 
 `accentInk` was ink on an accent fill in `AppColors` and accent-coloured text in

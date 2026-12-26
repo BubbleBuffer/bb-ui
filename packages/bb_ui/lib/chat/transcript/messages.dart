@@ -134,7 +134,7 @@ class _UserBubbleState extends State<UserBubble> {
     final chips = message.refs
         .where((r) => r.start == null)
         .toList(growable: false);
-    return MouseRegion(
+    final column = MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: Column(
@@ -212,6 +212,13 @@ class _UserBubbleState extends State<UserBubble> {
           ),
         ],
       ),
+    );
+    // Takes the whole width: a parent that centres its child, as the
+    // transcript does, would put a short message in the middle.
+    return Align(
+      alignment: Alignment.centerRight,
+      heightFactor: 1,
+      child: column,
     );
   }
 }
