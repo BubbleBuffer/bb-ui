@@ -7,4 +7,3 @@ PickerGroup
 QrFrame
 SectionHeader
 SectionLabel
-SwatchGrid
