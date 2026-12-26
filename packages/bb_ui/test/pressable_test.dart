@@ -380,7 +380,10 @@ void main() {
     late Completer<void> saving;
     await _pump(
       t,
-      Button.primary(label: 'Save', intent: Run(() => (saving = Completer()).future)),
+      Button.primary(
+        label: 'Save',
+        intent: Run(() => (saving = Completer()).future),
+      ),
     );
     String value() => t.getSemantics(find.text('Save')).value;
     final errors = <Object>[];

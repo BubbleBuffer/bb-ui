@@ -93,7 +93,8 @@ void main() {
       for (final tint in [t.constructive, t.danger]) {
         final back = Color.alphaBlend(tint, t.surface2).computeLuminance();
         final ink = t.ink.computeLuminance();
-        final contrast = (math.max(back, ink) + .05) / (math.min(back, ink) + .05);
+        final contrast =
+            (math.max(back, ink) + .05) / (math.min(back, ink) + .05);
         expect(contrast, greaterThan(4.5));
       }
     }
