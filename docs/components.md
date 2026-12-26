@@ -2648,6 +2648,26 @@ A named icon at a chosen size, with apricot details in plain ink.
   <img src="../apps/gallery/test/goldens/components/Icon20/on-an-accent-and-disabled_light.png" alt="Icon20, On an accent and disabled">
 </picture>
 
+### MotionArtView
+
+An artwork from a JSON file that moves between states, plays actions and repeats loops.
+
+Also: MotionArt, MotionArtController
+
+#### State, loop and action
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MotionArtView/state-loop-and-action_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MotionArtView/state-loop-and-action_light.png" alt="MotionArtView, State, loop and action">
+</picture>
+
+#### Other ink and accent
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MotionArtView/other-ink-and-accent_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MotionArtView/other-ink-and-accent_light.png" alt="MotionArtView, Other ink and accent">
+</picture>
+
 ## Colours
 
 ### AppColors

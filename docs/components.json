@@ -1184,6 +1184,20 @@
       ]
     },
     {
+      "name": "MotionArtView",
+      "group": "icons",
+      "groupTitle": "Icons",
+      "summary": "An artwork from a JSON file that moves between states, plays actions and repeats loops.",
+      "also": [
+        "MotionArt",
+        "MotionArtController"
+      ],
+      "examples": [
+        "State, loop and action",
+        "Other ink and accent"
+      ]
+    },
+    {
       "name": "AppColors",
       "group": "colours",
       "groupTitle": "Colours",
