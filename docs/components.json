@@ -165,10 +165,30 @@
       ]
     },
     {
+      "name": "Field",
+      "group": "fields",
+      "groupTitle": "Fields",
+      "summary": "The framed text field, with an optional label, hint, error, icon and show button for a password.",
+      "also": [],
+      "examples": [
+        "Empty",
+        "With hint",
+        "With error",
+        "Leading icon and trailing button",
+        "Mono",
+        "Password",
+        "Busy",
+        "Read only",
+        "Disabled",
+        "Several lines",
+        "Beside a button"
+      ]
+    },
+    {
       "name": "SettingsField",
       "group": "fields",
       "groupTitle": "Fields",
-      "summary": "A bordered single-line text field, with optional label, error and trailing button.",
+      "summary": "The older field of the settings screens: a Field at the height of a settings row.",
       "also": [],
       "examples": [
         "Empty",
@@ -211,7 +231,7 @@
       "name": "ObscuredField",
       "group": "fields",
       "groupTitle": "Fields",
-      "summary": "A field that hides what is typed, for entering a passphrase.",
+      "summary": "The older field for a passphrase: a Field that hides its text.",
       "also": [],
       "examples": [
         "Empty",

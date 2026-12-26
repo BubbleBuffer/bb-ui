@@ -7,6 +7,163 @@ const _twoLines = 2, _threeLines = 3, _fourLines = 4;
 
 final fieldsSection = CatalogSection('fields', 'Fields', [
   CatalogEntry(
+    'Field',
+    (context, _) => Examples([
+      Example(
+        'Empty',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              placeholder: 'Name of the collection',
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'With hint',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              hint: 'Everyone in the team sees it',
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'With error',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              hint: 'Everyone in the team sees it',
+              error: 'Already in use',
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Leading icon and trailing button',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              placeholder: 'Collection URL',
+              leading: Ico.link,
+              trailing: Button.quiet(
+                label: 'Paste',
+                intent: pressed,
+                size: ControlSize.sm,
+              ),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Mono',
+        Typed(
+          initial: 'bb_ui/0.17',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(controller: controller, mono: true),
+          ),
+        ),
+      ),
+      Example(
+        'Password',
+        Typed(
+          initial: 'correct horse',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Password',
+              obscured: true,
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Busy',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: TickerMode(
+              enabled: false,
+              child: Field(controller: controller, label: 'Name', busy: true),
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Read only',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(controller: controller, label: 'Name', readOnly: true),
+          ),
+        ),
+      ),
+      Example(
+        'Disabled',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(controller: controller, label: 'Name', enabled: false),
+          ),
+        ),
+      ),
+      Example(
+        'Several lines',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Notes',
+              placeholder: 'Notes',
+              minLines: _twoLines,
+              maxLines: _fourLines,
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Beside a button',
+        Typed(
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Field(controller: controller, placeholder: 'Address'),
+                ),
+                const Gap(Space.sm),
+                Button.primary(label: 'Add', intent: pressed),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ]),
+    summary:
+        'The framed text field, with an optional label, hint, error, icon '
+        'and show button for a password.',
+  ),
+  CatalogEntry(
     'SettingsField',
     (context, _) => Examples([
       Example(
@@ -91,8 +248,8 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
       ),
     ]),
     summary:
-        'A bordered single-line text field, with optional label, error '
-        'and trailing button.',
+        'The older field of the settings screens: a Field at the height of '
+        'a settings row.',
   ),
   CatalogEntry(
     'PlainField',
@@ -250,7 +407,7 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
         ),
       ),
     ]),
-    summary: 'A field that hides what is typed, for entering a passphrase.',
+    summary: 'The older field for a passphrase: a Field that hides its text.',
   ),
   CatalogEntry(
     'CopyableText',

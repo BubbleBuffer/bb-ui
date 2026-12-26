@@ -11,6 +11,7 @@ export 'devices.dart';
 export 'editor/color_picker.dart';
 export 'navigation/dpad_focus.dart';
 export 'status/feedback.dart';
+export 'fields/field.dart';
 export 'fields/fields.dart';
 export 'foundation/hover.dart';
 export 'icons/bubble_icons.dart';

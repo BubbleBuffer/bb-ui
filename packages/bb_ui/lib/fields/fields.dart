@@ -9,6 +9,8 @@ import '../icons/icons.dart';
 import '../foundation/selection.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
+import 'field.dart';
+import 'field_box.dart';
 
 /// A text field with a placeholder, built on EditableText. One line by
 /// default; [maxLines] above 1 wraps the text and grows the field up to that
@@ -33,7 +35,11 @@ class PlainField extends StatefulWidget {
     this.minLines,
     this.maxLines = 1,
     this.readOnly = false,
-  }) : assert(minLines == null || minLines <= maxLines);
+    this.enabled = true,
+    this.obscured = false,
+    this.revealed = false,
+  }) : assert(minLines == null || minLines <= maxLines),
+       assert(!obscured || maxLines == 1);
   final TextEditingController controller;
   final FocusNode focusNode;
   final TextStyle style;
@@ -69,6 +75,16 @@ class PlainField extends StatefulWidget {
   /// The text can be focused and copied but not changed.
   final bool readOnly;
 
+  /// False takes the field out of the focus order; its text does not change.
+  final bool enabled;
+
+  /// The text is secret: hidden, not copied, and never learned from by the
+  /// keyboard.
+  final bool obscured;
+
+  /// Shows the text of an [obscured] field for now.
+  final bool revealed;
+
   @override
   State<PlainField> createState() => _PlainFieldState();
 }
@@ -101,6 +117,8 @@ class _PlainFieldState extends State<PlainField> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final multiline = widget.maxLines != 1;
+    final hidden = widget.obscured && !widget.revealed;
+    final learns = widget.autocorrect && !widget.obscured;
     // One node: the field's own text-field node merges the label with tap and
     // focus, so an unfocused field can be found and focused.
     final field = Stack(
@@ -146,14 +164,21 @@ class _PlainFieldState extends State<PlainField> {
                 (multiline ? TextInputAction.newline : TextInputAction.search),
             inputFormatters: widget.inputFormatters,
             textCapitalization: widget.textCapitalization,
-            autocorrect: widget.autocorrect,
-            enableSuggestions: widget.autocorrect,
+            autocorrect: learns,
+            enableSuggestions: learns,
+            obscureText: hidden,
+            enableInteractiveSelection: !hidden,
             keyboardType:
                 widget.keyboardType ??
-                (multiline ? TextInputType.multiline : null),
-            minLines: widget.minLines,
+                (widget.obscured
+                    ? TextInputType.visiblePassword
+                    : multiline
+                    ? TextInputType.multiline
+                    : null),
+            // Without one EditableText starts at maxLines and never grows.
+            minLines: widget.minLines ?? 1,
             maxLines: widget.maxLines,
-            readOnly: widget.readOnly,
+            readOnly: widget.readOnly || !widget.enabled,
           ),
         ),
       ],
@@ -161,23 +186,27 @@ class _PlainFieldState extends State<PlainField> {
     final leading = widget.leading;
     return Semantics(
       label: widget.semanticLabel ?? widget.placeholder,
-      onTap: widget.focusNode.requestFocus,
-      onFocus: widget.focusNode.requestFocus,
-      child: leading == null
-          ? field
-          : Row(
-              children: [
-                ExcludeSemantics(
-                  child: Icon20(
-                    leading,
-                    size: IconSize.sm,
-                    color: c.iconTertiary,
+      enabled: widget.enabled,
+      onTap: widget.enabled ? widget.focusNode.requestFocus : null,
+      onFocus: widget.enabled ? widget.focusNode.requestFocus : null,
+      child: ExcludeFocus(
+        excluding: !widget.enabled,
+        child: leading == null
+            ? field
+            : Row(
+                children: [
+                  ExcludeSemantics(
+                    child: Icon20(
+                      leading,
+                      size: IconSize.sm,
+                      color: c.iconTertiary,
+                    ),
                   ),
-                ),
-                const Gap(Space.sm),
-                Expanded(child: field),
-              ],
-            ),
+                  const Gap(Space.sm),
+                  Expanded(child: field),
+                ],
+              ),
+      ),
     );
   }
 }
@@ -203,42 +232,37 @@ class SearchField extends StatelessWidget {
     final c = context.colors;
     final ty = context.type;
     final m = context.metrics;
-    return FieldFrame(
-      height: m.field.height,
-      padding: EdgeInsets.symmetric(horizontal: m.padX),
-      child: Row(
-        children: [
-          Icon20(Ico.search, size: m.iconSmall, color: c.iconTertiary),
-          Gap(m.iconGap),
-          Expanded(
-            child: PlainField(
-              key: fieldKey,
-              controller: controller,
-              focusNode: focusNode,
-              style: ts(ty.item, c.textPrimary, weight: Weight.regular),
-              placeholder:
-                  placeholder ??
-                  (context.sizeClass.isCompact ? 'Search' : 'Search pages…'),
-              onChanged: onChanged,
-            ),
-          ),
-          ListenableBuilder(
-            listenable: controller,
-            builder: (context, _) => controller.text.isEmpty
-                ? const SizedBox.shrink()
-                : IconBtn(
-                    Ico.close,
-                    intent: Run(() {
-                      controller.clear();
-                      onChanged('');
-                    }),
-                    size: ControlSize.xs,
-                    glyph: IconSize.xs,
-                    color: c.iconTertiary,
-                    semanticLabel: 'Clear search',
-                  ),
-          ),
-        ],
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) => FieldBox(
+        height: m.field.height,
+        padding: EdgeInsets.symmetric(horizontal: m.padX),
+        gap: m.iconGap,
+        focusNode: focusNode,
+        leading: Icon20(Ico.search, size: m.iconSmall, color: c.iconTertiary),
+        input: PlainField(
+          key: fieldKey,
+          controller: controller,
+          focusNode: focusNode,
+          style: ts(ty.item, c.textPrimary, weight: Weight.regular),
+          placeholder:
+              placeholder ??
+              (context.sizeClass.isCompact ? 'Search' : 'Search pages…'),
+          onChanged: onChanged,
+        ),
+        trailing: controller.text.isEmpty
+            ? null
+            : IconBtn(
+                Ico.close,
+                intent: Run(() {
+                  controller.clear();
+                  onChanged('');
+                }),
+                size: ControlSize.xs,
+                glyph: IconSize.xs,
+                color: c.iconTertiary,
+                semanticLabel: 'Clear search',
+              ),
       ),
     );
   }
@@ -250,10 +274,19 @@ class FieldFrame extends StatefulWidget {
     super.key,
     required this.child,
     this.height,
+    this.minHeight,
+    this.danger = false,
     this.padding = const EdgeInsets.symmetric(horizontal: Space.sm),
   });
   final Widget child;
   final double? height;
+
+  /// The least height of a frame that grows with its content; without it, and
+  /// without a [height], the frame fills the room it has.
+  final double? minHeight;
+
+  /// Draws the border in the danger colour: the text is not right.
+  final bool danger;
   final EdgeInsetsGeometry padding;
   @override
   State<FieldFrame> createState() => _FieldFrameState();
@@ -283,12 +316,17 @@ class _FieldFrameState extends State<FieldFrame> {
             curve: Motion.ease,
             height: widget.height,
             padding: widget.padding,
-            alignment: Alignment.centerLeft,
+            constraints: BoxConstraints(minHeight: widget.minHeight ?? 0),
+            alignment: widget.minHeight == null ? Alignment.centerLeft : null,
             decoration: BlockDecoration(
               color: c.bgSecondary,
               borderRadius: context.shape.field,
               border: Border.all(
-                color: _hover ? c.threadStrong : c.thread,
+                color: widget.danger
+                    ? c.palette.dangerInk
+                    : _hover
+                    ? c.threadStrong
+                    : c.thread,
                 width: Stroke.bold,
               ),
             ),
@@ -321,12 +359,9 @@ class _FieldFocusRing extends CustomPainter {
       old.color != color || old.radius != radius;
 }
 
-/// A framed single-line field that hides what is typed, for passphrases.
-///
-/// Built like [PlainField] with hiding on and every learning feature off: no
-/// suggestions, no autocorrect, and no copying or cutting of the hidden text.
-/// The caller owns [controller] and [focusNode] is optional.
-class ObscuredField extends StatefulWidget {
+/// A [Field] for a passphrase; kept until apps have moved to
+/// `Field(obscured: true)`.
+class ObscuredField extends StatelessWidget {
   const ObscuredField({
     super.key,
     required this.controller,
@@ -350,89 +385,16 @@ class ObscuredField extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<ObscuredField> createState() => _ObscuredFieldState();
-}
-
-class _ObscuredFieldState extends State<ObscuredField> {
-  FocusNode? _own;
-  FocusNode get _focus => widget.focusNode ?? (_own ??= FocusNode());
-
-  @override
-  void initState() {
-    super.initState();
-    widget.controller.addListener(_changed);
-  }
-
-  @override
-  void didUpdateWidget(ObscuredField old) {
-    super.didUpdateWidget(old);
-    if (old.controller != widget.controller) {
-      old.controller.removeListener(_changed);
-      widget.controller.addListener(_changed);
-    }
-  }
-
-  @override
-  void dispose() {
-    widget.controller.removeListener(_changed);
-    _own?.dispose();
-    super.dispose();
-  }
-
-  void _changed() => setState(() {});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final style = ts(context.type.body, c.textPrimary);
-    return Semantics(
-      label: widget.semanticLabel ?? widget.placeholder,
-      onTap: _focus.requestFocus,
-      onFocus: _focus.requestFocus,
-      child: FieldFrame(
-        height: context.metrics.listRow.height,
-        padding: const EdgeInsets.symmetric(horizontal: Space.md),
-        child: Stack(
-          alignment: Alignment.centerLeft,
-          children: [
-            if (widget.controller.text.isEmpty)
-              ExcludeSemantics(
-                child: IgnorePointer(
-                  child: Text(
-                    widget.placeholder,
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                    style: style.copyWith(color: c.textTertiary),
-                  ),
-                ),
-              ),
-            // Rebuilt on focus: EditableText tells semantics whether it is
-            // focused only when it builds.
-            ListenableBuilder(
-              listenable: _focus,
-              builder: (_, _) => EditableText(
-                controller: widget.controller,
-                focusNode: _focus,
-                style: style,
-                cursorColor: c.textPrimary,
-                backgroundCursorColor: c.textTertiary,
-                selectionColor: c.textSelection,
-                cursorWidth: Stroke.regular,
-                autofocus: widget.autofocus,
-                obscureText: true,
-                autocorrect: false,
-                enableSuggestions: false,
-                enableInteractiveSelection: false,
-                keyboardType: TextInputType.visiblePassword,
-                textInputAction: widget.textInputAction,
-                onChanged: widget.onChanged,
-                onSubmitted: widget.onSubmitted,
-                maxLines: 1,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Field(
+    controller: controller,
+    focusNode: focusNode,
+    placeholder: placeholder,
+    autofocus: autofocus,
+    onChanged: onChanged,
+    onSubmitted: onSubmitted,
+    textInputAction: textInputAction,
+    semanticLabel: semanticLabel,
+    obscured: true,
+    size: context.metrics.listRow,
+  );
 }

@@ -610,9 +610,90 @@ The one button widget: tone, fill and outline properties with primary, secondary
 
 ## Fields
 
+### Field
+
+The framed text field, with an optional label, hint, error, icon and show button for a password.
+
+#### Empty
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/empty_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/empty_light.png" alt="Field, Empty">
+</picture>
+
+#### With hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/with-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/with-hint_light.png" alt="Field, With hint">
+</picture>
+
+#### With error
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/with-error_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/with-error_light.png" alt="Field, With error">
+</picture>
+
+#### Leading icon and trailing button
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/leading-icon-and-trailing-button_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/leading-icon-and-trailing-button_light.png" alt="Field, Leading icon and trailing button">
+</picture>
+
+#### Mono
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/mono_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/mono_light.png" alt="Field, Mono">
+</picture>
+
+#### Password
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/password_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/password_light.png" alt="Field, Password">
+</picture>
+
+#### Busy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/busy_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/busy_light.png" alt="Field, Busy">
+</picture>
+
+#### Read only
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/read-only_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/read-only_light.png" alt="Field, Read only">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/disabled_light.png" alt="Field, Disabled">
+</picture>
+
+#### Several lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/several-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/several-lines_light.png" alt="Field, Several lines">
+</picture>
+
+#### Beside a button
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/beside-a-button_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/beside-a-button_light.png" alt="Field, Beside a button">
+</picture>
+
 ### SettingsField
 
-A bordered single-line text field, with optional label, error and trailing button.
+The older field of the settings screens: a Field at the height of a settings row.
 
 #### Empty
 
@@ -724,7 +805,7 @@ The search box with a magnifier before the text and a clear button when it has t
 
 ### ObscuredField
 
-A field that hides what is typed, for entering a passphrase.
+The older field for a passphrase: a Field that hides its text.
 
 #### Empty
 
