@@ -12,7 +12,12 @@
   same action whatever their functions, and a tap runs the newest one. A control
   stays busy while its action keeps the `id`, and is free as soon as it shows
   another. The control inventory compares `Run`s by `id` too.
-- A control that goes busy keeps the keyboard focus.
+- `Toggle`, `StacksCheckbox`, `SelectButton` and `Segmented` follow a `Run` as
+  a button does: busy while its future is at work, a danger outline when it
+  fails, and disabled, for a screen reader too, without a function. On a touch
+  device a checkbox and a select take taps at the full target height.
+- A control that goes busy keeps the keyboard focus, and so does the segment
+  just chosen, so the arrow keys go on from it.
 - The kit's own widgets use `Run`. A chat callback that returns a future, such
   as an `async` `onTap`, now shows the button busy until it is done, and a small
   control in the chat no longer has the identifier `LocalIntent`.

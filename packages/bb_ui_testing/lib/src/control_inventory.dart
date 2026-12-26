@@ -381,7 +381,9 @@ ControlInventory takeControlInventory(
     final intent = mark.intent;
     if (intent == null) continue;
     final sameType = classes.putIfAbsent(intent.runtimeType, () => []);
-    var index = sameType.indexWhere((other) => other.$1 == intent);
+    // A Run without a function or an id is no action, so it repeats none.
+    final empty = intent is Run && intent.run == null && intent.id == null;
+    var index = empty ? -1 : sameType.indexWhere((other) => other.$1 == intent);
     if (index < 0) {
       sameType.add((intent, nextId++));
       index = sameType.length - 1;
