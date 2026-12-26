@@ -11,8 +11,9 @@ const redactedBlob = '[redacted-blob]';
 /// Either mark, to count or highlight them.
 final RegExp redactionMark = RegExp(r'\[redacted(?:-blob)?\]');
 
-/// Literal secrets shorter than this are ignored: they would blot out
-/// ordinary text.
+/// Literal secrets shorter than this are ignored: hiding every `a` would ruin
+/// the text. Passing one is a mistake, so debug builds assert; a blank one is
+/// just an empty setting.
 const minSecretLength = 4;
 
 const _failed = '[redaction failed]';
@@ -20,19 +21,15 @@ const _failed = '[redaction failed]';
 /// Words that make a name sensitive anywhere inside one of its words.
 final _sensitivePart = RegExp(
   'password|passphrase|passwd|secret|token|proof|ticket|pairing|signature'
-  '|cookie|credential',
+  '|cookie|credential|keycode|keyid',
 );
 
-/// Words that make a name sensitive as a whole word.
+/// Words that make a name sensitive as a whole word. `keyboard` and `keyframe`
+/// are not among them, `key_board` is.
 final _sensitiveWord = RegExp(
   r'^(?:auth.*|psks?|codes?'
   r'|(?:api|access|private|session|device|encryption|signing|shared|master)?'
   r'keys?)$',
-);
-
-/// `keyboard`, `keyframe`, `keycode` and a key's id, in any spelling.
-final _allowed = RegExp(
-  r'(?<![a-z])key[_\-.\s]?(?:board|frame|code|id)s?(?![a-z])',
 );
 
 final _camelHump = RegExp('(?<=[a-z0-9])(?=[A-Z])');
@@ -41,78 +38,121 @@ final _nameBreak = RegExp(r'[_\-.\s]+');
 /// Whether a field called [name] holds something that must never be written.
 bool isSensitiveName(String name) => _sensitiveWords(name).isNotEmpty;
 
+/// The name is judged by its words and as one word, so that neither `passWord`
+/// nor `to_ken` gets through.
 List<String> _sensitiveWords(String name) {
-  final words = name
-      .replaceAll(_camelHump, '_')
-      .toLowerCase()
-      .replaceAll(_allowed, '')
-      .split(_nameBreak);
+  final words = name.replaceAll(_camelHump, '_').toLowerCase();
   return [
-    for (final w in words)
+    for (final w in {...words.split(_nameBreak), _asOneWord(name)})
       if (_sensitiveWord.hasMatch(w) || _sensitivePart.hasMatch(w)) w,
   ];
 }
 
+String _asOneWord(String name) => name.toLowerCase().replaceAll(_nameBreak, '');
+
 /// An exit, status or error code. A pairing code is longer, also when it is
 /// written in groups (`123 456`).
-final _shortNumber = RegExp(r'-?\d{1,3}(?=[.:]?(?:$|\s(?!\d)|[,;&}\])]))');
+final _shortNumber = RegExp(
+  r'-?\d{1,3}(?=[.:]?(?:$|[\r\n]|[ \t](?![ \t]*\d)|[,;&}\])](?!\d)))',
+);
 
 /// Whether the value that starts at [start] in [text] may stay under [name]:
 /// a short number under a name that is sensitive for the word `code` alone.
-bool _isPlainCode(String name, String text, [int start = 0]) =>
-    _sensitiveWords(name).every((w) => w == 'code') &&
-    _shortNumber.matchAsPrefix(text, start) != null;
-
-/// URL parameters are judged more strictly: any `key` inside the name counts.
-bool _isSensitiveParam(String name, String value) {
-  final lower = name.toLowerCase();
-  return lower == 'sig' ||
-      lower.replaceAll(_allowed, '').contains('key') ||
-      isSensitiveName(name) && !_isPlainCode(name, value);
+bool _isPlainCode(String name, String text, [int start = 0]) {
+  final words = _sensitiveWords(name).toSet();
+  return words.length == 1 &&
+      words.single == 'code' &&
+      !_asOneWord(name).contains('key') &&
+      _shortNumber.matchAsPrefix(text, start) != null;
 }
 
-final _userInfo = RegExp(r'(://)[^\s/@:"]*:[^\s/@"]*@');
-final _urlParam = RegExp(r'''([?&#;]([\w.\-]+)=)([^&\s#"'<>]*)''');
+/// URL parameters are judged more strictly: any `key` inside the name counts.
+bool _isSensitiveParam(String name) {
+  final word = _asOneWord(name);
+  return word == 'sig' || word.contains('key') || isSensitiveName(name);
+}
 
-/// The rest of an Authorization line. A Bearer value is one word, so what
-/// follows it stays.
-final _authorization = RegExp(
-  r'(authorization(?!\s*[:=]\s*\[redacted)\s*[:=]\s*)'
-  r'(?:(bearer\s+)[^\s"<>]+|[^\r\n]+)',
-  caseSensitive: false,
-);
-final _bearer = RegExp(r'\bbearer\s+[^\s"<>]+', caseSensitive: false);
-
-/// `pairing key abc`, also without a colon.
-final _pairingKey = RegExp(
-  r'(\bpairing[ _-]?key(?!\s*[:=]?\s*\[redacted)\s*[:=]?\s+)[^\s"<>]+',
-  caseSensitive: false,
-);
-
-/// `"name":` in JSON, and what a plain value or string there looks like.
-final _jsonName = RegExp(r'"([\w.\-]+)"\s*:\s*');
-final _jsonString = RegExp(r'"(?:[^"\\]|\\.)*"?');
-final _jsonPlain = RegExp(r'[^\s,}\]]+');
-
-/// The name and separator of `name=value` or `name: value`. The value is
-/// matched apart, so one that holds a pair itself (`failed: token=abc`) is
-/// still looked into.
-final _pairName = RegExp(r'(?<![\w.\-])([A-Za-z][\w.\-]*)\s*[=:]\s*');
-final _pairValue = RegExp(
-  r'''\[redacted(?:-blob)?\]|"[^"]*"|'[^']*'|[^\s,;&}\])"']+''',
-);
-final _bearerMark = RegExp(r'bearer \[redacted', caseSensitive: false);
+final _userInfo = RegExp(r'(?<=://)[^\s/@:"]*:[^\s/@"]*(?=@)');
 
 /// Hashes and keys in hex.
 final _longHex = RegExp('[0-9a-fA-F]{64,}');
 final _blob = RegExp(r'[A-Za-z0-9+/_=\-]{40,}');
 final _blobNoSlash = RegExp(r'[A-Za-z0-9+_=\-]{40,}');
 
+/// A secret with a label in front. Only the label is matched while scanning, so
+/// a label inside the value of another one is found too.
+class _Labelled {
+  _Labelled(this.label, this.value, {this.quoted, this.hides});
+
+  final RegExp label;
+
+  /// A run of characters: wherever in it one starts to read, it ends at the
+  /// same place.
+  final RegExp value;
+
+  /// Tried before [value]: a value that may have spaces.
+  final RegExp? quoted;
+
+  /// Whether the name in the label, its first group, hides the value. Null:
+  /// the label always does.
+  final bool Function(String name)? hides;
+}
+
+final _labelled = [
+  // The rest of the line, whatever the scheme.
+  _Labelled(
+    RegExp(r'authorization\s*[:=]\s*', caseSensitive: false),
+    RegExp(r'[^\r\n]+'),
+  ),
+  _Labelled(RegExp(r'bearer\s+', caseSensitive: false), RegExp(r'[^\s"<>]+')),
+  // `pairing key abc`, also without a colon.
+  _Labelled(
+    RegExp(r'\bpairing[ _-]?key\s*[:=]?\s+', caseSensitive: false),
+    RegExp(r'[^\s"<>]+'),
+  ),
+  _Labelled(
+    RegExp(r'[?&#;]([\w.\-]+)='),
+    RegExp(r'[^&\s#"<>]+'),
+    hides: _isSensitiveParam,
+  ),
+  // JSON inside a JSON string: `{\"name\":\"value\",\"name\":1}`.
+  _Labelled(
+    RegExp(r'(?<!\\)\\+"([\w.\-]+)\\+"\s*:\s*\\+"'),
+    RegExp(r'(?:[^"\\]|\\+[^"\\])+'),
+    hides: isSensitiveName,
+  ),
+  _Labelled(
+    RegExp(r'(?<!\\)\\+"([\w.\-]+)\\+"\s*:\s*'),
+    RegExp(r'(?:\[redacted(?:-blob)?\]|[^\s,}\]\\"])+'),
+    hides: isSensitiveName,
+  ),
+  // `name=value` and `name: value`. A mark belongs to the value, so text that
+  // was redacted before is read the same way again.
+  _Labelled(
+    RegExp(r'(?<![\w.\-])([A-Za-z][\w.\-]*)\s*[=:]\s*'),
+    RegExp(r"""["']?(?:\[redacted(?:-blob)?\]|[^\s,;&}\])"'])+"""),
+    // A quote that never closes takes the rest of the line, and a code may be
+    // written in groups: `123 456`.
+    quoted: RegExp(
+      r"""\\*"(?:[^"]*"|[^\r\n]*)|\\*'(?:[^']*'|[^\r\n]*)"""
+      r'|\d{1,4}(?:[ \t,]\d{1,4})+(?!\w)',
+    ),
+    hides: isSensitiveName,
+  ),
+];
+
+/// `"name":` in JSON, and what a plain value or string there looks like.
+final _jsonName = RegExp(r'"([\w.\-]+)"\s*:\s*');
+final _jsonString = RegExp(r'"[^"\\]*(?:\\[\s\S]?[^"\\]*)*"?');
+final _jsonPlain = RegExp(r'(?:\[redacted(?:-blob)?\]|[^\s,}\]])+');
+
 /// [text] without secrets: the literal [secrets], user names and passwords in
 /// URLs, URL parameters, Authorization lines, Bearer values, pairing keys,
 /// `name=value`, `name: value` and JSON pairs with a sensitive name, and long
 /// opaque runs. The folder [home] shows as `~`. A number of up to three digits
 /// under a `code` stays: `exit code: 3`.
+///
+/// [secrets] of 1 to 3 characters are ignored, see [minSecretLength].
 ///
 /// [keepPaths] is for stack traces and file lists: a `/` ends an opaque run,
 /// so long paths stay readable.
@@ -122,28 +162,62 @@ String redactText(
   String? home,
   bool keepPaths = false,
 }) {
+  assert(!_hasShortSecret(secrets), 'A secret is too short to be hidden.');
   try {
-    // Literals go first, while no other rule has cut one in half.
-    var out = _withoutLiterals(text, secrets);
-    out = _withTilde(out, home);
-    out = out.replaceAllMapped(_userInfo, (m) => '${m[1]}$redacted@');
-    out = out.replaceAllMapped(
-      _urlParam,
-      (m) => _isSensitiveParam(m[2]!, m[3]!) ? '${m[1]}$redacted' : m[0]!,
-    );
-    out = out.replaceAllMapped(
-      _authorization,
-      (m) => '${m[1]}${m[2] == null ? '' : 'Bearer '}$redacted',
-    );
-    out = out.replaceAll(_bearer, 'Bearer $redacted');
-    out = out.replaceAllMapped(_pairingKey, (m) => '${m[1]}$redacted');
-    out = _withoutJsonPairs(out);
-    out = _withoutPairs(out);
-    out = out.replaceAll(_longHex, redacted);
-    return out.replaceAll(keepPaths ? _blobNoSlash : _blob, redactedBlob);
+    // Every rule reads the text as it came. None sees what another one has
+    // already replaced, so none can cut a value in half for the next.
+    final homes = _homes(text, home);
+    final hidden = [..._literals(text, secrets), ..._json(text)];
+    void add(int start, int end) => hidden.add(_Hidden(start, end));
+    for (final rule in [_userInfo, _longHex]) {
+      for (final m in rule.allMatches(text)) {
+        add(m.start, m.end);
+      }
+    }
+    final labelEnds = <int>{};
+    for (final rule in _labelled) {
+      var done = 0;
+      for (final m in rule.label.allMatches(text)) {
+        final hides = rule.hides;
+        if (hides != null &&
+            (!hides(m[1]!) || _isPlainCode(m[1]!, text, m.end))) {
+          continue;
+        }
+        var value = rule.quoted?.matchAsPrefix(text, m.end);
+        if (value == null) {
+          // The run it is in is hidden already.
+          if (m.end < done) continue;
+          value = rule.value.matchAsPrefix(text, m.end);
+          if (value == null) continue;
+          done = value.end;
+        }
+        add(value.start, value.end);
+        labelEnds.add(m.end);
+      }
+    }
+    final run = keepPaths ? _blobNoSlash : _blob;
+    hidden
+      ..addAll(_blobs(text, run, homes, labelEnds))
+      ..addAll(homes);
+    return _without(text, hidden);
   } catch (_) {
     return _failed;
   }
+}
+
+/// Whether [secrets] has one that [redactText] would ignore.
+bool _hasShortSecret(Iterable<String> secrets) {
+  try {
+    return secrets.any(isShortSecret);
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Whether [secret] is too short to be hidden, and not just blank.
+bool isShortSecret(String secret) {
+  final length = secret.trim().length;
+  return length > 0 && length < minSecretLength;
 }
 
 /// [value] as it may be written under [name]. A sensitive name hides the whole
@@ -183,52 +257,124 @@ Object? redactField(
   }
 }
 
-String _withoutLiterals(String text, Iterable<String> secrets) {
-  // Longest first, so a secret that contains a shorter one goes whole.
-  final literals = [
-    for (final s in secrets)
-      if (s.trim().length >= minSecretLength) s.trim(),
-  ]..sort((a, b) => b.length.compareTo(a.length));
-  if (literals.isEmpty) return text;
-  return text.replaceAll(
-    RegExp(literals.map(RegExp.escape).join('|')),
-    redacted,
-  );
+/// A part of the text and what is written instead.
+class _Hidden {
+  const _Hidden(this.start, this.end, [this.mark = redacted]);
+
+  final int start;
+  final int end;
+  final String mark;
 }
 
-/// Writes [home] as `~`, whichever way the slashes lean, and only where the
-/// folder name ends there.
-String _withTilde(String text, String? home) {
-  final parts = (home ?? '').trim().split(RegExp(r'[/\\]+'));
-  while (parts.isNotEmpty && parts.last.isEmpty) {
-    parts.removeLast();
-  }
-  if (parts.isEmpty) return text;
-  final folder = parts.map(RegExp.escape).join(r'[/\\]+');
-  return text.replaceAll(
-    RegExp('$folder(?![\\w-]|\\.\\w)', caseSensitive: false),
-    '~',
-  );
-}
-
-String _withoutJsonPairs(String text) {
+/// [text] with every part in [hidden] replaced. Parts that overlap or touch
+/// become one mark.
+String _without(String text, List<_Hidden> hidden) {
+  hidden.sort((a, b) {
+    final byStart = a.start.compareTo(b.start);
+    return byStart != 0 ? byStart : b.end.compareTo(a.end);
+  });
   final out = StringBuffer();
   var done = 0;
-  for (final m in _jsonName.allMatches(text)) {
-    if (m.start < done ||
-        !isSensitiveName(m[1]!) ||
-        _isPlainCode(m[1]!, text, m.end)) {
-      continue;
+  for (var i = 0; i < hidden.length;) {
+    var _Hidden(:start, :end, :mark) = hidden[i++];
+    while (i < hidden.length && hidden[i].start <= end) {
+      final next = hidden[i];
+      if (next.start == end && (mark == _tilde || next.mark == _tilde)) break;
+      if (next.end > end) {
+        mark = next.mark == mark ? mark : redacted;
+        end = next.end;
+      } else if (mark == redactedBlob) {
+        mark = next.mark;
+      }
+      i++;
     }
-    final end = _jsonValueEnd(text, m.end);
-    if (end == m.end) continue;
     out
-      ..write(text.substring(done, m.end))
-      ..write('"$redacted"');
+      ..write(text.substring(done, start))
+      ..write(mark);
     done = end;
   }
   out.write(text.substring(done));
   return out.toString();
+}
+
+Iterable<_Hidden> _literals(String text, Iterable<String> secrets) sync* {
+  for (final s in {for (final s in secrets) s.trim()}) {
+    if (s.length < minSecretLength) continue;
+    // From the next character on: a secret can overlap itself.
+    for (var at = text.indexOf(s); at >= 0; at = text.indexOf(s, at + 1)) {
+      yield _Hidden(at, at + s.length);
+    }
+  }
+}
+
+const _tilde = '~';
+
+/// Where [home] is in [text], whichever way the slashes lean, and only where
+/// the folder name ends there.
+List<_Hidden> _homes(String text, String? home) {
+  final parts = (home ?? '').trim().split(RegExp(r'[/\\]+'));
+  while (parts.isNotEmpty && parts.last.isEmpty) {
+    parts.removeLast();
+  }
+  if (parts.isEmpty) return const [];
+  final folder = RegExp(
+    '(?<![/\\\\])${parts.map(RegExp.escape).join(r'[/\\]+')}(?![\\w-]|\\.\\w)',
+    caseSensitive: false,
+  );
+  return [
+    for (final m in folder.allMatches(text)) _Hidden(m.start, m.end, _tilde),
+  ];
+}
+
+/// The name at the start of an opaque run: `token=` is in one as well. With a
+/// digit in it, it may be part of the secret.
+final _runLabel = RegExp(r'[A-Za-z_\-]+=');
+
+/// The opaque runs of [text]. The home folder is not part of one, and neither
+/// is a short name in front whose value is hidden anyway.
+Iterable<_Hidden> _blobs(
+  String text,
+  RegExp run,
+  List<_Hidden> homes,
+  Set<int> labelEnds,
+) sync* {
+  var from = 0;
+  for (final (i, to) in [...homes.map((h) => h.start), text.length].indexed) {
+    for (final m in run.allMatches(text.substring(from, to))) {
+      var start = from + m.start;
+      final end = from + m.end;
+      final label = _runLabel.matchAsPrefix(text, start);
+      if (label != null &&
+          labelEnds.contains(label.end) &&
+          !run.hasMatch(label[0]!)) {
+        start = label.end;
+      }
+      if (start < end) yield _Hidden(start, end, redactedBlob);
+    }
+    if (i < homes.length) from = homes[i].end;
+  }
+}
+
+Iterable<_Hidden> _json(String text) sync* {
+  var done = 0;
+  var runDone = 0;
+  for (final m in _jsonName.allMatches(text)) {
+    if (!isSensitiveName(m[1]!) || _isPlainCode(m[1]!, text, m.end)) continue;
+    var end = m.end;
+    if (m.start >= done) {
+      done = end = _jsonValueEnd(text, m.end);
+    } else {
+      // Inside a hidden value. In broken JSON that one can end too early, so
+      // look on, but not for brackets.
+      final string = _jsonString.matchAsPrefix(text, m.end);
+      if (string != null) {
+        end = string.end;
+      } else if (m.end >= runDone) {
+        runDone = end = _jsonPlain.matchAsPrefix(text, m.end)?.end ?? m.end;
+      }
+    }
+    if (end > m.end) yield _Hidden(m.end, end, '"$redacted"');
+  }
 }
 
 /// Where the JSON value at [start] ends. A list or object goes to its own
@@ -236,6 +382,9 @@ String _withoutJsonPairs(String text) {
 int _jsonValueEnd(String text, int start) {
   var depth = 0;
   var at = start;
+  if (text.startsWith(redactionMark, at)) {
+    return _jsonPlain.matchAsPrefix(text, at)!.end;
+  }
   while (at < text.length) {
     final string = _jsonString.matchAsPrefix(text, at);
     if (string != null) {
@@ -252,25 +401,4 @@ int _jsonValueEnd(String text, int start) {
     if (depth == 0) return at;
   }
   return at;
-}
-
-String _withoutPairs(String text) {
-  final out = StringBuffer();
-  var done = 0;
-  for (final m in _pairName.allMatches(text)) {
-    if (m.start < done || !isSensitiveName(m[1]!)) continue;
-    final value = _pairValue.matchAsPrefix(text, m.end);
-    if (value == null ||
-        value[0]!.startsWith(redactionMark) ||
-        _isPlainCode(m[1]!, text, m.end) ||
-        _bearerMark.matchAsPrefix(text, m.end) != null) {
-      continue;
-    }
-    out
-      ..write(text.substring(done, m.end))
-      ..write(redacted);
-    done = value.end;
-  }
-  out.write(text.substring(done));
-  return out.toString();
 }

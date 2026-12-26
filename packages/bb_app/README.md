@@ -34,14 +34,22 @@ void main() {
 `redactText` cleans free text and `redactField` a named value, with nested maps
 and lists. `LogBuffer` runs them on the way in. They replace, with `[redacted]`:
 
-- registered literal secrets of 4 or more characters, the longest first;
+- registered literal secrets of 4 or more characters. Shorter ones are ignored,
+  since hiding every `a` would ruin the text; debug builds assert;
 - user name and password in a URL, and sensitive URL parameters;
-- Bearer values, the rest of any other `Authorization` line, pairing keys;
+- the rest of an `Authorization` line, whatever the scheme; Bearer values
+  elsewhere; pairing keys;
 - `name=value`, `name: value` and JSON pairs whose name is sensitive
   (`isSensitiveName`): password, token, secret, key, code, cookie and the like,
-  but not keyboard, keyframe, keycode or a key's id. A number of up to three
-  digits under a `code` stays (`exit code: 3`), since pairing codes are longer;
+  however it is spelled (`passWord`, `to_ken`);
 - hex runs of 64 or more characters.
+
+What stays although its name looks sensitive:
+
+- a number of up to three digits under a `code` (`exit code: 3`,
+  `status_code=404`), since pairing codes are longer. Not under a `keycode`;
+- `keyboard` and `keyframe`, written as one word and not in a URL. There every
+  parameter with `key` in its name is hidden.
 
 Other opaque runs of 40 or more characters become `[redacted-blob]`. That takes
 long paths and full Git hashes too. `keepPaths: true`, for stack traces and file

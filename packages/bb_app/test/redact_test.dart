@@ -13,15 +13,22 @@ void main() {
     final table = {
       // URLs.
       'GET /x?code=123456&name=pc&api_key=a.b#token=zz':
-          'GET /x?code=[redacted]&name=pc&api_key=[redacted]#token=[redacted]',
+          'GET /x?code=[redacted]&name=pc&api_key=[redacted]',
+      "?token=ab'cdef&n=1": '?token=[redacted]&n=1',
+      '/a?next=/b?token=ab;cd,ef)gh&n=1': '/a?next=/b?token=[redacted]&n=1',
+      '?token=Bearer abcdef': '?token=[redacted] [redacted]',
+      '?key_id=a1&KEYCODE=65&my_key_code=6&code=404&secret=':
+          '?key_id=[redacted]&KEYCODE=[redacted]&my_key_code=[redacted]'
+          '&code=404&secret=',
       '/x?mykey=a&client-secret=b&sig=c&keyboard=us':
           '/x?mykey=[redacted]&client-secret=[redacted]&sig=[redacted]'
-          '&keyboard=us',
+          '&keyboard=[redacted]',
       'https://ann:pw1@host.example/p': 'https://[redacted]@host.example/p',
       // Headers.
-      'sent bearer   abc.d-1 ok': 'sent Bearer [redacted] ok',
-      'Authorization: Bearer abc.d-1 end':
-          'Authorization: Bearer [redacted] end',
+      'sent bearer   abc.d-1 ok': 'sent bearer   [redacted] ok',
+      'myBearer abcdef': 'myBearer [redacted]',
+      'Authorization: Bearer abc.d-1 end': 'Authorization: [redacted]',
+      'Authorization: [redacted] abc': 'Authorization: [redacted]',
       'a\nauthorization: Basic dXNlcg== x\nb':
           'a\nauthorization: [redacted]\nb',
       'Authorization=Digest u="a", r="b"': 'Authorization=[redacted]',
@@ -30,9 +37,20 @@ void main() {
       'failed: passphrase: correct-horse': 'failed: passphrase: [redacted]',
       "secret='two words' next": 'secret=[redacted] next',
       'apikey=abc accessToken=def': 'apikey=[redacted] accessToken=[redacted]',
+      'passWord=a toKen: b sEcret=c to_ken=d':
+          'passWord=[redacted] toKen: [redacted] sEcret=[redacted] '
+          'to_ken=[redacted]',
+      'keyCode=65 key_code: 6 key.frame=a keycode=65 device_key_id=7':
+          'keyCode=[redacted] key_code: [redacted] key.frame=[redacted] '
+          'keycode=[redacted] device_key_id=[redacted]',
+      'password="two words\nnext': 'password=[redacted]\nnext',
+      'token=[redacted]abc, n=1': 'token=[redacted], n=1',
       'the pairing key Zk3-9f is set': 'the pairing key [redacted] is set',
       // JSON.
       '{"token":"a\\"b","name":"pc"}': '{"token":"[redacted]","name":"pc"}',
+      r'{"b":"{\"token\":\"a b\",\"n\":1}"}':
+          r'{"b":"{\"token\":\"[redacted]\",\"n\":1}"}',
+      '{"key": [a", "token":"b}c"}': '{"key": "[redacted]"}',
       '{"pairing_code": 123456}': '{"pairing_code": "[redacted]"}',
       '{"code": 500, "n": {"code": 5000}}':
           '{"code": 500, "n": {"code": "[redacted]"}}',
@@ -42,7 +60,7 @@ void main() {
       'exit code: 3, status_code=404. code=-1':
           'exit code: 3, status_code=404. code=-1',
       'code: 1234 code=12a code=123 456 pairing_code=123':
-          'code: [redacted] code=[redacted] code=[redacted] 456 '
+          'code: [redacted] code=[redacted] code=[redacted] '
           'pairing_code=[redacted]',
       '{"keys": ["a1","b2"], "n": 1}': '{"keys": "[redacted]", "n": 1}',
       // Opaque runs.
@@ -51,7 +69,8 @@ void main() {
       'at $frame': isNot(contains('account_page')),
       // Not secrets.
       for (final plain in [
-        'keyboard=us keyframe: 2 keyCode=65 device_key_id=7',
+        'keyboard=us keyframe: 2',
+        'at /usr/lib/some_app/main.dart:12:3 (exit code: 3)',
         'Connected in 120 ms (h264, 1920x1080), sha 0123456789abcdef',
       ])
         plain: plain,
@@ -71,10 +90,15 @@ void main() {
 
   test('literal secrets go whole: longest first, before the other rules', () {
     String clean(String text) =>
-        redactText(text, secrets: ['hunter', 'hunter two', 'abc', ' ']);
+        redactText(text, secrets: ['hunter', 'hunter two', 'token', ' ']);
     expect(clean('a hunter two b hunter'), 'a [redacted] b [redacted]');
     expect(clean('password=hunter two'), 'password=[redacted]');
-    expect(clean('abc'), 'abc', reason: 'too short to blot out');
+    expect(clean('Authorization: hunter x'), 'Authorization: [redacted]');
+    expect(clean('?q=hunter;token=abc'), '?q=[redacted];[redacted]=[redacted]');
+    // One too short to blot out is a mistake, a blank one is not.
+    expect(() => redactText('a', secrets: ['abc']), throwsAssertionError);
+    expect(() => LogBuffer().addSecret('abc'), throwsAssertionError);
+    LogBuffer().addSecret('');
   });
 
   test('writes the home folder as ~, only as a whole folder', () {
@@ -118,6 +142,25 @@ void main() {
         'stack': frame,
       },
     );
+  });
+
+  test('long lines stay fast', () {
+    for (final part in [
+      '?key=',
+      'key=',
+      '"key":1',
+      '"key":{',
+      'key="',
+      r'\',
+      ' ',
+      'a ',
+      '/',
+      'bearer ', //
+    ]) {
+      final watch = Stopwatch()..start();
+      redactText(part * (200000 ~/ part.length), home: '/home/ann');
+      expect(watch.elapsed, lessThan(const Duration(seconds: 2)), reason: part);
+    }
   });
 
   test('never throws', () {

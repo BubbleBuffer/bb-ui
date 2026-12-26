@@ -76,8 +76,12 @@ class LogBuffer {
   /// Oldest first.
   List<LoggedError> get errors => List.unmodifiable(_errors);
 
-  /// Hides [secret] in everything added from now on.
-  void addSecret(String secret) => _secrets.add(secret);
+  /// Hides [secret] in everything added from now on. One of 1 to 3 characters
+  /// is ignored, see [minSecretLength]; debug builds assert.
+  void addSecret(String secret) {
+    assert(!isShortSecret(secret), 'The secret is too short to be hidden.');
+    _secrets.add(secret);
+  }
 
   /// Adds [text], one entry per line that is not blank.
   void add(String text) {
