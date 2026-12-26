@@ -1,96 +1,28 @@
 {
   "components": [
     {
-      "name": "PrimaryButton",
+      "name": "Button",
       "group": "buttons",
       "groupTitle": "Buttons",
-      "summary": "The primary action on a view, filled in the accent colour.",
+      "summary": "The one button widget: tone, fill and outline properties with primary, secondary, quiet, danger and destructive presets, plus icon-only.",
       "also": [],
       "examples": [
-        "Default",
-        "With key hint",
-        "With icon",
-        "Disabled",
-        "size xs",
-        "size sm",
-        "size md",
-        "size dense",
-        "size lg",
-        "size xl",
-        "size standard",
-        "size xxl",
-        "Expand"
-      ]
-    },
-    {
-      "name": "SecondaryButton",
-      "group": "buttons",
-      "groupTitle": "Buttons",
-      "summary": "A bordered button for a second action beside the main one.",
-      "also": [],
-      "examples": [
-        "Default",
-        "With icon",
+        "Primary",
+        "Secondary",
+        "Quiet",
         "Danger",
-        "With key hint",
-        "Disabled",
-        "size xs",
-        "size sm",
-        "size md",
-        "size dense",
-        "size lg",
-        "size xl",
-        "size standard",
-        "size xxl"
-      ]
-    },
-    {
-      "name": "OutlineButton",
-      "group": "buttons",
-      "groupTitle": "Buttons",
-      "summary": "A secondary button with a thin outline and no fill.",
-      "also": [],
-      "examples": [
-        "Default",
-        "With icon",
-        "Danger",
-        "With key hint",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "TextBtn",
-      "group": "buttons",
-      "groupTitle": "Buttons",
-      "summary": "A button shown as plain text, with a hover background, for quiet actions.",
-      "also": [],
-      "examples": [
-        "Default",
+        "Destructive",
         "With icon",
         "With key hint",
-        "Colour",
-        "Disabled",
-        "size xs",
-        "size sm",
-        "size md",
-        "size dense",
-        "size lg",
-        "size xl",
-        "size standard",
-        "size xxl"
-      ]
-    },
-    {
-      "name": "IconBtn",
-      "group": "buttons",
-      "groupTitle": "Buttons",
-      "summary": "A square button that shows only an icon, for compact actions.",
-      "also": [],
-      "examples": [
-        "Default",
-        "Selected",
-        "Disabled",
-        "Tooltip",
+        "Icon only",
+        "Icon only, selected",
+        "Icon only, tooltip",
+        "Quiet, colour",
+        "No Action answers",
+        "Secondary, no Action answers",
+        "Quiet, no Action answers",
+        "Icon only, no Action answers",
+        "Expand",
         "size xs",
         "size sm",
         "size md",
@@ -104,7 +36,8 @@
         "glyph md",
         "glyph lg",
         "glyph xl",
-        "glyph xxl"
+        "glyph xxl",
+        "Busy"
       ]
     },
     {
@@ -145,26 +78,6 @@
       ]
     },
     {
-      "name": "Button",
-      "group": "buttons",
-      "groupTitle": "Buttons",
-      "summary": "The one button widget: tone, fill and outline properties with primary, secondary, quiet, danger and destructive presets, plus icon-only.",
-      "also": [],
-      "examples": [
-        "Primary",
-        "Secondary",
-        "Quiet",
-        "Danger",
-        "Destructive",
-        "With icon",
-        "With key hint",
-        "Icon only",
-        "Icon only, selected",
-        "No Action answers",
-        "Busy"
-      ]
-    },
-    {
       "name": "Field",
       "group": "fields",
       "groupTitle": "Fields",
@@ -182,22 +95,6 @@
         "Disabled",
         "Several lines",
         "Beside a button"
-      ]
-    },
-    {
-      "name": "SettingsField",
-      "group": "fields",
-      "groupTitle": "Fields",
-      "summary": "The older field of the settings screens: a Field at the height of a settings row.",
-      "also": [],
-      "examples": [
-        "Empty",
-        "Filled",
-        "Mono",
-        "With label",
-        "With label and error",
-        "With trailing button",
-        "Read only"
       ]
     },
     {
@@ -225,17 +122,6 @@
       "examples": [
         "Empty",
         "With text"
-      ]
-    },
-    {
-      "name": "ObscuredField",
-      "group": "fields",
-      "groupTitle": "Fields",
-      "summary": "The older field for a passphrase: a Field that hides its text.",
-      "also": [],
-      "examples": [
-        "Empty",
-        "Typed"
       ]
     },
     {
@@ -399,19 +285,6 @@
         "Side by side",
         "Static",
         "Static, danger"
-      ]
-    },
-    {
-      "name": "DialogButton",
-      "group": "dialogs",
-      "groupTitle": "Dialogs and sheets",
-      "summary": "A wide button for the bottom of a dialog, filled or outlined.",
-      "also": [],
-      "examples": [
-        "Outlined",
-        "Filled",
-        "Filled, danger colour",
-        "Disabled"
       ]
     },
     {

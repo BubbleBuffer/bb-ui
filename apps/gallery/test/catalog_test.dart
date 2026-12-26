@@ -64,7 +64,6 @@ const _allowlist = {
   'JumpToLatestButton': 'chat widget shown in the agent gallery app',
   'KitButton': 'chat widget shown in the agent gallery app',
   'KitIcon': 'chat widget shown in the agent gallery app',
-  'KitIconButton': 'chat widget shown in the agent gallery app',
   'LiveStrip': 'chat widget shown in the agent gallery app',
   'MarkdownText': 'chat widget shown in the agent gallery app',
   'NoticeLineView': 'chat widget shown in the agent gallery app',

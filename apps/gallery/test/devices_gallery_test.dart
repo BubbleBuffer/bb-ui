@@ -62,7 +62,9 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NoticeBanner).last,
-        matching: find.byType(Button),
+        matching: find.byWidgetPredicate(
+          (w) => w is Button && w.icon == Ico.close,
+        ),
       ),
     );
     await tester.pumpAndSettle();
