@@ -175,7 +175,13 @@ List<Edit> collectEdits(CompilationUnit unit, MigrateOptions options) {
 
 /// [all] sorted by offset, with an edit nested in a larger one dropped.
 List<Edit> resolveOverlaps(List<Edit> all) {
-  final edits = [...all]..sort((a, b) => a.offset.compareTo(b.offset));
+  // An insertion comes before a replacement at the same place.
+  final edits = [...all]
+    ..sort(
+      (a, b) => a.offset == b.offset
+          ? a.length.compareTo(b.length)
+          : a.offset.compareTo(b.offset),
+    );
   final kept = <Edit>[];
   for (final e in edits) {
     if (kept.isNotEmpty && e.offset < kept.last.end) {

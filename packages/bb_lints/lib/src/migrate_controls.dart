@@ -7,6 +7,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/token.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/nullability_suffix.dart';
 import 'package:analyzer/dart/element/type.dart';
 
 import 'migrate.dart' show Edit;
@@ -313,6 +314,7 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
       return;
     }
     out.calls++;
+    final edit = _CallEdit(list);
     switch (old) {
       case 'PrimaryButton':
         _rename(token, 'Button.primary');
@@ -321,16 +323,16 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
         final value = danger?.argumentExpression;
         if (value == null || _isBool(value, false)) {
           _rename(token, 'Button.secondary');
-          if (danger != null) _drop(list, danger);
+          edit.drop(danger);
         } else if (_isBool(value, true)) {
           _rename(token, 'Button.danger');
-          _drop(list, danger!);
+          edit.drop(danger);
         } else {
           _rename(token, 'Button');
-          _swap(danger!, 'tone', value, 'danger', 'neutral');
+          _tone(danger!, value, 'danger', 'neutral');
         }
       case 'DialogButton':
-        _dialog(node, token, list, args);
+        _dialog(node, token, args, edit);
       case 'TextBtn':
         _rename(token, 'Button.quiet');
         final label = args.positional.firstOrNull;
@@ -341,16 +343,15 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
         _rename(token, 'Field');
       case 'ObscuredField':
         _rename(token, 'Field');
-        _add(list, [
-          'obscured: true',
-          if (args['placeholder'] == null) "placeholder: 'Passphrase'",
-        ]);
+        edit.add('obscured: true');
+        if (args['placeholder'] == null) edit.add("placeholder: 'Passphrase'");
     }
+    out.edits.addAll(edit.edits());
   }
 
   /// The button of a dialog: as wide as its slot, `filled` for the main one,
   /// and red when it was filled and had a `color`.
-  void _dialog(AstNode node, Token token, ArgumentList list, _Args args) {
+  void _dialog(AstNode node, Token token, _Args args, _CallEdit edit) {
     final filled = args['filled'], color = args['color'];
     final height = args['height'];
     final isFilled = filled?.argumentExpression;
@@ -359,77 +360,88 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
     if (isFilled == null || _isBool(isFilled, false)) {
       // The colour did nothing on a button without a fill.
       _rename(token, 'Button.secondary');
-      if (filled != null) _drop(list, filled);
-      if (color != null) _drop(list, color);
+      edit
+        ..drop(filled)
+        ..drop(color);
     } else if (_isBool(isFilled, true) && noRed) {
       _rename(token, 'Button.primary');
-      _drop(list, filled!);
-      if (color != null) _drop(list, color);
+      edit
+        ..drop(filled)
+        ..drop(color);
     } else if (_isBool(isFilled, true)) {
+      edit.drop(filled);
       final chosen = red is ConditionalExpression ? red : null;
       final onlyThen = chosen?.elseExpression is NullLiteral;
       final onlyElse = chosen?.thenExpression is NullLiteral;
       if (onlyThen != onlyElse) {
         _rename(token, 'Button');
-        _drop(list, filled!);
-        _swap(
+        _tone(
           color!,
-          'tone',
           chosen!.condition,
           onlyThen ? 'danger' : 'accent',
           onlyThen ? 'accent' : 'danger',
         );
-        _add(list, ['fill: true', 'outline: false']);
+        edit
+          ..add('fill: true')
+          ..add('outline: false');
       } else {
         _rename(token, 'Button.destructive');
-        _drop(list, filled!);
-        _drop(list, color!);
-        if (red!.staticType?.nullabilitySuffix.name == 'question') {
+        edit.drop(color);
+        if (red!.staticType?.nullabilitySuffix == NullabilitySuffix.question) {
           _note(node, 'without its `color` this was `Button.primary`');
         }
       }
     } else {
       _rename(token, 'Button');
       final when = _paren(isFilled);
-      _put(filled!.name.offset, filled.name.length, 'fill');
-      if (color != null) _drop(list, color);
-      _add(list, [
-        'outline: !$when',
-        'tone: $when ? ButtonTone.${noRed ? 'accent' : 'danger'} '
-            ': ButtonTone.neutral',
-      ]);
-      if (red != null && red is! NullLiteral) {
+      _rename(filled!.name, 'fill');
+      edit
+        ..drop(color)
+        ..add('outline: !$when')
+        ..add(
+          'tone: $when ? ButtonTone.${noRed ? 'accent' : 'danger'} '
+          ': ButtonTone.neutral',
+        );
+      if (!noRed) {
         _note(node, 'check `tone`: it was red only with a `color`');
       }
     }
-    _add(list, ['expand: true']);
-    if (height != null) _height(list, height);
-  }
-
-  void _height(ArgumentList list, NamedArgument height) {
+    edit.add('expand: true');
+    if (height == null) return;
     final value = height.argumentExpression;
-    final source = value.toSource();
-    final number = switch (value) {
-      IntegerLiteral(:final value?) => value.toDouble(),
-      DoubleLiteral(:final value) => value,
-      _ => null,
-    };
-    String? size;
-    if (number != null) {
-      size = 'ControlSize.${_nearestSize(number)}';
-    } else if (source.endsWith('.height') &&
-        _endsInSize(value) &&
-        value is! ConditionalExpression) {
-      size = source.substring(0, source.length - '.height'.length);
-    }
-    if (value is NullLiteral) {
-      _drop(list, height);
+    final size = _size(value);
+    if (size == 'null') {
+      edit.drop(height);
     } else if (size != null) {
       _put(height.offset, height.length, 'size: $size');
     } else {
-      _drop(list, height);
-      _note(height, 'give `size:` the ControlSize nearest to `$source`');
+      edit.drop(height);
+      _note(
+        node,
+        'give `size:` the ControlSize nearest to `${value.toSource()}`',
+      );
     }
+  }
+
+  /// The `ControlSize` for the height [value], as source; null when it cannot
+  /// be told.
+  String? _size(Expression value) {
+    switch (value) {
+      case NullLiteral():
+        return 'null';
+      case IntegerLiteral(:final value?):
+        return 'ControlSize.${_nearestSize(value.toDouble())}';
+      case DoubleLiteral(:final value):
+        return 'ControlSize.${_nearestSize(value)}';
+      case ConditionalExpression():
+        final then = _size(value.thenExpression);
+        final other = _size(value.elseExpression);
+        if (then == null || other == null) return null;
+        return '${value.condition.toSource()} ? $then : $other';
+    }
+    final source = value.toSource();
+    if (!source.endsWith('.height') || !_endsInSize(value)) return null;
+    return source.substring(0, source.length - '.height'.length);
   }
 
   /// Whether [value] reads the height of a `ControlSize`.
@@ -445,46 +457,16 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
   }
 
   /// `old: x` becomes `tone: x ? ButtonTone.yes : ButtonTone.no`.
-  void _swap(
-    NamedArgument arg,
-    String name,
-    Expression condition,
-    String yes,
-    String no,
-  ) => _put(
+  void _tone(NamedArgument arg, Expression when, String yes, String no) => _put(
     arg.offset,
     arg.length,
-    '$name: ${_paren(condition)} ? ButtonTone.$yes : ButtonTone.$no',
+    'tone: ${_paren(when)} ? ButtonTone.$yes : ButtonTone.$no',
   );
 
   String _paren(Expression e) =>
       e is ConditionalExpression || e is BinaryExpression || e is AsExpression
       ? '(${e.toSource()})'
       : e.toSource();
-
-  /// Takes [arg] out of [list] with its comma.
-  void _drop(ArgumentList list, NamedArgument arg) {
-    final args = list.arguments;
-    final index = args.indexOf(arg);
-    final comma = arg.endToken.next!;
-    if (index + 1 < args.length) {
-      _put(arg.offset, args[index + 1].offset - arg.offset, '');
-    } else {
-      final start = index == 0
-          ? list.leftParenthesis.end
-          : args[index - 1].endToken.next!.offset;
-      // The comma before it stays when there was one after it, too.
-      final end = comma.lexeme == ',' ? comma.offset : arg.end;
-      _put(start, end - start, '');
-    }
-  }
-
-  void _add(ArgumentList list, List<String> added) {
-    if (added.isEmpty) return;
-    final open = list.arguments.isEmpty;
-    final text = added.join(', ');
-    _put(list.leftParenthesis.end, 0, open ? text : '$text, ');
-  }
 
   bool _isBool(Expression e, bool value) =>
       e is BooleanLiteral && e.value == value;
@@ -555,6 +537,62 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
     if (to == null) return;
     out.colors++;
     _rename(name, to);
+  }
+}
+
+/// The arguments one call loses and gains.
+class _CallEdit {
+  _CallEdit(this.list);
+  final ArgumentList list;
+  final _dropped = <AstNode>{};
+  final _added = <String>[];
+
+  void drop(NamedArgument? argument) {
+    if (argument != null) _dropped.add(argument);
+  }
+
+  void add(String argument) => _added.add(argument);
+
+  /// One edit per run of dropped arguments, so that no two touch each other,
+  /// and one for what is added after the last argument that stays.
+  List<Edit> edits() {
+    final args = list.arguments;
+    final edits = <Edit>[];
+    var last = -1;
+    for (var i = 0; i < args.length; i++) {
+      if (!_dropped.contains(args[i])) {
+        last = i;
+        continue;
+      }
+      var next = i;
+      while (next < args.length && _dropped.contains(args[next])) {
+        next++;
+      }
+      if (next < args.length) {
+        final start = args[i].offset;
+        edits.add(Edit(start, args[next].offset - start, ''));
+      } else {
+        // At the end the comma before the run goes, and one after it stays.
+        final end = args[next - 1].endToken.next!;
+        final start = i == 0
+            ? list.leftParenthesis.end
+            : args[i - 1].endToken.next!.offset;
+        final until = i > 0 && end.lexeme == ','
+            ? end.offset
+            : list.rightParenthesis.offset;
+        edits.add(Edit(start, until - start, ''));
+      }
+      i = next - 1;
+    }
+    if (_added.isNotEmpty) {
+      final text = _added.join(', ');
+      edits.add(
+        last < 0
+            ? Edit(list.leftParenthesis.end, 0, text)
+            : Edit(args[last].end, 0, ', $text'),
+      );
+    }
+    return edits;
   }
 }
 

@@ -99,17 +99,20 @@ void main() {
           "final a4 = Button.secondary(label: 'x');",
       "final a5 = OutlineButton(label: 'x', danger: on);": "final a5 = Button(label: 'x', tone: on ? ButtonTone.danger : ButtonTone.neutral);",
       "final b1 = DialogButton(label: 'x', color: 1);":
-          "final b1 = Button.secondary(expand: true, label: 'x');",
-      "final b2 = DialogButton(label: 'x', filled: true, height: 40);": "final b2 = Button.primary(expand: true, label: 'x', size: ControlSize.lg);",
-      "final b3 = DialogButton(label: 'x', filled: true, color: 1, height: ControlSize.xl.height);": "final b3 = Button.destructive(expand: true, label: 'x', size: ControlSize.xl);",
-      "final b4 = DialogButton(label: 'x', filled: true, color: on ? 1 : null);": "final b4 = Button(fill: true, outline: false, expand: true, label: 'x', tone: on ? ButtonTone.danger : ButtonTone.accent);",
-      "final b5 = DialogButton(label: 'x', filled: on);": "final b5 = Button(outline: !on, tone: on ? ButtonTone.accent : ButtonTone.neutral, expand: true, label: 'x', fill: on);",
+          "final b1 = Button.secondary(label: 'x', expand: true);",
+      "final b2 = DialogButton(label: 'x', filled: true, height: 40);": "final b2 = Button.primary(label: 'x', size: ControlSize.lg, expand: true);",
+      "final b3 = DialogButton(label: 'x', filled: true, color: 1, height: ControlSize.xl.height);": "final b3 = Button.destructive(label: 'x', size: ControlSize.xl, expand: true);",
+      "final b4 = DialogButton(label: 'x', filled: true, color: on ? 1 : null);": "final b4 = Button(label: 'x', tone: on ? ButtonTone.danger : ButtonTone.accent, fill: true, outline: false, expand: true);",
+      "final b5 = DialogButton(label: 'x', filled: on);": "final b5 = Button(label: 'x', fill: on, outline: !on, tone: on ? ButtonTone.accent : ButtonTone.neutral, expand: true);",
+      "final b6 = DialogButton(label: 'x', color: 1, filled: true);":
+          "final b6 = Button.destructive(label: 'x', expand: true);",
+      "final b7 = DialogButton(label: 'x', filled: true, height: on ? ControlSize.md.height : null);": "final b7 = Button.primary(label: 'x', size: on ? ControlSize.md : null, expand: true);",
       "final c1 = TextBtn('x', intent: i);":
           "final c1 = Button.quiet(label: 'x', intent: i);",
       'final c2 = IconBtn(1, intent: i);':
           'final c2 = Button.icon(1, intent: i);',
       "final d1 = SettingsField(label: 'x');": "final d1 = Field(label: 'x');",
-      'final d2 = ObscuredField(controller: i);': "final d2 = Field(obscured: true, placeholder: 'Passphrase', controller: i);",
+      'final d2 = ObscuredField(controller: i);': "final d2 = Field(controller: i, obscured: true, placeholder: 'Passphrase');",
       'final e1 = <Type>[TextBtn, SettingsField];':
           'final e1 = <Type>[Button, Field];',
       // Nested calls are rewritten inside and out.
@@ -130,7 +133,7 @@ void main() {
       ], head: 'final h = 3.0;\n'),
       [
         '${_todo}give `size:` the ControlSize nearest to `h`$_see',
-        "final a = Button.secondary(expand: true, label: 'x');",
+        "final a = Button.secondary(label: 'x', expand: true);",
         '$_todo`Button` has no `onTap` (was `PrimaryButton`)$_see',
         "final b = PrimaryButton(label: 'x', onTap: h);",
         '${_todo}this finds every `Button` now, not only a former `IconBtn`$_see',
