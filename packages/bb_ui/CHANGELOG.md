@@ -10,6 +10,8 @@
   buffer in memory, error hooks and the shake rule. It has no plugins.
 - `dart run bb_lints:platform_check` keeps `dart:io`, `dart:ffi` and plugins in
   an app's `lib/platform/`, with a list of exceptions that can only shrink.
+- New package `bb_files`: one way to pick and save files on Windows, Linux,
+  Android and in a browser, with a fake for tests.
 
 ## 0.37.0
 

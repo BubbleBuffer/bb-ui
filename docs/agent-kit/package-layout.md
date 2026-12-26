@@ -14,12 +14,13 @@ packages/
     lib/chat_model/    pure Dart models, ChatReader and AgentBackend ports, capabilities, reducer, fake backend
     lib/chat/          Flutter agent widgets and compositions
   bb_app/              app parts without a UI: redaction, log buffer, error hooks, shake rule
+  bb_files/            picking and saving files, per system
 apps/
   agent_gallery/       agent scenes on the scripted backend
 ```
 
-`bb_app` and `bb_ui` never import each other; a test in `bb_app` guards it. An
-app takes either or both.
+`bb_ui`, `bb_app` and `bb_files` never import each other; tests in the last two
+guard it. An app takes what it needs.
 
 The chat library has one folder per widget group under `packages/bb_ui/lib/chat/` (see
 [chat and the gallery](agent-kit.md#package-structure)). `outline/` holds the
