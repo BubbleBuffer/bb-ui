@@ -96,7 +96,7 @@ class _MovingArtState extends State<_MovingArt> {
             label: 'Sways',
             intent: (value) => Run(() => setState(() => _sways = value)),
           ),
-          SecondaryButton(
+          Button.secondary(
             label: 'Flare',
             intent: Run(() => _controller.play('flare')),
           ),

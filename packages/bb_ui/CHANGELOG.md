@@ -1,24 +1,24 @@
 # Changelog
 
-## 0.37.0
+## Unreleased
 
-Nothing breaks: change the tag.
+Moving an app: `docs/migration-0.38.md`.
 
 - `Field` is the one framed text field: label, hint, error, leading icon,
   trailing widget, several lines, busy, disabled and a secret text with a button
   that shows it. It is as tall as a filled button, needs no controller, and
   calls `onBlur` with the text when the focus leaves.
-- One name for each control. `PrimaryButton`, `SecondaryButton`, `OutlineButton`,
+- **Breaking:** one name for each control. `PrimaryButton`, `SecondaryButton`, `OutlineButton`,
   `TextBtn`, `IconBtn` and `DialogButton` are gone; use `Button` and its presets.
   `SettingsField` and `ObscuredField` are gone; use `Field`. `Button` no longer
   has `markAs` and `controlKey`.
-- One meaning for each colour name. In `AppColors`, accent-coloured text is
+- **Breaking:** one meaning for each colour name. In `AppColors`, accent-coloured text is
   `accentInk` (was `accentText`) and ink on an accent fill is `onAccent` (was
   `accentInk`), as in `BbTheme`. The shadows are `shadow`, `shadowHover` and
   `shadowStack`, and the rail that is dark in both themes is `darkRail…`. No
   colour value changed.
 - `dart run bb_lints:migrate --only controls` moves an app to all of these. See
-  [docs/migration-0.37.md](../../docs/migration-0.37.md).
+  [docs/migration-0.38.md](../../docs/migration-0.38.md).
 - `DisplayPicker` and `BbSlider` follow a `Run`: a failure shows on both, and the
   picker shows a spinner on the picked row until it is done.
 - A hidden text in a `Field` cannot be copied, and the frame of a wrong
@@ -29,8 +29,6 @@ Nothing breaks: change the tag.
 - A `Button` without a `size` fits the density. Filled and outlined buttons are
   36 px high (they were 44) and 48 on a touch device; quiet and icon-only ones
   stay 28 and are 36 on a touch device.
-- A control whose `Run` fails shakes and wears a danger outline for a moment,
-  and tells a screen reader. The error still reaches the app.
 - `Run(download, id: file)` names an action. Two `Run`s with one `id` are the
   same action whatever their functions, and a tap runs the newest one. A control
   stays busy while its action keeps the `id`, and is free as soon as it shows
@@ -44,12 +42,21 @@ Nothing breaks: change the tag.
 - The kit's own widgets use `Run`. A chat callback that returns a future, such
   as an `async` `onTap`, now shows the button busy until it is done, and a small
   control in the chat no longer has the identifier `LocalIntent`.
+- While the rail covers the chat on a compact screen, the focus and a screen
+  reader stay out of the chat. The focus comes back when the rail closes.
+- By touch, a control fills a width its parent sets, as it does with a pointer.
+
+## 0.37.0
+
+Nothing breaks: change the tag.
+
+- A control whose `Run` fails shakes and wears a danger outline for a moment,
+  and tells a screen reader. The error still reaches the app.
 - A `Toggle` takes taps at the full target height on a touch device, and a tap
   anywhere on a `SettingsRow` throws the switch at its end.
 - The text of a diff is drawn in the normal ink; the tint shows what changed.
 - `FoldableStackCard` folds at once when the system asks for less motion.
 - `TouchArea` reports its full size to parents that measure it first.
-- By touch, a control fills a width its parent sets, as it does with a pointer.
 - A moving icon follows its easing exactly. It could be about a tenth of a
   degree off before.
 - Still and moving icons come from one data file each, in `parity/icons`, and

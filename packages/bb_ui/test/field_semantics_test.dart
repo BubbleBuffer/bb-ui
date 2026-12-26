@@ -184,7 +184,9 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('ObscuredField is one text field with tap and focus', (t) async {
+  testWidgets('an obscured Field is one text field with tap and focus', (
+    t,
+  ) async {
     final handle = t.ensureSemantics();
     final controller = TextEditingController();
     final focus = FocusNode();

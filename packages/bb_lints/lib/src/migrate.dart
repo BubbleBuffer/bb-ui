@@ -58,7 +58,7 @@ class MigrateOptions {
   /// folder.
   final bool imports;
 
-  /// Run the 0.37 step: calls to the deleted buttons and fields, and the
+  /// Run the 0.38 step: calls to the deleted buttons and fields, and the
   /// renamed colours. In every folder.
   final bool controls;
 

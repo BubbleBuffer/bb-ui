@@ -1,14 +1,14 @@
-# Moving to 0.37
+# Moving to 0.38
 
 One name for each control and one meaning for each colour name. The migrate tool
-does nearly all of it. Run it while the app still resolves against 0.36, from
-`packages/bb_lints` in a checkout of 0.37:
+does nearly all of it. Run it while the app still resolves against 0.37, from
+`packages/bb_lints` in a checkout of 0.38:
 
 ```sh
 dart run bb_lints:migrate /path/to/app --only controls
 ```
 
-Then raise the version, run `dart analyze`, and look for `TODO(bb_ui 0.37)`: the
+Then raise the version, run `dart analyze`, and look for `TODO(bb_ui 0.38)`: the
 tool leaves one where it cannot decide.
 
 ## Controls

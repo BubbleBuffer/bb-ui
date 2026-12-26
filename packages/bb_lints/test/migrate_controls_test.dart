@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:bb_lints/migrate.dart';
 import 'package:test/test.dart';
 
-/// The parts of bb_ui before 0.37 that the step looks at.
+/// The parts of bb_ui before 0.38 that the step looks at.
 const _kit = '''
 class Size { const Size(this.height); final double height; }
 enum ControlSize { md(32), xl(44); const ControlSize(this.height); final double height; }
@@ -84,8 +84,8 @@ Future<List<String>> run(List<String> body, {String head = ''}) async {
   return text.substring('$_head$head'.length).trimRight().split('\n');
 }
 
-const _todo = '// TODO(bb_ui 0.37): ';
-const _see = '. See docs/migration-0.37.md in bb-ui.';
+const _todo = '// TODO(bb_ui 0.38): ';
+const _see = '. See docs/migration-0.38.md in bb-ui.';
 
 void main() {
   test('each deleted control becomes its replacement', () async {

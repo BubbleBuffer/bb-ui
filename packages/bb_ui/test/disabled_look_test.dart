@@ -121,7 +121,7 @@ void main() {
       (t) => t.widget<Text>(find.text('Share')).style!.color!,
       AppColors.light.textPrimary,
     ),
-    'TextBtn with a colour': (
+    'quiet with a colour': (
       Button.quiet(
         label: 'Share',
         intent: const Ping(),
@@ -130,7 +130,7 @@ void main() {
       (t) => t.widget<Text>(find.text('Share')).style!.color!,
       AppColors.light.inlineCodeText,
     ),
-    'TextBtn icon': (
+    'quiet with an icon': (
       const Button.quiet(label: 'Share', intent: Ping(), icon: Ico.plus),
       (t) => t.widget<Icon20>(find.byType(Icon20)).color,
       AppColors.light.textPrimary,
@@ -140,7 +140,7 @@ void main() {
       (t) => t.widget<Icon20>(find.byType(Icon20)).color,
       AppColors.light.iconSecondary,
     ),
-    'IconBtn with a colour': (
+    'icon only with a colour': (
       Button.icon(
         Ico.plus,
         intent: const Ping(),

@@ -6,7 +6,7 @@
 // Applies the mechanical part of the bb_ui 0.8 migration (tokens) to every
 // library under <directory>, marks the calls the 0.12 migration (intents)
 // leaves to you with a TODO comment, and points imports at the libraries of
-// 0.26 (imports), and moves calls to the names of 0.37 (controls); --only runs
+// 0.26 (imports), and moves calls to the names of 0.38 (controls); --only runs
 // one of them. Then formats the changed files. Run `dart analyze` afterwards:
 // the bb_lints rules list what is left to do by hand.
 

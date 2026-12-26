@@ -1,4 +1,4 @@
-// The 0.37 step of `dart run bb_lints:migrate`: one name per control and one
+// The 0.38 step of `dart run bb_lints:migrate`: one name per control and one
 // meaning per colour name. Calls to the deleted buttons and fields become
 // `Button` and `Field`, argument by argument, and the renamed colours of
 // `AppColors` follow. What cannot be decided here gets a TODO.
@@ -12,8 +12,8 @@ import 'package:analyzer/dart/element/type.dart';
 
 import 'migrate.dart' show Edit;
 
-const _guide = 'docs/migration-0.37.md in bb-ui';
-const _marker = 'TODO(bb_ui 0.37)';
+const _guide = 'docs/migration-0.38.md in bb-ui';
+const _marker = 'TODO(bb_ui 0.38)';
 
 /// Deleted class -> the class that replaces it.
 const _replacedBy = {
@@ -106,10 +106,10 @@ final accentNames = RegExp(r'\b(accentText|accentInk|onAccent)\b');
 
 /// In which state the accent names of a project are.
 enum AccentNames {
-  /// Before 0.37: `accentInk` is ink on an accent fill.
+  /// Before 0.38: `accentInk` is ink on an accent fill.
   old,
 
-  /// Since 0.37: `accentInk` is accent-coloured text.
+  /// Since 0.38: `accentInk` is accent-coloured text.
   current,
 
   /// Cannot be told from the names in use.
