@@ -57,6 +57,22 @@ void main() {
     expect(find.text('Idle chat'), findsNWidgets(2));
   });
 
+  testWidgets('emptyPicture stands in the empty list, also in a low window', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      AgentWorkbench(
+        backend: ScriptedBackend(scripts: const []),
+        emptyPicture: (_, failed) =>
+            SizedBox(height: 180, child: Text('failed: $failed')),
+      ),
+      height: 260,
+    );
+    expect(find.text('failed: false'), findsOneWidget);
+    expect(find.text('No chats yet'), findsOneWidget);
+  });
+
   testWidgets('the rail hides and shows', (tester) async {
     final s = await playedBackend(tester);
     await pumpApp(tester, _bench(s.backend, s.clock), width: 1200, height: 800);

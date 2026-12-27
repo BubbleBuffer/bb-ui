@@ -118,4 +118,48 @@ void main() {
     controller.addListener(() {});
     controller.dispose();
   });
+
+  testWidgets('awaiting shows from the message to the first words', (
+    tester,
+  ) async {
+    final s = await playedBackend(tester);
+    await pumpApp(
+      tester,
+      AgentChatPane(
+        backend: s.backend,
+        chatId: 'idle',
+        now: s.clock.now(),
+        transcriptActions: TranscriptActions(
+          awaiting: (_) => const Text('on its way'),
+        ),
+      ),
+    );
+    Future<bool> after(Map<String, Object?> event) async {
+      s.backend.emit('idle', event);
+      for (var i = 0; i < 4; i++) {
+        await tester.pump();
+      }
+      return find.text('on its way').evaluate().isNotEmpty;
+    }
+
+    Map<String, Object?> user(String id) => {
+      'kind': 'message.user',
+      'itemId': id,
+      'text': 'Hello',
+    };
+    Map<String, Object?> words(String id) => {
+      'kind': 'message.delta',
+      'itemId': id,
+      'offset': 0,
+      'text': 'Hi',
+    };
+
+    expect(await after(user('u1')), isFalse);
+    expect(await after({'kind': 'run.started', 'runId': 'r1'}), isTrue);
+    expect(await after({'kind': 'thinking.started', 'rowId': 't1'}), isTrue);
+    expect(await after(words('a1')), isFalse);
+    // A message during the run waits for an answer of its own.
+    expect(await after(user('u2')), isTrue);
+    expect(await after({'kind': 'run.finished', 'runId': 'r1'}), isFalse);
+  });
 }

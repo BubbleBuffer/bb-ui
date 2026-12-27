@@ -39,6 +39,8 @@ models and callbacks.
   question draws its `QuestionAnswerLines` after the last item that was
   there when it was asked. A run that ended `interrupted` ends the transcript
   with `InterruptedNotice`.
+- `TranscriptActions.awaiting` draws what ends the transcript from a message
+  until the first words of its answer, such as a mascot that thinks.
 - `sideBuilder` adds the column beside the transcript at the expanded size
   (the crew ledger). The pane lays the grid out as the mockup does: left gutter
   of two thirds of the free width (at least 16 px), the content column, 40 px,
@@ -68,6 +70,7 @@ rename, per-model usage (the host supplies it to the workbench).
   the structure and answers the History and summary loaders.
 - Layout follows the widget's own constraints through `SizeClass`, never the
   window.
+- `emptyPicture` draws above "No chats yet" and above a list error.
 - Host data stays parameters: `modelUsage`, `detailFor`, the pane builder,
   and the open-file, open-agent and review-diff callbacks.
 

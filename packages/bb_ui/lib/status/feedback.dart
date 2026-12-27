@@ -131,20 +131,25 @@ class NoticeBanner extends StatelessWidget {
   }
 }
 
-/// What a list or screen shows when it has nothing yet: an [icon], a [title]
-/// that names the situation, a [message] that says what to do, and at most
-/// one [action].
+/// What a list or screen shows when it has nothing yet: an [icon] or a
+/// [picture], a [title] that names the situation, a [message] that says what
+/// to do, and at most one [action].
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
     this.icon,
+    this.picture,
     required this.title,
     this.message,
     this.action,
-  });
+  }) : assert(icon == null || picture == null, 'An icon or a picture.');
 
   /// The mark above the title; null leaves the mark out.
   final Ico? icon;
+
+  /// In place of the [icon], such as a mascot. It gives way first where there is
+  /// little height.
+  final Widget? picture;
   final String title;
   final String? message;
   final Widget? action;
@@ -177,6 +182,10 @@ class EmptyState extends StatelessWidget {
                     ),
                   ),
                 ),
+                const Gap(Space.lg),
+              ],
+              if (picture != null) ...[
+                Flexible(child: picture!),
                 const Gap(Space.lg),
               ],
               Text(
