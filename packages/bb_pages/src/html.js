@@ -23,4 +23,4 @@ export function humanize(name) {
 
 /** The absolute address of a page. @param {string} base @param {string} out */
 export const absolute = (base, out) =>
-  `${base.replace(/\/+$/, '')}/${encodePath(out).replace(/(^|\/)index\.html$/, '$1')}`;
+  `${base.replace(/\/$/, '')}/${encodePath(out).replace(/(^|\/)index\.html$/, '$1')}`;

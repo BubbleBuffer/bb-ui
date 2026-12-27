@@ -55,7 +55,7 @@ test('front matter and raw HTML are shown as text', () => {
     'wiki/c.md': `---\ntitle: ${front}\n---\n## ${bad}\n\n## Two\n\n\`\`\`${bad}\n${bad}\n\`\`\``,
   }, { url: 'https://a.example' });
   for (const [file, html] of Object.entries(out)) {
-    if (/\.(html|xml)$/.test(file)) assert.doesNotMatch(html, /<img src=x|<script>/, file);
+    if (/\.(html|xml)$/.test(file)) assert.doesNotMatch(html, /<img src=x|<script>/i, file);
   }
   assert.match(site({ 'wiki/a.md': '<b class="x">hi</b>' }, { html: true })['wiki/a.html'], /<b class="x">hi<\/b>/);
 });

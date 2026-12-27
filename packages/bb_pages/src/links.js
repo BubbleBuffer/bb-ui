@@ -60,7 +60,7 @@ export function resolveLink(site, page, href, { line, picture = false, from = pa
   const suffix = `${query ?? ''}${hash ? `#${hash}` : ''}`;
   const known = site.files?.has(file);
   if (!picture && site.config.source && (known || site.folders.has(file))) {
-    return { href: `${site.config.source.replace(/\/+$/, '')}/${encodePath(file)}${suffix}` };
+    return { href: `${site.config.source.replace(/\/$/, '')}/${encodePath(file)}${suffix}` };
   }
   if (site.folders.has(file)) return broken('that folder has no page');
   if (!known && site.files) return broken('there is no such file');
