@@ -133,14 +133,19 @@ when it is shown.
 ```ts
 import { createMascot } from 'bb-web/mascots';
 
-const cat = createMascot(host, { label: 'Bubbles', follow: true }); // fills host, a square
-cat.pose = 'asleep'; // sitting, drowsy, asleep, peeking, hidden, standing or walking
+const cat = createMascot(host, { label: true, follow: true }); // fills host, a square
+// sitting, drowsy, asleep, peeking, hidden, thinking, confused, waving, standing or walking
+cat.pose = 'thinking';
 cat.facing = 'right'; // standing and walking
 cat.trick();
+cat.happy(); // the same, shorter
 await cat.walkTo(320); // pixels right of where the page put it; false when something came between
 cat.mascot = null; // looks again which one fits, after the page changed its colours
 cat.destroy();
 ```
+
+`label: true` has a screen reader say the name of the cat shown; a text says that
+instead, and without `label` it is decoration.
 
 Without `mascot`, Baron shows where the CSS `color-scheme` is dark and Bubbles
 elsewhere. A tap makes it react, holding it pets it, and its tail and ears

@@ -12,7 +12,7 @@ test('both files have what the poses, the hands and the eyes need', async () => 
         assert.ok(loop === null || art.loops![loop + side], `${name}: ${loop}${side}`);
       }
     }
-    for (const action of ['tap', 'trick']) assert.ok(art.actions![action], `${name}: ${action}`);
+    for (const action of ['tap', 'trick', 'happy']) assert.ok(art.actions![action], `${name}: ${action}`);
     for (const part of ['look-left', 'look-left-glint', 'look-right', 'look-right-glint']) assert.ok(art.parts.some((p) => p.id === part), `${name}: ${part}`);
     // The light line around them bends with them.
     for (const [chain, line] of [['tail', 'glow-tail-rim'], ['ear-l', 'glow-rim-l'], ['ear-r', 'glow-rim-r']]) {
@@ -34,6 +34,16 @@ test('it gets from pose to pose as a cat does', () => {
     ['standing', false, 'asleep', false, ['asleep asleep 0']],
     ['peeking', false, 'sitting', false, ['rest idle 0']],
   ] as [MascotPose, boolean, MascotPose, boolean, string[]][]) assert.deepEqual(stops(poses[from], was, to, right), want, `${from} to ${to}`);
+});
+
+test('asked to, it says the name of the one shown', () => {
+  const host = page().element();
+  const cat = createMascot(host as unknown as HTMLElement, { label: true });
+  const name = () => (host.children[0] as typeof host).attributes.get('aria-label');
+  assert.equal(name(), 'Bubbles');
+  cat.mascot = 'baron';
+  assert.equal(name(), 'Baron');
+  cat.destroy();
 });
 
 test('it walks to a place, unless something comes in between', async () => {

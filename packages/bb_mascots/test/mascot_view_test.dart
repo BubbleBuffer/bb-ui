@@ -90,7 +90,7 @@ void main() {
           }
         }
       }
-      expect(art.actions.keys, containsAll(['tap', 'trick']));
+      expect(art.actions.keys, containsAll(['tap', 'trick', 'happy']));
       expect(art.parts.keys, containsAll(Eyes.parts));
       // The light line around them bends with them.
       expect(art.chainOf('glow-tail-rim'), 'tail');
@@ -156,8 +156,8 @@ void main() {
     await tail.up();
   });
 
-  testWidgets('a tap and the trick get an answer while it sits, then it lies '
-      'down again', (tester) async {
+  testWidgets('a tap, the trick and joy get an answer while it sits, then it '
+      'lies down again', (tester) async {
     final controller = MascotController();
     var taps = 0;
     await _show(
@@ -173,6 +173,7 @@ void main() {
     for (final ask in [
       () => tester.tapAt(_head),
       () async => controller.trick(),
+      () async => controller.happy(),
     ]) {
       await ask();
       await tester.pump();
@@ -216,6 +217,21 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(_eyes(tester), closeTo(shut, .3));
+  });
+
+  testWidgets('a named one says who it is, whichever the theme picks', (
+    tester,
+  ) async {
+    for (final onTap in [null, () {}]) {
+      for (final mascot in Mascot.values) {
+        await _show(
+          tester,
+          MascotView(size: 200, named: true, onTap: onTap),
+          dark: mascot == Mascot.baron,
+        );
+        expect(find.bySemanticsLabel(mascot.label), findsOneWidget);
+      }
+    }
   });
 
   testWidgets('with less motion it is there at once and still', (tester) async {

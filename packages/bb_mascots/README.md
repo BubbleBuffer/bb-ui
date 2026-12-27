@@ -13,10 +13,11 @@ MascotView(
   pose: isIdle ? MascotPose.asleep : MascotPose.sitting,
   controller: cat,
   followPointer: true, // its eyes, for a mouse or a pen
-  semanticLabel: 'Bubbles', // left out, it is decoration
+  named: true, // a screen reader says who it is
 )
 
 cat.trick(); // once; it sits up for it and goes back to its pose
+cat.happy(); // the same, shorter
 ```
 
 The same for a web page, from the [web kit](../bb_web/README.md#bubbles-and-baron):
@@ -29,13 +30,17 @@ cat.pose = 'asleep';
 await cat.walkTo(320);
 ```
 
-- **Poses**: `sitting`, `drowsy`, `asleep`, `peeking`, `hidden`, `standing` and
-  `walking`. The last two take a `facing`. A mascot finds its own way from any
-  pose to any other, and each has the loop that belongs to it.
+- **Poses**: `sitting`, `drowsy`, `asleep`, `peeking`, `hidden`, `thinking`,
+  `confused`, `waving`, `standing` and `walking`. The last two take a `facing`.
+  `thinking` can stand in for a loading animation. A mascot finds its own way
+  from any pose to any other, and each has the loop that belongs to it.
 - **Touch**: a tap makes it react, holding it pets it until the hand is gone, and
   its tail and ears wobble. A mascot that sleeps wakes up first, and all of them
   go back to their pose. `interactive: false` turns this off; `onTap` adds the
   app's own answer to a tap.
+- **Its name**: `named: true` has a screen reader say the name of the cat shown,
+  also when the theme picks it. `semanticLabel` says something else instead.
+  Without either it is decoration. `Mascot.label` is the name itself.
 - **The edge** it sits on is 7 of its 200 units above the bottom of its box. Put
   the top of a panel there for one that peeks. From the side it reaches over a third
   of its size further to both sides.
@@ -56,18 +61,18 @@ dependencies:
   bb_mascots:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.42.0
+      ref: v0.43.0
       path: packages/bb_mascots
 dependency_overrides:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.42.0
+      ref: v0.43.0
       path: packages/bb_ui
 ```
 
 ## A new pose
 
-Add its state to both files in `lib/art`, a line to `MascotPose` in
+Add its state and loop to both files in `lib/art`, a line to `MascotPose` in
 `lib/src/mascot.dart` and the same line to `poses` in the web kit's `mascots.ts`,
 then run `scripts/sync-shared-sources.sh`.
