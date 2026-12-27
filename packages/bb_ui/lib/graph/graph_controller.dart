@@ -26,7 +26,7 @@ class GraphController extends ChangeNotifier {
 
   Graph _graph;
   final _past = <Graph>[], _future = <Graph>[];
-  Object? _gesture;
+  String? _gesture;
   String? _node, _link;
 
   Graph get graph => _graph;
@@ -56,7 +56,7 @@ class GraphController extends ChangeNotifier {
   }
 
   /// Puts [next] in place of the graph, as one step to undo.
-  void edit(Graph next, {Object? gesture}) {
+  void edit(Graph next, {String? gesture}) {
     if (gesture == null || gesture != _gesture) {
       _past.add(_graph);
       if (_past.length > history) _past.removeAt(0);
@@ -70,7 +70,7 @@ class GraphController extends ChangeNotifier {
   void endGesture() => _gesture = null;
 
   /// Takes the current gesture back as if it never was.
-  void cancelGesture(Object gesture) {
+  void cancelGesture(String gesture) {
     if (_gesture != gesture || _past.isEmpty) return;
     _gesture = null;
     _show(_past.removeLast());
@@ -153,7 +153,7 @@ class GraphController extends ChangeNotifier {
   void updateNode(
     String id,
     GraphNode Function(GraphNode node) change, {
-    Object? gesture,
+    String? gesture,
   }) {
     final node = _graph.node(id);
     if (node != null) edit(_graph.withNode(change(node)), gesture: gesture);
@@ -195,7 +195,7 @@ class GraphController extends ChangeNotifier {
   void updateLink(
     String id,
     GraphLink Function(GraphLink link) change, {
-    Object? gesture,
+    String? gesture,
   }) {
     final link = _graph.link(id);
     if (link != null) edit(_graph.withLink(change(link)), gesture: gesture);
@@ -222,12 +222,15 @@ class GraphController extends ChangeNotifier {
     );
   }
 
-  void removeLink(String id) => edit(
-    _graph.copyWith(
-      links: [
-        for (final l in _graph.links)
-          if (l.id != id) l,
-      ],
-    ),
-  );
+  void removeLink(String id) {
+    if (_graph.link(id) == null) return;
+    edit(
+      _graph.copyWith(
+        links: [
+          for (final l in _graph.links)
+            if (l.id != id) l,
+        ],
+      ),
+    );
+  }
 }

@@ -111,11 +111,16 @@ class _Close extends StatelessWidget {
   );
 }
 
-Widget? _picture(BuildContext context, GraphSession session, GraphNode node) {
+Widget? _picture(
+  BuildContext context,
+  GraphSession session,
+  GraphNode node, {
+  IconSize size = IconSize.xxl,
+}) {
   final picture = session.look.nodePicture?.call(context, session.graph, node);
   return picture == null
       ? null
-      : SizedBox.square(dimension: IconSize.xxl.px, child: picture);
+      : SizedBox.square(dimension: size.px, child: picture);
 }
 
 class _NodePanel extends StatelessWidget {
@@ -144,46 +149,48 @@ class _NodePanel extends StatelessWidget {
           ],
         ),
         const Gap(Space.sm),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: graph.start == node.id
-              ? StatusPill(
-                  words.start,
-                  kind: StatusKind.positive,
-                  icon: Ico.play,
-                )
-              : Button.quiet(
-                  key: const ValueKey('graph-start'),
-                  label: 'Start here',
-                  icon: Ico.play,
-                  intent: Run(() => controller.setStart(node.id)),
-                ),
+        // Before the app's settings: below a map on a phone only this shows
+        // without scrolling, and it is how a finger makes an arrow.
+        Wrap(
+          spacing: Space.xs,
+          runSpacing: Space.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Button.quiet(
+              key: const ValueKey('graph-add-link'),
+              label: 'Add ${words.link.toLowerCase()}',
+              icon: Ico.plus,
+              intent: Run(
+                session.canAddLink ? () => session.connectFrom(node.id) : null,
+                id: 'graph-add-link',
+              ),
+            ),
+            graph.start == node.id
+                ? StatusPill(
+                    words.start,
+                    kind: StatusKind.positive,
+                    icon: Ico.play,
+                  )
+                : Button.quiet(
+                    key: const ValueKey('graph-start'),
+                    label: 'Start here',
+                    icon: Ico.play,
+                    intent: Run(() => controller.setStart(node.id)),
+                  ),
+          ],
         ),
         if (look.nodeSettings case final settings?) ...[
           const Gap(Space.sm),
           settings(context, node),
         ],
-        _Part(
-          words.leaves,
-          children: [
-            for (final link in leaves)
-              _LinkRow(session, link, other: graph.node(link.to)!),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Button.quiet(
-                key: const ValueKey('graph-add-link'),
-                label: 'Add ${words.link.toLowerCase()}',
-                icon: Ico.plus,
-                intent: Run(
-                  session.canAddLink
-                      ? () => session.connectFrom(node.id)
-                      : null,
-                  id: 'graph-add-link',
-                ),
-              ),
-            ),
-          ],
-        ),
+        if (leaves.isNotEmpty)
+          _Part(
+            words.leaves,
+            children: [
+              for (final link in leaves)
+                _LinkRow(session, link, other: graph.node(link.to)!),
+            ],
+          ),
         if (enters.isNotEmpty)
           _Part(
             words.enters,
@@ -240,7 +247,7 @@ class _LinkRow extends StatelessWidget {
               style: ts(context.type.uiSmall, context.colors.textSecondary),
             ),
           ),
-          ?_picture(context, session, other),
+          ?_picture(context, session, other, size: IconSize.xl),
         ],
       ),
       intent: Run(
@@ -322,7 +329,7 @@ class _NameFieldState extends State<_NameField> {
     session.controller.updateNode(
       widget.node.id,
       (n) => n.copyWith(name: name),
-      gesture: ('name', widget.node.id),
+      gesture: 'name ${widget.node.id}',
     );
   }
 
@@ -461,7 +468,9 @@ class _ConnectPanel extends StatelessWidget {
           ListRow(
             key: ValueKey('graph-to-${node.id}'),
             label: node.name,
-            detail: node.id == from ? 'Back to itself' : null,
+            detail: node.id == from
+                ? 'Back to itself'
+                : session.look.nodeDetail?.call(graph, node),
             leading: _picture(context, session, node),
             selected: session.target == node.id,
             intent: Run(

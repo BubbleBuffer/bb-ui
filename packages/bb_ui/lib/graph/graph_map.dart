@@ -2,6 +2,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -39,6 +40,9 @@ const _dot = 6.0;
 const _maxLabel = 150.0;
 const _maxTextScale = 1.6;
 const _pictureInset = 6.0;
+
+/// What has nothing to do with the selection steps back this far.
+const _faint = .28;
 
 class GraphMap extends StatefulWidget {
   const GraphMap({
@@ -287,6 +291,22 @@ class GraphMapState extends State<GraphMap>
 
   // Words on arrows --------------------------------------------------------
 
+  /// In a narrow view a mark is its icon; the panel says the rest.
+  bool get _brief => context.sizeClass.isCompact;
+
+  /// Whether [link] is one to look at now: all of them, until something is
+  /// selected or tried out.
+  bool _counts(GraphLink link) {
+    final session = _session;
+    if (session.at case final at?) {
+      return link.from == at || link.id == session.lit;
+    }
+    final node = session.connecting ?? session.controller.selectedNode;
+    if (node != null) return link.from == node || link.to == node;
+    final chosen = session.controller.selectedLink;
+    return chosen == null || link.id == chosen;
+  }
+
   TextStyle _linkStyle(BuildContext context) => ts(
     context.type.caption,
     context.colors.textPrimary,
@@ -317,11 +337,8 @@ class GraphMapState extends State<GraphMap>
       width += IconSize.xs.px + Space.xxs;
     }
     for (final mark in look.linkMarks?.call(_graph, link) ?? <GraphMark>[]) {
-      width +=
-          Space.sm +
-          IconSize.xs.px +
-          Space.hair +
-          _width(mark.text, _markStyle(context));
+      width += Space.sm + IconSize.xs.px;
+      if (!_brief) width += Space.hair + _width(mark.text, _markStyle(context));
     }
     return Size(width, ControlSize.xs.height * _scale);
   }
@@ -352,7 +369,7 @@ class GraphMapState extends State<GraphMap>
         return _OnHandle(id);
       }
     }
-    for (final node in _graph.nodes.reversed) {
+    for (final node in _stack.reversed) {
       if (_boxes[node.id]?.contains(p.position) ?? false) {
         return _OnNode(node.id);
       }
@@ -465,7 +482,7 @@ class GraphMapState extends State<GraphMap>
         controller.updateNode(
           selected,
           (n) => n.copyWith(position: n.position! + way * step),
-          gesture: ('nudge', selected),
+          gesture: 'nudge $selected',
         );
         return KeyEventResult.handled;
       }
@@ -646,6 +663,10 @@ class GraphMapState extends State<GraphMap>
       child: CustomPaint(
         painter: _LinePainter(
           routes: _routes,
+          counts: {
+            for (final link in _graph.links)
+              if (_counts(link)) link.id,
+          },
           selected: controller.selectedLink,
           near: _session.trying ? _session.at : controller.selectedNode,
           lit: _session.lit,
@@ -681,6 +702,8 @@ class GraphMapState extends State<GraphMap>
               rect: route.labels[i],
               child: _LinkWords(
                 key: ValueKey('graph-link-$id'),
+                brief: _brief,
+                faint: !_counts(link),
                 id: id,
                 label: look.linkLabel(_graph, link),
                 icon: look.linkIcon?.call(_graph, link),
@@ -703,13 +726,25 @@ class GraphMapState extends State<GraphMap>
     ];
   }
 
+  /// The boxes from back to front: the one to look at now lies on top.
+  List<GraphNode> get _stack {
+    final front = _session.at ?? _session.controller.selectedNode;
+    final nodes = _graph.nodes;
+    return [
+      for (final node in nodes)
+        if (node.id != front) node,
+      for (final node in nodes)
+        if (node.id == front) node,
+    ];
+  }
+
   List<Widget> _nodes() {
     final controller = _session.controller;
     final focused =
         widget.focusNode.hasPrimaryFocus &&
         FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
     return [
-      for (final node in _graph.nodes)
+      for (final node in _stack)
         if (_boxes[node.id] case final box?) ...[
           Positioned.fromRect(
             rect: box,
@@ -771,7 +806,7 @@ class _MapTool extends BbCanvasTool {
   _Doing _doing = _Doing.nothing;
   _Hit? _hit;
   Offset _from = Offset.zero, _grab = Offset.zero;
-  Object _gesture = Object();
+  static const _gesture = 'move';
   _Hit? _lastHit;
   Duration _lastTap = -_doubleTap;
   Offset _lastAt = Offset.zero;
@@ -825,7 +860,7 @@ class _MapTool extends BbCanvasTool {
         if (p.isTouch && session.controller.selectedNode != id) {
           return _Doing.panning;
         }
-        _gesture = Object();
+        session.controller.endGesture();
         session.controller.select(node: id);
         return _Doing.moving;
       case _OnLink() || null:
@@ -867,7 +902,7 @@ class _MapTool extends BbCanvasTool {
   }
 
   String? _over(Offset at) {
-    for (final node in map._graph.nodes.reversed) {
+    for (final node in map._stack.reversed) {
       if (map._boxes[node.id]?.contains(at) ?? false) return node.id;
     }
     return null;
@@ -1117,9 +1152,12 @@ class _LinkWords extends StatelessWidget {
     required this.lit,
     required this.held,
     required this.problem,
+    required this.brief,
+    required this.faint,
     required this.onTap,
   });
 
+  final bool brief, faint;
   final String id, label, spoken;
   final Ico? icon;
   final List<GraphMark> marks;
@@ -1145,69 +1183,78 @@ class _LinkWords extends StatelessWidget {
       ].join(', '),
       onTap: onTap,
       excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BlockDecoration(
-          color: lit
-              ? c.accent
-              : selected
-              ? c.bgSelectedBlock
-              : problem != null
-              ? c.dangerBg
-              : held
-              ? c.attnBg
-              : c.pawBg,
-          borderRadius: context.shape.ctl,
-          border: Border.all(
-            color: selected || lit || held ? c.edge : c.borderTranslucent,
-            width: selected || lit || held ? Stroke.regular : Stroke.hair,
+      child: Opacity(
+        opacity: faint ? _faint : 1,
+        child: DecoratedBox(
+          decoration: BlockDecoration(
+            color: lit
+                ? c.accent
+                : selected
+                ? c.bgSelectedBlock
+                : problem != null
+                ? c.dangerBg
+                : held
+                ? c.attnBg
+                : c.pawBg,
+            borderRadius: context.shape.ctl,
+            border: Border.all(
+              color: selected || lit || held ? c.edge : c.borderTranslucent,
+              width: selected || lit || held ? Stroke.regular : Stroke.hair,
+            ),
           ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-          child: MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(scale)),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (icon != null) ...[
-                  Icon20(
-                    icon!,
-                    size: IconSize.xs,
-                    color: lit ? c.onAccent : c.textPrimary,
-                    mono: true,
-                  ),
-                  const Gap(Space.xxs),
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: lit ? style.copyWith(color: c.onAccent) : style,
-                  ),
-                ),
-                for (final mark in marks) ...[
-                  const Gap(Space.sm),
-                  Icon20(
-                    mark.icon,
-                    size: IconSize.xs,
-                    color: lit ? c.onAccent : c.textSecondary,
-                    mono: true,
-                  ),
-                  const Gap(Space.hair),
-                  Flexible(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+            child: MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (icon != null) ...[
+                    Icon20(
+                      icon!,
+                      size: IconSize.xs,
+                      color: lit ? c.onAccent : c.textPrimary,
+                      mono: true,
+                    ),
+                    const Gap(Space.xxs),
+                  ],
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: _maxLabel * scale),
                     child: Text(
-                      mark.text,
+                      label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: lit
-                          ? markStyle.copyWith(color: c.onAccent)
-                          : markStyle,
+                      style: lit ? style.copyWith(color: c.onAccent) : style,
                     ),
                   ),
+                  for (final mark in marks) ...[
+                    const Gap(Space.sm),
+                    Icon20(
+                      mark.icon,
+                      size: IconSize.xs,
+                      color: lit ? c.onAccent : c.textSecondary,
+                      mono: true,
+                    ),
+                    if (!brief) ...[
+                      const Gap(Space.hair),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: _maxLabel * scale,
+                        ),
+                        child: Text(
+                          mark.text,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: lit
+                              ? markStyle.copyWith(color: c.onAccent)
+                              : markStyle,
+                        ),
+                      ),
+                    ],
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -1219,6 +1266,7 @@ class _LinkWords extends StatelessWidget {
 class _LinePainter extends CustomPainter {
   _LinePainter({
     required this.routes,
+    required this.counts,
     required this.selected,
     required this.near,
     required this.lit,
@@ -1232,6 +1280,7 @@ class _LinePainter extends CustomPainter {
   }) : super(repaint: move);
 
   final List<GraphRoute> routes;
+  final Set<String> counts;
   final String? selected, near, lit;
   final List<String> held;
   final Animation<double> move;
@@ -1261,13 +1310,16 @@ class _LinePainter extends CustomPainter {
         ? 2
         : r.links.contains(selected) || r.from == near
         ? 1
-        : 0;
+        : r.links.any(counts.contains)
+        ? 0
+        : -1;
     for (final route in [...routes]..sort((a, b) => rank(a) - rank(b))) {
       final taken = route.links.contains(lit);
       final (color, width) = switch (rank(route)) {
         2 => (mark, Stroke.seam),
         1 => (strong, Stroke.bold),
-        _ => (line, Stroke.regular),
+        0 => (line, Stroke.regular),
+        _ => (Color.lerp(ground, line, _faint)!, Stroke.regular),
       };
       final metric = route.metric;
       final end = math.max(0.0, metric.length - _arrow / 2);
@@ -1297,6 +1349,7 @@ class _LinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_LinePainter old) =>
       old.routes != routes ||
+      !setEquals(old.counts, counts) ||
       old.selected != selected ||
       old.near != near ||
       old.lit != lit ||

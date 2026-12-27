@@ -121,6 +121,8 @@ void main() {
         if (!const {
           'fields/field_box.dart',
           'foundation/run_tracker.dart',
+          'graph/graph_map.dart',
+          'graph/graph_panel.dart',
           'icons/icon_motion.dart',
         }.contains(path)) {
           declared.add(widget.name);

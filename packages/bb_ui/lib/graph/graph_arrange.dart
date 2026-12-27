@@ -13,6 +13,9 @@ import 'graph_model.dart';
 const _alongRow = 216.0, _alongColumn = 132.0;
 const _acrossRow = 68.0, _acrossColumn = 28.0;
 
+/// More room between the steps for each arrow a step has above this many.
+const _calm = 3, _busyRoom = 14.0, _mostRoom = 120.0;
+
 /// The most rounds that bring boxes in line with those before them.
 const _rounds = 4;
 
@@ -71,9 +74,12 @@ Map<String, Offset> arrangeGraph(
     }
   }
   final row = axis == Axis.horizontal;
-  final along = row
-      ? nodeSize.width + _alongRow
-      : nodeSize.height + _alongColumn;
+  final parts = steps.fold(0, (n, s) => n + (s.length / across).ceil());
+  final busy = graph.links.length / math.max(parts, 1) - _calm;
+  final room = (busy * _busyRoom).clamp(0.0, _mostRoom);
+  final along =
+      room +
+      (row ? nodeSize.width + _alongRow : nodeSize.height + _alongColumn);
   final side = row
       ? nodeSize.height + _acrossRow
       : nodeSize.width + _acrossColumn;

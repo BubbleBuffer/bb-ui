@@ -161,16 +161,8 @@ GraphEditor(
 );
 ```
 
-- What a box or an arrow means is the app's: `data` holds anything, and the
-  editor hands it back untouched. `GraphLook` says it in words and pictures and
-  adds the app's own settings to the panel.
-- `GraphController` holds the graph, the selection and undo. A change with the
-  same `gesture` as the one before is the same step.
-- Boxes without a `position` are laid out from the start on. That is not a step
-  to undo; `controller.graph` then has the places.
-- `GraphRules` says which arrow an event takes, so the person can try the graph.
-- By mouse an arrow is pulled out of the knob on a box. By touch and by
-  keyboard it is made by choosing its two ends, on the map or in the panel.
+What a box or an arrow means stays the app's. Everything else, the keys and the
+way it works by touch: [docs/graph.md](../../docs/graph.md).
 
 ## Feedback
 

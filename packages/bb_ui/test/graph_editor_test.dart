@@ -161,6 +161,61 @@ void main() {
     expect(controller.graph.links, hasLength(4));
   });
 
+  test('what the app keeps comes back untouched from every change', () {
+    final kept = {'unknown': 1};
+    final controller = GraphController(
+      Graph(
+        start: 'a',
+        data: kept,
+        nodes: [
+          GraphNode(id: 'a', name: 'A', data: kept),
+          GraphNode(id: 'b', name: 'B', data: kept),
+        ],
+        links: [
+          GraphLink(id: '1', from: 'a', to: 'b', data: kept),
+          GraphLink(id: '2', from: 'b', to: 'a', data: kept),
+          GraphLink(id: '3', from: 'a', to: 'a', data: kept),
+        ],
+      ),
+    );
+    addTearDown(controller.dispose);
+    final whole = controller.graph;
+    void check() {
+      final graph = controller.graph;
+      expect(graph.data, same(kept));
+      for (final node in graph.nodes.where((n) => whole.node(n.id) != null)) {
+        expect(node.data, same(kept));
+      }
+      for (final link in graph.links.where((l) => whole.link(l.id) != null)) {
+        expect(link.data, same(kept));
+      }
+    }
+
+    controller
+      ..updateNode('a', (n) => n.copyWith(name: 'C', position: Offset.zero))
+      ..updateLink('1', (l) => l.copyWith(from: 'b', to: 'b'))
+      ..moveLink('3', 1)
+      ..setStart('b')
+      ..addNode(name: 'D', from: 'a')
+      ..addLink('a', 'b')
+      ..place({'b': Offset.zero});
+    check();
+    expect(
+      [for (final l in controller.graph.links.take(3)) l.id],
+      ['1', '2', '3'],
+    );
+    controller.removeNode('b');
+    check();
+    expect([for (final l in controller.graph.links) l.id], ['3', 'l1']);
+    while (controller.canUndo) {
+      controller.undo();
+    }
+    check();
+    expect(controller.graph.links, hasLength(3));
+    expect(controller.graph.node('a')!.name, 'A');
+    expect(controller.graph.start, 'a');
+  });
+
   testWidgets('the keyboard goes from box to box, connects, names, removes', (
     tester,
   ) async {
@@ -186,9 +241,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Already there'), findsOneWidget);
     expect(controller.graph.node('on')!.name, 'On');
-    tester.testTextInput.enterText('Bright');
-    await tester.pumpAndSettle();
+    for (final typed in ['B', 'Br', 'Bri', 'Bright']) {
+      tester.testTextInput.enterText(typed);
+      await tester.pumpAndSettle();
+    }
     expect(controller.graph.node('on')!.name, 'Bright');
+    // All the typing is one step.
+    controller.undo();
+    expect(controller.graph.node('on')!.name, 'On');
   });
 
   testWidgets('trying an event lights the arrow it takes, and time goes on', (

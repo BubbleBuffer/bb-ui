@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
+  with arrows between them by mouse, touch and keyboard, with undo and a way to
+  try the graph. See `docs/graph.md`.
+
 ## 0.45.0
 
 Nothing changes without a call.
