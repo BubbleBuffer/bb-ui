@@ -98,6 +98,7 @@ String? partAt(MotionPlayer player, Offset at) {
     if (opacity < _faint || drawn <= 0 || scaleX == 0 || scaleY == 0) continue;
     final (:pivot, :width, fill: _, :hidden) = player.lookOf(i);
     if (hidden || part.clip.isNotEmpty) continue;
+    if (player.cutOf(i) case final cut? when at.dy >= cut) continue;
     // Back to where the part is drawn, before it is moved, turned and scaled.
     final away = at - pivot - Offset(x, y);
     final angle = -rotate * math.pi / _halfTurn;

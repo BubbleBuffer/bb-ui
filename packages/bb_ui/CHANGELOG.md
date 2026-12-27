@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.41.0
+
+What changes without a call: one loop fades into the next, and into none, in
+0.25 s.
+
+- `MotionArt` draws parts from the `outlines` of a file, whose shapes change with
+  the state. A state can also have its own paint and paint order.
+- Parts can be clipped by outlines, cut off by an edge or hidden once their
+  outline is flat. `MotionArtView.onTouch` passes over what an edge hides.
+- `transitions` say how to go from one state to another: by way of other states,
+  with shapes and poses to head for first. An action can wait until the artwork
+  has nearly arrived.
+- The web kit's `createMotionArt` does the same.
+
 ## 0.40.0
 
 Nothing changes without a call.

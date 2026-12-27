@@ -611,8 +611,8 @@ export interface Motion {
   jump(state: string): void;
   /** Plays an action on top of the state, from its start; one with `near` waits until the lead is there. */
   play(action: string, now: number): void;
-  /** Repeats a loop until it is given another one, or null. They take over from each other smoothly. */
-  loop(name: string | null, now: number): void;
+  /** Repeats a loop until it is given another one, or null. They take over from each other smoothly, or `atOnce`. */
+  loop(name: string | null, now: number, atOnce?: boolean): void;
   /**
    * Pushes a chain away from a point beside it, in view box units; `force` is 1
    * for a normal poke. The point counts on the drawing at rest: where the chain
@@ -840,10 +840,11 @@ function motionOf(art: MotionArt, state: string, extras?: Extras): Motion {
       waiting = keys;
       advance(now);
     },
-    loop(name, time) {
+    loop(name, time, atOnce = false) {
       const keys = name === null ? null : find(art, 'loop', art.loops, name);
       now = time;
       swings?.advance(now, loops);
+      if (atOnce) loops = [];
       if ((loops.find((l) => l.to)?.keys ?? null) === keys) return;
       loops = loops.map((l) => ({ ...l, from: shareOf(l, now), to: 0, at: now }));
       if (keys) loops.push({ keys, since: now, at: now, from: 0, to: 1 });
@@ -950,18 +951,20 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
   return {
     ...handle,
     touchAt({ clientX, clientY }) {
-      const { order, values, paint } = painted();
+      const { order, values, paint, edges } = painted();
+      const here = undo(group.getScreenCTM(), clientX, clientY) ?? { x: NaN, y: NaN };
       const part = order.findLast((name) => {
         const i = items.findIndex((it) => it.part.id === name);
-        const { path, item, part: { fill, stroke, clip } } = items[i]!;
+        const { path, item, edge, part: { fill, stroke, clip } } = items[i]!;
         const [, , , , , opacity, drawn] = values[i]!;
         // What is cut to an outline only marks what is under it.
         if (clip || item.parentNode !== group || paint[i]!.hidden || opacity < faint || drawn <= 0) return false;
+        // An edge hides what is below it.
+        if (here.y >= (edges[edge] ?? Infinity)) return false;
         const at = undo(path.getScreenCTM(), clientX, clientY);
         return at !== null && ((fill !== undefined && path.isPointInFill(at)) || (stroke !== undefined && path.isPointInStroke(at)));
       });
-      const { x, y } = undo(group.getScreenCTM(), clientX, clientY) ?? { x: NaN, y: NaN };
-      return { part, chain: art.chains?.find((c) => part !== undefined && c.parts.includes(part))?.id, x, y };
+      return { part, chain: art.chains?.find((c) => part !== undefined && c.parts.includes(part))?.id, ...here };
     },
   };
 }
@@ -1073,7 +1076,7 @@ function draw(host: Element, art: MotionArt, motion: Motion, options: MotionArtO
   // The setting can change while something plays.
   const settingChanged = () => {
     if (reduced()) motion.jump(state);
-    motion.loop(reduced() ? null : loop, now);
+    motion.loop(reduced() ? null : loop, now, reduced());
     wake();
   };
   if (options.reduced === undefined) setting.addEventListener('change', settingChanged);

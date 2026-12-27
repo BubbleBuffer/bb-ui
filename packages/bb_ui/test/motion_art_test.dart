@@ -391,7 +391,7 @@ void main() {
   });
 
   testWidgets('a clip and an edge cut what is painted, and a touch takes the '
-      'order and passes over a clipped part', (tester) async {
+      'order and passes over what is clipped or cut off', (tester) async {
     // The edge runs through the cap, which is half behind it.
     final fold = MotionArt.fromJson(
       _changed(_foldJson, ['edges', 0, 'y'], 101),
@@ -436,6 +436,10 @@ void main() {
     final boxed = await show('boxed');
     expect(boxed(50, 100), ink);
     expect(boxed(50, 102), none);
+    touched.clear();
+    await touch(50, 100);
+    await touch(50, 102);
+    expect(touched, ['cap', null], reason: 'the edge hides the rest');
   });
 
   testWidgets('only a label makes it known to a screen reader', (tester) async {

@@ -141,7 +141,12 @@ function page() {
       c.parentNode = this;
     },
     remove() {},
-    getScreenCTM: () => ({ a: -2, b: 0, c: 0, d: 2, e: 100, f: 0 }),
+    // Of a transform only the moves count.
+    getScreenCTM() {
+      const moves = [...(this.attributes.get('transform') ?? '').matchAll(/translate\((\S+) (\S+)\)/g)];
+      const [x, y] = [1, 2].map((i) => moves.reduce((sum, m) => sum + Number(m[i]), 0));
+      return { a: -2, b: 0, c: 0, d: 2, e: 100 - 2 * x!, f: 2 * y! };
+    },
     isPointInStroke: () => false,
     // Curves count as lines through their points.
     isPointInFill({ x, y }: { x: number; y: number }) {
@@ -211,6 +216,16 @@ test('a lantern goes into its box behind the edge, and then no more frames come'
   assert.ok(children().indexOf(item('ribbon')) < children().indexOf(item('door')));
 });
 
+test('a touch passes over what an edge hides', () => {
+  const { element } = page();
+  const art = read('motion/lantern-fold.json') as MotionArt;
+  const [edge, ...others] = art.edges!;
+  // It runs through the cap, whose lower half is behind it.
+  const drawn = createMotionArt(element() as unknown as Element, { ...art, edges: [{ ...edge!, y: 101 }, ...others] }, { state: 'boxed' });
+  const at = (y: number) => drawn.touchAt({ clientX: 100 - 2 * 50, clientY: 2 * y }).part;
+  assert.deepEqual([at(100), at(102)], ['cap', undefined]);
+});
+
 test('a loop stops when the system asks for less motion, and comes back', () => {
   const web = page();
   const { setting, frames, frame, element } = web;
@@ -224,8 +239,7 @@ test('a loop stops when the system asks for less motion, and comes back', () => 
 
   setting.matches = true;
   web.changed();
-  // It fades out.
-  for (let i = 0; i < 20 && frames.length; i++) frame();
+  frame();
   assert.equal(handle.attributes.has('transform'), false);
   assert.equal(frames.length, 0, 'no more frames');
 

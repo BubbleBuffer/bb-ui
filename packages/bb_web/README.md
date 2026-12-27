@@ -108,8 +108,9 @@ Parts can also be drawn from `outlines`, whose shapes go over into each other
 from state to state. Then a state can have its own paint and paint `order`,
 `transitions` say how to go from one state to another (states on the way, shapes
 and poses to head for first), and `edges` hide what goes below them. All of that
-is in the file; the calls are the same. `parity/motion/lantern-fold.motion.json`
-uses every field.
+is in the file; the calls are the same. Outlines that clip a part together
+should run the same way round, or they leave a hole where they overlap.
+`parity/motion/lantern-fold.motion.json` uses every field.
 
 `MotionArt` describes the data. `reduced` follows the system's setting unless
 it is given, also when that changes; with it states switch at once and actions,

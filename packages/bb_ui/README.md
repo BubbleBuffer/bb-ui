@@ -117,6 +117,8 @@ them behind an edge such as the top of a panel. A transition can pass other
 states on the way and let parts wait or take a way round. All of that is in the
 file: the app only names the state. An action the file makes wait plays when the
 artwork has arrived, and is dropped when another state is asked for first.
+Outlines that clip a part together should run the same way round, or they leave
+a hole where they overlap.
 
 States move on springs and can be turned around at any moment. One loop fades
 into the next, and into none, in a quarter of a second. A loop rests while it
