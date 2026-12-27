@@ -50,7 +50,9 @@ function Save() {
   for artwork made of named parts, and the svg that shows them. It has no
   imports and is also built on its own as `dist/motion-art.js`, so a plain page
   can carry it. `src/motion/arts.ts` says which icons move; their
-  drawings are in `src/generated/motions.ts`, from `parity/icons/`.
+  drawings are in `src/generated/motions.ts`, from `parity/icons/`. Icons use
+  `createIconArt`, so that a page of icons does not carry the code for chains,
+  outlines and touch.
 - `src/internal/` holds helpers the components share.
 - `src/styles/components.css` holds every look; `src/generated/` is written by
   `npm run tokens` and `npm run icons` and is never edited.
@@ -88,7 +90,7 @@ import { createMotionArt } from 'bb-web';
 const icon = createMotionArt(host, art, { state: 'rest' });
 icon.to('done'); // from wherever the parts are, at the speed they have
 icon.play('ring'); // on top of the state
-icon.loop('sway'); // repeats until it is given another loop, or null
+icon.loop('sway'); // repeats until it is given another loop, or null; they cross over in 0.25 s
 icon.destroy();
 ```
 
@@ -101,6 +103,14 @@ host.addEventListener('pointerdown', (event) => {
   if (chain) icon.poke(chain, x, y); // in view box units
 });
 ```
+
+Parts can also be drawn from `outlines`, whose shapes go over into each other
+from state to state. Then a state can have its own paint and paint `order`,
+`transitions` say how to go from one state to another (states on the way, shapes
+and poses to head for first), and `edges` hide what goes below them. All of that
+is in the file; the calls are the same. Outlines that clip a part together
+should run the same way round, or they leave a hole where they overlap.
+`parity/motion/lantern-fold.motion.json` uses every field.
 
 `MotionArt` describes the data. `reduced` follows the system's setting unless
 it is given, also when that changes; with it states switch at once and actions,

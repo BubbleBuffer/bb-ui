@@ -6,7 +6,7 @@ import { whenAttached } from '../components/dom.ts';
 import { icoDrawings, iconDetail, regularStrokes, smallStrokes, type Ico, type IconStrokes } from '../generated/icons.ts';
 import { IconSize } from '../generated/tokens.ts';
 import { icoMotions } from '../motion/arts.ts';
-import { createMotionArt, type MotionArt, type MotionArtHandle } from '../motion/motion-art.ts';
+import { createIconArt, type MotionArt } from '../motion/motion-art.ts';
 import type { IconSizeName } from './names.ts';
 
 export interface GlyphProps {
@@ -29,12 +29,12 @@ const metricVar = { metricIcon: '--bb-metric-icon', metricIconSmall: '--bb-metri
 /** An icon that moves: to its other drawing when the icon changes, and when the control around it is pressed. */
 function MovingGlyph(props: GlyphProps & { art: MotionArt; small: boolean; svg: (inner: (el: SVGElement) => void) => JSX.Element }): JSX.Element {
   let root: SVGElement | undefined;
-  let drawn: MotionArtHandle | undefined;
+  let drawn: ReturnType<typeof createIconArt> | undefined;
   const draw = (el: SVGElement, small: boolean) => {
     drawn?.destroy();
     const group = el.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'g');
     el.replaceChildren(group);
-    drawn = createMotionArt(group, props.art, { state: icoMotions[props.icon]!.state, accent: detail, small });
+    drawn = createIconArt(group, props.art, { state: icoMotions[props.icon]!.state, accent: detail, small });
   };
   onSettled(() => {
     const el = root;

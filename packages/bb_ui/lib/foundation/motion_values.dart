@@ -13,10 +13,6 @@ sealed class Move {
   /// Along a curve in a fixed time.
   const factory Move.ease(Duration duration, Curve curve) = _EaseMove;
 
-  /// Around and around, once per [round]: from where the value is up to 1, on
-  /// from 0, until something else is asked of it.
-  const factory Move.repeat(Duration round) = _RepeatMove;
-
   Simulation _from(double value, double velocity, double target);
 }
 
@@ -37,30 +33,6 @@ class _EaseMove extends Move {
   @override
   Simulation _from(double value, double velocity, double target) =>
       _Ease(value, target, _seconds(duration), curve);
-}
-
-class _RepeatMove extends Move {
-  const _RepeatMove(this.round);
-  final Duration round;
-
-  @override
-  Simulation _from(double value, double velocity, double target) =>
-      _Repeat(value, _seconds(round));
-}
-
-class _Repeat extends Simulation {
-  _Repeat(this.begin, this.round);
-  final double begin;
-  final double round;
-
-  @override
-  double x(double time) => (begin + time / round) % 1;
-
-  @override
-  double dx(double time) => 1 / round;
-
-  @override
-  bool isDone(double time) => false;
 }
 
 class _Ease extends Simulation {
@@ -92,7 +64,8 @@ const _steps = 100;
 double _seconds(Duration d) =>
     d.inMicroseconds / Duration.microsecondsPerSecond;
 
-/// The kit's one motion engine: a few values that move together on one ticker.
+/// The motion engine of the kit's controls: a few values that move together on
+/// one ticker. Artworks and icons have the `MotionPlayer`.
 ///
 /// A value sent somewhere else halfway goes on from where it is, at the speed
 /// it has, so motion can be interrupted at any point without a jump.
@@ -121,7 +94,7 @@ class MotionValues extends ChangeNotifier {
     bool whenDone = false,
   }) {
     final track = _tracks[index];
-    wake();
+    _wake();
     track.next = (
       at: whenDone && track.run != null ? null : _now + _seconds(delay),
       target: target,
@@ -131,17 +104,11 @@ class MotionValues extends ChangeNotifier {
   }
 
   /// Starts the frames, which go on for as long as this is [moving].
-  @protected
-  void wake() {
+  void _wake() {
     if (_ticker.isActive) return;
     _now = 0;
     _ticker.start();
   }
-
-  /// What moves along with the values: called on every frame after them, with
-  /// the time since the one before.
-  @protected
-  void passed(double seconds) {}
 
   /// Puts a value at [target] at once.
   void jump(int index, double target) {
@@ -157,12 +124,10 @@ class MotionValues extends ChangeNotifier {
   Animation<double> animation(int index) => _MotionValue(this, index);
 
   void _tick(Duration elapsed) {
-    final before = _now;
     _now = _seconds(elapsed);
     for (final track in _tracks) {
       track.step(_now);
     }
-    passed(_now - before);
     if (!moving) _ticker.stop();
     notifyListeners();
   }

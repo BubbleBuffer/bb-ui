@@ -4,6 +4,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../motion/motion_data.dart';
+import '../motion/motion_paint.dart';
 import '../motion/motion_player.dart';
 import '../tokens.dart';
 import 'bubble_icons.dart';

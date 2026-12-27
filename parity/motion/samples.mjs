@@ -1,7 +1,8 @@
-// Works out where the parts of lantern.json are while a loop, a change of state
-// and an action run at once, which the design tool's samples leave out. It
-// shares nothing with the two players it tests: springs are integrated step by
-// step.
+// Works out what the design tool's samples leave out: where the parts of
+// lantern.json are while a loop, a change of state and an action run at once,
+// and how the chain of lantern-tassel.json swings with a loop that comes in
+// slowly. It shares nothing with the two players it tests: springs are
+// integrated step by step.
 //   node parity/motion/samples.mjs [--check]
 import fs from 'node:fs';
 
@@ -81,11 +82,14 @@ const cases = [
     ],
   },
 ];
+const smooth = (x) => { const s = Math.min(1, Math.max(0, x)); return s * s * (3 - 2 * s); };
 const round = (n) => Number(n.toFixed(6)) || 0;
 for (const run of cases) {
   const ts = Array.from({ length: 51 }, (_, i) => round(i * 0.03));
   const last = (kind, t) => run.changes.filter((c) => kind in c && c.at <= t + 1e-9).at(-1);
   const rows = Object.fromEntries(art.parts.map(({ id }) => [id, springs(id, run.start, run.changes.filter((c) => c.state), ts)]));
+  // Whole loops only: none here ends before it is all there.
+  const loops = run.changes.filter((c) => 'loop' in c).map((c, i, all) => ({ ...c, end: all[i + 1]?.at ?? Infinity }));
   run.samples = ts.map((t, i) => ({
     t,
     parts: Object.fromEntries(
@@ -94,21 +98,57 @@ for (const run of cases) {
         const add = (more) => more.forEach((v, c) => (values[c] = c < 3 ? values[c] + v : values[c] * v));
         const action = last('action', t);
         if (action) add(keyed(art.actions[action.action].parts[id], Math.min(1, (t - action.at) / art.actions[action.action].duration)));
-        const loop = last('loop', t);
-        if (loop?.loop) add(keyed(art.loops[loop.loop].parts[id], ((t - loop.at) / art.loops[loop.loop].duration) % 1));
+        for (const { loop, at, end } of loops) {
+          if (!loop || t < at) continue;
+          // It comes in from its start and goes out from its end, each in a quarter of a second.
+          const share = smooth((t - at) / 0.25) * (1 - smooth((t - end) / 0.25));
+          add(keyed(art.loops[loop].parts[id], ((t - at) / art.loops[loop].duration) % 1).map((v, c) => (c < 3 ? share * v : 1 + share * (v - 1))));
+        }
         return [id, Object.fromEntries(channels.map((name, c) => [name, round(values[c])]))];
       }),
     ),
   }));
 }
 
-const file = 'lantern.together.samples.json';
 const line = (o) => JSON.stringify(o);
-const text = `{"version":1,"name":"lantern","tolerance":0.002,"cases":[${cases
+const together = `{"version":1,"name":"lantern","tolerance":0.002,"cases":[${cases
   .map(({ samples, ...run }) => `\n{${line(run).slice(1, -1)},"samples":[\n${samples.map(line).join(',\n')}\n]}`)
   .join(',')}\n]}\n`;
-if (!process.argv.includes('--check')) fs.writeFileSync(at(file), text);
-else if (fs.readFileSync(at(file), 'utf8').replaceAll('\r\n', '\n') !== text) {
-  console.error(`${file} is stale: run node parity/motion/samples.mjs`);
-  process.exit(1);
+
+/** The angles of a chain that a loop swings from time 0 on. */
+function swing({ joints, stiffness, ratio }, { duration, chains }, id, ts) {
+  const angles = Array(joints).fill(0);
+  const speeds = [...angles];
+  const bend = (t) => {
+    const keys = chains[id];
+    const next = keys.findIndex((k) => k.t > t);
+    const [a, b] = [keys[next - 1], keys[next]];
+    return a.bend + (b.bend - a.bend) * eased(a.easing ?? 'ease-in-out', (t - a.t) / (b.t - a.t));
+  };
+  // A chain moves in steps of 1/480 s.
+  let n = 0;
+  return ts.map((t) => {
+    for (; (n + 1) / 480 <= t + 1e-9; n++) {
+      const now = n / 480;
+      const goal = smooth(now / 0.25) * bend((now / duration) % 1);
+      const pulls = angles.map((angle, i) => stiffness * ((i ? angles[i - 1] : goal) - angle) - 2 * ratio * Math.sqrt(stiffness) * speeds[i]);
+      pulls.forEach((pull, i) => (angles[i] += (speeds[i] += pull / 480) / 480));
+    }
+    return angles.map(round);
+  });
+}
+const tassel = read('lantern-tassel.json');
+const swung = read('lantern-tassel.samples.json');
+for (const { chain, loop, samples } of swung.chains) {
+  if (!loop) continue;
+  const angles = swing(tassel.chains.find((c) => c.id === chain), tassel.loops[loop], chain, samples.map((s) => s.t));
+  samples.forEach((s, i) => (s.angles = angles[i]));
+}
+
+for (const [file, text] of [['lantern.together.samples.json', together], ['lantern-tassel.samples.json', `${JSON.stringify(swung, null, 2)}\n`]]) {
+  if (!process.argv.includes('--check')) fs.writeFileSync(at(file), text);
+  else if (fs.readFileSync(at(file), 'utf8').replaceAll('\r\n', '\n') !== text) {
+    console.error(`${file} is stale: run node parity/motion/samples.mjs`);
+    process.exit(1);
+  }
 }

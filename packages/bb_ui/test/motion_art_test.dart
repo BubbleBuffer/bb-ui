@@ -19,6 +19,24 @@ final _json = parityJson('motion/lantern.json');
 final _lantern = MotionArt.fromJson(_json);
 final _tasselJson = parityJson('motion/lantern-tassel.json');
 final _tassel = MotionArt.fromJson(_tasselJson);
+final _foldJson = parityJson('motion/lantern-fold.json');
+
+/// [json] with [value] at [path].
+Map<String, Object?> _changed(
+  Map<String, Object?> json,
+  List<Object> path,
+  Object? value,
+) {
+  final copy = jsonDecode(jsonEncode(json)) as Map<String, Object?>;
+  dynamic at = copy;
+  for (final step in path.take(path.length - 1)) {
+    // ignore: avoid_dynamic_calls
+    at = at[step];
+  }
+  // ignore: avoid_dynamic_calls
+  at[path.last] = value;
+  return copy;
+}
 
 Future<void> _show(
   WidgetTester tester,
@@ -58,12 +76,43 @@ Future<bool> _ticks(WidgetTester tester) async {
   return tester.binding.hasScheduledFrame;
 }
 
+/// The colours of what is under the key `shot`, at three pixels a unit, by the
+/// place in a view box that starts at [origin].
+Future<Color Function(double x, double y)> _colors(
+  WidgetTester tester,
+  Offset origin,
+) async {
+  final box = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey('shot')),
+  );
+  final data = (await tester.runAsync(() async {
+    final image = await box.toImage();
+    return image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  }))!;
+  final width = box.size.width.round();
+  return (x, y) {
+    final column = ((x - origin.dx) * 3).round();
+    final row = ((y - origin.dy) * 3).round();
+    final rgba = data.getUint32((row * width + column) * 4);
+    return Color(rgba >> 8 | (rgba & 0xFF) << 24);
+  };
+}
+
 void main() {
   testWidgets('it moves as the shared samples say, a loop, a state and an '
       'action together too', (tester) async {
     final art = motionFromJson(_json);
     await expectSamples(tester, art, 'motion/lantern.samples.json');
     await expectSamples(tester, art, 'motion/lantern.together.samples.json');
+  });
+
+  testWidgets('outlines, orders, edges and transitions move as the shared '
+      'samples say', (tester) async {
+    await expectSamples(
+      tester,
+      motionFromJson(_foldJson),
+      'motion/lantern-fold.samples.json',
+    );
   });
 
   testWidgets('chains swing as the shared samples say, poked and driven by a '
@@ -176,6 +225,7 @@ void main() {
     expect(await _ticks(tester), isTrue);
 
     await show(state: 'lit');
+    await tester.pump(const Duration(milliseconds: 300));
     expect(_sway(tester), 0);
     expect(await _ticks(tester), isFalse);
 
@@ -330,19 +380,7 @@ void main() {
     );
     // 40 by 60 units, three pixels each.
     expect(tester.getSize(find.byType(MotionArtView)), const Size(120, 180));
-    final box = tester.renderObject<RenderRepaintBoundary>(
-      find.byKey(const ValueKey('shot')),
-    );
-    final data = (await tester.runAsync(() async {
-      final image = await box.toImage();
-      return image.toByteData(format: ui.ImageByteFormat.rawRgba);
-    }))!;
-    Color at(double x, double y) {
-      final column = ((x + 10) * 3).round();
-      final row = ((y + 20) * 3).round();
-      final rgba = data.getUint32((row * 120 + column) * 4);
-      return Color(rgba >> 8 | (rgba & 0xFF) << 24);
-    }
+    final at = await _colors(tester, const Offset(-10, -20));
 
     expect(at(-9, -19), const Color(0xFFFFFFFF));
     expect(at(10, -4), const Color(0xFFFFE9B8), reason: 'the fill of glass');
@@ -350,6 +388,58 @@ void main() {
     expect(at(10, 14), const Color(0xFFE8743B));
     expect(at(10, -16), ink);
     expect(at(10, 30), accent);
+  });
+
+  testWidgets('a clip and an edge cut what is painted, and a touch takes the '
+      'order and passes over what is clipped or cut off', (tester) async {
+    // The edge runs through the cap, which is half behind it.
+    final fold = MotionArt.fromJson(
+      _changed(_foldJson, ['edges', 0, 'y'], 101),
+    );
+    const ink = Color(0xFF112233);
+    const none = Color(0xFFFFFFFF);
+    final touched = <String?>[];
+    Future<Color Function(double x, double y)> show(String state) async {
+      await _show(
+        tester,
+        RepaintBoundary(
+          key: const ValueKey('shot'),
+          child: ColoredBox(
+            color: none,
+            child: MotionArtView(
+              art: fold,
+              state: state,
+              width: 300,
+              ink: ink,
+              onTouch: (touch) => touched.add(touch.part),
+            ),
+          ),
+        ),
+        reduced: true,
+      );
+      return _colors(tester, Offset.zero);
+    }
+
+    Future<void> touch(double x, double y) => tester.tapAt(
+      tester.getTopLeft(find.byType(MotionArtView)) + Offset(x, y) * 3,
+    );
+
+    final left = await show('left');
+    expect(left(58, 58), const Color(0xFFFFB347), reason: 'the glow');
+    expect(left(64.9, 58), none, reason: 'it ends at the glass');
+    await touch(58, 58);
+
+    await show('right');
+    await touch(66, 52);
+    expect(touched, ['glass', 'glass'], reason: 'the door is behind it');
+
+    final boxed = await show('boxed');
+    expect(boxed(50, 100), ink);
+    expect(boxed(50, 102), none);
+    touched.clear();
+    await touch(50, 100);
+    await touch(50, 102);
+    expect(touched, ['cap', null], reason: 'the edge hides the rest');
   });
 
   testWidgets('only a label makes it known to a screen reader', (tester) async {
@@ -441,17 +531,60 @@ void main() {
             'left',
             'loops.wind.chains.hang[1].bend: ',
           ),
+          (
+            _foldJson,
+            ['outlines', 'glass', 'shapes', 'left'],
+            [0, 0, 1, 1],
+            'outlines.glass.shapes.left: must have as many points',
+          ),
+          (_foldJson, ['parts', 0, 'd'], 'M0 0L1 1', 'parts[0]: needs either'),
+          (_foldJson, ['parts', 1, 'span'], [2, 4], 'parts[1].span: must be'),
+          (
+            _foldJson,
+            ['parts', 4, 'clip', 1],
+            'ribbon',
+            'parts[4].clip[1]: needs closed outlines',
+          ),
+          (
+            _foldJson,
+            ['orders', 'left', 0],
+            'hook',
+            'orders.left: must have every part once',
+          ),
+          (
+            _foldJson,
+            ['states', 'left', 'set', 'cap'],
+            'feet',
+            'states.left.set.cap: no entry above',
+          ),
+          (
+            _foldJson,
+            ['states', 'left', 'shape', 0],
+            'round',
+            'states.left.shape[0]: no outline has this shape',
+          ),
+          (
+            _foldJson,
+            ['states', 'left', 'paint', 'glass', 'fill'],
+            'ink',
+            'states.left.paint.glass.fill: must be a colour',
+          ),
+          (
+            _foldJson,
+            ['transitions', 5, 'outlines', 'glass', 0, 'shape'],
+            'tuck',
+            'transitions[5].outlines.glass: glass has no shape tuck',
+          ),
+          (
+            _foldJson,
+            ['transitions', 5, 'parts', 'hook', 1, 'settled'],
+            true,
+            'transitions[5].parts.hook[1].settled: the last stop',
+          ),
+          (_foldJson, ['lead'], null, 'transitions[0].through'),
         ]) {
-      final faulty = jsonDecode(jsonEncode(json)) as Map<String, Object?>;
-      dynamic at = faulty;
-      for (final step in path.take(path.length - 1)) {
-        // ignore: avoid_dynamic_calls
-        at = at[step];
-      }
-      // ignore: avoid_dynamic_calls
-      at[path.last] = value;
       expect(
-        () => MotionArt.fromJson(faulty),
+        () => MotionArt.fromJson(_changed(json, path, value)),
         throwsA(
           isA<FormatException>().having(
             (e) => e.message,

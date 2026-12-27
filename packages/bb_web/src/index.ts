@@ -29,7 +29,8 @@ export { ActionsContext, createActionScope } from './internal/scope.ts';
 export type { ControlSizeName, IconSizeName, TypeRole } from './internal/names.ts';
 export { createMotion, createMotionArt } from './motion/motion-art.ts';
 export type {
-  ArtAction, ArtBend, ArtChain, ArtColor, ArtEasing, ArtKey, ArtLoop, ArtPart, ArtPose, ArtSpring, ArtState, ArtValues, Motion, MotionArt, MotionArtHandle, MotionArtOptions, MotionArtTouch,
+  ArtAction, ArtBend, ArtChain, ArtColor, ArtEdge, ArtEasing, ArtKey, ArtLoop, ArtMap, ArtOutline, ArtPaint, ArtPainted, ArtPart, ArtPose, ArtSpring, ArtState,
+  ArtStop, ArtTransition, ArtValues, Motion, MotionArt, MotionArtHandle, MotionArtOptions, MotionArtTouch, MotionFrame,
 } from './motion/motion-art.ts';
 export type { Ico } from './generated/icons.ts';
 export { themeNames } from './generated/tokens.ts';

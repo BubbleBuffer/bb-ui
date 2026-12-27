@@ -2,6 +2,7 @@
 // createSwing in motion-art.ts; both are tested against the same samples.
 
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'motion_data.dart';
@@ -33,8 +34,9 @@ const _half = .5;
 /// the line, and on which side of it.
 typedef _Place = ({int piece, double along, double side});
 
-/// A point of an outline: how far along its piece, and how far away from it.
-typedef _Hold = ({int piece, double along, double share, Offset away});
+/// How a point hangs on a chain: how far along its piece, and how far away
+/// from it.
+typedef ChainHold = ({int piece, double along, double share, Offset away});
 
 /// A turn, as its cosine and sine.
 typedef _Turn = (double, double);
@@ -61,13 +63,17 @@ class ChainSwing {
   final List<double> angles;
   final List<double> _speeds;
   final List<Offset> _pieces;
-  final _bound = <String, (PlainPath, List<_Hold>)>{};
+  final _bound = <String, (PlainPath, List<ChainHold>)>{};
 
   /// The time that is not in a whole step yet.
   double _left = 0;
 
   /// Where the pieces start and how they are turned, until the next step.
   List<(Offset, _Turn)>? _bent;
+
+  /// Goes up with every step.
+  int get version => _version;
+  int _version = 0;
 
   bool get resting => _resting;
   bool _resting = true;
@@ -111,6 +117,7 @@ class ChainSwing {
       angles[i] = (angles[i] + _speeds[i] * _step).clamp(-most, most);
     }
     _bent = null;
+    _version++;
   }
 
   /// Pushes the joints away from [at]: fully from there to the tip.
@@ -172,34 +179,44 @@ class ChainSwing {
     return out;
   }
 
-  /// Finds where the points of [d] are on the chain; once for each outline.
-  (PlainPath, List<_Hold>) _bind(String d) {
-    final path = PlainPath(d);
-    return (
-      path,
-      [
-        for (final point in path.points)
-          if (_place(point) case (:final piece, :final along, side: _))
-            _hold(point - chain.line[piece], piece, along),
-      ],
-    );
-  }
+  /// Finds where [points] are on the chain at rest; once for each outline.
+  List<ChainHold> holdsOf(Iterable<Offset> points) => [
+    for (final point in points)
+      if (_place(point) case (:final piece, :final along, side: _))
+        _hold(point - chain.line[piece], piece, along),
+  ];
 
-  _Hold _hold(Offset q, int piece, double along) {
+  ChainHold _hold(Offset q, int piece, double along) {
     final way = _pieces[piece];
     final share = _dot(q, way) / _dot(way, way);
     return (piece: piece, along: along, share: share, away: q - way * share);
   }
 
+  /// Puts the points of [holds] as they are bent now into [out], x and y in
+  /// turn.
+  void place(List<ChainHold> holds, Float64List out) {
+    final bent = _bent ??= _bend();
+    for (final (i, (:piece, :along, :share, :away)) in holds.indexed) {
+      final (start, turn) = bent[piece];
+      final point =
+          start +
+          _turned(_pieces[piece] * share, turn) +
+          _turned(away, _turnAt(along));
+      out[2 * i] = point.dx;
+      out[2 * i + 1] = point.dy;
+    }
+  }
+
   /// The points of the outline [d] as they are bent now.
   List<Offset> pointsOf(String d) {
-    final (_, holds) = _bound[d] ??= _bind(d);
-    final bent = _bent ??= _bend();
+    final (_, holds) = _bound[d] ??= switch (PlainPath(d)) {
+      final path => (path, holdsOf(path.points)),
+    };
+    final flat = Float64List(2 * holds.length);
+    place(holds, flat);
     return [
-      for (final (:piece, :along, :share, :away) in holds)
-        bent[piece].$1 +
-            _turned(_pieces[piece] * share, bent[piece].$2) +
-            _turned(away, _turnAt(along)),
+      for (var i = 0; i < holds.length; i++)
+        Offset(flat[2 * i], flat[2 * i + 1]),
     ];
   }
 

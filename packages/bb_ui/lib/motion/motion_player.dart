@@ -1,282 +1,593 @@
-// Plays a MotionData and paints it. It knows no icons, themes, presses or
-// settings: whoever uses it decides what plays, when and in which colours.
+// Plays a MotionData. It knows no icons, themes, presses or settings: whoever
+// uses it decides what plays, when and in which colours. The web kit's twin is
+// motion-art.ts; both are tested against the same samples.
 
-import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/physics.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 
-import 'package:flutter/widgets.dart';
-
-import '../foundation/motion_values.dart';
 import 'chain_swing.dart';
 import 'motion_data.dart';
+import 'number_group.dart';
+import 'outline_shape.dart';
 import 'path_data.dart';
-
-const _halfTurn = 180;
-
-/// Fainter than this, a part cannot be touched.
-const _faint = .01;
-
-/// How many places of a line are looked at over half its width.
-const _perReach = 2;
+import 'playing.dart';
 
 /// How much stiffer a fade is than the move it goes with: gone before the next
 /// part is there.
 const _quick = 3;
 
-/// An artwork in motion: the channels of its parts, moving to a state, with an
-/// action and a loop on top.
-class MotionPlayer extends MotionValues {
+/// How often, in seconds, it looks whether a state on the way is near enough.
+const _look = 1 / 120;
+
+/// What is this close to the state it leaves rests there, in view box units.
+const _settledWithin = 3.0;
+
+/// How many numbers of a place say where a part is.
+const _xAndY = 2;
+
+/// Two times this close are the same.
+const _rounding = 1e-9;
+
+SpringDescription _calm(SpringDescription spring) =>
+    SpringDescription.withDampingRatio(
+      mass: spring.mass,
+      stiffness: spring.stiffness * _quick,
+    );
+
+/// How a part is painted now, besides its pose.
+typedef PartLook = ({Offset pivot, double width, PartColor? fill, bool hidden});
+
+/// An artwork in motion: its parts and outlines on their way to a state, by way
+/// of others where a transition says so, with an action and loops on top.
+class MotionPlayer extends ChangeNotifier {
   MotionPlayer(TickerProvider vsync, this.art, String state)
-    : super(vsync, [...art.valuesOf(state), 1, 0]);
+    : _state = state,
+      _order = art.states[state]!.order {
+    _ticker = vsync.createTicker(_tick);
+  }
 
   final MotionData art;
-  MotionAction? _action;
-  MotionAction? _loop;
+  late final Ticker _ticker;
 
-  /// Which value is how far the action has played, after those of the parts,
-  /// and which one is where in its round the loop is.
-  int get _played => art.parts.length * PartPose.channels;
-  int get _round => _played + 1;
+  /// The seconds that passed while there were frames, and those before the
+  /// frames that are running.
+  double _time = 0;
+  double _before = 0;
 
-  late final _swings = {
+  /// The state of the last move.
+  String _state;
+  String? _order;
+  List<({double at, String? order})> _reorders = const [];
+
+  /// The states still to come, and when it looks at them next.
+  List<MotionPassage> _route = const [];
+  double _nextLook = 0;
+  Playing? _action;
+  MotionAction? _waiting;
+  final _loops = <PlayingLoop>[];
+
+  /// Since when the loops are stopped, and the chains they drive with them.
+  double? _heldAt;
+
+  late final Map<String, ChainSwing> _swings = {
     for (final MapEntry(key: id, value: chain) in art.chains.entries)
       id: ChainSwing(chain),
   };
+  late final Map<String, MovingOutline> _outlines = {
+    for (final MapEntry(key: id, value: outline) in art.outlines.entries)
+      id: MovingOutline(outline, art.states[_state]!),
+  };
+  final _views = <(String, (int, int)?, String?), OutlineView>{};
+  final _clips = <String, OutlineClip>{};
+  late final _tracks = [
+    for (final MapEntry(key: id, value: part) in art.parts.entries)
+      _track(id, part),
+  ];
+  late final _groups = [
+    for (final outline in _outlines.values) outline.group,
+    for (final track in _tracks) ...track.groups,
+  ];
+  late final _names = art.parts.keys.toList();
+  late final _lead = art.lead == null ? null : _tracks[_indexOf(art.lead!)];
+  late final _edgeParts = [
+    for (final edge in art.edges) _tracks[_indexOf(edge.by)],
+  ];
 
-  /// The chain each part is on.
-  late final _hung = {
-    for (final MapEntry(key: id, value: chain) in art.chains.entries)
-      for (final part in chain.parts) part: _swings[id]!,
+  /// The parts by number in every order; that without a name is their own.
+  late final Map<String?, List<int>> _orders = {
+    null: [for (var i = 0; i < _names.length; i++) i],
+    for (final MapEntry(key: name, value: parts) in art.orders.entries)
+      name: [for (final part in parts) _indexOf(part)],
   };
 
-  /// Whether the loop is stopped where it is, and the chains it drives with it.
-  bool _held = false;
-  bool _stopped(String chain) =>
-      _held && (_loop?.chains.containsKey(chain) ?? false);
+  int _indexOf(String part) => _names.indexOf(part);
 
-  @override
-  bool get moving =>
-      super.moving ||
-      _swings.entries.any((e) => !e.value.resting && !_stopped(e.key));
+  _Track _track(String id, MotionPart part) {
+    final chain = art.chainOf(id);
+    final paints = [for (final state in art.states.values) ?state.paint[id]];
+    final pose = art.poseIn(_state, id);
+    final edge = art.edges.indexWhere((edge) => edge.parts.contains(id));
+    return _Track(
+      id,
+      part,
+      place: NumberGroup(pose.place),
+      shares: NumberGroup(pose.shares),
+      size: paints.any((paint) => paint.pivot != null || paint.width != null)
+          ? NumberGroup(_sizeIn(_state, id, part))
+          : null,
+      fill: paints.any((paint) => paint.fill != null)
+          ? NumberGroup(_fillIn(_state, id, part))
+          : null,
+      pivot: part.pivot ?? art.viewBox.center,
+      view: part.outline == null
+          ? null
+          : _view(part.outline!, part.span, chain),
+      swing: _swings[chain],
+      clip: part.clip.isEmpty
+          ? null
+          : _clips[part.clip.join(' ')] ??= OutlineClip([
+              for (final outline in part.clip) _view(outline, null, null),
+            ]),
+      edge: edge < 0 ? null : edge,
+    );
+  }
+
+  OutlineView _view(String outline, (int, int)? span, String? chain) =>
+      _views[(outline, span, chain)] ??= OutlineView(
+        _outlines[outline]!,
+        span: span,
+        swing: _swings[chain],
+      );
+
+  /// The pivot and the line width.
+  List<double> _sizeIn(String state, String id, MotionPart part) {
+    final paint = art.states[state]!.paint[id];
+    final pivot = paint?.pivot ?? part.pivot ?? art.viewBox.center;
+    return [pivot.dx, pivot.dy, paint?.width ?? part.width];
+  }
+
+  List<double> _fillIn(String state, String id, MotionPart part) =>
+      (art.states[state]!.paint[id]?.fill ?? part.fill)!.channels!;
+
+  // ---- What is asked of it.
 
   /// Moves to [state] from wherever the parts are, at the speed they have, or
   /// puts them there [atOnce] and ends the action.
   void enter(String state, {bool atOnce = false}) {
-    final to = art.states[state]!;
-    final spring = to.spring ?? art.spring;
-    final move = Move.spring(spring);
-    final calm = Move.spring(
-      SpringDescription.withDampingRatio(
-        mass: spring.mass,
-        stiffness: spring.stiffness * _quick,
-      ),
-    );
-    final names = art.parts.keys.toList();
-    for (final (i, target) in art.valuesOf(state).indexed) {
-      if (atOnce) {
-        jump(i, target);
-      } else {
-        this.to(
-          i,
-          target,
-          PartPose.isShare(i % PartPose.channels) ? calm : move,
-          delay: to.delays[names[i ~/ PartPose.channels]] ?? Duration.zero,
-        );
-      }
+    if (atOnce) return _jump(state);
+    if (_route.isNotEmpty && _route.last.state == state) return;
+    _waiting = null;
+    final through = art.transitions
+        .where((t) => t.through != null && t.applies(_state, state))
+        .firstOrNull
+        ?.through;
+    _route = [...?through, (state: state, near: 0.0)];
+    _pass(_time);
+    _nextLook = _time + _look;
+    _wake();
+  }
+
+  void _jump(String name) {
+    final state = art.states[name]!;
+    for (final outline in _outlines.values) {
+      outline.group.jump(outline.targetIn(state));
     }
-    if (atOnce) {
-      _action = null;
-      for (final swing in _swings.values) {
-        swing.rest();
-      }
-      jump(_played, 1);
+    for (final track in _tracks) {
+      final pose = art.poseIn(name, track.id);
+      track.place.jump(pose.place);
+      track.shares.jump(pose.shares);
+      track.size?.jump(_sizeIn(name, track.id, track.part));
+      track.fill?.jump(_fillIn(name, track.id, track.part));
     }
+    for (final swing in _swings.values) {
+      swing.rest();
+    }
+    _state = name;
+    _order = state.order;
+    _reorders = const [];
+    _route = const [];
+    _action = null;
+    _waiting = null;
+    _changed();
   }
 
   /// Plays [action] on top of the state, from its start.
   void play(String action) {
-    final playing = _action = art.actions[action]!;
-    jump(_played, 0);
-    to(_played, 1, Move.ease(playing.duration, Curves.linear));
-  }
-
-  /// Repeats [name] until it is given another loop, or null.
-  void loop(String? name) {
-    _loop = art.loops[name];
-    jump(_round, 0);
-    holdLoop(false);
-  }
-
-  /// Stops the loop where it is, or lets it go on from there.
-  void holdLoop(bool held) {
-    final loop = _loop;
-    _held = held;
-    if (held || loop == null) {
-      jump(_round, this[_round]);
+    final asked = art.actions[action]!;
+    if (asked.near == null) {
+      _action = Playing(asked, _time);
     } else {
-      to(_round, 1, Move.repeat(loop.duration));
+      if (_route.isEmpty) _nextLook = _time;
+      _waiting = asked;
+      _advance(_time);
     }
-    if (moving) wake();
+    _wake();
+  }
+
+  /// Repeats [name] until it is given another loop, or null. The one before
+  /// fades out while this one fades in, or stops [atOnce].
+  void loop(String? name, {bool atOnce = false}) {
+    holdLoops(false);
+    final next = art.loops[name];
+    if (atOnce) {
+      _loops.clear();
+      _changed();
+    }
+    if (_loops.where((loop) => loop.to == 1).firstOrNull?.keys == next) return;
+    for (final loop in _loops) {
+      loop.fade(0, _time);
+    }
+    if (next != null) _loops.add(PlayingLoop(next, _time));
+    _wake();
+  }
+
+  /// Stops the loops where they are, or lets them go on from there.
+  void holdLoops(bool held) {
+    if (held) {
+      _heldAt ??= _time;
+    } else if (_heldAt case final since?) {
+      for (final loop in _loops) {
+        loop.shift(_time - since);
+      }
+      _heldAt = null;
+      _wake();
+    }
   }
 
   /// Pushes [chain] away from [at], in view box units.
   void poke(String chain, Offset at, double force) {
     swingOf(chain).poke(at, force);
-    wake();
+    _wake();
   }
+
+  // ---- What there is to see.
 
   /// How [chain] is bent.
   ChainSwing swingOf(String chain) => _swings[chain]!;
 
-  @override
-  void passed(double seconds) {
+  /// Whether other states still come first.
+  bool get passing => _route.isNotEmpty;
+
+  /// The name of the order the parts are painted in, and their numbers in it.
+  String? get order => _order;
+  List<int> get painted => _orders[_order]!;
+
+  /// Whether there is more to come.
+  bool get moving =>
+      _route.isNotEmpty ||
+      _waiting != null ||
+      _action != null ||
+      _reorders.isNotEmpty ||
+      (_loops.isNotEmpty && _heldAt == null) ||
+      _groups.any((group) => group.moving) ||
+      _swings.entries.any((e) => !e.value.resting && !_stopped(e.key));
+
+  /// Where the parts are now, by their number.
+  List<PartPose> get poses =>
+      _poses ??= [for (final track in _tracks) _pose(track)];
+  List<PartPose>? _poses;
+
+  PartPose _pose(_Track track) {
+    var pose = PartPose.of(track.place.values, track.shares.values);
+    if (_action case final action?) {
+      final keys = action.keys.at(track.id, action.progressAt(_time));
+      if (keys != null) pose = pose.under(keys);
+    }
+    for (final loop in _loops) {
+      final keys = loop.keys.at(track.id, loop.progressAt(_loopTime));
+      if (keys != null) pose = pose.under(keys, loop.shareAt(_loopTime));
+    }
+    return pose;
+  }
+
+  PartLook lookOf(int part) {
+    final track = _tracks[part];
+    final hideBelow = track.part.hideBelow;
+    final size = track.size?.values;
+    final fill = track.fill?.values;
+    return (
+      pivot: size == null ? track.pivot : Offset(size[0], size[1]),
+      width: size == null
+          ? track.part.width
+          : size[2].clamp(0.0, double.infinity),
+      fill: fill == null ? track.part.fill : PartColor.rgb(fill),
+      hidden: hideBelow != null && track.view!.outline.height < hideBelow,
+    );
+  }
+
+  /// Where the edge that a part is behind cuts it; null when nothing does.
+  double? cutOf(int part) => switch (_tracks[part].edge) {
+    final edge? => _cut(edge),
+    null => null,
+  };
+
+  /// Where each edge cuts; null for one that is open.
+  List<double?> get cuts => [
+    for (var i = 0; i < art.edges.length; i++) _cut(i),
+  ];
+
+  double? _cut(int edge) =>
+      art.edges[edge].cutAt(_edgeParts[edge].place.values[1]);
+
+  /// The path of a part as it is now.
+  Path pathOfPart(int part, {bool small = false}) {
+    final _Track(:view, :swing, part: MotionPart(:d, small: smallD)) =
+        _tracks[part];
+    if (view != null) return view.path;
+    final own = small ? smallD ?? d : d;
+    return swing?.outline(own) ?? pathOf(own);
+  }
+
+  /// The numbers of the points of a part with an outline.
+  Float64List? pointsOfPart(int part) => _tracks[part].view?.points;
+
+  /// What a part is only painted inside of.
+  Path? clipOf(int part) => _tracks[part].clip?.path;
+
+  // ---- Time.
+
+  void _wake() {
+    if (_ticker.isActive) return;
+    _before = _time;
+    _ticker.start();
+  }
+
+  void _changed() {
+    _poses = null;
+    notifyListeners();
+  }
+
+  void _tick(Duration elapsed) {
+    final last = _time;
+    _time = _before + secondsOf(elapsed);
+    _advance(_time);
+    _swing(_time - last);
+    for (final group in _groups) {
+      group.step(_time);
+    }
+    _reorder(_time);
+    if (_heldAt == null) _loops.removeWhere((loop) => loop.goneAt(_time));
+    if (_action case final action? when action.overAt(_time)) _action = null;
+    if (!moving) _ticker.stop();
+    _changed();
+  }
+
+  double get _loopTime => _heldAt ?? _time;
+
+  bool _drives(PlayingLoop loop, String chain) =>
+      loop.keys.chains.containsKey(chain);
+  bool _stopped(String chain) =>
+      _heldAt != null && _loops.any((loop) => _drives(loop, chain));
+
+  void _swing(double seconds) {
     for (final MapEntry(key: id, value: swing) in _swings.entries) {
       if (_stopped(id)) continue;
-      final loop = _loop;
-      if (loop == null || !loop.chains.containsKey(id)) {
+      final driving = _loops.where((loop) => _drives(loop, id)).toList();
+      if (driving.isEmpty) {
         swing.pass(seconds);
         continue;
       }
-      final round =
-          loop.duration.inMicroseconds / Duration.microsecondsPerSecond;
-      swing.pass(
-        seconds,
-        (before) => loop.bendAt(id, (this[_round] - before / round) % 1)!,
+      swing.pass(seconds, (before) {
+        final time = _time - before;
+        var bend = 0.0;
+        for (final loop in driving) {
+          final own = loop.keys.bendAt(id, loop.progressAt(time))!;
+          bend += loop.shareAt(time) * own;
+        }
+        return bend;
+      });
+    }
+  }
+
+  // ---- From state to state.
+
+  /// Does what is due up to [now] on the way and for an action that waits.
+  void _advance(double now) {
+    while ((_route.isNotEmpty || _waiting != null) &&
+        _nextLook <= now + _rounding) {
+      _pass(_nextLook);
+      final waiting = _waiting;
+      if (waiting != null &&
+          _route.isEmpty &&
+          _isNear(_state, waiting.near!, _nextLook)) {
+        _action = Playing(waiting, _nextLook);
+        _waiting = null;
+      }
+      _nextLook += _look;
+    }
+  }
+
+  /// Starts the next move of the route when it is time for it.
+  void _pass(double now) {
+    while (_route.isNotEmpty) {
+      final (:state, :near) = _route.first;
+      if (_route.length == 1) {
+        _route = const [];
+        return _move(state, now);
+      }
+      if (!_isNear(state, near, now)) {
+        if (state != _state) _move(state, now);
+        return;
+      }
+      _state = state;
+      _route = _route.sublist(1);
+    }
+  }
+
+  /// Whether the leading part is within [reach] of where [state] has it.
+  bool _isNear(String state, double reach, double now) {
+    final lead = _lead;
+    if (lead == null) return true;
+    final goal = art.poseIn(state, lead.id);
+    final at = lead.place.step(now);
+    final (x, y) = (at[0] - goal.x, at[1] - goal.y);
+    final outline = lead.view?.outline;
+    if (outline == null) return x.abs() < reach && y.abs() < reach;
+    final shape = outline.targetIn(art.states[state]!);
+    final points = outline.group.step(now);
+    for (var i = 0; i < shape.length - 1; i++) {
+      final off = points[i] - shape[i] + (i.isEven ? x : y);
+      if (off.abs() >= reach) return false;
+    }
+    return true;
+  }
+
+  void _reorder(double now) {
+    while (_reorders.isNotEmpty && _reorders.first.at <= now) {
+      _order = _reorders.first.order;
+      _reorders = _reorders.sublist(1);
+    }
+  }
+
+  void _move(String name, double now) {
+    _reorder(now);
+    final (from, to) = (art.states[_state]!, art.states[name]!);
+    final rules = [
+      for (final rule in art.transitions)
+        if (rule.applies(_state, name)) rule,
+    ];
+    // What the first of them says that says anything about it.
+    T? pick<T extends Object>(T? Function(MotionTransition rule) read) =>
+        rules.map(read).nonNulls.firstOrNull;
+    final spring = pick((rule) => rule.spring) ?? to.spring ?? art.spring;
+    _reorders = [
+      for (final (:at, :order)
+          in pick((rule) => rule.order) ?? const [(at: 0.0, order: null)])
+        (at: now + at, order: order ?? to.order),
+    ];
+
+    // Stops with their times and springs. After one that is left out, the next
+    // comes at its time.
+    List<_Stop> plan(
+      List<MotionStop>? stops, {
+      required bool settled,
+      double delay = 0,
+    }) {
+      final out = <_Stop>[];
+      double? early;
+      for (final stop in stops ?? const [MotionStop(0)]) {
+        if (stop.settled && !settled) {
+          early ??= stop.at;
+          continue;
+        }
+        out.add((
+          at: now + delay + (early ?? stop.at),
+          stop: stop,
+          spring: stop.jump ? null : stop.spring ?? spring,
+        ));
+        early = null;
+      }
+      return out;
+    }
+
+    final still = _isNear(_state, _settledWithin, now);
+    bool rests(List<double> at, List<double> was, int count) {
+      if (!still) return false;
+      for (var i = 0; i < count; i++) {
+        if ((at[i] - was[i]).abs() >= _settledWithin) return false;
+      }
+      return true;
+    }
+
+    final first = <String, _Stop>{};
+    for (final MapEntry(key: id, value: outline) in _outlines.entries) {
+      final was = outline.targetIn(from);
+      final stops = plan(
+        pick((rule) => rule.outlines[id]),
+        settled: rests(outline.group.step(now), was, was.length - 1),
       );
+      first[id] = stops.first;
+      outline.group.go(now, [
+        for (final (:at, :stop, :spring) in stops)
+          (at: at, target: outline.targetIn(to, stop.shape), spring: spring),
+      ]);
     }
-  }
-
-  /// The outline [d] of [part] as its chain bends it now.
-  Path outlineOf(String part, String d) => _hung[part]?.outline(d) ?? pathOf(d);
-
-  /// Where the parts are now, in paint order.
-  List<PartPose> get poses => [
-    for (final (i, part) in art.parts.keys.indexed) _pose(i, part),
-  ];
-
-  PartPose _pose(int index, String part) {
-    final at = index * PartPose.channels;
-    var pose = PartPose.of([
-      for (var i = 0; i < PartPose.channels; i++) this[at + i],
-    ]);
-    if (_action case final action?) {
-      pose = pose.under(action.at(part, this[_played]));
-    }
-    if (_loop case final loop?) pose = pose.under(loop.at(part, this[_round]));
-    return pose;
-  }
-}
-
-/// Paints [player]'s artwork as it is now, in view box units.
-void paintMotion(
-  Canvas canvas,
-  MotionPlayer player, {
-  required Color ink,
-  required Color accent,
-  bool small = false,
-}) {
-  final art = player.art;
-  final poses = player.poses;
-  for (final (i, MapEntry(key: name, value: part))
-      in art.parts.entries.indexed) {
-    final PartPose(:x, :y, :rotate, :scaleX, :scaleY, :opacity, :drawn) =
-        poses[i];
-    // Turned around at speed, even a calm spring can run past its target.
-    final shown = opacity.clamp(0.0, 1.0);
-    final length = drawn.clamp(0.0, 1.0);
-    if (shown == 0 || length == 0) continue;
-    final PartColor? fill = part.fill, stroke = part.stroke;
-    // A line over its own fill fades with it, as one.
-    final together = shown < 1 && fill != null && stroke != null;
-    Color faded(PartColor of) {
-      final color = of.pick(ink: ink, accent: accent);
-      // The caller's or the artwork's own colour, fading.
-      // ignore: bb_lints/no_raw_colors
-      return together ? color : color.withValues(alpha: color.a * shown);
-    }
-
-    final d = small ? part.small ?? part.d : part.d;
-    final path = player.outlineOf(name, d);
-    final pivot = part.pivot ?? art.viewBox.center;
-    if (together) {
-      // Only the alpha of the paint counts.
-      // ignore: bb_lints/no_raw_colors
-      final layer = Paint()..color = ink.withValues(alpha: shown);
-      canvas.saveLayer(null, layer);
-    } else {
-      canvas.save();
-    }
-    canvas
-      ..translate(pivot.dx + x, pivot.dy + y)
-      ..rotate(rotate * math.pi / _halfTurn)
-      ..scale(scaleX, scaleY)
-      ..translate(-pivot.dx, -pivot.dy);
-    if (fill != null) canvas.drawPath(path, Paint()..color = faded(fill));
-    if (stroke != null) {
-      canvas.drawPath(
-        length == 1 ? path : _start(path, length),
-        Paint()
-          ..color = faded(stroke)
-          ..style = PaintingStyle.stroke
-          ..strokeCap = art.cap
-          ..strokeJoin = art.join
-          ..strokeMiterLimit = art.miterLimit
-          ..strokeWidth = small ? part.smallWidth ?? part.width : part.width,
+    for (final track in _tracks) {
+      final _Track(:id, :part) = track;
+      final goal = art.poseIn(name, id);
+      final stops = plan(
+        pick((rule) => rule.parts[id]),
+        settled: rests(
+          track.place.step(now),
+          art.poseIn(_state, id).place,
+          _xAndY,
+        ),
+        delay: secondsOf(to.delays[id] ?? Duration.zero),
       );
+      final poses = [
+        for (final (at: _, :stop, spring: _) in stops) goal.under(stop.pose),
+      ];
+      track.place.go(now, [
+        for (final (i, (:at, stop: _, :spring)) in stops.indexed)
+          (at: at, target: poses[i].place, spring: spring),
+      ]);
+      track.shares.go(now, [
+        for (final (i, (:at, stop: _, :spring)) in stops.indexed)
+          (
+            at: at,
+            target: poses[i].shares,
+            spring: spring == null ? null : _calm(spring),
+          ),
+      ]);
+      // Sizes go along with the outline, a colour with the last change of
+      // order.
+      final lead = first[part.outline] ?? stops.first;
+      track.size?.go(now, [
+        (at: lead.at, target: _sizeIn(name, id, part), spring: lead.spring),
+      ]);
+      track.fill?.go(now, [
+        (
+          at: lead.spring == null ? lead.at : _reorders.last.at,
+          target: _fillIn(name, id, part),
+          spring: lead.spring == null ? null : _calm(lead.spring!),
+        ),
+      ]);
     }
-    canvas.restore();
+    _state = name;
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
   }
 }
 
-/// The topmost part that is painted at [at], in view box units.
-String? partAt(MotionPlayer player, Offset at) {
-  final art = player.art;
-  final poses = player.poses;
-  for (final (i, MapEntry(key: name, value: part))
-      in art.parts.entries.indexed.toList().reversed) {
-    final PartPose(:x, :y, :rotate, :scaleX, :scaleY, :opacity, :drawn) =
-        poses[i];
-    if (opacity < _faint || drawn <= 0 || scaleX == 0 || scaleY == 0) continue;
-    // Back to where the part is drawn, before it is moved, turned and scaled.
-    final pivot = part.pivot ?? art.viewBox.center;
-    final away = at - pivot - Offset(x, y);
-    final angle = -rotate * math.pi / _halfTurn;
-    final (cos, sin) = (math.cos(angle), math.sin(angle));
-    final here =
-        pivot +
-        Offset(
-          (cos * away.dx - sin * away.dy) / scaleX,
-          (sin * away.dx + cos * away.dy) / scaleY,
-        );
-    final path = player.outlineOf(name, part.d);
-    if (part.fill != null && path.contains(here)) return name;
-    if (part.stroke == null) continue;
-    final line = drawn < 1 ? _start(path, drawn) : path;
-    if (_onLine(line, here, part.width / 2)) return name;
-  }
-  return null;
-}
+typedef _Stop = ({double at, MotionStop stop, SpringDescription? spring});
 
-/// Whether [at] is within [reach] of [line], by places along it.
-bool _onLine(Path line, Offset at, double reach) {
-  if (!line.getBounds().inflate(reach).contains(at)) return false;
-  for (final metric in line.computeMetrics()) {
-    final steps = math.max(1, (metric.length / reach * _perReach).ceil());
-    for (var i = 0; i <= steps; i++) {
-      final place = metric.getTangentForOffset(metric.length * i / steps);
-      if (place != null && (place.position - at).distance <= reach) return true;
-    }
-  }
-  return false;
-}
+/// What moves of a part, and what it is drawn with.
+class _Track {
+  _Track(
+    this.id,
+    this.part, {
+    required this.place,
+    required this.shares,
+    required this.size,
+    required this.fill,
+    required this.pivot,
+    required this.view,
+    required this.swing,
+    required this.clip,
+    required this.edge,
+  });
+  final String id;
+  final MotionPart part;
+  final NumberGroup place;
+  final NumberGroup shares;
 
-/// The first [share] of a line. One with several outlines shows that much of
-/// its whole length on each, as a dash does.
-Path _start(Path path, double share) {
-  final metrics = path.computeMetrics().toList();
-  final length = metrics.fold(0.0, (sum, m) => sum + m.length) * share;
-  final out = Path();
-  for (final metric in metrics) {
-    out.addPath(metric.extractPath(0, length), Offset.zero);
-  }
-  return out;
+  /// The pivot and the line width, and red, green and blue; null for what no
+  /// state changes.
+  final NumberGroup? size;
+  final NumberGroup? fill;
+
+  /// Where no state moves it.
+  final Offset pivot;
+  final OutlineView? view;
+  final ChainSwing? swing;
+  final OutlineClip? clip;
+  final int? edge;
+
+  List<NumberGroup> get groups => [place, shares, ?size, ?fill];
 }
