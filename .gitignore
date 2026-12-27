@@ -21,3 +21,6 @@ shots/
 packages/bb_web/node_modules/
 packages/bb_web/dist/
 packages/bb_web/build/
+
+# bb_pages
+packages/bb_pages/node_modules/

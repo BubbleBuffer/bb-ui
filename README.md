@@ -17,6 +17,7 @@ chat without a protocol in the [0.36 migration guide](docs/migration-0.36.md).
 | `packages/bb_tokens` | Colours, typography, spacing, radii, motion and themes |
 | `packages/bb_ui` | Buttons, fields, menus, sheets, tooltips, selection, stacks, device lists, pairing, session chrome, editor controls, and the agent kit's chat model and widgets |
 | `packages/bb_web` | The web twin of `bb_ui` in SolidJS ([readme](packages/bb_web/README.md)); its [parity checks](parity/README.md) are switched off for now |
+| `packages/bb_pages` | Finished static pages (home, projects, blog, wiki) from a folder of Markdown ([readme](packages/bb_pages/README.md)) |
 | `packages/bb_app` | What an app needs besides its UI: redaction, a log buffer, error hooks and the shake rule ([readme](packages/bb_app/README.md)) |
 | `packages/bb_files` | Picking and saving files on Windows, Linux, Android and in a browser ([readme](packages/bb_files/README.md)) |
 | `packages/bb_mascots` | Bubbles and Baron, the house cats, with poses, petting and a trick ([readme](packages/bb_mascots/README.md)) |
