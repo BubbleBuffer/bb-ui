@@ -1018,6 +1018,18 @@
       ]
     },
     {
+      "name": "GraphEditor",
+      "group": "graph",
+      "groupTitle": "Graph editor",
+      "summary": "Edits boxes with arrows between them by mouse, touch and keyboard, with undo and a way to try them (`package:bb_ui/graph.dart`).",
+      "also": [],
+      "examples": [
+        "Wide",
+        "Narrow",
+        "Selected"
+      ]
+    },
+    {
       "name": "Hover",
       "group": "navigation",
       "groupTitle": "Navigation and focus",

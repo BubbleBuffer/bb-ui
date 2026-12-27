@@ -2249,6 +2249,33 @@ Also: ZoomActions
   <img src="../apps/gallery/test/goldens/components/ZoomControl/without-fit_light.png" alt="ZoomControl, Without fit">
 </picture>
 
+## Graph editor
+
+### GraphEditor
+
+Edits boxes with arrows between them by mouse, touch and keyboard, with undo and a way to try them (`package:bb_ui/graph.dart`).
+
+#### Wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/GraphEditor/wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/GraphEditor/wide_light.png" alt="GraphEditor, Wide">
+</picture>
+
+#### Narrow
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/GraphEditor/narrow_dark.png">
+  <img src="../apps/gallery/test/goldens/components/GraphEditor/narrow_light.png" alt="GraphEditor, Narrow">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/GraphEditor/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/GraphEditor/selected_light.png" alt="GraphEditor, Selected">
+</picture>
+
 ## Navigation and focus
 
 ### Hover
