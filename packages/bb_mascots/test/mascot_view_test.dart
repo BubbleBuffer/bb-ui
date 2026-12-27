@@ -8,6 +8,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/motion.dart';
 import 'package:bb_ui/motion/motion_art.dart' show MotionPainter;
 import 'package:bb_ui/motion/motion_json.dart';
+import 'package:bb_ui/motion/motion_paint.dart';
 import 'package:bb_ui/motion/motion_player.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -143,11 +144,15 @@ void main() {
     final swing = _player(tester).swingOf('tail');
     for (var i = 0; i < 6; i++) {
       // ignore: avoid_print
-      print('PROBE $i ${_player(tester).passing} ${[for (var x = 146.0; x < 200; x += 4) partAt(_player(tester), Offset(x, 135))]} ${swing.angles}');
+      print(
+        'PROBE $i ${_player(tester).passing} ${[for (var x = 146.0; x < 200; x += 4) partAt(_player(tester), Offset(x, 135))]} ${swing.angles}',
+      );
       await tester.pump(const Duration(milliseconds: 500));
     }
     final tail = await tester.startGesture(_at(170, 135));
     await tester.pump(const Duration(milliseconds: 100));
+    // ignore: avoid_print
+    print('PROBE down ${partAt(_player(tester), const Offset(170, 135))} ${swing.angles}');
     expect(swing.angles.any((angle) => angle.abs() > .5), isTrue);
     expect(await _stops(tester, 1), ['rest idle']);
     await tail.up();
