@@ -37,7 +37,7 @@ await cat.walkTo(320);
   go back to their pose. `interactive: false` turns this off; `onTap` adds the
   app's own answer to a tap.
 - **The edge** it sits on is 7 of its 200 units above the bottom of its box. Put
-  the top of a panel there for one that peeks. From the side it reaches a third
+  the top of a panel there for one that peeks. From the side it reaches over a third
   of its size further to both sides.
 - **Walking** is on the spot. Moving it along is up to the app: it covers 73 of
   its 200 units a second.
