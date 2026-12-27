@@ -142,6 +142,42 @@ final editorSection = CatalogSection('editor', 'Editor controls', [
         'and keyboard control.',
   ),
   CatalogEntry(
+    'SliderRow',
+    (context, _) => Examples([
+      Example(
+        'Steps',
+        Live<double>(
+          initial: Sample.speed,
+          builder: (context, value, put) => SizedBox(
+            width: Widths.form,
+            child: SliderRow(
+              label: 'Speed',
+              value: value,
+              max: Sample.speedMax,
+              divisions: Sample.speedSteps,
+              format: (value) => '$value×',
+              intent: put,
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Disabled',
+        SizedBox(
+          width: Widths.form,
+          child: SliderRow(
+            label: 'Speed',
+            value: Sample.speed,
+            max: Sample.speedMax,
+            format: (value) => '$value×',
+            intent: null,
+          ),
+        ),
+      ),
+    ]),
+    summary: 'A slider with its label and its value above it.',
+  ),
+  CatalogEntry(
     'ColorPickerPanel',
     (context, _) {
       final c = context.colors;

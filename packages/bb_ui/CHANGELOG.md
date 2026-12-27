@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+An app that calls none of the new parts looks the same. Two things now work that
+did not: a field with `autofocus` gets the focus in `showModalPanel`, and a toast
+has the whole theme of the page that shows it (corners and type too), not only
+its colours.
+
+- Colour as an option: `Tone` is neutral and six pastels, in light and dark.
+  `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
+  `Destination` take a `tone`, `Button` a `fillTone`. `ToneScope` gives any other
+  surface readable quiet text. The status colours are not tones and stay.
+- `AppFrame`: an app's main places from one list, as a bar below the page on a
+  phone and a rail beside it on a wide window.
+- `TileGrid`, `Tile`, `PartTile` and `AddTile`: blocks with a picture, a status
+  and a menu, in a grid with no holes.
+- `TitledCard` and `SliderRow`.
+- `showPanel`: a sheet on a phone, beside the page or in the middle of it on a
+  wide window, also while it is open. `askName` asks for a name in one.
+- `showActionToast`: a toast with one button, such as Undo. It waits while it is
+  in use, and F6 reaches it. `ToastCard.action` is the place for the button.
+
 ## 0.45.0
 
 Nothing changes without a call.

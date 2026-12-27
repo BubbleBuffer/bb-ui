@@ -3,6 +3,7 @@
 // scaffold with a back button (mobile screens such as trash and history),
 // and a spinner for work in progress.
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -99,8 +100,7 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
             SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
           },
           child: RouteDismissActions(
-            child: Focus(
-              autofocus: true,
+            child: FocusFallback(
               child: ConstrainedBox(
                 constraints: shrink
                     ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)
@@ -125,6 +125,42 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
   ) => MediaQuery.disableAnimationsOf(context)
       ? child
       : FadeTransition(opacity: animation, child: child);
+}
+
+/// Takes the keyboard focus when its route opens, unless something inside asks
+/// for it: a field with `autofocus` comes first.
+class FocusFallback extends StatefulWidget {
+  const FocusFallback({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<FocusFallback> createState() => _FocusFallbackState();
+}
+
+class _FocusFallbackState extends State<FocusFallback> {
+  final _node = FocusNode(debugLabel: 'Route');
+
+  @override
+  void initState() {
+    super.initState();
+    // The first to ask gets the focus, and a text field asks at the end of the
+    // frame that builds it.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => scheduleMicrotask(() {
+        if (mounted) FocusScope.of(context).autofocus(_node);
+      }),
+    );
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Focus(focusNode: _node, child: widget.child);
 }
 
 /// Asks to confirm an action. Completes with true when confirmed.

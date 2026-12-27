@@ -43,12 +43,17 @@ class StatusPill extends StatelessWidget {
     super.key,
     this.kind = StatusKind.neutral,
     this.icon,
+    this.tone = Tone.neutral,
   });
   final String label;
   final StatusKind kind;
 
   /// A glyph before the label, replacing the kind's dot or ring.
   final Ico? icon;
+
+  /// The colour behind the quiet kinds. The kinds with a colour of their own
+  /// (attention, danger, positive) keep it.
+  final Tone tone;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +69,7 @@ class StatusPill extends StatelessWidget {
       StatusKind.offline => (quiet, c.textTertiary, c.textTertiary),
       StatusKind.active => (quiet, c.textSecondary, p.spaceMoss),
       StatusKind.attention => (
-        p.statusNeedsYouBg,
+        c.statusFill(p.statusNeedsYouBg),
         p.statusNeedsYouInk,
         p.statusNeedsYouMark,
       ),
@@ -72,11 +77,21 @@ class StatusPill extends StatelessWidget {
       StatusKind.positive => (c.okBg, p.constructiveInk, p.constructiveInk),
       StatusKind.neutral => (quiet, c.textSecondary, c.textTertiary),
     };
+    final t = tone == Tone.neutral ? null : c.tone(tone);
+    final toned =
+        t != null &&
+        switch (kind) {
+          StatusKind.attention ||
+          StatusKind.danger ||
+          StatusKind.positive => false,
+          _ => true,
+        };
+    final plain = kind == StatusKind.neutral || kind == StatusKind.offline;
     return Container(
       constraints: const BoxConstraints(minHeight: Sizes.pill),
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
       decoration: BlockDecoration(
-        color: fill,
+        color: toned ? t.fill : fill,
         borderRadius: Radii.pill,
         border: Border.all(color: c.edge, width: Stroke.regular),
       ),
@@ -84,10 +99,17 @@ class StatusPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon20(icon!, size: IconSize.sm, color: mark),
+            Icon20(
+              icon!,
+              size: IconSize.sm,
+              color: toned && plain ? t.quiet : mark,
+            ),
             const Gap(Space.xs),
           ] else if (kind != StatusKind.neutral) ...[
-            _Mark(color: mark, ring: kind == StatusKind.offline),
+            _Mark(
+              color: toned && plain ? t.quiet : mark,
+              ring: kind == StatusKind.offline,
+            ),
             const Gap(Space.xs),
           ],
           Flexible(
@@ -95,7 +117,11 @@ class StatusPill extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: ts(context.type.uiSmall, ink, weight: Weight.strong),
+              style: ts(
+                context.type.uiSmall,
+                toned ? t.ink : ink,
+                weight: Weight.strong,
+              ),
             ),
           ),
         ],
