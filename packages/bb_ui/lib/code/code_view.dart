@@ -98,6 +98,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   @override
   void initState() {
     super.initState();
+    PaintingBinding.instance.systemFonts.addListener(_fontsChanged);
     _lines = _split(widget.code);
     _controller
       ..attach(this, _lines)
@@ -132,6 +133,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
 
   @override
   void dispose() {
+    PaintingBinding.instance.systemFonts.removeListener(_fontsChanged);
     _reading?.cancel();
     _dragging?.cancel();
     _controller
@@ -145,6 +147,9 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   }
 
   void _changed() => setState(() {});
+
+  /// On the web the code font can arrive after the first frame.
+  void _fontsChanged() => setState(CodeLineStyle.reset);
 
   static List<String> _split(String code) => [
     for (final line in code.split('\n'))
@@ -360,9 +365,13 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
         : _controller.selectedText;
   }
 
+  /// Goes to the next error or warning, or to the next change in code without.
   void _toMark(int by) {
     if (_marks.isEmpty) return;
-    final lines = _marks.keys.toList()..sort();
+    final lines = [
+      for (final MapEntry(:key, :value) in _marks.entries)
+        if (!_icons || value.kind != CodeMarkKind.changed) key,
+    ]..sort();
     final at = _controller.selection.extent.line;
     final line = by > 0
         ? lines.firstWhere((line) => line > at, orElse: () => lines.first)

@@ -410,7 +410,7 @@ class _Coloring implements CodeColoring {
   _Coloring(this.grammar);
 
   final Grammar grammar;
-  List<String> _lines = const [];
+  List<String> _lines = [];
 
   /// What is open at the end of each line. Those before [_known] are right.
   /// From [_same] up to [_old] they were right before the last change; if the
@@ -441,13 +441,13 @@ class _Coloring implements CodeColoring {
       tail++;
     }
     _change(start, before.length - tail, lines.length - tail - start);
-    _lines = lines;
+    _lines = List.of(lines);
   }
 
   @override
   void replaceLines(int start, int end, List<String> lines) {
     _change(start, end, lines.length);
-    _lines = [..._lines.take(start), ...lines, ..._lines.skip(end)];
+    _lines.replaceRange(start, end, lines);
   }
 
   void _change(int start, int end, int count) {
