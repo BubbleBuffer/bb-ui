@@ -16,8 +16,8 @@ const _pulseDuration = Duration(milliseconds: 1400);
 /// The pulse's strongest tint as it fades.
 const _pulsePeak = .55;
 
-/// Paints a dashed outline of a rounded rectangle, or only a dashed vertical
-/// line down the left edge ([leftOnly]), inside the box it covers.
+/// Paints a dashed outline with cut corners, or only a dashed vertical line
+/// down the left edge ([leftOnly]), inside the box it covers.
 class DashedPainter extends CustomPainter {
   const DashedPainter({
     required this.color,
@@ -41,7 +41,8 @@ class DashedPainter extends CustomPainter {
         ..moveTo(width / 2, 0)
         ..lineTo(width / 2, size.height);
     } else {
-      path.addRRect(radius.toRRect(Offset.zero & size).deflate(width / 2));
+      final box = (Offset.zero & size).deflate(width / 2);
+      path.addPath(blockPath(radius.toRRect(box)), Offset.zero);
     }
     final paint = Paint()
       ..color = color
