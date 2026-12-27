@@ -39,8 +39,8 @@ enum MascotPose {
   hidden(Stance('hidden', null, blind: true)),
 
   /// Busy, for as long as something takes.
-  thinking(Stance('thinking', 'thinking')),
-  confused(Stance('confused', 'confused')),
+  thinking(Stance('thinking', 'thinking', blind: true)),
+  confused(Stance('confused', 'confused', blind: true)),
   waving(Stance('waving', 'waving')),
   standing(Stance('stand', 'side-idle', sided: true)),
 
@@ -78,7 +78,7 @@ class Stance {
   final bool sided;
   final bool lies;
 
-  /// Its eyes are shut or out of sight.
+  /// Its eyes are shut, out of sight or busy, so they follow nothing.
   final bool blind;
 }
 

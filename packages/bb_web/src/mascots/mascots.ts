@@ -10,7 +10,7 @@ export interface Stance {
   /** It is seen from the side: the state and the loop have a twin that faces right. */
   sided?: boolean;
   lies?: boolean;
-  /** Its eyes are shut or out of sight. */
+  /** Its eyes are shut, out of sight or busy, so they follow nothing. */
   blind?: boolean;
 }
 
@@ -24,8 +24,8 @@ export const poses = {
   /** Still, so that its ears stay below the edge. */
   hidden: { state: 'hidden', loop: null, blind: true },
   /** Busy, for as long as something takes. */
-  thinking: { state: 'thinking', loop: 'thinking' },
-  confused: { state: 'confused', loop: 'confused' },
+  thinking: { state: 'thinking', loop: 'thinking', blind: true },
+  confused: { state: 'confused', loop: 'confused', blind: true },
   waving: { state: 'waving', loop: 'waving' },
   standing: { state: 'stand', loop: 'side-idle', sided: true },
   /** Walks on the spot; `walkTo` gets it somewhere. */
