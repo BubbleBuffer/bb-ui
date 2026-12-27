@@ -20,16 +20,7 @@ class CodeLineStyle {
     final scaler = MediaQuery.textScalerOf(context);
     final key = (colors, spec, scaler, monoFamily);
     if (_made case (final made, final style) when made == key) return style;
-    // Whole pixels: rows on fractions leave hairlines between their fills.
-    final size = scaler.scale(spec.size);
-    final height = (size * spec.line / spec.size).roundToDouble();
-    final style = ts(spec, colors.textPrimary, mono: true).copyWith(
-      height: height / size,
-      fontFeatures: const [
-        FontFeature.disable('calt'),
-        FontFeature.disable('liga'),
-      ],
-    );
+    final (style, height) = codeRowStyle(spec, colors.textPrimary, scaler);
     final painter = TextPainter(
       text: TextSpan(text: 'M' * _measured, style: style),
       textDirection: TextDirection.ltr,

@@ -28,6 +28,8 @@ class CodeText extends StatefulWidget {
 
   final String code;
   final CodeLanguage language;
+
+  /// The kit's code style when it is not given.
   final TextStyle? style;
 
   @override
@@ -89,7 +91,9 @@ class _CodeTextState extends State<CodeText> {
     return Text.rich(
       TextSpan(children: [..._spans]),
       softWrap: false,
-      style: widget.style,
+      style:
+          widget.style ??
+          codeStyle(context.type.code, context.colors.textPrimary),
     );
   }
 }

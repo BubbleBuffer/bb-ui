@@ -2,7 +2,8 @@
 // code widgets have.
 
 import 'dart:math' as math;
-import 'dart:ui' show Color;
+
+import 'package:flutter/painting.dart';
 
 import '../tokens.dart';
 import 'code_language.dart';
@@ -72,6 +73,27 @@ class CodeColors {
     final x = a.computeLuminance(), y = b.computeLuminance();
     return (math.max(x, y) + .05) / (math.min(x, y) + .05);
   }
+}
+
+/// The style of code: every character as it was typed, so without ligatures.
+TextStyle codeStyle(TypeSpec spec, Color color) =>
+    ts(spec, color, mono: true).copyWith(
+      fontFeatures: const [
+        FontFeature.disable('calt'),
+        FontFeature.disable('liga'),
+      ],
+    );
+
+/// [codeStyle] for rows with a height in whole pixels, and that height. Rows on
+/// fractions leave hairlines between their fills.
+(TextStyle, double) codeRowStyle(
+  TypeSpec spec,
+  Color color,
+  TextScaler scaler,
+) {
+  final size = scaler.scale(spec.size);
+  final row = (size * spec.line / spec.size).roundToDouble();
+  return (codeStyle(spec, color).copyWith(height: row / size), row);
 }
 
 /// Sizes only the code widgets have.

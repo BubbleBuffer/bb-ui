@@ -166,9 +166,10 @@ class CodeRows {
   /// is taken as wide, so that a row can come out short but never too long.
   static int _cell(int unit, int before) {
     if (unit == _tabUnit) return tab - before % tab;
-    return unit < _otherFonts ? 1 : 2;
+    return unit < _otherFonts ? 1 : _wide;
   }
 
+  static const _wide = 2;
   static const _tabUnit = 9, _otherFonts = 0x530, _space = 0x20;
 
   static List<(int, int)> _split(String text, int limit) {

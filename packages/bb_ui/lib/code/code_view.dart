@@ -390,6 +390,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   /// What a drag started with: a place, a word or a line.
   CodeSelection? _from;
   int _clicks = 0;
+  static const _double = 2, _triple = 3;
   Duration _clickedAt = Duration.zero;
   Offset _clicked = Offset.zero, _pointer = Offset.zero;
   Timer? _dragging;
@@ -415,7 +416,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
     final again =
         event.timeStamp - _clickedAt < kDoubleTapTimeout &&
         (event.localPosition - _clicked).distance < kDoubleTapTouchSlop;
-    _clicks = again ? _clicks % 3 + 1 : 1;
+    _clicks = again ? _clicks % _triple + 1 : 1;
     _clickedAt = event.timeStamp;
     _clicked = _pointer = event.localPosition;
     final place = _placeAt(event.localPosition);
@@ -427,8 +428,8 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   }
 
   CodeSelection _unit(CodePosition place) => switch (_clicks) {
-    2 => _word(place),
-    3 => CodeSelection(
+    _double => _word(place),
+    _triple => CodeSelection(
       CodePosition(place.line, 0),
       place.line + 1 < _lines.length
           ? CodePosition(place.line + 1, 0)
@@ -504,7 +505,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
 
   void _longPress(Offset point) {
     _takeFocus();
-    _clicks = 2;
+    _clicks = _double;
     _from = _word(_placeAt(point));
     _handles = true;
     _extend(_from!.start);

@@ -56,11 +56,7 @@ Example _text(CodeLanguage language, String code) => Example(
       ),
       child: Padding(
         padding: const EdgeInsets.all(Space.md),
-        child: CodeText(
-          code,
-          language: language,
-          style: ts(context.type.code, context.colors.textPrimary, mono: true),
-        ),
+        child: CodeText(code, language: language),
       ),
     ),
   ),
