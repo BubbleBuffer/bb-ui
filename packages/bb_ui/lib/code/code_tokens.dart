@@ -18,9 +18,13 @@ class CodeColors {
         ? colors.bgSecondary
         : Color.alphaBlend(background, colors.bgSecondary);
     final key = (colors, behind);
+    // A dark theme may have a light tint.
+    final ink = ratio(colors.textPrimary, behind) >= contrast
+        ? colors.textPrimary
+        : colors.bgPrimary;
     return _made[key] ??= CodeColors._(behind, [
       for (final token in CodeToken.values)
-        _readable(_hue(token, colors), behind, colors.textPrimary),
+        _readable(_hue(token, colors), behind, ink),
     ]);
   }
 

@@ -215,12 +215,14 @@ class _DiffRow extends StatelessWidget {
     };
     final text = line.text.isEmpty ? ' ' : line.text;
     final runs = this.runs;
-    final style = monoStyle(spec, runs == null ? ink : t.ink).copyWith(
-      decoration: line.op == DiffOp.del
-          ? TextDecoration.lineThrough
-          : TextDecoration.none,
-      decorationThickness: Stroke.hair,
-    );
+    final code = CodeColors.of(t.colors, background: bg);
+    final style = monoStyle(spec, runs == null ? ink : code[CodeToken.plain])
+        .copyWith(
+          decoration: line.op == DiffOp.del
+              ? TextDecoration.lineThrough
+              : TextDecoration.none,
+          decorationThickness: Stroke.hair,
+        );
     return ColoredBox(
       color: bg,
       child: Padding(
@@ -253,13 +255,7 @@ class _DiffRow extends StatelessWidget {
               Text(text, softWrap: false, style: style)
             else
               Text.rich(
-                TextSpan(
-                  children: codeSpans(
-                    text,
-                    runs,
-                    CodeColors.of(t.colors, background: bg),
-                  ),
-                ),
+                TextSpan(children: codeSpans(text, runs, code)),
                 softWrap: false,
                 style: style,
               ),

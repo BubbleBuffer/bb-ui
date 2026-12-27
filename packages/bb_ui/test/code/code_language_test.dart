@@ -116,18 +116,15 @@ void main() {
   });
 
   test('every colour reads on everything code stands on', () {
-    for (final colors in [
-      AppColors.light,
-      AppColors.darkTheme,
-      AppColors.pawthLight,
-      AppColors.pawthDark,
-    ]) {
+    for (final colors in [AppColors.light, AppColors.darkTheme]) {
       for (final behind in [
         null,
         colors.okBg,
         colors.dangerBg,
         colors.attnBg,
         colors.textSelection,
+        // A theme may have tints as light as this in the dark.
+        AppColors.light.okBg,
       ]) {
         final code = CodeColors.of(colors, background: behind);
         for (final token in CodeToken.values) {

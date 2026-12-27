@@ -3,6 +3,8 @@
 // next line starts with. A language is a table of modes. What no rule matches
 // keeps the mode's own token, so no text can get lost or stop the reading.
 
+import 'dart:math' as math;
+
 import '../code_language.dart';
 
 /// A rule: where [pattern] matches, the text is a [token] and the reading may
@@ -357,7 +359,9 @@ class Grammar extends CodeLanguage {
     while (at < line.length && line.codeUnitAt(at) == _space) {
       at++;
     }
-    if (at < line.length && line.codeUnitAt(at) == _paren) {
+    if (at < line.length && line.codeUnitAt(at) == _paren ||
+        line.startsWith('<', m.end) &&
+            _generic.matchAsPrefix(line, m.end) != null) {
       return CodeToken.function;
     }
     final first = word.codeUnitAt(0);
@@ -365,6 +369,9 @@ class Grammar extends CodeLanguage {
         ? CodeToken.type
         : CodeToken.plain;
   }
+
+  /// `<T>(` behind the name of a function.
+  static final _generic = RegExp(r'<[^<>(){};]{1,60}>\(');
 
   static const _space = 0x20, _paren = 0x28, _capitalA = 0x41, _capitalZ = 0x5a;
 }
@@ -447,9 +454,10 @@ class _Coloring implements CodeColoring {
     if (start == end && count == 0) return;
     _guessed.clear();
     final old = _old > _known ? _old : _known;
-    // Two changes in a row: only what lies behind both can still be right.
+    // Two changes in a row: only what lies behind both, and was not read
+    // since, can still be right.
     var same = end;
-    if (_old > _known && _same > end) same = _same;
+    if (_old > _known) same = math.max(end, math.max(_same, _known));
     if (count == end - start) {
       _ends.fillRange(start, end, null);
     } else {
