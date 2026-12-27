@@ -1023,6 +1023,33 @@
       ]
     },
     {
+      "name": "CodeView",
+      "group": "code",
+      "groupTitle": "Code",
+      "summary": "A file with line numbers and colours to read, search and copy from, with errors, warnings and changes at their lines.",
+      "also": [
+        "CodeLanguages"
+      ],
+      "examples": [
+        "Marked lines",
+        "Wrapped"
+      ]
+    },
+    {
+      "name": "CodeText",
+      "group": "code",
+      "groupTitle": "Code",
+      "summary": "A piece of code in the colours of its language. Text that grows is coloured again only where it changed.",
+      "also": [],
+      "examples": [
+        "Rust",
+        "Python",
+        "JSON",
+        "Shell",
+        "HTML"
+      ]
+    },
+    {
       "name": "BbCanvas",
       "group": "canvas",
       "groupTitle": "Canvas and viewport",

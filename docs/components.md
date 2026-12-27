@@ -2278,6 +2278,67 @@ Also: showColorPicker
   <img src="../apps/gallery/test/goldens/components/ColorPickerPanel/popover_light.png" alt="ColorPickerPanel, Popover">
 </picture>
 
+## Code
+
+### CodeView
+
+A file with line numbers and colours to read, search and copy from, with errors, warnings and changes at their lines.
+
+Also: CodeLanguages
+
+#### Marked lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeView/marked-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeView/marked-lines_light.png" alt="CodeView, Marked lines">
+</picture>
+
+#### Wrapped
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeView/wrapped_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeView/wrapped_light.png" alt="CodeView, Wrapped">
+</picture>
+
+### CodeText
+
+A piece of code in the colours of its language. Text that grows is coloured again only where it changed.
+
+#### Rust
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeText/rust_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeText/rust_light.png" alt="CodeText, Rust">
+</picture>
+
+#### Python
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeText/python_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeText/python_light.png" alt="CodeText, Python">
+</picture>
+
+#### JSON
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeText/json_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeText/json_light.png" alt="CodeText, JSON">
+</picture>
+
+#### Shell
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeText/shell_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeText/shell_light.png" alt="CodeText, Shell">
+</picture>
+
+#### HTML
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeText/html_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeText/html_light.png" alt="CodeText, HTML">
+</picture>
+
 ## Canvas and viewport
 
 ### BbCanvas

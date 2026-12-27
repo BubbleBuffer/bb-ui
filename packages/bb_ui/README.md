@@ -39,7 +39,7 @@ medium: ..., expanded: ...)`.
 ## Layout
 
 `lib/` has one folder per component group (`buttons/`, `choices/`, `canvas/`,
-`devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `icons/`,
+`code/`, `devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `icons/`,
 `layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`, `search/`
 and `status/`). `foundation/` holds the shared base every group builds on:
 `Hover`, `Pressable`, `TouchArea`, `selection` and the local intents.
@@ -47,6 +47,7 @@ and `status/`). `foundation/` holds the shared base every group builds on:
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
+`code.dart`, `code_languages.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
 `viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`
 and `feedback_sheet.dart`. Apps import only those public libraries, never a file inside a
@@ -97,6 +98,22 @@ block, and the status colours are not tones.
 - `showPanel` shows a form or a few settings: a sheet on a phone, and at the
   `PanelPlace` in a wider window. It moves when the window is resized and keeps
   what is typed. `askName` asks for a name in one, and completes with it.
+
+## Code
+
+`package:bb_ui/code.dart` colours and shows code. The languages are apart from
+it, in `package:bb_ui/code_languages.dart`: an app names the ones it wants and
+carries only those. [All about it](../../docs/code.md).
+
+```dart
+import 'package:bb_ui/code.dart';
+import 'package:bb_ui/code_languages.dart';
+
+CodeLanguages(
+  languages: [Languages.dart, Languages.json],
+  child: CodeView(source, title: 'lib/main.dart'),
+)
+```
 
 ## Moving artwork
 
