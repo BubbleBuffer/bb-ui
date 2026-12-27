@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../tokens.dart';
+import 'package:bb_tokens/tokens.dart';
 
 /// Sets the theme's quiet text, icons, seams and hover fills to the ones that
 /// read on a surface in [tone].

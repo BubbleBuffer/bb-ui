@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Public widgets that are not catalog entries, and why.
 const _allowlist = {
   'RouteDismissActions': 'plumbing behind showPopover and showSheet',
+  'FocusFallback': 'focus plumbing of the panel routes',
   'PopIn': 'motion behind the dialogs, menus and command palette',
   'SlidingMark': 'motion behind Segmented and TabStrip',
   'BbParts': 'accessibility plumbing of BbCanvas',
