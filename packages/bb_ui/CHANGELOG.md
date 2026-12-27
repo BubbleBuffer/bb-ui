@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.46.0
+## Unreleased
 
 Nothing changes without a call, except the last two points.
 
