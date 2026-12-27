@@ -49,7 +49,7 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
       (_ownFocus ??= FocusNode(debugLabel: '${widget.runtimeType}'));
 
   final vertical = ScrollController(), horizontal = ScrollController();
-  final _body = GlobalKey();
+  final body = GlobalKey();
 
   CodeViewController get controller;
   List<String> get lines => controller.lines;
@@ -327,6 +327,9 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
   static bool _same(Map<int, String> a, Map<int, String> b) =>
       a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
 
+  /// What the marks say about [line].
+  String? messageAt(int line) => rows.messages[line];
+
   void later(VoidCallback run) =>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && vertical.hasClients) run();
@@ -575,7 +578,7 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
   }
 
   Offset local(Offset global) =>
-      (_body.currentContext!.findRenderObject()! as RenderBox).globalToLocal(
+      (body.currentContext!.findRenderObject()! as RenderBox).globalToLocal(
         global,
       );
 
@@ -613,10 +616,14 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
       return CodePosition(lines.length - 1, lines.last.length);
     }
     final next = all[to];
-    return CodePosition(next.line, style.columnAt(lines[next.line], next, across));
+    return CodePosition(
+      next.line,
+      style.columnAt(lines[next.line], next, across),
+    );
   }
 
-  static Map<ShortcutActivator, VoidCallback> command(
+  /// [key] with Ctrl, or with Cmd on a Mac.
+  Map<SingleActivator, VoidCallback> command(
     LogicalKeyboardKey key,
     VoidCallback run, {
     bool shift = false,
@@ -813,7 +820,7 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
     builder: (context, constraints) {
       _measure(constraints.biggest);
       return Stack(
-        key: _body,
+        key: body,
         children: [
           Positioned.fill(
             child: Listener(
@@ -1049,6 +1056,10 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
                     bindings: inCode,
                     child: Focus(
                       focusNode: focus,
+                      // What an input method works on is not ours to change.
+                      onKeyEvent: (_, _) => composing == null
+                          ? KeyEventResult.ignored
+                          : KeyEventResult.skipRemainingHandlers,
                       onFocusChange: (has) {
                         setState(() {
                           if (!has) pressed = false;

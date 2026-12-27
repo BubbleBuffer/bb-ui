@@ -131,6 +131,15 @@ class CodeEditorController extends CodeViewController {
   /// What an input method is still working on.
   CodeSelection? composing;
 
+  /// Called by the view. A word is one step to undo, also when an input method
+  /// writes it.
+  void compose(CodeSelection? value) {
+    if (value == composing) return;
+    composing = value;
+    if (value == null) _sealed = true;
+    notifyListeners();
+  }
+
   /// Puts [text] in the place of [start] up to [end], and gives what was there.
   String _put(
     CodePosition start,
@@ -257,11 +266,14 @@ class CodeEditorController extends CodeViewController {
         lines[at.line][at.column],
       ));
 
-  bool _inText(CodePosition at) {
+  /// Whether [at] is behind a character of a text or a comment.
+  bool inText(CodePosition at, {CodeToken? only}) {
     final runs = runsOf?.call(at.line) ?? const <CodeRun>[];
     for (final run in runs) {
       if (at.column > run.start && at.column <= run.end) {
-        return run.token == CodeToken.string || run.token == CodeToken.comment;
+        return only == null
+            ? run.token == CodeToken.string || run.token == CodeToken.comment
+            : run.token == only;
       }
     }
     return false;
@@ -303,7 +315,7 @@ class CodeEditorController extends CodeViewController {
     if (closing != null &&
         (next.isEmpty || _beforeClosing.hasMatch(next)) &&
         !(quote &&
-            (_letter.hasMatch(before) || before == text || _inText(start)))) {
+            (_letter.hasMatch(before) || before == text || inText(start)))) {
       final inside = CodePosition(start.line, start.column + 1);
       edit(
         selection,
@@ -631,7 +643,7 @@ class CodeEditorController extends CodeViewController {
       final here = CodePosition(line, at);
       final opens = _pairs.containsKey(sign);
       if (!opens && !_pairs.containsValue(sign)) continue;
-      if (_inText(CodePosition(line, at + 1))) continue;
+      if (inText(CodePosition(line, at + 1))) continue;
       final other = opens
           ? _closing(CodePosition(line, at + 1), sign)
           : _opening(here, sign);
@@ -673,7 +685,7 @@ class CodeEditorController extends CodeViewController {
         if (unit != a && unit != b) continue;
         if (!counted && ++read > _mostRead) return null;
         counted = true;
-        if (_inText(CodePosition(i, at + 1))) continue;
+        if (inText(CodePosition(i, at + 1))) continue;
         if (unit == a) {
           depth++;
         } else if (depth-- == 0) {
