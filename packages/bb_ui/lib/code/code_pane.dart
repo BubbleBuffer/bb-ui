@@ -702,8 +702,57 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
 
   // --- Drawing.
 
+  /// The rows on screen as they were drawn, each with what it was drawn from.
+  /// A typed character draws one of them again, not all.
+  final _drawn = <int, (Object, List<Object>, Widget)>{};
+  static const _keepDrawn = 200;
+
   Widget _row(BuildContext context, int index) {
     final row = rows[index];
+    final line = lines[row.line];
+    final mark = _marks[row.line];
+    final runs = row.message ? const <CodeRun>[] : runsOf(row.line);
+    final found = row.message
+        ? const <CodeSelection>[]
+        : _foundIn(row.line).toList();
+    Object? on(CodeSelection? place) =>
+        place == null ||
+            place.isEmpty ||
+            row.message ||
+            place.start.line > row.line ||
+            place.end.line < row.line
+        ? null
+        : (
+            place.start.line == row.line ? place.start.column : null,
+            place.end.line == row.line ? place.end.column : null,
+          );
+    final from = (
+      (row.line, row.start, row.end, row.message, row.first, row.last),
+      row.message ? rows.messages[row.line] : line,
+      (style, _gutter, _width, room.width, _wrap, _icons),
+      (mark?.kind, row.line == currentLine),
+      (on(controller.selection), on(composing)),
+      controller.found.isEmpty || controller.current < 0
+          ? null
+          : controller.found[controller.current].start.line == row.line,
+    );
+    final pieces = <Object>[...runs, ...found];
+    if (_drawn[index] case (final old, final parts, final drawn)
+        when old == from && listEquals(parts, pieces)) {
+      return drawn;
+    }
+    if (_drawn.length > _keepDrawn) _drawn.clear();
+    final drawn = _draw(context, row, runs, found);
+    _drawn[index] = (from, pieces, drawn);
+    return drawn;
+  }
+
+  Widget _draw(
+    BuildContext context,
+    CodeRow row,
+    List<CodeRun> runs,
+    List<CodeSelection> found,
+  ) {
     final line = lines[row.line];
     final mark = _marks[row.line];
     final gutter = CodeGutter(
@@ -740,10 +789,10 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
             child: style.text(
               line,
               row,
-              runsOf(row.line),
+              runs,
               mark: mark?.kind,
               selection: selection.isEmpty ? null : selection,
-              found: _foundIn(row.line),
+              found: found,
               composing: composing,
             ),
           ),

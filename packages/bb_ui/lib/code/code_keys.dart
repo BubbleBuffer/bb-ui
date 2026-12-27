@@ -37,31 +37,23 @@ class CodeKeys extends StatelessWidget {
       repeats: repeats,
       intent: Run(run),
     );
-    return Padding(
+    final keys = [
+      key(Ico.indent, 'Indent', onIndent),
+      key(Ico.arrowLeft, 'Left', () => onMove(-1), repeats: true),
+      key(Ico.arrowRight, 'Right', () => onMove(1), repeats: true),
+      for (final sign in signs)
+        KeyButton(label: sign, intent: Run(() => onSign(sign))),
+      key(Ico.outdent, 'Outdent', onOutdent),
+    ];
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.all(Space.xs),
       child: Row(
         children: [
-          key(Ico.outdent, 'Outdent', onOutdent),
-          const Gap(Space.xs),
-          key(Ico.indent, 'Indent', onIndent),
-          const Gap(Space.xs),
-          Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final (i, sign) in signs.indexed) ...[
-                    if (i > 0) const Gap(Space.xs),
-                    KeyButton(label: sign, intent: Run(() => onSign(sign))),
-                  ],
-                ],
-              ),
-            ),
-          ),
-          const Gap(Space.xs),
-          key(Ico.arrowLeft, 'Left', () => onMove(-1), repeats: true),
-          const Gap(Space.xs),
-          key(Ico.arrowRight, 'Right', () => onMove(1), repeats: true),
+          for (final (i, key) in keys.indexed) ...[
+            if (i > 0) const Gap(Space.xs),
+            key,
+          ],
         ],
       ),
     );

@@ -87,14 +87,18 @@ class CodeEditorController extends CodeViewController {
   late String _unit;
 
   static String _unitOf(List<String> lines) {
-    var least = 0;
+    var least = 0, tabs = 0, spaced = 0;
     for (final line in lines.take(_linesRead)) {
-      if (line.startsWith('\t')) return '\t';
+      if (line.startsWith('\t')) tabs++;
       final spaces = _indentOf(line).length;
       // One space more is a comment's second line.
-      if (spaces < 2 || spaces == line.length) continue;
+      if (spaces < 2 || spaces == line.length || line.startsWith('\t')) {
+        continue;
+      }
+      spaced++;
       if (least == 0 || spaces < least) least = spaces;
     }
+    if (tabs > spaced) return '\t';
     return ' ' * (least == 0 || least > _widestUnit ? 2 : least);
   }
 

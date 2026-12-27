@@ -260,16 +260,25 @@ class CodeLineStyle {
   }
 
   /// Where [column] is in its row.
-  double xOf(String line, CodeRow row, int column) => _laidOut(
-    line,
-    row,
-    (painter) => painter
-        .getOffsetForCaret(
-          TextPosition(offset: _drawnAt(line, row, column)),
-          Rect.zero,
-        )
-        .dx,
-  );
+  double xOf(String line, CodeRow row, int column) {
+    // The caret, a handle and a bracket ask for the same places over and over.
+    final key = (line, row.start, row.end, column);
+    if (_xs[key] case final x?) return x;
+    if (_xs.length >= _keep) _xs.clear();
+    return _xs[key] = _laidOut(
+      line,
+      row,
+      (painter) => painter
+          .getOffsetForCaret(
+            TextPosition(offset: _drawnAt(line, row, column)),
+            Rect.zero,
+          )
+          .dx,
+    );
+  }
+
+  final _xs = <(String, int, int, int), double>{};
+  static const _keep = 16;
 
   /// The column next to [x] in a row.
   int columnAt(String line, CodeRow row, double x) {

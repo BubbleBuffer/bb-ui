@@ -143,6 +143,9 @@ class _CodeEditorState extends CodePaneState<CodeEditor> {
     super.initState();
     controller.runsOf = runsOf;
     _version = controller.version;
+    for (final scroll in [vertical, horizontal]) {
+      scroll.addListener(() => later(_input.moved));
+    }
     if (widget.autofocus) later(focus.requestFocus);
   }
 
