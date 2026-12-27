@@ -237,6 +237,39 @@ void main() {
     expect(() => controller.play('gone'), throwsFlutterError);
   });
 
+  testWidgets('a shifted part goes there softly and leaves its edge; with less '
+      'motion it stays', (tester) async {
+    final controller = MotionArtController();
+    final fold = MotionArt.fromJson(_foldJson);
+    Future<void> show({required bool reduced}) => _show(
+      tester,
+      MotionArtView(art: fold, state: 'boxed', controller: controller),
+      reduced: reduced,
+    );
+    // The glass says where its edge is.
+    Offset glass() {
+      final pose = _player(tester).poses[3];
+      return Offset(pose.x, pose.y);
+    }
+
+    await show(reduced: false);
+    final rest = glass();
+    final edges = _player(tester).cuts;
+    controller.shift(['glass'], 10, -5);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect((glass() - rest).dx, inExclusiveRange(1, 9));
+    await tester.pumpAndSettle();
+    expect((glass() - rest - const Offset(10, -5)).distance, lessThan(.01));
+    expect(_player(tester).cuts, edges);
+
+    await show(reduced: true);
+    expect(glass(), rest);
+    controller.shift(['glass'], 10, -5);
+    expect(await _ticks(tester), isFalse);
+    expect(glass(), rest);
+  });
+
   testWidgets('less motion stops everything and switches at once', (
     tester,
   ) async {

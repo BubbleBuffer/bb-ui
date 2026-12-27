@@ -45,6 +45,9 @@ abstract final class Chrome {
   /// Height of a moving artwork.
   static const double artHeight = 120;
 
+  /// Between two mascots: seen from the side, each reaches a third further.
+  static const double mascotGap = 80;
+
   /// Name and value columns of the token tables.
   static const double nameColumn = 120;
   static const double valueColumn = 90;

@@ -10,6 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  bb_mascots:
+    path: ../../packages/bb_mascots
   bb_ui:
     path: ../../packages/bb_ui
 

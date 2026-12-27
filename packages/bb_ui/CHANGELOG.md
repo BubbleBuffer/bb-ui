@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.42.0
+
+Nothing changes without a call.
+
+- New package `bb_mascots`: Bubbles and Baron. `MascotView` shows one that sits,
+  sleeps, peeks, stands or walks, answers a tap, is petted while it is held and
+  does a trick. Bubbles fits a light theme and Baron a dark one.
+- The web kit has the same as `bb-web/mascots`, where `walkTo` also takes a
+  mascot along an edge.
+- `MotionArtController.shift` moves parts softly on top of everything else, such
+  as eyes that follow a pointer. `passing` and `playing` say whether an artwork
+  is still on its way or in an action. The web kit's `createMotionArt` has them
+  too.
+
 ## 0.41.0
 
 What changes without a call: one loop fades into the next, and into none, in

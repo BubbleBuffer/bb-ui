@@ -9,6 +9,7 @@ import 'sections/fields_section.dart';
 import 'sections/icons_section.dart';
 import 'sections/layout_section.dart';
 import 'sections/lists_section.dart';
+import 'sections/mascots_section.dart';
 import 'sections/menus_section.dart';
 import 'sections/navigation_section.dart';
 import 'sections/panels_section.dart';
@@ -35,6 +36,7 @@ final List<CatalogSection> sections = [
   navigationSection,
   layoutSection,
   iconsSection,
+  mascotsSection,
   tokensSection,
   typeSection,
 ];

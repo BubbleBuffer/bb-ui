@@ -121,6 +121,7 @@ jobs:
           - {package: bb_ui_testing, dir: packages/bb_ui_testing}
           - {package: bb_app, dir: packages/bb_app}
           - {package: bb_files, dir: packages/bb_files}
+          - {package: bb_mascots, dir: packages/bb_mascots}
           # Only the journey runner tests (pure Dart) run for bb_agent here.
           - {package: bb_agent, dir: packages/bb_agent, args: test/journey_run_test.dart}
           - {package: gallery, dir: apps/gallery}
@@ -476,6 +477,11 @@ jobs:
                 url: $URL
                 ref: $REF
                 path: packages/bb_files
+            bb_mascots:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/bb_mascots
           dev_dependencies:
             bb_ui_testing:
               git:
@@ -487,6 +493,7 @@ jobs:
           printf "import 'package:bb_ui/bb_ui.dart';\n\nfinal colors = AppColors.light;\nconst hint = AppTooltip.hoverDelay;\n" > "$dir/lib/ui_use.dart"
           printf "import 'package:bb_app/bb_app.dart';\n\nfinal log = LogBuffer();\n" > "$dir/lib/app_use.dart"
           printf "import 'package:bb_files/system.dart';\n\nfinal files = systemFiles;\n" > "$dir/lib/files_use.dart"
+          printf "import 'package:bb_mascots/bb_mascots.dart';\n\nconst cat = MascotView(size: 120);\n" > "$dir/lib/mascot_use.dart"
           printf "import 'package:bb_ui/tokens.dart';\n\nconst radius = Radii.md;\n" > "$dir/lib/tokens_use.dart"
           cat > "$dir/analysis_options.yaml" <<YAML
           plugins:
@@ -524,7 +531,7 @@ jobs:
           cache: true
       - name: The generated copies are current
         run: bash scripts/sync-shared-sources.sh --check
-      - name: One app pins bb_ui, bb_app, bb_files, bb_ui_testing and bb_lints by one ref
+      - name: One app pins bb_ui, bb_app, bb_files, bb_mascots, bb_ui_testing and bb_lints by one ref
         env:
           URL: https://github.com/${{ github.repository }}.git
           REF: ${{ github.ref_name }}
@@ -561,6 +568,11 @@ jobs:
                 url: $URL
                 ref: $REF
                 path: packages/bb_files
+            bb_mascots:
+              git:
+                url: $URL
+                ref: $REF
+                path: packages/bb_mascots
           dev_dependencies:
             bb_ui_testing:
               git:

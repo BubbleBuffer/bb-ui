@@ -106,6 +106,12 @@ MotionArtView(
 view box units. It takes no part in gestures, so a tap still reaches a button
 around the view. A chain that has rung out asks for no more frames.
 
+`controller.shift(['eye-left', 'eye-right'], 2, 0)` moves parts by view box
+units on top of everything else, softly and until the next shift: eyes that
+follow a pointer, for one. `controller.passing` says whether the artwork still
+passes other states on its way, `controller.playing` whether an action plays or
+waits.
+
 A part is drawn in `ink`, in `accent` or in a colour of its own, and may have a
 line and a fill. Left out, `ink` is the text colour and `accent` the apricot of
 the icons' details. The size follows the view box when only `width` or `height`

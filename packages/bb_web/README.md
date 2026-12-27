@@ -53,6 +53,9 @@ function Save() {
   drawings are in `src/generated/motions.ts`, from `parity/icons/`. Icons use
   `createIconArt`, so that a page of icons does not carry the code for chains,
   outlines and touch.
+- `src/mascots/` holds Bubbles and Baron, built on their own as
+  `dist/mascots.js`. The files in `art/` are copies of those in
+  `packages/bb_mascots/lib/art`, written by `scripts/sync-shared-sources.sh`.
 - `src/internal/` holds helpers the components share.
 - `src/styles/components.css` holds every look; `src/generated/` is written by
   `npm run tokens` and `npm run icons` and is never edited.
@@ -112,9 +115,41 @@ is in the file; the calls are the same. Outlines that clip a part together
 should run the same way round, or they leave a hole where they overlap.
 `parity/motion/lantern-fold.motion.json` uses every field.
 
+`icon.shift(['eye-left', 'eye-right'], 2, 0)` moves parts by view box units on
+top of everything else, softly and until the next shift. `icon.passing()` says
+whether other states still come before the one asked for, `icon.playing()`
+whether an action plays or waits.
+
 `MotionArt` describes the data. `reduced` follows the system's setting unless
 it is given, also when that changes; with it states switch at once and actions,
 loops and pokes do nothing.
+
+## Bubbles and Baron
+
+The house cats have an entry of their own, which needs no Solid and no styles. A
+page that does not import it carries nothing of it, and a cat's artwork is loaded
+when it is shown.
+
+```ts
+import { createMascot } from 'bb-web/mascots';
+
+const cat = createMascot(host, { label: 'Bubbles', follow: true }); // fills host, a square
+cat.pose = 'asleep'; // sitting, drowsy, asleep, peeking, hidden, standing or walking
+cat.facing = 'right'; // standing and walking
+cat.trick();
+await cat.walkTo(320); // pixels right of where the page put it; false when something came between
+cat.mascot = null; // looks again which one fits, after the page changed its colours
+cat.destroy();
+```
+
+Without `mascot`, Baron shows where the CSS `color-scheme` is dark and Bubbles
+elsewhere. A tap makes it react, holding it pets it, and its tail and ears
+wobble; `interactive: false` turns that off. From the side it reaches a third
+further to both sides, so leave room where it walks. The bottom edge of the box
+is the edge it sits on, 7 of its 200 units up. With less motion it changes pose
+at once, is there at once after `walkTo`, and is still otherwise.
+
+The Flutter twin is [`bb_mascots`](../bb_mascots/README.md).
 
 ## Commands
 

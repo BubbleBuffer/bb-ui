@@ -15,12 +15,14 @@ packages/
     lib/chat/          Flutter agent widgets and compositions
   bb_app/              app parts without a UI: redaction, log buffer, error hooks, shake rule
   bb_files/            picking and saving files, per system
+  bb_mascots/          the house cats, built on bb_ui
 apps/
   agent_gallery/       agent scenes on the scripted backend
 ```
 
 `bb_ui`, `bb_app` and `bb_files` never import each other; tests in the last two
-guard it. An app takes what it needs.
+guard it. `bb_mascots` imports `bb_ui`, and nothing imports `bb_mascots`. An app
+takes what it needs.
 
 The chat library has one folder per widget group under `packages/bb_ui/lib/chat/` (see
 [chat and the gallery](agent-kit.md#package-structure)). `outline/` holds the
@@ -31,7 +33,7 @@ view models (`Outline`, `OutlineChapter`, `OutlineSection`) and host-supplied
 `OutlineAction`s, needs nothing in `chat_model`, and is exported through
 `lib/chat.dart` (README: `packages/bb_ui/lib/chat/outline/README.md`).
 
-Every package has the same version, `0.41.0`. Members depend on each other
+Every package has the same version, `0.42.0`. Members depend on each other
 by relative `path:`. The pure Dart chat code (`lib/chat_model`
 and its tests) keeps its strict analysis options in scoped
 `analysis_options.yaml` files; the root Flutter lint rules, with the `bb_lints`
@@ -65,9 +67,9 @@ The chat widgets (`package:bb_ui/chat.dart`) and the chat model
 (`package:bb_ui/chat_model.dart`) come from that one package. A host that needs `bb_ui_testing` or `bb_lints` adds them as dev
 dependencies by the same ref. Do not copy `bb_ui` sources into an application.
 
-CI's `git dependency resolves` job resolves `bb_ui`, `bb_app`, `bb_files` and
-`bb_ui_testing` at the pushed commit and analyzes imports of the chat widgets,
-the primitives, the tokens and the two app packages. The pins job checks a
+CI's `git dependency resolves` job resolves `bb_ui`, `bb_app`, `bb_files`,
+`bb_mascots` and `bb_ui_testing` at the pushed commit and analyzes imports of the chat widgets,
+the primitives, the tokens and the other packages. The pins job checks a
 consumer naming all of these and `bb_lints` by one named ref.
 
 ## Fonts and goldens
@@ -82,7 +84,7 @@ neutral gallery's goldens are under `apps/gallery/test/goldens`.
 ## Releasing
 
 The repository has one version, set in every package's `pubspec.yaml` (the
-current value is `0.41.0`). A release bumps all of them together and tags
+current value is `0.42.0`). A release bumps all of them together and tags
 the green commit on `main`. [Release history, notes and
 consumers](../release.md) describes the tooling.
 

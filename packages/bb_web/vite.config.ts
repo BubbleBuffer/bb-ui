@@ -26,8 +26,9 @@ export default defineConfig({
   plugins: [solid(), fonts()],
   build: {
     // motion-art comes out as a file of its own, without imports: a page can carry it alone.
+    // mascots imports it, and each cat when it is shown.
     lib: {
-      entry: { 'bb-web': path.resolve(here, 'src/index.ts'), 'motion-art': path.resolve(here, 'src/motion/motion-art.ts') },
+      entry: { 'bb-web': path.resolve(here, 'src/index.ts'), 'motion-art': path.resolve(here, 'src/motion/motion-art.ts'), mascots: path.resolve(here, 'src/mascots/mascots.ts') },
       formats: ['es'],
       cssFileName: 'bb-web',
     },

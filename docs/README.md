@@ -10,6 +10,7 @@
 - [App parts without a UI: redaction, log, error hooks, shake](../packages/bb_app/README.md)
 - [The feedback sheet](../packages/bb_ui/README.md#feedback)
 - [Picking and saving files](../packages/bb_files/README.md)
+- [Bubbles and Baron, for Flutter and the web](../packages/bb_mascots/README.md)
 - [Canvas: viewport and pointer routing](canvas.md)
 - [Verification and golden baselines](verification.md)
 - [Release history, notes and consumers](release.md)

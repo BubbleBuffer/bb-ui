@@ -5,6 +5,9 @@
 # commit hash. The Flutter-free part lives in bb_ui_testing and bb_agent keeps
 # a generated copy. `sync-shared-sources.sh` rewrites the copy, `--check`
 # fails when it is stale.
+#
+# The web kit carries the artwork of bb_mascots as plain copies, since its
+# package holds everything it ships.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -31,6 +34,17 @@ for f in "${files[@]}"; do
     rm -f "$tmp"
   else
     mv "$tmp" "$dst/$f"
+  fi
+done
+
+src=packages/bb_mascots/lib/art
+dst=packages/bb_web/src/mascots/art
+for f in bubbles.json baron.json; do
+  if [ "$mode" != "--check" ]; then
+    cp "$src/$f" "$dst/$f"
+  elif ! cmp -s "$src/$f" "$dst/$f"; then
+    echo "stale: $dst/$f (run scripts/sync-shared-sources.sh)" >&2
+    stale=1
   fi
 done
 exit $stale

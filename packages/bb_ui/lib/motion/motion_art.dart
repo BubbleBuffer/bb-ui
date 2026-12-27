@@ -42,8 +42,8 @@ class MotionArtTouch {
   final String? chain;
 }
 
-/// Plays the actions of the [MotionArtView]s it is given to, and pokes their
-/// chains.
+/// Plays the actions of the [MotionArtView]s it is given to, pokes their chains
+/// and shifts their parts.
 class MotionArtController {
   final _views = <_MotionArtViewState>{};
 
@@ -68,6 +68,23 @@ class MotionArtController {
       view._poke(chain, Offset(x, y), force);
     }
   }
+
+  /// Moves [parts] by [x] and [y] view box units on top of everything else, such
+  /// as eyes that follow a pointer. They go there softly and stay until they are
+  /// shifted again; 0 and 0 takes them back. An edge does not follow a shift.
+  /// When the system asks for less motion, nothing moves.
+  void shift(Iterable<String> parts, double x, double y) {
+    for (final view in _views) {
+      view._shift(parts, Offset(x, y));
+    }
+  }
+
+  /// Whether other states still come before the one that was asked for. A new
+  /// state counts from the end of the frame that brings it.
+  bool get passing => _views.any((view) => view._player.passing);
+
+  /// Whether an action plays, or waits until its state is reached.
+  bool get playing => _views.any((view) => view._player.playing);
 }
 
 /// Shows a [MotionArt] and moves it.
@@ -205,6 +222,11 @@ class _MotionArtViewState extends State<MotionArtView>
     if (_art.chains.containsKey(chain) && !_reduced) {
       _player.poke(chain, at, force);
     }
+  }
+
+  void _shift(Iterable<String> parts, Offset by) {
+    assert(parts.every((part) => _has('part', _art.parts, part)));
+    if (!_reduced) _player.shift(parts.where(_art.parts.containsKey), by);
   }
 
   void _touched(PointerDownEvent event) {
