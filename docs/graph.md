@@ -59,7 +59,7 @@ What the app says about its graph. Only `linkLabel` is needed.
 
 | Field | Use |
 | --- | --- |
-| `linkLabel`, `linkIcon`, `linkMarks` | The event of an arrow, and small facts such as a condition; a narrow view shows the icons of the facts |
+| `linkLabel`, `linkIcon`, `linkMarks` | The event of an arrow, and small facts such as a condition; a narrow view shows the icons of the facts, and an arrow whose words fit nowhere shows only its icon |
 | `nodePicture`, `nodeDetail` | A picture and a second line in a box |
 | `nodeSettings`, `linkSettings`, `graphSettings` | The app's own settings in the panel; they write through the controller |
 | `nameProblem`, `linkProblem` | What is wrong with a name or missing on an arrow |

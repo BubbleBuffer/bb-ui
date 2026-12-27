@@ -41,7 +41,7 @@ const _maxLabel = 150.0;
 const _maxTextScale = 1.6;
 const _pictureInset = 6.0;
 
-/// What has nothing to do with the selection steps back this far.
+/// The lines that have nothing to do with the selection step back this far.
 const _faint = .28;
 
 class GraphMap extends StatefulWidget {
@@ -86,7 +86,8 @@ class GraphMapState extends State<GraphMap>
   int _beat = 0;
 
   Map<String, Rect> _boxes = const {};
-  Map<String, Size> _labels = const {};
+  Map<String, Size> _sizes = const {};
+  Map<String, GraphLabel> _allLabels = const {}, _labels = const {};
   List<GraphRoute> _routes = const [];
   bool _fitted = false, _stale = true;
   Graph? _routed;
@@ -174,7 +175,10 @@ class GraphMapState extends State<GraphMap>
   // Layout -----------------------------------------------------------------
 
   void _layOut() {
-    if (!_stale && identical(_routed, _graph)) return;
+    if (!_stale && identical(_routed, _graph)) {
+      _chooseLabels();
+      return;
+    }
     _place();
     _stale = false;
     _routed = _graph;
@@ -188,11 +192,14 @@ class GraphMapState extends State<GraphMap>
             height: size.height,
           ),
     };
-    _labels = {for (final l in _graph.links) l.id: _measure(l)};
-    _routes = routeGraph(_graph, _boxes, (link) => _labels[link.id]!);
+    _sizes = {for (final l in _graph.links) l.id: _measure(l)};
+    _routes = routeGraph(_graph, _boxes, (link) => _sizes[link.id]!);
+    _allLabels = _placed((_) => true);
+    _counted = null;
+    _chooseLabels();
     final all = [
       ..._boxes.values,
-      for (final route in _routes) ...route.labels,
+      for (final label in _allLabels.values) label.rect,
     ];
     if (all.isEmpty) return;
     final bounds = all.reduce((a, b) => a.expandToInclude(b));
@@ -200,6 +207,34 @@ class GraphMapState extends State<GraphMap>
       if (mounted) _viewport.contentBounds = bounds;
     });
   }
+
+  Set<String>? _counted;
+
+  /// The words to show now. With something selected the others go, and what
+  /// was only an icon gets its words when there is room.
+  void _chooseLabels() {
+    final counted = {
+      for (final link in _graph.links)
+        if (_counts(link)) link.id,
+    };
+    if (setEquals(counted, _counted)) return;
+    _counted = counted;
+    _labels = counted.length == _graph.links.length
+        ? _allLabels
+        : _placed(counted.contains, before: _allLabels);
+  }
+
+  Map<String, GraphLabel> _placed(
+    bool Function(String link) shown, {
+    Map<String, GraphLabel> before = const {},
+  }) => placeLabels(
+    _routes,
+    _boxes.values,
+    _sizes,
+    Size.square(ControlSize.xs.height * _scale),
+    shown: shown,
+    before: before,
+  );
 
   /// Gives boxes nobody has placed a place, and shows a newly opened graph.
   void _place() {
@@ -381,10 +416,10 @@ class GraphMapState extends State<GraphMap>
       }
     }
 
+    for (final MapEntry(key: id, value: label) in _labels.entries) {
+      offer(_distance(label.rect, p.position), id);
+    }
     for (final route in _routes) {
-      for (final (i, rect) in route.labels.indexed) {
-        offer(_distance(rect, p.position), route.links[i]);
-      }
       final metric = route.metric;
       for (var d = 0.0; d <= metric.length; d += _grid) {
         final at = metric.getTangentForOffset(d)?.position;
@@ -695,34 +730,33 @@ class GraphMapState extends State<GraphMap>
   List<Widget> _words(BuildContext context) {
     final look = _session.look;
     return [
-      for (final route in _routes)
-        for (final (i, id) in route.links.indexed)
-          if (_graph.link(id) case final link?)
-            Positioned.fromRect(
-              rect: route.labels[i],
-              child: _LinkWords(
-                key: ValueKey('graph-link-$id'),
-                brief: _brief,
-                faint: !_counts(link),
-                id: id,
-                label: look.linkLabel(_graph, link),
-                icon: look.linkIcon?.call(_graph, link),
-                marks: look.linkMarks?.call(_graph, link) ?? const [],
-                spoken:
-                    '${_graph.node(link.from)?.name} to '
-                    '${_graph.node(link.to)?.name}',
-                style: _linkStyle(context),
-                markStyle: _markStyle(context),
-                scale: _scale,
-                selected: _session.controller.selectedLink == id,
-                lit: _session.lit == id,
-                held: _session.held.contains(id),
-                problem: look.linkProblem?.call(_graph, link),
-                onTap: _session.trying
-                    ? null
-                    : () => _session.controller.select(link: id),
-              ),
+      for (final MapEntry(key: id, value: label) in _labels.entries)
+        if (_graph.link(id) case final link?)
+          Positioned.fromRect(
+            rect: label.rect,
+            child: _LinkWords(
+              key: ValueKey('graph-link-$id'),
+              brief: _brief,
+              iconOnly: label.brief,
+              id: id,
+              label: look.linkLabel(_graph, link),
+              icon: look.linkIcon?.call(_graph, link),
+              marks: look.linkMarks?.call(_graph, link) ?? const [],
+              spoken:
+                  '${_graph.node(link.from)?.name} to '
+                  '${_graph.node(link.to)?.name}',
+              style: _linkStyle(context),
+              markStyle: _markStyle(context),
+              scale: _scale,
+              selected: _session.controller.selectedLink == id,
+              lit: _session.lit == id,
+              held: _session.held.contains(id),
+              problem: look.linkProblem?.call(_graph, link),
+              onTap: _session.trying
+                  ? null
+                  : () => _session.controller.select(link: id),
             ),
+          ),
     ];
   }
 
@@ -1163,11 +1197,11 @@ class _LinkWords extends StatelessWidget {
     required this.held,
     required this.problem,
     required this.brief,
-    required this.faint,
+    required this.iconOnly,
     required this.onTap,
   });
 
-  final bool brief, faint;
+  final bool brief, iconOnly;
   final String id, label, spoken;
   final Ico? icon;
   final List<GraphMark> marks;
@@ -1193,81 +1227,91 @@ class _LinkWords extends StatelessWidget {
       ].join(', '),
       onTap: onTap,
       excludeSemantics: true,
-      child: Opacity(
-        opacity: faint ? _faint : 1,
-        child: DecoratedBox(
-          decoration: BlockDecoration(
-            color: lit
-                ? c.accent
-                : selected
-                ? c.bgSelectedBlock
-                : problem != null
-                ? c.dangerBg
-                : held
-                ? c.attnBg
-                : c.pawBg,
-            borderRadius: context.shape.ctl,
-            border: Border.all(
-              color: selected || lit || held ? c.edge : c.borderTranslucent,
-              width: selected || lit || held ? Stroke.regular : Stroke.hair,
-            ),
+      child: DecoratedBox(
+        decoration: BlockDecoration(
+          color: lit
+              ? c.accent
+              : selected
+              ? c.bgSelectedBlock
+              : problem != null
+              ? c.dangerBg
+              : held
+              ? c.attnBg
+              : c.pawBg,
+          borderRadius: context.shape.ctl,
+          border: Border.all(
+            color: selected || lit || held ? c.edge : c.borderTranslucent,
+            width: selected || lit || held ? Stroke.regular : Stroke.hair,
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-            child: MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(scale)),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (icon != null) ...[
-                    Icon20(
-                      icon!,
-                      size: IconSize.xs,
-                      color: lit ? c.onAccent : c.textPrimary,
-                      mono: true,
-                    ),
-                    const Gap(Space.xxs),
-                  ],
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: _maxLabel * scale),
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: lit ? style.copyWith(color: c.onAccent) : style,
-                    ),
-                  ),
-                  for (final mark in marks) ...[
-                    const Gap(Space.sm),
-                    Icon20(
-                      mark.icon,
-                      size: IconSize.xs,
-                      color: lit ? c.onAccent : c.textSecondary,
-                      mono: true,
-                    ),
-                    if (!brief) ...[
-                      const Gap(Space.hair),
+        ),
+        child: iconOnly
+            ? Center(
+                child: Icon20(
+                  icon ?? Ico.arrowRight,
+                  size: IconSize.xs,
+                  color: lit ? c.onAccent : c.textPrimary,
+                  mono: true,
+                ),
+              )
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+                child: MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: TextScaler.linear(scale)),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (icon != null) ...[
+                        Icon20(
+                          icon!,
+                          size: IconSize.xs,
+                          color: lit ? c.onAccent : c.textPrimary,
+                          mono: true,
+                        ),
+                        const Gap(Space.xxs),
+                      ],
                       ConstrainedBox(
                         constraints: BoxConstraints(
                           maxWidth: _maxLabel * scale,
                         ),
                         child: Text(
-                          mark.text,
+                          label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: lit
-                              ? markStyle.copyWith(color: c.onAccent)
-                              : markStyle,
+                              ? style.copyWith(color: c.onAccent)
+                              : style,
                         ),
                       ),
+                      for (final mark in marks) ...[
+                        const Gap(Space.sm),
+                        Icon20(
+                          mark.icon,
+                          size: IconSize.xs,
+                          color: lit ? c.onAccent : c.textSecondary,
+                          mono: true,
+                        ),
+                        if (!brief) ...[
+                          const Gap(Space.hair),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: _maxLabel * scale,
+                            ),
+                            child: Text(
+                              mark.text,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: lit
+                                  ? markStyle.copyWith(color: c.onAccent)
+                                  : markStyle,
+                            ),
+                          ),
+                        ],
+                      ],
                     ],
-                  ],
-                ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
       ),
     );
   }

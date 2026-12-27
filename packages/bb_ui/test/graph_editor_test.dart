@@ -224,6 +224,38 @@ void main() {
     expect(controller.graph.start, 'a');
   });
 
+  testWidgets('words on arrows never cover each other, and only those of the '
+      'selection stay', (tester) async {
+    const names = ['a', 'b', 'c', 'd', 'e', 'f'];
+    final controller = await _open(
+      tester,
+      size: const Size(390, 780),
+      graph: Graph(
+        start: 'a',
+        nodes: [for (final n in names) GraphNode(id: n, name: n)],
+        links: [
+          for (final (i, from) in names.indexed)
+            for (final (j, to) in names.indexed)
+              if (i != j && (i + j).isOdd)
+                GraphLink(id: '$from$to', from: from, to: to, data: 'A signal'),
+        ],
+      ),
+    );
+    List<Rect> words() => [
+      for (final link in controller.graph.links)
+        if (_key('graph-link-${link.id}').evaluate().isNotEmpty)
+          tester.getRect(_key('graph-link-${link.id}')),
+    ];
+    final all = words();
+    expect(all, hasLength(controller.graph.links.length));
+    for (final (i, a) in all.indexed) {
+      expect(all.skip(i + 1).where(a.overlaps), isEmpty);
+    }
+    controller.select(node: 'b');
+    await tester.pumpAndSettle();
+    expect(words(), hasLength(6));
+  });
+
   testWidgets('the keyboard goes from box to box, connects, names, removes', (
     tester,
   ) async {

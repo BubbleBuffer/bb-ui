@@ -108,7 +108,7 @@ class GraphRoute {
     required this.path,
     required this.tip,
     required this.direction,
-    required this.labels,
+    required this.way,
   });
 
   final String from, to;
@@ -119,25 +119,37 @@ class GraphRoute {
   final Offset tip;
   final double direction;
 
-  /// Where the words of each of [links] stand.
-  final List<Rect> labels;
+  /// Points along [path], evenly spread.
+  final List<Offset> way;
 
   late final PathMetric metric = path.computeMetrics().first;
+}
+
+/// Where the words of an arrow stand. [brief] when there is only room for an
+/// icon.
+class GraphLabel {
+  const GraphLabel(this.rect, {this.brief = false});
+  final Rect rect;
+  final bool brief;
 }
 
 const _labelGap = 4.0, _clear = 10.0;
 const _samples = 20;
 const _bends = [0.0, 40.0, -40.0, 80.0, -80.0, 130.0, -130.0, 190.0, -190.0];
-const _along = [.5, .38, .62, .26, .74];
 
-// What a line costs that is bent, has its words off the middle, or meets
-// something.
-const _bendCost = .5, _offCost = 60.0, _nodeCost = 900.0, _labelCost = 500.0;
-const _throughCost = 90.0;
+/// How far the two directions between the same boxes bow apart.
+const _pairBow = 52.0;
 
-/// Finds a way for every arrow that keeps its words clear of the boxes and of
-/// each other. [boxes] are the boxes by id, [labelSize] the size of an arrow's
-/// words.
+/// How far apart arrows leave a side of a box, and what stays free of them at
+/// its ends.
+const _portGap = 20.0, _portMargin = 6.0;
+
+// What a line costs that is bent, passes a box or leaves no room for words.
+const _bendCost = .5, _throughCost = 90.0, _nodeCost = 900.0;
+const _labelCost = 500.0;
+
+/// Finds a way for every arrow round the other boxes. [boxes] are the boxes by
+/// id, [labelSize] the size of an arrow's words.
 List<GraphRoute> routeGraph(
   Graph graph,
   Map<String, Rect> boxes,
@@ -149,33 +161,23 @@ List<GraphRoute> routeGraph(
       (bundles[(link.from, link.to)] ??= []).add(link);
     }
   }
+  final ports = _ports(bundles.keys, boxes);
   final taken = <Rect>[];
   final out = <GraphRoute>[];
   for (final MapEntry(key: (from, to), value: links) in bundles.entries) {
-    final sizes = [for (final link in links) labelSize(link)];
-    final block = Size(
-      sizes.map((s) => s.width).reduce(math.max),
-      sizes.fold(-_labelGap, (sum, s) => sum + s.height + _labelGap),
-    );
-    final (curve, middle) = from == to
+    final block = _block([for (final link in links) labelSize(link)]);
+    final (curve, words) = from == to
         ? _loop(from, boxes, block, taken)
         : _between(
             from,
             to,
+            ports[(from, to)]!,
             boxes,
             block,
             taken,
             pair: bundles.containsKey((to, from)),
           );
-    final labels = <Rect>[];
-    var top = middle.dy - block.height / 2;
-    for (final size in sizes) {
-      labels.add(
-        Rect.fromLTWH(middle.dx - size.width / 2, top, size.width, size.height),
-      );
-      top += size.height + _labelGap;
-    }
-    taken.addAll(labels);
+    taken.add(words);
     out.add(
       GraphRoute(
         from: from,
@@ -184,11 +186,85 @@ List<GraphRoute> routeGraph(
         path: curve.path,
         tip: curve.last,
         direction: curve.direction,
-        labels: labels,
+        way: curve.way,
       ),
     );
   }
   return out;
+}
+
+/// The room words need that stand below each other.
+Size _block(List<Size> sizes) => Size(
+  sizes.map((s) => s.width).reduce(math.max),
+  sizes.fold(-_labelGap, (sum, s) => sum + s.height + _labelGap),
+);
+
+/// The point on the edge of [box] on the way to [other], and the way out of it.
+(Offset, Offset) _side(Rect box, Offset other) {
+  final way = other - box.center;
+  return way.dx.abs() * box.height > way.dy.abs() * box.width
+      ? way.dx > 0
+            ? (box.centerRight, const Offset(1, 0))
+            : (box.centerLeft, const Offset(-1, 0))
+      : way.dy > 0
+      ? (box.bottomCenter, const Offset(0, 1))
+      : (box.topCenter, const Offset(0, -1));
+}
+
+/// Where each arrow leaves and arrives. Those on one side of a box stand next
+/// to each other, in the order of the boxes they lead to.
+Map<(String, String), (Offset, Offset)> _ports(
+  Iterable<(String, String)> arrows,
+  Map<String, Rect> boxes,
+) {
+  final sides =
+      <
+        (String, Offset),
+        List<(double, double, Offset, bool, (String, String))>
+      >{};
+  for (final arrow in arrows) {
+    final (from, to) = arrow;
+    if (from == to) continue;
+    final a = boxes[from]!, b = boxes[to]!;
+    final way = b.center - a.center;
+    // The side the arrow bows to, so a pair does not cross itself.
+    final bow = Offset(-way.dy, way.dx);
+    for (final (id, box, other, starts) in [
+      (from, a, b, true),
+      (to, b, a, false),
+    ]) {
+      final (at, out) = _side(box, other.center);
+      final upright = out.dx != 0;
+      (sides[(id, out)] ??= []).add((
+        upright ? other.center.dy : other.center.dx,
+        upright ? bow.dy : bow.dx,
+        at + out * (starts ? _labelGap / 2 : _labelGap),
+        starts,
+        arrow,
+      ));
+    }
+  }
+  final starts = <(String, String), Offset>{};
+  final ends = <(String, String), Offset>{};
+  for (final MapEntry(key: (id, out), value: side) in sides.entries) {
+    side.sort((a, b) {
+      final order = a.$1.compareTo(b.$1);
+      return order != 0 ? order : a.$2.compareTo(b.$2);
+    });
+    final length = out.dx != 0 ? boxes[id]!.height : boxes[id]!.width;
+    final gap = side.length < 2
+        ? 0.0
+        : math.min(_portGap, (length - _portMargin * 2) / (side.length - 1));
+    for (final (i, (_, _, at, isStart, arrow)) in side.indexed) {
+      final off = (i - (side.length - 1) / 2) * gap;
+      (isStart ? starts : ends)[arrow] =
+          at + Offset(out.dy.abs() * off, out.dx.abs() * off);
+    }
+  }
+  return {
+    for (final MapEntry(key: arrow, value: from) in starts.entries)
+      arrow: (from, ends[arrow]!),
+  };
 }
 
 double _overlap(Rect a, Rect b) {
@@ -198,51 +274,42 @@ double _overlap(Rect a, Rect b) {
   return .2 + .8 * both.width * both.height / least;
 }
 
-(_Curve, Offset) _between(
+(_Curve, Rect) _between(
   String from,
   String to,
+  (Offset, Offset) ports,
   Map<String, Rect> boxes,
   Size block,
   List<Rect> taken, {
   required bool pair,
 }) {
   final a = boxes[from]!, b = boxes[to]!;
-  final way = b.center - a.center;
+  // Boxes on top of each other leave nothing in between.
+  final (start, end) = a.overlaps(b) ? (a.center, b.center) : ports;
+  final way = end - start;
   final length = math.max(way.distance, 1.0);
   final side = Offset(-way.dy, way.dx) / length;
-  // Room beside the straight line for half of the words, so those of the two
-  // directions stand next to each other.
-  final room =
-      side.dx.abs() * block.width / 2 +
-      side.dy.abs() * block.height / 2 +
-      _labelGap;
-  final shift = pair ? room * 2 : 0.0;
   _Curve? best;
-  var bestAt = Offset.zero, bestCost = double.infinity;
+  var bestAt = Rect.zero, bestCost = double.infinity;
   for (final bend in _bends) {
-    final bow = shift + bend;
-    final curve = _Curve(
-      a.center,
-      (a.center + b.center) / 2 + side * bow,
-      b.center,
-    ).between(a.inflate(_labelGap / 2), b.inflate(_labelGap));
+    final bow = (pair ? _pairBow : 0) + bend;
+    final curve = _Curve(start, (start + end) / 2 + side * bow, end);
     var cost = bend.abs() * _bendCost;
     for (final MapEntry(:key, value: box) in boxes.entries) {
-      if (key == from || key == to) continue;
-      final near = box.inflate(_clear);
-      for (var i = 0; i <= _samples; i++) {
-        if (near.contains(curve.at(i / _samples))) cost += _throughCost;
+      final own = key == from || key == to;
+      final near = own ? box : box.inflate(_clear);
+      for (final at in curve.way) {
+        if (near.contains(at)) cost += _throughCost;
       }
     }
     if (cost >= bestCost) continue;
-    for (final t in _along) {
-      final middle = curve.at(t);
+    for (final at in _along) {
       final words = Rect.fromCenter(
-        center: middle,
+        center: curve.at(at),
         width: block.width,
         height: block.height,
       );
-      var total = cost + (t - .5).abs() * _offCost;
+      var total = cost + _offMiddle(at);
       for (final box in boxes.values) {
         total += _overlap(words, box) * _nodeCost;
       }
@@ -252,17 +319,17 @@ double _overlap(Rect a, Rect b) {
       if (total < bestCost) {
         bestCost = total;
         best = curve;
-        bestAt = middle;
+        bestAt = words;
       }
     }
   }
   return (best!, bestAt);
 }
 
-const _loopRise = 34.0, _loopFoot = .22;
+const _loopRise = 34.0, _loopFoot = .36;
 
 /// An arrow back to its own box: over it, or under it when that is freer.
-(_Curve, Offset) _loop(
+(_Curve, Rect) _loop(
   String id,
   Map<String, Rect> boxes,
   Size block,
@@ -271,7 +338,7 @@ const _loopRise = 34.0, _loopFoot = .22;
   final box = boxes[id]!;
   final foot = box.width * _loopFoot;
   _Curve? best;
-  var bestAt = Offset.zero, bestCost = double.infinity;
+  var bestAt = Rect.zero, bestCost = double.infinity;
   for (final up in [true, false]) {
     final edge = up ? box.top - _labelGap / 2 : box.bottom + _labelGap / 2;
     final sign = up ? -1.0 : 1.0;
@@ -281,9 +348,8 @@ const _loopRise = 34.0, _loopFoot = .22;
       Offset(box.center.dx + foot, edge),
       sign * rise * _cubicReach,
     );
-    final middle = curve.at(.5);
     final words = Rect.fromCenter(
-      center: middle,
+      center: curve.at(.5),
       width: block.width,
       height: block.height,
     );
@@ -297,10 +363,105 @@ const _loopRise = 34.0, _loopFoot = .22;
     if (cost < bestCost) {
       bestCost = cost;
       best = curve;
-      bestAt = middle;
+      bestAt = words;
     }
   }
   return (best!, bestAt);
+}
+
+// Words ---------------------------------------------------------------------
+
+/// Where words may stand on their line, the middle first.
+const _along = [.5, .42, .58, .34, .66, .26, .74, .18, .82];
+
+/// What words cost off the middle, and for each point of another line they
+/// cover.
+const _offCost = 60.0, _coverCost = 14.0;
+
+/// How far words stay from each other and from boxes.
+const _wordGap = 2.0;
+
+double _offMiddle(double along) => (along - .5).abs() * _offCost;
+
+/// Gives the words of the arrows in [shown] a place on their lines where they
+/// cover no box and no other words. Those that do not fit anywhere are brief,
+/// of the size [brief]. Words that have their full size in [before] stay where
+/// they are.
+Map<String, GraphLabel> placeLabels(
+  List<GraphRoute> routes,
+  Iterable<Rect> boxes,
+  Map<String, Size> full,
+  Size brief, {
+  required bool Function(String link) shown,
+  Map<String, GraphLabel> before = const {},
+}) {
+  final out = <String, GraphLabel>{};
+  final taken = <Rect>[for (final box in boxes) box.inflate(_wordGap)];
+  void put(String link, GraphLabel label) {
+    out[link] = label;
+    taken.add(label.rect.inflate(_wordGap));
+  }
+
+  final open = <(GraphRoute, List<String>)>[];
+  for (final route in routes) {
+    final rest = <String>[];
+    for (final link in route.links.where(shown)) {
+      final old = before[link];
+      old != null && !old.brief ? put(link, old) : rest.add(link);
+    }
+    if (rest.isNotEmpty) open.add((route, rest));
+  }
+  // Short lines have the fewest places, so their words choose first.
+  open.sort((a, b) => a.$1.metric.length.compareTo(b.$1.metric.length));
+
+  for (final (route, links) in open) {
+    List<Rect>? best;
+    var small = false;
+    for (final sizes in [
+      [for (final link in links) full[link]!],
+      [for (final _ in links) brief],
+    ]) {
+      final block = _block(sizes);
+      var bestCost = double.infinity;
+      for (final along in _along) {
+        final at = route.way[(along * _samples).round()];
+        final words = Rect.fromCenter(
+          center: at,
+          width: block.width,
+          height: block.height,
+        );
+        var cost = _offMiddle(along), over = 0.0;
+        for (final other in taken) {
+          over += _overlap(words, other);
+        }
+        // Full words have to fit; an icon stands where it covers least.
+        if (over > 0 && !small) continue;
+        cost += over * _labelCost;
+        for (final other in routes) {
+          if (identical(other, route)) continue;
+          cost += other.way.where(words.contains).length * _coverCost;
+        }
+        if (cost >= bestCost) continue;
+        bestCost = cost;
+        var top = words.top;
+        best = [
+          for (final size in sizes)
+            Rect.fromLTWH(
+              at.dx - size.width / 2,
+              (top += size.height + _labelGap) - size.height - _labelGap,
+              size.width,
+              size.height,
+            ),
+        ];
+      }
+      if (best != null) break;
+      small = true;
+    }
+    for (final (i, link) in links.indexed) {
+      put(link, GraphLabel(best![i], brief: small));
+    }
+  }
+  return out;
 }
 
 /// A cubic whose two handles stand [_cubicReach] times as far out passes
@@ -309,7 +470,7 @@ const _cubicReach = 4 / 3;
 
 /// A cubic from [p0] to [p3].
 class _Curve {
-  const _Curve.cubic(this.p0, this.p1, this.p2, this.p3);
+  _Curve.cubic(this.p0, this.p1, this.p2, this.p3);
 
   /// Through a bow with one handle.
   factory _Curve(Offset from, Offset handle, Offset to) => _Curve.cubic(
@@ -343,36 +504,5 @@ class _Curve {
         p3 * (t * t * t);
   }
 
-  /// The part of it outside [a] at the beginning and [b] at the end.
-  _Curve between(Rect a, Rect b) {
-    double edge(Rect box, double inside, double outside) {
-      for (var i = 0; i < _samples; i++) {
-        final mid = (inside + outside) / 2;
-        if (box.contains(at(mid))) {
-          inside = mid;
-        } else {
-          outside = mid;
-        }
-      }
-      return outside;
-    }
-
-    final middle = at(.5);
-    // Boxes on top of each other leave nothing in between.
-    if (a.contains(middle) || b.contains(middle)) return this;
-    return _part(edge(a, 0, .5), edge(b, 1, .5));
-  }
-
-  _Curve _part(double from, double to) {
-    final end = _split(to).$1;
-    return end._split(from / to).$2;
-  }
-
-  (_Curve, _Curve) _split(double t) {
-    Offset mix(Offset a, Offset b) => a + (b - a) * t;
-    final a = mix(p0, p1), b = mix(p1, p2), c = mix(p2, p3);
-    final d = mix(a, b), e = mix(b, c);
-    final f = mix(d, e);
-    return (_Curve.cubic(p0, a, d, f), _Curve.cubic(f, e, c, p3));
-  }
+  late final way = [for (var i = 0; i <= _samples; i++) at(i / _samples)];
 }
