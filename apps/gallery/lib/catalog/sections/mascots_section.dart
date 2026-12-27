@@ -50,6 +50,7 @@ class _CatState extends State<_Cat> {
               intent: Run(() => setState(() => _pose = pose)),
             ),
           Button.secondary(label: 'trick', intent: Run(_controller.trick)),
+          Button.secondary(label: 'happy', intent: Run(_controller.happy)),
         ],
       ),
       Toggle(
