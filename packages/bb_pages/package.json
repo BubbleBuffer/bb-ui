@@ -1,0 +1,33 @@
+{
+  "name": "bb-pages",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finished static pages from a folder of Markdown, in the BubbleBuffer design.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": "./src/index.js",
+  "bin": {
+    "bb-pages": "bin/bb-pages.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "tokens": "node scripts/tokens.js",
+    "tokens:check": "node scripts/tokens.js --check",
+    "test": "node --test test/*.test.js",
+    "docs": "node bin/bb-pages.js build ../.. --config ../../docs/bb-pages.config.js --out build/docs",
+    "docs:dev": "node bin/bb-pages.js dev ../.. --config ../../docs/bb-pages.config.js",
+    "example": "node bin/bb-pages.js build example --out build/example",
+    "example:dev": "node bin/bb-pages.js dev example"
+  },
+  "dependencies": {
+    "markdown-it": "15.2.2",
+    "yaml": "2.9.1"
+  }
+}
