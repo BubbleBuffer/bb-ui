@@ -61,6 +61,8 @@ void main() {
       r'{"b":"{\"token\":\"a b\",\"n\":1}"}':
           r'{"b":"{\"token\":\"[redacted]\",\"n\":1}"}',
       '{"key": [a", "token":"b}c"}': '{"key": "[redacted]"}',
+      '{"token":"a={"key":["b","c"]}"}':
+          '{"token":"[redacted]"key":"[redacted]"}"}',
       '{"pairing_code": 123456}': '{"pairing_code": "[redacted]"}',
       '{"code": 500, "n": {"code": 5000}}':
           '{"code": 500, "n": {"code": "[redacted]"}}',
@@ -128,6 +130,8 @@ void main() {
         'at f (file:///~/x.dart:1:2)',
       ),
       (windows, r'/C:/Users/Ann \\?\C:\Users\Ann\a', r'/~ \\?\~\a'),
+      (windows, 'abC:/Users/Ann', 'ab~'),
+      ('C:/Users/A\uD800', 'C:/Users/A\uD800/x', '~/x'),
       (windows, r'a\nC:\\Users\\Ann\\b', r'a\n~\\b'),
       (windows, '?path=%2FC%3A%5CUsers%5CAnn%5Ca', '?path=%2F~%5Ca'),
       (
@@ -137,11 +141,7 @@ void main() {
       ),
       (linux, 'file:///home/ann/x.dart /home/ann', 'file://~/x.dart ~'),
       ('/home/zoë b', 'file:///home/zo%c3%ab%20b/x', 'file://~/x'),
-      for (final other in [
-        'C:/Users/Anna/x',
-        'C:/Users/Ann.old/x',
-        'abC:/Users/Ann',
-      ])
+      for (final other in ['C:/Users/Anna/x', 'C:/Users/Ann.old/x'])
         (windows, other, other),
       (
         linux,
@@ -201,7 +201,8 @@ void main() {
       'bearer ', //
     ]) {
       final watch = Stopwatch()..start();
-      redactText(part * (200000 ~/ part.length), home: '/home/ann');
+      final line = part * (200000 ~/ part.length);
+      redactText(line, home: r'C:\Users\Zoë B');
       expect(watch.elapsed, lessThan(const Duration(seconds: 2)), reason: part);
     }
   });
