@@ -39,7 +39,7 @@ medium: ..., expanded: ...)`.
 ## Layout
 
 `lib/` has one folder per component group (`buttons/`, `choices/`, `canvas/`,
-`devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `icons/`,
+`devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `graph/`, `icons/`,
 `layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`, `search/`
 and `status/`). `foundation/` holds the shared base every group builds on:
 `Hover`, `Pressable`, `TouchArea`, `selection` and the local intents.
@@ -48,8 +48,8 @@ The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
-`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`
-and `feedback_sheet.dart`. Apps import only those public libraries, never a file inside a
+`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`,
+`feedback_sheet.dart` and `graph.dart`. Apps import only those public libraries, never a file inside a
 group folder; files inside `lib/<group>/` may move between releases.
 
 ## Shape and press
@@ -137,6 +137,40 @@ The kit's icons move with the same player. The format's fields are described by
 the types in `packages/bb_web/src/motion/motion-art.ts`; the web kit plays the
 same files with `createMotionArt`. The `sizes` of a file, its outlines for small
 drawings, are left out here.
+
+## Graph editor
+
+`package:bb_ui/graph.dart` edits boxes with arrows between them: states and
+what leads from one to the next. `bb_ui.dart` does not export it.
+
+```dart
+import 'package:bb_ui/graph.dart';
+
+final controller = GraphController(
+  Graph(
+    start: 'off',
+    nodes: [GraphNode(id: 'off', name: 'Off'), GraphNode(id: 'on', name: 'On')],
+    links: [GraphLink(id: 'up', from: 'off', to: 'on', data: 'Tap')],
+  ),
+);
+
+GraphEditor(
+  controller: controller,
+  look: GraphLook(linkLabel: (graph, link) => '${link.data}'),
+  rules: LampRules(), // optional: with it there is "Try"
+);
+```
+
+- What a box or an arrow means is the app's: `data` holds anything, and the
+  editor hands it back untouched. `GraphLook` says it in words and pictures and
+  adds the app's own settings to the panel.
+- `GraphController` holds the graph, the selection and undo. A change with the
+  same `gesture` as the one before is the same step.
+- Boxes without a `position` are laid out from the start on. That is not a step
+  to undo; `controller.graph` then has the places.
+- `GraphRules` says which arrow an event takes, so the person can try the graph.
+- By mouse an arrow is pulled out of the knob on a box. By touch and by
+  keyboard it is made by choosing its two ends, on the map or in the panel.
 
 ## Feedback
 
