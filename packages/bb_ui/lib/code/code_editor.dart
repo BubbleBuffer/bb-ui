@@ -110,7 +110,9 @@ class _CodeEditorState extends CodePaneState<CodeEditor> {
           : Brightness.light,
     ),
     style: () => TextInputStyle(
-      fontFamily: style.style.fontFamily,
+      // A page does not know the fonts Flutter has loaded. One with letters of
+      // about the same width keeps the windows of input methods by the caret.
+      fontFamily: kIsWeb ? 'monospace' : style.style.fontFamily,
       fontSize: style.scaler.scale(style.style.fontSize!),
       fontWeight: style.style.fontWeight,
       textDirection: TextDirection.ltr,
@@ -294,6 +296,7 @@ class _CodeEditorState extends CodePaneState<CodeEditor> {
       excludeSemantics: true,
       textField: true,
       multiline: true,
+      enabled: true,
       focusable: true,
       focused: focus.hasFocus,
       label: widget.title ?? 'Code',
@@ -306,7 +309,7 @@ class _CodeEditorState extends CodePaneState<CodeEditor> {
       onCopy: () => unawaited(controller.copy()),
       onCut: () => unawaited(controller.cut()),
       onPaste: () => unawaited(controller.paste()),
-      onDidGainAccessibilityFocus: focus.requestFocus,
+      onFocus: focus.requestFocus,
       child: code,
     );
   }
