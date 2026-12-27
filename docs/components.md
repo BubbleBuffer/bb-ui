@@ -2917,6 +2917,13 @@ Also: Shapes
   <img src="../apps/gallery/test/goldens/components/Radii/sheet_light.png" alt="Radii, sheet">
 </picture>
 
+#### uneven
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Radii/uneven_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Radii/uneven_light.png" alt="Radii, uneven">
+</picture>
+
 #### ctl
 
 <picture>
