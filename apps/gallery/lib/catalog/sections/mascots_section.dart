@@ -27,7 +27,7 @@ class _CatState extends State<_Cat> {
     spacing: Space.md,
     children: [
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
+        padding: const EdgeInsets.symmetric(horizontal: Chrome.mascotReach),
         child: _Still(
           still: !_moves,
           child: MascotView(
@@ -95,7 +95,7 @@ final mascotsSection = CatalogSection('mascots', 'Mascots', [
           mascot.name,
           _Still(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
+              padding: const EdgeInsets.symmetric(horizontal: Chrome.mascotReach),
               child: Wrap(
                 spacing: Chrome.mascotGap,
                 runSpacing: Space.xl,

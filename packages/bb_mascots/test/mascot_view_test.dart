@@ -141,6 +141,11 @@ void main() {
     await _show(tester, const MascotView(size: 200));
     await tester.pump(const Duration(seconds: 3));
     final swing = _player(tester).swingOf('tail');
+    for (var i = 0; i < 6; i++) {
+      // ignore: avoid_print
+      print('PROBE $i ${_player(tester).passing} ${[for (var x = 146.0; x < 200; x += 4) partAt(_player(tester), Offset(x, 135))]} ${swing.angles}');
+      await tester.pump(const Duration(milliseconds: 500));
+    }
     final tail = await tester.startGesture(_at(170, 135));
     await tester.pump(const Duration(milliseconds: 100));
     expect(swing.angles.any((angle) => angle.abs() > .5), isTrue);
