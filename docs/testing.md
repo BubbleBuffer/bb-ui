@@ -13,7 +13,7 @@ dev_dependencies:
   bb_ui_testing:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.43.0 # or a reviewed commit
+      ref: v0.44.0 # or a reviewed commit
       path: packages/bb_ui_testing
 ```
 

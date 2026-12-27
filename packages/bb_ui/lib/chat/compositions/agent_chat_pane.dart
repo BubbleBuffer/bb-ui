@@ -141,7 +141,8 @@ class PaneTranscriptSlot {
   /// The pane's extra entries (resolved questions).
   final List<TranscriptInsert> inserts;
 
-  /// The pane's trailing notice (an interrupted run), or null.
+  /// The pane's trailing notice (an interrupted run), what the host shows
+  /// while an answer is on its way ([TranscriptActions.awaiting]), or null.
   final Widget? trailing;
 }
 
@@ -831,6 +832,8 @@ class _AgentChatPaneState extends State<AgentChatPane> {
                 ? () => _run(() => widget.backend.resume(_id))
                 : null,
           )
+        : running && _awaited(snap)
+        ? widget.transcriptActions.awaiting?.call(context)
         : null;
     final slot = widget.transcriptBuilder;
     final transcript = slot != null
@@ -903,6 +906,16 @@ class _AgentChatPaneState extends State<AgentChatPane> {
       ),
     );
   }
+
+  /// Whether the last message has no words of an answer yet, and the turn waits
+  /// for nothing else.
+  static bool _awaited(ChatSnapshot snap) =>
+      !(snap.run?.isWaiting ?? false) &&
+      snap.pendingApprovals.isEmpty &&
+      snap.pendingQuestions.isEmpty &&
+      !snap.items.reversed
+          .takeWhile((i) => i is! UserMessage)
+          .any((i) => i is AssistantMessage && i.markdown.isNotEmpty);
 
   /// Resolved questions, placed after the last item that was there when the
   /// request was made.

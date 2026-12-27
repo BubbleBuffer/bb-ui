@@ -57,6 +57,7 @@ class AgentWorkbench extends StatefulWidget {
     this.onSwitchWorkspace,
     this.onSettings,
     this.transcriptActions = const TranscriptActions(),
+    this.emptyPicture,
     this.mentions,
     this.onReviewApproval,
     this.onOpenAgent,
@@ -119,6 +120,10 @@ class AgentWorkbench extends StatefulWidget {
 
   /// What the transcript's rows open.
   final TranscriptActions transcriptActions;
+
+  /// The [EmptyState.picture] while there is no chat yet, or when the list could
+  /// not be read (`failed`).
+  final Widget Function(BuildContext context, bool failed)? emptyPicture;
 
   /// Where `@` mentions in the composer come from.
   final MentionSource? mentions;
@@ -593,6 +598,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
       );
     }
     return EmptyState(
+      picture: widget.emptyPicture?.call(context, _listError != null),
       title: _listError ?? 'No chats yet',
       action: _listError == null
           ? KitButton(label: 'New chat', onTap: _newChat)

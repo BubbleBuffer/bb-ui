@@ -54,6 +54,7 @@ class TranscriptActions {
     this.onRewind,
     this.summaryOf,
     this.activityFooter,
+    this.awaiting,
     this.openEveryEdit = false,
     this.finishedActivityOpen = false,
     this.itemBuilder,
@@ -112,6 +113,11 @@ class TranscriptActions {
 
   /// A host disclosure under an open activity group (Scratch's "Show code").
   final Widget? Function(ActivityGroup)? activityFooter;
+
+  /// Shown at the end of an `AgentChatPane`'s transcript while an answer is on
+  /// its way: from the message until its first words, but not while the turn
+  /// waits for an approval, a reply or quota. Null shows nothing.
+  final WidgetBuilder? awaiting;
 
   /// Whether a finished activity group shows its rows. A running group is
   /// open either way; a group the person has opened or closed keeps that.

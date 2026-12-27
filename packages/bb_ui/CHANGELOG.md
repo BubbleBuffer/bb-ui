@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.44.0
+
+Nothing changes without a call.
+
+- `TranscriptActions.awaiting` draws something at the end of the chat from a
+  message until the first words of its answer, such as a mascot that thinks.
+- `EmptyState.picture` takes any widget in place of the icon, and
+  `AgentWorkbench.emptyPicture` gives one to its empty chat list and to one that
+  could not be read.
+
 ## 0.43.0
 
 - `bb_mascots`: the poses `thinking`, `confused` and `waving`, and
