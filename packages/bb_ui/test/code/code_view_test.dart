@@ -131,11 +131,12 @@ void main() {
       density: Density.touch,
     );
     final rows = row('alpha beta');
+    final to = tester.getTopLeft(rows.at(6)) + const Offset(9, 9);
     final finger = await tester.startGesture(
       tester.getTopRight(rows.at(5)) + const Offset(-9, 9),
     );
     await tester.pump(const Duration(seconds: 1));
-    await finger.moveTo(tester.getTopLeft(rows.at(6)) + const Offset(9, 9));
+    await finger.moveTo(to);
     await tester.pump();
     expect(find.text('Copy'), findsNothing);
     await finger.up();
