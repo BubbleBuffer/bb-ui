@@ -354,6 +354,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   void openBar({required bool line}) => setState(() {
     _bar = line ? _Bar.line : _Bar.find;
     _opened++;
+    _handles = false;
   });
 
   void _closeBar() {
@@ -436,6 +437,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
     _ => CodeSelection.at(place),
   };
 
+  static final _letter = RegExp(r'[\w$\u0080-\uffff]');
   static final _words = RegExp(
     r'[\w$\u0080-\uffff]+|\s+|[^\w\s$\u0080-\uffff]+',
   );
@@ -443,7 +445,10 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   CodeSelection _word(CodePosition place) {
     final line = _lines[place.line];
     for (final match in _words.allMatches(line)) {
-      if (match.end > place.column || match.end == line.length) {
+      // Between a word and a sign it is the word.
+      if (match.end > place.column ||
+          match.end == line.length ||
+          match.end == place.column && _letter.hasMatch(match[0]!)) {
         return CodeSelection(
           CodePosition(place.line, match.start),
           CodePosition(place.line, match.end),
@@ -901,7 +906,10 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   Widget _toolbar(BuildContext context) {
     final c = context.colors;
     final problems = widget.marks
-        .where((mark) => mark.kind != CodeMarkKind.changed)
+        .where(
+          (mark) =>
+              mark.kind != CodeMarkKind.changed && mark.line <= _lines.length,
+        )
         .length;
     final size = context.touch ? null : ControlSize.sm;
     return Padding(

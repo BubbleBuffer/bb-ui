@@ -154,6 +154,8 @@ void main() {
     await press(tester, LogicalKeyboardKey.tab);
     controller.openFind();
     await tester.pumpAndSettle();
+    final field = tester.widget<EditableText>(find.byType(EditableText));
+    expect(field.focusNode.hasFocus, isTrue);
     await tester.enterText(find.byType(EditableText), 'hit');
     await tester.pumpAndSettle();
     expect(find.text('1/3'), findsOneWidget);

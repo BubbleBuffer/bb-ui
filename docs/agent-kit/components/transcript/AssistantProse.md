@@ -22,7 +22,7 @@ import 'package:bb_ui/chat.dart';
 | Parameter | Type | Notes |
 |---|---|---|
 | `message` | `AssistantMessage` | Required, positional. Its `markdown` is rendered; its `streaming` flag is passed to the renderer. |
-| `renderer` | `MarkdownRenderer` | Default `LeanMarkdownRenderer()`. A host can pass its own renderer for tables, images or syntax colours. |
+| `renderer` | `MarkdownRenderer` | Default `LeanMarkdownRenderer()`. A host can pass its own renderer for tables or images. |
 | `onLinkTap` | `ValueChanged<String>?` | Called with the target of a tapped `[label](target)` link. Without it, links are drawn but do not respond to taps. |
 
 **MarkdownText** (inline runs of one block)
