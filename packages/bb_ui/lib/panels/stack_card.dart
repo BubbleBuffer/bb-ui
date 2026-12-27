@@ -164,9 +164,9 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
 
     final face = BlockCard(
       depth: Blocks.depth,
-      borderRadius: BorderRadius.circular(Radii.lg),
+      borderRadius: context.shape.panel,
       child: BlockClip(
-        borderRadius: BorderRadius.circular(Radii.lg),
+        borderRadius: context.shape.panel,
         child: Stack(
           children: [
             Positioned(
@@ -214,20 +214,22 @@ class _FoldableStackCardState extends State<FoldableStackCard> {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // Later children paint on top, so the farthest sheet comes first.
+          // Later children paint on top, so the farthest sheet comes first. A
+          // sheet is as tall as the face, so its corners are cut as far and
+          // their edges run on in one line.
           if (widget.stacked) ...[
             Positioned(
               top: -Space.md,
               left: Space.md,
               right: Space.md,
-              height: Space.xxl,
+              bottom: Space.md,
               child: _PaperSheet(colour: c.bgTertiary, border: c.edge),
             ),
             Positioned(
               top: -Space.xs,
               left: Space.xs,
               right: Space.xs,
-              height: Space.xxl,
+              bottom: Space.xs,
               child: _PaperSheet(colour: c.bgSecondary, border: c.edge),
             ),
           ],
@@ -247,7 +249,7 @@ class _PaperSheet extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BlockDecoration(
       color: colour,
-      borderRadius: BorderRadius.circular(Radii.lg),
+      borderRadius: context.shape.panel,
       border: Border.all(color: border, width: Stroke.bold),
     ),
   );

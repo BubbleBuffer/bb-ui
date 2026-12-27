@@ -130,13 +130,13 @@ class ContextMeterBar extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BlockDecoration(
                           color: t.seam,
-                          borderRadius: BorderRadius.circular(Radii.md),
+                          borderRadius: Radii.pill,
                         ),
                       ),
                     ),
                     Positioned.fill(
                       child: BlockClip(
-                        borderRadius: BorderRadius.circular(Radii.md),
+                        borderRadius: Radii.pill,
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: SizedBox(
@@ -168,7 +168,7 @@ class ContextMeterBar extends StatelessWidget {
                         child: DecoratedBox(
                           decoration: BlockDecoration(
                             color: t.ink,
-                            borderRadius: BorderRadius.circular(Radii.sm),
+                            borderRadius: Radii.pill,
                           ),
                         ),
                       ),
@@ -241,7 +241,7 @@ class _Legend extends StatelessWidget {
           child: DecoratedBox(
             decoration: BlockDecoration(
               color: segment.color,
-              borderRadius: BorderRadius.circular(Radii.sm),
+              borderRadius: Radii.pill,
             ),
           ),
         ),

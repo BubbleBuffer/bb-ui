@@ -51,7 +51,7 @@ class ChromeIconButton extends StatelessWidget {
       tooltip: label,
       shortcut: shortcut,
       toggled: toggled,
-      borderRadius: Radii.ctl,
+      borderRadius: context.shape.ctl,
       selected: selected,
       selectedColor: theme.pressed,
       hoverBackground: hoverColor ?? theme.hover,

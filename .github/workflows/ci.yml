@@ -288,8 +288,8 @@ jobs:
             apps/agent_gallery/test/**/failures
           if-no-files-found: ignore
 
-  # Raw colours in the agent kit's own source. The first step proves the check
-  # fails on a raw colour.
+  # Raw colours in the agent kit's own source, and boxes with four equal corners
+  # in bb_ui. Each check is first proven to fail on what it looks for.
   agent-kit-raw-colours:
     name: agent kit no raw colours
     runs-on: ubuntu-24.04
@@ -300,6 +300,8 @@ jobs:
           persist-credentials: false
       - run: bash scripts/test-check-raw-colours.sh
       - run: bash scripts/check-raw-colours.sh
+      - run: bash scripts/test-check-equal-corners.sh
+      - run: bash scripts/check-equal-corners.sh
 
   parity-flutter:
     name: parity recording (flutter)

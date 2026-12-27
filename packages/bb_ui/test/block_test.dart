@@ -36,20 +36,63 @@ Future<void> _pump(WidgetTester tester, Widget child, {bool reduced = false}) =>
     );
 
 void main() {
-  test('corners are cut, once when small and twice when large', () {
+  test('every corner is one straight cut, at any size', () {
     bool hit(double radius, Offset at) =>
         blockPath(RRect.fromLTRBR(0, 0, 100, 100, Radius.circular(radius)))
             .contains(at);
     // One cut from (0, 8) to (8, 0).
     expect(hit(8, const Offset(3, 3)), isFalse);
     expect(hit(8, const Offset(5, 5)), isTrue);
-    // Two cuts bulge past the straight line between their ends.
-    const reach = 20 * Blocks.wide;
-    expect(hit(20, const Offset(reach * .4, reach * .4)), isTrue);
-    expect(hit(20, const Offset(reach * .25, reach * .25)), isFalse);
+    // A large corner follows the same straight line, from (0, 20) to (20, 0).
+    expect(hit(20, const Offset(9, 9)), isFalse);
+    expect(hit(20, const Offset(11, 11)), isTrue);
     // A full radius gives an octagon, not a diamond.
     expect(hit(50, const Offset(1, 40)), isTrue);
     expect(hit(50, const Offset(10, 10)), isFalse);
+  });
+
+  testWidgets('a card has four different corners and so does its focus ring', (
+    tester,
+  ) async {
+    final node = FocusNode();
+    addTearDown(node.dispose);
+    final manager = FocusManager.instance;
+    manager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    addTearDown(
+      () => manager.highlightStrategy = FocusHighlightStrategy.automatic,
+    );
+    await _pump(
+      tester,
+      Pressable(
+        focusNode: node,
+        intent: const Ping('card'),
+        control: Pressable,
+        radius: Radii.lg,
+        builder: (_, _) => const SizedBox.square(dimension: 80),
+      ),
+    );
+    node.requestFocus();
+    await tester.pumpAndSettle();
+    final surface = find.byType(AnimatedContainer);
+    final box =
+        (tester.widget<AnimatedContainer>(surface).decoration!
+                as BlockDecoration)
+            .borderRadius!
+            .resolve(TextDirection.ltr);
+    expect({
+      box.topLeft,
+      box.topRight,
+      box.bottomRight,
+      box.bottomLeft,
+    }, hasLength(4));
+    final ring = tester
+        .widgetList<CustomPaint>(
+          find.descendant(of: surface, matching: find.byType(CustomPaint)),
+        )
+        .map((paint) => paint.foregroundPainter)
+        .nonNulls
+        .single;
+    expect((ring as dynamic).radius, box);
   });
 
   testWidgets('a press pushes the face in and it springs back', (tester) async {

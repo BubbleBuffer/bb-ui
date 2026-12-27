@@ -25,6 +25,8 @@ class MenuSurface extends StatelessWidget {
     this.ears = false,
   });
   final Widget child;
+
+  /// The size of the corners, made [Radii.uneven]; null uses the panel's.
   final double? radius;
   final EdgeInsetsGeometry? padding;
   final double? width;
@@ -36,7 +38,7 @@ class MenuSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final corners = radius == null
         ? context.shape.panel
-        : BorderRadius.circular(radius!);
+        : Radii.uneven(radius!);
     return BlockCard(
       width: width,
       borderRadius: corners,

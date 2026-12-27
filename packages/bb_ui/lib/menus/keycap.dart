@@ -25,7 +25,7 @@ class Keycap extends StatelessWidget {
       decoration: BlockDecoration(
         color: raised ? c.bgTertiary : null,
         border: Border.all(color: edge),
-        borderRadius: BorderRadius.circular(Radii.sm),
+        borderRadius: Radii.uneven(Radii.sm),
         boxShadow: raised
             ? [
                 BoxShadow(
