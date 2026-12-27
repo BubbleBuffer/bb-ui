@@ -76,8 +76,10 @@ class CodeInput with TextInputClient {
   static int _cut(String line, int at) {
     if (at <= 0) return 0;
     if (at >= line.length) return line.length;
-    return line.codeUnitAt(at) & 0xfc00 == 0xdc00 ? at - 1 : at;
+    return line.codeUnitAt(at) & _half == _low ? at - 1 : at;
   }
+
+  static const _half = 0xfc00, _low = 0xdc00;
 
   ({TextEditingValue value, CodePosition from, bool stands}) _window() {
     final code = controller();

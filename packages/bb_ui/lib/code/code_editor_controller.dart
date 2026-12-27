@@ -99,10 +99,10 @@ class CodeEditorController extends CodeViewController {
       if (least == 0 || spaces < least) least = spaces;
     }
     if (tabs > spaced) return '\t';
-    return ' ' * (least == 0 || least > _widestUnit ? 2 : least);
+    return ' ' * (least == 0 || least > _widestUnit ? _usualUnit : least);
   }
 
-  static const _linesRead = 1000, _widestUnit = 8;
+  static const _linesRead = 1000, _widestUnit = 8, _usualUnit = 2;
 
   static String _indentOf(String line) => _indent.stringMatch(line)!;
   static final _indent = RegExp('^[ \t]*');

@@ -969,6 +969,16 @@
       ]
     },
     {
+      "name": "CodeEditor",
+      "group": "code",
+      "groupTitle": "Code",
+      "summary": "A file to write in: colours, undo, indents, brackets, comments, replacing, errors at their lines and suggestions from the app.",
+      "also": [],
+      "examples": [
+        "Marked lines"
+      ]
+    },
+    {
       "name": "CodeText",
       "group": "code",
       "groupTitle": "Code",
