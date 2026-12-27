@@ -48,8 +48,8 @@ The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
-`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart` and
-`motion.dart`. Apps import only those public libraries, never a file inside a
+`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`
+and `feedback_sheet.dart`. Apps import only those public libraries, never a file inside a
 group folder; files inside `lib/<group>/` may move between releases.
 
 ## Shape and press
@@ -104,6 +104,34 @@ The kit's icons move with the same player. The format's fields are described by
 the types in `packages/bb_web/src/motion/motion-art.ts`; the web kit plays the
 same files with `createMotionArt`. The `sizes` of a file, its outlines for small
 drawings, are left out here.
+
+## Feedback
+
+`package:bb_ui/feedback_sheet.dart` is the sheet a person writes feedback in: a
+bottom sheet on a phone, a dialog elsewhere. `bb_ui.dart` does not export it.
+
+```dart
+import 'package:bb_ui/feedback_sheet.dart';
+
+final sent = await showFeedbackSheet(
+  context,
+  screenshot: png, // taken before the sheet covers the page
+  details: redactText(diagnostics), // from bb_app
+  mark: redactionMark,
+  onSend: (message) => report(
+    text: redactText(message.text),
+    screenshot: message.screenshot,
+    details: message.details,
+  ),
+);
+```
+
+The sheet shows `details` as it is and hands the same text to `onSend`, so
+filter it first. `message.text` is what the person typed, unfiltered. When
+`onSend` throws, the sheet stays open with everything in it and shows
+`failure`; log the reason yourself. `kinds` adds a choice such as Bug or Idea,
+and `attachment` a box to tick for more text. Collecting the details, sending
+and the message after it are the app's.
 
 ## Chat
 
