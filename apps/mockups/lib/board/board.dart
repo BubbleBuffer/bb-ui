@@ -103,6 +103,14 @@ class BoxPiece extends Piece {
   final bool round;
 }
 
+/// A widget of the app the board is for, by its name in this build.
+class PartPiece extends Piece {
+  const PartPiece(super.path, this.name, {this.data = const {}, this.height});
+  final String name;
+  final Json data;
+  final double? height;
+}
+
 /// A card with a box in it, which [SurfaceView] cannot draw.
 class CardPiece extends Piece {
   const CardPiece(super.path, this.pieces, {this.title, this.detail});
@@ -140,7 +148,7 @@ class Screen {
 Iterable<BoxPiece> _boxes(List<Piece> pieces) sync* {
   for (final piece in pieces) {
     switch (piece) {
-      case KitPiece():
+      case KitPiece() || PartPiece():
         break;
       case BoxPiece():
         yield piece;
@@ -255,9 +263,9 @@ const _mostGroups = 3;
 /// What a box can show.
 const _pictures = ['.png', '.jpg', '.jpeg', '.webp'];
 
-/// Whether a box stands in [node] or in a part of it that can hold one.
+/// Whether a box or a part stands in [node] or in a part of it that can hold one.
 bool _holdsBox(Object? node) => switch (node) {
-  {'type': 'box'} => true,
+  {'type': 'box' || 'part'} => true,
   {'type': 'card' || 'section', 'children': final List<Object?> children} =>
     children.any(_holdsBox),
   _ => false,
@@ -425,6 +433,8 @@ class _Reader {
       }
       if (node['type'] == 'box') {
         out.add(_box(node, where, here));
+      } else if (node['type'] == 'part') {
+        if (_part(node, where, here) case final part?) out.add(part);
       } else if (node['type'] == 'columns' && columns) {
         final groups = node['children'];
         if (groups is! List ||
@@ -471,8 +481,25 @@ class _Reader {
     return out;
   }
 
+  double? _height(Json json) => switch (json['height']) {
+    final num height when height > 0 => height.toDouble(),
+    _ => null,
+  };
+
+  PartPiece? _part(Json json, String at, String path) {
+    final name = _text(json, 'name', at);
+    final data = json['data'];
+    if (data != null && data is! Json) _note(at, '"data" has to be an object.');
+    if (name == null) return null;
+    return PartPiece(
+      path,
+      name,
+      data: data is Json ? data : const {},
+      height: _height(json),
+    );
+  }
+
   BoxPiece _box(Json json, String at, String path) {
-    final height = json['height'];
     final shape = json['shape'];
     if (shape != null && shape != 'plain' && shape != 'round') {
       _note(at, 'There is no shape "$shape", only plain and round.');
@@ -494,7 +521,7 @@ class _Reader {
     return BoxPiece(
       path,
       _text(json, 'label', at) ?? '?',
-      height: height is num && height > 0 ? height.toDouble() : null,
+      height: _height(json),
       picture: picture as String?,
       round: shape == 'round',
     );
@@ -503,10 +530,10 @@ class _Reader {
   // Notes what the kit will not draw of a node, and collects its ids.
   void _check(Json node, String at, Set<String> ids) {
     final type = node['type'];
-    if (type == 'box') {
+    if (type == 'box' || type == 'part') {
       _note(
         at,
-        'A box stands between other parts, in a section or in a card, '
+        'A $type stands between other parts, in a section or in a card, '
         'not here.',
       );
       return;

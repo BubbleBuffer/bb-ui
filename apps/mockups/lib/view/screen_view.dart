@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 
 import '../board/board.dart';
 import '../mockup_tokens.dart';
+import 'app_parts.dart';
 import 'missing_box.dart';
 
 /// Marks what a comment can be about that has no id: [path] is its place in
@@ -215,7 +216,16 @@ class ScreenView extends StatelessWidget {
     ),
   );
 
-  Widget _content(BuildContext context) => SingleChildScrollView(
+  Widget _content(BuildContext context) => switch (screen.pieces) {
+    // Alone on its screen a part has all of it.
+    [PartPiece(height: null) && final part] => IgnorePointer(
+      ignoring: !live,
+      child: PartMark(part.path, child: _part(context, part)),
+    ),
+    _ => _scrolled(context),
+  };
+
+  Widget _scrolled(BuildContext context) => SingleChildScrollView(
     physics: scrolls ? null : const NeverScrollableScrollPhysics(),
     padding: const EdgeInsets.all(Space.lg),
     child: Align(
@@ -268,6 +278,7 @@ class ScreenView extends StatelessWidget {
       picture: picture(piece.picture),
       round: piece.round,
     ),
+    PartPiece() => SizedBox(height: piece.height, child: _part(context, piece)),
     CardPiece() => _card(context, piece),
     ColumnsPiece(:final groups) when context.windowSizeClass.isCompact =>
       Column(
@@ -283,6 +294,11 @@ class ScreenView extends StatelessWidget {
       ],
     ),
   };
+
+  Widget _part(BuildContext context, PartPiece part) =>
+      AppParts.maybeOf(context)?.builders[part.name]
+          ?.call(context, part.data) ??
+      MissingBox('This build has no part "${part.name}"');
 
   // Like a SurfaceView's card, which cannot hold a box.
   Widget _card(BuildContext context, CardPiece card) {
