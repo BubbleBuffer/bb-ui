@@ -489,4 +489,39 @@ void main() {
     expect(find.byType(Spinner), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
+
+  testWidgets('Run.open leaves the control free while the panel is up, and a '
+      'failure still shows', (t) async {
+    final handle = t.ensureSemantics();
+    late Completer<void> panel;
+    var opened = 0;
+    await _pump(
+      t,
+      Button.secondary(
+        label: 'Rename',
+        intent: Run.open(() {
+          opened++;
+          return (panel = Completer()).future;
+        }),
+      ),
+    );
+    final errors = <Object>[];
+    runZonedGuarded(
+      t.widget<Hover>(find.byType(Hover)).onTap!,
+      (error, _) => errors.add(error),
+    );
+    await t.pump();
+    expect(find.byType(Spinner), findsNothing);
+    panel.completeError(StateError('no such page'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 50));
+    expect(errors.single, isStateError, reason: 'the app hears of it');
+    expect(t.getSemantics(find.text('Rename')).value, 'Failed');
+    await t.pumpAndSettle();
+    await t.tap(find.text('Rename'));
+    await t.pump();
+    await t.tap(find.text('Rename'));
+    expect(opened, 3, reason: 'not waiting for the panel to close');
+    handle.dispose();
+  });
 }

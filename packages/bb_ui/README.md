@@ -168,8 +168,20 @@ ignores taps while the future of its `Run` is at work, and
 `Run(null)` is disabled. When the future fails, the control says so for a
 moment. Where a control shows another item after a rebuild, or
 two controls do one thing, name the action: `Run(() => download(file), id:
-file.path)`. A `Run` has no type of its own
-tools can use, so give a control you want to test or address a
+file.path)`.
+
+A control that opens a panel, a dialog or a menu uses `Run.open`, since the
+future of a dialog is done only when it closes:
+
+```dart
+Button.secondary(label: 'Rename', intent: Run.open(() => showRename(context)))
+```
+
+It never shows busy. When opening fails, the control says so and the app gets the
+error, as with `Run`. Work that has to be done before the panel can open, such as
+loading what it shows, belongs in the panel.
+
+A `Run` has no type of its own tools can use, so give a control you want to test or address a
 `ValueKey<String>`. Name the action with an Intent of your own when a
 shortcut or the command palette runs it too, or when something above the
 control decides whether it can run.
@@ -290,6 +302,19 @@ Button.primary(
 A direct `Button` takes the same three properties. `color` overrides the ink
 on quiet and icon-only buttons only.
 
+`open` adds a chevron, for a button that opens a menu of the app's own or folds
+something. It works on every preset: false points down, true turns it up, and a
+screen reader hears which one it is. `Button.icon` takes `tone`, `fill` and
+`outline` too, and is then as tall as a `Field` beside it:
+
+```dart
+Button.quiet(label: 'Sort', size: ControlSize.xs, open: sorting, intent: Run.open(pickSort))
+Button.icon(Ico.slidersHorizontal, outline: true, open: shown, semanticLabel: 'Filters', intent: Run(toggle))
+```
+
+`context.blockSize` is the height a filled button and a `Field` take by default.
+Give it to a `SelectButton` that stands beside one.
+
 ## Field
 
 `Field` is the framed text field, as tall as a filled `Button`. It keeps its own
@@ -305,6 +330,25 @@ The `label` stands above it and the `hint` below; an `error` takes the hint's
 place, turns the frame red and is announced. `obscured` hides the text and adds
 a button that shows it. `busy` shows a spinner and keeps the focus. With
 `maxLines` it grows with its text. `PlainField` is the bare input.
+
+- `keepHint` leaves the hint in place and puts the error below it, for a hint the
+  person needs to correct the text. `invalid` turns the frame red without a text.
+- `clearOnEscape` empties the field on Esc; in an empty field the key goes on, so
+  a second Esc closes the panel around it. `SearchField` does this by default.
+- `Labelled` puts the same label, hint and error around a control that is not a
+  field:
+
+```dart
+Labelled(label: 'Theme', hint: 'Follows the system until you pick one', child: themePicker)
+```
+
+## Height by touch
+
+On a touch device `StacksCheckbox`, `SelectButton`, `Toggle` and a filled or
+outlined `Button` take up the theme's target height in the layout (44 px, or
+their own when they are taller), while they draw at their own size. A row around
+them needs no padding for that: remove what an app added, or the row gets too
+tall.
 
 ## ListRow
 
@@ -448,8 +492,9 @@ everything else, so the dark theme is the whole of a dark-first product.
   (the host draws the code in `QrFrame.ink`).
 - Messages: `NoticeBanner` (`NoticeKind`: info, success, attention, danger,
   with a title, actions and dismiss), `EmptyState`, `ConfirmBox` and
-  `showConfirm` (now with `cancelLabel`, `danger` and `sideBySide`, which puts
-  the buttons in one row when the dialog is wide enough) and `ToastCard` with `showToast`,
+  `showConfirm` (now with `cancelLabel`, `danger`, a `body` above the
+  buttons, and `sideBySide`, which puts them in one row when the dialog is wide
+  enough) and `ToastCard` with `showToast`,
   which places a card on the root overlay, counts down with a line along its
   edge (none with reduced motion) and removes itself.
 - Canvas: `BbViewport` (zoom, offset, limits, bounds, fit, reveal and the

@@ -77,6 +77,27 @@ The one button widget: tone, fill and outline properties with primary, secondary
   <img src="../apps/gallery/test/goldens/components/Button/icon-only-tooltip_light.png" alt="Button, Icon only, tooltip">
 </picture>
 
+#### Opens something
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/opens-something_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/opens-something_light.png" alt="Button, Opens something">
+</picture>
+
+#### Opens something, open
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/opens-something-open_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/opens-something-open_light.png" alt="Button, Opens something, open">
+</picture>
+
+#### Icon only, outlined, beside a field
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/icon-only-outlined-beside-a-field_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/icon-only-outlined-beside-a-field_light.png" alt="Button, Icon only, outlined, beside a field">
+</picture>
+
 #### Quiet, colour
 
 <picture>
@@ -321,6 +342,20 @@ The framed text field, with an optional label, hint, error, icon and show button
   <img src="../apps/gallery/test/goldens/components/Field/with-error_light.png" alt="Field, With error">
 </picture>
 
+#### With error and hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/with-error-and-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/with-error-and-hint_light.png" alt="Field, With error and hint">
+</picture>
+
+#### Wrong, without a text
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/wrong-without-a-text_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Field/wrong-without-a-text_light.png" alt="Field, Wrong, without a text">
+</picture>
+
 #### Leading icon and trailing button
 
 <picture>
@@ -375,6 +410,24 @@ The framed text field, with an optional label, hint, error, icon and show button
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Field/beside-a-button_dark.png">
   <img src="../apps/gallery/test/goldens/components/Field/beside-a-button_light.png" alt="Field, Beside a button">
+</picture>
+
+### Labelled
+
+The label, hint and error of a Field around a control that is not one.
+
+#### With hint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Labelled/with-hint_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Labelled/with-hint_light.png" alt="Labelled, With hint">
+</picture>
+
+#### With error
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Labelled/with-error_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Labelled/with-error_light.png" alt="Labelled, With error">
 </picture>
 
 ### PlainField
@@ -621,6 +674,13 @@ A value with a chevron that opens a menu of choices to pick from.
   <img src="../apps/gallery/test/goldens/components/SelectButton/header-and-details_light.png" alt="SelectButton, Header and details">
 </picture>
 
+#### As tall as a field
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SelectButton/as-tall-as-a-field_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SelectButton/as-tall-as-a-field_light.png" alt="SelectButton, As tall as a field">
+</picture>
+
 #### Disabled
 
 <picture>
@@ -804,6 +864,13 @@ Also: showConfirm
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ConfirmBox/static_dark.png">
   <img src="../apps/gallery/test/goldens/components/ConfirmBox/static_light.png" alt="ConfirmBox, Static">
+</picture>
+
+#### Static, with a body
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ConfirmBox/static-with-a-body_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ConfirmBox/static-with-a-body_light.png" alt="ConfirmBox, Static, with a body">
 </picture>
 
 #### Static, danger

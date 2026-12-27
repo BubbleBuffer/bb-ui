@@ -157,13 +157,33 @@ void main() {
     expect(files['lib/a.dart'], contains("bb_ui's `Field`"));
   });
 
-  test('names shown twice are shown once', () async {
+  test('names shown are shown once and in order', () async {
     final (files, _) = await migrateFiles({
-      'lib/a.dart': "import 'package:bb_ui/bb_ui.dart' show PrimaryButton, TextBtn, Intent;\n",
+      'lib/a.dart':
+          "import 'package:bb_ui/bb_ui.dart'\n"
+          "    show ControlSize, Intent, PrimaryButton, TextBtn;\n",
     });
     expect(
       files['lib/a.dart'],
-      "import 'package:bb_ui/bb_ui.dart' show Button, Intent;\n",
+      "import 'package:bb_ui/bb_ui.dart'\n"
+      "    show Button, ControlSize, Intent;\n",
+    );
+  });
+
+  test('a test for a type is not repeated', () async {
+    expect(
+      await run([
+        'bool a(w) => w is PrimaryButton || w is int || w is TextBtn;',
+        'bool b(w) => w is! IconBtn && w is! TextBtn && w is! SettingsField;',
+        'bool c(v, w) => v is IconBtn || w is IconBtn || w is! IconBtn;',
+        'int d(w) => switch (w) { PrimaryButton() || TextBtn() => 1, _ => 0 };',
+      ]),
+      [
+        'bool a(w) => w is Button || w is int;',
+        'bool b(w) => w is! Button && w is! Field;',
+        'bool c(v, w) => v is Button || w is Button || w is! Button;',
+        'int d(w) => switch (w) { Button() => 1, _ => 0 };',
+      ],
     );
   });
 

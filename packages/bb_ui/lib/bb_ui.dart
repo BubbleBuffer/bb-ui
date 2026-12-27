@@ -13,6 +13,8 @@ export 'navigation/dpad_focus.dart';
 export 'status/feedback.dart';
 export 'fields/field.dart';
 export 'fields/fields.dart';
+export 'fields/labelled.dart';
+export 'foundation/control_size.dart';
 export 'foundation/hover.dart';
 export 'icons/bubble_icons.dart';
 export 'icons/icons.dart';

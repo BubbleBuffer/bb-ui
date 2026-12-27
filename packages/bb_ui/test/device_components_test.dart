@@ -172,6 +172,51 @@ void main() {
     expect(answer, isTrue);
   });
 
+  testWidgets('showConfirm has a body above the buttons, which scrolls before '
+      'they leave the screen', (tester) async {
+    tester.view.physicalSize = const Size(600, 500);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.pointer,
+        child: WidgetsApp(
+          color: const Color(0xFF000000),
+          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (context, _, _) => builder(context),
+          ),
+          home: Builder(
+            builder: (context) => Button(
+              label: 'Ask',
+              intent: Run.open(
+                () => showConfirm(
+                  context,
+                  title: 'Trust it?',
+                  message: 'Compare the code.',
+                  body: const SizedBox(height: 900, child: Text('A1 B2')),
+                  confirmLabel: 'Trust',
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Ask'));
+    await tester.pumpAndSettle();
+    final body = tester.getRect(find.text('A1 B2'));
+    expect(
+      body.top,
+      greaterThan(tester.getRect(find.text('Compare the code.')).bottom),
+    );
+    expect(tester.getRect(find.text('Cancel')).bottom, lessThan(500));
+    await tester.tap(find.text('Trust'));
+    await tester.pumpAndSettle();
+    expect(find.text('A1 B2'), findsNothing);
+  });
+
   testWidgets('ConfirmBox puts its buttons side by side when they fit', (
     tester,
   ) async {

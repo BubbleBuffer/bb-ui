@@ -52,6 +52,32 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
         ),
       ),
       Example(
+        'With error and hint',
+        Typed(
+          initial: 'team 1!',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(
+              controller: controller,
+              label: 'Name',
+              hint: 'Letters, digits and dashes',
+              error: 'A space and ! are not allowed',
+              keepHint: true,
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Wrong, without a text',
+        Typed(
+          initial: 'Sample collection',
+          builder: (context, controller, _) => Stage(
+            width: Widths.dialog,
+            child: Field(controller: controller, label: 'Name', invalid: true),
+          ),
+        ),
+      ),
+      Example(
         'Leading icon and trailing button',
         Typed(
           builder: (context, controller, _) => Stage(
@@ -162,6 +188,41 @@ final fieldsSection = CatalogSection('fields', 'Fields', [
     summary:
         'The framed text field, with an optional label, hint, error, icon '
         'and show button for a password.',
+  ),
+  CatalogEntry(
+    'Labelled',
+    (context, _) => Examples([
+      for (final (name, error) in [
+        ('With hint', null),
+        ('With error', 'Not available on this device'),
+      ])
+        Example(
+          name,
+          Live<String>(
+            initial: 'Light',
+            builder: (context, value, put) => Stage(
+              width: Widths.dialog,
+              child: Labelled(
+                label: 'Theme',
+                hint: 'Follows the system until you pick one',
+                error: error,
+                child: Segmented<String>(
+                  value: value,
+                  expand: true,
+                  options: const [
+                    SegmentOption(value: 'Light', label: 'Light'),
+                    SegmentOption(value: 'Dark', label: 'Dark'),
+                  ],
+                  intent: put,
+                ),
+              ),
+            ),
+          ),
+        ),
+    ]),
+    summary:
+        'The label, hint and error of a Field around a control that is not '
+        'one.',
   ),
   CatalogEntry(
     'PlainField',

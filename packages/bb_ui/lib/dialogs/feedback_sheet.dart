@@ -92,11 +92,7 @@ Future<bool> showFeedbackSheet(
   String failure = FeedbackSheet.defaultFailure,
 }) async {
   final compact = context.windowSizeClass.isCompact;
-  // The panel rebuilds around its contents when a keyboard opens; the key keeps
-  // what was typed.
-  final key = GlobalKey();
   Widget sheet(BuildContext context) => FeedbackSheet(
-    key: key,
     details: details,
     onSend: onSend,
     screenshot: screenshot,

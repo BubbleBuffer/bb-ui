@@ -30,7 +30,8 @@ class RunTracker extends ChangeNotifier {
   bool runs(Intent? intent) => _working.any((run) => sameRun(run, intent));
 
   /// The callback a tap calls for [intent], or null when it is disabled. A
-  /// [Run] is followed until its future is done.
+  /// [Run] is followed until its future is done; one that does not wait counts
+  /// as at work never, and only its failure shows.
   VoidCallback? handler(BuildContext context, Intent? intent) =>
       intent is Run && intent.run != null
       ? () => _start(intent)
@@ -45,10 +46,12 @@ class RunTracker extends ChangeNotifier {
       rethrow;
     }
     if (work is! Future<void> || _disposed) return;
-    _working.add(intent);
-    notifyListeners();
+    if (intent.waits) {
+      _working.add(intent);
+      notifyListeners();
+    }
     void done() {
-      if (_disposed) return;
+      if (_disposed || !intent.waits) return;
       _working.removeWhere((run) => identical(run, intent));
       notifyListeners();
     }

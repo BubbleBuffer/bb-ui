@@ -263,30 +263,6 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
       _note(node, 'replace `$old` with bb_ui\'s `$name`');
       return;
     }
-    // `show PrimaryButton, SecondaryButton` would name `Button` twice.
-    final list = node.parent;
-    if (list is ShowCombinator || list is HideCombinator) {
-      final names = switch (list) {
-        ShowCombinator(:final shownNames) => shownNames,
-        HideCombinator(:final hiddenNames) => hiddenNames,
-        _ => const <SimpleIdentifier>[],
-      };
-      final index = names.indexOf(node as SimpleIdentifier);
-      final earlier = names
-          .take(index)
-          .any((n) => (_replacedBy[n.name] ?? n.name) == name);
-      final written = names.any((n) => n.name == name);
-      if (earlier || written) {
-        final next = index + 1 < names.length ? names[index + 1] : null;
-        if (index > 0) {
-          final start = names[index - 1].end;
-          _put(start, node.end - start, '');
-        } else if (next != null) {
-          _put(node.offset, next.offset - node.offset, '');
-        }
-        return;
-      }
-    }
     out.types++;
     _rename(token, name);
     final call = node.thisOrAncestorOfType<MethodInvocation>();
@@ -295,6 +271,122 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
         call.argumentList.arguments.first.offset == node.offset) {
       _note(node, 'this finds every `$name` now, not only a former `$old`');
     }
+  }
+
+  /// Whether [node] names a deleted class whose replacement can take its place.
+  bool _becomes(String name, Element? element) =>
+      _replacedBy.containsKey(name) &&
+      _ours(element) &&
+      !_taken(_replacedBy[name]!);
+
+  @override
+  void visitShowCombinator(ShowCombinator node) => _list(node.shownNames);
+
+  @override
+  void visitHideCombinator(HideCombinator node) => _list(node.hiddenNames);
+
+  /// `show SecondaryButton, Ico, PrimaryButton` becomes `show Button, Ico`: each
+  /// name once, in the order the lint `combinators_ordering` asks for.
+  void _list(List<SimpleIdentifier> names) {
+    final gone = names.where((n) => _becomes(n.name, n.element)).toSet();
+    if (gone.isEmpty) {
+      for (final name in names) {
+        name.accept(this);
+      }
+      return;
+    }
+    final now = {
+      for (final n in names) gone.contains(n) ? _replacedBy[n.name]! : n.name,
+    }.toList()..sort();
+    final start = names.first.offset, end = names.last.end;
+    // Keeps the line breaks of a list written over several lines.
+    final between = names.length < 2
+        ? ', '
+        : content.substring(names[0].end, names[1].offset);
+    out.types += gone.length;
+    _put(start, end - start, now.join(between.trim() == ',' ? between : ', '));
+  }
+
+  /// Tests of a type that repeat an earlier one of the same chain once the
+  /// names are replaced. They go, and nothing in them is looked at.
+  final _repeats = <AstNode>{};
+
+  /// Drops from [chain], the members of `w is PrimaryButton || w is TextBtn`,
+  /// each that would test for `Button` once more. [test] gives the type a
+  /// member tests for and the rest of the test, or null.
+  void _dropRepeats(
+    List<AstNode> chain,
+    (NamedType, String)? Function(AstNode) test,
+  ) {
+    final seen = <String, bool>{};
+    for (final (i, node) in chain.indexed) {
+      final found = test(node);
+      if (found == null) continue;
+      final (type, rest) = found;
+      final old = type.name.lexeme;
+      final becomes = _becomes(old, type.element);
+      final key = '${becomes ? _replacedBy[old] : type.toSource()} $rest';
+      final earlier = seen[key];
+      seen[key] = becomes || (earlier ?? false);
+      // One that was written twice before stays.
+      if (earlier == null || !becomes && !earlier) continue;
+      final start = chain[i - 1].end;
+      if (content.substring(start, node.offset).contains('/')) continue;
+      _put(start, node.end - start, '');
+      _repeats.add(node);
+    }
+  }
+
+  @override
+  void visitBinaryExpression(BinaryExpression node) {
+    final operator = node.operator.lexeme;
+    final parent = node.parent;
+    final inner =
+        parent is BinaryExpression && parent.operator.lexeme == operator;
+    if ((operator == '||' || operator == '&&') && !inner) {
+      final chain = <AstNode>[node.rightOperand];
+      var left = node.leftOperand;
+      while (left is BinaryExpression && left.operator.lexeme == operator) {
+        chain.insert(0, left.rightOperand);
+        left = left.leftOperand;
+      }
+      chain.insert(0, left);
+      _dropRepeats(
+        chain,
+        (e) => e is IsExpression && e.type is NamedType
+            ? (
+                e.type as NamedType,
+                '${e.notOperator != null} ${e.expression.toSource()}',
+              )
+            : null,
+      );
+    }
+    super.visitBinaryExpression(node);
+  }
+
+  @override
+  void visitIsExpression(IsExpression node) {
+    if (!_repeats.contains(node)) super.visitIsExpression(node);
+  }
+
+  @override
+  void visitLogicalOrPattern(LogicalOrPattern node) {
+    if (node.parent is! LogicalOrPattern) {
+      final chain = <AstNode>[node.rightOperand];
+      var left = node.leftOperand;
+      while (left is LogicalOrPattern) {
+        chain.insert(0, left.rightOperand);
+        left = left.leftOperand;
+      }
+      chain.insert(0, left);
+      _dropRepeats(
+        chain,
+        (p) => p is ObjectPattern
+            ? (p.type, p.fields.map((f) => f.toSource()).join(', '))
+            : null,
+      );
+    }
+    super.visitLogicalOrPattern(node);
   }
 
   // ---- calls ---------------------------------------------------------------
@@ -487,6 +579,7 @@ class _ControlCollector extends RecursiveAstVisitor<void> {
 
   @override
   void visitObjectPattern(ObjectPattern node) {
+    if (_repeats.contains(node)) return;
     if (node.type.name.lexeme == 'AppColors' && _colors(node.type.element)) {
       for (final field in node.fields) {
         final name = field.effectiveName;

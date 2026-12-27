@@ -228,18 +228,34 @@ abstract class ValueIntent extends Intent {
 /// runs the same action, or when something above the control decides whether
 /// it can run.
 class Run extends Intent {
-  const Run(this.run, {this.id});
+  const Run(this.run, {this.id}) : waits = true;
+
+  /// Opens a panel, a dialog or a menu, whose future is done only when it
+  /// closes again. The control does not show busy and keeps taking taps, but it
+  /// still says so when [run] fails, and the error still reaches the app.
+  ///
+  /// ```dart
+  /// Button.secondary(label: 'Rename', intent: Run.open(() => showRename(context)))
+  /// ```
+  const Run.open(this.run, {this.id}) : waits = false;
+
   final FutureOr<void> Function()? run;
+
+  /// Whether the control is busy until the future of [run] is done.
+  final bool waits;
 
   /// Names the action, so it stays the same one across rebuilds.
   final Object? id;
 
   @override
   bool operator ==(Object other) =>
-      other is Run && other.id == id && (id != null || other.run == run);
+      other is Run &&
+      other.waits == waits &&
+      other.id == id &&
+      (id != null || other.run == run);
 
   @override
-  int get hashCode => Object.hash(Run, id ?? run);
+  int get hashCode => Object.hash(Run, waits, id ?? run);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

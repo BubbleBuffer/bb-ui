@@ -158,18 +158,6 @@ void main() {
     expect(find.text('second'), findsOneWidget);
   });
 
-  testWidgets('typed text survives the keyboard opening under the panel', (
-    tester,
-  ) async {
-    final context = await _app(tester, phone: false);
-    unawaited(showFeedbackSheet(context, details: 'log', onSend: (_) async {}));
-    await tester.pumpAndSettle();
-    await tester.enterText(_key('feedback-text'), 'It froze');
-    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
-    await tester.pumpAndSettle();
-    expect(find.text('It froze'), findsOneWidget);
-  });
-
   testWidgets("a toast shows from the navigator's context, like the sheet", (
     tester,
   ) async {

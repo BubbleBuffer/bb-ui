@@ -40,6 +40,9 @@ By touch every button also takes taps at the full target height. A filled or
 outlined one takes up that room; `touchTarget: false` gives a dense row its old
 height back. The area of a quiet or icon-only one takes no room.
 
+`StacksCheckbox` and `SelectButton` take up that height by touch as well. Remove
+padding an app put around them for the finger.
+
 A finder such as `find.byType(IconBtn)` becomes `find.byType(Button)`, which can
 match more. Look a button up by its key, label or intent instead.
 

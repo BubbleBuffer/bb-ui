@@ -85,6 +85,19 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
       const Example(
+        'Static, with a body',
+        Stage(
+          width: Widths.dialog,
+          child: ConfirmBox(
+            title: 'Trust this device?',
+            message: 'Compare the code with the one it shows.',
+            body: ComparisonNumber('482 913'),
+            confirmLabel: 'Trust',
+            onDone: _done,
+          ),
+        ),
+      ),
+      const Example(
         'Static, danger',
         Stage(
           width: Widths.dialog,

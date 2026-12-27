@@ -60,6 +60,8 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
   /// visible there (see [RouteOpener]).
   final BuildContext? opener;
 
+  final _body = GlobalKey();
+
   @override
   Color? get barrierColor => barrier;
   @override
@@ -84,9 +86,11 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     final h = room.clamp(math.min(Heights.dialogMin, room), height).toDouble();
     // A panel that is as tall as its content scrolls while a keyboard leaves
     // it less room; a fixed panel holds a body that scrolls itself.
+    // The key keeps its state when it moves into the scroll view and back.
+    final body = KeyedSubtree(key: _body, child: builder(context));
     final content = shrink && keyboard > 0
-        ? SingleChildScrollView(child: builder(context))
-        : builder(context);
+        ? SingleChildScrollView(child: body)
+        : body;
     final panel = Padding(
       padding: EdgeInsets.only(bottom: keyboard),
       child: Center(
@@ -127,11 +131,14 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
 ///
 /// [danger] colours the confirm button as a destructive step. With
 /// [sideBySide] the two buttons share one row (cancel, then confirm) when the
-/// dialog is wide enough for both, and stack otherwise.
+/// dialog is wide enough for both, and stack otherwise. [body] stands between
+/// the [message] and the buttons, for what the person has to look at first, and
+/// scrolls when it is too tall.
 Future<bool> showConfirm(
   BuildContext context, {
   required String title,
   String? message,
+  Widget? body,
   required String confirmLabel,
   String cancelLabel = 'Cancel',
   bool danger = false,
@@ -142,6 +149,7 @@ Future<bool> showConfirm(
     (ctx) => ConfirmBox(
       title: title,
       message: message,
+      body: body,
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
       danger: danger,
@@ -159,6 +167,7 @@ class ConfirmBox extends StatelessWidget {
     super.key,
     required this.title,
     this.message,
+    this.body,
     required this.confirmLabel,
     required this.onDone,
     this.cancelLabel = 'Cancel',
@@ -167,6 +176,9 @@ class ConfirmBox extends StatelessWidget {
   });
   final String title, confirmLabel, cancelLabel;
   final String? message;
+
+  /// What stands between the [message] and the buttons.
+  final Widget? body;
   final bool danger;
 
   /// Put the buttons in one row when the box is wide enough for both.
@@ -222,6 +234,11 @@ class ConfirmBox extends StatelessWidget {
               textAlign: TextAlign.center,
               style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
             ),
+          ],
+          if (body != null) ...[
+            const Gap(Space.md),
+            // The buttons stay in sight however tall it is.
+            Flexible(child: SingleChildScrollView(child: body)),
           ],
           const Gap(Space.lg),
           if (sideBySide)

@@ -80,6 +80,31 @@ void main() {
     });
   }
 
+  testWidgets(
+    'a shrunk panel keeps its state when the keyboard comes and goes',
+    (tester) async {
+      _view(tester);
+      final nav = GlobalKey<NavigatorState>();
+      final text = TextEditingController();
+      final focus = FocusNode();
+      addTearDown(text.dispose);
+      addTearDown(focus.dispose);
+      await tester.pumpWidget(_app(nav, const SizedBox.expand()));
+      showModalPanel<void>(
+        nav.currentContext!,
+        (_) => _form(text, focus),
+        shrink: true,
+      );
+      await tester.pumpAndSettle();
+      final before = tester.state(find.byType(EditableText));
+      for (final keyboard in [_keyboard, 0.0]) {
+        tester.view.viewInsets = FakeViewPadding(bottom: keyboard);
+        await tester.pumpAndSettle();
+        expect(tester.state(find.byType(EditableText)), same(before));
+      }
+    },
+  );
+
   testWidgets('showSheet stands on the keyboard, once', (tester) async {
     _view(tester, keyboard: _keyboard);
     final nav = GlobalKey<NavigatorState>();

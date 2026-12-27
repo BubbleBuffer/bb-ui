@@ -67,6 +67,70 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         ),
       ),
       Example(
+        'Opens something',
+        Live<bool>(
+          initial: false,
+          builder: (context, open, put) => Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: Space.sm,
+            children: [
+              Button.secondary(label: 'View', open: open, intent: put(!open)),
+              Button.primary(label: 'Add', open: open, intent: put(!open)),
+              Button.quiet(
+                label: 'Sort',
+                icon: Ico.slidersHorizontal,
+                open: open,
+                intent: put(!open),
+              ),
+              Button.icon(
+                Ico.slidersHorizontal,
+                open: open,
+                semanticLabel: 'Filters',
+                intent: put(!open),
+              ),
+            ],
+          ),
+        ),
+      ),
+      Example(
+        'Opens something, open',
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.sm,
+          children: [
+            Button.secondary(label: 'View', open: true, intent: pressed),
+            Button.quiet(label: 'Sort', open: true, intent: pressed),
+            Button.icon(
+              Ico.slidersHorizontal,
+              open: true,
+              semanticLabel: 'Filters',
+              intent: pressed,
+            ),
+          ],
+        ),
+      ),
+      Example(
+        'Icon only, outlined, beside a field',
+        Stage(
+          width: Widths.dialog,
+          child: Row(
+            spacing: Space.sm,
+            children: [
+              const Expanded(
+                child: Field(placeholder: 'Search', leading: Ico.search),
+              ),
+              Button.icon(
+                Ico.slidersHorizontal,
+                outline: true,
+                open: false,
+                semanticLabel: 'Filters',
+                intent: pressed,
+              ),
+            ],
+          ),
+        ),
+      ),
+      Example(
         'Quiet, colour',
         Button.quiet(
           label: 'Delete',

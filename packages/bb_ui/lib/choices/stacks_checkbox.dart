@@ -7,6 +7,10 @@ import '../status/spinner.dart';
 import '../tokens.dart';
 
 /// The shared task box used by Today, the editor and database cells.
+///
+/// With an [intent] it takes up the theme's target height (44 px) in the layout
+/// by touch, more than it draws, so a row around it needs no padding of its own
+/// for that. A read-only box is only as tall as it looks.
 class StacksCheckbox extends StatelessWidget {
   const StacksCheckbox({
     super.key,

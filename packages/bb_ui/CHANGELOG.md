@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+What changes without a call: Esc in a `SearchField`, what happens when a keyboard
+opens over a sheet or a panel, and the output of the migrate tool.
+
+- `Button` takes `open`, on every preset: a chevron at the end for a button that
+  opens a menu or folds something, turned up while it is open.
+- `Button.icon` takes `tone`, `fill` and `outline`. With a fill or an outline it
+  is as tall as a `Field`.
+- `Run.open` is for opening a panel, a dialog or a menu. The control does not
+  stay busy until that closes, and still says so when opening fails.
+- `showConfirm` and `ConfirmBox` take a `body` between the text and the buttons.
+- `Labelled` puts the label, hint and error of a `Field` around another control.
+- `Field.keepHint` leaves the hint in place beside an error, and `Field.invalid`
+  turns the frame red without a text.
+- `Field.clearOnEscape` empties the field on Esc. `SearchField` does it by
+  default; `clearOnEscape: false` turns it off. In an empty field Esc goes on to
+  what is around it.
+- `SelectButton` takes a `size`, and `context.blockSize` is exported: the height
+  of a `Field` or a filled button beside it.
+- `bb_lints:migrate` writes `w is Button` once where it stood for several old
+  buttons, and keeps `show` lists in order.
+- The docs say that `StacksCheckbox` and `SelectButton` take up the target height
+  by touch, so a row needs no padding of its own for that.
 - `package:bb_ui/feedback_sheet.dart`: `showFeedbackSheet` opens the sheet a
   person writes feedback in, a bottom sheet on a phone and a dialog elsewhere.
   It takes the screenshot as bytes and the text that goes along, shows exactly
@@ -9,6 +31,8 @@
 - `showSheet` stands above the on-screen keyboard, which used to cover its lower
   part. What is inside sees no keyboard, so an app's own padding for it through
   the builder's context adds nothing and can go.
+- `showModalPanel(shrink: true)` keeps the state of its contents, such as typed
+  text, when the on-screen keyboard opens or closes.
 - `showToast` also takes a navigator's own context, as `showSheet` does.
 - `SheetSurface.footer` stays in view while the sheet scrolls.
 - `Heights.preview`, `Heights.previewMin` and `Heights.log`.

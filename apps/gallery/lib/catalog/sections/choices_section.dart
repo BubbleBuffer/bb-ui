@@ -248,6 +248,28 @@ final choicesSection = CatalogSection('choices', 'Choices and values', [
         ),
       ),
       Example(
+        'As tall as a field',
+        Live<String>(
+          initial: 'Ask',
+          builder: (context, value, put) => Stage(
+            width: Widths.dialog,
+            child: Row(
+              spacing: Space.sm,
+              children: [
+                const Expanded(child: Field(placeholder: 'Address')),
+                SelectButton<String>(
+                  value: value,
+                  size: context.blockSize,
+                  options: const ['Ask', 'Always', 'Never'],
+                  labelOf: (option) => option,
+                  intent: put,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      Example(
         'Disabled',
         SelectButton<String>(
           value: 'Ask',
