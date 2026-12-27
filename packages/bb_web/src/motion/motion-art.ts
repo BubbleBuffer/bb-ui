@@ -619,6 +619,8 @@ export interface Motion {
    * and its parts are just now makes no difference.
    */
   poke(chain: string, x: number, y: number, force: number, now: number): void;
+  /** Moves parts softly by so much, in view box units, on top of everything else, until another shift. An edge does not follow. */
+  shift(parts: readonly string[], x: number, y: number, now: number): void;
   /** The angles of a chain's joints in degrees, from the root to the tip, as of the last call with a time. */
   angles(chain: string): readonly number[];
   /** Takes the path data of a part once, and gives what returns it as it is bent by now. */
@@ -630,6 +632,8 @@ export interface Motion {
   clip(outlines: readonly string[]): string;
   /** Whether other states still come before the one asked for. */
   passing(): boolean;
+  /** Whether an action plays, or waits until its state is reached. */
+  playing(): boolean;
   /** Everything at a time, and whether there is more to come. */
   at(now: number): MotionFrame;
 }
@@ -675,6 +679,8 @@ interface Extras {
   outlines: typeof createOutlines;
 }
 
+/** How a part goes to where it is shifted: softly, and not past it. */
+const shifting: ArtSpring = { stiffness: 200, damping: 2 * Math.sqrt(200), mass: 1 };
 const calm = ({ stiffness, mass }: ArtSpring): ArtSpring => ({ mass, stiffness: stiffness * quick, damping: 2 * Math.sqrt(stiffness * quick * mass) });
 const holds = ({ from, to }: ArtTransition, left: string, entered: string) => (from?.includes(left) ?? true) && (to?.includes(entered) ?? true);
 
@@ -717,6 +723,8 @@ function motionOf(art: MotionArt, state: string, extras?: Extras): Motion {
   let action: { keys: ArtAction; since: number } | null = null;
   let waiting: ArtAction | null = null;
   let loops: Playing[] = [];
+  /** How far parts are moved from outside. */
+  const shifts = new Map<string, Group>();
 
   /** Whether the lead is within `reach` of where a state has it. */
   const nearTo = (name: string, reach: number, now: number) => {
@@ -827,6 +835,7 @@ function motionOf(art: MotionArt, state: string, extras?: Extras): Motion {
       });
       lines?.jump(name);
       swings?.rest();
+      shifts.clear();
       [state, order, swaps, route, action, waiting] = [name, art.states[name]!.order, [], [], null, null];
     },
     play(name, time) {
@@ -855,12 +864,21 @@ function motionOf(art: MotionArt, state: string, extras?: Extras): Motion {
       swings?.advance(now, loops);
       swing.poke(x, y, force);
     },
+    shift(ids, x, y, time) {
+      now = time;
+      for (const id of ids) {
+        find(art, 'part', Object.fromEntries(parts.map((p) => [p.id, p])), id);
+        if (!shifts.has(id)) shifts.set(id, createGroup([0, 0]));
+        shifts.get(id)!.go(now, [{ at: now, target: [x, y], spring: shifting }]);
+      }
+    },
     angles: (chain) => find(art, 'chain', swings?.all, chain).angles,
     outline: (id, d) => swings?.of(id)?.bind(d) ?? (() => d),
     points: (id) => lines!.points(part(id), now),
     path: (id) => lines!.path(part(id), now),
     clip: (ids) => lines!.clip(ids, now),
     passing: () => route.length > 0,
+    playing: () => action !== null || waiting !== null,
     at(time) {
       advance((now = time));
       swings?.advance(now, loops);
@@ -877,12 +895,13 @@ function motionOf(art: MotionArt, state: string, extras?: Extras): Motion {
       const playing: [keys: ArtAction, t: number, share: number][] = loops.map((l) => [l.keys, loopAt(l, now), shareOf(l, now)]);
       if (action) playing.unshift([action.keys, Math.max(0, now - action.since) / action.keys.duration, 1]);
       for (const [keys, t, share] of playing) parts.forEach((p, i) => add(values[i]!, read(keys.parts, p.id), t, share));
+      for (const [id, by] of shifts) by.step(now).forEach((v, c) => (values[plain.indexOf(id)]![c]! += v));
       const paint = parts.map((p, i): ArtPainted => {
         const [x, y, strokeWidth] = tracks[i]!.size.step(now);
         const ink = tracks[i]!.ink?.step(now).map((v) => Math.round(Math.min(255, Math.max(0, v))));
         return { pivot: [x!, y!], strokeWidth: Math.max(0, strokeWidth!), fill: ink ? `rgb(${ink.join()})` : p.fill, hidden: lines?.hidden(p, now) ?? false };
       });
-      const moving = playing.length > 0 || route.length > 0 || waiting !== null || swaps.length > 0 || groups.some((g) => g.moving()) || swings?.moving() === true;
+      const moving = playing.length > 0 || route.length > 0 || waiting !== null || swaps.length > 0 || [...groups, ...shifts.values()].some((g) => g.moving()) || swings?.moving() === true;
       return { values, paint, edges, order: art.orders?.[order!] ?? plain, moving };
     },
   };
@@ -915,6 +934,16 @@ export interface MotionArtHandle {
    * `touchAt` is a few units off while the part is moved, which does not show.
    */
   poke(chain: string, x: number, y: number, force?: number): void;
+  /**
+   * Moves parts by `x` and `y` view box units on top of everything else, such as
+   * eyes that follow a pointer. They go there softly and stay until they are
+   * shifted again; 0 and 0 takes them back. An edge does not follow a shift.
+   */
+  shift(parts: readonly string[], x: number, y: number): void;
+  /** Whether other states still come before the one asked for. */
+  passing(): boolean;
+  /** Whether an action plays, or waits until its state is reached. */
+  playing(): boolean;
   /** What is under a pointer, by its place in the window. */
   touchAt(pointer: { clientX: number; clientY: number }): MotionArtTouch;
   /** Takes the drawing out of the page. */
@@ -1109,6 +1138,13 @@ function draw(host: Element, art: MotionArt, motion: Motion, options: MotionArtO
       motion.poke(chain, x, y, force, now);
       wake();
     },
+    shift(parts, x, y) {
+      if (reduced()) return;
+      motion.shift(parts, x, y, now);
+      wake();
+    },
+    passing: motion.passing,
+    playing: motion.playing,
     destroy() {
       setting.removeEventListener('change', settingChanged);
       page.cancelAnimationFrame(frame);

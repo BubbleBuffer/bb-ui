@@ -1,0 +1,244 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:bb_mascots/bb_mascots.dart';
+import 'package:bb_mascots/src/mascot.dart';
+import 'package:bb_mascots/src/mascot_tokens.dart';
+import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/motion.dart';
+import 'package:bb_ui/motion/motion_art.dart' show MotionPainter;
+import 'package:bb_ui/motion/motion_json.dart';
+import 'package:bb_ui/motion/motion_player.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Shows [cat] with its box at 100, 100 and a pixel for each unit.
+Future<void> _show(
+  WidgetTester tester,
+  MascotView cat, {
+  bool dark = false,
+  bool reduced = false,
+}) async {
+  await tester.pumpWidget(
+    MediaQuery(
+      data: MediaQueryData(disableAnimations: reduced),
+      child: AppTheme(
+        colors: dark ? AppColors.darkTheme : AppColors.light,
+        density: Density.pointer,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: Padding(padding: const EdgeInsets.all(100), child: cat),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+}
+
+/// Where that is, for a place on the artwork.
+Offset _at(double x, double y) => Offset(100 + x, 100 + y);
+final _head = _at(100, 100);
+
+({String? state, String? loop}) _does(WidgetTester tester) {
+  final view = tester.widget<MotionArtView>(find.byType(MotionArtView));
+  return (state: view.state, loop: view.loop);
+}
+
+MotionPlayer _player(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.byType(CustomPaint))
+    .map((paint) => paint.painter)
+    .whereType<MotionPainter>()
+    .single
+    .player;
+
+double _eyes(WidgetTester tester) {
+  final player = _player(tester);
+  return player.poses[player.art.parts.keys.toList().indexOf('look-left')].x;
+}
+
+/// What it does in the next [seconds], each once.
+Future<List<String>> _stops(WidgetTester tester, double seconds) async {
+  final stops = <String>[];
+  for (var t = 0.0; t < seconds; t += .02) {
+    final (:state, :loop) = _does(tester);
+    final stop = '$state $loop';
+    if (stops.isEmpty || stops.last != stop) stops.add(stop);
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  return stops;
+}
+
+void main() {
+  test('both files have what the poses, the hands and the eyes need', () {
+    for (final mascot in Mascot.values) {
+      final file = File('lib/art/${mascot.name}.json').readAsStringSync();
+      final art = motionFromJson(jsonDecode(file) as Map<String, Object?>);
+      for (final stance in [
+        for (final pose in MascotPose.values) pose.stance,
+        Stance.petted,
+        Stance.seated,
+      ]) {
+        for (final side in ['', if (stance.sided) '-right']) {
+          expect(art.states, contains('${stance.state}$side'));
+          if (stance.loop case final loop?) {
+            expect(art.loops, contains('$loop$side'));
+          }
+        }
+      }
+      expect(art.actions.keys, containsAll(['tap', 'trick']));
+      expect(art.parts.keys, containsAll(Eyes.parts));
+      // The light line around them bends with them.
+      expect(art.chainOf('glow-tail-rim'), 'tail');
+      expect(art.chainOf('glow-rim-l'), 'ear-l');
+      expect(art.chainOf('glow-rim-r'), 'ear-r');
+    }
+  });
+
+  testWidgets('it goes from pose to pose as a cat does', (tester) async {
+    Future<List<String>> to(
+      MascotPose pose, [
+      MascotFacing facing = MascotFacing.left,
+    ]) async {
+      await _show(tester, MascotView(pose: pose, facing: facing, size: 200));
+      return _stops(tester, 4);
+    }
+
+    expect(await to(MascotPose.sitting), ['rest idle']);
+    expect(await to(MascotPose.asleep), ['asleep asleep']);
+    expect(await to(MascotPose.sitting), ['drowsy calm', 'rest idle']);
+    expect(await to(MascotPose.hidden), ['hidden null']);
+    expect(await to(MascotPose.peeking), ['peek idle']);
+    expect(await to(MascotPose.walking, MascotFacing.right), [
+      'seat-right side-idle-right',
+      'stand-right side-idle-right',
+      'stand-right walk-right',
+    ]);
+    expect(await to(MascotPose.walking), [
+      'stand-right side-idle-right',
+      'stand side-idle',
+      'stand walk',
+    ]);
+    expect(await to(MascotPose.standing), ['stand side-idle']);
+    expect(await to(MascotPose.drowsy), ['drowsy calm']);
+    expect(await to(MascotPose.standing), ['stand side-idle']);
+    expect(await to(MascotPose.sitting), ['seat side-idle', 'rest idle']);
+  });
+
+  testWidgets('a hand that stays pets it, on the tail it does not, and it goes '
+      'back to its pose', (tester) async {
+    await _show(tester, const MascotView(pose: MascotPose.asleep, size: 200));
+    await tester.pump(const Duration(seconds: 1));
+    final hand = await tester.startGesture(_head);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(await _stops(tester, 3), ['drowsy calm', 'petted calm']);
+    await hand.up();
+    expect(await _stops(tester, 3), ['petted calm', 'asleep asleep']);
+
+    await _show(tester, const MascotView(size: 200));
+    await _stops(tester, 4);
+    final swing = _player(tester).swingOf('tail');
+    final tail = await tester.startGesture(_at(170, 135));
+    var furthest = 0.0;
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      for (final angle in swing.angles) {
+        furthest = math.max(furthest, angle.abs());
+      }
+    }
+    // By itself it sways 11 degrees.
+    expect(furthest, greaterThan(15));
+    expect(await _stops(tester, 1), ['rest idle']);
+    await tail.up();
+  });
+
+  testWidgets('a tap and the trick get an answer while it sits, then it lies '
+      'down again', (tester) async {
+    final controller = MascotController();
+    var taps = 0;
+    await _show(
+      tester,
+      MascotView(
+        pose: MascotPose.asleep,
+        size: 200,
+        controller: controller,
+        onTap: () => taps++,
+        semanticLabel: 'Bubbles',
+      ),
+    );
+    for (final ask in [
+      () => tester.tapAt(_head),
+      () async => controller.trick(),
+    ]) {
+      await ask();
+      await tester.pump();
+      var played = false;
+      final stops = <String>{};
+      for (var i = 0; i < 400; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+        final (:state, :loop) = _does(tester);
+        stops.add(state!);
+        played |= _player(tester).playing;
+        if (_player(tester).playing) expect(loop, 'idle');
+      }
+      expect(played, isTrue);
+      expect(stops, {'drowsy', 'rest', 'asleep'});
+      expect(_does(tester).state, 'asleep');
+    }
+    expect(taps, 1);
+
+    // Beside the cat there is nothing to tap.
+    await tester.tapAt(_at(4, 4));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(taps, 1);
+  });
+
+  testWidgets('its eyes follow the mouse while they are open', (tester) async {
+    Future<void> show(MascotPose pose) =>
+        _show(tester, MascotView(pose: pose, size: 200, followPointer: true));
+    await show(MascotPose.sitting);
+    await tester.pump(const Duration(seconds: 1));
+    final rest = _eyes(tester);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(_at(500, 84));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(_eyes(tester) - rest, closeTo(2.4, .3));
+    await show(MascotPose.asleep);
+    await tester.pump(const Duration(seconds: 3));
+    final shut = _eyes(tester);
+    await mouse.moveTo(_at(-300, 84));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(_eyes(tester), closeTo(shut, .3));
+  });
+
+  testWidgets('with less motion it is there at once and still', (tester) async {
+    final controller = MascotController();
+    Future<void> show(MascotPose pose, {bool dark = false}) => _show(
+      tester,
+      MascotView(pose: pose, size: 200, controller: controller),
+      reduced: true,
+      dark: dark,
+    );
+    await show(MascotPose.asleep);
+    final bubbles = _player(tester).art;
+    await show(MascotPose.walking);
+    expect(_does(tester), (state: 'stand', loop: 'walk'));
+    controller.trick();
+    await tester.tapAt(_head);
+    await tester.pumpAndSettle();
+    expect(_does(tester).state, 'stand');
+    expect(tester.binding.hasScheduledFrame, isFalse);
+
+    // The dark theme has the other cat.
+    await show(MascotPose.walking, dark: true);
+    await tester.pumpAndSettle();
+    expect(_player(tester).art, isNot(same(bubbles)));
+  });
+}

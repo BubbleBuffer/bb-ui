@@ -27,6 +27,13 @@ const _settledWithin = 3.0;
 /// How many numbers of a place say where a part is.
 const _xAndY = 2;
 
+/// How a part goes to where it is shifted: softly, and not past it.
+const _shiftStiffness = 200.0;
+final _shifting = SpringDescription.withDampingRatio(
+  mass: 1,
+  stiffness: _shiftStiffness,
+);
+
 /// Two times this close are the same.
 const _rounding = 1e-9;
 
@@ -67,6 +74,9 @@ class MotionPlayer extends ChangeNotifier {
   Playing? _action;
   MotionAction? _waiting;
   final _loops = <PlayingLoop>[];
+
+  /// How far parts are moved from outside, by their id.
+  final _shifts = <String, NumberGroup>{};
 
   /// Since when the loops are stopped, and the chains they drive with them.
   double? _heldAt;
@@ -184,6 +194,7 @@ class MotionPlayer extends ChangeNotifier {
     for (final swing in _swings.values) {
       swing.rest();
     }
+    _shifts.clear();
     _state = name;
     _order = state.order;
     _reorders = const [];
@@ -242,6 +253,17 @@ class MotionPlayer extends ChangeNotifier {
     _wake();
   }
 
+  /// Moves [parts] softly to [by] from where the state, the action and the
+  /// loops have them, until another shift. It does not count for an edge.
+  void shift(Iterable<String> parts, Offset by) {
+    for (final part in parts) {
+      (_shifts[part] ??= NumberGroup([0, 0])).go(_time, [
+        (at: _time, target: [by.dx, by.dy], spring: _shifting),
+      ]);
+    }
+    _wake();
+  }
+
   // ---- What there is to see.
 
   /// How [chain] is bent.
@@ -249,6 +271,9 @@ class MotionPlayer extends ChangeNotifier {
 
   /// Whether other states still come first.
   bool get passing => _route.isNotEmpty;
+
+  /// Whether an action plays, or waits until the state is reached.
+  bool get playing => _action != null || _waiting != null;
 
   /// The name of the order the parts are painted in, and their numbers in it.
   String? get order => _order;
@@ -262,6 +287,7 @@ class MotionPlayer extends ChangeNotifier {
       _reorders.isNotEmpty ||
       (_loops.isNotEmpty && _heldAt == null) ||
       _groups.any((group) => group.moving) ||
+      _shifts.values.any((shift) => shift.moving) ||
       _swings.entries.any((e) => !e.value.resting && !_stopped(e.key));
 
   /// Where the parts are now, by their number.
@@ -278,6 +304,9 @@ class MotionPlayer extends ChangeNotifier {
     for (final loop in _loops) {
       final keys = loop.keys.at(track.id, loop.progressAt(_loopTime));
       if (keys != null) pose = pose.under(keys, loop.shareAt(_loopTime));
+    }
+    if (_shifts[track.id]?.values case final by?) {
+      pose = pose.under(PartPose(x: by[0], y: by[1]));
     }
     return pose;
   }
@@ -344,7 +373,7 @@ class MotionPlayer extends ChangeNotifier {
     _time = _before + secondsOf(elapsed);
     _advance(_time);
     _swing(_time - last);
-    for (final group in _groups) {
+    for (final group in _groups.followedBy(_shifts.values)) {
       group.step(_time);
     }
     _reorder(_time);

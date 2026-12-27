@@ -1,0 +1,25 @@
+name: bb_mascots
+description: Bubbles and Baron, the house cats, with their poses and what they do when they are touched.
+version: 0.42.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  bb_ui:
+    path: ../bb_ui
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # Named by package, so that the key is the same here and in an app.
+  assets:
+    - packages/bb_mascots/art/bubbles.json
+    - packages/bb_mascots/art/baron.json

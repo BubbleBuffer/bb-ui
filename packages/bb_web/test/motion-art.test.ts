@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import * as arts from '../src/generated/motions.ts';
 import { createMotion, createMotionArt, type MotionArt } from '../src/motion/motion-art.ts';
+import { page } from './page.ts';
 
 const { bell } = arts;
 const channels = ['x', 'y', 'rotate', 'scaleX', 'scaleY', 'opacity', 'drawn'] as const;
@@ -122,48 +123,6 @@ test('chains swing as the shared samples say, poked and driven by a loop', () =>
   }
 });
 
-/** Just enough of a page to draw in. Its window shows a view box mirrored, at twice the size, 100 from the left. */
-function page() {
-  const frames: ((at: number) => void)[] = [];
-  const setting = { matches: false, addEventListener: (_: string, f: () => void) => (it.changed = f), removeEventListener: () => (it.changed = () => {}) };
-  const defaultView = { matchMedia: () => setting, requestAnimationFrame: (f: (at: number) => void) => frames.push(f), cancelAnimationFrame: () => (frames.length = 0) };
-  const element = () => ({
-    namespaceURI: 'http://www.w3.org/2000/svg',
-    ownerDocument: { defaultView, createElementNS: element },
-    attributes: new Map<string, string>(),
-    children: [] as unknown[],
-    parentNode: null as unknown,
-    setAttribute(k: string, v: string) { this.attributes.set(k, v); },
-    removeAttribute(k: string) { this.attributes.delete(k); },
-    append(c: { parentNode: unknown }) {
-      if (this.children.includes(c)) this.children.splice(this.children.indexOf(c), 1);
-      this.children.push(c);
-      c.parentNode = this;
-    },
-    remove() {},
-    // Of a transform only the moves count.
-    getScreenCTM() {
-      const moves = [...(this.attributes.get('transform') ?? '').matchAll(/translate\((\S+) (\S+)\)/g)];
-      const [x, y] = [1, 2].map((i) => moves.reduce((sum, m) => sum + Number(m[i]), 0));
-      return { a: -2, b: 0, c: 0, d: 2, e: 100 - 2 * x!, f: 2 * y! };
-    },
-    isPointInStroke: () => false,
-    // Curves count as lines through their points.
-    isPointInFill({ x, y }: { x: number; y: number }) {
-      const n = this.attributes.get('d')!.match(/-?[\d.]+/g)!.map(Number);
-      let inside = false;
-      for (let i = 0, j = n.length - 2; i < n.length; j = i, i += 2) {
-        const [ax, ay, bx, by] = [n[i]!, n[i + 1]!, n[j]!, n[j + 1]!];
-        if (ay > y !== by > y && x < ax + ((bx - ax) * (y - ay)) / (by - ay)) inside = !inside;
-      }
-      return inside;
-    },
-  });
-  let at = 0;
-  const it = { setting, frames, element, changed: () => {}, frame: () => frames.splice(0).forEach((f) => f((at += 20))) };
-  return it;
-}
-
 test('a poke swings the part under the pointer and rings out; with less motion it does nothing', () => {
   const { setting, frames, frame, element } = page();
   const host = element();
@@ -188,6 +147,24 @@ test('a poke swings the part under the pointer and rings out; with less motion i
   assert.equal(frames.length, 0, 'no more frames');
   assert.equal(tassel.attributes.get('d'), rest);
   assert.throws(() => drawn.poke('gone', 0, 0), /no chain "gone"/);
+});
+
+test('a shifted part goes there softly and leaves its edge', () => {
+  const art = read('motion/lantern-fold.json') as MotionArt;
+  const m = createMotion(art, 'boxed');
+  const at = (t: number) => {
+    const { values, edges, moving } = m.at(t);
+    return { x: values[3]![0], y: values[3]![1], edges, moving };
+  };
+  const rest = at(0);
+  // The glass says where its edge is.
+  m.shift(['glass'], 10, -5, 0);
+  const soon = at(0.05).x - rest.x;
+  assert.ok(soon > 1 && soon < 9, `${soon}`);
+  const there = at(3);
+  assert.ok(Math.hypot(there.x - rest.x - 10, there.y - rest.y + 5) < 0.01);
+  assert.deepEqual([there.edges, there.moving], [rest.edges, false]);
+  assert.throws(() => m.shift(['gone'], 0, 0, 3), /no part "gone"/);
 });
 
 test('a lantern goes into its box behind the edge, and then no more frames come', () => {

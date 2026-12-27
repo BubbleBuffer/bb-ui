@@ -7,6 +7,11 @@
   "type": "module",
   "main": "./dist/bb-web.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/bb-web.js" },
+    "./mascots": { "types": "./dist/mascots/mascots.d.ts", "default": "./dist/mascots.js" },
+    "./*": "./*"
+  },
   "files": [
     "dist"
   ],

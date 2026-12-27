@@ -13,6 +13,7 @@ workspace:
   - packages/bb_ui_testing
   - packages/bb_app
   - packages/bb_files
+  - packages/bb_mascots
   - apps/gallery
   - apps/agent_gallery
   - apps/mockups

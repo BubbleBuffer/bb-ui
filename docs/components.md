@@ -2419,6 +2419,33 @@ Also: MotionArt, MotionArtController, MotionArtTouch
   <img src="../apps/gallery/test/goldens/components/MotionArtView/other-ink-and-accent_light.png" alt="MotionArtView, Other ink and accent">
 </picture>
 
+## Mascots
+
+### MascotView
+
+Bubbles or Baron in a pose. They answer a tap, can be petted and do a trick.
+
+#### The one that fits the theme
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MascotView/the-one-that-fits-the-theme_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MascotView/the-one-that-fits-the-theme_light.png" alt="MascotView, The one that fits the theme">
+</picture>
+
+#### bubbles
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MascotView/bubbles_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MascotView/bubbles_light.png" alt="MascotView, bubbles">
+</picture>
+
+#### baron
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/MascotView/baron_dark.png">
+  <img src="../apps/gallery/test/goldens/components/MascotView/baron_light.png" alt="MascotView, baron">
+</picture>
+
 ## Colours
 
 ### AppColors

@@ -1123,6 +1123,18 @@
       ]
     },
     {
+      "name": "MascotView",
+      "group": "mascots",
+      "groupTitle": "Mascots",
+      "summary": "Bubbles or Baron in a pose. They answer a tap, can be petted and do a trick.",
+      "also": [],
+      "examples": [
+        "The one that fits the theme",
+        "bubbles",
+        "baron"
+      ]
+    },
+    {
       "name": "AppColors",
       "group": "colours",
       "groupTitle": "Colours",

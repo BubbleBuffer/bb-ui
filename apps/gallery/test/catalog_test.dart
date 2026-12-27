@@ -108,6 +108,7 @@ void main() {
     for (final lib in const [
       '../../packages/bb_ui/lib',
       '../../packages/bb_tokens/lib',
+      '../../packages/bb_mascots/lib',
     ]) {
       final scan = scanWidgetCoverage(
         libPath: lib,
