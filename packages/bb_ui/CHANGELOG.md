@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+Nothing changes without a call.
+
+- `package:bb_ui/code.dart`: `CodeView` shows a file with line numbers. It
+  searches, goes to a line, wraps, copies without the numbers and shows errors,
+  warnings and changes at their lines. Only what is on screen is drawn and
+  coloured, so 20,000 lines open and scroll like twenty.
+- `package:bb_ui/code_languages.dart`: Dart, Rust, Lua, JavaScript, TypeScript,
+  JSON, YAML, TOML, Markdown, shell, PowerShell, Python, C, C++, Kotlin, HTML and
+  CSS. An app gives the ones it wants with `CodeLanguages` and carries only those.
+- `CodeBlock` and `DiffView` below a `CodeLanguages` are coloured. Without one
+  they look as before.
+
 ## 0.45.0
 
 Nothing changes without a call.

@@ -1,6 +1,6 @@
 # CodeBlock
 
-A fenced code block: mono text on a `surface2` well that scrolls sideways. It has no syntax colours; a host that wants them supplies its own `MarkdownRenderer`.
+A fenced code block: mono text on a `surface2` well that scrolls sideways. Below a `CodeLanguages` that holds its language it is [coloured](../../../code.md); without one it is plain.
 
 ```dart
 import 'package:bb_ui/chat.dart';
@@ -13,14 +13,14 @@ import 'package:bb_ui/chat.dart';
   <img alt="A three-line Rust function in mono type on a light grey well" src="shots/code_block-light.png">
 </picture>
 
-*Code block with a language: the standalone specimen `CodeBlock(..., language: 'rust')`. The language is not drawn; it appears only in the semantics label.*
+*Code block with a language: the standalone specimen `CodeBlock(..., language: 'rust')`. The language's name is not drawn; it is in the semantics label.*
 
 ## Parameters
 
 | Parameter | Type | Notes |
 |---|---|---|
 | `code` | `String` | Required, positional. The code, without the fences. |
-| `language` | `String?` | The info string after the opening fence. Used only in the semantics label: `Code, <language>`. |
+| `language` | `String?` | The info string after the opening fence. Picks the language's colours, and is in the semantics label: `Code, <language>`. |
 
 ## Theme roles
 

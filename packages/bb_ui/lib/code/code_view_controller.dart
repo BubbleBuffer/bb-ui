@@ -162,11 +162,14 @@ class CodeViewController extends ChangeNotifier {
 
   // --- Places.
 
-  /// Goes to the line with this number; the first is 1.
+  /// Goes to the line with this number, and selects it; the first is 1.
   void goToLine(int number) {
     final line = (number - 1).clamp(0, _lines.length - 1);
-    _selection = CodeSelection.at(CodePosition(line, 0));
-    _host?.reveal(_selection.extent);
+    _selection = CodeSelection(
+      CodePosition(line, 0),
+      CodePosition(line, _lines[line].length),
+    );
+    _host?.reveal(_selection.base);
     notifyListeners();
   }
 

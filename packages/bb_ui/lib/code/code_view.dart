@@ -95,6 +95,9 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   late bool _wrap = widget.wrap;
   _Bar? _bar;
 
+  /// Opening the bar again starts it anew: with the selected word, and focused.
+  int _opened = 0;
+
   @override
   void initState() {
     super.initState();
@@ -348,8 +351,10 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
   // --- The bar.
 
   @override
-  void openBar({required bool line}) =>
-      setState(() => _bar = line ? _Bar.line : _Bar.find);
+  void openBar({required bool line}) => setState(() {
+    _bar = line ? _Bar.line : _Bar.find;
+    _opened++;
+  });
 
   void _closeBar() {
     setState(() => _bar = null);
@@ -978,7 +983,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
                 if (widget.toolbar) ...[_toolbar(context), const HLine()],
                 if (bar != null) ...[
                   CodeFindBar(
-                    key: ValueKey(bar),
+                    key: ValueKey(_opened),
                     controller: _controller,
                     line: bar == _Bar.line,
                     initial: bar == _Bar.find ? _searchFor : '',

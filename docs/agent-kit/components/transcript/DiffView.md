@@ -1,6 +1,6 @@
 # DiffView
 
-A file diff: one row per line, added lines on the constructive tint, removed lines on the danger tint with the text struck through, context on the surface-2 well. It is the body that a file edit row opens into.
+A file diff: one row per line, added lines on the constructive tint, removed lines on the danger tint with the text struck through, context on the surface-2 well. It is the body that a file edit row opens into. Below a `CodeLanguages` that holds the file's language the code is [coloured](../../../code.md).
 
 ```dart
 import 'package:bb_ui/chat.dart';
@@ -31,6 +31,8 @@ Line types (`DiffOp`):
 | `add` | `constructive` | `constructiveInk` | `+` |
 | `del` | `danger` | `dangerInk`, struck through | `−` |
 | `ctx` | `surface2` | `muted` | none (faint) |
+
+With colours, plain text is `ink` on every row, and each colour is made readable on its row's fill. The removed and the added lines of a hunk are read apart, so that a comment opened in one does not colour the other.
 
 An empty line is drawn as a space, so the row keeps its height. A hunk break is a 16 px row on `surface2` with a faint `…`; it is indented to clear the gutter (44 px, or 8 px without numbers).
 

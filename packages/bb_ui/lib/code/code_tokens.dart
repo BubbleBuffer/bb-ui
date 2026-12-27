@@ -89,6 +89,9 @@ abstract final class CodeSizes {
   /// How strong the other places a search found are tinted.
   static const double foundTint = .55;
 
+  /// The same for the one it stands at, in the attention ink.
+  static const double currentTint = .5;
+
   /// The least number of characters in a wrapped row.
   static const int columns = 12;
 

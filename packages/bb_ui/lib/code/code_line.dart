@@ -93,8 +93,22 @@ class CodeLineStyle {
   );
   static const _shown = '\ufffd', _tab = 0x09;
 
-  /// The row's text as spans. Every character keeps its place: a tab is a
-  /// space with room behind it.
+  /// How many spaces the tab at [at] is drawn as.
+  static int _spacesOf(String line, CodeRow row, int at) {
+    final before = CodeRows.cells(line, row.start, at);
+    return CodeRows.tab - before % CodeRows.tab;
+  }
+
+  /// The place in the drawn text of [column], which a tab before it moves on.
+  static int _drawnAt(String line, CodeRow row, int column) {
+    var at = column - row.start;
+    for (var i = row.start; i < column; i++) {
+      if (line.codeUnitAt(i) == _tab) at += _spacesOf(line, row, i) - 1;
+    }
+    return at;
+  }
+
+  /// The row's text as spans.
   TextSpan _spans(
     String line,
     CodeRow row,
@@ -128,10 +142,8 @@ class CodeLineStyle {
         ..add(start)
         ..add(end);
     }
-    final tabs = <int>[];
     for (var i = row.start; i < row.end; i++) {
       if (line.codeUnitAt(i) == _tab) {
-        tabs.add(i);
         cuts
           ..add(i)
           ..add(i + 1);
@@ -152,6 +164,14 @@ class CodeLineStyle {
       colors,
       background: Color.alphaBlend(foundFill, behind ?? colors.bgSecondary),
     );
+    final currentFill = _thin(
+      KitInks.of(colors).attention,
+      CodeSizes.currentTint,
+    );
+    final currentOn = CodeColors.of(
+      colors,
+      background: Color.alphaBlend(currentFill, behind ?? colors.bgSecondary),
+    );
     final spans = <InlineSpan>[];
     var run = 0;
     for (var i = 0; i + 1 < at.length; i++) {
@@ -163,7 +183,9 @@ class CodeLineStyle {
       final inSelection = selection != null && start >= from && end <= to;
       final inFound = places.any((p) => start >= p.$1 && end <= p.$2);
       final isTab = line.codeUnitAt(start) == _tab;
-      final (palette, fill) = inSelection
+      final (palette, fill) = inSelection && inFound
+          ? (currentOn, currentFill)
+          : inSelection
           ? (selected, colors.textSelection)
           : inFound
           ? (foundOn, foundFill)
@@ -171,18 +193,9 @@ class CodeLineStyle {
       spans.add(
         TextSpan(
           text: isTab
-              ? ' '
+              ? ' ' * _spacesOf(line, row, start)
               : line.substring(start, end).replaceAll(_hidden, _shown),
-          style: TextStyle(
-            color: palette[token],
-            backgroundColor: fill,
-            letterSpacing: isTab
-                ? (CodeRows.cells(line, row.start, end) -
-                          CodeRows.cells(line, row.start, start) -
-                          1) *
-                      cell
-                : null,
-          ),
+          style: TextStyle(color: palette[token], backgroundColor: fill),
         ),
       );
     }
@@ -242,17 +255,31 @@ class CodeLineStyle {
     line,
     row,
     (painter) => painter
-        .getOffsetForCaret(TextPosition(offset: column - row.start), Rect.zero)
+        .getOffsetForCaret(
+          TextPosition(offset: _drawnAt(line, row, column)),
+          Rect.zero,
+        )
         .dx,
   );
 
   /// The column next to [x] in a row.
-  int columnAt(String line, CodeRow row, double x) => _laidOut(
-    line,
-    row,
-    (painter) =>
-        row.start + painter.getPositionForOffset(Offset(x, height / 2)).offset,
-  );
+  int columnAt(String line, CodeRow row, double x) {
+    final drawn = _laidOut(
+      line,
+      row,
+      (painter) => painter.getPositionForOffset(Offset(x, height / 2)).offset,
+    );
+    var column = row.start, at = 0;
+    while (column < row.end) {
+      final wide = line.codeUnitAt(column) == _tab
+          ? _spacesOf(line, row, column)
+          : 1;
+      if (at + (wide + 1) ~/ 2 > drawn) break;
+      at += wide;
+      column++;
+    }
+    return column;
+  }
 }
 
 /// The start of a row: its line's number and mark.

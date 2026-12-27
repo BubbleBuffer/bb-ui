@@ -50,6 +50,8 @@ class _CodeFindBarState extends State<CodeFindBar> {
   @override
   void initState() {
     super.initState();
+    // `autofocus` leaves the focus with the code when it is there.
+    _focus.requestFocus();
     if (!widget.line && widget.initial.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _view.find(widget.initial);
@@ -115,7 +117,6 @@ class _CodeFindBarState extends State<CodeFindBar> {
             child: Field(
               controller: _text,
               focusNode: _focus,
-              autofocus: true,
               autocorrect: false,
               mono: !widget.line,
               size: size,
