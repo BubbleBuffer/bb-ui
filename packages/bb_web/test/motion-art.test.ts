@@ -7,41 +7,75 @@ import { createMotion, createMotionArt, type MotionArt } from '../src/motion/mot
 const { bell } = arts;
 const channels = ['x', 'y', 'rotate', 'scaleX', 'scaleY', 'opacity', 'drawn'] as const;
 
+const neutral = [0, 0, 0, 1, 1, 1, 1];
+
+type Change = { at: number; state?: string; action?: string; loop?: string | null; jump?: string; poke?: { chain: string; x: number; y: number; force: number } };
+type Numbers = Partial<Record<(typeof channels)[number] | 'strokeWidth', number>>;
+interface Sample {
+  t: number;
+  parts: Record<string, Numbers & { pivot?: number[]; fill?: number[]; hidden?: boolean }>;
+  /** Only in files for outlines, and there `parts` has only what differs. */
+  points?: Record<string, number[]>;
+  passing?: boolean;
+  edges?: (number | null)[];
+  order?: string | null;
+}
 interface Samples {
   tolerance: number;
-  cases: {
-    name: string;
-    start: string;
-    changes: ({ at: number } & ({ state: string } | { action: string } | { loop: string | null }))[];
-    samples: { t: number; parts: Record<string, Partial<Record<(typeof channels)[number], number>>> }[];
-  }[];
+  cases: { name: string; start: string; changes: Change[]; samples: Sample[] }[];
 }
 
 const read = (file: string) => JSON.parse(fs.readFileSync(new URL(`../../../parity/${file}`, import.meta.url), 'utf8')) as unknown;
+const bytes = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
-function follows(art: MotionArt, file: string) {
+/** Plays the cases of a file, with frames in between when `fps` is given. */
+function follows(art: MotionArt, file: string, fps?: number) {
   const { tolerance, cases } = read(file) as Samples;
   assert.ok(cases.length > 0);
   for (const run of cases) {
     const m = createMotion(art, run.start);
     const waiting = [...run.changes];
-    for (const { t, parts } of run.samples) {
+    let frame = 0;
+    const until = (t: number) => {
+      for (; fps && frame / fps < t; frame++) m.at(frame / fps);
+    };
+    for (const { t, parts, points, passing, edges, order } of run.samples) {
       while (waiting[0] && waiting[0].at <= t) {
-        const change = waiting.shift()!;
-        if ('action' in change) m.play(change.action, change.at);
-        else if ('loop' in change) m.loop(change.loop, change.at);
-        else m.to(change.state, change.at);
+        const { at, state, action, loop, jump, poke } = waiting.shift()!;
+        until(at);
+        if (state !== undefined) m.to(state, at);
+        if (action !== undefined) m.play(action, at);
+        if (loop !== undefined) m.loop(loop, at);
+        if (jump !== undefined) m.jump(jump);
+        if (poke) m.poke(poke.chain, poke.x, poke.y, poke.force, at);
       }
-      const { values } = m.at(t);
-      for (const [id, want] of Object.entries(parts)) {
-        const row = values[art.parts.findIndex((p) => p.id === id)]!;
-        channels.forEach((channel, i) => {
-          const value = want[channel];
-          if (value !== undefined) assert.ok(Math.abs(row[i]! - value) <= tolerance, `${art.name}: ${run.name}, ${t} s, ${id} ${channel}: ${row[i]} is not ${value}`);
+      until(t);
+      const now = m.at(t);
+      const close = (got: readonly number[], want: readonly number[], what: string, within = tolerance) => {
+        assert.equal(got.length, want.length, what);
+        want.forEach((v, i) => assert.ok(Math.abs(got[i]! - v) <= within, `${art.name}: ${run.name}, ${t} s, ${what} ${i}: ${got[i]} is not ${v}`));
+      };
+      art.parts.forEach((p, i) => {
+        const want = parts[p.id] ?? {};
+        channels.forEach((channel, c) => {
+          const value = want[channel] ?? (points && neutral[c]);
+          if (value !== undefined) close([now.values[i]![c]!], [value], `${p.id} ${channel}`);
         });
-      }
+        if (!points) return;
+        const { pivot, strokeWidth, fill, hidden } = now.paint[i]!;
+        close(pivot, want.pivot ?? p.pivot!, `${p.id} pivot`);
+        close([strokeWidth], [want.strokeWidth ?? p.strokeWidth ?? 0], `${p.id} strokeWidth`);
+        if (fill?.startsWith('rgb')) close(fill.match(/\d+/g)!.map(Number), want.fill ?? bytes(p.fill!), `${p.id} fill`, 1);
+        else assert.deepEqual([fill, want.fill], [p.fill, undefined]);
+        assert.equal(hidden, want.hidden ?? false, `${run.name}, ${t} s, ${p.id} hidden`);
+      });
+      if (!points) continue;
+      for (const [id, want] of Object.entries(points)) close(m.points(id), want, `points of ${id}`);
+      assert.equal(m.passing(), passing, `${run.name}, ${t} s, passing`);
+      assert.deepEqual(now.order, order == null ? art.parts.map((p) => p.id) : art.orders![order], `${run.name}, ${t} s`);
+      edges!.forEach((want, i) => (want === null ? assert.equal(now.edges[i], null) : close([now.edges[i]!], [want], `edge ${i}`)));
     }
-    assert.equal(m.at(9).moving, false);
+    assert.equal(m.at(9).moving, false, `${run.name} ends`);
   }
 }
 
@@ -55,6 +89,10 @@ test('an artwork moves as the shared samples say, a loop, a state and an action 
   follows(lantern, 'motion/lantern.together.samples.json');
 });
 
+test('outlines, orders, edges and transitions move as the shared samples say, whatever the frame rate', () => {
+  for (const fps of [undefined, 60, 23]) follows(read('motion/lantern-fold.json') as MotionArt, 'motion/lantern-fold.samples.json', fps);
+});
+
 test('chains swing as the shared samples say, poked and driven by a loop', () => {
   const art = read('motion/lantern-tassel.json') as MotionArt;
   const { chains } = read('motion/lantern-tassel.samples.json') as {
@@ -63,7 +101,7 @@ test('chains swing as the shared samples say, poked and driven by a loop', () =>
   assert.deepEqual(chains.map((run) => run.loop), [undefined, 'wind']);
   for (const { chain, poke, loop, samples } of chains) {
     const m = createMotion(art);
-    const outlines = Object.fromEntries(art.parts.map((p) => [p.id, m.outline(p.id, p.d)]));
+    const outlines = Object.fromEntries(art.parts.map((p) => [p.id, m.outline(p.id, p.d!)]));
     if (poke) m.poke(chain, poke.x, poke.y, poke.force, 0);
     if (loop) m.loop(loop, 0);
     const near = (got: readonly number[], want: readonly number[], what: string) => {
@@ -76,18 +114,6 @@ test('chains swing as the shared samples say, poked and driven by a loop', () =>
       for (const [id, want] of Object.entries(parts)) near(outlines[id]!().match(/-?[\d.]+/g)!.map(Number), want, `${t} s, ${id}`);
     }
   }
-});
-
-test('an action plays on top of the state and ends neutral', () => {
-  const m = createMotion(bell);
-  const rest = m.at(0).values;
-  m.play('ring', 0);
-  const [clapper, body] = m.at(0.18).values;
-  const [clapperAfter, bodyAfter] = m.at(0.216).values;
-  assert.ok(Math.abs(body![2] - 15) < 1e-6);
-  assert.ok(bodyAfter![2] < body![2] && clapperAfter![2] > clapper![2], 'the clapper lags');
-  assert.equal(m.at(0.5).moving, true);
-  assert.deepEqual(m.at(0.9), { values: rest, moving: false });
 });
 
 /** Just enough of a page to draw in. Its window shows a view box mirrored, at twice the size, 100 from the left. */
@@ -103,7 +129,11 @@ function page() {
     parentNode: null as unknown,
     setAttribute(k: string, v: string) { this.attributes.set(k, v); },
     removeAttribute(k: string) { this.attributes.delete(k); },
-    append(c: { parentNode: unknown }) { this.children.push(c); c.parentNode = this; },
+    append(c: { parentNode: unknown }) {
+      if (this.children.includes(c)) this.children.splice(this.children.indexOf(c), 1);
+      this.children.push(c);
+      c.parentNode = this;
+    },
     remove() {},
     getScreenCTM: () => ({ a: -2, b: 0, c: 0, d: 2, e: 100, f: 0 }),
     isPointInStroke: () => false,
@@ -149,6 +179,31 @@ test('a poke swings the part under the pointer and rings out; with less motion i
   assert.throws(() => drawn.poke('gone', 0, 0), /no chain "gone"/);
 });
 
+test('a lantern goes into its box behind the edge, and then no more frames come', () => {
+  const { frames, frame, element } = page();
+  const host = element();
+  const drawn = createMotionArt(host as unknown as Element, read('motion/lantern-fold.json') as MotionArt);
+  type Item = ReturnType<typeof element>;
+  const children = () => (host.children[0] as Item).children as Item[];
+  const item = (id: string) => children().find((c) => (c.children[0] as Item | undefined)?.attributes.get('data-part') === id)!;
+  const path = (id: string) => item(id).children[0] as Item;
+  assert.equal(item('glass').attributes.has('clip-path'), false);
+  assert.ok(path('glow').attributes.get('clip-path'));
+  // The glow is in front of the glass there, but cut to it.
+  assert.equal(drawn.touchAt({ clientX: 100 - 2 * 50, clientY: 2 * 44 }).part, 'glass');
+
+  drawn.to('boxed');
+  frame();
+  assert.ok(children().indexOf(item('ribbon')) > children().indexOf(item('door')), 'the order of the move');
+  for (let i = 0; i < 500 && frames.length; i++) frame();
+  assert.equal(frames.length, 0);
+  const cut = children().find((c) => `url(#${c.attributes.get('id')})` === item('glass').attributes.get('clip-path'))!.children[0] as Item;
+  assert.equal(Number(cut.attributes.get('y')) + Number(cut.attributes.get('height')), 96);
+  assert.equal(path('pleats').attributes.get('display'), 'none');
+  assert.equal(path('pleats').attributes.get('stroke-width'), '0.5');
+  assert.ok(children().indexOf(item('ribbon')) < children().indexOf(item('door')));
+});
+
 test('a loop stops when the system asks for less motion, and comes back', () => {
   const web = page();
   const { setting, frames, frame, element } = web;
@@ -162,12 +217,14 @@ test('a loop stops when the system asks for less motion, and comes back', () => 
 
   setting.matches = true;
   web.changed();
-  frame();
+  // It fades out.
+  for (let i = 0; i < 20 && frames.length; i++) frame();
   assert.equal(handle.attributes.has('transform'), false);
   assert.equal(frames.length, 0, 'no more frames');
 
   setting.matches = false;
   web.changed();
+  frame();
   frame();
   assert.equal(frames.length, 1);
   assert.ok(handle.attributes.has('transform'));
@@ -177,6 +234,18 @@ test('a loop stops when the system asks for less motion, and comes back', () => 
 test('unknown versions and names are refused', () => {
   assert.throws(() => createMotion({ ...bell, version: 2 as 1 }), /version 2/);
   assert.throws(() => createMotion(bell).to('gone', 0), /no state "gone"/);
+  const fold = read('motion/lantern-fold.json') as MotionArt;
+  const [ribbon, ...others] = fold.parts;
+  for (const [change, message] of [
+    [{ parts: [{ ...ribbon!, outline: 'gone' }, ...others] }, /no outline "gone"/],
+    [{ parts: [{ ...ribbon!, d: 'M0 0' }, ...others] }, /"ribbon" needs either d or outline/],
+    [{ outlines: { ...fold.outlines, glow: { shapes: { front: [0, 0, 1, 1], flat: [0, 0] } } } }, /"glow" do not have the same points/],
+    [{ orders: { ...fold.orders, left: ['gone'] } }, /no part "gone"/],
+    [{ states: { ...fold.states, hung: { order: 'gone' } } }, /no order "gone"/],
+    [{ transitions: [{ through: [{ state: 'gone', near: 1 }] }] }, /no state "gone"/],
+    [{ transitions: [{ outlines: { glow: [{ at: 0, shape: 'gone' }, { at: 1 }] } }] }, /no shape "gone"/],
+    [{ lead: undefined }, /needs a lead/],
+  ] as [Partial<MotionArt>, RegExp][]) assert.throws(() => createMotion({ ...fold, ...change }), message);
 });
 
 test('the engine is one file without imports', () => {
