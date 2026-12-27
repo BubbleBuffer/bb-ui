@@ -90,7 +90,13 @@ test('an artwork moves as the shared samples say, a loop, a state and an action 
 });
 
 test('outlines, orders, edges and transitions move as the shared samples say, whatever the frame rate', () => {
-  for (const fps of [undefined, 60, 23]) follows(read('motion/lantern-fold.json') as MotionArt, 'motion/lantern-fold.samples.json', fps);
+  const art = read('motion/lantern-fold.json') as MotionArt;
+  for (const fps of [undefined, 60, 23]) follows(art, 'motion/lantern-fold.samples.json', fps);
+  // An order that was due before the next move counts, though no frame showed it.
+  const m = createMotion(art);
+  m.to('flat', 0);
+  m.to('hung', 0.09);
+  assert.equal(m.at(0.1).order, art.orders!.folding);
 });
 
 test('chains swing as the shared samples say, poked and driven by a loop', () => {
@@ -189,6 +195,7 @@ test('a lantern goes into its box behind the edge, and then no more frames come'
   const path = (id: string) => item(id).children[0] as Item;
   assert.equal(item('glass').attributes.has('clip-path'), false);
   assert.ok(path('glow').attributes.get('clip-path'));
+  assert.equal(path('ribbon').attributes.get('d')!.replace(/[^A-Z]/g, ''), 'M' + 'C'.repeat(12), 'a curve');
   // The glow is in front of the glass there, but cut to it.
   assert.equal(drawn.touchAt({ clientX: 100 - 2 * 50, clientY: 2 * 44 }).part, 'glass');
 
