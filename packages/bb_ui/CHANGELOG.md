@@ -7,6 +7,7 @@ Nothing changes without a call.
 - `EdgeStrip.docked`: a flat bar along the bottom edge that fills the width. Its
   icons get narrower before it scrolls, and `below` puts a row of keys under
   them.
+- `EdgeStripButton.semanticLabel` is read instead of the label when it has both.
 - `showPopover` and `PopoverRoute` take `above` (open over the anchor, for a bar
   at the bottom) and `keepFocus` (the text field keeps the focus and the
   on-screen keyboard stays open).

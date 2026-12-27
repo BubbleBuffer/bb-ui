@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'ping_support.dart';
 
 const _phone = Size(360, 640);
+const _homeIndicator = 24.0;
 
 Future<void> _pump(WidgetTester tester, Widget child) async {
   tester.view.physicalSize = _phone;
@@ -38,6 +39,7 @@ void main() {
     addTearDown(field.dispose);
     addTearDown(text.dispose);
     final hits = <Object?>[];
+    tester.view.padding = const FakeViewPadding(bottom: _homeIndicator);
     await _pump(
       tester,
       Answer(
@@ -94,6 +96,10 @@ void main() {
     final strip = tester.getRect(find.byType(EdgeStrip));
     expect(strip.width, _phone.width);
     expect(strip.bottom, _phone.height);
+    expect(
+      tester.getRect(find.byType(EdgeStripButton).first).bottom,
+      _phone.height - _homeIndicator,
+    );
     expect(find.bySemanticsLabel('Scroll controls right'), findsNothing);
     await tester.tap(find.byType(EdgeStripButton).first);
     expect(hits, [0]);

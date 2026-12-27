@@ -825,12 +825,59 @@
       "name": "EdgeStrip",
       "group": "devices",
       "groupTitle": "Devices and session",
-      "summary": "The open strip of session controls at the top edge, grouped and scrollable.",
+      "summary": "The open strip of session controls at the top edge, grouped and scrollable, or a flat bar docked at the bottom edge.",
       "also": [
         "EdgeStripButton"
       ],
       "examples": [
-        "Groups"
+        "Groups",
+        "Docked, with keys"
+      ]
+    },
+    {
+      "name": "KeyButton",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "One key on the screen, which can repeat while it is held and tell when it is let go.",
+      "also": [],
+      "examples": [
+        "Label",
+        "Icon, repeats while held",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "LatchKey",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "A modifier key a person taps: off, on for the next key only, or locked.",
+      "also": [
+        "KeyLatch"
+      ],
+      "examples": [
+        "off",
+        "once",
+        "locked"
+      ]
+    },
+    {
+      "name": "KeyPad",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "Rows of keys that share the width evenly.",
+      "also": [],
+      "examples": [
+        "Rows"
+      ]
+    },
+    {
+      "name": "ArrowPad",
+      "group": "devices",
+      "groupTitle": "Devices and session",
+      "summary": "Four arrows in a cross that repeat while they are held, with places for five more keys.",
+      "also": [],
+      "examples": [
+        "With keys around the arrows"
       ]
     },
     {

@@ -1920,7 +1920,7 @@ A small tab at the top edge of a full screen showing the connection.
 
 ### EdgeStrip
 
-The open strip of session controls at the top edge, grouped and scrollable.
+The open strip of session controls at the top edge, grouped and scrollable, or a flat bar docked at the bottom edge.
 
 Also: EdgeStripButton
 
@@ -1929,6 +1929,87 @@ Also: EdgeStripButton
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeStrip/groups_dark.png">
   <img src="../apps/gallery/test/goldens/components/EdgeStrip/groups_light.png" alt="EdgeStrip, Groups">
+</picture>
+
+#### Docked, with keys
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeStrip/docked-with-keys_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EdgeStrip/docked-with-keys_light.png" alt="EdgeStrip, Docked, with keys">
+</picture>
+
+### KeyButton
+
+One key on the screen, which can repeat while it is held and tell when it is let go.
+
+#### Label
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyButton/label_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyButton/label_light.png" alt="KeyButton, Label">
+</picture>
+
+#### Icon, repeats while held
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyButton/icon-repeats-while-held_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyButton/icon-repeats-while-held_light.png" alt="KeyButton, Icon, repeats while held">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyButton/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyButton/disabled_light.png" alt="KeyButton, Disabled">
+</picture>
+
+### LatchKey
+
+A modifier key a person taps: off, on for the next key only, or locked.
+
+Also: KeyLatch
+
+#### off
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LatchKey/off_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LatchKey/off_light.png" alt="LatchKey, off">
+</picture>
+
+#### once
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LatchKey/once_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LatchKey/once_light.png" alt="LatchKey, once">
+</picture>
+
+#### locked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LatchKey/locked_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LatchKey/locked_light.png" alt="LatchKey, locked">
+</picture>
+
+### KeyPad
+
+Rows of keys that share the width evenly.
+
+#### Rows
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/KeyPad/rows_dark.png">
+  <img src="../apps/gallery/test/goldens/components/KeyPad/rows_light.png" alt="KeyPad, Rows">
+</picture>
+
+### ArrowPad
+
+Four arrows in a cross that repeat while they are held, with places for five more keys.
+
+#### With keys around the arrows
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ArrowPad/with-keys-around-the-arrows_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ArrowPad/with-keys-around-the-arrows_light.png" alt="ArrowPad, With keys around the arrows">
 </picture>
 
 ### MetricsPanel

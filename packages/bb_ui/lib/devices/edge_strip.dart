@@ -140,7 +140,8 @@ class EdgeTab extends StatelessWidget {
 /// the width, and its controls are as tall as a finger needs. Icons get
 /// narrower, down to `Sizes.dockItem`, before the bar scrolls. Its popovers open
 /// upward: `showPopover(..., above: true, keepFocus: true)`. A tap on it leaves
-/// a text field and its on-screen keyboard as they are.
+/// a text field and its on-screen keyboard as they are. Its colour runs on under
+/// what the system covers at the bottom edge (a home indicator).
 class EdgeStrip extends StatefulWidget {
   const EdgeStrip({super.key, required this.groups, this.pinLast = false})
     : docked = false,
@@ -343,7 +344,10 @@ class _EdgeStripState extends State<EdgeStrip> {
               border: Border(top: BorderSide(color: c.edge)),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(top: Stroke.hair),
+              padding: EdgeInsets.only(
+                top: Stroke.hair,
+                bottom: MediaQuery.paddingOf(context).bottom,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -526,7 +530,7 @@ class EdgeStripButton extends StatelessWidget {
   final Ico icon;
   final String? label;
 
-  /// The accessible name when there is no [label].
+  /// Read instead of the [label]; the name of a button without one.
   final String? semanticLabel;
   final bool selected;
   final bool signal;
@@ -546,7 +550,7 @@ class EdgeStripButton extends StatelessWidget {
       control: runtimeType,
       controlKey: key,
       label: label,
-      semanticLabel: label ?? semanticLabel,
+      semanticLabel: semanticLabel ?? label,
       icon: icon,
       touchTarget: false,
       selected: selected,
