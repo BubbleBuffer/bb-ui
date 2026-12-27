@@ -14,6 +14,15 @@ at is in the [0.46 migration guide](../../docs/migration-0.46.md).
   `radius` of `Pressable`, `Hover`, `Button.icon` and `MenuSurface` is read this
   way, and the focus ring and the outline of a failed action follow it.
 - The dashed outlines in the chat have cut corners as well.
+- `package:bb_ui/code.dart`: `CodeView` shows a file with line numbers. It
+  searches, goes to a line, wraps, copies without the numbers and shows errors,
+  warnings and changes at their lines. Only what is on screen is drawn and
+  coloured, so 20,000 lines open and scroll like twenty.
+- `package:bb_ui/code_languages.dart`: Dart, Rust, Lua, JavaScript, TypeScript,
+  JSON, YAML, TOML, Markdown, shell, PowerShell, Python, C, C++, Kotlin, HTML and
+  CSS. An app gives the ones it wants with `CodeLanguages` and carries only those.
+- `CodeBlock` and `DiffView` below a `CodeLanguages` are coloured. Without one
+  the text looks as before.
 
 Breaking:
 

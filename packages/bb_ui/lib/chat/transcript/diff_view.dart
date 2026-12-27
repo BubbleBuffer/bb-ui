@@ -2,12 +2,17 @@
 // the Scene D file preview (`.fl` rows in the mockup). Added lines sit on the
 // constructive tint, removed lines on the danger tint with the text struck
 // through, context on the surface-2 well. Numbers are the new file's; a
-// removed line has none.
+// removed line has none. The code has the colours of the file's language when
+// the app gives that one with CodeLanguages.
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
+import '../../code/code_language.dart';
+import '../../code/code_scope.dart';
+import '../../code/code_text.dart';
+import '../../code/code_tokens.dart';
 import '../shared/row_parts.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
@@ -63,7 +68,7 @@ FileDiff trimDiffContext(FileDiff diff, int context) {
       : diff;
 }
 
-class DiffView extends StatelessWidget {
+class DiffView extends StatefulWidget {
   const DiffView(this.diff, {super.key, this.lineNumbers = true});
 
   final FileDiff diff;
@@ -72,13 +77,61 @@ class DiffView extends StatelessWidget {
   final bool lineNumbers;
 
   @override
+  State<DiffView> createState() => _DiffViewState();
+}
+
+class _DiffViewState extends State<DiffView> {
+  FileDiff? _diff;
+  CodeLanguage? _language;
+
+  /// The runs of each hunk's lines; without a language there are none.
+  List<List<List<CodeRun>>> _runs = const [];
+
+  void _color(CodeLanguage? language) {
+    if (identical(_diff, widget.diff) && identical(_language, language)) return;
+    _diff = widget.diff;
+    _language = language;
+    _runs = [
+      if (language != null)
+        for (final hunk in widget.diff.hunks) _hunk(language, hunk.lines),
+    ];
+  }
+
+  /// The removed lines are read with the old text around them, the others with
+  /// the new one: a comment that is taken away colours nothing that stays.
+  static List<List<CodeRun>> _hunk(CodeLanguage language, List<DiffLine> all) {
+    CodeColoring read(DiffOp without) => language.color()
+      ..setLines([
+        for (final line in all)
+          if (line.op != without) line.text,
+      ]);
+    final before = read(DiffOp.add), after = read(DiffOp.del);
+    var old = 0, now = 0;
+    return [
+      for (final line in all)
+        switch (line.op) {
+          DiffOp.del => before.runs(old++),
+          DiffOp.add => after.runs(now++),
+          DiffOp.ctx => () {
+            old++;
+            return after.runs(now++);
+          }(),
+        },
+    ];
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final diff = widget.diff, lineNumbers = widget.lineNumbers;
+    _color(CodeLanguages.find(context, diff.path));
     final t = context.bb;
     final spec = t.typeScale.code;
     final rows = <Widget>[];
     for (var h = 0; h < diff.hunks.length; h++) {
       if (h > 0) rows.add(_Gap(lineNumbers: lineNumbers));
-      rows.addAll(_hunkRows(context, diff.hunks[h], spec));
+      rows.addAll(
+        _hunkRows(diff.hunks[h], _runs.isEmpty ? null : _runs[h], spec),
+      );
     }
     return Semantics(
       container: true,
@@ -107,10 +160,14 @@ class DiffView extends StatelessWidget {
     );
   }
 
-  List<Widget> _hunkRows(BuildContext context, DiffHunk hunk, TypeSpec spec) {
+  List<Widget> _hunkRows(
+    DiffHunk hunk,
+    List<List<CodeRun>>? runs,
+    TypeSpec spec,
+  ) {
     var n = hunk.newStart;
     final rows = <Widget>[];
-    for (final line in hunk.lines) {
+    for (final (i, line) in hunk.lines.indexed) {
       final number = switch (line.op) {
         DiffOp.del => null,
         _ => n,
@@ -119,9 +176,10 @@ class DiffView extends StatelessWidget {
       rows.add(
         _DiffRow(
           line: line,
+          runs: runs?[i],
           number: number,
           spec: spec,
-          lineNumbers: lineNumbers,
+          lineNumbers: widget.lineNumbers,
         ),
       );
     }
@@ -132,12 +190,16 @@ class DiffView extends StatelessWidget {
 class _DiffRow extends StatelessWidget {
   const _DiffRow({
     required this.line,
+    required this.runs,
     required this.number,
     required this.spec,
     required this.lineNumbers,
   });
 
   final DiffLine line;
+
+  /// Null without colours.
+  final List<CodeRun>? runs;
   final int? number;
   final TypeSpec spec;
   final bool lineNumbers;
@@ -152,6 +214,15 @@ class _DiffRow extends StatelessWidget {
       DiffOp.ctx => (t.surface2, t.muted, ''),
     };
     final text = line.text.isEmpty ? ' ' : line.text;
+    final runs = this.runs;
+    final code = CodeColors.of(t.colors, background: bg);
+    final style = monoStyle(spec, runs == null ? ink : code[CodeToken.plain])
+        .copyWith(
+          decoration: line.op == DiffOp.del
+              ? TextDecoration.lineThrough
+              : TextDecoration.none,
+          decorationThickness: Stroke.hair,
+        );
     return ColoredBox(
       color: bg,
       child: Padding(
@@ -180,16 +251,14 @@ class _DiffRow extends StatelessWidget {
                 style: monoStyle(spec, line.op == DiffOp.ctx ? t.faint : ink),
               ),
             ),
-            Text(
-              text,
-              softWrap: false,
-              style: monoStyle(spec, ink).copyWith(
-                decoration: line.op == DiffOp.del
-                    ? TextDecoration.lineThrough
-                    : TextDecoration.none,
-                decorationThickness: Stroke.hair,
+            if (runs == null || line.text.isEmpty)
+              Text(text, softWrap: false, style: style)
+            else
+              Text.rich(
+                TextSpan(children: codeSpans(text, runs, code)),
+                softWrap: false,
+                style: style,
               ),
-            ),
           ],
         ),
       ),
