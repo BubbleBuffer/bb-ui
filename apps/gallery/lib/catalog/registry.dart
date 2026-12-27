@@ -2,6 +2,7 @@ import 'catalog_model.dart';
 import 'sections/buttons_section.dart';
 import 'sections/canvas_section.dart';
 import 'sections/choices_section.dart';
+import 'sections/code_section.dart';
 import 'sections/devices_section.dart';
 import 'sections/dialogs_section.dart';
 import 'sections/editor_section.dart';
@@ -33,6 +34,7 @@ final List<CatalogSection> sections = [
   searchSection,
   devicesSection,
   editorSection,
+  codeSection,
   canvasSection,
   graphSection,
   navigationSection,

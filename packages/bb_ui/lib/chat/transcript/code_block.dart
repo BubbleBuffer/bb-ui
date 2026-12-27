@@ -1,6 +1,6 @@
-// A fenced code block: `pre.code` in the mockup. Plain mono text on the
-// surface-2 well, scrolling sideways; no syntax colours (a host that wants
-// them supplies its own MarkdownRenderer).
+// A fenced code block: `pre.code` in the mockup. Mono text on the surface-2
+// well, scrolling sideways, in the colours of its language when the app gives
+// that one with CodeLanguages.
 
 import 'package:flutter/widgets.dart';
 
@@ -8,6 +8,8 @@ import '../shared/row_parts.dart';
 
 import 'package:bb_ui/bb_ui.dart';
 
+import '../../code/code_scope.dart';
+import '../../code/code_text.dart';
 import '../theme/theme.dart';
 
 class CodeBlock extends StatelessWidget {
@@ -23,6 +25,8 @@ class CodeBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final lang = language;
+    final colored = CodeLanguages.find(context, lang?.split(' ').first);
+    final style = monoStyle(t.typeScale.code, t.ink);
     return Semantics(
       container: true,
       label: lang == null || lang.isEmpty ? 'Code' : 'Code, $lang',
@@ -39,11 +43,9 @@ class CodeBlock extends StatelessWidget {
               horizontal: Space.lg,
               vertical: Space.md,
             ),
-            child: Text(
-              code,
-              softWrap: false,
-              style: monoStyle(t.typeScale.code, t.ink),
-            ),
+            child: colored == null
+                ? Text(code, softWrap: false, style: style)
+                : CodeText(code, language: colored, style: style),
           ),
         ),
       ),

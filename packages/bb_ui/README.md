@@ -39,14 +39,15 @@ medium: ..., expanded: ...)`.
 ## Layout
 
 `lib/` has one folder per component group (`buttons/`, `choices/`, `canvas/`,
-`devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `graph/`, `icons/`,
-`layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`, `search/`
-and `status/`). `foundation/` holds the shared base every group builds on:
+`code/`, `devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `graph/`,
+`icons/`, `layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`,
+`search/` and `status/`). `foundation/` holds the shared base every group builds on:
 `Hover`, `Pressable`, `TouchArea`, `selection` and the local intents.
 
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
+`code.dart`, `code_languages.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
 `viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`,
 `feedback_sheet.dart` and `graph.dart`. Apps import only those public libraries, never a file inside a
@@ -63,6 +64,22 @@ marks one that waits for an answer.
 `Pressable` and `Hover` take the same `depth`. The face then sinks while it is
 pressed and springs back, for a pointer and for a key; `held` keeps it down
 while the control is busy or disabled. The sizes and springs are in `Blocks`.
+
+## Code
+
+`package:bb_ui/code.dart` colours and shows code. The languages are apart from
+it, in `package:bb_ui/code_languages.dart`: an app names the ones it wants and
+carries only those. [All about it](../../docs/code.md).
+
+```dart
+import 'package:bb_ui/code.dart';
+import 'package:bb_ui/code_languages.dart';
+
+CodeLanguages(
+  languages: [Languages.dart, Languages.json],
+  child: CodeView(source, title: 'lib/main.dart'),
+)
+```
 
 ## Moving artwork
 
