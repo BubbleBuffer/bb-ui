@@ -1,7 +1,7 @@
 // Markdown behind an interface. The default renderer is lean: paragraphs,
 // headings, bullet and numbered lists, block quotes, fenced code, rules, and
 // `code`, **bold**, *italic* and [links](url) inline. Anything richer (tables,
-// images, syntax colours) is a host's own MarkdownRenderer.
+// images) is a host's own MarkdownRenderer.
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/gestures.dart';
