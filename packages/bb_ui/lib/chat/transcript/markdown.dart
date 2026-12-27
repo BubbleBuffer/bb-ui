@@ -461,7 +461,7 @@ class _MarkdownTextState extends State<MarkdownText> {
             child: DecoratedBox(
               decoration: BlockDecoration(
                 color: t.codeBackground,
-                borderRadius: BorderRadius.circular(Radii.sm),
+                borderRadius: Radii.uneven(Radii.sm),
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

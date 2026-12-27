@@ -14,15 +14,13 @@ import '../tokens.dart';
 import '../layout/layout.dart';
 
 /// The corners of the tab and the strip: square where they meet the edge,
-/// rounded where they hang free.
-const _hanging = BorderRadius.only(
-  bottomLeft: Radius.circular(Radii.sheet),
-  bottomRight: Radius.circular(Radii.sheet),
-);
+/// cut where they hang free.
+BorderRadius _hanging(BuildContext context) =>
+    context.shape.panel.copyWith(topLeft: Radius.zero, topRight: Radius.zero);
 
-BoxDecoration _surface(AppColors c) => BlockDecoration(
+BoxDecoration _surface(BuildContext context, AppColors c) => BlockDecoration(
   color: c.bgElevated,
-  borderRadius: _hanging,
+  borderRadius: _hanging(context),
   border: Border.all(color: c.edge, width: Stroke.bold),
   depth: Blocks.depth,
   side: c.side,
@@ -55,7 +53,7 @@ class EdgeTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final control = Container(
-      decoration: _surface(c),
+      decoration: _surface(context, c),
       child: Pressable(
         intent: intent,
         control: runtimeType,
@@ -64,7 +62,7 @@ class EdgeTab extends StatelessWidget {
         semanticLabel: value == null ? label : '$label, $value',
         expanded: opened,
         touchTarget: false,
-        borderRadius: _hanging,
+        borderRadius: _hanging(context),
         lift: 0,
         padding: const EdgeInsets.symmetric(horizontal: Space.md),
         builder: (context, _) => SizedBox(
@@ -375,7 +373,7 @@ class _EdgeStripState extends State<EdgeStrip> {
       child: Container(
         height: ControlSize.xl.height + Blocks.depth,
         padding: EdgeInsets.symmetric(horizontal: padding),
-        decoration: _surface(c),
+        decoration: _surface(context, c),
         child: controls(),
       ),
     );

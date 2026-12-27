@@ -32,6 +32,7 @@ import 'package:bb_ui/bb_ui.dart'
         ResizeHandle,
         Space,
         Stroke,
+        ThemeX,
         ValueIntent,
         Weight,
         globalRectOf,
@@ -540,7 +541,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     decoration: BlockDecoration(
       color: t.surface,
       border: Border.all(color: t.thread, width: Stroke.regular),
-      borderRadius: Radii.panel,
+      borderRadius: context.shape.panel,
     ),
     child: Center(
       child: Column(
@@ -652,7 +653,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                 child: Opacity(
                   opacity: dim,
                   child: BlockClip(
-                    borderRadius: Radii.panel.copyWith(
+                    borderRadius: context.shape.panel.copyWith(
                       topLeft: Radius.zero,
                       topRight: Radius.zero,
                     ),
@@ -748,7 +749,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                       color: t.information.withValues(
                         alpha: KitAlpha.dockPreview,
                       ),
-                      borderRadius: Radii.field,
+                      borderRadius: context.shape.field,
                       border: Border.all(
                         color: t.threadStrong,
                         width: Stroke.regular,
@@ -805,7 +806,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
       decoration: BlockDecoration(
         color: t.surface,
         border: Border.all(color: t.thread, width: Stroke.regular),
-        borderRadius: Radii.panel,
+        borderRadius: context.shape.panel,
         boxShadow: maximised ? t.colors.shadowHover : null,
       ),
       child: Column(
@@ -966,12 +967,12 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
         border: compact
             ? null
             : Border.all(color: t.thread, width: Stroke.regular),
-        borderRadius: compact ? null : Radii.panel,
+        borderRadius: compact ? null : context.shape.panel,
       ),
       child: Padding(
         padding: EdgeInsets.all(compact ? 0 : Space.hair),
         child: BlockClip(
-          borderRadius: compact ? BorderRadius.zero : Radii.panel,
+          borderRadius: compact ? BorderRadius.zero : context.shape.panel,
           child: KeyedSubtree(
             key: ValueKey('wp-pane-${front.id}'),
             child: widget.paneBuilder(context, front),
@@ -1239,7 +1240,7 @@ class _EdgeTab extends StatelessWidget {
       lift: 0,
       background: t.surface,
       hoverBackground: t.hover,
-      borderRadius: Radii.field,
+      borderRadius: context.shape.field,
       border: Border.all(color: t.seam),
       builder: (context, state) => ClipRect(
         child: vertical

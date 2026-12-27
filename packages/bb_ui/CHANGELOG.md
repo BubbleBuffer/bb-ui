@@ -4,6 +4,24 @@
 
 Nothing changes without a call.
 
+- `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
+  with arrows between them by mouse, touch and keyboard, with undo and a way to
+  try the graph. See `docs/graph.md`.
+
+## 0.46.0
+
+No call has to change, but most pictures do. What an app sees and what to look
+at is in the [0.46 migration guide](../../docs/migration-0.46.md).
+
+- Every corner has one straight cut. Corners of 12 px and more had two, which
+  looked like a curve made of few lines.
+- A box has four different corners everywhere, not only where it used a shape of
+  the theme. Cards, bubbles, code blocks, option rows and tooltips now take
+  `context.shape`, so a theme profile changes them too.
+- `Radii.uneven(size)` gives four different corners around one size. The
+  `radius` of `Pressable`, `Hover`, `Button.icon` and `MenuSurface` is read this
+  way, and the focus ring and the outline of a failed action follow it.
+- The dashed outlines in the chat have cut corners as well.
 - `package:bb_ui/code.dart`: `CodeView` shows a file with line numbers. It
   searches, goes to a line, wraps, copies without the numbers and shows errors,
   warnings and changes at their lines. Only what is on screen is drawn and
@@ -12,10 +30,12 @@ Nothing changes without a call.
   JSON, YAML, TOML, Markdown, shell, PowerShell, Python, C, C++, Kotlin, HTML and
   CSS. An app gives the ones it wants with `CodeLanguages` and carries only those.
 - `CodeBlock` and `DiffView` below a `CodeLanguages` are coloured. Without one
-  they look as before.
-- `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
-  with arrows between them by mouse, touch and keyboard, with undo and a way to
-  try the graph. See `docs/graph.md`.
+  the text looks as before.
+
+Breaking:
+
+- `Blocks.twoCuts`, `Blocks.wide` and `Blocks.middle` are gone. Nothing replaces
+  them: a corner reaches as far as its radius says.
 
 ## 0.45.0
 

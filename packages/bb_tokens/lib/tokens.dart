@@ -434,12 +434,6 @@ abstract final class Blocks {
   /// How far a button's side shows below its face, and a card's.
   static const double depth = 3, cardDepth = 5;
 
-  /// A radius from here up is cut twice, and reaches [wide] times as far.
-  static const double twoCuts = 12, wide = 1.3;
-
-  /// The middle point of a double cut, as a share of its reach.
-  static const double middle = .366;
-
   /// The cut that turns a square into a regular octagon, as a share of half
   /// its side. No corner is cut deeper.
   static const double octagon = .586;
@@ -858,7 +852,15 @@ class Radii {
   static const panel = Contract.radiusPanel;
   static const pill = BorderRadius.all(Radius.circular(999));
 
-  /// A uniform corner of [sm], [md], [lg] or [sheet].
+  /// Four different corners around [size], in the proportions of [panel].
+  static BorderRadius uneven(double size) => BorderRadius.only(
+    topLeft: Radius.circular(size * .85),
+    topRight: Radius.circular(size * 1.3),
+    bottomRight: Radius.circular(size * .7),
+    bottomLeft: Radius.circular(size * 1.15),
+  );
+
+  /// Four equal corners, for a small mark. A box takes [uneven].
   static BorderRadius all(double r) => BorderRadius.all(Radius.circular(r));
 }
 

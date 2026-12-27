@@ -152,7 +152,7 @@ class _FileEditRowState extends State<FileEditRow> {
       decoration: widget.bare
           ? const BoxDecoration()
           : BlockDecoration(
-              borderRadius: Radii.field,
+              borderRadius: context.shape.field,
               border: Border.all(color: t.colors.borderSubtle),
             ),
       child: Column(

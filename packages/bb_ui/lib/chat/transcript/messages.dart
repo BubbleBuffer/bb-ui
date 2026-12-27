@@ -53,7 +53,7 @@ class _UserBubbleState extends State<UserBubble> {
       control: UserBubble,
       touchTarget: false,
       lift: 0,
-      borderRadius: BorderRadius.circular(Radii.lg),
+      borderRadius: context.shape.ctl,
       padding: const EdgeInsets.symmetric(
         horizontal: Space.xs,
         vertical: Space.hair,
@@ -111,7 +111,7 @@ class _UserBubbleState extends State<UserBubble> {
             control: UserBubble,
             touchTarget: false,
             lift: 0,
-            borderRadius: BorderRadius.circular(Radii.sm),
+            borderRadius: Radii.uneven(Radii.sm),
             padding: const EdgeInsets.symmetric(vertical: Space.xxs),
             semanticLabel: _expanded ? 'Show less' : 'Show more',
             builder: (context, state) => Text(
@@ -166,7 +166,7 @@ class _UserBubbleState extends State<UserBubble> {
                 child: DecoratedBox(
                   decoration: BlockDecoration(
                     color: t.surface2,
-                    borderRadius: Radii.panel,
+                    borderRadius: context.shape.panel,
                     patch: t.colors.attnBg,
                   ),
                   child: Padding(

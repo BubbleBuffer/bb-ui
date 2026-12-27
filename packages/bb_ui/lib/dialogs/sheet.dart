@@ -154,7 +154,7 @@ class _SheetSurfaceState extends State<SheetSurface> {
                   height: Sizes.grabHeight,
                   decoration: BlockDecoration(
                     color: c.borderStrong,
-                    borderRadius: BorderRadius.circular(Radii.sm),
+                    borderRadius: Radii.pill,
                   ),
                 ),
               ),

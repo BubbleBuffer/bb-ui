@@ -31,3 +31,4 @@
 - [Moving to bb_ui 0.29](migration-0.29.md)
 - [Moving to bb_ui 0.36](migration-0.36.md)
 - [Moving to bb_ui 0.38](migration-0.38.md)
+- [Moving to bb_ui 0.46](migration-0.46.md)
