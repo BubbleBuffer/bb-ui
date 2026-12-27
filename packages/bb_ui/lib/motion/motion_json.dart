@@ -32,23 +32,59 @@ MotionData motionFromJson(Map<String, Object?> json) {
   }
   if (parts.isEmpty) root['parts'].fail('must not be empty');
 
-  // The entries of a field, which must be named after parts.
-  Map<String, _Field> ofParts(_Field field) {
+  final chains = <String, MotionChain>{};
+  for (final chain in root['chains'].orNull((f) => f.items) ?? <_Field>[]) {
+    final id = chain['id'].text;
+    if (chains.containsKey(id)) chain['id'].fail('is there twice');
+    final hung = chain['parts'].items;
+    for (final part in hung) {
+      if (!parts.containsKey(part.text)) part.fail('no part has this name');
+      if (chains.values.any((other) => other.parts.contains(part.text))) {
+        part.fail('is on another chain');
+      }
+    }
+    chains[id] = _chain(chain, [for (final part in hung) part.text]);
+  }
+  for (final (i, id) in parts.keys.indexed) {
+    if (!chains.values.any((chain) => chain.parts.contains(id))) continue;
+    _pathData(root['parts'].items[i]['d'], PlainPath.new);
+  }
+
+  // The entries of a field, which must be named after parts or chains.
+  Map<String, _Field> named(
+    _Field field,
+    Map<String, Object> known,
+    String kind,
+  ) {
     final entries = field.entries;
     for (final MapEntry(key: id, value: entry) in entries.entries) {
-      if (!parts.containsKey(id)) entry.fail('no part has this name');
+      if (!known.containsKey(id)) entry.fail('no $kind has this name');
     }
     return entries;
   }
 
-  Map<String, MotionAction> actions(_Field field) => {
+  Map<String, _Field> ofParts(_Field field) => named(field, parts, 'part');
+
+  Map<String, MotionAction> actions(_Field field, {bool loops = false}) => {
     for (final MapEntry(key: name, value: action) in field.entries.entries)
-      name: MotionAction(action['duration'].seconds(above: true), {
-        for (final MapEntry(key: id, value: keys) in ofParts(
-          action['parts'],
-        ).entries)
-          id: _keys(keys),
-      }),
+      name: MotionAction(
+        action['duration'].seconds(above: true),
+        {
+          for (final MapEntry(key: id, value: keys) in ofParts(
+            action['parts'],
+          ).entries)
+            id: _keys(keys, _poseKey),
+        },
+        {
+          if (loops)
+            for (final MapEntry(key: id, value: keys) in named(
+              action['chains'],
+              chains,
+              'chain',
+            ).entries)
+              id: _keys(keys, _bendKey),
+        },
+      ),
   };
 
   final states = {
@@ -85,10 +121,11 @@ MotionData motionFromJson(Map<String, Object?> json) {
         stroke['miterLimit'].orNull((f) => f.above0) ?? MotionData.miter,
     spring: _spring(root['enter']['spring']),
     parts: parts,
+    chains: chains,
     initial: initial,
     states: states,
     actions: actions(root['actions']),
-    loops: actions(root['loops']),
+    loops: actions(root['loops'], loops: true),
   );
 }
 
@@ -109,25 +146,53 @@ const _easings = {
   'ease-in-out': MotionEasing.easeInOut,
 };
 
-MotionPart _part(_Field part) {
-  final d = part['d'];
+/// Fails at [d] with what [read] has against it.
+void _pathData(_Field d, Object Function(String d) read) {
   try {
-    pathOf(d.text);
+    read(d.text);
   } on FormatException catch (e) {
     d.fail(e.message);
   }
+}
+
+Offset _point(_Field f) => switch (f.numbers) {
+  [final x, final y] => Offset(x, y),
+  _ => f.fail('must be x and y'),
+};
+
+MotionPart _part(_Field part) {
+  final d = part['d'];
+  _pathData(d, pathOf);
   final stroke = part['stroke'].orNull(_color);
   return MotionPart(
     d.text,
     fill: part['fill'].orNull(_color),
     stroke: stroke,
     width: stroke == null ? 0 : part['strokeWidth'].above0,
-    pivot: part['pivot'].orNull(
-      (f) => switch (f.numbers) {
-        [final x, final y] => Offset(x, y),
-        _ => f.fail('must be x and y'),
-      },
-    ),
+    pivot: part['pivot'].orNull(_point),
+  );
+}
+
+MotionChain _chain(_Field chain, List<String> parts) {
+  final line = [for (final point in chain['line'].items) _point(point)];
+  if (line.length != MotionChain.linePoints) {
+    chain['line'].fail('must have ${MotionChain.linePoints} points');
+  }
+  if (line.every((point) => point == line.first)) {
+    chain['line'].fail('must not be a single point');
+  }
+  final joints = chain['joints'];
+  if (joints.above0 % 1 != 0) joints.fail('must be a whole number');
+  final ratio = chain['ratio'];
+  if (ratio.above0 > 1) ratio.fail('must not be above 1');
+  return MotionChain(
+    parts: parts,
+    joints: joints.number.toInt(),
+    line: line,
+    stiffness: chain['stiffness'].above0,
+    ratio: ratio.number,
+    kick: chain['kick'].above0,
+    limit: chain['limit'].above0,
   );
 }
 
@@ -173,21 +238,32 @@ PartPose _pose(_Field f) {
   );
 }
 
-List<MotionKey> _keys(_Field f) {
+MotionKey _poseKey(_Field key, double t, MotionEasing easing) =>
+    MotionKey(t, _pose(key), easing);
+
+BendKey _bendKey(_Field key, double t, MotionEasing easing) =>
+    BendKey(t, key['bend'].orNull((f) => f.number) ?? 0, easing);
+
+List<K> _keys<K>(
+  _Field f,
+  K Function(_Field key, double t, MotionEasing easing) read,
+) {
   final items = f.items;
   if (items.length < 2) f.fail('must have two keys or more');
-  final keys = <MotionKey>[];
+  final keys = <K>[];
+  var last = 0.0;
   for (final key in items) {
     final t = key['t'];
     if (keys.isEmpty) {
       if (t.number != 0) t.fail('must be 0 in the first key');
-    } else if (t.number <= keys.last.t) {
+    } else if (t.number <= last) {
       t.fail('must be above that of the key before');
     }
+    last = t.number;
     final easing = key['easing'].orNull((f) => f.oneOf(_easings));
-    keys.add(MotionKey(t.number, _pose(key), easing ?? MotionEasing.easeInOut));
+    keys.add(read(key, last, easing ?? MotionEasing.easeInOut));
   }
-  if (keys.last.t != 1) items.last['t'].fail('must be 1 in the last key');
+  if (last != 1) items.last['t'].fail('must be 1 in the last key');
   return keys;
 }
 

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "lantern-tassel",
+  "viewBox": [0, 0, 40, 80],
+  "stroke": {"cap": "round", "join": "round", "miterLimit": 4},
+  "roles": {"#101010": "ink", "#ff8800": "accent"},
+  "parts": [
+    {"id": "glass", "d": "M8 6H32l-4 26H12Z", "fill": "#ffe9b8", "stroke": "#5b6b7a", "strokeWidth": 2},
+    {"id": "cord", "d": "M20 32c0 4 0 6 0 9s2 5 2 9t-1 6", "stroke": "#101010", "strokeWidth": 2},
+    {"id": "tassel", "d": "M17 54h7a3 3 0 0 1 3 3l1 15q-7 3-14 0l0-15a3 3 0 0 1 3-3z", "fill": "#ff8800"}
+  ],
+  "chains": [
+    {"id": "hang", "points": [[20, 32], [20, 41], [22, 50], [21, 62], [21, 73]], "parts": ["cord", "tas*"],
+      "stiffness": 420, "ratio": 0.34, "kick": 640, "limit": 62}
+  ],
+  "loops": {
+    "wind": {"duration": 1.3, "tracks": [
+      {"parts": "tassel", "keys": [{}, {"t": 0.5, "y": 1}, {}]},
+      {"chain": "hang", "keys": [{"bend": -8}, {"t": 0.4, "bend": 10, "easing": "linear"}, {"bend": -8}]}
+    ]}
+  }
+}

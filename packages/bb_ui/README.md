@@ -88,6 +88,24 @@ MotionArtView(
 controller.play('flare'); // once, on top of both
 ```
 
+Parts that hang, such as a ribbon, can be on a chain of springs. A loop swings
+it, and so does a poke:
+
+```dart
+MotionArtView(
+  art: lantern,
+  controller: controller,
+  onTouch: (touch) {
+    final MotionArtTouch(:chain, :position) = touch;
+    if (chain != null) controller.poke(chain, position.dx, position.dy);
+  },
+)
+```
+
+`onTouch` names the topmost part under the pointer, its chain and the place in
+view box units. It takes no part in gestures, so a tap still reaches a button
+around the view. A chain that has rung out asks for no more frames.
+
 A part is drawn in `ink`, in `accent` or in a colour of its own, and may have a
 line and a fill. Left out, `ink` is the text colour and `accent` the apricot of
 the icons' details. The size follows the view box when only `width` or `height`

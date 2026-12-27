@@ -17,6 +17,8 @@ import 'motion_samples.dart';
 
 final _json = parityJson('motion/lantern.json');
 final _lantern = MotionArt.fromJson(_json);
+final _tasselJson = parityJson('motion/lantern-tassel.json');
+final _tassel = MotionArt.fromJson(_tasselJson);
 
 Future<void> _show(
   WidgetTester tester,
@@ -62,6 +64,92 @@ void main() {
     final art = motionFromJson(_json);
     await expectSamples(tester, art, 'motion/lantern.samples.json');
     await expectSamples(tester, art, 'motion/lantern.together.samples.json');
+  });
+
+  testWidgets('chains swing as the shared samples say, poked and driven by a '
+      'loop', (tester) async {
+    await expectChainSamples(
+      tester,
+      motionFromJson(_tasselJson),
+      'motion/lantern-tassel.samples.json',
+    );
+  });
+
+  testWidgets('a poke rings out and the frames stop; with less motion it does '
+      'nothing', (tester) async {
+    final controller = MotionArtController();
+    Future<void> show({required bool reduced}) => _show(
+      tester,
+      MotionArtView(art: _tassel, controller: controller),
+      reduced: reduced,
+    );
+    await show(reduced: true);
+    controller.poke('hang', 30, 60);
+    expect(await _ticks(tester), isFalse);
+
+    await show(reduced: false);
+    final swing = _player(tester).swingOf('hang');
+    controller.poke('hang', 30, 60);
+    expect(await _ticks(tester), isTrue);
+    expect(swing.angles.last, isNot(0));
+    for (var i = 0; i < 500 && tester.binding.hasScheduledFrame; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    expect(await _ticks(tester), isFalse);
+    expect(swing.angles, everyElement(0));
+    expect(() => controller.poke('gone', 0, 0), throwsFlutterError);
+  });
+
+  testWidgets('a touch finds the part where its chain has bent it, and leaves '
+      'the tap to others', (tester) async {
+    final controller = MotionArtController();
+    final touches = <MotionArtTouch>[];
+    var taps = 0;
+    // 40 by 80 units, mirrored, two pixels each, with room at the sides.
+    await _show(
+      tester,
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => taps++,
+        child: Transform.flip(
+          flipX: true,
+          child: MotionArtView(
+            art: _tassel,
+            controller: controller,
+            onTouch: touches.add,
+            width: 200,
+            height: 160,
+          ),
+        ),
+      ),
+    );
+    final middle = tester.getCenter(find.byType(MotionArtView));
+    Future<MotionArtTouch> touch(Offset at) async {
+      final off = (at - const Offset(20, 40)) * 2;
+      await tester.tapAt(middle + Offset(-off.dx, off.dy));
+      expect((touches.last.position - at).distance, lessThan(.001));
+      return touches.last;
+    }
+
+    const tip = Offset(21, 71);
+    expect((await touch(tip)).chain, 'hang');
+    expect((await touch(const Offset(20, 20))).part, 'glass');
+    expect((await touch(const Offset(20, 20))).chain, isNull);
+    expect((await touch(const Offset(-20, 40))).part, isNull);
+
+    controller.poke('hang', 30, 60);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 40));
+    await tester.pump(const Duration(milliseconds: 40));
+    expect((await touch(tip)).part, isNull, reason: 'it swung away');
+    final points = _player(tester)
+        .swingOf('hang')
+        .pointsOf(motionFromJson(_tasselJson).parts['tassel']!.d);
+    final inside =
+        points.reduce((sum, point) => sum + point) / points.length.toDouble();
+    expect((await touch(inside)).part, 'tassel');
+    expect(taps, touches.length);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('state, loop and controller reach the drawing', (tester) async {
@@ -195,9 +283,10 @@ void main() {
         onGenerateRoute: (_) => page(
           ListView(
             controller: scroll,
-            // Keeps the row built when it is just out of sight.
+            // Keeps the row built when it is just out of sight. Its loop drives a
+            // chain, which has to rest too.
             children: [
-              MotionArtView(art: _lantern, loop: 'sway', height: 60),
+              MotionArtView(art: _tassel, loop: 'wind', height: 60),
               const SizedBox(height: 2000),
             ],
           ),
@@ -277,34 +366,84 @@ void main() {
   });
 
   test('a faulty file names its field', () {
-    for (final (path, value, message) in <(List<Object>, Object?, String)>[
-      (['version'], 2, 'version: must be 1'),
-      (
-        ['viewBox', 2],
-        0,
-        'viewBox: must be x, y, a width and a height above 0',
-      ),
-      (['parts', 1, 'strokeWidth'], null, 'parts[1].strokeWidth: '),
-      (['parts', 1, 'fill'], 'red', 'parts[1].fill: '),
-      (['parts', 2, 'd'], 'M10 4 6', 'parts[2].d: is not SVG path data'),
-      (['parts', 3, 'id'], 'glass', 'parts[3].id: is there twice'),
-      (['states', 'off', 'set', 'flame', 'opacity'], 2, 'states.off.set.flame'),
-      (['states', 'off', 'set', 'wick'], {}, 'states.off.set.wick: no part'),
-      (['initial'], 'dim', 'initial: no state is called "dim"'),
-      (
-        ['actions', 'flare', 'parts', 'glass', 1, 't'],
-        0,
-        'actions.flare.parts.glass[1].t: ',
-      ),
-      (
-        ['loops', 'sway', 'parts', 'flame', 0, 'easing'],
-        'bouncy',
-        'loops.sway.parts.flame[0].easing: must be linear, ease-in',
-      ),
-      (['loops', 'sway', 'duration'], '1 s', 'loops.sway.duration: '),
-    ]) {
-      final json = jsonDecode(jsonEncode(_json)) as Map<String, Object?>;
-      dynamic at = json;
+    for (final (json, path, value, message)
+        in <(Map<String, Object?>, List<Object>, Object?, String)>[
+          (_json, ['version'], 2, 'version: must be 1'),
+          (
+            _json,
+            ['viewBox', 2],
+            0,
+            'viewBox: must be x, y, a width and a height above 0',
+          ),
+          (_json, ['parts', 1, 'strokeWidth'], null, 'parts[1].strokeWidth: '),
+          (_json, ['parts', 1, 'fill'], 'red', 'parts[1].fill: '),
+          (
+            _json,
+            ['parts', 2, 'd'],
+            'M10 4 6',
+            'parts[2].d: is not SVG path data',
+          ),
+          (_json, ['parts', 3, 'id'], 'glass', 'parts[3].id: is there twice'),
+          (
+            _json,
+            ['states', 'off', 'set', 'flame', 'opacity'],
+            2,
+            'states.off.set.flame',
+          ),
+          (
+            _json,
+            ['states', 'off', 'set', 'wick'],
+            {},
+            'states.off.set.wick: no part',
+          ),
+          (_json, ['initial'], 'dim', 'initial: no state is called "dim"'),
+          (
+            _json,
+            ['actions', 'flare', 'parts', 'glass', 1, 't'],
+            0,
+            'actions.flare.parts.glass[1].t: ',
+          ),
+          (
+            _json,
+            ['loops', 'sway', 'parts', 'flame', 0, 'easing'],
+            'bouncy',
+            'loops.sway.parts.flame[0].easing: must be linear, ease-in',
+          ),
+          (
+            _json,
+            ['loops', 'sway', 'duration'],
+            '1 s',
+            'loops.sway.duration: ',
+          ),
+          (
+            _tasselJson,
+            ['chains', 0, 'parts', 0],
+            'wick',
+            'chains[0].parts[0]: no',
+          ),
+          (_tasselJson, ['chains', 0, 'joints'], 1.5, 'chains[0].joints: '),
+          (_tasselJson, ['chains', 0, 'ratio'], 2, 'chains[0].ratio: '),
+          (
+            _tasselJson,
+            ['chains', 0, 'line'],
+            [],
+            'chains[0].line: must have 31',
+          ),
+          (
+            _tasselJson,
+            ['parts', 1, 'd'],
+            'M0 0h4',
+            'parts[1].d: may only have M',
+          ),
+          (
+            _tasselJson,
+            ['loops', 'wind', 'chains', 'hang', 1, 'bend'],
+            'left',
+            'loops.wind.chains.hang[1].bend: ',
+          ),
+        ]) {
+      final faulty = jsonDecode(jsonEncode(json)) as Map<String, Object?>;
+      dynamic at = faulty;
       for (final step in path.take(path.length - 1)) {
         // ignore: avoid_dynamic_calls
         at = at[step];
@@ -312,7 +451,7 @@ void main() {
       // ignore: avoid_dynamic_calls
       at[path.last] = value;
       expect(
-        () => MotionArt.fromJson(json),
+        () => MotionArt.fromJson(faulty),
         throwsA(
           isA<FormatException>().having(
             (e) => e.message,

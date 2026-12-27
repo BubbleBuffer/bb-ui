@@ -51,6 +51,35 @@ export interface ArtAction {
   duration: number;
   parts: Readonly<Record<string, readonly ArtKey[]>>;
 }
+/** The angle a loop gives the first joint of a chain at `t`, in degrees; 0 when left out. */
+export interface ArtBend {
+  t: number;
+  bend?: number;
+  easing?: ArtEasing;
+}
+export interface ArtLoop extends ArtAction {
+  /** What the loop does to chains, by their ids. */
+  chains?: Readonly<Record<string, readonly ArtBend[]>>;
+}
+/**
+ * A curve that parts hang on, such as a ribbon. Its joints are springs, each
+ * following the one before, so what happens at the root runs on to the tip.
+ */
+export interface ArtChain {
+  id: string;
+  /** Their `d` has only absolute M, L, C, Q and Z, every command written out. */
+  parts: readonly string[];
+  joints: number;
+  /** The curve at rest, from the root to the tip, in 30 straight pieces. */
+  line: readonly (readonly [x: number, y: number])[];
+  stiffness: number;
+  /** The damping ratio of the joints. */
+  ratio: number;
+  /** The speed a poke gives, in degrees per second. */
+  kick: number;
+  /** About how far the tip may bend, in degrees. */
+  limit: number;
+}
 export interface MotionArt {
   version: 1;
   name: string;
@@ -59,10 +88,12 @@ export interface MotionArt {
   enter: { spring: ArtSpring };
   /** In paint order. */
   parts: readonly ArtPart[];
+  /** A part is on one of them at most. */
+  chains?: readonly ArtChain[];
   initial: string;
   states: Readonly<Record<string, ArtState>>;
   actions?: Readonly<Record<string, ArtAction>>;
-  loops?: Readonly<Record<string, ArtAction>>;
+  loops?: Readonly<Record<string, ArtLoop>>;
   /** Other outlines for small drawings; names and motion are shared. */
   sizes?: { small?: { parts?: Readonly<Record<string, { d: string; strokeWidth?: number }>>; without?: readonly string[] } };
 }
@@ -168,14 +199,153 @@ function ease(name: ArtEasing, x: number): number {
   return at(y1, y2, (low + high) / 2);
 }
 
-function keysAt(keys: readonly ArtKey[], t: number): ArtValues {
+/** The keys around `t`, and how far it is from the first of them to the second. */
+function around<K extends { t: number; easing?: ArtEasing }>(keys: readonly K[], t: number): [from: K, to: K, share: number] {
   const i = keys.findIndex((k) => k.t > t);
   const after = keys[i];
   const before = keys[i - 1];
-  if (!after || !before) return valuesOf(after ?? keys[keys.length - 1]);
-  const share = ease(before.easing ?? 'ease-in-out', (t - before.t) / (after.t - before.t));
+  if (!after || !before) {
+    const only = after ?? keys[keys.length - 1]!;
+    return [only, only, 0];
+  }
+  return [before, after, ease(before.easing ?? 'ease-in-out', (t - before.t) / (after.t - before.t))];
+}
+
+function keysAt(keys: readonly ArtKey[], t: number): ArtValues {
+  const [before, after, share] = around(keys, t);
   const from = valuesOf(before);
   return valuesOf(after).map((v, c) => from[c]! + (v - from[c]!) * share) as ArtValues;
+}
+
+/** A chain moves in steps of this many seconds. */
+const chainStep = 1 / 480;
+/** Closer to rest and slower than this, in degrees and degrees per second, a chain is at rest. */
+const chainNear = 0.01;
+
+/** A chain in motion. */
+interface Swing {
+  /** Moves on to `now`; `drive` is the angle the first joint follows at a time. */
+  advance(now: number, drive?: (time: number) => number): void;
+  poke(x: number, y: number, force: number): void;
+  /** Straight and still, at once. */
+  rest(): void;
+  readonly angles: readonly number[];
+  resting(): boolean;
+  /** Finds where the points of `d` are on the chain, and gives what bends them. */
+  bind(d: string): () => string;
+}
+
+function createSwing({ line, joints, stiffness, ratio, kick, limit }: ArtChain): Swing {
+  const pieces = line.slice(1).map(([x, y], i) => [x - line[i]![0], y - line[i]![1]] as const);
+  const angles = Array.from({ length: joints }, () => 0);
+  const speeds = [...angles];
+  let resting = true;
+  // Up to where the steps have come.
+  let time = 0;
+  // Where the pieces start and the sine and cosine of their turns, until the next step.
+  let bent: { x: number; y: number; cos: number; sin: number }[] | null = null;
+
+  /** The nearest place on the line: its piece, its share of the line, and the side of it. */
+  const near = (x: number, y: number) => {
+    let best = Infinity;
+    let place = { piece: 0, along: 0, side: 0 };
+    pieces.forEach(([dx, dy], piece) => {
+      const length = dx * dx + dy * dy;
+      if (length === 0) return;
+      const qx = x - line[piece]![0];
+      const qy = y - line[piece]![1];
+      let t = Math.max(0, (qx * dx + qy * dy) / length);
+      if (piece < pieces.length - 1) t = Math.min(1, t);
+      const distance = Math.hypot(qx - t * dx, qy - t * dy);
+      if (distance >= best) return;
+      best = distance;
+      place = { piece, along: (piece + t) / pieces.length, side: Math.sign(dx * qy - dy * qx) };
+    });
+    return place;
+  };
+  /** The sine and cosine of the bend at a share of the line. */
+  const turn = (along: number) => {
+    const x = along * joints - 0.5;
+    const i = Math.min(joints - 1, Math.max(0, Math.floor(x)));
+    const from = angles[i]!;
+    const degrees = x <= 0 ? from * along * joints * 2 : from + ((angles[i + 1] ?? from) - from) * (x - i);
+    const g = (degrees * Math.PI) / 180;
+    return { cos: Math.cos(g), sin: Math.sin(g) };
+  };
+  const bend = () => {
+    let [x, y] = line[0]!;
+    return pieces.map(([dx, dy], i) => {
+      const { cos, sin } = turn((i + 0.5) / pieces.length);
+      const start = { x, y, cos, sin };
+      x += cos * dx - sin * dy;
+      y += sin * dx + cos * dy;
+      return start;
+    });
+  };
+  const rest = () => {
+    angles.fill(0);
+    speeds.fill(0);
+    resting = true;
+    bent = null;
+  };
+  return {
+    rest,
+    angles,
+    resting: () => resting,
+    advance(now, drive) {
+      if (resting && !drive) {
+        time = now;
+        return;
+      }
+      resting = false;
+      const damping = 2 * ratio * Math.sqrt(stiffness);
+      // A whole step may come out a rounding error short.
+      for (; time + chainStep <= now + 1e-9; time += chainStep) {
+        const goal = drive?.(time) ?? 0;
+        // All speeds from the angles before the step, then all angles.
+        for (let i = 0; i < joints; i++) speeds[i]! += (stiffness * ((i ? angles[i - 1]! : goal) - angles[i]!) - damping * speeds[i]!) * chainStep;
+        for (let i = 0; i < joints; i++) {
+          const most = (limit * (i + 1)) / joints + 8;
+          angles[i] = Math.max(-most, Math.min(most, angles[i]! + speeds[i]! * chainStep));
+        }
+        bent = null;
+      }
+      if (!drive && [...angles, ...speeds].every((v) => Math.abs(v) < chainNear)) rest();
+    },
+    poke(x, y, force) {
+      const { along, side } = near(x, y);
+      // Away from the finger, all of it from there to the tip.
+      for (let i = 0; i < joints; i++) speeds[i]! -= (side || 1) * kick * force * (i + 1 >= along * joints ? 1 : 0.25);
+      resting = false;
+    },
+    bind(d) {
+      const bits = d.match(/[a-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) ?? [];
+      const points: { at: number; piece: number; along: number; s: number; x: number; y: number }[] = [];
+      for (let at = 0; at < bits.length; at++) {
+        if (/[a-z]/i.test(bits[at]![0]!)) continue;
+        const [px, py] = [Number(bits[at]), Number(bits[at + 1])];
+        const { piece, along } = near(px, py);
+        const [dx, dy] = pieces[piece]!;
+        const qx = px - line[piece]![0];
+        const qy = py - line[piece]![1];
+        // How far along the piece, and what is left to the side of it.
+        const s = (qx * dx + qy * dy) / (dx * dx + dy * dy);
+        points.push({ at: at++, piece, along, s, x: qx - s * dx, y: qy - s * dy });
+      }
+      return () => {
+        if (resting) return d;
+        bent ??= bend();
+        for (const { at, piece, along, s, x, y } of points) {
+          const start = bent[piece]!;
+          const [dx, dy] = pieces[piece]!;
+          const { cos, sin } = turn(along);
+          bits[at] = (start.x + s * (start.cos * dx - start.sin * dy) + cos * x - sin * y).toFixed(4);
+          bits[at + 1] = (start.y + s * (start.sin * dx + start.cos * dy) + sin * x + cos * y).toFixed(4);
+        }
+        return bits.join(' ');
+      };
+    },
+  };
 }
 
 /** An artwork's motion without a page: times in seconds in, values out. */
@@ -188,6 +358,16 @@ export interface Motion {
   play(action: string, now: number): void;
   /** Repeats a loop until it is given another one, or null. */
   loop(name: string | null, now: number): void;
+  /**
+   * Pushes a chain away from a point beside it, in view box units; `force` is 1
+   * for a normal poke. The point counts on the drawing at rest: where the chain
+   * and its parts are just now makes no difference.
+   */
+  poke(chain: string, x: number, y: number, force: number, now: number): void;
+  /** The angles of a chain's joints in degrees, from the root to the tip, as of the last call with a time. */
+  angles(chain: string): readonly number[];
+  /** Takes an outline of a part once, and gives what returns it as it is bent by now. */
+  outline(part: string, d: string): () => string;
   /** The values of every part, in paint order, and whether there is more to come. */
   at(now: number): { values: ArtValues[]; moving: boolean };
 }
@@ -206,7 +386,22 @@ export function createMotion(art: MotionArt, state: string = art.initial): Motio
   };
   const tracks = targets(state).map((values) => values.map((value): Track => ({ value, speed: 0 })));
   let action: { keys: ArtAction; since: number } | null = null;
-  let loop: { keys: ArtAction; since: number } | null = null;
+  let loop: { keys: ArtLoop; since: number } | null = null;
+  const loopAt = (now: number) => (Math.max(0, now - loop!.since) / loop!.keys.duration) % 1;
+  const swings = Object.fromEntries((art.chains ?? []).map((chain) => [chain.id, createSwing(chain)]));
+  const swingAll = (now: number) => {
+    for (const [id, swing] of Object.entries(swings)) {
+      const keys = loop?.keys.chains?.[id];
+      swing.advance(
+        now,
+        keys &&
+          ((time) => {
+            const [{ bend = 0 }, to, share] = around(keys, loopAt(time));
+            return bend + ((to.bend ?? 0) - bend) * share;
+          }),
+      );
+    }
+  };
 
   const add = (values: ArtValues, keys: readonly ArtKey[] | undefined, t: number) => {
     if (keys) keysAt(keys, t).forEach((v, c) => (values[c] = c < 3 ? values[c]! + v : values[c]! * v));
@@ -228,16 +423,30 @@ export function createMotion(art: MotionArt, state: string = art.initial): Motio
     },
     jump(name) {
       targets(name).forEach((values, p) => values.forEach((value, c) => (tracks[p]![c] = { value, speed: 0 })));
+      for (const swing of Object.values(swings)) swing.rest();
       action = null;
     },
     play(name, now) {
       action = { keys: find(art, 'action', art.actions, name), since: now };
     },
     loop(name, now) {
-      loop = name === null ? null : { keys: find(art, 'loop', art.loops, name), since: now };
+      const next = name === null ? null : { keys: find(art, 'loop', art.loops, name), since: now };
+      swingAll(now);
+      loop = next;
+    },
+    poke(chain, x, y, force, now) {
+      const swing = find(art, 'chain', swings, chain);
+      swingAll(now);
+      swing.poke(x, y, force);
+    },
+    angles: (chain) => find(art, 'chain', swings, chain).angles,
+    outline(part, d) {
+      const chain = art.chains?.find((c) => c.parts.includes(part));
+      return chain ? swings[chain.id]!.bind(d) : () => d;
     },
     at(now) {
-      let moving = loop !== null;
+      swingAll(now);
+      let moving = loop !== null || Object.values(swings).some((swing) => !swing.resting());
       const values = tracks.map((part) => {
         for (const track of part) {
           step(track, now);
@@ -254,7 +463,7 @@ export function createMotion(art: MotionArt, state: string = art.initial): Motio
         }
       }
       if (loop) {
-        const t = (Math.max(0, now - loop.since) / loop.keys.duration) % 1;
+        const t = loopAt(now);
         art.parts.forEach((p, i) => add(values[i]!, loop!.keys.parts[p.id], t));
       }
       return { values, moving };
@@ -278,8 +487,38 @@ export interface MotionArtHandle {
   to(state: string): void;
   play(action: string): void;
   loop(name: string | null): void;
+  /**
+   * Pushes a chain away from a point beside it, in view box units; `force` is 1
+   * when left out. The point counts on the drawing at rest, so one from
+   * `touchAt` is a few units off while the part is moved, which does not show.
+   */
+  poke(chain: string, x: number, y: number, force?: number): void;
+  /** What is under a pointer, by its place in the window. */
+  touchAt(pointer: { clientX: number; clientY: number }): MotionArtTouch;
   /** Takes the drawing out of the page. */
   destroy(): void;
+}
+
+export interface MotionArtTouch {
+  /** The topmost part that is painted there. */
+  part: string | undefined;
+  /** The chain that part is on. */
+  chain: string | undefined;
+  /** In view box units. */
+  x: number;
+  y: number;
+}
+
+/** Fainter than this, a part cannot be touched. */
+const faint = 0.01;
+
+/** The point that `matrix` takes to `x`, `y`; null when it flattens everything. */
+function undo(matrix: DOMMatrix | null, x: number, y: number): { x: number; y: number } | null {
+  if (!matrix) return null;
+  const { a, b, c, d, e, f } = matrix;
+  const size = a * d - b * c;
+  if (!size) return null;
+  return { x: (d * (x - e) - c * (y - f)) / size, y: (a * (y - f) - b * (x - e)) / size };
 }
 
 const svg = 'http://www.w3.org/2000/svg';
@@ -305,12 +544,15 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
   group.setAttribute('stroke-linejoin', art.stroke?.join ?? 'miter');
   group.setAttribute('stroke-miterlimit', String(art.stroke?.miterLimit ?? 1.25));
   const small = options.small ? art.sizes?.small : undefined;
+  const outlines: { now: () => string; shown: string }[] = [];
   const paths = art.parts.map((part) => {
     const path = doc.createElementNS(svg, 'path');
     path.setAttribute('data-part', part.id);
     const own = small?.parts?.[part.id];
     const strokeWidth = own?.strokeWidth ?? part.strokeWidth;
-    path.setAttribute('d', own?.d ?? part.d);
+    const d = own?.d ?? part.d;
+    path.setAttribute('d', d);
+    outlines.push({ now: motion.outline(part.id, d), shown: d });
     path.setAttribute('stroke', color(part.stroke));
     if (strokeWidth !== undefined) path.setAttribute('stroke-width', String(strokeWidth));
     path.setAttribute('fill', color(part.fill));
@@ -319,7 +561,13 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
   });
   const [left, top, width, height] = art.viewBox;
 
+  let painted: readonly ArtValues[] = [];
   const paint = (values: readonly ArtValues[]) => {
+    painted = values;
+    outlines.forEach((outline, i) => {
+      const d = outline.now();
+      if (d !== outline.shown) paths[i]!.setAttribute('d', (outline.shown = d));
+    });
     values.forEach(([x, y, rotate, sx, sy, opacity, drawn], i) => {
       const path = paths[i]!;
       const [px, py] = art.parts[i]!.pivot ?? [left + width / 2, top + height / 2];
@@ -383,6 +631,24 @@ export function createMotionArt(host: Element, art: MotionArt, options: MotionAr
       motion.loop(reduced() ? null : name, now);
       loop = name;
       wake();
+    },
+    poke(chain, x, y, force = 1) {
+      if (reduced()) return;
+      motion.poke(chain, x, y, force, now);
+      wake();
+    },
+    touchAt({ clientX, clientY }) {
+      let part: string | undefined;
+      for (let i = paths.length - 1; i >= 0 && part === undefined; i--) {
+        const path = paths[i]!;
+        const [, , , , , opacity, drawn] = painted[i]!;
+        if (path.parentNode !== group || opacity < faint || drawn <= 0) continue;
+        const at = undo(path.getScreenCTM(), clientX, clientY);
+        const { fill, stroke } = art.parts[i]!;
+        if (at && ((fill && path.isPointInFill(at)) || (stroke && path.isPointInStroke(at)))) part = art.parts[i]!.id;
+      }
+      const { x, y } = undo(group.getScreenCTM(), clientX, clientY) ?? { x: NaN, y: NaN };
+      return { part, chain: art.chains?.find((c) => part !== undefined && c.parts.includes(part))?.id, x, y };
     },
     destroy() {
       setting.removeEventListener('change', settingChanged);

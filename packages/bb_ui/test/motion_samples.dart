@@ -68,3 +68,59 @@ Future<void> expectSamples(
     player.dispose();
   }
 }
+
+/// Plays every run of the `chains` samples in [file] and compares the angles of
+/// the joints and the points of the parts.
+Future<void> expectChainSamples(
+  WidgetTester tester,
+  MotionData art,
+  String file,
+) async {
+  final runs = (parityJson(file)['chains']! as List)
+      .cast<Map<String, Object?>>();
+  expect(runs.map((run) => run['loop']), [null, 'wind']);
+  Matcher near(Object? numbers) => pairwiseCompare<num, num>(
+    (numbers! as List).cast<num>(),
+    (want, got) => (want - got).abs() <= .001,
+    'within .001 of',
+  );
+  for (final run in runs) {
+    final player = MotionPlayer(tester, art, art.initial);
+    final chain = run['chain']! as String;
+    if (run['poke'] case {
+      'x': final num x,
+      'y': final num y,
+      'force': final num force,
+    }) {
+      player.poke(chain, Offset(x.toDouble(), y.toDouble()), force.toDouble());
+    }
+    if (run['loop'] case final String loop) player.loop(loop);
+    await tester.pump();
+    // Frames of 25 ms: a longer gap than two of them is cut short.
+    var frames = 0;
+    for (final sample
+        in (run['samples']! as List).cast<Map<String, Object?>>()) {
+      final t = sample['t']! as num;
+      for (; frames < (t / .025).round(); frames++) {
+        await tester.pump(const Duration(milliseconds: 25));
+      }
+      final swing = player.swingOf(chain);
+      final reason = '$file: ${run['loop'] ?? 'poke'}, $t s';
+      expect(swing.angles, near(sample['angles']), reason: reason);
+      final parts = sample['parts'] as Map<String, Object?>? ?? const {};
+      for (final MapEntry(key: part, value: want) in parts.entries) {
+        final points = swing.pointsOf(art.parts[part]!.d);
+        expect(
+          [
+            for (final point in points) ...[point.dx, point.dy],
+          ],
+          near(want),
+          reason: '$reason, $part',
+        );
+      }
+    }
+    player.loop(null);
+    await tester.pumpAndSettle();
+    player.dispose();
+  }
+}

@@ -144,6 +144,63 @@ Path _parse(String d) {
   return path;
 }
 
+/// Path data with only absolute M, L, C, Q and Z, every command written out: all
+/// its numbers are points, and those can be moved.
+class PlainPath {
+  /// Reads [d], which must be SVG path data. Throws a [FormatException] when it
+  /// has anything else in it.
+  factory PlainPath(String d) {
+    final commands = <String>[];
+    final numbers = <double>[];
+    for (final match in _token.allMatches(d)) {
+      if (match[1] case final command?) commands.add(command);
+      if (match[2] case final number?) numbers.add(double.parse(number));
+    }
+    final wanted = commands.fold(0, (sum, c) => sum + (_counts[c] ?? 0));
+    if (!commands.every(_plain.contains) || numbers.length != wanted) {
+      throw FormatException(
+        'may only have M, L, C, Q and Z, each written out, on a chain',
+        d,
+      );
+    }
+    return PlainPath._(commands, [
+      for (final (x, y) in numbers.pairs) Offset(x, y),
+    ]);
+  }
+  const PlainPath._(this._commands, this.points);
+
+  static const _plain = {'M', 'L', 'C', 'Q', 'Z'};
+
+  final List<String> _commands;
+  final List<Offset> points;
+
+  /// The same path through other points.
+  Path through(List<Offset> points) {
+    final path = Path();
+    final rest = points.iterator;
+    Offset next() => (rest..moveNext()).current;
+    for (final command in _commands) {
+      switch (command) {
+        case 'M':
+          final to = next();
+          path.moveTo(to.dx, to.dy);
+        case 'L':
+          final to = next();
+          path.lineTo(to.dx, to.dy);
+        case 'C':
+          final (a, b, to) = (next(), next(), next());
+          path.cubicTo(a.dx, a.dy, b.dx, b.dy, to.dx, to.dy);
+        case 'Q':
+          final (a, to) = (next(), next());
+          path.quadraticBezierTo(a.dx, a.dy, to.dx, to.dy);
+        case _:
+          path.close();
+      }
+    }
+    return path;
+  }
+}
+
 /// Which numbers of an arc are flags.
 const _flags = {3, 4};
 

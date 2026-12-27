@@ -2,4 +2,4 @@
 // that does not import this carries none of it.
 
 export 'motion/motion_art.dart'
-    show MotionArt, MotionArtController, MotionArtView;
+    show MotionArt, MotionArtController, MotionArtTouch, MotionArtView;
