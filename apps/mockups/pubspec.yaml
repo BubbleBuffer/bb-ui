@@ -1,0 +1,36 @@
+name: bb_mockups
+description: A board of mockups drawn with real bb_ui parts from JSON.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  bb_ui:
+    path: ../../packages/bb_ui
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: Bricolage Grotesque
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque[opsz,wdth,wght].ttf
+    - family: Atkinson Hyperlegible Next
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleNext[wght].ttf
+        - asset: assets/fonts/AtkinsonHyperlegibleNext-Italic[wght].ttf
+          style: italic
+    - family: Fragment Mono
+      fonts:
+        - asset: assets/fonts/FragmentMono-Regular.ttf
+        - asset: assets/fonts/FragmentMono-Italic.ttf
+          style: italic

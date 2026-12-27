@@ -3,6 +3,7 @@
 - [Component catalog](../apps/gallery/README.md)
 - [Component records](components.md)
 - [SurfaceView: pages from JSON](surface.md)
+- [Mockups: a board of screens from JSON](mockups.md)
 - [Widget coverage, control inventory and test journeys](testing.md)
 - [The web kit (SolidJS)](../packages/bb_web/README.md)
 - [Parity between the Flutter and the web kit](../parity/README.md)

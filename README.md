@@ -23,6 +23,7 @@ chat without a protocol in the [0.36 migration guide](docs/migration-0.36.md).
 | `packages/bb_ui_testing` | Widget coverage checks, a control inventory and step-driven Flutter test journeys |
 | `packages/bb_release` | Per-version history, consumer pin checks and agent-drafted release notes ([docs](docs/release.md)) |
 | `apps/agent_gallery` | The agent kit's gallery on the scripted fake backend |
+| `apps/mockups` | A board of app screens drawn from JSON, to compare and comment on ([docs](docs/mockups.md)) |
 | `apps/gallery` | The component catalog (every widget, live) and Linux golden tests |
 
 The agent kit (pure Dart chat model and Flutter chat widgets) lives inside `packages/bb_ui`; see [the agent-kit docs](docs/agent-kit/README.md)
