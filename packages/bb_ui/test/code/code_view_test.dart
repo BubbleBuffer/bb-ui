@@ -122,7 +122,7 @@ void main() {
     expect(copied, ['one two\n\tthree\nfour five']);
   });
 
-  testWidgets('a long press selects a word that the bar copies', (
+  testWidgets('a long press selects words, and the bar copies them', (
     tester,
   ) async {
     await pump(
@@ -130,13 +130,19 @@ void main() {
       CodeView([for (var i = 0; i < 9; i++) 'alpha beta'].join('\n')),
       density: Density.touch,
     );
-    await tester.longPressAt(
-      tester.getTopRight(row('alpha beta').at(5)) + const Offset(-9, 9),
+    final rows = row('alpha beta');
+    final finger = await tester.startGesture(
+      tester.getTopRight(rows.at(5)) + const Offset(-9, 9),
     );
+    await tester.pump(const Duration(seconds: 1));
+    await finger.moveTo(tester.getTopLeft(rows.at(6)) + const Offset(9, 9));
+    await tester.pump();
+    expect(find.text('Copy'), findsNothing);
+    await finger.up();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Copy'));
     await tester.pumpAndSettle();
-    expect(copied, ['beta']);
+    expect(copied, ['beta\nalpha']);
   });
 
   testWidgets('the search goes from place to place and closes on Esc', (

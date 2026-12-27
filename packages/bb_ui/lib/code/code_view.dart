@@ -494,8 +494,10 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
 
   void _up() {
     _from = null;
-    _dragging?.cancel();
-    _dragging = null;
+    if (_dragging == null) return;
+    _dragging!.cancel();
+    // The bar with Copy comes back.
+    setState(() => _dragging = null);
   }
 
   // --- Selecting by touch.
