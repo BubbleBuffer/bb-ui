@@ -58,6 +58,22 @@ void main() {
             Builder(
               builder: (context) => EdgeStrip.docked(
                 pinLast: true,
+                below: const KeyPad(
+                  rows: [
+                    [
+                      LatchKey(
+                        label: 'Ctrl',
+                        value: KeyLatch.off,
+                        intent: Ping.new,
+                      ),
+                      LatchKey(
+                        label: 'Alt',
+                        value: KeyLatch.off,
+                        intent: Ping.new,
+                      ),
+                    ],
+                  ],
+                ),
                 items: [
                   for (var i = 0; i < 8; i++)
                     EdgeStripButton(
@@ -97,12 +113,13 @@ void main() {
     expect(strip.width, _phone.width);
     expect(strip.bottom, _phone.height);
     expect(
-      tester.getRect(find.byType(EdgeStripButton).first).bottom,
-      _phone.height - _homeIndicator,
+      tester.getRect(find.byType(KeyPad)).bottom,
+      lessThanOrEqualTo(_phone.height - _homeIndicator),
     );
     expect(find.bySemanticsLabel('Scroll controls right'), findsNothing);
     await tester.tap(find.byType(EdgeStripButton).first);
-    expect(hits, [0]);
+    await tester.tap(find.text('Alt'));
+    expect(hits, [0, KeyLatch.once]);
     expect(field.hasPrimaryFocus, isTrue);
 
     await tester.tap(find.byType(EdgeStripButton).last);
@@ -110,7 +127,7 @@ void main() {
     final menu = find.byType(MenuList);
     expect(tester.getRect(menu).bottom, lessThanOrEqualTo(strip.top));
     await tester.tap(find.text('Stay'));
-    expect(hits, [0, 'stay']);
+    expect(hits, [0, KeyLatch.once, 'stay']);
     expect(field.hasPrimaryFocus, isTrue);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
