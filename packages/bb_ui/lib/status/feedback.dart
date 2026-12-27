@@ -339,7 +339,12 @@ ToastHandle showToast(
   EdgeInsets margin = const EdgeInsets.only(top: Space.xxxl),
   bool showProgress = true,
 }) {
-  final overlay = Overlay.of(context, rootOverlay: true);
+  // Overlay.of looks above the context, and a navigator's overlay is below it.
+  final own = context is StatefulElement ? context.state : null;
+  final overlay =
+      Overlay.maybeOf(context, rootOverlay: true) ??
+      (own is NavigatorState ? own.overlay : null) ??
+      Overlay.of(context);
   final theme = AppTheme.of(context);
   final animate = !MediaQuery.disableAnimationsOf(context);
   late final OverlayEntry entry;

@@ -60,6 +60,8 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
   /// visible there (see [RouteOpener]).
   final BuildContext? opener;
 
+  final _body = GlobalKey();
+
   @override
   Color? get barrierColor => barrier;
   @override
@@ -84,9 +86,11 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     final h = room.clamp(math.min(Heights.dialogMin, room), height).toDouble();
     // A panel that is as tall as its content scrolls while a keyboard leaves
     // it less room; a fixed panel holds a body that scrolls itself.
+    // The key keeps its state when it moves into the scroll view and back.
+    final body = KeyedSubtree(key: _body, child: builder(context));
     final content = shrink && keyboard > 0
-        ? SingleChildScrollView(child: builder(context))
-        : builder(context);
+        ? SingleChildScrollView(child: body)
+        : body;
     final panel = Padding(
       padding: EdgeInsets.only(bottom: keyboard),
       child: Center(

@@ -43,8 +43,23 @@ class SheetRoute<T> extends PopupRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
+    // The sheet stands on the keyboard and ends below the status bar. What is
+    // inside sees no keyboard, so it does not make room for it again.
     final page = RouteDismissActions(
-      child: Align(alignment: Alignment.bottomCenter, child: builder(context)),
+      child: Padding(
+        padding: EdgeInsets.only(
+          top: MediaQuery.paddingOf(context).top,
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: MediaQuery.removeViewInsets(
+          context: context,
+          removeBottom: true,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Builder(builder: builder),
+          ),
+        ),
+      ),
     );
     final from = opener;
     return from == null ? page : RouteOpener(opener: from, child: page);
@@ -81,10 +96,14 @@ Future<T?> showSheet<T>(BuildContext context, WidgetBuilder builder) =>
       ),
     );
 
-/// The sheet's surface: rounded top, grab handle, drag down to close.
+/// The sheet's surface: rounded top, grab handle, drag down to close. The
+/// [children] scroll when they are taller than the sheet.
 class SheetSurface extends StatefulWidget {
-  const SheetSurface({super.key, required this.children});
+  const SheetSurface({super.key, required this.children, this.footer});
   final List<Widget> children;
+
+  /// Stays in view below the [children] while they scroll: the buttons.
+  final Widget? footer;
 
   @override
   State<SheetSurface> createState() => _SheetSurfaceState();
@@ -149,6 +168,16 @@ class _SheetSurfaceState extends State<SheetSurface> {
                   ),
                 ),
               ),
+              if (widget.footer != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Layout.gutter,
+                    Space.lg,
+                    Layout.gutter,
+                    Space.sm,
+                  ),
+                  child: widget.footer,
+                ),
             ],
           ),
         ),

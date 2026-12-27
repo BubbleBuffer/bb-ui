@@ -379,6 +379,19 @@
       ]
     },
     {
+      "name": "FeedbackSheet",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "Where a person writes feedback: their words, a screenshot and the exact text sent with it.",
+      "also": [
+        "showFeedbackSheet"
+      ],
+      "examples": [
+        "Everything",
+        "Least, and it fails"
+      ]
+    },
+    {
       "name": "MarkedRow",
       "group": "lists",
       "groupTitle": "Lists and rows",

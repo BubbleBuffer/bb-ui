@@ -556,6 +556,12 @@ abstract final class Heights {
 
   /// The shortest a centred dialog gets on a small screen.
   static const double dialogMin = 200;
+
+  /// A picture's preview inside a form, and the least that holds a button.
+  static const double preview = 120, previewMin = 64;
+
+  /// A log or other long text that scrolls inside a form.
+  static const double log = 220;
 }
 
 /// Fixed sizes of small components: marks, tiles, handles and frames.

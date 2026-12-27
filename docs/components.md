@@ -961,6 +961,26 @@ Also: PickerGroup, PickerSearch, showPickerSheet
   <img src="../apps/gallery/test/goldens/components/PickerSheet/picker_light.png" alt="PickerSheet, Picker">
 </picture>
 
+### FeedbackSheet
+
+Where a person writes feedback: their words, a screenshot and the exact text sent with it.
+
+Also: showFeedbackSheet
+
+#### Everything
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FeedbackSheet/everything_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FeedbackSheet/everything_light.png" alt="FeedbackSheet, Everything">
+</picture>
+
+#### Least, and it fails
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FeedbackSheet/least-and-it-fails_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FeedbackSheet/least-and-it-fails_light.png" alt="FeedbackSheet, Least, and it fails">
+</picture>
+
 ## Lists and rows
 
 ### MarkedRow
