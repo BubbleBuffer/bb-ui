@@ -47,9 +47,10 @@ void main() {
       '--token=a -token=b _token: c .token=d 2fa_token=e --api-key=f':
           '--token=[redacted] -token=[redacted] _token: [redacted] '
           '.token=[redacted] 2fa_token=[redacted] --api-key=[redacted]',
-      'x _authToken: a SSHKey=b deviceSSHKey: c api_key2=d':
+      'x _authToken: a SSHKey=b deviceSSHKey: c api_key2=d sshkey=e':
           'x _authToken: [redacted] SSHKey=[redacted] '
-          'deviceSSHKey: [redacted] api_key2=[redacted]',
+          'deviceSSHKey: [redacted] api_key2=[redacted] '
+          'sshkey=[redacted]',
       'run --token abc --api-key a,b --password "a b" --secret -v':
           'run --token [redacted] --api-key [redacted] '
           '--password [redacted] --secret -v',
@@ -60,6 +61,8 @@ void main() {
       r'{"b":"{\"token\":\"a b\",\"n\":1}"}':
           r'{"b":"{\"token\":\"[redacted]\",\"n\":1}"}',
       '{"key": [a", "token":"b}c"}': '{"key": "[redacted]"}',
+      '{"token":"a={"key":["b","c"]}"}':
+          '{"token":"[redacted]"key":"[redacted]"}"}',
       '{"pairing_code": 123456}': '{"pairing_code": "[redacted]"}',
       '{"code": 500, "n": {"code": 5000}}':
           '{"code": 500, "n": {"code": "[redacted]"}}',
@@ -112,13 +115,41 @@ void main() {
   });
 
   test('writes the home folder as ~, only as a whole folder', () {
-    const home = r'C:\Users\Ann';
-    expect(
-      redactText(r'C:\Users\Ann\a c:/users/ann/b C:\\Users\\Ann.', home: home),
-      r'~\a ~/b ~.',
-    );
-    for (final other in ['C:/Users/Anna/x', 'C:/Users/Ann.old/x']) {
-      expect(redactText(other, home: home), other);
+    const windows = r'C:\Users\Ann';
+    const linux = '/home/ann';
+    const spaced = r'C:\Users\Zoë B';
+    for (final (home, text, expected) in [
+      (
+        windows,
+        r'C:\Users\Ann\a c:/users/ann/b C:\\Users\\Ann.',
+        r'~\a ~/b ~.',
+      ),
+      (
+        windows,
+        'at f (file:///C:/Users/Ann/x.dart:1:2)',
+        'at f (file:///~/x.dart:1:2)',
+      ),
+      (windows, r'/C:/Users/Ann \\?\C:\Users\Ann\a', r'/~ \\?\~\a'),
+      (windows, 'abC:/Users/Ann', 'ab~'),
+      ('C:/Users/A\uD800', 'C:/Users/A\uD800/x', '~/x'),
+      (windows, r'a\nC:\\Users\\Ann\\b', r'a\n~\\b'),
+      (windows, '?path=%2FC%3A%5CUsers%5CAnn%5Ca', '?path=%2F~%5Ca'),
+      (
+        spaced,
+        'file:///C:/Users/Zo%C3%AB%20B/x C:/Users/zoË b',
+        'file:///~/x ~',
+      ),
+      (linux, 'file:///home/ann/x.dart /home/ann', 'file://~/x.dart ~'),
+      ('/home/zoë b', 'file:///home/zo%c3%ab%20b/x', 'file://~/x'),
+      for (final other in ['C:/Users/Anna/x', 'C:/Users/Ann.old/x'])
+        (windows, other, other),
+      (
+        linux,
+        '/home/anna file:///home/ann.old',
+        '/home/anna file:///home/ann.old',
+      ),
+    ]) {
+      expect(redactText(text, home: home), expected);
     }
     expect(redactText('/a/b', home: '/'), '/a/b');
   });
@@ -170,7 +201,8 @@ void main() {
       'bearer ', //
     ]) {
       final watch = Stopwatch()..start();
-      redactText(part * (200000 ~/ part.length), home: '/home/ann');
+      final line = part * (200000 ~/ part.length);
+      redactText(line, home: r'C:\Users\Zoë B');
       expect(watch.elapsed, lessThan(const Duration(seconds: 2)), reason: part);
     }
   });

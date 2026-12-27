@@ -113,8 +113,9 @@ class FilesException implements Exception {
   final String message;
   final Object? cause;
 
+  /// With the [cause], for an uncaught one in the log. Show the [message].
   @override
-  String toString() => message;
+  String toString() => cause == null ? message : '$message ($cause)';
 }
 
 /// Runs [body] and turns whatever it throws into a [FilesException].

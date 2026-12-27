@@ -104,7 +104,17 @@ void main() {
     final short = height();
     await t.enterText(find.byType(EditableText), 'a\nb\nc');
     await t.pumpAndSettle();
-    expect(height(), greaterThan(short));
+    final three = height();
+    expect(three, greaterThan(short));
+
+    // Without a limit it starts at minLines and keeps growing.
+    await _pump(t, const Field(minLines: 3, maxLines: null));
+    await t.enterText(find.byType(EditableText), 'a');
+    await t.pumpAndSettle();
+    expect(height(), three);
+    await t.enterText(find.byType(EditableText), 'a\n' * 12);
+    await t.pumpAndSettle();
+    expect(height(), greaterThan(three * 3));
   });
 
   testWidgets('its label, hint and error belong to the text field', (t) async {

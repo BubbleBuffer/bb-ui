@@ -26,7 +26,7 @@ if (saved != null) show('Saved ${saved.path ?? 'plan.md'}');
 
 - **Cancelled** is null, or an empty list from `pickMany`.
 - **Failed** is a `FilesException`, from the dialog, a read or a write. Its
-  message is for the person, its `cause` for the log.
+  `message` is for the person, its `cause` for the log. `toString()` has both.
 - **A picked file** has `name`, `size` when known, `readAll()`, `openRead()` for
   big files, and a `path` where there is one, so a native library can read a
   huge file itself. On Android that is a copy in the app's cache.

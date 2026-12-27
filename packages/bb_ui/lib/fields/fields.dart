@@ -37,7 +37,7 @@ class PlainField extends StatefulWidget {
     this.enabled = true,
     this.obscured = false,
     this.revealed = false,
-  }) : assert(minLines == null || minLines <= maxLines),
+  }) : assert(minLines == null || maxLines == null || minLines <= maxLines),
        assert(!obscured || maxLines == 1);
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -68,8 +68,9 @@ class PlainField extends StatefulWidget {
   /// The lines the field takes while the text is shorter. Defaults to one.
   final int? minLines;
 
-  /// The most lines the field grows to; the text scrolls beyond that.
-  final int maxLines;
+  /// The most lines the field grows to; the text scrolls beyond that. Null
+  /// grows with the text, without a limit.
+  final int? maxLines;
 
   /// The text can be focused and copied but not changed.
   final bool readOnly;

@@ -28,8 +28,8 @@ final _sensitivePart = RegExp(
 /// are not among them, `key_board` is.
 final _sensitiveWord = RegExp(
   r'^(?:auth.*|psks?|codes?'
-  r'|(?:api|access|private|session|device|encryption|signing|shared|master)?'
-  r'keys?)$',
+  r'|(?:api|access|private|session|device|encryption|signing|shared|master'
+  r'|ssh)?keys?)$',
 );
 
 final _camelHump = RegExp('(?<=[a-z0-9])(?=[A-Z])');
@@ -326,21 +326,40 @@ Iterable<_Hidden> _literals(String text, Iterable<String> secrets) sync* {
 
 const _tilde = '~';
 
-/// Where [home] is in [text], whichever way the slashes lean, and only where
-/// the folder name ends there.
+/// Where [home] is in [text], whichever way the slashes lean, plain or percent
+/// encoded as in a `file:` address, and only where the folder name ends there.
 List<_Hidden> _homes(String text, String? home) {
   final parts = (home ?? '').trim().split(RegExp(r'[/\\]+'));
   while (parts.isNotEmpty && parts.last.isEmpty) {
     parts.removeLast();
   }
   if (parts.isEmpty) return const [];
-  final folder = RegExp(
-    '(?<![/\\\\])${parts.map(RegExp.escape).join(r'[/\\]+')}(?![\\w-]|\\.\\w)',
-    caseSensitive: false,
-  );
+  // From one slash on, so that `file://` stays in front, or the two of a share.
+  final start = parts.first.isEmpty ? '(?:\\\\\\\\|$_slash)' : '';
+  if (parts.first.isEmpty) parts.removeAt(0);
+  final path = parts.map(_plainOrEncoded).join('$_slash+');
+  final folder = RegExp('$start$path(?![\\w-]|\\.\\w)', caseSensitive: false);
   return [
     for (final m in folder.allMatches(text)) _Hidden(m.start, m.end, _tilde),
   ];
+}
+
+const _slash = r'(?:[/\\]|%2F|%5C)';
+
+/// A pattern for [part] of a path in which each character other than a letter
+/// or digit may be percent encoded.
+String _plainOrEncoded(String part) =>
+    part.runes.map(String.fromCharCode).map(_charOrEncoded).join();
+
+String _charOrEncoded(String char) {
+  // Half of a surrogate pair has no encoding.
+  if (RegExp(r'^[A-Za-z0-9\uD800-\uDFFF]$').hasMatch(char)) return char;
+  final forms = {
+    char,
+    Uri.encodeComponent(char.toLowerCase()),
+    Uri.encodeComponent(char.toUpperCase()),
+  };
+  return '(?:${forms.map(RegExp.escape).join('|')})';
 }
 
 /// The name at the start of an opaque run: `token=` is in one as well. With a
@@ -378,7 +397,7 @@ Iterable<_Hidden> _json(String text) sync* {
   for (final m in _jsonName.allMatches(text)) {
     if (!isSensitiveName(m[1]!) || _isPlainCode(m[1]!, text, m.end)) continue;
     var end = m.end;
-    if (m.start >= done) {
+    if (m.end >= done) {
       done = end = _jsonValueEnd(text, m.end);
     } else {
       // Inside a hidden value. In broken JSON that one can end too early, so
