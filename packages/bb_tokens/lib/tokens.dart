@@ -617,6 +617,17 @@ abstract final class Sizes {
 
   /// A display picker's preview of the screen arrangement.
   static const double displayMap = 124;
+
+  /// The least width of an icon in a docked strip. The strip gives it more
+  /// where there is room.
+  static const double dockItem = 40;
+
+  /// A key of an arrow pad, for a thumb that finds it without looking.
+  static const double arrowKeyWidth = 56, arrowKeyHeight = 52;
+
+  /// The mark under a key that is on: a dot for the next key only, a bar while
+  /// it is locked.
+  static const double latchDot = 4, latchBar = 16;
 }
 
 /// A font weight from the type ramp: the contract weights of tokens.json.

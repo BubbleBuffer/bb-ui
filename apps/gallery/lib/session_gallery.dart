@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import 'gallery_actions.dart';
 import 'gallery_tokens.dart';
+import 'key_bar_specimen.dart';
 
 const _displays = [
   DisplayInfo(
@@ -261,6 +262,11 @@ class _SessionGalleryState extends State<SessionGallery> {
                               FittedBox(fit: BoxFit.scaleDown, child: strip),
                           ],
                         ),
+                      ),
+                      const _Section('Docked strip and keys'),
+                      const Align(
+                        alignment: Alignment.topLeft,
+                        child: KeyBarSpecimen(),
                       ),
                       const _Section('Display picker'),
                       Wrap(
