@@ -193,6 +193,24 @@ class CodeRows {
     return _first[line] + at;
   }
 
+  /// [text] as it is drawn: spaces up to the next stop in place of each tab.
+  /// It starts in the cell [from] of its row.
+  static String spaced(String text, [int from = 0]) {
+    if (!text.contains('\t')) return text;
+    final drawn = StringBuffer();
+    var n = from;
+    for (final (i, part) in text.split('\t').indexed) {
+      if (i > 0) {
+        final spaces = tab - n % tab;
+        drawn.write(' ' * spaces);
+        n += spaces;
+      }
+      drawn.write(part);
+      n += cells(part);
+    }
+    return drawn.toString();
+  }
+
   /// How many cells the characters from [start] up to [end] take.
   static int cells(String text, [int start = 0, int? end]) {
     var n = 0;

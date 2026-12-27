@@ -8,6 +8,7 @@ import '../shared/row_parts.dart';
 
 import 'package:bb_ui/bb_ui.dart';
 
+import '../../code/code_rows.dart';
 import '../../code/code_scope.dart';
 import '../../code/code_text.dart';
 import '../theme/theme.dart';
@@ -44,7 +45,11 @@ class CodeBlock extends StatelessWidget {
               vertical: Space.md,
             ),
             child: colored == null
-                ? Text(code, softWrap: false, style: style)
+                ? Text(
+                    code.split('\n').map(CodeRows.spaced).join('\n'),
+                    softWrap: false,
+                    style: style,
+                  )
                 : CodeText(code, language: colored, style: style),
           ),
         ),
