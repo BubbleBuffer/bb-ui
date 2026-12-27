@@ -283,9 +283,10 @@ void main() {
         onGenerateRoute: (_) => page(
           ListView(
             controller: scroll,
-            // Keeps the row built when it is just out of sight.
+            // Keeps the row built when it is just out of sight. Its loop drives a
+            // chain, which has to rest too.
             children: [
-              MotionArtView(art: _lantern, loop: 'sway', height: 60),
+              MotionArtView(art: _tassel, loop: 'wind', height: 60),
               const SizedBox(height: 2000),
             ],
           ),
