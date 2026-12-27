@@ -107,6 +107,7 @@ class CodeLineStyle {
     CodeMarkKind? mark,
     CodeSelection? selection,
     Iterable<CodeSelection> found = const [],
+    CodeSelection? composing,
   }) {
     final cuts = <int>{row.start, row.end};
     for (final run in runs) {
@@ -132,6 +133,14 @@ class CodeLineStyle {
       cuts
         ..add(start)
         ..add(end);
+    }
+    var composed = 0, composedTo = 0;
+    if (composing != null) {
+      composed = within(composing.start);
+      composedTo = within(composing.end);
+      cuts
+        ..add(composed)
+        ..add(composedTo);
     }
     for (var i = row.start; i < row.end; i++) {
       if (line.codeUnitAt(i) == _tab) {
@@ -183,6 +192,9 @@ class CodeLineStyle {
           style: TextStyle(
             color: palette?[token] ?? colors.bgSecondary,
             backgroundColor: fill,
+            decoration: start >= composed && end <= composedTo
+                ? TextDecoration.underline
+                : null,
           ),
         ),
       );
@@ -209,8 +221,17 @@ class CodeLineStyle {
     CodeMarkKind? mark,
     CodeSelection? selection,
     Iterable<CodeSelection> found = const [],
+    CodeSelection? composing,
   }) => Text.rich(
-    _spans(line, row, runs, mark: mark, selection: selection, found: found),
+    _spans(
+      line,
+      row,
+      runs,
+      mark: mark,
+      selection: selection,
+      found: found,
+      composing: composing,
+    ),
     softWrap: false,
     maxLines: 1,
     textDirection: TextDirection.ltr,
@@ -279,6 +300,7 @@ class CodeGutter extends StatelessWidget {
     required this.number,
     required this.mark,
     required this.icons,
+    this.current = false,
   });
 
   final double width;
@@ -290,6 +312,9 @@ class CodeGutter extends StatelessWidget {
 
   /// Whether there is room for icons.
   final bool icons;
+
+  /// Whether the caret is in this line.
+  final bool current;
 
   @override
   Widget build(BuildContext context) {
@@ -339,7 +364,9 @@ class CodeGutter extends StatelessWidget {
               softWrap: false,
               maxLines: 1,
               style: style.style.copyWith(
-                color: kind == null ? c.textTertiary : c.textPrimary,
+                color: kind == null && !current
+                    ? c.textTertiary
+                    : c.textPrimary,
               ),
             ),
           ),

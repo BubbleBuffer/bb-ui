@@ -40,6 +40,7 @@ final List<Rule> _code = [
 final CodeLanguage dart = Grammar(
   'Dart',
   aliases: const ['dart'],
+  typing: const CodeTyping(comment: '//'),
   {
     'root': Mode(_code),
     'comment': comment(nested: true),

@@ -48,6 +48,37 @@ class CodeRows {
     _first[lines.length] = row;
   }
 
+  CodeRows._(this.lines, CodeRows old, this.messages, this._first, this._wide)
+    : columns = old.columns,
+      messageColumns = old.messageColumns;
+
+  /// The rows after [lines] itself was changed: those from [start] up to [end]
+  /// became [count] others. The rest is not counted again. [messages] are the
+  /// old ones, moved along with their lines.
+  CodeRows replaced(int start, int end, int count, Map<int, String> messages) {
+    final by = count - (end - start);
+    final first = Int32List(lines.length + 1);
+    final wide = _wide == null || _wide!.$1 >= start && _wide!.$1 < end
+        ? null
+        : (_wide!.$1 >= end ? _wide!.$1 + by : _wide!.$1, _wide!.$2);
+    final rows = CodeRows._(lines, this, messages, first, wide);
+    first.setRange(0, start, _first);
+    var row = _first[start];
+    for (var i = start; i < start + count; i++) {
+      first[i] = row;
+      row += rows._count(i);
+      if (messages[i] case final message?) {
+        row += _split(message, messageColumns).length;
+      }
+      if (columns == null) rows._widen(i);
+    }
+    final down = row - _first[end];
+    for (var i = start + count; i <= lines.length; i++) {
+      first[i] = _first[i - by] + down;
+    }
+    return rows;
+  }
+
   final List<String> lines;
   final int? columns;
   final Map<int, String> messages;
@@ -63,21 +94,30 @@ class CodeRows {
   static const tab = 4;
 
   /// The widest line, in cells. Without [columns] only.
-  late final int widest = () {
-    var most = 0;
-    for (final line in lines) {
-      // Even all wide characters would not make it the widest.
-      if (line.length * tab <= most) continue;
-      if (line.length <= longestRow) {
-        most = math.max(most, cells(line));
-      } else {
-        for (final (start, end) in _pieces(line)) {
-          most = math.max(most, cells(line, start, end));
-        }
+  int get widest {
+    if (_wide == null) {
+      _wide = (0, 0);
+      for (var i = 0; i < lines.length; i++) {
+        _widen(i);
       }
     }
-    return most;
-  }();
+    return _wide!.$2;
+  }
+
+  /// The widest line and its width, once it is known.
+  (int, int)? _wide;
+
+  void _widen(int at) {
+    final line = lines[at];
+    final most = _wide?.$2;
+    // Even all wide characters would not make it the widest.
+    if (most == null || line.length * tab <= most) return;
+    var width = 0;
+    for (final (start, end) in _pieces(line)) {
+      width = math.max(width, cells(line, start, end));
+    }
+    if (width > most) _wide = (at, width);
+  }
 
   int get length => _first[lines.length];
 
@@ -166,10 +206,10 @@ class CodeRows {
   /// is taken as wide, so that a row can come out short but never too long.
   static int _cell(int unit, int before) {
     if (unit == _tabUnit) return tab - before % tab;
-    return unit < _otherFonts ? 1 : _wide;
+    return unit < _otherFonts ? 1 : _twoCells;
   }
 
-  static const _wide = 2;
+  static const _twoCells = 2;
   static const _tabUnit = 9, _otherFonts = 0x530, _space = 0x20;
 
   static List<(int, int)> _split(String text, int limit) {

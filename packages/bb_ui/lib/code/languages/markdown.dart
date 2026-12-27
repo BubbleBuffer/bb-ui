@@ -5,6 +5,7 @@ import 'grammar.dart';
 CodeLanguage markdownWith(List<CodeLanguage> languages) => Grammar(
   'Markdown',
   aliases: const ['markdown', 'md', 'mdx'],
+  typing: const CodeTyping(comment: '<!--', commentEnd: '-->', quotes: '`'),
   {
     'root': Mode([
       Rule(

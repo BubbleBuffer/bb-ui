@@ -7,6 +7,10 @@ String _bracket(Match _, String level) => ']$level]';
 final CodeLanguage lua = Grammar(
   'Lua',
   aliases: const ['lua', 'luau'],
+  typing: const CodeTyping(
+    comment: '--',
+    indentAfter: r'\b(then|do|else|repeat)$|\bfunction\b[^()]*\([^()]*\)$',
+  ),
   {
     'root': Mode([
       const Rule(

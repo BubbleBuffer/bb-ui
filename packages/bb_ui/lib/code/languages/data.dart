@@ -15,6 +15,7 @@ const _ends = r'(?=\s*(?:[,\]}]|\s#|$))';
 final CodeLanguage json = Grammar(
   'JSON',
   aliases: const ['json', 'jsonc', 'json5', 'jsonl', 'arb'],
+  typing: const CodeTyping(quotes: '"'),
   {
     'root': Mode([
       lineComment,
@@ -33,6 +34,7 @@ final CodeLanguage json = Grammar(
 final CodeLanguage yaml = Grammar(
   'YAML',
   aliases: const ['yaml', 'yml'],
+  typing: const CodeTyping(comment: '#', indentAfter: r':$'),
   {
     'root': Mode([
       const Rule(r'^#.*|\s#.*', CodeToken.comment),
@@ -64,6 +66,7 @@ final CodeLanguage yaml = Grammar(
 final CodeLanguage toml = Grammar(
   'TOML',
   aliases: const ['toml'],
+  typing: const CodeTyping(comment: '#'),
   {
     'root': Mode([
       const Rule('#.*', CodeToken.comment),

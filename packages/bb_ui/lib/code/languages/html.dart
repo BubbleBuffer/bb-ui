@@ -17,6 +17,7 @@ const _attributes = [
 final CodeLanguage html = Grammar(
   'HTML',
   aliases: const ['html', 'htm', 'xhtml', 'xml', 'svg', 'vue', 'plist'],
+  typing: const CodeTyping(comment: '<!--', commentEnd: '-->'),
   ignoreCase: true,
   {
     'root': Mode(const [

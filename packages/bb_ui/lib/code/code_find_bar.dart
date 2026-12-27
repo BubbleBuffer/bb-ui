@@ -18,6 +18,8 @@ class CodeFindBar extends StatefulWidget {
     required this.line,
     required this.initial,
     required this.onClose,
+    this.onReplace,
+    this.replacing = false,
   });
 
   final CodeViewController controller;
@@ -28,6 +30,13 @@ class CodeFindBar extends StatefulWidget {
   /// What the search starts with.
   final String initial;
   final VoidCallback onClose;
+
+  /// Replaces the place the search stands at, or all of them. Null when the
+  /// code is only read.
+  final void Function(String text, {required bool all})? onReplace;
+
+  /// Whether it opens with the field for the new text.
+  final bool replacing;
 
   @override
   State<CodeFindBar> createState() => _CodeFindBarState();
@@ -44,6 +53,9 @@ class _CodeFindBarState extends State<CodeFindBar> {
     ),
   );
   final _focus = FocusNode();
+  final _new = TextEditingController();
+  final _newFocus = FocusNode();
+  late bool _replacing = widget.replacing;
 
   CodeViewController get _view => widget.controller;
 
@@ -63,6 +75,8 @@ class _CodeFindBarState extends State<CodeFindBar> {
   void dispose() {
     _text.dispose();
     _focus.dispose();
+    _new.dispose();
+    _newFocus.dispose();
     super.dispose();
   }
 
@@ -80,6 +94,56 @@ class _CodeFindBarState extends State<CodeFindBar> {
     widget.onClose();
     _view.goToLine(number);
   }
+
+  void _replace({required bool all}) => widget.onReplace!(_new.text, all: all);
+
+  Widget _newText(BuildContext context, ControlSize? size) => Padding(
+    padding: const EdgeInsets.fromLTRB(Space.xs, 0, Space.xs, Space.xs),
+    child: Row(
+      children: [
+        Expanded(
+          child: Field(
+            controller: _new,
+            focusNode: _newFocus,
+            autocorrect: false,
+            mono: true,
+            size: size,
+            placeholder: 'Replace with',
+            textInputAction: TextInputAction.go,
+            onSubmitted: (_) {
+              _replace(all: false);
+              _newFocus.requestFocus();
+            },
+          ),
+        ),
+        const Gap(Space.xs),
+        ListenableBuilder(
+          listenable: _view,
+          builder: (context, _) {
+            Button button(
+              String label,
+              String semanticLabel, {
+              bool all = false,
+            }) => Button.quiet(
+              label: label,
+              size: size,
+              semanticLabel: semanticLabel,
+              intent: Run(
+                _view.found.isEmpty ? null : () => _replace(all: all),
+              ),
+            );
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                button('Replace', 'Replace this one'),
+                button('All', 'Replace all', all: true),
+              ],
+            );
+          },
+        ),
+      ],
+    ),
+  );
 
   Widget _places(BuildContext context) => ListenableBuilder(
     listenable: _view,
@@ -109,10 +173,21 @@ class _CodeFindBarState extends State<CodeFindBar> {
       semanticLabel: label,
       intent: Run(run),
     );
-    return Padding(
+    final search = Padding(
       padding: const EdgeInsets.all(Space.xs),
       child: Row(
         children: [
+          if (widget.onReplace != null && !widget.line) ...[
+            Button.icon(
+              _replacing ? Ico.chevronDown : Ico.chevronRight,
+              size: size,
+              glyph: IconSize.sm,
+              semanticLabel: 'Replace',
+              selected: _replacing,
+              intent: Run(() => setState(() => _replacing = !_replacing)),
+            ),
+            const Gap(Space.xs),
+          ],
           Expanded(
             child: Field(
               controller: _text,
@@ -171,5 +246,11 @@ class _CodeFindBarState extends State<CodeFindBar> {
         ],
       ),
     );
+    return _replacing && !widget.line
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [search, _newText(context, size)],
+          )
+        : search;
   }
 }
