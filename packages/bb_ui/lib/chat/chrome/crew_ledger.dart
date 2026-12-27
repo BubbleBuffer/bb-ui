@@ -183,7 +183,7 @@ class _LedgerRow extends StatelessWidget {
         Pressable(
           intent: Run(onTap),
           control: _LedgerRow,
-          borderRadius: Radii.field,
+          borderRadius: context.shape.field,
           hoverBackground: theme.hover,
           pressedBackground: theme.pressed,
           lift: 0,

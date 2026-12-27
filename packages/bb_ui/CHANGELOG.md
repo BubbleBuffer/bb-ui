@@ -2,10 +2,27 @@
 
 ## Unreleased
 
-Every corner has one straight cut, also a large one. Otherwise an app that calls
-none of the new parts looks the same, with one exception: a toast has the whole
-theme of the page that shows it (corners and type too), not only its colours.
+No call has to change, but most pictures do. What an app sees and what to look
+at is in the [0.46 migration guide](../../docs/migration-0.46.md).
 
+- Every corner has one straight cut. Corners of 12 px and more had two, which
+  looked like a curve made of few lines.
+- A box has four different corners everywhere, not only where it used a shape of
+  the theme. Cards, bubbles, code blocks, option rows and tooltips now take
+  `context.shape`, so a theme profile changes them too.
+- `Radii.uneven(size)` gives four different corners around one size. The
+  `radius` of `Pressable`, `Hover`, `Button.icon` and `MenuSurface` is read this
+  way, and the focus ring and the outline of a failed action follow it.
+- The dashed outlines in the chat have cut corners as well.
+- `package:bb_ui/code.dart`: `CodeView` shows a file with line numbers. It
+  searches, goes to a line, wraps, copies without the numbers and shows errors,
+  warnings and changes at their lines. Only what is on screen is drawn and
+  coloured, so 20,000 lines open and scroll like twenty.
+- `package:bb_ui/code_languages.dart`: Dart, Rust, Lua, JavaScript, TypeScript,
+  JSON, YAML, TOML, Markdown, shell, PowerShell, Python, C, C++, Kotlin, HTML and
+  CSS. An app gives the ones it wants with `CodeLanguages` and carries only those.
+- `CodeBlock` and `DiffView` below a `CodeLanguages` are coloured. Without one
+  the text looks as before.
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
   `Destination` take a `tone`, `Button` a `fillTone`. `ToneScope` gives any other
@@ -20,15 +37,13 @@ theme of the page that shows it (corners and type too), not only its colours.
   `askName` asks for a name in one.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
-- `package:bb_ui/code.dart`: `CodeView` shows a file with line numbers. It
-  searches, goes to a line, wraps, copies without the numbers and shows errors,
-  warnings and changes at their lines. Only what is on screen is drawn and
-  coloured, so 20,000 lines open and scroll like twenty.
-- `package:bb_ui/code_languages.dart`: Dart, Rust, Lua, JavaScript, TypeScript,
-  JSON, YAML, TOML, Markdown, shell, PowerShell, Python, C, C++, Kotlin, HTML and
-  CSS. An app gives the ones it wants with `CodeLanguages` and carries only those.
-- `CodeBlock` and `DiffView` below a `CodeLanguages` are coloured. Without one
-  they look as before.
+- A toast has the whole theme of the page that shows it (corners and type too),
+  not only its colours.
+
+Breaking:
+
+- `Blocks.twoCuts`, `Blocks.wide` and `Blocks.middle` are gone. Nothing replaces
+  them: a corner reaches as far as its radius says.
 
 ## 0.45.0
 

@@ -285,7 +285,7 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
                   DecoratedBox(
                     decoration: BlockDecoration(
                       color: t.surface2,
-                      borderRadius: Radii.field,
+                      borderRadius: context.shape.field,
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

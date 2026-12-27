@@ -940,15 +940,15 @@ class ComposerModeToggle extends StatelessWidget {
       child: DecoratedBox(
         decoration: BlockDecoration(
           color: t.pressed,
-          borderRadius: BorderRadius.circular(Radii.md),
+          borderRadius: context.shape.ctl,
         ),
         child: Padding(
           padding: const EdgeInsets.all(Space.hair),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _segment(t, 'Steer', ComposerMode.steer),
-              _segment(t, 'Queue', ComposerMode.queue),
+              _segment(context, t, 'Steer', ComposerMode.steer),
+              _segment(context, t, 'Queue', ComposerMode.queue),
             ],
           ),
         ),
@@ -976,7 +976,12 @@ class ComposerModeToggle extends StatelessWidget {
     ),
   );
 
-  Widget _segment(BbTheme t, String label, ComposerMode value) {
+  Widget _segment(
+    BuildContext context,
+    BbTheme t,
+    String label,
+    ComposerMode value,
+  ) {
     final on = mode == value;
     return Pressable(
       intent: Run(() => onChanged(value)),
@@ -985,7 +990,7 @@ class ComposerModeToggle extends StatelessWidget {
       semanticLabel: label,
       selected: on,
       selectedColor: on ? t.surface : null,
-      borderRadius: BorderRadius.circular(Radii.md),
+      borderRadius: context.shape.ctl,
       lift: 0,
       background: on ? t.surface : null,
       border: Border.all(

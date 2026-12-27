@@ -718,9 +718,10 @@ BoxDecoration _rowDecoration(
   required bool on,
   required bool hover,
   required bool focus,
+  required BorderRadius corners,
 }) => BlockDecoration(
   color: on ? t.colors.bgSelectedBlock : (hover ? t.hover : null),
-  borderRadius: BorderRadius.circular(Radii.md),
+  borderRadius: corners,
   border: Border.all(
     color: focus ? t.focus : (on ? t.seam : t.seam.withValues(alpha: 0)),
     width: focus ? Stroke.bold : Stroke.hair,
@@ -819,6 +820,7 @@ class _OptionRowState extends State<_OptionRow> {
             child: DecoratedBox(
               decoration: _rowDecoration(
                 t,
+                corners: context.shape.field,
                 on: widget.on,
                 hover: _hover,
                 focus: _ring,
@@ -943,6 +945,7 @@ class _OtherRowState extends State<_OtherRow> {
           child: DecoratedBox(
             decoration: _rowDecoration(
               t,
+              corners: context.shape.field,
               on: on,
               hover: _hover && !on,
               focus: false,
@@ -1037,7 +1040,7 @@ class _SkipButton extends StatelessWidget {
       control: _SkipButton,
       touchTarget: false,
       semanticLabel: 'Skip',
-      borderRadius: BorderRadius.circular(Radii.md),
+      borderRadius: context.shape.ctl,
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
       builder: (context, state) => ConstrainedBox(
         constraints: BoxConstraints(minHeight: t.metrics.row.height),

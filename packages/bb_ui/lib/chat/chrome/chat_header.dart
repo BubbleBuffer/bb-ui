@@ -244,7 +244,7 @@ class _Tile extends StatelessWidget {
         child: DecoratedBox(
           decoration: BlockDecoration(
             color: theme.surface,
-            borderRadius: BorderRadius.circular(Radii.md),
+            borderRadius: Radii.uneven(Radii.md),
             border: Border.all(color: theme.seam),
           ),
           child: Center(
@@ -340,7 +340,7 @@ class ContextMeter extends StatelessWidget {
               color: theme.threadStrong,
               trackColor: theme.seam,
               height: Stroke.bold,
-              borderRadius: BorderRadius.circular(Radii.sm),
+              borderRadius: Radii.pill,
             ),
           ),
         ],
@@ -364,7 +364,7 @@ class ContextMeter extends StatelessWidget {
       control: ContextMeter,
       semanticLabel: '$percent% context used. Open the context view',
       tooltip: tip,
-      borderRadius: Radii.ctl,
+      borderRadius: context.shape.ctl,
       hoverBackground: theme.hover,
       pressedBackground: theme.pressed,
       lift: 0,

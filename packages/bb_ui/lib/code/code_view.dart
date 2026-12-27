@@ -978,6 +978,12 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
     final c = context.colors;
     final bar = _bar;
     final name = widget.title ?? _language?.name;
+    final corners = context.shape.field;
+    // The ring goes around the code only, and a bar above it has the top
+    // corners.
+    final ring = widget.toolbar || bar != null
+        ? corners.copyWith(topLeft: Radius.zero, topRight: Radius.zero)
+        : corners;
     return CallbackShortcuts(
       bindings: _everywhere,
       child: Semantics(
@@ -985,7 +991,7 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
         explicitChildNodes: true,
         label: name == null ? 'Code' : 'Code, $name',
         child: BlockClip(
-          borderRadius: BorderRadius.circular(Radii.sm),
+          borderRadius: corners,
           child: ColoredBox(
             color: c.bgSecondary,
             child: Column(
@@ -1012,7 +1018,8 @@ class _CodeViewState extends State<CodeView> implements CodeViewHost {
                       }),
                       child: DecoratedBox(
                         position: DecorationPosition.foreground,
-                        decoration: BoxDecoration(
+                        decoration: BlockDecoration(
+                          borderRadius: ring,
                           border: _focus.hasPrimaryFocus && !_pressed
                               ? Border.all(color: c.focus, width: Stroke.bold)
                               : null,
