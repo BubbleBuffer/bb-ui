@@ -6,6 +6,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/foundation/motion_values.dart';
 import 'package:bb_ui/icons/icon_motion.dart';
 import 'package:bb_ui/motion/motion_data.dart';
+import 'package:bb_ui/motion/motion_player.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
@@ -60,7 +61,7 @@ Future<List<int>> _pixels(WidgetTester tester) async {
   }))!;
 }
 
-MotionValues _values(WidgetTester tester) => tester
+MotionPlayer _player(WidgetTester tester) => tester
     .widgetList<CustomPaint>(find.byType(CustomPaint))
     .map((p) => p.painter)
     .whereType<MovingIcoPainter>()
@@ -160,7 +161,7 @@ void main() {
 
       await _show(tester, Ico.check, dark: dark);
       // The first frame of the move is still the old icon.
-      expect(_values(tester).moving, isTrue);
+      expect(_player(tester).moving, isTrue);
       expect(await _pixels(tester), copy, reason: 'same outlines');
       await tester.pump(const Duration(milliseconds: 90));
       final between = await _pixels(tester);
@@ -183,13 +184,14 @@ void main() {
   testWidgets('a part that fades out does not flicker back', (tester) async {
     await _show(tester, Ico.copy);
     await _show(tester, Ico.check);
-    final values = _values(tester);
+    final player = _player(tester);
     var last = 1.0;
-    while (values.moving) {
+    while (player.moving) {
       await tester.pump(_frame);
-      expect(values[5], lessThanOrEqualTo(last));
-      expect(values[5], greaterThanOrEqualTo(0));
-      last = values[5];
+      final opacity = player.poses.first.opacity;
+      expect(opacity, lessThanOrEqualTo(last));
+      expect(opacity, greaterThanOrEqualTo(0));
+      last = opacity;
     }
     expect(last, 0);
   });
@@ -198,7 +200,7 @@ void main() {
     await _show(tester, Ico.copy, reduced: true);
     final copy = await _pixels(tester);
     await _show(tester, Ico.check, reduced: true);
-    expect(_values(tester).moving, isFalse);
+    expect(_player(tester).moving, isFalse);
     expect(await _pixels(tester), isNot(copy));
   });
 
@@ -262,15 +264,14 @@ void main() {
 
   test('the clapper lags behind the bell, and the ring ends neutral', () {
     final ring = bell.actions['ring']!;
-    expect(ring.at('body', .2).rotate, 15);
+    double rotate(String part, double t) => ring.at(part, t)!.rotate;
+    expect(rotate('body', .2), 15);
     // The bell is on its way back while the clapper still swings out.
-    expect(ring.at('body', .24).rotate, lessThan(15));
-    expect(
-      ring.at('clapper', .24).rotate,
-      greaterThan(ring.at('clapper', .2).rotate),
-    );
+    expect(rotate('body', .24), lessThan(15));
+    expect(rotate('clapper', .24), greaterThan(rotate('clapper', .2)));
     for (final part in bell.parts.keys) {
-      expect(ring.at(part, 1).values, const PartPose().values);
+      final end = ring.at(part, 1) ?? const PartPose();
+      expect([...end.place, ...end.shares], [0, 0, 0, 1, 1, 1, 1]);
     }
   });
 }

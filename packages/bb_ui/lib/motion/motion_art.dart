@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../tokens.dart';
 import 'motion_data.dart';
 import 'motion_json.dart';
+import 'motion_paint.dart';
 import 'motion_player.dart';
 import 'on_screen.dart';
 
@@ -47,7 +48,8 @@ class MotionArtController {
   final _views = <_MotionArtViewState>{};
 
   /// Plays [action] on top of the state, from its start. It takes the place of
-  /// one that is still playing. Without a view, or when the system asks for
+  /// one that is still playing. An artwork can make an action wait until the
+  /// state is reached; another state drops it. Without a view, or when the system asks for
   /// less motion, nothing plays.
   void play(String action) {
     for (final view in _views) {
@@ -71,10 +73,10 @@ class MotionArtController {
 /// Shows a [MotionArt] and moves it.
 ///
 /// It goes to [state] when that changes, from wherever the parts are. A [loop]
-/// repeats on top, and so does an action a [controller] plays. A loop rests
-/// while nobody can see it, on another page or scrolled away, and goes on from
-/// there. When the system asks for less motion, states switch at once and
-/// neither loops nor actions play.
+/// repeats on top, and so does an action a [controller] plays. A new loop fades
+/// in while the one before fades out. A loop rests while nobody can see it, on
+/// another page or scrolled away, and goes on from there. When the system asks
+/// for less motion, states switch at once and neither loops nor actions play.
 ///
 /// Without a [width] or [height] the artwork is as large as its view box, or as
 /// its parent makes it; with one of them the other follows.
@@ -230,7 +232,7 @@ class _MotionArtViewState extends State<MotionArtView>
         ? null
         : widget.loop;
     if (loop == _loop) return;
-    _player.loop(_loop = loop);
+    _player.loop(_loop = loop, atOnce: _reduced);
     _held = false;
     _watch();
   }
@@ -244,7 +246,7 @@ class _MotionArtViewState extends State<MotionArtView>
       _watching = false;
       if (!mounted || _loop == null) return;
       final held = !isOnScreen(context.findRenderObject());
-      if (held != _held) _player.holdLoop(_held = held);
+      if (held != _held) _player.holdLoops(_held = held);
       _watch();
     });
   }

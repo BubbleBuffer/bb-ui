@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "name": "lantern-fold",
+  "viewBox": [0, 0, 100, 120],
+  "stroke": {"cap": "round", "join": "round", "miterLimit": 4},
+  "enter": {"spring": {"stiffness": 320, "damping": 26, "mass": 1}},
+  "outlines": {
+    "glass": {"shapes": {
+      "front": [40, 30, 60, 30, 70, 45, 70, 65, 60, 80, 40, 80, 30, 65, 30, 45],
+      "left": [38, 30, 54, 30, 62, 45, 62, 65, 54, 80, 38, 80, 32, 65, 32, 45],
+      "right": [46, 30, 62, 30, 68, 45, 68, 65, 62, 80, 46, 80, 38, 65, 38, 45],
+      "flat": [40, 74, 60, 74, 72, 76, 72, 78, 60, 80, 40, 80, 28, 78, 28, 76],
+      "squeeze": [44, 28, 56, 28, 60, 45, 60, 65, 56, 80, 44, 80, 40, 65, 40, 45]
+    }},
+    "pleats": {"open": true, "breaks": [2, 4], "shapes": {
+      "front": [30, 45, 70, 45, 29, 55, 71, 55, 30, 65, 70, 65],
+      "left": [32, 45, 62, 45, 31, 55, 63, 55, 32, 65, 62, 65],
+      "right": [38, 45, 68, 45, 37, 55, 69, 55, 38, 65, 68, 65],
+      "flat": [28, 76, 72, 76, 28, 77, 72, 77, 28, 78, 72, 78]
+    }},
+    "glow": {"shapes": {
+      "front": [50, 40, 66, 58, 50, 76, 34, 58],
+      "flat": [50, 75, 66, 77, 50, 79, 34, 77],
+      "tuck": [50, 74, 54, 76, 50, 78, 46, 76]
+    }},
+    "door": {"shapes": {
+      "front": [44, 50, 56, 50, 56, 64, 44, 64],
+      "left": [34, 50, 44, 50, 44, 64, 34, 64],
+      "right": [64, 50, 72, 50, 72, 64, 64, 64],
+      "flat": [44, 76, 56, 76, 56, 78, 44, 78],
+      "tuck": [49, 74, 51, 74, 51, 79, 49, 79]
+    }},
+    "feet": {"breaks": [4], "shapes": {
+      "front": [36, 80, 44, 80, 44, 84, 36, 84, 56, 80, 64, 80, 64, 84, 56, 84],
+      "left": [36, 80, 42, 80, 42, 84, 36, 84, 50, 80, 56, 80, 56, 84, 50, 84]
+    }},
+    "ribbon": {"open": true, "curve": true, "shapes": {
+      "front": [50, 84, 50, 92, 54, 100, 50, 112],
+      "left": [46, 84, 40, 92, 38, 101, 32, 110],
+      "flat": [50, 84, 58, 86, 66, 84, 76, 88],
+      "tuck": [50, 82, 51, 83, 52, 84, 53, 85]
+    }}
+  },
+  "parts": [
+    {"id": "ribbon", "outline": "ribbon", "stroke": "ink", "strokeWidth": 4, "pivot": [50, 84]},
+    {"id": "ribbon-tip", "outline": "ribbon", "span": [2, 3], "stroke": "#d9822b", "strokeWidth": 2.5, "pivot": [50, 84]},
+    {"id": "hook", "d": "M50 24V10", "stroke": "ink", "strokeWidth": 2, "pivot": [50, 10]},
+    {"id": "glass", "outline": "glass", "stroke": "#5b6b7a", "strokeWidth": 3, "fill": "#ffe9b8", "pivot": [50, 80]},
+    {"id": "glow", "outline": "glow", "clip": "glass door", "fill": "#ffb347"},
+    {"id": "pleats", "outline": "pleats", "hideBelow": 6, "stroke": "#c9a45c", "strokeWidth": 1.5},
+    {"id": "door", "outline": "door", "hideBelow": 4, "stroke": "ink", "strokeWidth": 2, "fill": "#e8743b", "pivot": [50, 57]},
+    {"id": "latch", "d": "M48 57L52 57", "stroke": "accent", "strokeWidth": 2, "pivot": [50, 57]},
+    {"id": "cap", "d": "M40 30L44 24L56 24L60 30Z", "fill": "ink", "pivot": [50, 30]},
+    {"id": "feet", "outline": "feet", "fill": "ink", "pivot": [50, 80]}
+  ],
+  "chains": [
+    {"id": "hang", "points": [[50, 84], [50, 92], [54, 100], [50, 112]], "parts": "ribbon*", "stiffness": 420, "ratio": 0.34, "kick": 640, "limit": 62}
+  ],
+  "edges": [
+    {"y": 96, "over": 4, "by": "glass", "parts": "hook glass glow pleats door latch cap feet"},
+    {"y": 98, "by": "ribbon", "parts": "ribbon*"}
+  ],
+  "lead": "glass",
+  "orders": {
+    "left": [{"move": "hook cap", "before": "glass"}],
+    "right": [{"move": "door latch", "before": "glass"}, {"move": "ribbon*", "before": "door"}],
+    "folding": [{"move": "ribbon*", "before": "cap"}]
+  },
+  "initial": "hung",
+  "states": {
+    "hung": {"shape": "front"},
+    "left": {
+      "shape": ["left", "front"], "order": "left",
+      "set": {"cap hook": {"x": -4}, "latch": {"x": -11, "scale": [0.7, 1]}},
+      "paint": {"glass": {"strokeWidth": 4, "fill": "#f0cf90", "pivot": [47, 80]}, "ribbon*": {"pivot": [46, 84]}, "door": {"fill": "#b8552a"}},
+      "enter": {"parts": {"door latch cap": {"delay": 0.06}}}
+    },
+    "right": {
+      "shape": "right", "order": "right",
+      "set": {"cap hook": {"x": 4}, "latch": {"x": 18, "opacity": 0}},
+      "paint": {"glass": {"strokeWidth": 4, "fill": "#e2bd78"}, "glow": {"fill": "#d9822b", "pivot": [53, 60]}}
+    },
+    "flat": {
+      "shape": "flat",
+      "set": {"cap hook": {"y": 44}, "latch": {"y": 20, "drawn": 0}, "glow": {"opacity": 0.3}},
+      "paint": {"pleats": {"strokeWidth": 0.5}},
+      "enter": {"spring": {"stiffness": 260, "damping": 20, "mass": 1.2}}
+    },
+    "boxed": {
+      "shape": "flat",
+      "set": {"cap hook": {"y": 74}, "ribbon* glass pleats door feet": {"y": 30}, "latch": {"y": 50, "drawn": 0}, "glow": {"y": 30, "opacity": 0}},
+      "paint": {"pleats": {"strokeWidth": 0.5}}
+    }
+  },
+  "transitions": [
+    {"from": "left", "to": "right", "through": [{"state": "hung", "near": 5}]},
+    {"from": "right", "to": "left", "through": [{"state": "hung", "near": 5}]},
+    {"from": "left right", "to": "boxed", "through": [{"state": "hung", "near": 4}, {"state": "flat", "near": 8}]},
+    {"from": "hung", "to": "boxed", "through": [{"state": "flat", "near": 8}]},
+    {"from": "boxed", "to": "hung left right", "through": [{"state": "flat", "near": 6}]},
+    {
+      "from": "hung", "to": "flat", "spring": {"stiffness": 200, "damping": 25},
+      "order": [{"at": 0, "order": "folding"}, {"at": 0.15}],
+      "outlines": {
+        "glass": [{"at": 0, "shape": "squeeze"}, {"at": 0.12}],
+        "ribbon": [{"at": 0, "shape": "tuck", "spring": {"stiffness": 420, "damping": 38}}, {"at": 0.17, "spring": {"stiffness": 110, "damping": 18, "mass": 0.8}}]
+      },
+      "parts": {
+        "cap hook": [{"at": 0, "y": -50, "rotate": 6}, {"at": 0.1}],
+        "latch": [{"at": 0, "x": 3, "scale": 1.5, "opacity": 0.4, "drawn": 0.5}, {"at": 0.2, "jump": true}]
+      }
+    },
+    {
+      "from": "flat", "to": "hung", "order": [{"at": 0.1}],
+      "outlines": {"glow door": [{"at": 0.02, "shape": "tuck", "jump": true, "settled": true}, {"at": 0.14}]},
+      "parts": {"cap hook": [{"at": 0, "y": 3, "settled": true}, {"at": 0.12}]}
+    },
+    {"from": "hung", "to": "right", "outlines": {"glow": [{"at": 0.08, "jump": true}]}},
+    {"to": "left right", "spring": {"stiffness": 240, "damping": 14}, "outlines": {"glow door": [{"at": 0.05}]}},
+    {"outlines": {"glow": [{"at": 0.03}]}}
+  ],
+  "actions": {
+    "chime": {"duration": 0.6, "near": 5, "tracks": [
+      {"parts": "cap hook", "keys": [{}, {"t": 0.3, "rotate": 8}, {"t": 0.7, "rotate": -5}, {}]},
+      {"parts": "latch", "keys": [{}, {"t": 0.5, "scale": [1.6, 1.2], "easing": "ease-out"}, {}]}
+    ]},
+    "blink": {"duration": 0.4, "tracks": [{"parts": "glow door", "keys": [{}, {"t": 0.4, "y": 1, "opacity": 0.2}, {}]}]}
+  },
+  "loops": {
+    "sway": {"duration": 1.1, "tracks": [
+      {"parts": "hook cap", "keys": [{"rotate": -3}, {"t": 0.5, "rotate": 3}, {"rotate": -3}]},
+      {"parts": "glow", "keys": [{"scale": 0.9}, {"t": 0.5, "scale": 1.1}, {"scale": 0.9}]},
+      {"chain": "hang", "keys": [{"bend": -8}, {"t": 0.4, "bend": 10, "easing": "linear"}, {"bend": -8}]}
+    ]},
+    "wind": {"duration": 0.7, "tracks": [
+      {"parts": "glow", "keys": [{"x": 2}, {"t": 0.6, "x": -2, "opacity": 0.6, "easing": "ease-in"}, {"x": 2}]},
+      {"parts": "cap", "keys": [{"y": -1}, {"t": 0.5, "y": 0}, {"y": -1}]},
+      {"chain": "hang", "keys": [{"bend": 14}, {"t": 0.5, "bend": 6}, {"bend": 14}]}
+    ]}
+  }
+}

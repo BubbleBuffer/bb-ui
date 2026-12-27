@@ -111,10 +111,17 @@ line and a fill. Left out, `ink` is the text colour and `accent` the apricot of
 the icons' details. The size follows the view box when only `width` or `height`
 is given.
 
-States move on springs and can be turned around at any moment. A loop rests
-while it is scrolled away or its page is covered, and goes on by itself. When
-the system asks for less motion, states switch at once and nothing else plays.
-A wrong name throws in debug builds and is ignored in release. A faulty file
+A file may draw parts from outlines instead of fixed paths. A state then gives
+an outline another shape, paints its parts in another order or colour, and moves
+them behind an edge such as the top of a panel. A transition can pass other
+states on the way and let parts wait or take a way round. All of that is in the
+file: the app only names the state. An action the file makes wait plays when the
+artwork has arrived, and is dropped when another state is asked for first.
+
+States move on springs and can be turned around at any moment. One loop fades
+into the next, and into none, in a quarter of a second. A loop rests while it
+is scrolled away or its page is covered, and goes on by itself. When the system
+asks for less motion, states switch at once and nothing else plays. A wrong name throws in debug builds and is ignored in release. A faulty file
 throws a `FormatException` that starts with the field:
 `parts[2].strokeWidth: must be above 0`.
 
