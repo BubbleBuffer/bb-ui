@@ -220,12 +220,17 @@ class SearchField extends StatelessWidget {
     required this.onChanged,
     this.placeholder,
     this.fieldKey,
+    this.clearOnEscape = true,
   });
   final TextEditingController controller;
   final FocusNode focusNode;
   final ValueChanged<String> onChanged;
   final String? placeholder;
   final Key? fieldKey;
+
+  /// Esc empties the field, as the cross does. In an empty field it goes on to
+  /// what is around it, so a second Esc closes the panel.
+  final bool clearOnEscape;
 
   @override
   Widget build(BuildContext context) {
@@ -240,15 +245,20 @@ class SearchField extends StatelessWidget {
         gap: m.iconGap,
         focusNode: focusNode,
         leading: Icon20(Ico.search, size: m.iconSmall, color: c.iconTertiary),
-        input: PlainField(
-          key: fieldKey,
+        input: ClearOnEscape(
           controller: controller,
-          focusNode: focusNode,
-          style: ts(ty.item, c.textPrimary, weight: Weight.regular),
-          placeholder:
-              placeholder ??
-              (context.sizeClass.isCompact ? 'Search' : 'Search pages…'),
+          enabled: clearOnEscape,
           onChanged: onChanged,
+          child: PlainField(
+            key: fieldKey,
+            controller: controller,
+            focusNode: focusNode,
+            style: ts(ty.item, c.textPrimary, weight: Weight.regular),
+            placeholder:
+                placeholder ??
+                (context.sizeClass.isCompact ? 'Search' : 'Search pages…'),
+            onChanged: onChanged,
+          ),
         ),
         trailing: controller.text.isEmpty
             ? null

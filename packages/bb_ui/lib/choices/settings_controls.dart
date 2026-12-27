@@ -180,6 +180,9 @@ class _ThumbState extends State<_Thumb> with SingleTickerProviderStateMixin {
 /// A value with a chevron that opens a menu of [options] (a popover, or a
 /// sheet on a compact screen). Without a [value] it shows [placeholder] in the
 /// quiet colour, and no option is marked.
+///
+/// By touch it takes up the theme's target height (44 px) in the layout, more
+/// than it draws, so a row around it needs no padding of its own for that.
 class SelectButton<T> extends StatelessWidget {
   const SelectButton({
     super.key,
@@ -191,6 +194,7 @@ class SelectButton<T> extends StatelessWidget {
     this.placeholder = '',
     this.menuHeader,
     this.detailOf,
+    this.size,
   });
 
   /// The chosen option; null while nothing is chosen.
@@ -212,6 +216,10 @@ class SelectButton<T> extends StatelessWidget {
 
   /// A second, quieter line under an option's label; null or empty for none.
   final String? Function(T option)? detailOf;
+
+  /// The height, as on a `Button`; null is `ControlSize.sm`. `context.blockSize`
+  /// makes it as tall as a `Field` or a filled button beside it.
+  final ControlSize? size;
 
   String? _detail(T option) {
     final d = detailOf?.call(option);
@@ -277,6 +285,7 @@ class SelectButton<T> extends StatelessWidget {
     final probe = current ?? (options.isEmpty ? null : options.first);
     final can = probe != null && intentHandler(context, intent(probe)) != null;
     final text = current == null ? placeholder : labelOf(current);
+    final height = (size ?? ControlSize.sm).height;
     return Pressable(
       intent: probe == null ? const Run(null) : intent(probe),
       control: runtimeType,
@@ -293,10 +302,13 @@ class SelectButton<T> extends StatelessWidget {
       ),
       depth: Space.hair,
       held: !can,
-      padding: const EdgeInsets.fromLTRB(Space.sm, 0, Space.xs, 0),
+      // A tall one has the inset of the button it stands beside.
+      padding: height < ControlSize.lg.height
+          ? const EdgeInsets.fromLTRB(Space.sm, 0, Space.xs, 0)
+          : const EdgeInsets.symmetric(horizontal: Space.md),
       builder: (context, state) => ConstrainedBox(
         constraints: BoxConstraints(
-          minHeight: ControlSize.sm.height - Space.hair - Stroke.regular * 2,
+          minHeight: height - Space.hair - Stroke.regular * 2,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

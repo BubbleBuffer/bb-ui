@@ -3,6 +3,8 @@
 import 'dart:ui' show SemanticsValidationResult, Tristate;
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/semantics.dart' show SemanticsData;
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -197,5 +199,110 @@ void main() {
       Tristate.isFalse,
     );
     semantics.dispose();
+  });
+
+  testWidgets('an error can leave the hint in place, and the frame can be red '
+      'without one', (t) async {
+    final handle = t.ensureSemantics();
+    SemanticsData node() =>
+        t.getSemantics(find.byType(EditableText)).getSemanticsData();
+    bool red() => t.widget<FieldFrame>(find.byType(FieldFrame)).danger;
+    await _pump(
+      t,
+      const Field(hint: 'Letters only', error: 'Has a digit', keepHint: true),
+    );
+    expect(
+      t.getTopLeft(find.text('Letters only')).dy,
+      lessThan(t.getTopLeft(find.text('Has a digit')).dy),
+    );
+    expect(node().hint, 'Letters only\nHas a digit');
+
+    await _pump(t, const Field(hint: 'Letters only', invalid: true));
+    expect(red(), isTrue);
+    expect(find.text('Letters only'), findsOneWidget);
+    expect(node().validationResult, SemanticsValidationResult.invalid);
+    handle.dispose();
+  });
+
+  testWidgets('Labelled sets and announces its texts as a field does', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    for (final error in [null, 'Not a host']) {
+      List<Rect> texts() => [
+        for (final text in ['Host', error ?? 'Without https'])
+          t.getRect(find.text(text)),
+      ];
+      await _pump(t, Field(label: 'Host', hint: 'Without https', error: error));
+      await t.pumpAndSettle();
+      final field = texts();
+      await _pump(
+        t,
+        Labelled(
+          label: 'Host',
+          hint: 'Without https',
+          error: error,
+          child: Semantics(
+            container: true,
+            label: 'Control',
+            child: SizedBox(height: ControlSize.lg.height),
+          ),
+        ),
+      );
+      expect(texts(), field);
+      final group = t.getSemantics(find.byKey(const ValueKey(Labelled)));
+      expect(group.label, 'Host');
+      expect(group.hint, error ?? 'Without https');
+      expect(find.bySemanticsLabel('Control'), findsOneWidget);
+    }
+    expect(
+      t.getSemantics(find.text('Not a host')).flagsCollection.isLiveRegion,
+      isTrue,
+    );
+    handle.dispose();
+  });
+
+  testWidgets('Esc empties the field, and in an empty one goes on', (t) async {
+    final changes = <String>[];
+    final text = TextEditingController(), focus = FocusNode();
+    addTearDown(text.dispose);
+    addTearDown(focus.dispose);
+    final fields = {
+      'Field': Field(
+        controller: text,
+        focusNode: focus,
+        clearOnEscape: true,
+        onChanged: changes.add,
+      ),
+      'SearchField': SearchField(
+        controller: text,
+        focusNode: focus,
+        onChanged: changes.add,
+      ),
+    };
+    for (final MapEntry(key: name, value: field) in fields.entries) {
+      var closed = 0;
+      changes.clear();
+      text.text = 'fox';
+      await _pump(
+        t,
+        CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.escape): () => closed++,
+          },
+          child: field,
+        ),
+      );
+      focus.requestFocus();
+      await t.pump();
+      await t.sendKeyDownEvent(LogicalKeyboardKey.escape);
+      await t.sendKeyRepeatEvent(LogicalKeyboardKey.escape);
+      await t.sendKeyUpEvent(LogicalKeyboardKey.escape);
+      expect(text.text, isEmpty, reason: name);
+      expect(changes, [''], reason: name);
+      expect(closed, 0, reason: '$name, the key was held');
+      await t.sendKeyEvent(LogicalKeyboardKey.escape);
+      expect(closed, 1, reason: name);
+    }
   });
 }

@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,5 +119,98 @@ void main() {
     await t.tap(find.byType(Hover));
     await t.pump();
     expect(runs, 0);
+  });
+
+  testWidgets('a button that opens something has a chevron that turns, and '
+      'says whether it is open', (t) async {
+    final handle = t.ensureSemantics();
+    final buttons = <String, Widget Function(bool? open)>{
+      'primary': (open) =>
+          Button.primary(label: 'Go', open: open, intent: const Ping()),
+      'quiet': (open) =>
+          Button.quiet(label: 'Go', open: open, intent: const Ping()),
+      'icon': (open) => Button.icon(
+        Ico.plus,
+        semanticLabel: 'Go',
+        open: open,
+        intent: const Ping(),
+      ),
+    };
+    for (final MapEntry(key: name, value: build) in buttons.entries) {
+      for (final open in [null, false, true]) {
+        await _pump(t, Answer(onPing: (_) {}, child: build(open)));
+        await t.pumpAndSettle();
+        expect(
+          t
+              .getSemantics(find.bySemanticsLabel('Go'))
+              .flagsCollection
+              .isExpanded,
+          switch (open) {
+            null => Tristate.none,
+            false => Tristate.isFalse,
+            true => Tristate.isTrue,
+          },
+          reason: name,
+        );
+        final turn = find.byType(RotationTransition);
+        expect(turn, open == null ? findsNothing : findsOneWidget);
+        if (open == null) continue;
+        expect(
+          t.widget<RotationTransition>(turn).turns.value,
+          open ? .5 : 0,
+          reason: name,
+        );
+      }
+    }
+    handle.dispose();
+  });
+
+  testWidgets('a block with a chevron or without a label is as tall as a '
+      'field beside it', (t) async {
+    for (final density in [Density.pointer, Density.touch]) {
+      await _pump(
+        t,
+        density: density,
+        Answer(
+          onPing: (_) {},
+          child: Builder(
+            builder: (context) => Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Button.secondary(
+                  label: 'Go',
+                  open: false,
+                  intent: const Ping(),
+                ),
+                const Button.icon(
+                  Ico.plus,
+                  outline: true,
+                  open: false,
+                  intent: Ping(),
+                ),
+                SelectButton<int>(
+                  value: 1,
+                  size: context.blockSize,
+                  options: const [1],
+                  labelOf: (o) => '$o',
+                  intent: Ping.new,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      final field = density == Density.touch
+          ? ControlSize.xxl.height
+          : ControlSize.lg.height;
+      expect(t.widgetList(find.byType(Hover)).length, 3);
+      for (var i = 0; i < 3; i++) {
+        expect(
+          t.getSize(find.byType(Hover).at(i)).height,
+          field,
+          reason: '$i, $density',
+        );
+      }
+    }
   });
 }

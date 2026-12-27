@@ -38,6 +38,9 @@ enum ButtonTone {
 /// a leading slot) and keeps the enabled colours while the control is
 /// disabled.
 ///
+/// [open] is for a button that opens a menu or folds something: it adds a
+/// chevron at the end. In every other way the button stays what it is.
+///
 /// An icon-only button takes its semantics label as
 /// `semanticLabel ?? tooltip ?? icon.name` and shows `tooltip ?? semanticLabel`
 /// in its tooltip. On a labelled button [semanticLabel] is read instead of the
@@ -60,6 +63,7 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
+    this.open,
   }) : glyph = null,
        radius = null,
        width = null,
@@ -79,6 +83,7 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
+    this.open,
   }) : tone = ButtonTone.accent,
        fill = true,
        outline = false,
@@ -102,6 +107,7 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
+    this.open,
   }) : tone = ButtonTone.neutral,
        fill = false,
        outline = true,
@@ -126,6 +132,7 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
+    this.open,
   }) : tone = ButtonTone.neutral,
        fill = false,
        outline = false,
@@ -148,6 +155,7 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
+    this.open,
   }) : tone = ButtonTone.danger,
        fill = false,
        outline = true,
@@ -171,6 +179,7 @@ class Button extends StatelessWidget {
     this.selected = false,
     this.touchTarget = true,
     this.semanticLabel,
+    this.open,
   }) : tone = ButtonTone.danger,
        fill = true,
        outline = false,
@@ -180,7 +189,8 @@ class Button extends StatelessWidget {
        width = null,
        command = null;
 
-  /// Icon-only.
+  /// Icon-only. With [fill] or [outline] it is a block as tall as the labelled
+  /// one, for a place beside a `Field`.
   const Button.icon(
     Ico this.icon, {
     super.key,
@@ -196,10 +206,11 @@ class Button extends StatelessWidget {
     this.command,
     this.busy = false,
     this.touchTarget = true,
+    this.tone = ButtonTone.neutral,
+    this.fill = false,
+    this.outline = false,
+    this.open,
   }) : label = null,
-       tone = ButtonTone.neutral,
-       fill = false,
-       outline = false,
        expand = false,
        keyHint = null;
 
@@ -263,6 +274,19 @@ class Button extends StatelessWidget {
   /// shortcut.
   final String? command;
 
+  /// Adds a chevron, for a button that opens a menu of the app's own or folds
+  /// something: false while that is shut, true while it is open, which turns
+  /// the chevron up. A screen reader hears which one it is. Null has no
+  /// chevron.
+  ///
+  /// ```dart
+  /// Button.quiet(label: 'Sort', open: sorting, intent: Run.open(pickSort))
+  /// Button.icon(Ico.slidersHorizontal, outline: true, open: shown, …)
+  /// ```
+  ///
+  /// `SelectButton` is the control for one value out of a list.
+  final bool? open;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -294,6 +318,7 @@ class Button extends StatelessWidget {
       command: command,
       icon: icon,
       selected: selected,
+      expanded: open,
       busy: busy,
       touchTarget: touchTarget,
       reachTarget: quiet,
@@ -364,19 +389,50 @@ class Button extends StatelessWidget {
 
   Widget _iconLook(BuildContext context, bool on, bool busy) {
     final c = context.colors;
-    final ink = on ? (color ?? c.iconSecondary) : c.textDisabled;
+    final block = fill || outline;
+    final ink = !on
+        ? c.textDisabled
+        : block || tone != ButtonTone.neutral
+        ? _ink(c, filled: fill)
+        : color ?? c.iconSecondary;
     final glyph = this.glyph ?? IconSize.lg;
-    final controlSize = size ?? ControlSize.sm;
+    final controlSize = size ?? (block ? context.blockSize : ControlSize.sm);
+    final mark = busy
+        ? Spinner(size: glyph, color: ink)
+        : Icon20(icon!, size: glyph, color: ink, mono: _tinted);
+    // The chevron makes the button wider; the icon keeps its place.
+    final chevron = open == null ? 0.0 : Space.xxs + _chevronSize.px;
     return SizedBox(
-      width: (width ?? controlSize.height) - (_frame > 0 ? 2 * Stroke.bold : 0),
+      width:
+          (width ?? controlSize.height + chevron) -
+          (block ? 2 * Stroke.bold : 0),
       height: controlSize.height - _frame,
       child: Center(
-        child: busy
-            ? Spinner(size: glyph, color: ink)
-            : Icon20(icon!, size: glyph, color: ink, mono: _tinted),
+        child: open == null
+            ? mark
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [mark, const Gap(Space.xxs), _chevron(context, ink)],
+              ),
       ),
     );
   }
+
+  static const _chevronSize = IconSize.xs;
+  static const _halfTurn = .5;
+
+  /// Down while shut, turned up while [open].
+  Widget _chevron(BuildContext context, Color ink) => AnimatedRotation(
+    turns: open! ? _halfTurn : 0,
+    duration: Motion.of(context).fast,
+    curve: Motion.ease,
+    child: Icon20(
+      Ico.chevronDown,
+      size: _chevronSize,
+      color: ink,
+      mono: _tinted,
+    ),
+  );
 
   Widget _leading(Color ink, IconSize size, {required bool busy}) => busy
       ? Spinner(size: size, color: ink)
@@ -407,7 +463,7 @@ class Button extends StatelessWidget {
       child: Center(
         widthFactor: expand ? null : 1,
         heightFactor: 1,
-        child: icon == null && keyHint == null && !busy
+        child: icon == null && keyHint == null && open == null && !busy
             ? Text(
                 label!,
                 maxLines: 1,
@@ -432,6 +488,10 @@ class Button extends StatelessWidget {
                   if (keyHint != null) ...[
                     const Gap(Space.xs),
                     ExcludeSemantics(child: Keycap(keyHint!, color: ink)),
+                  ],
+                  if (open != null) ...[
+                    Gap(compact ? Space.xxs : Space.xs),
+                    _chevron(context, ink),
                   ],
                 ],
               ),
@@ -465,6 +525,7 @@ class Button extends StatelessWidget {
           const Gap(Space.xs),
           ExcludeSemantics(child: Keycap(keyHint!, color: ink)),
         ],
+        if (open != null) ...[const Gap(Space.xs), _chevron(context, ink)],
       ],
     );
     return ConstrainedBox(

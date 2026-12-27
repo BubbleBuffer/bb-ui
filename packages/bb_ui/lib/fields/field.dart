@@ -33,6 +33,8 @@ class Field extends StatefulWidget {
     this.placeholder = '',
     this.hint,
     this.error,
+    this.keepHint = false,
+    this.invalid = false,
     this.semanticLabel,
     this.obscured = false,
     this.leading,
@@ -46,6 +48,7 @@ class Field extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.onBlur,
+    this.clearOnEscape = false,
     this.autofocus = false,
     this.textInputAction,
     this.inputFormatters,
@@ -76,6 +79,15 @@ class Field extends StatefulWidget {
   /// What is wrong with the text, below the field in place of the [hint]. The
   /// frame turns red, and a screen reader announces it.
   final String? error;
+
+  /// Keeps the [hint] where it is while there is an [error], which then stands
+  /// below it. For a hint the person needs to correct the text, such as the
+  /// allowed characters.
+  final bool keepHint;
+
+  /// Turns the frame red without an [error] to read, where something else says
+  /// what is wrong: one message for two fields, for example.
+  final bool invalid;
 
   /// Read instead of the [label]. Without either it is the [placeholder].
   final String? semanticLabel;
@@ -118,6 +130,10 @@ class Field extends StatefulWidget {
 
   /// Called with the text when the focus leaves the field.
   final ValueChanged<String>? onBlur;
+
+  /// Esc empties the field and calls [onChanged]. In an empty field it goes on
+  /// to what is around it, so a second Esc closes the panel.
+  final bool clearOnEscape;
   final bool autofocus;
 
   /// The keyboard's action key. Done on one line, a new line on several.
@@ -218,56 +234,49 @@ class _FieldState extends State<Field> {
     final c = context.colors;
     final ty = context.type;
     final m = context.metrics;
-    final Field(:label, :hint, :error, :enabled) = widget;
+    final Field(:label, :error, :enabled) = widget;
     final multiline = widget.maxLines != 1;
-    final below = error ?? hint;
-    final belowStyle = ts(
-      ty.uiSmall,
-      error == null ? c.textSecondary : c.palette.dangerInk,
-      weight: Weight.regular,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (label != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Space.xs),
-            child: ExcludeSemantics(
-              child: Text(
-                label,
-                style: ts(ty.uiSmall, c.textPrimary, weight: Weight.strong),
-              ),
+    final wrong = error != null || widget.invalid;
+    final below = Below(widget.hint, error, keepHint: widget.keepHint);
+    return LabelledColumn(
+      label: label,
+      below: below,
+      // Keyed, so a label or an error that comes or goes leaves the text and
+      // the focus alone.
+      child: Opacity(
+        key: const ValueKey(FieldBox),
+        opacity: enabled && !widget.readOnly ? 1 : Alpha.muted,
+        child: IgnorePointer(
+          ignoring: !enabled,
+          child: FieldBox(
+            height: (widget.size ?? context.blockSize).height,
+            padding: EdgeInsets.symmetric(
+              horizontal: Space.md,
+              vertical: multiline ? Space.xs : 0,
             ),
-          ),
-        // Keyed, so a label or an error that comes or goes leaves the text and
-        // the focus alone.
-        Opacity(
-          key: const ValueKey(FieldBox),
-          opacity: enabled && !widget.readOnly ? 1 : Alpha.muted,
-          child: IgnorePointer(
-            ignoring: !enabled,
-            child: FieldBox(
-              height: (widget.size ?? context.blockSize).height,
-              padding: EdgeInsets.symmetric(
-                horizontal: Space.md,
-                vertical: multiline ? Space.xs : 0,
-              ),
-              gap: Space.sm,
-              danger: error != null,
-              focusNode: _focus,
-              leading: widget.leading == null
-                  ? null
-                  : Icon20(
-                      widget.leading!,
-                      size: m.iconSmall,
-                      color: c.iconTertiary,
-                    ),
-              input: Semantics(
-                hint: below,
-                validationResult: error == null
-                    ? SemanticsValidationResult.none
-                    : SemanticsValidationResult.invalid,
+            gap: Space.sm,
+            danger: wrong,
+            focusNode: _focus,
+            leading: widget.leading == null
+                ? null
+                : Icon20(
+                    widget.leading!,
+                    size: m.iconSmall,
+                    color: c.iconTertiary,
+                  ),
+            input: Semantics(
+              hint: below.spoken,
+              validationResult: wrong
+                  ? SemanticsValidationResult.invalid
+                  : SemanticsValidationResult.none,
+              child: ClearOnEscape(
+                controller: _text,
+                enabled:
+                    widget.clearOnEscape &&
+                    enabled &&
+                    !widget.readOnly &&
+                    !widget.busy,
+                onChanged: widget.onChanged,
                 child: PlainField(
                   key: widget.fieldKey,
                   controller: _text,
@@ -295,22 +304,11 @@ class _FieldState extends State<Field> {
                   keyboardType: widget.keyboardType,
                 ),
               ),
-              trailing: _trailing(context),
             ),
+            trailing: _trailing(context),
           ),
         ),
-        if (below != null)
-          Padding(
-            padding: const EdgeInsets.only(top: Space.xs),
-            child: error == null
-                ? ExcludeSemantics(child: Text(below, style: belowStyle))
-                : Semantics(
-                    container: true,
-                    liveRegion: true,
-                    child: Text(below, style: belowStyle),
-                  ),
-          ),
-      ],
+      ),
     );
   }
 }

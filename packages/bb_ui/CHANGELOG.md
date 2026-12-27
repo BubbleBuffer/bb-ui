@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased
+
+Everything is new and optional. Two things change without a call: Esc in a
+`SearchField`, and the output of the migrate tool.
+
+- `Button` takes `open`, on every preset: a chevron at the end for a button that
+  opens a menu or folds something, turned up while it is open.
+- `Button.icon` takes `tone`, `fill` and `outline`. With a fill or an outline it
+  is as tall as a `Field`.
+- `Run.open` is for opening a panel, a dialog or a menu. The control does not
+  stay busy until that closes, and still says so when opening fails.
+- `showConfirm` and `ConfirmBox` take a `body` between the text and the buttons.
+- `Labelled` puts the label, hint and error of a `Field` around another control.
+- `Field.keepHint` leaves the hint in place beside an error, and `Field.invalid`
+  turns the frame red without a text.
+- `Field.clearOnEscape` empties the field on Esc. `SearchField` does it by
+  default; `clearOnEscape: false` turns it off. In an empty field Esc goes on to
+  what is around it.
+- `SelectButton` takes a `size`, and `context.blockSize` is exported: the height
+  of a `Field` or a filled button beside it.
+- `bb_lints:migrate` writes `w is Button` once where it stood for several old
+  buttons, and keeps `show` lists in order.
+- The docs say that `StacksCheckbox` and `SelectButton` take up the target height
+  by touch, so a row needs no padding of its own for that.
+
 ## 0.38.2
 
 - `redactText` finds the home folder in more places: after a slash, as in
