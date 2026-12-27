@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.46.0
 
 No call has to change, but most pictures do. What an app sees and what to look
 at is in the [0.46 migration guide](../../docs/migration-0.46.md).
