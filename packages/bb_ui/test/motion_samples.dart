@@ -5,7 +5,6 @@ import 'dart:io';
 
 import 'package:bb_ui/motion/motion_data.dart';
 import 'package:bb_ui/motion/motion_player.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A JSON file of `parity/`.
@@ -112,7 +111,9 @@ Future<void> expectChainSamples(
       for (final MapEntry(key: part, value: want) in parts.entries) {
         final points = swing.pointsOf(art.parts[part]!.d);
         expect(
-          [for (final point in points) ...[point.dx, point.dy]],
+          [
+            for (final point in points) ...[point.dx, point.dy],
+          ],
           near(want),
           reason: '$reason, $part',
         );

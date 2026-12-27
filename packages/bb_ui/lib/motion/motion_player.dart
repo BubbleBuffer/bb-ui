@@ -146,8 +146,7 @@ class MotionPlayer extends MotionValues {
   }
 
   /// The outline [d] of [part] as its chain bends it now.
-  Path outlineOf(String part, String d) =>
-      _hung[part]?.outline(d) ?? pathOf(d);
+  Path outlineOf(String part, String d) => _hung[part]?.outline(d) ?? pathOf(d);
 
   /// Where the parts are now, in paint order.
   List<PartPose> get poses => [
@@ -177,7 +176,8 @@ void paintMotion(
 }) {
   final art = player.art;
   final poses = player.poses;
-  for (final (i, MapEntry(key: name, value: part)) in art.parts.entries.indexed) {
+  for (final (i, MapEntry(key: name, value: part))
+      in art.parts.entries.indexed) {
     final PartPose(:x, :y, :rotate, :scaleX, :scaleY, :opacity, :drawn) =
         poses[i];
     // Turned around at speed, even a calm spring can run past its target.

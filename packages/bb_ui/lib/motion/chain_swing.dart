@@ -27,6 +27,7 @@ const _slack = 8;
 const _behind = .25;
 
 const _halfTurn = 180;
+const _half = .5;
 
 /// Where a point is on a chain at rest: beside which piece, at which share of
 /// the line, and on which side of it.
@@ -147,7 +148,7 @@ class ChainSwing {
 
   /// The bend at a share of the line.
   _Turn _turnAt(double along) {
-    final x = along * chain.joints - 1 / 2;
+    final x = along * chain.joints - _half;
     final double degrees;
     if (x <= 0) {
       degrees = angles.first * along * chain.joints * 2;
@@ -164,7 +165,7 @@ class ChainSwing {
     var start = chain.line.first;
     final out = <(Offset, _Turn)>[];
     for (final (i, piece) in _pieces.indexed) {
-      final turn = _turnAt((i + 1 / 2) / _pieces.length);
+      final turn = _turnAt((i + _half) / _pieces.length);
       out.add((start, turn));
       start += _turned(piece, turn);
     }

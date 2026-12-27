@@ -142,9 +142,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 40));
     await tester.pump(const Duration(milliseconds: 40));
     expect((await touch(tip)).part, isNull, reason: 'it swung away');
-    final points = _player(
-      tester,
-    ).swingOf('hang').pointsOf(motionFromJson(_tasselJson).parts['tassel']!.d);
+    final points = _player(tester)
+        .swingOf('hang')
+        .pointsOf(motionFromJson(_tasselJson).parts['tassel']!.d);
     final inside =
         points.reduce((sum, point) => sum + point) / points.length.toDouble();
     expect((await touch(inside)).part, 'tassel');
@@ -367,45 +367,80 @@ void main() {
   test('a faulty file names its field', () {
     for (final (json, path, value, message)
         in <(Map<String, Object?>, List<Object>, Object?, String)>[
-      (_json, ['version'], 2, 'version: must be 1'),
-      (
-        _json,
-        ['viewBox', 2],
-        0,
-        'viewBox: must be x, y, a width and a height above 0',
-      ),
-      (_json, ['parts', 1, 'strokeWidth'], null, 'parts[1].strokeWidth: '),
-      (_json, ['parts', 1, 'fill'], 'red', 'parts[1].fill: '),
-      (_json, ['parts', 2, 'd'], 'M10 4 6', 'parts[2].d: is not SVG path data'),
-      (_json, ['parts', 3, 'id'], 'glass', 'parts[3].id: is there twice'),
-      (_json, ['states', 'off', 'set', 'flame', 'opacity'], 2, 'states.off.set.flame'),
-      (_json, ['states', 'off', 'set', 'wick'], {}, 'states.off.set.wick: no part'),
-      (_json, ['initial'], 'dim', 'initial: no state is called "dim"'),
-      (
-        _json,
-        ['actions', 'flare', 'parts', 'glass', 1, 't'],
-        0,
-        'actions.flare.parts.glass[1].t: ',
-      ),
-      (
-        _json,
-        ['loops', 'sway', 'parts', 'flame', 0, 'easing'],
-        'bouncy',
-        'loops.sway.parts.flame[0].easing: must be linear, ease-in',
-      ),
-      (_json, ['loops', 'sway', 'duration'], '1 s', 'loops.sway.duration: '),
-      (_tasselJson, ['chains', 0, 'parts', 0], 'wick', 'chains[0].parts[0]: no'),
-      (_tasselJson, ['chains', 0, 'joints'], 1.5, 'chains[0].joints: '),
-      (_tasselJson, ['chains', 0, 'ratio'], 2, 'chains[0].ratio: '),
-      (_tasselJson, ['chains', 0, 'line'], [], 'chains[0].line: must have 31'),
-      (_tasselJson, ['parts', 1, 'd'], 'M0 0h4', 'parts[1].d: may only have M'),
-      (
-        _tasselJson,
-        ['loops', 'wind', 'chains', 'hang', 1, 'bend'],
-        'left',
-        'loops.wind.chains.hang[1].bend: ',
-      ),
-    ]) {
+          (_json, ['version'], 2, 'version: must be 1'),
+          (
+            _json,
+            ['viewBox', 2],
+            0,
+            'viewBox: must be x, y, a width and a height above 0',
+          ),
+          (_json, ['parts', 1, 'strokeWidth'], null, 'parts[1].strokeWidth: '),
+          (_json, ['parts', 1, 'fill'], 'red', 'parts[1].fill: '),
+          (
+            _json,
+            ['parts', 2, 'd'],
+            'M10 4 6',
+            'parts[2].d: is not SVG path data',
+          ),
+          (_json, ['parts', 3, 'id'], 'glass', 'parts[3].id: is there twice'),
+          (
+            _json,
+            ['states', 'off', 'set', 'flame', 'opacity'],
+            2,
+            'states.off.set.flame',
+          ),
+          (
+            _json,
+            ['states', 'off', 'set', 'wick'],
+            {},
+            'states.off.set.wick: no part',
+          ),
+          (_json, ['initial'], 'dim', 'initial: no state is called "dim"'),
+          (
+            _json,
+            ['actions', 'flare', 'parts', 'glass', 1, 't'],
+            0,
+            'actions.flare.parts.glass[1].t: ',
+          ),
+          (
+            _json,
+            ['loops', 'sway', 'parts', 'flame', 0, 'easing'],
+            'bouncy',
+            'loops.sway.parts.flame[0].easing: must be linear, ease-in',
+          ),
+          (
+            _json,
+            ['loops', 'sway', 'duration'],
+            '1 s',
+            'loops.sway.duration: ',
+          ),
+          (
+            _tasselJson,
+            ['chains', 0, 'parts', 0],
+            'wick',
+            'chains[0].parts[0]: no',
+          ),
+          (_tasselJson, ['chains', 0, 'joints'], 1.5, 'chains[0].joints: '),
+          (_tasselJson, ['chains', 0, 'ratio'], 2, 'chains[0].ratio: '),
+          (
+            _tasselJson,
+            ['chains', 0, 'line'],
+            [],
+            'chains[0].line: must have 31',
+          ),
+          (
+            _tasselJson,
+            ['parts', 1, 'd'],
+            'M0 0h4',
+            'parts[1].d: may only have M',
+          ),
+          (
+            _tasselJson,
+            ['loops', 'wind', 'chains', 'hang', 1, 'bend'],
+            'left',
+            'loops.wind.chains.hang[1].bend: ',
+          ),
+        ]) {
       final faulty = jsonDecode(jsonEncode(json)) as Map<String, Object?>;
       dynamic at = faulty;
       for (final step in path.take(path.length - 1)) {

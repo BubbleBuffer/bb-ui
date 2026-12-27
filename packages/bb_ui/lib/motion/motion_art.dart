@@ -271,7 +271,9 @@ class _MotionArtViewState extends State<MotionArtView>
               child: FittedBox(
                 fit: widget.fit,
                 clipBehavior: switch (widget.fit) {
-                  BoxFit.contain || BoxFit.scaleDown || BoxFit.fill => Clip.none,
+                  BoxFit.contain ||
+                  BoxFit.scaleDown ||
+                  BoxFit.fill => Clip.none,
                   _ => Clip.hardEdge,
                 },
                 child: CustomPaint(

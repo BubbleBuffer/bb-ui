@@ -67,20 +67,24 @@ MotionData motionFromJson(Map<String, Object?> json) {
 
   Map<String, MotionAction> actions(_Field field, {bool loops = false}) => {
     for (final MapEntry(key: name, value: action) in field.entries.entries)
-      name: MotionAction(action['duration'].seconds(above: true), {
-        for (final MapEntry(key: id, value: keys) in ofParts(
-          action['parts'],
-        ).entries)
-          id: _keys(keys, _poseKey),
-      }, {
-        if (loops)
-          for (final MapEntry(key: id, value: keys) in named(
-            action['chains'],
-            chains,
-            'chain',
+      name: MotionAction(
+        action['duration'].seconds(above: true),
+        {
+          for (final MapEntry(key: id, value: keys) in ofParts(
+            action['parts'],
           ).entries)
-            id: _keys(keys, _bendKey),
-      }),
+            id: _keys(keys, _poseKey),
+        },
+        {
+          if (loops)
+            for (final MapEntry(key: id, value: keys) in named(
+              action['chains'],
+              chains,
+              'chain',
+            ).entries)
+              id: _keys(keys, _bendKey),
+        },
+      ),
   };
 
   final states = {
