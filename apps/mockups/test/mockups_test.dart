@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:bb_mockups/board/board_controller.dart';
 import 'package:bb_mockups/board/board_source.dart';
@@ -35,6 +36,12 @@ class _Files implements BoardSource {
   @override
   Future<void> writeComments(String text) async => comments = text;
   @override
+  Future<Uint8List?> readPicture(String name) async {
+    final file = File('sample/$name');
+    return file.existsSync() ? file.readAsBytesSync() : null;
+  }
+
+  @override
   void ready(Size size) {}
 }
 
@@ -46,7 +53,8 @@ Future<BoardController> _open(WidgetTester tester, _Files files) async {
   addTearDown(tester.view.reset);
   final controller = BoardController(files);
   addTearDown(controller.dispose);
-  await controller.load();
+  // Pictures are decoded outside the test's own clock.
+  await tester.runAsync(controller.load);
   await tester.pumpWidget(MockupsApp(controller, key: UniqueKey()));
   await tester.pumpAndSettle();
   return controller;
@@ -75,7 +83,7 @@ void main() {
         expect(_key('$version/$screen'), findsOneWidget);
       }
     }
-    expect(find.byType(MissingBox), findsNWidgets(3));
+    expect(find.byType(MissingBox), findsNWidgets(4));
     expect(
       find.text('Text editor (A · Plain list, One note; B · By day, One note)'),
       findsOneWidget,
@@ -126,9 +134,94 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Not valid JSON in line 3'), findsOneWidget);
 
-    files.change(sample);
+    files.change('{"v": 1, "title": "Fine", "screens": [], "versions": []}');
     await tester.pumpAndSettle();
     expect(_key('mistakes'), findsNothing);
+  });
+
+  testWidgets('boxes show their pictures, in a card and in columns', (
+    tester,
+  ) async {
+    Map<String, Object> box(String label, String picture) => {
+      'type': 'box',
+      'label': label,
+      'picture': picture,
+      'shape': 'round',
+    };
+    final files = _Files(
+      jsonEncode({
+        'v': 1,
+        'title': 'Pictures',
+        'screens': [
+          {'id': 'one', 'title': 'One'},
+        ],
+        'versions': [
+          {
+            'id': 'a',
+            'name': 'A',
+            'screens': {
+              'one': {
+                'children': [
+                  {
+                    'type': 'columns',
+                    'children': [
+                      {
+                        'children': [
+                          {
+                            'type': 'card',
+                            'title': 'Card',
+                            'children': [box('Found', 'coast.png')],
+                          },
+                        ],
+                      },
+                      {
+                        'children': [
+                          box('Gone', 'gone.png'),
+                          box('Wrong', '../coast.png'),
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            },
+          },
+        ],
+      }),
+    );
+    final controller = await _open(tester, files);
+    const place = 'versions/a/one/children/0/children/1/children';
+    expect(controller.board!.mistakes.map((m) => '$m'), [
+      '$place/1: A picture is a PNG, JPEG or WebP file in the board\'s folder, '
+          'not "../coast.png".',
+      '$place/0: There is no picture "gone.png" in the folder.',
+    ]);
+    expect(controller.board!.missing.map((m) => m.label), [
+      'Found',
+      'Gone',
+      'Wrong',
+    ]);
+    Rect of(String label) => tester.getRect(
+      find.byWidgetPredicate((w) => w is MissingBox && w.label == label),
+    );
+    // A picture in place of the dashed box, which stays for the others.
+    expect(find.byType(RawImage), findsOneWidget);
+    for (final (label, dashed) in [('Found', 0), ('Gone', 1), ('Wrong', 1)]) {
+      expect(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is MissingBox && w.label == label,
+          ),
+          matching: find.text(label),
+        ),
+        findsNWidgets(dashed),
+      );
+    }
+    expect(of('Gone').top, greaterThan(of('Found').bottom));
+    controller.device = Device.desktop;
+    await tester.pumpAndSettle();
+    expect(of('Gone').left, greaterThan(of('Found').right));
+    expect(of('Gone').top, lessThan(of('Found').bottom));
   });
 
   testWidgets('go and back move between screens, and what is set stays', (

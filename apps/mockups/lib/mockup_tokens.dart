@@ -22,6 +22,9 @@ abstract final class BoardSizes {
   /// A box for something the kit lacks, when the board gives no height.
   static const double box = 96;
 
+  /// The widest content gets when it stands in columns.
+  static const double columns = 1080;
+
   /// The dashes around it.
   static const double dash = 6, dashGap = 4;
 }

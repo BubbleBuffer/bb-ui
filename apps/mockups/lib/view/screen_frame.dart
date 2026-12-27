@@ -284,6 +284,7 @@ class _ScreenFrameState extends State<ScreenFrame> {
         key: ValueKey((widget.version.id, widget.screenId)),
         screen: screen,
         values: _controller.valuesOf(widget.version.id, widget.screenId),
+        picture: _controller.picture,
         live: live,
         scrolls: widget.live,
       ),

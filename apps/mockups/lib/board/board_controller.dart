@@ -2,9 +2,11 @@
 // the comments.
 
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:bb_ui/surface.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../mockup_tokens.dart';
 import 'board.dart';
@@ -41,6 +43,11 @@ class BoardController extends ChangeNotifier {
 
   /// Null until it has been read once.
   Board? get board => _board;
+
+  Map<String, ui.Image> _pictures = const {};
+
+  /// The picture of that [name], or null when it cannot be shown.
+  ui.Image? picture(String? name) => _pictures[name];
 
   List<Comment> _comments = const [];
   List<Comment> get comments => _comments;
@@ -102,13 +109,20 @@ class BoardController extends ChangeNotifier {
     try {
       final text = await source.readBoard();
       if (load != _loads) return;
-      _board = Board.parse(text);
+      final (board, pictures) = await _withPictures(Board.parse(text));
+      if (load != _loads) return _drop(pictures);
+      final old = _pictures;
+      _board = board;
+      _pictures = pictures;
       _boardProblem = null;
+      // The page shows the old ones until its next frame.
+      SchedulerBinding.instance.addPostFrameCallback((_) => _drop(old));
     } on Exception catch (e) {
       if (load != _loads) return;
       _boardProblem = '$e';
     }
-    await _saving;
+    // The comments on their way out come first.
+    if (_saving case final saving?) await saving;
     try {
       final text = await source.readComments();
       if (load != _loads) return;
@@ -121,6 +135,54 @@ class BoardController extends ChangeNotifier {
       _commentsProblem = 'comments.json cannot be read: $e';
     }
     notifyListeners();
+  }
+
+  void _drop(Map<String, ui.Image> pictures) {
+    for (final picture in pictures.values) {
+      picture.dispose();
+    }
+  }
+
+  // Reads the pictures the boxes name before the board is shown, so a picture
+  // of the page has them too.
+  Future<(Board, Map<String, ui.Image>)> _withPictures(Board board) async {
+    final places = <String, List<String>>{};
+    for (final version in board.versions) {
+      for (final MapEntry(:key, :value) in version.screens.entries) {
+        for (final box in value.boxes) {
+          if (box.picture case final name?) {
+            (places[name] ??= []).add('versions/${version.id}/$key${box.path}');
+          }
+        }
+      }
+    }
+    final pictures = <String, ui.Image>{};
+    final problems = <String, String>{};
+    await Future.wait([
+      for (final name in places.keys)
+        () async {
+          try {
+            final bytes = await source.readPicture(name);
+            if (bytes == null) {
+              problems[name] = 'There is no picture "$name" in the folder.';
+              return;
+            }
+            final codec = await ui.instantiateImageCodec(bytes);
+            pictures[name] = (await codec.getNextFrame()).image;
+            codec.dispose();
+          } on Object {
+            problems[name] = 'The picture "$name" cannot be read.';
+          }
+        }(),
+    ]);
+    return (
+      board.withMistakes([
+        for (final MapEntry(key: name, value: at) in places.entries)
+          if (problems[name] case final problem?)
+            for (final place in at) Mistake(place, problem),
+      ]),
+      pictures,
+    );
   }
 
   void _change(VoidCallback change) {
@@ -189,7 +251,7 @@ class BoardController extends ChangeNotifier {
       if (c.number != comment.number) c,
   ]);
 
-  Future<void> _saving = Future.value();
+  Future<void>? _saving;
 
   // One write at a time, each with all comments.
   void _keep(List<Comment> comments) {
@@ -199,7 +261,9 @@ class BoardController extends ChangeNotifier {
     _comments = comments;
     notifyListeners();
     final text = writeComments(comments);
-    _saving = _saving.then((_) async {
+    final before = _saving;
+    _saving = () async {
+      if (before != null) await before;
       try {
         await source.writeComments(text);
         _commentsProblem = null;
@@ -207,12 +271,13 @@ class BoardController extends ChangeNotifier {
         _commentsProblem = 'The comments are not saved: $e';
       }
       notifyListeners();
-    });
+    }();
   }
 
   @override
   void dispose() {
     _changes.cancel();
+    _drop(_pictures);
     super.dispose();
   }
 }

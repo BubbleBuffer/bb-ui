@@ -1,11 +1,14 @@
 // One screen of one version, drawn with the kit: the shell around it and the
 // content as SurfaceViews.
 
+import 'dart:ui' as ui;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/surface.dart';
 import 'package:flutter/widgets.dart';
 
 import '../board/board.dart';
+import '../mockup_tokens.dart';
 import 'missing_box.dart';
 
 /// Marks what a comment can be about that has no id: [path] is its place in
@@ -30,6 +33,7 @@ class ScreenView extends StatelessWidget {
     super.key,
     required this.screen,
     required this.values,
+    required this.picture,
     this.live = true,
     this.scrolls = true,
   });
@@ -38,6 +42,9 @@ class ScreenView extends StatelessWidget {
 
   /// What the person has set, by id, in place of the board's values.
   final Map<String, Object?> values;
+
+  /// The picture of that name, or null when it cannot be shown.
+  final ui.Image? Function(String? name) picture;
 
   /// False draws a still: nothing answers.
   final bool live;
@@ -214,23 +221,29 @@ class ScreenView extends StatelessWidget {
     child: Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: Widths.content),
+        constraints: BoxConstraints(
+          maxWidth: screen.pieces.any((piece) => piece is ColumnsPiece)
+              ? BoardSizes.columns
+              : Widths.content,
+        ),
         child: IgnorePointer(
           ignoring: !live,
           child: SizeChangedLayoutNotifier(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, piece) in screen.pieces.indexed) ...[
-                  if (i > 0) Gap(_above(piece)),
-                  PartMark(piece.path, child: _piece(piece)),
-                ],
-              ],
-            ),
+            child: _group(context, screen.pieces),
           ),
         ),
       ),
     ),
+  );
+
+  Widget _group(BuildContext context, List<Piece> pieces) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, piece) in pieces.indexed) ...[
+        if (i > 0) Gap(_above(piece)),
+        PartMark(piece.path, child: _piece(context, piece)),
+      ],
+    ],
   );
 
   // The space a SurfaceView puts above a part that is not its first.
@@ -242,15 +255,76 @@ class ScreenView extends StatelessWidget {
     _ => Space.md,
   };
 
-  Widget _piece(Piece piece) => switch (piece) {
+  Widget _piece(BuildContext context, Piece piece) => switch (piece) {
     KitPiece(:final json) => SurfaceView(
       Surface.fromJson({
         'v': 1,
         'children': [withValues(json, values)],
       }),
     ),
-    BoxPiece(:final label, :final height) => MissingBox(label, height: height),
+    BoxPiece() => MissingBox(
+      piece.label,
+      height: piece.height,
+      picture: picture(piece.picture),
+      round: piece.round,
+    ),
+    CardPiece() => _card(context, piece),
+    ColumnsPiece(:final groups) when context.windowSizeClass.isCompact =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.xl,
+        children: [for (final group in groups) _group(context, group)],
+      ),
+    ColumnsPiece(:final groups) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.xl,
+      children: [
+        for (final group in groups) Expanded(child: _group(context, group)),
+      ],
+    ),
   };
+
+  // Like a SurfaceView's card, which cannot hold a box.
+  Widget _card(BuildContext context, CardPiece card) {
+    final c = context.colors;
+    final parts = [
+      if (card.title != null || card.detail != null)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Space.xxs,
+          children: [
+            if (card.title case final title?)
+              Text(
+                title,
+                style: ts(
+                  context.type.ui,
+                  c.textPrimary,
+                  weight: Weight.strong,
+                ),
+              ),
+            if (card.detail case final detail?)
+              Text(detail, style: ts(context.type.uiSmall, c.textSecondary)),
+          ],
+        ),
+      for (final piece in card.pieces)
+        PartMark(piece.path, child: _piece(context, piece)),
+    ];
+    return DecoratedBox(
+      decoration: BlockDecoration(
+        border: Border.all(color: c.border),
+        borderRadius: context.shape.field,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, part) in parts.indexed) ...[
+            if (i > 0) const HLine(),
+            Padding(padding: const EdgeInsets.all(Space.md), child: part),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 class _Sidebar extends StatelessWidget {
