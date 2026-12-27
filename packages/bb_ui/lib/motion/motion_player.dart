@@ -24,6 +24,9 @@ const _look = 1 / 120;
 /// What is this close to the state it leaves rests there, in view box units.
 const _settledWithin = 3.0;
 
+/// How many numbers of a place say where a part is.
+const _xAndY = 2;
+
 /// Two times this close are the same.
 const _rounding = 1e-9;
 
@@ -506,8 +509,11 @@ class MotionPlayer extends ChangeNotifier {
       final goal = art.poseIn(name, id);
       final stops = plan(
         pick((rule) => rule.parts[id]),
-        // Its x and y.
-        settled: rests(track.place.step(now), art.poseIn(_state, id).place, 2),
+        settled: rests(
+          track.place.step(now),
+          art.poseIn(_state, id).place,
+          _xAndY,
+        ),
         delay: secondsOf(to.delays[id] ?? Duration.zero),
       );
       final poses = [

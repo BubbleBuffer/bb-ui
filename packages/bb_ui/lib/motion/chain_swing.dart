@@ -215,7 +215,8 @@ class ChainSwing {
     final flat = Float64List(2 * holds.length);
     place(holds, flat);
     return [
-      for (var i = 0; i < flat.length; i += 2) Offset(flat[i], flat[i + 1]),
+      for (var i = 0; i < holds.length; i++)
+        Offset(flat[2 * i], flat[2 * i + 1]),
     ];
   }
 

@@ -1,7 +1,6 @@
 // Outlines that change their shape, as points and as paths.
 
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -77,7 +76,7 @@ class OutlineView {
     return out;
   }();
   late final _holds = swing!.holdsOf([
-    for (var i = 0; i < _still.length; i += 2) Offset(_still[i], _still[i + 1]),
+    for (var i = 0; i < _length; i++) Offset(_still[2 * i], _still[2 * i + 1]),
   ]);
   late final _bent = Float64List(2 * _length);
 

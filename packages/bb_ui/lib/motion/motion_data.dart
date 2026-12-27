@@ -131,7 +131,8 @@ class MotionOutline {
   /// The greatest y of all shapes. A bounce does not go below it.
   double get lowest => [
     for (final shape in shapes.values)
-      for (var i = 1; i < shape.length; i += 2) shape[i],
+      for (final (i, number) in shape.indexed)
+        if (i.isOdd) number,
   ].reduce(math.max);
 }
 
