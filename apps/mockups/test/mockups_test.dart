@@ -127,7 +127,10 @@ void main() {
       MockupsApp(
         controller,
         key: UniqueKey(),
-        profile: ThemeProfile.pawth,
+        profile: ThemeProfile(
+          light: AppColors.darkTheme,
+          dark: AppColors.darkTheme,
+        ),
         parts: {
           'map': (context, data) => LayoutBuilder(
             builder: (context, box) {
@@ -141,7 +144,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsOneWidget);
-    expect(ground, ThemeProfile.pawth.light.bgPrimary);
+    expect(ground, AppColors.darkTheme.bgPrimary);
     expect(size, controller.device.size);
   });
 

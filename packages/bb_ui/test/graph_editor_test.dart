@@ -159,6 +159,14 @@ void main() {
     final added = controller.graph.links.last;
     expect((added.from, added.to), ('off', 'on'));
     expect(controller.graph.links, hasLength(4));
+
+    // The knob is a part of its own, so a tap that arrives through semantics
+    // (always so on the web) does not land on the box under it.
+    controller.select(node: 'off');
+    await tester.pumpAndSettle();
+    tester.semantics.tap(find.semantics.byLabel('Add arrow from Off'));
+    await tester.pumpAndSettle();
+    expect(_key('graph-connect-cancel'), findsOneWidget);
   });
 
   test('what the app keeps comes back untouched from every change', () {

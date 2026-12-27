@@ -767,7 +767,17 @@ class GraphMapState extends State<GraphMap>
           if (_showsHandle(node.id) || _pullFrom == node.id)
             Positioned.fromRect(
               rect: _handleOf(node.id)!,
-              child: ExcludeSemantics(
+              // Its own part: on the web a box that reads as a button would
+              // take the taps on the half of the knob that lies on it.
+              child: Semantics(
+                container: true,
+                button: true,
+                identifier: 'graph-knob-${node.id}',
+                label:
+                    'Add ${_session.look.words.link.toLowerCase()} '
+                    'from ${node.name}',
+                onTap: () => _tap(_OnHandle(node.id), box.centerRight),
+                excludeSemantics: true,
                 child: Builder(
                   builder: (context) => DecoratedBox(
                     decoration: BoxDecoration(
