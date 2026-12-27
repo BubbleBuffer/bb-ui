@@ -146,7 +146,8 @@ List<WidgetSourceClass> parseWidgetSource(String source) {
           }
           parent = tokens[p].text;
         }
-        if (parent == 'State' &&
+        // `State<Name>`, or a state that widgets share: `PaneState<Name>`.
+        if (parent.endsWith('State') &&
             p + _escapeLength < tokens.length &&
             tokens[p + 1].text == '<') {
           var s = p + _escapeLength;

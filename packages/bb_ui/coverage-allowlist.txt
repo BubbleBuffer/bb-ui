@@ -1,4 +1,5 @@
 # Widgets without build hits in the bb_ui test LCOV baseline.
+CodePane # Abstract: what CodeView and CodeEditor share.
 DetailPanel
 InputBox
 MetricsPanel
