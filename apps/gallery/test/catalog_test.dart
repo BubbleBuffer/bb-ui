@@ -13,6 +13,8 @@ const _allowlist = {
   'SlidingMark': 'motion behind Segmented and TabStrip',
   'BbParts': 'accessibility plumbing of BbCanvas',
   'RevealRow': 'scroll plumbing of ListReveal, draws nothing',
+  'CodeFindBar': 'the search bar inside CodeView',
+  'CodeGutter': 'the line numbers inside CodeView',
   'ActivityGroupView': 'chat widget shown in the agent gallery app',
   'AgentChatPane': 'chat widget shown in the agent gallery app',
   'AgentComposer': 'chat widget shown in the agent gallery app',
