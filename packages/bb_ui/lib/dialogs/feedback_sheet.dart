@@ -174,7 +174,7 @@ class FeedbackSheet extends StatefulWidget {
 }
 
 class _FeedbackSheetState extends State<FeedbackSheet> {
-  static const _lines = 4;
+  static const _lines = 3;
 
   final _text = TextEditingController();
   late bool _withShot = widget.screenshot != null;

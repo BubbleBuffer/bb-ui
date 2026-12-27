@@ -169,4 +169,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('It froze'), findsOneWidget);
   });
+
+  testWidgets("a toast shows from the navigator's context, like the sheet", (
+    tester,
+  ) async {
+    final context = await _app(tester, phone: true);
+    final toast = showToast(
+      context,
+      builder: (_, _) => const ToastCard(title: 'Sent'),
+    );
+    await tester.pump();
+    expect(find.text('Sent'), findsOneWidget);
+    toast.dismiss();
+    await tester.pump();
+  });
 }

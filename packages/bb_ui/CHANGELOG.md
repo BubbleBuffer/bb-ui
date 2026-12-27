@@ -9,6 +9,7 @@
 - `showSheet` stands above the on-screen keyboard, which used to cover its lower
   part. What is inside sees no keyboard, so an app's own padding for it through
   the builder's context adds nothing and can go.
+- `showToast` also takes a navigator's own context, as `showSheet` does.
 - `SheetSurface.footer` stays in view while the sheet scrolls.
 - `Heights.preview`, `Heights.previewMin` and `Heights.log`.
 

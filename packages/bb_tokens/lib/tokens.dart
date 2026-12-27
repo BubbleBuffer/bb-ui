@@ -558,7 +558,7 @@ abstract final class Heights {
   static const double dialogMin = 200;
 
   /// A picture's preview inside a form, and the least that holds a button.
-  static const double preview = 160, previewMin = 64;
+  static const double preview = 120, previewMin = 64;
 
   /// A log or other long text that scrolls inside a form.
   static const double log = 220;
