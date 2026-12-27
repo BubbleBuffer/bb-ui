@@ -45,6 +45,27 @@ await cat.walkTo(320);
 
 It needs the theme of `bb_ui` (`AppTheme`) above it.
 
+## Pinning
+
+It is built on `bb_ui` by path, which pub reads as the commit and not as the tag
+an app names. An app that pins by tag therefore overrides `bb_ui` with the pin it
+already has; one that pins both by the full commit hash does not need to.
+
+```yaml
+dependencies:
+  bb_mascots:
+    git:
+      url: https://github.com/BubbleBuffer/bb-ui
+      ref: v0.42.0
+      path: packages/bb_mascots
+dependency_overrides:
+  bb_ui:
+    git:
+      url: https://github.com/BubbleBuffer/bb-ui
+      ref: v0.42.0
+      path: packages/bb_ui
+```
+
 ## A new pose
 
 Add its state to both files in `lib/art`, a line to `MascotPose` in

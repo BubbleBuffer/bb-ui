@@ -70,7 +70,8 @@ dependencies by the same ref. Do not copy `bb_ui` sources into an application.
 CI's `git dependency resolves` job resolves `bb_ui`, `bb_app`, `bb_files`,
 `bb_mascots` and `bb_ui_testing` at the pushed commit and analyzes imports of the chat widgets,
 the primitives, the tokens and the other packages. The pins job checks a
-consumer naming all of these and `bb_lints` by one named ref.
+consumer naming all of these and `bb_lints` by one named ref, with `bb_ui`
+overridden for `bb_mascots` ([why](../../packages/bb_mascots/README.md#pinning)).
 
 ## Fonts and goldens
 

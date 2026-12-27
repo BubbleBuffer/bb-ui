@@ -28,7 +28,11 @@ const _settledWithin = 3.0;
 const _xAndY = 2;
 
 /// How a part goes to where it is shifted: softly, and not past it.
-final _shifting = SpringDescription.withDampingRatio(mass: 1, stiffness: 200);
+const _shiftStiffness = 200.0;
+final _shifting = SpringDescription.withDampingRatio(
+  mass: 1,
+  stiffness: _shiftStiffness,
+);
 
 /// Two times this close are the same.
 const _rounding = 1e-9;

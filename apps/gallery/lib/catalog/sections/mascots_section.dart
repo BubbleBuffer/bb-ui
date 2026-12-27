@@ -79,9 +79,8 @@ class _Still extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(disableAnimations: still || Motion.of(context).reduced),
+    data: MediaQuery.of(context)
+        .copyWith(disableAnimations: still || Motion.of(context).reduced),
     child: child,
   );
 }

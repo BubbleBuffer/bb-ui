@@ -24,7 +24,7 @@ Future<void> _show(
     MediaQuery(
       data: MediaQueryData(disableAnimations: reduced),
       child: AppTheme(
-        colors: dark ? AppColors.dark : AppColors.light,
+        colors: dark ? AppColors.darkTheme : AppColors.light,
         density: Density.pointer,
         child: Directionality(
           textDirection: TextDirection.ltr,
@@ -130,10 +130,7 @@ void main() {
 
   testWidgets('a hand that stays pets it, on the tail it does not, and it goes '
       'back to its pose', (tester) async {
-    await _show(
-      tester,
-      const MascotView(pose: MascotPose.asleep, size: 200),
-    );
+    await _show(tester, const MascotView(pose: MascotPose.asleep, size: 200));
     await tester.pump(const Duration(seconds: 1));
     final hand = await tester.startGesture(_head);
     await tester.pump(const Duration(milliseconds: 600));

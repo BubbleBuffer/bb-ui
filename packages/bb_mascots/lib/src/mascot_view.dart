@@ -107,10 +107,7 @@ class _MascotViewState extends State<MascotView> {
     if (reduced && !_reduced) {
       _hold?.cancel();
       _next = const [];
-      _now = Step(
-        _petted ? Stance.petted : widget.pose.stance,
-        widget.facing,
-      );
+      _now = Step(_petted ? Stance.petted : widget.pose.stance, widget.facing);
     }
     _reduced = reduced;
   }
@@ -140,8 +137,7 @@ class _MascotViewState extends State<MascotView> {
   }
 
   void _choose() {
-    final mascot =
-        widget.mascot ?? Mascot.fitting(dark: context.colors.dark);
+    final mascot = widget.mascot ?? Mascot.fitting(dark: context.colors.dark);
     if (mascot == _mascot) return;
     _mascot = mascot;
     if (!_arts.containsKey(mascot)) unawaited(_load(mascot));
