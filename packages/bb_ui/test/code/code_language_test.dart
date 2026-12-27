@@ -135,6 +135,11 @@ void main() {
           );
         }
       }
+      // The place a search stands at is a block in this ink.
+      expect(
+        CodeColors.ratio(KitInks.of(colors).attention, colors.bgSecondary),
+        greaterThanOrEqualTo(4.5),
+      );
     }
   });
 }

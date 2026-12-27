@@ -164,14 +164,8 @@ class CodeLineStyle {
       colors,
       background: Color.alphaBlend(foundFill, behind ?? colors.bgSecondary),
     );
-    final currentFill = _thin(
-      KitInks.of(colors).attention,
-      CodeSizes.currentTint,
-    );
-    final currentOn = CodeColors.of(
-      colors,
-      background: Color.alphaBlend(currentFill, behind ?? colors.bgSecondary),
-    );
+    // The place the search stands at is a block in the attention ink.
+    final current = KitInks.of(colors).attention;
     final spans = <InlineSpan>[];
     var run = 0;
     for (var i = 0; i + 1 < at.length; i++) {
@@ -184,7 +178,7 @@ class CodeLineStyle {
       final inFound = places.any((p) => start >= p.$1 && end <= p.$2);
       final isTab = line.codeUnitAt(start) == _tab;
       final (palette, fill) = inSelection && inFound
-          ? (currentOn, currentFill)
+          ? (null, current)
           : inSelection
           ? (selected, colors.textSelection)
           : inFound
@@ -195,7 +189,10 @@ class CodeLineStyle {
           text: isTab
               ? ' ' * _spacesOf(line, row, start)
               : line.substring(start, end).replaceAll(_hidden, _shown),
-          style: TextStyle(color: palette[token], backgroundColor: fill),
+          style: TextStyle(
+            color: palette?[token] ?? colors.bgSecondary,
+            backgroundColor: fill,
+          ),
         ),
       );
     }
