@@ -438,8 +438,7 @@ class _Reader {
       _note(
         '$at/$name',
         '${items.length - kept} of ${items.length} left out: '
-            '${parsed is ListNode ? 'each needs "id", "title" and "actions"' : 'something is missing'}, '
-            'or an id is used twice.',
+            'something is missing in it, or its id is used twice.',
       );
     }
     for (final (i, item) in items.indexed) {

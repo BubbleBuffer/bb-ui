@@ -59,7 +59,7 @@ the node below.
 | anything else | `UnknownNode` | `fallback?` | muted text: `fallback`, or "This part needs a newer version of the app." |
 
 `ListItem` has `id`, `title`, `detail?`, `meta?`, `icon?`, `status?`
-(`StatusNode`), `actions: [ButtonNode]`, `selected=false`, `tappable=false`.
+(`StatusNode`), `actions=[]` (of `ButtonNode`), `selected=false`, `tappable=false`.
 List rows lay out the icon, a title of one or two lines with `meta` and
 `detail` in muted `uiSmall`, the status, then actions as quiet buttons. The
 row uses `InlineOrStacked` so actions move below on a narrow width; a

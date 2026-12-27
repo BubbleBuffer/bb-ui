@@ -35,47 +35,44 @@ class _CommentEditorState extends State<_CommentEditor> {
   @override
   Widget build(BuildContext context) => MenuSurface(
     width: Widths.dialog,
-    // Inside the surface's clip, which would cut the field's focus ring.
-    child: Padding(
-      padding: const EdgeInsets.all(Space.md),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.md,
-        children: [
-          Field(
-            fieldKey: const ValueKey('comment-text'),
-            controller: _text,
-            label: 'Comment',
-            minLines: _lines,
-            maxLines: _mostLines,
-            autofocus: true,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            spacing: Space.sm,
-            children: [
-              const Button.quiet(
-                key: ValueKey('comment-cancel'),
-                label: 'Cancel',
-                intent: DismissIntent(),
-              ),
-              ValueListenableBuilder(
-                valueListenable: _text,
-                builder: (context, value, _) => Button.primary(
-                  key: const ValueKey('comment-save'),
-                  label: 'Save',
-                  intent: Run(
-                    value.text.trim().isEmpty
-                        ? null
-                        : () => Navigator.of(context).pop(value.text.trim()),
-                  ),
+    padding: const EdgeInsets.all(Space.md),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Space.md,
+      children: [
+        Field(
+          fieldKey: const ValueKey('comment-text'),
+          controller: _text,
+          label: 'Comment',
+          minLines: _lines,
+          maxLines: _mostLines,
+          autofocus: true,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          spacing: Space.sm,
+          children: [
+            const Button.quiet(
+              key: ValueKey('comment-cancel'),
+              label: 'Cancel',
+              intent: DismissIntent(),
+            ),
+            ValueListenableBuilder(
+              valueListenable: _text,
+              builder: (context, value, _) => Button.primary(
+                key: const ValueKey('comment-save'),
+                label: 'Save',
+                intent: Run(
+                  value.text.trim().isEmpty
+                      ? null
+                      : () => Navigator.of(context).pop(value.text.trim()),
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     ),
   );
 }
@@ -95,13 +92,11 @@ class CommentMark extends StatelessWidget {
         globalRectOf(context),
         (popover) => MenuSurface(
           width: Widths.dialog,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: CommentCard(
-              controller,
-              comment,
-              onDone: () => Navigator.of(popover).pop(),
-            ),
+          padding: const EdgeInsets.all(Space.md),
+          child: CommentCard(
+            controller,
+            comment,
+            onDone: () => Navigator.of(popover).pop(),
           ),
         ),
       ),

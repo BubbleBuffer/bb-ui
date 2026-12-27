@@ -663,7 +663,7 @@ void main() {
         {
           'type': 'list',
           'items': [
-            {'id': 'row-1', 'title': 'Row', 'tappable': true, 'actions': []},
+            {'id': 'row-1', 'title': 'Row', 'tappable': true},
           ],
         },
       ],

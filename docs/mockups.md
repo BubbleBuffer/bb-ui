@@ -38,7 +38,7 @@ change, with what is open and set still in place. Comments go to
         "notes": {
           "shell": {"type": "plain", "title": "All notes"},
           "children": [
-            {"type": "list", "items": [{"id": "open-trip", "title": "Trip", "tappable": true, "actions": []}]},
+            {"type": "list", "items": [{"id": "open-trip", "title": "Trip", "tappable": true}]},
             {"type": "box", "label": "Calendar", "height": 180}
           ],
           "go": {"open-trip": "note"}

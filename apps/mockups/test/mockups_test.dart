@@ -69,6 +69,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
     }
+    expect(_key('screen-back'), findsNWidgets(2));
     for (final version in ['list', 'day']) {
       for (final screen in ['notes', 'note', 'settings']) {
         expect(_key('$version/$screen'), findsOneWidget);

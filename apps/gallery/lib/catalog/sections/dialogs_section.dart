@@ -244,7 +244,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
       ),
     ]),
     also: const ['pushScreen'],
-    summary: 'A full-screen page with a back button, a title and a body.',
+    summary: 'A full-screen page with a title, actions and a body, and back where there is a page below.',
   ),
   CatalogEntry(
     'SheetSurface',

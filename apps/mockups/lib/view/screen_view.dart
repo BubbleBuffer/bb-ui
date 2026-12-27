@@ -121,7 +121,6 @@ class ScreenView extends StatelessWidget {
             child: IgnorePointer(
               ignoring: !live,
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: Space.xs),
                 constraints: const BoxConstraints(
                   minHeight: Layout.topbarHeight,
                 ),
@@ -151,7 +150,12 @@ class ScreenView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    ...actions,
+                    // As in ScreenScaffold: as much room above as at the side.
+                    for (final action in actions)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: Space.sm),
+                        child: action,
+                      ),
                     const Gap(Space.sm),
                   ],
                 ),
