@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.46.0
 
 Nothing changes without a call, except tabs and removed lines in chats.
 
