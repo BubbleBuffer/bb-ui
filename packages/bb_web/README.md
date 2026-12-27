@@ -92,9 +92,19 @@ icon.loop('sway'); // repeats until it is given another loop, or null
 icon.destroy();
 ```
 
+Parts that hang, such as a ribbon, can be on a chain of springs. A loop swings
+it, and so does a poke:
+
+```ts
+host.addEventListener('pointerdown', (event) => {
+  const { chain, x, y } = icon.touchAt(event); // the topmost part too, as `part`
+  if (chain) icon.poke(chain, x, y); // in view box units
+});
+```
+
 `MotionArt` describes the data. `reduced` follows the system's setting unless
-it is given, also when that changes; with it states switch at once and actions
-and loops do not play.
+it is given, also when that changes; with it states switch at once and actions,
+loops and pokes do nothing.
 
 ## Commands
 

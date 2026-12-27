@@ -121,10 +121,7 @@ class MotionValues extends ChangeNotifier {
     bool whenDone = false,
   }) {
     final track = _tracks[index];
-    if (!_ticker.isActive) {
-      _now = 0;
-      _ticker.start();
-    }
+    wake();
     track.next = (
       at: whenDone && track.run != null ? null : _now + _seconds(delay),
       target: target,
@@ -132,6 +129,19 @@ class MotionValues extends ChangeNotifier {
     );
     track.step(_now);
   }
+
+  /// Starts the frames, which go on for as long as this is [moving].
+  @protected
+  void wake() {
+    if (_ticker.isActive) return;
+    _now = 0;
+    _ticker.start();
+  }
+
+  /// What moves along with the values: called on every frame after them, with
+  /// the time since the one before.
+  @protected
+  void passed(double seconds) {}
 
   /// Puts a value at [target] at once.
   void jump(int index, double target) {
@@ -147,10 +157,12 @@ class MotionValues extends ChangeNotifier {
   Animation<double> animation(int index) => _MotionValue(this, index);
 
   void _tick(Duration elapsed) {
+    final before = _now;
     _now = _seconds(elapsed);
     for (final track in _tracks) {
       track.step(_now);
     }
+    passed(_now - before);
     if (!moving) _ticker.stop();
     notifyListeners();
   }

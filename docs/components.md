@@ -2403,7 +2403,7 @@ A named icon at a chosen size, with apricot details in plain ink.
 
 An artwork from a JSON file that moves between states, plays actions and repeats loops.
 
-Also: MotionArt, MotionArtController
+Also: MotionArt, MotionArtController, MotionArtTouch
 
 #### State, loop and action
 

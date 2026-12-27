@@ -174,7 +174,7 @@ final iconsSection = CatalogSection('icons', 'Icons', [
         ),
       ),
     ]),
-    also: const ['MotionArt', 'MotionArtController'],
+    also: const ['MotionArt', 'MotionArtController', 'MotionArtTouch'],
     summary:
         'An artwork from a JSON file that moves between states, plays '
         'actions and repeats loops.',

@@ -3,6 +3,8 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'path_data.dart';
+
 /// Where a part is, as changes from its drawing: scaled, then turned around
 /// its pivot, then moved. Moves are in view box units, turns in degrees
 /// clockwise.
@@ -158,35 +160,105 @@ enum MotionEasing {
   }
 }
 
-/// A [pose] at [t], from 0 to 1, and the way from there to the next one.
-class MotionKey {
-  const MotionKey(this.t, this.pose, [this.easing = MotionEasing.easeInOut]);
+/// Something at [t], from 0 to 1, and the way from there to the next one.
+sealed class _Key {
+  const _Key(this.t, this.easing);
   final double t;
-  final PartPose pose;
   final MotionEasing easing;
+
+  /// The keys around [t], and how far it is from the first of them to the
+  /// second.
+  static (K, K, double) around<K extends _Key>(List<K> keys, double t) {
+    final next = keys.indexWhere((key) => key.t > t);
+    if (next < 1) {
+      final only = next == 0 ? keys.first : keys.last;
+      return (only, only, 0);
+    }
+    final before = keys[next - 1];
+    final after = keys[next];
+    return (
+      before,
+      after,
+      before.easing.at((t - before.t) / (after.t - before.t)),
+    );
+  }
+}
+
+/// A [pose] of a part.
+class MotionKey extends _Key {
+  const MotionKey(
+    double t,
+    this.pose, [
+    MotionEasing easing = MotionEasing.easeInOut,
+  ]) : super(t, easing);
+  final PartPose pose;
+}
+
+/// The angle the first joint of a chain follows, in degrees.
+class BendKey extends _Key {
+  const BendKey(super.t, this.bend, super.easing);
+  final double bend;
 }
 
 /// Something that plays on top of the state: once, ending where it began, or
 /// as a loop.
 class MotionAction {
-  const MotionAction(this.duration, this.parts);
+  const MotionAction(this.duration, this.parts, [this.chains = const {}]);
   final Duration duration;
   final Map<String, List<MotionKey>> parts;
+
+  /// What a loop does to chains.
+  final Map<String, List<BendKey>> chains;
 
   /// The pose of [part] at [t].
   PartPose at(String part, double t) {
     final keys = parts[part];
     if (keys == null) return const PartPose();
-    final next = keys.indexWhere((key) => key.t > t);
-    if (next < 1) return (next == 0 ? keys.first : keys.last).pose;
-    final before = keys[next - 1];
-    final after = keys[next];
-    return PartPose.lerp(
-      before.pose,
-      after.pose,
-      before.easing.at((t - before.t) / (after.t - before.t)),
-    );
+    final (from, to, share) = _Key.around(keys, t);
+    return PartPose.lerp(from.pose, to.pose, share);
   }
+
+  /// The angle for [chain] at [t]; null when this leaves it alone.
+  double? bendAt(String chain, double t) {
+    final keys = chains[chain];
+    if (keys == null) return null;
+    final (from, to, share) = _Key.around(keys, t);
+    return from.bend + (to.bend - from.bend) * share;
+  }
+}
+
+/// A curve that parts hang on, such as a ribbon. Its joints are springs, each
+/// following the one before, so what happens at the root runs on to the tip.
+class MotionChain {
+  const MotionChain({
+    required this.parts,
+    required this.joints,
+    required this.line,
+    required this.stiffness,
+    required this.ratio,
+    required this.kick,
+    required this.limit,
+  });
+
+  /// How many points a [line] has.
+  static const linePoints = 31;
+
+  /// Their outlines are [PlainPath]s.
+  final List<String> parts;
+  final int joints;
+
+  /// The curve at rest, from the root to the tip.
+  final List<Offset> line;
+  final double stiffness;
+
+  /// The damping ratio of the joints.
+  final double ratio;
+
+  /// The speed a poke gives, in degrees per second.
+  final double kick;
+
+  /// About how far the tip may bend, in degrees.
+  final double limit;
 }
 
 /// The view box of a file that names none, and of every icon.
@@ -203,6 +275,7 @@ class MotionData {
     this.miterLimit = miter,
     required this.spring,
     required this.parts,
+    this.chains = const {},
     this.initial = 'rest',
     required this.states,
     this.actions = const {},
@@ -219,10 +292,21 @@ class MotionData {
   final double miterLimit;
   final SpringDescription spring;
   final Map<String, MotionPart> parts;
+
+  /// A part is on one of them at most.
+  final Map<String, MotionChain> chains;
   final String initial;
   final Map<String, MotionState> states;
   final Map<String, MotionAction> actions;
   final Map<String, MotionAction> loops;
+
+  /// The chain that [part] is on.
+  String? chainOf(String part) {
+    for (final MapEntry(key: id, value: chain) in chains.entries) {
+      if (chain.parts.contains(part)) return id;
+    }
+    return null;
+  }
 
   /// The channels of every part in [state], one part after the other.
   List<double> valuesOf(String state) => [

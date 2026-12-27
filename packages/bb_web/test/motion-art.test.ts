@@ -55,6 +55,29 @@ test('an artwork moves as the shared samples say, a loop, a state and an action 
   follows(lantern, 'motion/lantern.together.samples.json');
 });
 
+test('chains swing as the shared samples say, poked and driven by a loop', () => {
+  const art = read('motion/lantern-tassel.json') as MotionArt;
+  const { chains } = read('motion/lantern-tassel.samples.json') as {
+    chains: { chain: string; poke?: { x: number; y: number; force: number }; loop?: string; samples: { t: number; angles: number[]; parts?: Record<string, number[]> }[] }[];
+  };
+  assert.deepEqual(chains.map((run) => run.loop), [undefined, 'wind']);
+  for (const { chain, poke, loop, samples } of chains) {
+    const m = createMotion(art);
+    const outlines = Object.fromEntries(art.parts.map((p) => [p.id, m.outline(p.id, p.d)]));
+    if (poke) m.poke(chain, poke.x, poke.y, poke.force, 0);
+    if (loop) m.loop(loop, 0);
+    const near = (got: readonly number[], want: readonly number[], what: string) => {
+      assert.equal(got.length, want.length, what);
+      want.forEach((v, i) => assert.ok(Math.abs(got[i]! - v) <= 0.001, `${what}: ${got[i]} is not ${v}`));
+    };
+    for (const { t, angles, parts = {} } of samples) {
+      m.at(t);
+      near(m.angles(chain), angles, `${loop ?? 'poke'}, ${t} s`);
+      for (const [id, want] of Object.entries(parts)) near(outlines[id]!().match(/-?[\d.]+/g)!.map(Number), want, `${t} s, ${id}`);
+    }
+  }
+});
+
 test('an action plays on top of the state and ends neutral', () => {
   const m = createMotion(bell);
   const rest = m.at(0).values;
@@ -67,15 +90,68 @@ test('an action plays on top of the state and ends neutral', () => {
   assert.deepEqual(m.at(0.9), { values: rest, moving: false });
 });
 
-test('a loop stops when the system asks for less motion, and comes back', () => {
+/** Just enough of a page to draw in. Its window shows a view box mirrored, at twice the size, 100 from the left. */
+function page() {
   const frames: ((at: number) => void)[] = [];
-  let changed = () => {};
-  const setting = { matches: false, addEventListener: (_: string, f: () => void) => (changed = f), removeEventListener: () => (changed = () => {}) };
+  const setting = { matches: false, addEventListener: (_: string, f: () => void) => (it.changed = f), removeEventListener: () => (it.changed = () => {}) };
   const defaultView = { matchMedia: () => setting, requestAnimationFrame: (f: (at: number) => void) => frames.push(f), cancelAnimationFrame: () => (frames.length = 0) };
-  const element = () => ({ namespaceURI: 'http://www.w3.org/2000/svg', ownerDocument: { defaultView, createElementNS: element }, attributes: new Map<string, string>(), children: [] as unknown[], setAttribute(k: string, v: string) { this.attributes.set(k, v); }, removeAttribute(k: string) { this.attributes.delete(k); }, append(c: unknown) { this.children.push(c); }, remove() {} });
+  const element = () => ({
+    namespaceURI: 'http://www.w3.org/2000/svg',
+    ownerDocument: { defaultView, createElementNS: element },
+    attributes: new Map<string, string>(),
+    children: [] as unknown[],
+    parentNode: null as unknown,
+    setAttribute(k: string, v: string) { this.attributes.set(k, v); },
+    removeAttribute(k: string) { this.attributes.delete(k); },
+    append(c: { parentNode: unknown }) { this.children.push(c); c.parentNode = this; },
+    remove() {},
+    getScreenCTM: () => ({ a: -2, b: 0, c: 0, d: 2, e: 100, f: 0 }),
+    isPointInStroke: () => false,
+    // Curves count as lines through their points.
+    isPointInFill({ x, y }: { x: number; y: number }) {
+      const n = this.attributes.get('d')!.match(/-?[\d.]+/g)!.map(Number);
+      let inside = false;
+      for (let i = 0, j = n.length - 2; i < n.length; j = i, i += 2) {
+        const [ax, ay, bx, by] = [n[i]!, n[i + 1]!, n[j]!, n[j + 1]!];
+        if (ay > y !== by > y && x < ax + ((bx - ax) * (y - ay)) / (by - ay)) inside = !inside;
+      }
+      return inside;
+    },
+  });
   let at = 0;
-  const frame = () => frames.splice(0).forEach((f) => f((at += 20)));
+  const it = { setting, frames, element, changed: () => {}, frame: () => frames.splice(0).forEach((f) => f((at += 20))) };
+  return it;
+}
 
+test('a poke swings the part under the pointer and rings out; with less motion it does nothing', () => {
+  const { setting, frames, frame, element } = page();
+  const host = element();
+  const art = read('motion/lantern-tassel.json') as MotionArt;
+  const drawn = createMotionArt(host as unknown as Element, art);
+  const tassel = (host.children[0] as ReturnType<typeof element>).children[2] as ReturnType<typeof element>;
+  const rest = tassel.attributes.get('d')!;
+  const tip = { clientX: 100 - 2 * 21, clientY: 2 * 71 };
+  assert.deepEqual(drawn.touchAt(tip), { part: 'tassel', chain: 'hang', x: 21, y: 71 });
+
+  setting.matches = true;
+  drawn.poke('hang', 30, 60);
+  assert.equal(frames.length, 0);
+  setting.matches = false;
+
+  drawn.poke('hang', 30, 60);
+  for (let i = 0; i < 6; i++) frame();
+  assert.equal(drawn.touchAt(tip).part, undefined, 'it swung away');
+  const [x, y] = tassel.attributes.get('d')!.match(/-?[\d.]+/g)!.map(Number);
+  assert.equal(drawn.touchAt({ clientX: 100 - 2 * (x! + 1), clientY: 2 * (y! + 4) }).chain, 'hang');
+  for (let i = 0; i < 500 && frames.length; i++) frame();
+  assert.equal(frames.length, 0, 'no more frames');
+  assert.equal(tassel.attributes.get('d'), rest);
+  assert.throws(() => drawn.poke('gone', 0, 0), /no chain "gone"/);
+});
+
+test('a loop stops when the system asks for less motion, and comes back', () => {
+  const web = page();
+  const { setting, frames, frame, element } = web;
   const host = element();
   const drawn = createMotionArt(host as unknown as Element, read('motion/lantern.json') as MotionArt);
   const handle = (host.children[0] as ReturnType<typeof element>).children[0] as ReturnType<typeof element>;
@@ -85,13 +161,13 @@ test('a loop stops when the system asks for less motion, and comes back', () => 
   assert.equal(frames.length, 1);
 
   setting.matches = true;
-  changed();
+  web.changed();
   frame();
   assert.equal(handle.attributes.has('transform'), false);
   assert.equal(frames.length, 0, 'no more frames');
 
   setting.matches = false;
-  changed();
+  web.changed();
   frame();
   assert.equal(frames.length, 1);
   assert.ok(handle.attributes.has('transform'));

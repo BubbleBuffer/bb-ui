@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.40.0
+
+Nothing changes without a call.
+
+- `MotionArt` plays the `chains` of a file: parts such as a ribbon or a tassel
+  that hang on a curve whose joints are springs. A loop can drive a chain.
+- `MotionArtController.poke` pushes a chain away from a point beside it.
+- `MotionArtView.onTouch` says where a pointer came down, and which part and
+  chain are painted there (`MotionArtTouch`). Taps and drags still reach what is
+  around the view.
+- The web kit's `createMotionArt` does the same with `poke` and `touchAt`.
+
 ## 0.39.0
 
 What changes without a call: Esc in a `SearchField`, what happens when a keyboard

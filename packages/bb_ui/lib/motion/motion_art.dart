@@ -26,7 +26,23 @@ class MotionArt {
   final MotionData _data;
 }
 
-/// Plays the actions of the [MotionArtView]s it is given to.
+/// Where a finger or a pointer came down on a [MotionArtView].
+@immutable
+class MotionArtTouch {
+  const MotionArtTouch(this.position, {this.part, this.chain});
+
+  /// In view box units.
+  final Offset position;
+
+  /// The topmost part that is painted there.
+  final String? part;
+
+  /// The chain that [part] is on.
+  final String? chain;
+}
+
+/// Plays the actions of the [MotionArtView]s it is given to, and pokes their
+/// chains.
 class MotionArtController {
   final _views = <_MotionArtViewState>{};
 
@@ -36,6 +52,18 @@ class MotionArtController {
   void play(String action) {
     for (final view in _views) {
       view._play(action);
+    }
+  }
+
+  /// Pushes [chain] away from a point beside it, in view box units, with a
+  /// [force] of 1 for a normal poke. When the system asks for less motion,
+  /// nothing moves.
+  ///
+  /// The point counts on the drawing at rest, so a [MotionArtTouch.position] is
+  /// a few units off while the part is moved, which does not show.
+  void poke(String chain, double x, double y, [double force = 1]) {
+    for (final view in _views) {
+      view._poke(chain, Offset(x, y), force);
     }
   }
 }
@@ -57,6 +85,7 @@ class MotionArtView extends StatefulWidget {
     this.state,
     this.loop,
     this.controller,
+    this.onTouch,
     this.width,
     this.height,
     this.fit = BoxFit.contain,
@@ -73,6 +102,11 @@ class MotionArtView extends StatefulWidget {
   /// The name of a loop to repeat, or null for none.
   final String? loop;
   final MotionArtController? controller;
+
+  /// Called when a pointer comes down anywhere on this, also where nothing is
+  /// painted. It takes no part in gestures, so whatever is around it still gets
+  /// its taps and drags.
+  final void Function(MotionArtTouch touch)? onTouch;
   final double? width;
   final double? height;
 
@@ -96,6 +130,7 @@ class _MotionArtViewState extends State<MotionArtView>
     with TickerProviderStateMixin {
   late MotionPlayer _player;
   late String _state;
+  final _canvas = GlobalKey();
   bool _reduced = false;
 
   /// The loop that plays, whether it rests out of sight, and whether that is
@@ -163,6 +198,26 @@ class _MotionArtViewState extends State<MotionArtView>
     if (_art.actions.containsKey(action) && !_reduced) _player.play(action);
   }
 
+  void _poke(String chain, Offset at, double force) {
+    assert(_has('chain', _art.chains, chain));
+    if (_art.chains.containsKey(chain) && !_reduced) {
+      _player.poke(chain, at, force);
+    }
+  }
+
+  void _touched(PointerDownEvent event) {
+    final box = _canvas.currentContext!.findRenderObject()! as RenderBox;
+    final at = box.globalToLocal(event.position) + _art.viewBox.topLeft;
+    final part = partAt(_player, at);
+    widget.onTouch?.call(
+      MotionArtTouch(
+        at,
+        part: part,
+        chain: part == null ? null : _art.chainOf(part),
+      ),
+    );
+  }
+
   /// For the app's author. Whoever uses the app sees the artwork go on as if
   /// nothing was asked.
   bool _has(String kind, Map<String, Object> all, String? name) =>
@@ -208,18 +263,25 @@ class _MotionArtViewState extends State<MotionArtView>
           child: SizedBox(
             width: widget.width,
             height: widget.height,
-            child: FittedBox(
-              fit: widget.fit,
-              clipBehavior: switch (widget.fit) {
-                BoxFit.contain || BoxFit.scaleDown || BoxFit.fill => Clip.none,
-                _ => Clip.hardEdge,
-              },
-              child: CustomPaint(
-                size: _art.viewBox.size,
-                painter: MotionPainter(
-                  _player,
-                  ink: widget.ink ?? colors.textPrimary,
-                  accent: widget.accent ?? colors.palette.spaceApricot,
+            child: Listener(
+              behavior: widget.onTouch == null
+                  ? HitTestBehavior.deferToChild
+                  : HitTestBehavior.translucent,
+              onPointerDown: widget.onTouch == null ? null : _touched,
+              child: FittedBox(
+                fit: widget.fit,
+                clipBehavior: switch (widget.fit) {
+                  BoxFit.contain || BoxFit.scaleDown || BoxFit.fill => Clip.none,
+                  _ => Clip.hardEdge,
+                },
+                child: CustomPaint(
+                  key: _canvas,
+                  size: _art.viewBox.size,
+                  painter: MotionPainter(
+                    _player,
+                    ink: widget.ink ?? colors.textPrimary,
+                    accent: widget.accent ?? colors.palette.spaceApricot,
+                  ),
                 ),
               ),
             ),
