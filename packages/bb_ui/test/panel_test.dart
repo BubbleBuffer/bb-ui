@@ -52,7 +52,6 @@ void main() {
           place: PanelPlace.middle,
         ),
       ),
-      (desktop, () => showModalPanel<void>(page, form)),
     ]) {
       await pump(t, size);
       open();
@@ -68,7 +67,7 @@ void main() {
     t,
   ) async {
     await pump(t, desktop);
-    showModalPanel<void>(page, (_) => const Text('Plain'));
+    showPanel<void>(page, title: 'Edit', builder: (_) => const Text('Plain'));
     await t.pumpAndSettle();
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await t.pumpAndSettle();

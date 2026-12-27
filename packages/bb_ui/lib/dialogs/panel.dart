@@ -1,6 +1,8 @@
 // A panel for a few settings or a form: a sheet on a phone, beside the page or
 // in the middle of it on a wide window.
 
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -9,7 +11,6 @@ import '../buttons/buttons.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../tokens.dart';
-import 'modal.dart';
 import 'sheet.dart';
 
 /// Where [showPanel] puts a panel in a window that is not compact.
@@ -104,7 +105,7 @@ class PanelRoute<T> extends PopupRoute<T> {
         SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
       },
       child: RouteDismissActions(
-        child: FocusFallback(
+        child: _RouteFocus(
           child: Semantics(
             scopesRoute: true,
             namesRoute: true,
@@ -269,4 +270,40 @@ class _Wide extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Takes the keyboard focus when its route opens, unless something inside asks
+/// for it: a field with `autofocus` comes first.
+class _RouteFocus extends StatefulWidget {
+  const _RouteFocus({required this.child});
+  final Widget child;
+
+  @override
+  State<_RouteFocus> createState() => _RouteFocusState();
+}
+
+class _RouteFocusState extends State<_RouteFocus> {
+  final _node = FocusNode(debugLabel: 'Route');
+
+  @override
+  void initState() {
+    super.initState();
+    // The first to ask gets the focus, and a text field asks at the end of the
+    // frame that builds it.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => scheduleMicrotask(() {
+        if (mounted) FocusScope.of(context).autofocus(_node);
+      }),
+    );
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Focus(focusNode: _node, child: widget.child);
 }

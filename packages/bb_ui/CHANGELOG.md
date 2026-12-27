@@ -2,10 +2,9 @@
 
 ## Unreleased
 
-An app that calls none of the new parts looks the same. Two things now work that
-did not: a field with `autofocus` gets the focus in `showModalPanel`, and a toast
-has the whole theme of the page that shows it (corners and type too), not only
-its colours.
+Every corner has one straight cut, also a large one. Otherwise an app that calls
+none of the new parts looks the same, with one exception: a toast has the whole
+theme of the page that shows it (corners and type too), not only its colours.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -17,7 +16,8 @@ its colours.
   and a menu, in a grid with no holes.
 - `TitledCard` and `SliderRow`.
 - `showPanel`: a sheet on a phone, beside the page or in the middle of it on a
-  wide window, also while it is open. `askName` asks for a name in one.
+  wide window, also while it is open. A field with `autofocus` gets the focus.
+  `askName` asks for a name in one.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
 
