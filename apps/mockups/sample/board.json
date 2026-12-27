@@ -1,0 +1,473 @@
+{
+  "v": 1,
+  "title": "Notes app",
+  "screens": [
+    {
+      "id": "notes",
+      "title": "All notes"
+    },
+    {
+      "id": "note",
+      "title": "One note"
+    },
+    {
+      "id": "settings",
+      "title": "Settings"
+    }
+  ],
+  "versions": [
+    {
+      "id": "list",
+      "name": "A · Plain list",
+      "screens": {
+        "notes": {
+          "shell": {
+            "type": "sidebar",
+            "name": "Notes",
+            "title": "All notes",
+            "selected": "nav-notes",
+            "items": [
+              {
+                "id": "nav-notes",
+                "label": "Notes",
+                "icon": "page",
+                "count": 3
+              },
+              {
+                "id": "nav-settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ],
+            "actions": [
+              {
+                "id": "new-note",
+                "label": "New note",
+                "icon": "plus",
+                "kind": "primary"
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "id": "open-trip",
+                  "title": "Trip to the coast",
+                  "detail": "Train at 9:40, then the ferry",
+                  "meta": "Today",
+                  "icon": "page",
+                  "tappable": true,
+                  "actions": []
+                },
+                {
+                  "id": "open-recipes",
+                  "title": "Recipes",
+                  "detail": "Lentil soup, flatbread",
+                  "meta": "Yesterday",
+                  "icon": "page",
+                  "tappable": true,
+                  "actions": []
+                },
+                {
+                  "id": "open-ideas",
+                  "title": "Ideas",
+                  "detail": "A birdhouse with a camera",
+                  "meta": "3 May",
+                  "icon": "page",
+                  "status": {
+                    "type": "status",
+                    "text": "Shared",
+                    "tone": "good"
+                  },
+                  "tappable": true,
+                  "actions": []
+                }
+              ]
+            }
+          ],
+          "go": {
+            "open-trip": "note",
+            "open-recipes": "note",
+            "open-ideas": "note",
+            "nav-notes": "notes",
+            "nav-settings": "settings",
+            "new-note": "note"
+          }
+        },
+        "note": {
+          "shell": {
+            "type": "plain",
+            "title": "Trip to the coast",
+            "back": true,
+            "actions": [
+              {
+                "id": "share",
+                "label": "Share",
+                "kind": "quiet"
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "field",
+              "id": "title",
+              "label": "Title",
+              "value": "Trip to the coast"
+            },
+            {
+              "type": "box",
+              "label": "Text editor",
+              "height": 240
+            },
+            {
+              "type": "checklist",
+              "items": [
+                {
+                  "id": "tickets",
+                  "label": "Buy tickets",
+                  "checked": true
+                },
+                {
+                  "id": "ferry",
+                  "label": "Look up the ferry"
+                }
+              ]
+            }
+          ],
+          "go": {
+            "back": "notes"
+          }
+        },
+        "settings": {
+          "shell": {
+            "type": "sidebar",
+            "name": "Notes",
+            "title": "Settings",
+            "selected": "nav-settings",
+            "items": [
+              {
+                "id": "nav-notes",
+                "label": "Notes",
+                "icon": "page",
+                "count": 3
+              },
+              {
+                "id": "nav-settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "section",
+              "title": "Appearance",
+              "children": [
+                {
+                  "type": "row",
+                  "label": "Theme",
+                  "trailing": {
+                    "type": "choice",
+                    "id": "theme",
+                    "value": "light",
+                    "options": [
+                      {
+                        "value": "light",
+                        "label": "Light"
+                      },
+                      {
+                        "value": "dark",
+                        "label": "Dark"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "row",
+                  "label": "Large text",
+                  "trailing": {
+                    "type": "toggle",
+                    "id": "large-text",
+                    "value": false,
+                    "name": "Large text"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "Sync",
+              "children": [
+                {
+                  "type": "row",
+                  "label": "Keep devices in step",
+                  "description": "Last synced two minutes ago",
+                  "trailing": {
+                    "type": "toggle",
+                    "id": "sync",
+                    "value": true,
+                    "name": "Keep devices in step"
+                  }
+                },
+                {
+                  "type": "progress",
+                  "value": 0.4,
+                  "label": "Storage, 2 of 5 GB"
+                }
+              ]
+            }
+          ],
+          "go": {
+            "nav-notes": "notes",
+            "nav-settings": "settings"
+          }
+        }
+      }
+    },
+    {
+      "id": "day",
+      "name": "B · By day",
+      "screens": {
+        "notes": {
+          "shell": {
+            "type": "tabs",
+            "title": "Notes",
+            "selected": "nav-notes",
+            "items": [
+              {
+                "id": "nav-notes",
+                "label": "Notes",
+                "icon": "page",
+                "count": 3
+              },
+              {
+                "id": "nav-settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "card",
+              "title": "Today",
+              "detail": "Saturday",
+              "children": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "tickets",
+                      "label": "Buy tickets",
+                      "checked": true
+                    },
+                    {
+                      "id": "ferry",
+                      "label": "Look up the ferry"
+                    }
+                  ]
+                },
+                {
+                  "type": "actions",
+                  "children": [
+                    {
+                      "type": "button",
+                      "id": "add-line",
+                      "label": "Add a line",
+                      "icon": "plus",
+                      "kind": "quiet"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "Earlier",
+              "children": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "id": "open-recipes",
+                      "title": "Recipes",
+                      "detail": "Lentil soup, flatbread",
+                      "meta": "Yesterday",
+                      "icon": "page",
+                      "tappable": true,
+                      "actions": []
+                    },
+                    {
+                      "id": "open-ideas",
+                      "title": "Ideas",
+                      "detail": "A birdhouse with a camera",
+                      "meta": "3 May",
+                      "icon": "page",
+                      "status": {
+                        "type": "status",
+                        "text": "Shared",
+                        "tone": "good"
+                      },
+                      "tappable": true,
+                      "actions": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "Month",
+              "children": [
+                {
+                  "type": "box",
+                  "label": "Calendar",
+                  "height": 180
+                }
+              ]
+            }
+          ],
+          "go": {
+            "nav-notes": "notes",
+            "nav-settings": "settings",
+            "open-recipes": "note",
+            "open-ideas": "note"
+          }
+        },
+        "note": {
+          "shell": {
+            "type": "plain",
+            "title": "Recipes",
+            "back": true
+          },
+          "children": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "Edited",
+                  "value": "Yesterday"
+                },
+                {
+                  "label": "Words",
+                  "value": "412"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "label": "Text editor",
+              "height": 320
+            },
+            {
+              "type": "actions",
+              "children": [
+                {
+                  "type": "button",
+                  "id": "delete",
+                  "label": "Delete",
+                  "kind": "danger",
+                  "confirm": {
+                    "title": "Delete this note?",
+                    "message": "It stays in the trash for 30 days.",
+                    "confirmLabel": "Delete",
+                    "danger": true
+                  }
+                }
+              ]
+            }
+          ],
+          "go": {
+            "back": "notes",
+            "delete": "notes"
+          }
+        },
+        "settings": {
+          "shell": {
+            "type": "tabs",
+            "title": "Settings",
+            "selected": "nav-settings",
+            "items": [
+              {
+                "id": "nav-notes",
+                "label": "Notes",
+                "icon": "page",
+                "count": 3
+              },
+              {
+                "id": "nav-settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "section",
+              "title": "Appearance",
+              "children": [
+                {
+                  "type": "row",
+                  "label": "Theme",
+                  "trailing": {
+                    "type": "choice",
+                    "id": "theme",
+                    "value": "light",
+                    "options": [
+                      {
+                        "value": "light",
+                        "label": "Light"
+                      },
+                      {
+                        "value": "dark",
+                        "label": "Dark"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "row",
+                  "label": "Large text",
+                  "trailing": {
+                    "type": "toggle",
+                    "id": "large-text",
+                    "value": false,
+                    "name": "Large text"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "Sync",
+              "children": [
+                {
+                  "type": "row",
+                  "label": "Keep devices in step",
+                  "description": "Last synced two minutes ago",
+                  "trailing": {
+                    "type": "toggle",
+                    "id": "sync",
+                    "value": true,
+                    "name": "Keep devices in step"
+                  }
+                },
+                {
+                  "type": "progress",
+                  "value": 0.4,
+                  "label": "Storage, 2 of 5 GB"
+                }
+              ]
+            }
+          ],
+          "go": {
+            "nav-notes": "notes",
+            "nav-settings": "settings"
+          }
+        }
+      }
+    }
+  ]
+}

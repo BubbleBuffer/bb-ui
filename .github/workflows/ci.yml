@@ -125,6 +125,7 @@ jobs:
           - {package: bb_agent, dir: packages/bb_agent, args: test/journey_run_test.dart}
           - {package: gallery, dir: apps/gallery}
           - {package: agent_gallery, dir: apps/agent_gallery}
+          - {package: mockups, dir: apps/mockups}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -139,6 +140,10 @@ jobs:
         if: matrix.package != 'bb_ui'
         working-directory: ${{ matrix.dir }}
         run: flutter test --exclude-tags 'golden || parity' ${{ matrix.args }}
+      - name: Test the mockup server
+        if: matrix.package == 'mockups'
+        working-directory: apps/mockups
+        run: node --test test/serve.test.mjs
       - name: Run the browser tests
         if: matrix.package == 'bb_files'
         working-directory: packages/bb_files
@@ -350,10 +355,16 @@ jobs:
         run: flutter build web --release --no-web-resources-cdn
       - working-directory: apps/agent_gallery
         run: flutter build web
+      - working-directory: apps/mockups
+        run: flutter build web --release --no-web-resources-cdn
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: primitives-gallery-web
           path: apps/gallery/build/web
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mockups-web
+          path: apps/mockups/build/web
 
   journeys-windows:
     name: journeys against a running app (windows)
