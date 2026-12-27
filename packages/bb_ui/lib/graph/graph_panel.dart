@@ -516,7 +516,6 @@ class _GraphPanel extends StatelessWidget {
             label: node.name,
             detail: look.nodeDetail?.call(graph, node),
             leading: _picture(context, session, node),
-            icon: Ico.square,
             trailing: graph.start == node.id
                 ? StatusPill(look.words.start, kind: StatusKind.positive)
                 : null,
@@ -534,7 +533,7 @@ class _GraphPanel extends StatelessWidget {
   }
 }
 
-const _nowPicture = 96.0, _nowPictureCompact = 64.0;
+const _nowPicture = Space.xxxl * 2, _nowPictureCompact = Space.xxl * 2;
 
 class _TryPanel extends StatelessWidget {
   const _TryPanel(this.session);

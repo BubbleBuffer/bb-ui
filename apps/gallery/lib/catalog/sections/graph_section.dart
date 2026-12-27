@@ -4,7 +4,8 @@ import 'package:flutter/widgets.dart';
 
 import '../catalog_model.dart';
 
-const _wide = 760.0, _narrow = 340.0, _height = 520.0;
+const _wide = Widths.content + Space.xxxl, _narrow = Widths.picker;
+const _height = Heights.list + Heights.preview;
 
 const _open = 'Open', _close = 'Close', _lock = 'Lock', _unlock = 'Unlock';
 

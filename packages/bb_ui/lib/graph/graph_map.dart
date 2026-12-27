@@ -37,9 +37,10 @@ const _handle = 22.0, _touchHandle = 32.0;
 const _arrow = 9.0, _arrowSpread = .46;
 const _travel = Duration(milliseconds: 520);
 const _dot = 6.0;
-const _maxLabel = 150.0;
+const _maxLabel = Widths.popover - Space.xxxl - Space.xl;
+const _acrossTall = 2, _acrossWide = 4;
 const _maxTextScale = 1.6;
-const _pictureInset = 6.0;
+const _pictureInset = Space.xs;
 
 /// The lines that have nothing to do with the selection step back this far.
 const _faint = .28;
@@ -258,7 +259,7 @@ class GraphMapState extends State<GraphMap>
       _graph,
       nodeSize: _nodeSize,
       axis: tall ? Axis.vertical : Axis.horizontal,
-      across: tall ? 2 : 4,
+      across: tall ? _acrossTall : _acrossWide,
     );
   }
 
@@ -606,7 +607,7 @@ class GraphMapState extends State<GraphMap>
             builder: (context, viewport) => BbViewportTransform(
               viewport: viewport,
               child: SizedBox.square(
-                dimension: 1,
+                dimension: Stroke.hair,
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [_lines(context), ..._words(context), ..._nodes()],
@@ -1317,6 +1318,9 @@ class _LinkWords extends StatelessWidget {
   }
 }
 
+/// Which lines lie over which.
+const _rankLit = 2, _rankNear = 1, _rankPlain = 0, _rankFaint = -1;
+
 class _LinePainter extends CustomPainter {
   _LinePainter({
     required this.routes,
@@ -1361,18 +1365,18 @@ class _LinePainter extends CustomPainter {
 
     // The strong ones last, over the others.
     int rank(GraphRoute r) => r.links.contains(lit)
-        ? 2
+        ? _rankLit
         : r.links.contains(selected) || r.from == near
-        ? 1
+        ? _rankNear
         : r.links.any(counts.contains)
-        ? 0
-        : -1;
+        ? _rankPlain
+        : _rankFaint;
     for (final route in [...routes]..sort((a, b) => rank(a) - rank(b))) {
       final taken = route.links.contains(lit);
       final (color, width) = switch (rank(route)) {
-        2 => (mark, Stroke.seam),
-        1 => (strong, Stroke.bold),
-        0 => (line, Stroke.regular),
+        _rankLit => (mark, Stroke.seam),
+        _rankNear => (strong, Stroke.bold),
+        _rankPlain => (line, Stroke.regular),
         _ => (Color.lerp(ground, line, _faint)!, Stroke.regular),
       };
       final metric = route.metric;

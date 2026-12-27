@@ -5,5 +5,3 @@ MetricsPanel
 OneTimeCode
 PickerGroup
 QrFrame
-SectionHeader
-SectionLabel

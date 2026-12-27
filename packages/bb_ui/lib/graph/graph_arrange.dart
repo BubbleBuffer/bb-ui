@@ -6,6 +6,7 @@ import 'dart:ui';
 
 import 'package:flutter/painting.dart' show Axis;
 
+import '../tokens.dart';
 import 'graph_model.dart';
 
 // Room between the boxes: along the way the arrows run, where their words stand,
@@ -19,6 +20,9 @@ const _calm = 3, _busyRoom = 14.0, _mostRoom = 120.0;
 /// The most rounds that bring boxes in line with those before them.
 const _rounds = 4;
 
+/// How many boxes stand side by side when nobody says.
+const _across = 4;
+
 /// Places every box of [graph] in steps from the start, so the arrows mostly
 /// run one way: to the right, or down for a narrow view. [across] is the most
 /// boxes side by side in one step.
@@ -26,7 +30,7 @@ Map<String, Offset> arrangeGraph(
   Graph graph, {
   required Size nodeSize,
   Axis axis = Axis.horizontal,
-  int across = 4,
+  int across = _across,
 }) {
   final steps = <List<String>>[];
   final seen = <String>{};
@@ -133,7 +137,7 @@ class GraphLabel {
   final bool brief;
 }
 
-const _labelGap = 4.0, _clear = 10.0;
+const _labelGap = Space.xxs, _clear = 10.0;
 const _samples = 20;
 const _bends = [0.0, 40.0, -40.0, 80.0, -80.0, 130.0, -130.0, 190.0, -190.0];
 
@@ -267,11 +271,14 @@ Map<(String, String), (Offset, Offset)> _ports(
   };
 }
 
+/// What two things cost that only touch; the rest is for how much they cover.
+const _touching = .2;
+
 double _overlap(Rect a, Rect b) {
   final both = a.intersect(b);
   if (both.width <= 0 || both.height <= 0) return 0;
   final least = math.min(a.width * a.height, b.width * b.height);
-  return .2 + .8 * both.width * both.height / least;
+  return _touching + (1 - _touching) * both.width * both.height / least;
 }
 
 (_Curve, Rect) _between(
@@ -349,7 +356,7 @@ const _loopRise = 34.0, _loopFoot = .36;
       sign * rise * _cubicReach,
     );
     final words = Rect.fromCenter(
-      center: curve.at(.5),
+      center: curve.at(_middle),
       width: block.width,
       height: block.height,
     );
@@ -372,7 +379,8 @@ const _loopRise = 34.0, _loopFoot = .36;
 // Words ---------------------------------------------------------------------
 
 /// Where words may stand on their line, the middle first.
-const _along = [.5, .42, .58, .34, .66, .26, .74, .18, .82];
+const _middle = .5;
+const _along = [_middle, .42, .58, .34, .66, .26, .74, .18, .82];
 
 /// What words cost off the middle, and for each point of another line they
 /// cover.
@@ -381,7 +389,7 @@ const _offCost = 60.0, _coverCost = 14.0;
 /// How far words stay from each other and from boxes.
 const _wordGap = 2.0;
 
-double _offMiddle(double along) => (along - .5).abs() * _offCost;
+double _offMiddle(double along) => (along - _middle).abs() * _offCost;
 
 /// Gives the words of the arrows in [shown] a place on their lines where they
 /// cover no box and no other words. Those that do not fit anywhere are brief,
@@ -468,6 +476,12 @@ Map<String, GraphLabel> placeLabels(
 /// through its height in the middle.
 const _cubicReach = 4 / 3;
 
+/// How far the two handles of a cubic stand towards the one of a bow.
+const _handleShare = 2 / 3;
+
+/// How often each handle counts on the way.
+const _handleWeight = 3;
+
 /// A cubic from [p0] to [p3].
 class _Curve {
   _Curve.cubic(this.p0, this.p1, this.p2, this.p3);
@@ -475,8 +489,8 @@ class _Curve {
   /// Through a bow with one handle.
   factory _Curve(Offset from, Offset handle, Offset to) => _Curve.cubic(
     from,
-    from + (handle - from) * (2 / 3),
-    to + (handle - to) * (2 / 3),
+    from + (handle - from) * _handleShare,
+    to + (handle - to) * _handleShare,
     to,
   );
 
@@ -499,8 +513,8 @@ class _Curve {
   Offset at(double t) {
     final u = 1 - t;
     return p0 * (u * u * u) +
-        p1 * (3 * u * u * t) +
-        p2 * (3 * u * t * t) +
+        p1 * (_handleWeight * u * u * t) +
+        p2 * (_handleWeight * u * t * t) +
         p3 * (t * t * t);
   }
 

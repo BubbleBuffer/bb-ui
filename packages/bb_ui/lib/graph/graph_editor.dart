@@ -140,7 +140,7 @@ class _GraphEditorState extends State<GraphEditor> {
         child: LayoutBuilder(
           builder: (context, box) => box.maxWidth >= _besideWidth
               ? _wide(context)
-              : _narrow(context, box.maxHeight),
+              : _narrow(context, box.maxHeight * _panelShare),
         ),
       ),
     ),
@@ -170,7 +170,7 @@ class _GraphEditorState extends State<GraphEditor> {
     ],
   );
 
-  Widget _narrow(BuildContext context, double height) => Column(
+  Widget _narrow(BuildContext context, double panelRoom) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       _toolbar(context, narrow: true),
@@ -178,7 +178,7 @@ class _GraphEditorState extends State<GraphEditor> {
       Expanded(child: _canvas(context)),
       if (GraphPanel.hasContent(_session))
         Container(
-          constraints: BoxConstraints(maxHeight: height * _panelShare),
+          constraints: BoxConstraints(maxHeight: panelRoom),
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.colors.border)),
           ),

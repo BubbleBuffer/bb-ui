@@ -3,9 +3,13 @@
 import 'package:flutter/widgets.dart';
 
 import '../icons/icons.dart';
+import '../tokens.dart';
 import 'graph_model.dart';
 
-const _defaultNodeSize = Size(168, 60);
+const _defaultNodeSize = Size(
+  Widths.popover - Space.xxxl,
+  Space.xxxl + Space.md,
+);
 const _defaultMost = 64;
 
 /// A small fact on an arrow or a box: a delay, a condition.
