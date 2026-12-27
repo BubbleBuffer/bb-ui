@@ -21,6 +21,9 @@ class MascotController {
   /// Its big trick. It sits up for it first, and goes back to its pose after.
   /// With less motion it stays as it is.
   void trick() => _view?._act('trick');
+
+  /// A short moment of joy, the same way as the [trick].
+  void happy() => _view?._act('happy');
 }
 
 /// A mascot. It goes to its [pose] when that changes, by the way a cat takes.
@@ -40,9 +43,10 @@ class MascotView extends StatefulWidget {
     this.interactive = true,
     this.followPointer = false,
     this.semanticLabel,
+    this.named = false,
   }) : assert(
-         onTap == null || semanticLabel != null,
-         'What can be tapped needs a semanticLabel.',
+         onTap == null || semanticLabel != null || named,
+         'What can be tapped needs a semanticLabel, or to be named.',
        );
 
   /// Which one; null for the one that fits the theme.
@@ -66,8 +70,13 @@ class MascotView extends StatefulWidget {
   /// Whether its eyes follow a mouse or a pen that hovers.
   final bool followPointer;
 
-  /// What a screen reader calls it. Without one it is decoration.
+  /// What a screen reader calls it. Without one it is decoration, unless it is
+  /// [named].
   final String? semanticLabel;
+
+  /// Whether a screen reader calls it by the [Mascot.label] of the one it shows,
+  /// where there is no [semanticLabel].
+  final bool named;
 
   @override
   State<MascotView> createState() => _MascotViewState();
@@ -275,10 +284,12 @@ class _MascotViewState extends State<MascotView> {
 
   @override
   Widget build(BuildContext context) {
-    final MascotView(:size, :onTap, :interactive, :semanticLabel) = widget;
+    final MascotView(:size, :onTap, :interactive) = widget;
     final art = _arts[_mascot];
     if (art == null) return SizedBox.square(dimension: size);
     final tappable = interactive && onTap != null;
+    final label =
+        widget.semanticLabel ?? (widget.named ? _mascot?.label : null);
     final Widget view = MotionArtView(
       art: art,
       state: _now.state,
@@ -287,12 +298,12 @@ class _MascotViewState extends State<MascotView> {
       onTouch: interactive ? _down : null,
       width: size,
       height: size,
-      semanticLabel: tappable ? null : semanticLabel,
+      semanticLabel: tappable ? null : label,
     );
     if (!interactive) return IgnorePointer(child: view);
     return Semantics(
       button: tappable ? true : null,
-      label: tappable ? semanticLabel : null,
+      label: tappable ? label : null,
       onTap: tappable ? onTap : null,
       child: GestureDetector(
         excludeFromSemantics: true,

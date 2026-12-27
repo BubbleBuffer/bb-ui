@@ -23,6 +23,10 @@ export const poses = {
   peeking: { state: 'peek', loop: 'idle' },
   /** Still, so that its ears stay below the edge. */
   hidden: { state: 'hidden', loop: null, blind: true },
+  /** Busy, for as long as something takes. */
+  thinking: { state: 'thinking', loop: 'thinking' },
+  confused: { state: 'confused', loop: 'confused' },
+  waving: { state: 'waving', loop: 'waving' },
   standing: { state: 'stand', loop: 'side-idle', sided: true },
   /** Walks on the spot; `walkTo` gets it somewhere. */
   walking: { state: 'stand', loop: 'walk', sided: true },
@@ -37,10 +41,10 @@ export type MascotFacing = 'left' | 'right';
 /** A file as the artwork it is. Its own type would be longer than the file. */
 const artwork = async (file: Promise<{ default: unknown }>) => (await file).default as MotionArt;
 
-/** The files, and how far the eyes can look in view box units. */
+/** The names, the files, and how far the eyes can look in view box units. */
 export const cats = {
-  bubbles: { art: () => artwork(import('./art/bubbles.json', { with: { type: 'json' } })), eyes: { x: 2.4, up: 2.4, down: 2.4 } },
-  baron: { art: () => artwork(import('./art/baron.json', { with: { type: 'json' } })), eyes: { x: 3.9, up: 2, down: 1.4 } },
+  bubbles: { label: 'Bubbles', art: () => artwork(import('./art/bubbles.json', { with: { type: 'json' } })), eyes: { x: 2.4, up: 2.4, down: 2.4 } },
+  baron: { label: 'Baron', art: () => artwork(import('./art/baron.json', { with: { type: 'json' } })), eyes: { x: 3.9, up: 2, down: 1.4 } },
 };
 export type Mascot = keyof typeof cats;
 
@@ -85,8 +89,8 @@ export interface MascotOptions {
   interactive?: boolean;
   /** Its eyes follow the pointer, where there is one that hovers. */
   follow?: boolean;
-  /** What a screen reader calls it. Without one it is decoration. */
-  label?: string;
+  /** What a screen reader calls it; true for the name of the one shown. Without one it is decoration. */
+  label?: string | true;
   /** How fast it walks, in pixels for each unit of the artwork's 200. Measured when left out. */
   scale?: number;
   /** As the system says when left out. */
@@ -101,6 +105,8 @@ export interface MascotHandle {
   mascot: Mascot | null;
   /** Its big trick. It sits up for it first, and goes back to its pose after. */
   trick(): void;
+  /** A short moment of joy, the same way as the trick. */
+  happy(): void;
   /**
    * Walks along the edge until it is `x` pixels right of where the page put it,
    * then goes back to its pose. True when it got there, false when something
@@ -143,10 +149,8 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
   const reduced = () => options.reduced ?? setting.matches;
   const box = host.ownerDocument.createElement('div');
   Object.assign(box.style, { width: '100%', height: '100%' });
-  if (options.label !== undefined) {
-    box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', options.label);
-  }
+  if (options.label !== undefined) box.setAttribute('role', 'img');
+  if (typeof options.label === 'string') box.setAttribute('aria-label', options.label);
   host.append(box);
 
   let pose = options.pose ?? 'sitting';
@@ -284,6 +288,7 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
     const chosen = wish ?? (isDark(host) ? 'baron' : 'bubbles');
     if (chosen === cat) return;
     cat = chosen;
+    if (options.label === true) box.setAttribute('aria-label', cats[chosen].label);
     const file = await cats[chosen].art();
     if (gone || cat !== chosen) return;
     art?.destroy();
@@ -321,6 +326,7 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
       void choose();
     },
     trick: () => act('trick'),
+    happy: () => act('happy'),
     walkTo(to) {
       stay();
       if (reduced() || Math.abs(to - x) < 1) {

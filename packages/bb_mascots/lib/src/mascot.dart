@@ -4,14 +4,17 @@
 import 'mascot_tokens.dart';
 
 enum Mascot {
-  bubbles(Eyes.bubbles),
-  baron(Eyes.baron);
+  bubbles('Bubbles', Eyes.bubbles),
+  baron('Baron', Eyes.baron);
 
-  const Mascot(this.eyes);
+  const Mascot(this.label, this.eyes);
 
   /// The one that keeps this theme company: Baron the dark one, Bubbles the
   /// light one.
   factory Mascot.fitting({required bool dark}) => dark ? baron : bubbles;
+
+  /// Its name, for people to read or hear.
+  final String label;
 
   /// How far the eyes can look.
   final EyeRange eyes;
@@ -34,6 +37,11 @@ enum MascotPose {
 
   /// Still, so that its ears stay below the edge.
   hidden(Stance('hidden', null, blind: true)),
+
+  /// Busy, for as long as something takes.
+  thinking(Stance('thinking', 'thinking')),
+  confused(Stance('confused', 'confused')),
+  waving(Stance('waving', 'waving')),
   standing(Stance('stand', 'side-idle', sided: true)),
 
   /// Walks on the spot. The app moves it along.

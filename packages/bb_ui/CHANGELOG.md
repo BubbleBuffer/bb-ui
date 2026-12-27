@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.43.0
+
+- `bb_mascots`: the poses `thinking`, `confused` and `waving`, and
+  `MascotController.happy()`, a short moment of joy. `thinking` can stand in for
+  a loading animation.
+- `MascotView(named: true)` has a screen reader say the name of the cat shown,
+  also when the theme picks it. `Mascot.label` is that name.
+- `bb-web/mascots` has the same poses, `happy()`, and `label: true` for the name.
+
 ## 0.42.0
 
 Nothing changes without a call.

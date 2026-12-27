@@ -1,6 +1,6 @@
 name: bb_mascots
 description: Bubbles and Baron, the house cats, with their poses and what they do when they are touched.
-version: 0.42.0
+version: 0.43.0
 publish_to: none
 resolution: workspace
 
