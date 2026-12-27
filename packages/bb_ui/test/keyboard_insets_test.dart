@@ -1,4 +1,4 @@
-// The keyboard and the system bars: panels and screens end above the keyboard,
+// The keyboard and the system bars: panels, sheets and screens end above the keyboard,
 // the field being typed in stays visible, and SystemInsets pads by the bars
 // without a floor.
 
@@ -79,6 +79,27 @@ void main() {
       expect(field.top, greaterThanOrEqualTo(panel.top));
     });
   }
+
+  testWidgets('showSheet stands on the keyboard, once', (tester) async {
+    _view(tester, keyboard: _keyboard);
+    final nav = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(_app(nav, const SizedBox.expand()));
+    double? inner;
+    showSheet<void>(nav.currentContext!, (context) {
+      inner = MediaQuery.viewInsetsOf(context).bottom;
+      return const SheetSurface(
+        footer: SizedBox(key: ValueKey('footer'), height: 40),
+        children: [SizedBox(height: 900)],
+      );
+    });
+    await tester.pumpAndSettle();
+    final sheet = tester.getRect(find.byType(SheetSurface));
+    expect(sheet.bottom, _window.height - _keyboard);
+    expect(sheet.top, greaterThanOrEqualTo(0));
+    final footer = tester.getRect(find.byKey(const ValueKey('footer')));
+    expect(footer.bottom, lessThanOrEqualTo(sheet.bottom));
+    expect(inner, 0);
+  });
 
   testWidgets('ScreenScaffold body ends above the keyboard', (tester) async {
     _view(tester, keyboard: _keyboard, bottomBar: 20);

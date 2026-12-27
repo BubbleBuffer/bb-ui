@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- `package:bb_ui/feedback_sheet.dart`: `showFeedbackSheet` opens the sheet a
+  person writes feedback in, a bottom sheet on a phone and a dialog elsewhere.
+  It takes the screenshot as bytes and the text that goes along, shows exactly
+  that text, and hands both to `onSend`. A kind and an attachment are optional.
+- `showSheet` stands above the on-screen keyboard, which used to cover its lower
+  part. What is inside sees no keyboard, so an app's own padding for it through
+  the builder's context adds nothing and can go.
+- `showToast` also takes a navigator's own context, as `showSheet` does.
+- `SheetSurface.footer` stays in view while the sheet scrolls.
+- `Heights.preview`, `Heights.previewMin` and `Heights.log`.
+
 ## 0.38.2
 
 - `redactText` finds the home folder in more places: after a slash, as in

@@ -7,6 +7,7 @@
 - [The web kit (SolidJS)](../packages/bb_web/README.md)
 - [Parity between the Flutter and the web kit](../parity/README.md)
 - [App parts without a UI: redaction, log, error hooks, shake](../packages/bb_app/README.md)
+- [The feedback sheet](../packages/bb_ui/README.md#feedback)
 - [Picking and saving files](../packages/bb_files/README.md)
 - [Canvas: viewport and pointer routing](canvas.md)
 - [Verification and golden baselines](verification.md)

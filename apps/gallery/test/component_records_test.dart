@@ -188,6 +188,18 @@ String _componentsJson(
   return '${const JsonEncoder.withIndent('  ').convert(data)}\n';
 }
 
+/// Decodes the pictures on screen, which takes real time.
+Future<void> _loadImages(WidgetTester tester) async {
+  final images = find.byType(Image).evaluate().toList();
+  if (images.isEmpty) return;
+  await tester.runAsync(
+    () => Future.wait([
+      for (final e in images) precacheImage((e.widget as Image).image, e),
+    ]),
+  );
+  await tester.pumpAndSettle();
+}
+
 void _writeText(String path, String text) {
   final file = File(path);
   file.parent.createSync(recursive: true);
@@ -275,6 +287,7 @@ void main() {
                 '${entry.name} threw while opening "${labels[i]}" in '
                 '${brightness.name}.',
           );
+          await _loadImages(tester);
           await expectLater(
             find.byType(WidgetsApp),
             matchesGoldenFile(picture),

@@ -1,11 +1,31 @@
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/feedback_sheet.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
+import '../sample_shot.dart';
 
 void _done(bool value) {}
+
+const _details =
+    'app: Sample 1.4.0\n'
+    'platform: Linux\n'
+    'screen: 800x600\n'
+    '\n'
+    '--- log ---\n'
+    '12:04:11 opened https://example.com/?key=[redacted]\n'
+    '12:04:12 loaded 48 items';
+
+Future<void> _send(FeedbackMessage message) => Future.delayed(Motion.toast);
+
+Future<void> _failToSend(FeedbackMessage message) async {
+  await Future<void>.delayed(Motion.failure);
+  throw Exception('offline');
+}
+
+String _sent(bool sent) => sent ? 'Sent' : 'Closed';
 
 final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
   CatalogEntry(
@@ -291,6 +311,44 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     summary:
         'A searchable picker of grouped rows, shown as a bottom sheet on '
         'a phone or a centred panel.',
+  ),
+  CatalogEntry(
+    'FeedbackSheet',
+    (context, _) => Examples([
+      Example(
+        'Everything',
+        opener<bool>(
+          'Send feedback',
+          (ctx) => showFeedbackSheet(
+            ctx,
+            kinds: const ['Bug', 'Idea', 'Other'],
+            screenshot: sampleShot,
+            attachment: FeedbackAttachment(
+              label: 'Attach the last 20 messages',
+              title: 'Messages',
+              load: () async => 'user  Where did my list go?',
+            ),
+            details: _details,
+            mark: '[redacted]',
+            onSend: _send,
+          ),
+          describe: _sent,
+        ),
+      ),
+      Example(
+        'Least, and it fails',
+        opener<bool>(
+          'Send feedback',
+          (ctx) =>
+              showFeedbackSheet(ctx, details: _details, onSend: _failToSend),
+          describe: _sent,
+        ),
+      ),
+    ]),
+    also: const ['showFeedbackSheet'],
+    summary:
+        'Where a person writes feedback: their words, a screenshot and the '
+        'exact text sent with it.',
   ),
 ]);
 
