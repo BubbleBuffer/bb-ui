@@ -111,7 +111,7 @@ class _DisplayPickerState extends State<DisplayPicker> {
   @override
   Widget build(BuildContext context) => FailCue(
     failures: _runs.failures,
-    borderRadius: Radii.panel,
+    borderRadius: context.shape.panel,
     builder: _card,
   );
 

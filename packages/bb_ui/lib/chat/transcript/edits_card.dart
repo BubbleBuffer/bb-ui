@@ -29,11 +29,11 @@ class EditsCard extends StatelessWidget {
     final t = context.bb;
     return DecoratedBox(
       decoration: BlockDecoration(
-        borderRadius: Radii.field,
+        borderRadius: context.shape.field,
         border: Border.all(color: t.colors.borderSubtle),
       ),
       child: BlockClip(
-        borderRadius: Radii.field,
+        borderRadius: context.shape.field,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

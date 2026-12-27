@@ -58,7 +58,7 @@ class MarkedRow extends StatelessWidget {
             height: Sizes.barHeight,
             decoration: BlockDecoration(
               color: colour,
-              borderRadius: BorderRadius.circular(Radii.sm),
+              borderRadius: Radii.pill,
             ),
           );
     final content = Row(

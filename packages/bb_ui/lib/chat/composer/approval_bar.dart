@@ -669,7 +669,7 @@ class _WhatState extends State<_What> {
               width: double.infinity,
               padding: const EdgeInsets.all(Space.sm),
               decoration: BlockDecoration(
-                borderRadius: Radii.field,
+                borderRadius: context.shape.field,
                 border: Border.all(color: t.colors.borderSubtle),
               ),
               child: Text(

@@ -187,7 +187,7 @@ class BarSurface extends StatelessWidget {
             ears: roomy,
             depth: roomy ? Blocks.cardDepth : 0,
             color: t.surface,
-            borderRadius: Radii.panel,
+            borderRadius: context.shape.panel,
             padding: padding,
             child: child,
           ),
@@ -197,7 +197,7 @@ class BarSurface extends StatelessWidget {
   }
 }
 
-/// A dashed rounded outline around [child] (the queued row).
+/// A dashed outline with cut corners around [child] (the queued row).
 class DashedOutline extends StatelessWidget {
   const DashedOutline({
     super.key,
@@ -227,8 +227,9 @@ class _DashedPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..addRRect(radius.toRRect((Offset.zero & size).deflate(_inset)));
+    final path = blockPath(
+      radius.toRRect((Offset.zero & size).deflate(_inset)),
+    );
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke

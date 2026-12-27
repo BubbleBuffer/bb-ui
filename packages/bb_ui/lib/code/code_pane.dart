@@ -1074,6 +1074,16 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
     final c = context.colors;
     final bar = _bar;
     final name = widget.title ?? shownIn?.name;
+    final corners = context.shape.field;
+    final below = footer(context);
+    // The ring goes around the code only. A bar above or below it has the
+    // corners on that side.
+    final ring = corners.copyWith(
+      topLeft: widget.toolbar || bar != null ? Radius.zero : null,
+      topRight: widget.toolbar || bar != null ? Radius.zero : null,
+      bottomLeft: below != null ? Radius.zero : null,
+      bottomRight: below != null ? Radius.zero : null,
+    );
     return CallbackShortcuts(
       bindings: everywhere,
       child: Semantics(
@@ -1081,7 +1091,7 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
         explicitChildNodes: true,
         label: name == null ? 'Code' : 'Code, $name',
         child: BlockClip(
-          borderRadius: context.shape.field,
+          borderRadius: corners,
           child: ColoredBox(
             color: c.bgSecondary,
             child: Column(
@@ -1117,7 +1127,8 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
                       },
                       child: DecoratedBox(
                         position: DecorationPosition.foreground,
-                        decoration: BoxDecoration(
+                        decoration: BlockDecoration(
+                          borderRadius: ring,
                           border: focus.hasPrimaryFocus && showsRing
                               ? Border.all(color: c.focus, width: Stroke.bold)
                               : null,
@@ -1130,7 +1141,7 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
                     ),
                   ),
                 ),
-                ?footer(context),
+                ?below,
               ],
             ),
           ),

@@ -330,7 +330,7 @@ class _EventBars extends StatelessWidget {
       color: c,
       trackColor: t.colors.borderSubtle,
       height: KitSizes.shareBar,
-      borderRadius: BorderRadius.circular(Radii.sm),
+      borderRadius: Radii.pill,
     );
     return ExcludeSemantics(
       child: Stack(
@@ -355,7 +355,7 @@ class _EventBars extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BlockDecoration(
                       color: t.ink,
-                      borderRadius: BorderRadius.circular(Radii.sm),
+                      borderRadius: Radii.pill,
                     ),
                   ),
                 ),

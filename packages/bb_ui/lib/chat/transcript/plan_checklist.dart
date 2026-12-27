@@ -33,7 +33,7 @@ class _PlanChecklistState extends State<PlanChecklist> {
     final count = '$done/${items.length}';
     return DecoratedBox(
       decoration: BlockDecoration(
-        borderRadius: Radii.field,
+        borderRadius: context.shape.field,
         border: Border.all(color: t.colors.borderSubtle),
       ),
       child: Column(
@@ -45,7 +45,7 @@ class _PlanChecklistState extends State<PlanChecklist> {
             control: PlanChecklist,
             touchTarget: false,
             lift: 0,
-            borderRadius: Radii.field,
+            borderRadius: context.shape.field,
             padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.sm, 0),
             semanticLabel: 'Plan, $done of ${items.length} done',
             expanded: _open,

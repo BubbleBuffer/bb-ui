@@ -321,6 +321,7 @@ final typeSection = CatalogSection('type', 'Type, spacing and radii', [
         Example('md', box(Radii.all(Radii.md))),
         Example('lg', box(Radii.all(Radii.lg))),
         Example('sheet', box(Radii.all(Radii.sheet))),
+        Example('uneven', box(Radii.uneven(Radii.lg))),
         Example('ctl', box(context.shape.ctl)),
         Example('field', box(context.shape.field)),
         Example('panel', box(context.shape.panel)),

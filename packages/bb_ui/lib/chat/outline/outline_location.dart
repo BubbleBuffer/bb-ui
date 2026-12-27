@@ -158,7 +158,7 @@ class _OutlineFlashState extends State<OutlineFlash>
         return DecoratedBox(
           decoration: BlockDecoration(
             color: tint.withValues(alpha: alpha),
-            borderRadius: BorderRadius.circular(Radii.md),
+            borderRadius: context.shape.field,
           ),
           child: child,
         );

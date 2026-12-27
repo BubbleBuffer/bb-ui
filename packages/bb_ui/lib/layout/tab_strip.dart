@@ -154,7 +154,7 @@ class _TabStripState<T> extends State<TabStrip<T>> {
               color: change == null
                   ? context.colors.textDisabled
                   : context.colors.textPrimary,
-              borderRadius: BorderRadius.circular(Radii.sm),
+              borderRadius: Radii.pill,
             ),
             builder: (context, keys) => Row(
               children: [

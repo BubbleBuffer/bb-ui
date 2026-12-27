@@ -21,7 +21,7 @@ import 'code_mark.dart';
 import 'code_pane.dart';
 import 'code_suggest.dart';
 
-/// A file to write in, with colours from the app's `CodeScope`.
+/// A file to write in, with colours from the app's `CodeLanguages`.
 ///
 /// The [controller] holds the text; [onChanged] is called after each change.
 /// Marks stay with their lines while someone types, until the app gives others.
@@ -58,7 +58,7 @@ class CodeEditor extends CodePane {
   @override
   final String? title;
 
-  /// A language's name, alias or file ending, as in `CodeScope`.
+  /// A language's name, alias or file ending, as in `CodeLanguages`.
   @override
   final String? language;
 

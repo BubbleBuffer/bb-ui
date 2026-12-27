@@ -91,7 +91,7 @@ class _QueuedRowState extends State<QueuedRow> {
     return AdaptiveLayout(
       builder: (context, size) => DashedOutline(
         color: t.colors.borderStrong,
-        radius: Radii.field,
+        radius: context.shape.field,
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: t.metrics.control.height),
           child: Padding(
