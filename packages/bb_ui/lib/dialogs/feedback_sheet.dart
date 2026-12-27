@@ -19,9 +19,6 @@ import '../tokens.dart';
 import 'modal.dart';
 import 'sheet.dart';
 
-/// The smallest preview, so its remove button always fits on it.
-const _minShot = 64.0;
-
 /// What a person sends from a [FeedbackSheet].
 class FeedbackMessage {
   const FeedbackMessage({
@@ -251,34 +248,24 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final title = Semantics(
+      header: true,
+      child: Text(
+        'Send feedback',
+        style: tsDisplay(
+          context.type.h3,
+          context.colors.textPrimary,
+          weight: Weight.display,
+        ),
+      ),
+    );
     final body = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.md,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Send feedback',
-            style: tsDisplay(
-              context.type.h3,
-              context.colors.textPrimary,
-              weight: Weight.display,
-            ),
-          ),
-        ),
-        if (widget.kinds.isNotEmpty)
-          Segmented<int>(
-            key: const ValueKey('feedback-kind'),
-            expand: true,
-            value: _kind,
-            options: [
-              for (final (i, kind) in widget.kinds.indexed)
-                SegmentOption(value: i, label: kind),
-            ],
-            intent: (i) =>
-                Run(_sending ? null : () => setState(() => _kind = i)),
-          ),
+        if (!widget.panel) title,
+        if (widget.kinds.isNotEmpty) _kinds(),
         Field(
           fieldKey: const ValueKey('feedback-text'),
           label: 'What happened?',
@@ -355,22 +342,54 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.xl,
+            Space.xl,
+            Space.xl,
+            Space.md,
+          ),
+          child: title,
+        ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              Space.xl,
-              Space.xl,
-              Space.xl,
-              Space.lg,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: Space.xl),
             child: body,
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl),
+          padding: const EdgeInsets.fromLTRB(
+            Space.xl,
+            Space.lg,
+            Space.xl,
+            Space.xl,
+          ),
           child: foot,
         ),
       ],
+    );
+  }
+
+  /// Equal shares in the panel; on a phone each as wide as its word, and more
+  /// than fit scroll.
+  Widget _kinds() {
+    final choice = Segmented<int>(
+      key: const ValueKey('feedback-kind'),
+      expand: widget.panel,
+      value: _kind,
+      options: [
+        for (final (i, kind) in widget.kinds.indexed)
+          SegmentOption(value: i, label: kind),
+      ],
+      intent: (i) => Run(_sending ? null : () => setState(() => _kind = i)),
+    );
+    if (widget.panel) return choice;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: choice,
+      ),
     );
   }
 
@@ -399,8 +418,8 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
                   ),
                   padding: const EdgeInsets.all(Stroke.regular),
                   constraints: const BoxConstraints(
-                    minWidth: _minShot,
-                    minHeight: _minShot,
+                    minWidth: Heights.previewMin,
+                    minHeight: Heights.previewMin,
                     maxHeight: Heights.preview,
                   ),
                   child: BlockClip(

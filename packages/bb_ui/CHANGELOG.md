@@ -10,7 +10,7 @@
   part. What is inside sees no keyboard, so an app's own padding for it through
   the builder's context adds nothing and can go.
 - `SheetSurface.footer` stays in view while the sheet scrolls.
-- `Heights.preview` and `Heights.log`.
+- `Heights.preview`, `Heights.previewMin` and `Heights.log`.
 
 ## 0.38.2
 
