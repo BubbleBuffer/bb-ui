@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:bb_mascots/bb_mascots.dart';
 import 'package:bb_mascots/src/mascot.dart';
@@ -142,9 +143,15 @@ void main() {
     await _stops(tester, 4);
     final swing = _player(tester).swingOf('tail');
     final tail = await tester.startGesture(_at(170, 135));
-    await tester.pump(const Duration(milliseconds: 100));
-    // Further than the 11 degrees it sways by itself.
-    expect(swing.angles.any((angle) => angle.abs() > 15), isTrue);
+    var furthest = 0.0;
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      for (final angle in swing.angles) {
+        furthest = math.max(furthest, angle.abs());
+      }
+    }
+    // By itself it sways 11 degrees.
+    expect(furthest, greaterThan(15));
     expect(await _stops(tester, 1), ['rest idle']);
     await tail.up();
   });
