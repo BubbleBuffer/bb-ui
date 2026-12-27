@@ -12,20 +12,15 @@ import 'package:bb_tokens/tokens.dart';
 import 'motion_values.dart';
 import 'tone_scope.dart';
 
-/// The outline of a box with cut corners, clockwise in four groups of points:
-/// top left, top right, bottom right, bottom left.
+/// The outline of a box with one straight cut per corner, clockwise in four
+/// groups of points: top left, top right, bottom right, bottom left.
 List<List<Offset>> _corners(RRect box) {
   final half = math.min(box.width, box.height) / 2;
   final limit = half * Blocks.octagon;
   List<Offset> cut(Offset at, Offset from, Offset to, double radius) {
-    final large = radius >= Blocks.twoCuts && radius * Blocks.wide <= limit;
-    final reach = large ? radius * Blocks.wide : math.min(radius, limit);
+    final reach = math.min(radius, limit);
     if (reach <= 0) return [at];
-    return [
-      at + from * reach,
-      if (large) at + (from + to) * (reach * Blocks.middle),
-      at + to * reach,
-    ];
+    return [at + from * reach, at + to * reach];
   }
 
   const up = Offset(0, -1), down = Offset(0, 1);

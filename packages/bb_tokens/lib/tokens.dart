@@ -435,12 +435,6 @@ abstract final class Blocks {
   /// How far a button's side shows below its face, and a card's.
   static const double depth = 3, cardDepth = 5;
 
-  /// A radius from here up is cut twice, and reaches [wide] times as far.
-  static const double twoCuts = 12, wide = 1.3;
-
-  /// The middle point of a double cut, as a share of its reach.
-  static const double middle = .366;
-
   /// The cut that turns a square into a regular octagon, as a share of half
   /// its side. No corner is cut deeper.
   static const double octagon = .586;
