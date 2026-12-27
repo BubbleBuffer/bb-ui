@@ -47,7 +47,7 @@ and `status/`). `foundation/` holds the shared base every group builds on:
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
-`code.dart`, `code_languages.dart`,
+`code.dart`, `code_editor.dart`, `code_languages.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
 `viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`
 and `feedback_sheet.dart`. Apps import only those public libraries, never a file inside a
@@ -82,6 +82,9 @@ CodeLanguages(
   child: CodeView(source, title: 'lib/main.dart'),
 )
 ```
+
+`package:bb_ui/code_editor.dart` has `CodeEditor`, the same to write in. It is a
+library of its own, so an app that only shows code does not carry it.
 
 ## Moving artwork
 

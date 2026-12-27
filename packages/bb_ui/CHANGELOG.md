@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+Nothing changes without a call, except tabs and removed lines in chats.
+
+- `package:bb_ui/code_editor.dart`: `CodeEditor`, `CodeView` to write in. It
+  indents, closes brackets and quotes, turns lines into comments, finds and
+  replaces, undoes word by word, and shows errors at their lines. The app can
+  give suggestions. By touch it has handles and a row of keys for the signs a
+  phone's keyboard hides. Typing in 20,000 lines costs the same as in twenty.
+- `CodeLanguage.typing` says how a language is typed: its comment signs, its
+  quotes, and what the next line is indented after.
+- Tabs in `CodeBlock` and `DiffView` reach the next tab stop, as in `CodeView`.
+- A removed line in `DiffView` is struck through from its first character on, not
+  through its indent.
+
+## 0.46.0
+
 No call has to change, but most pictures do. What an app sees and what to look
 at is in the [0.46 migration guide](../../docs/migration-0.46.md).
 
