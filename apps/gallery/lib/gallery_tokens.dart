@@ -31,7 +31,8 @@ abstract final class Specimen {
       paletteShort = 160,
       paletteTiny = 120,
       search = 460,
-      strip = 140;
+      strip = 140,
+      keyBar = 320;
 
   /// Toast and notice widths in the session specimens.
   static const double toast = 440;

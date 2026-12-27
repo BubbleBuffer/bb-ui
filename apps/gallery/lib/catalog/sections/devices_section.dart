@@ -2,6 +2,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../gallery_actions.dart';
+import '../../key_bar_specimen.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
@@ -384,11 +385,95 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
           ),
         ),
       ),
+      const Example('Docked, with keys', KeyBarSpecimen()),
     ]),
     also: const ['EdgeStripButton'],
     summary:
         'The open strip of session controls at the top edge, grouped and '
-        'scrollable.',
+        'scrollable, or a flat bar docked at the bottom edge.',
+  ),
+  CatalogEntry(
+    'KeyButton',
+    (context, _) => Examples([
+      Example('Label', KeyButton(label: 'F5', intent: pressed)),
+      Example(
+        'Icon, repeats while held',
+        KeyButton(
+          icon: Ico.arrowUp,
+          semanticLabel: 'Up',
+          repeats: true,
+          intent: pressed,
+        ),
+      ),
+      const Example(
+        'Disabled',
+        KeyButton(label: 'F6', intent: UnavailableIntent()),
+      ),
+    ]),
+    summary:
+        'One key on the screen, which can repeat while it is held and tell '
+        'when it is let go.',
+  ),
+  CatalogEntry(
+    'LatchKey',
+    (context, _) => Examples([
+      for (final state in KeyLatch.values)
+        Example(
+          state.name,
+          Live<KeyLatch>(
+            initial: state,
+            builder: (context, value, put) =>
+                LatchKey(label: 'Ctrl', value: value, intent: put),
+          ),
+        ),
+    ]),
+    also: const ['KeyLatch'],
+    summary:
+        'A modifier key a person taps: off, on for the next key only, or '
+        'locked.',
+  ),
+  CatalogEntry(
+    'KeyPad',
+    (context, _) => Examples([
+      Example(
+        'Rows',
+        SizedBox(
+          width: Widths.picker,
+          child: KeyPad(
+            rows: [
+              [
+                for (final k in const ['Esc', 'Tab', 'Home', 'End'])
+                  KeyButton(label: k, intent: pressed),
+              ],
+              [
+                for (final k in const ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'])
+                  KeyButton(label: k, intent: pressed),
+              ],
+            ],
+          ),
+        ),
+      ),
+    ]),
+    summary: 'Rows of keys that share the width evenly.',
+  ),
+  CatalogEntry(
+    'ArrowPad',
+    (context, _) => Examples([
+      Example(
+        'With keys around the arrows',
+        ArrowPad(
+          intent: (_) => pressed,
+          center: KeyButton(label: 'Enter', intent: pressed),
+          topLeft: KeyButton(label: 'Home', intent: pressed),
+          bottomLeft: KeyButton(label: 'End', intent: pressed),
+          topRight: KeyButton(label: 'PgUp', repeats: true, intent: pressed),
+          bottomRight: KeyButton(label: 'PgDn', repeats: true, intent: pressed),
+        ),
+      ),
+    ]),
+    summary:
+        'Four arrows in a cross that repeat while they are held, with places '
+        'for five more keys.',
   ),
   CatalogEntry(
     'MetricsPanel',

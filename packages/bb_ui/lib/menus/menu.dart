@@ -4,6 +4,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
@@ -193,7 +194,9 @@ class PopoverRoute<T> extends PopupRoute<T> {
     required this.builder,
     this.duration = Motion.fast,
     this.opener,
-  });
+    this.above = false,
+    this.keepFocus = false,
+  }) : super(requestFocus: keepFocus ? false : null);
   final Rect anchor;
   final WidgetBuilder builder;
   final Duration duration;
@@ -201,6 +204,46 @@ class PopoverRoute<T> extends PopupRoute<T> {
   /// The context that opened the popover: controls inside find the Actions
   /// visible there (see [RouteOpener]), and a `PickIntent` pops the popover.
   final BuildContext? opener;
+
+  /// Whether it opens above [anchor], in the middle over it, for a bar at the
+  /// bottom edge. It then never covers the anchor: tall content gets the height
+  /// that is left above it.
+  final bool above;
+
+  /// Whether the keyboard focus stays where it is. A text field keeps it, and
+  /// the on-screen keyboard stays open while the person uses the popover. Esc
+  /// closes the popover all the same.
+  final bool keepFocus;
+
+  @override
+  void install() {
+    super.install();
+    if (keepFocus) FocusManager.instance.addEarlyKeyEventHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    if (keepFocus) FocusManager.instance.removeEarlyKeyEventHandler(_onKey);
+    super.dispose();
+  }
+
+  // The focus is outside the route, so Esc would go to what is below it.
+  KeyEventResult _onKey(KeyEvent event) {
+    if (!isCurrent ||
+        event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.escape) {
+      return KeyEventResult.ignored;
+    }
+    navigator?.maybePop();
+    return KeyEventResult.handled;
+  }
+
+  // A tap beside a text field takes its focus on some platforms.
+  Widget _keepingFocus(Widget child) =>
+      keepFocus ? TextFieldTapRegion(child: child) : child;
+
+  @override
+  Widget buildModalBarrier() => _keepingFocus(super.buildModalBarrier());
 
   /// [anchor] in the overlay's own coordinates; [anchor] itself when the
   /// overlay is not laid out or its transform cannot be inverted.
@@ -229,11 +272,15 @@ class PopoverRoute<T> extends PopupRoute<T> {
   ) {
     final page = RouteDismissActions(
       child: CustomSingleChildLayout(
-        delegate: _PopoverLayout(_anchorInOverlay()),
+        delegate: _PopoverLayout(
+          _anchorInOverlay(),
+          above: above,
+          top: above ? MediaQuery.paddingOf(context).top : 0,
+        ),
         child: PopIn(
           from: Blocks.menuPopFrom,
-          alignment: Alignment.topCenter,
-          child: builder(context),
+          alignment: above ? Alignment.bottomCenter : Alignment.topCenter,
+          child: _keepingFocus(builder(context)),
         ),
       ),
     );
@@ -255,17 +302,26 @@ class PopoverRoute<T> extends PopupRoute<T> {
 }
 
 class _PopoverLayout extends SingleChildLayoutDelegate {
-  _PopoverLayout(this.anchor);
+  _PopoverLayout(this.anchor, {required this.above, required this.top});
   final Rect anchor;
+  final bool above;
+
+  /// What the system covers at the top edge.
+  final double top;
 
   @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      constraints.loosen();
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) => above
+      ? constraints.loosen().copyWith(
+          maxHeight: math.max(0, anchor.top - Space.xxs - Space.sm - top),
+        )
+      : constraints.loosen();
 
   @override
   Offset getPositionForChild(Size size, Size child) {
     const m = Space.sm;
-    final x = math.max(m, math.min(anchor.left, size.width - child.width - m));
+    final left = above ? anchor.center.dx - child.width / 2 : anchor.left;
+    final x = math.max(m, math.min(left, size.width - child.width - m));
+    if (above) return Offset(x, anchor.top - Space.xxs - child.height);
     final below = anchor.bottom + Space.xxs;
     final y = below + child.height <= size.height - m
         ? below
@@ -274,22 +330,30 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
   }
 
   @override
-  bool shouldRelayout(_PopoverLayout old) => old.anchor != anchor;
+  bool shouldRelayout(_PopoverLayout old) =>
+      old.anchor != anchor || old.above != above || old.top != top;
 }
 
 /// Shows [builder] as a popover under the global rectangle [anchor]; completes
 /// with what it pops. Controls inside see the Actions visible at [context], and a `MenuItem`
 /// whose intent is a `PickIntent(value)` pops the popover with `value`.
+///
+/// From a bar at the bottom edge, open it [above]. Beside a text field with an
+/// on-screen keyboard, [keepFocus] leaves both as they are.
 Future<T?> showPopover<T>(
   BuildContext context,
   Rect anchor,
-  WidgetBuilder builder,
-) => Navigator.of(context).push(
+  WidgetBuilder builder, {
+  bool above = false,
+  bool keepFocus = false,
+}) => Navigator.of(context).push(
   PopoverRoute<T>(
     anchor: anchor,
     builder: builder,
     duration: Motion.of(context).fast,
     opener: context,
+    above: above,
+    keepFocus: keepFocus,
   ),
 );
 

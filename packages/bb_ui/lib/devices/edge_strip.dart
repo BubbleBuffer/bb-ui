@@ -1,5 +1,5 @@
-// Chrome that hangs from the top edge of a full-screen surface: a small tab at
-// rest and a strip of grouped controls when open.
+// Chrome at the edge of a full-screen surface: a small tab at rest and a strip
+// of grouped controls when open, hanging from the top or docked at the bottom.
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -135,9 +135,33 @@ class EdgeTab extends StatelessWidget {
 /// asks for intrinsic dimensions. While the first frame measures the pinned
 /// group, the strip draws nothing, so a group that does not fit never shows
 /// the wrong layout.
+///
+/// [EdgeStrip.docked] is a flat bar along the bottom edge, for thumbs: it fills
+/// the width, and its controls are as tall as a finger needs. Icons get
+/// narrower, down to `Sizes.dockItem`, before the bar scrolls. Its popovers open
+/// upward: `showPopover(..., above: true, keepFocus: true)`. A tap on it leaves
+/// a text field and its on-screen keyboard as they are.
 class EdgeStrip extends StatefulWidget {
-  const EdgeStrip({super.key, required this.groups, this.pinLast = false});
+  const EdgeStrip({super.key, required this.groups, this.pinLast = false})
+    : docked = false,
+      below = null;
+
+  /// The bar along the bottom edge. Each of [items] is one control.
+  const EdgeStrip.docked({
+    super.key,
+    required List<Widget> items,
+    this.pinLast = false,
+    this.below,
+  }) : groups = items,
+       docked = true;
   final List<Widget> groups;
+
+  /// Whether it lies along the bottom edge instead of hanging from the top.
+  final bool docked;
+
+  /// Something under the controls of a docked strip, on the same surface, such
+  /// as a `KeyPad` with one row of modifier keys above the keyboard.
+  final Widget? below;
 
   /// Keeps the last group (the leave action) in view while the rest scrolls.
   final bool pinLast;
@@ -225,90 +249,145 @@ class _EdgeStripState extends State<EdgeStrip> {
     final atStart = !scrolls || _scroll.position.pixels <= 0;
     final atEnd =
         !scrolls || _scroll.position.pixels >= _scroll.position.maxScrollExtent;
+    final docked = widget.docked;
     final pin = widget.pinLast && groups.length > 1;
+    final double padding = docked ? 0 : Space.xs;
+    final double seamWidth = docked ? 0 : _seamWidth;
+    final below = widget.below;
+    Widget controls() => LayoutBuilder(
+      builder: (context, box) {
+        // Until the pinned group is measured the layout may be wrong.
+        // Hide that frame rather than let it jump.
+        final hide = widget.pinLast && _pinnedWidth == null;
+        // The pinned group, its seam and the strip's padding come off the
+        // width before the rest gets any.
+        final measured = _pinnedWidth;
+        final room = box.maxWidth - padding * 2 - seamWidth - (measured ?? 0);
+        final pinned = pin && (measured == null || room >= _minScrollWidth);
+        final body = [
+          for (
+            var i = 0;
+            i < (pin ? groups.length - 1 : groups.length);
+            i++
+          ) ...[if (i > 0 && !docked) const _Seam(), groups[i]],
+        ];
+        final row = Opacity(
+          opacity: hide ? 0 : 1,
+          child: Row(
+            mainAxisSize: docked ? MainAxisSize.max : MainAxisSize.min,
+            children: [
+              if (scrolls)
+                _StripArrow(
+                  icon: Ico.chevronLeft,
+                  label: 'Scroll controls left',
+                  onTap: atStart ? null : () => _by(-1),
+                ),
+              Flexible(
+                fit: docked ? FlexFit.tight : FlexFit.loose,
+                child: NotificationListener<ScrollMetricsNotification>(
+                  // The extent is known only after layout, so the arrows
+                  // follow it a frame later.
+                  onNotification: (_) {
+                    if (mounted) setState(() {});
+                    return false;
+                  },
+                  child: Listener(
+                    onPointerSignal: _wheel,
+                    child: SingleChildScrollView(
+                      controller: _scroll,
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ...body,
+                          if (pin && !pinned) ...[
+                            if (!docked) const _Seam(),
+                            _Natural(onWidth: _measured, child: groups.last),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (scrolls)
+                _StripArrow(
+                  icon: Ico.chevronRight,
+                  label: 'Scroll controls right',
+                  onTap: atEnd ? null : () => _by(1),
+                ),
+              if (pinned) ...[
+                if (!docked) const _Seam(),
+                _Natural(onWidth: _measured, child: groups.last),
+              ],
+            ],
+          ),
+        );
+        if (!docked) return row;
+        return _Dock(
+          itemWidth: (box.maxWidth / groups.length).clamp(
+            Sizes.dockItem,
+            ControlSize.xxl.height,
+          ),
+          child: row,
+        );
+      },
+    );
+    if (docked) {
+      return Semantics(
+        container: true,
+        child: TextFieldTapRegion(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.bgElevated,
+              border: Border(top: BorderSide(color: c.edge)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(top: Stroke.hair),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: ControlSize.xxl.height, child: controls()),
+                  if (below != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.xs,
+                        0,
+                        Space.xs,
+                        Space.xs,
+                      ),
+                      child: below,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Semantics(
       container: true,
       child: Container(
         height: ControlSize.xl.height + Blocks.depth,
-        padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+        padding: EdgeInsets.symmetric(horizontal: padding),
         decoration: _surface(c),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            // Until the pinned group is measured the layout may be wrong.
-            // Hide that frame rather than let it jump.
-            final hide = widget.pinLast && _pinnedWidth == null;
-            // The pinned group, its seam and the strip's padding come off the
-            // width before the rest gets any.
-            final measured = _pinnedWidth;
-            final room =
-                box.maxWidth - Space.xs * 2 - _seamWidth - (measured ?? 0);
-            final pinned = pin && (measured == null || room >= _minScrollWidth);
-            final body = [
-              for (
-                var i = 0;
-                i < (pin ? groups.length - 1 : groups.length);
-                i++
-              ) ...[if (i > 0) const _Seam(), groups[i]],
-            ];
-            return Opacity(
-              opacity: hide ? 0 : 1,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (scrolls)
-                    _StripArrow(
-                      icon: Ico.chevronLeft,
-                      label: 'Scroll controls left',
-                      onTap: atStart ? null : () => _by(-1),
-                    ),
-                  Flexible(
-                    child: NotificationListener<ScrollMetricsNotification>(
-                      // The extent is known only after layout, so the arrows
-                      // follow it a frame later.
-                      onNotification: (_) {
-                        if (mounted) setState(() {});
-                        return false;
-                      },
-                      child: Listener(
-                        onPointerSignal: _wheel,
-                        child: SingleChildScrollView(
-                          controller: _scroll,
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              ...body,
-                              if (pin && !pinned) ...[
-                                const _Seam(),
-                                _Natural(
-                                  onWidth: _measured,
-                                  child: groups.last,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (scrolls)
-                    _StripArrow(
-                      icon: Ico.chevronRight,
-                      label: 'Scroll controls right',
-                      onTap: atEnd ? null : () => _by(1),
-                    ),
-                  if (pinned) ...[
-                    const _Seam(),
-                    _Natural(onWidth: _measured, child: groups.last),
-                  ],
-                ],
-              ),
-            );
-          },
-        ),
+        child: controls(),
       ),
     );
   }
+}
+
+/// Tells the buttons of a docked strip how wide an icon is.
+class _Dock extends InheritedWidget {
+  const _Dock({required this.itemWidth, required super.child});
+  final double itemWidth;
+
+  static double? itemWidthOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Dock>()?.itemWidth;
+
+  @override
+  bool updateShouldNotify(_Dock old) => old.itemWidth != itemWidth;
 }
 
 /// The width of a [_Seam].
@@ -431,7 +510,8 @@ class _StripArrow extends StatelessWidget {
 /// A strip control: an [icon] with an optional [label], and a chevron when it
 /// opens a popover ([menu]). [selected] marks the one whose popover is open
 /// or whose state is on; [signal] draws the label in the accent colour for the
-/// live state ("Captured").
+/// live state ("Captured"). In a docked strip it has no chevron: the bar opens
+/// upward, and a screen reader hears whether a [menu] is open.
 class EdgeStripButton extends StatelessWidget {
   const EdgeStripButton({
     super.key,
@@ -459,6 +539,8 @@ class EdgeStripButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ink = signal ? c.accentInk : c.textPrimary;
+    final dock = _Dock.itemWidthOf(context);
+    final iconOnly = dock != null && label == null;
     final control = Pressable(
       intent: intent,
       control: runtimeType,
@@ -469,19 +551,26 @@ class EdgeStripButton extends StatelessWidget {
       touchTarget: false,
       selected: selected,
       selectable: true,
+      expanded: dock != null && menu ? selected : null,
       selectedColor: c.bgPressed,
       radius: Radii.md,
       padding: EdgeInsets.symmetric(
-        horizontal: label == null ? Space.xs : Space.md,
+        horizontal: iconOnly
+            ? 0
+            : label == null
+            ? Space.xs
+            : Space.md,
       ),
       builder: (context, _) => SizedBox(
-        height: ControlSize.md.height,
+        height: (dock == null ? ControlSize.md : ControlSize.xxl).height,
+        width: iconOnly ? dock : null,
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon20(
               icon,
-              size: IconSize.md,
+              size: dock == null ? IconSize.md : IconSize.lg,
               color: signal ? c.accentInk : c.iconSecondary,
             ),
             if (label != null) ...[
@@ -491,7 +580,7 @@ class EdgeStripButton extends StatelessWidget {
                 style: ts(context.type.uiSmall, ink, weight: Weight.strong),
               ),
             ],
-            if (menu) ...[
+            if (menu && dock == null) ...[
               const Gap(Space.xxs),
               Icon20(
                 selected ? Ico.chevronUp : Ico.chevronDown,

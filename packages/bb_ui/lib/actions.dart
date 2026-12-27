@@ -75,6 +75,23 @@ VoidCallback? _handler(
   return () => opener.mounted ? fromOpener() : own?.call();
 }
 
+/// Like [intentHandler], but the callback keeps working after [context] is
+/// gone, and no longer asks whether the Action is enabled. For what has to be
+/// finished once it has begun, such as letting go of a held key. For the kit's
+/// own controls.
+VoidCallback? lastingHandler(BuildContext context, Intent? intent) {
+  if (intent == null) return null;
+  if (intent is Run) return intent.run;
+  final route = RouteOpener.maybeOf(context);
+  final inRoute = route == null ? null : _actionInRoute(context, intent);
+  if (inRoute == null && route != null && route.opener.mounted) {
+    return lastingHandler(route.opener, intent);
+  }
+  final action = inRoute ?? Actions.maybeFind<Intent>(context, intent: intent);
+  if (action == null) return null;
+  return () => const ActionDispatcher().invokeAction(action, intent);
+}
+
 // The Action for [intent]'s type that an Actions widget between [context] and
 // the nearest RouteOpener holds: one the route itself placed.
 Action<Intent>? _actionInRoute(BuildContext context, Intent intent) {

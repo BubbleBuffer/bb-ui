@@ -2,7 +2,7 @@
 /// library, `chat.dart`, and so are pages drawn from data, `surface.dart`.
 library;
 
-export 'actions.dart';
+export 'actions.dart' hide lastingHandler;
 export 'buttons/buttons.dart';
 export 'canvas.dart';
 export 'choices/color_swatches.dart';

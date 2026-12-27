@@ -40,7 +40,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester, width: 390);
-    expect(find.byType(EdgeStrip), findsOneWidget);
+    expect(find.byType(EdgeStrip), findsNWidgets(2));
     expect(find.byType(EdgeTab), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

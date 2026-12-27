@@ -540,9 +540,21 @@ everything else, so the dark theme is the whole of a dark-first product.
   reports its percentage through semantics.
 - Session chrome: `EdgeTab` (the resting tab) and `EdgeStrip` with
   `EdgeStripButton`s hang from the top edge (a strip wider than its space
-  scrolls sideways, with arrows at both ends; `pinLast` keeps the last group in view); `MetricsPanel` with `Sparkline`
+  scrolls sideways, with arrows at both ends; `pinLast` keeps the last group in view);
+  `EdgeStrip.docked` is the bar along the bottom edge of a phone, with room
+  `below` for a row of keys; `MetricsPanel` with `Sparkline`
   shows live numbers; `DisplayPicker` draws the screens of a machine to scale
   as a map and a list, and the number keys 1 to 9 pick one.
+
+- On-screen keys: `KeyButton` runs its `intent` on a tap. With `repeats` it runs
+  it when the finger comes down and again while it is held, and `release` runs
+  once at the end. `LatchKey` is a modifier with three states (`KeyLatch.off`,
+  `once` for the next key, `locked`): a tap goes to the next one, a long press
+  locks. `KeyPad` puts keys in rows, `ArrowPad` four arrows in a cross.
+- Beside a text field on a phone: `showPopover(..., above: true, keepFocus:
+  true)` opens above its anchor and leaves the focus in the field, so the
+  on-screen keyboard stays open. The docked strip and the keys leave it alone
+  too.
 
 ### Icons
 

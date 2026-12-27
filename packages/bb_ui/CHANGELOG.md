@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+Nothing changes without a call.
+
+- `EdgeStrip.docked`: a flat bar along the bottom edge that fills the width. Its
+  icons get narrower before it scrolls, and `below` puts a row of keys under
+  them.
+- `showPopover` and `PopoverRoute` take `above` (open over the anchor, for a bar
+  at the bottom) and `keepFocus` (the text field keeps the focus and the
+  on-screen keyboard stays open).
+- On-screen keys: `KeyButton`, `LatchKey` (off, for the next key, locked),
+  `KeyPad` and `ArrowPad`, whose arrows repeat while they are held.
+
 ## 0.44.0
 
 Nothing changes without a call.
