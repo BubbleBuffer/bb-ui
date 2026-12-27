@@ -69,12 +69,12 @@ void main() {
         expect(tester.takeException(), isNull);
       }
     }
+    expect(_key('screen-back'), findsNWidgets(2));
     for (final version in ['list', 'day']) {
       for (final screen in ['notes', 'note', 'settings']) {
         expect(_key('$version/$screen'), findsOneWidget);
       }
     }
-    expect(_key('screen-back'), findsNWidgets(2));
     expect(find.byType(MissingBox), findsNWidgets(3));
     expect(
       find.text('Text editor (A · Plain list, One note; B · By day, One note)'),
