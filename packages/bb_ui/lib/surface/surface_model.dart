@@ -751,7 +751,10 @@ class _SurfaceParser {
     if (raw is! Map) return null;
     final id = _string(raw['id']);
     final title = _string(raw['title']);
-    final actions = _buttons(raw['actions'], depth + 1);
+    final rawActions = raw['actions'];
+    final actions = rawActions == null
+        ? const <ButtonNode>[]
+        : _buttons(rawActions, depth + 1);
     if (id == null || title == null || actions == null) return null;
     StatusNode? status;
     final rawStatus = raw['status'];

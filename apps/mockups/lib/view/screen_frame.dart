@@ -174,7 +174,7 @@ class _ScreenFrameState extends State<ScreenFrame> {
               sizeClass: SizeClass.forWidth(size.width),
               child: KeyedSubtree(
                 key: _content,
-                child: widget.live ? _live() : _view(live: false),
+                child: ExcludeFocus(excluding: !widget.live, child: _window()),
               ),
             ),
           ),
@@ -244,7 +244,7 @@ class _ScreenFrameState extends State<ScreenFrame> {
 
   // Menus and dialogs of the screen stay in its window, and its back button
   // goes back in the board.
-  Widget _live() => HeroControllerScope.none(
+  Widget _window() => HeroControllerScope.none(
     child: Navigator(
       key: _navigator,
       onGenerateRoute: (settings) => PageRouteBuilder<void>(
@@ -256,7 +256,7 @@ class _ScreenFrameState extends State<ScreenFrame> {
             onPopInvokedWithResult: (popped, _) {
               if (!popped) _act(const SurfaceIntent(backId));
             },
-            child: _view(live: !_controller.commenting),
+            child: _view(live: widget.live && !_controller.commenting),
           ),
         ),
       ),

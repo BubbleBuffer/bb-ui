@@ -38,10 +38,13 @@ class MenuSurface extends StatelessWidget {
         : BorderRadius.circular(radius!);
     return BlockCard(
       width: width,
-      padding: padding,
       borderRadius: corners,
       ears: ears,
-      child: BlockClip(borderRadius: corners, child: child),
+      // The padding is inside the clip, so a focus ring has it to draw in.
+      child: BlockClip(
+        borderRadius: corners,
+        child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
+      ),
     );
   }
 }

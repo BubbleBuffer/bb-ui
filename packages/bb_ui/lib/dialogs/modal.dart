@@ -290,8 +290,10 @@ Future<T?> pushScreen<T>(
   ),
 );
 
-/// A full-screen page: a 44 px bar with back, [title] and [actions], then
-/// [body].
+/// A full-screen page: a bar with back, [title] and [actions], then [body].
+///
+/// Back shows only where it does something: on a page with another one below
+/// it, or under a [PopScope] that answers going back itself.
 class ScreenScaffold extends StatelessWidget {
   const ScreenScaffold({
     super.key,
@@ -307,6 +309,10 @@ class ScreenScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final mq = MediaQuery.of(context);
+    final route = ModalRoute.of(context);
+    final back =
+        route != null &&
+        (route.canPop || route.popDisposition == RoutePopDisposition.doNotPop);
     return ColoredBox(
       color: c.bgPrimary,
       child: Padding(
@@ -322,18 +328,21 @@ class ScreenScaffold extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: Layout.topbarHeight),
               child: Row(
                 children: [
-                  const Gap(Space.xxs),
-                  RouteDismissActions(
-                    child: Button.icon(
-                      Ico.chevronLeft,
-                      key: const ValueKey('screen-back'),
-                      intent: const DismissIntent(),
-                      size: ControlSize.xl,
-                      glyph: IconSize.xl,
-                      color: c.iconPrimary,
-                      semanticLabel: 'Back',
+                  if (back) ...[
+                    const Gap(Space.xxs),
+                    RouteDismissActions(
+                      child: Button.icon(
+                        Ico.chevronLeft,
+                        key: const ValueKey('screen-back'),
+                        intent: const DismissIntent(),
+                        size: ControlSize.xl,
+                        glyph: IconSize.xl,
+                        color: c.iconPrimary,
+                        semanticLabel: 'Back',
+                      ),
                     ),
-                  ),
+                  ] else
+                    const Gap(Space.lg),
                   Expanded(
                     child: Text(
                       title,
@@ -346,7 +355,12 @@ class ScreenScaffold extends StatelessWidget {
                       ),
                     ),
                   ),
-                  ...actions,
+                  // As much room above and below as at the side.
+                  for (final action in actions)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Space.sm),
+                      child: action,
+                    ),
                   const Gap(Space.sm),
                 ],
               ),
