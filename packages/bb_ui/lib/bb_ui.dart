@@ -15,7 +15,7 @@ export 'fields/field.dart';
 export 'fields/fields.dart';
 export 'fields/labelled.dart';
 export 'foundation/control_size.dart';
-export 'foundation/hover.dart';
+export 'foundation/hover.dart' hide pressCorners;
 export 'icons/bubble_icons.dart';
 export 'icons/icons.dart';
 export 'menus/key_chord.dart';

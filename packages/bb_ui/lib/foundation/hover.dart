@@ -4,6 +4,15 @@ import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
 
+/// The corners of a surface that takes a [radius] or whole [corners]: its
+/// fill, its focus ring and the outline of a failure all use these. A plain
+/// size becomes [Radii.uneven]; the default one follows the theme.
+BorderRadius pressCorners(
+  BuildContext context,
+  double radius,
+  BorderRadius? corners,
+) => corners ?? (radius == Radii.md ? context.shape.ctl : Radii.uneven(radius));
+
 class Hover extends StatefulWidget {
   const Hover({
     super.key,
@@ -119,11 +128,7 @@ class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
         widget.onTap != null ||
         widget.onLongPress != null ||
         widget.onSecondaryTap != null;
-    final radius =
-        widget.borderRadius ??
-        (widget.radius == Radii.md
-            ? context.shape.ctl
-            : BorderRadius.circular(widget.radius));
+    final radius = pressCorners(context, widget.radius, widget.borderRadius);
     final bg = _down
         ? (widget.pressedBackground ?? c.bgPressed)
         : widget.selected

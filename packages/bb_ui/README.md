@@ -55,10 +55,12 @@ group folder; files inside `lib/<group>/` may move between releases.
 ## Shape and press
 
 Every surface is a block: `BlockDecoration` takes the arguments of a
-`BoxDecoration` and cuts the corners its radius describes. A small radius is
-one cut, a large one two. `depth` shows the block's side below its face, and
-`BlockCard` is the outlined card menus, dialogs and sheets are made of; `ears`
-marks one that waits for an answer.
+`BoxDecoration` and cuts the corners its radius describes, each with one
+straight cut. The four corners of a box differ: take `context.shape.panel`,
+`.field` or `.ctl`, or `Radii.uneven(size)` for another size.
+`depth` shows the block's side below its face, and `BlockCard` is the outlined
+card menus, dialogs and sheets are made of; `ears` marks one that waits for an
+answer.
 
 `Pressable` and `Hover` take the same `depth`. The face then sinks while it is
 pressed and springs back, for a pointer and for a key; `held` keeps it down

@@ -106,7 +106,7 @@ class _ResizeHandleState extends State<ResizeHandle> {
     final line = DecoratedBox(
       decoration: BlockDecoration(
         color: lit ? c.threadStrong : kTransparent,
-        borderRadius: BorderRadius.circular(Radii.sm),
+        borderRadius: Radii.pill,
       ),
       child: SizedBox(
         width: horizontal ? Stroke.bold : null,
@@ -191,7 +191,7 @@ class _Ring extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawBlock(
-      BorderRadius.circular(Radii.md)
+      Radii.uneven(Radii.md)
           .toRRect(Offset.zero & size)
           .inflate(Sizes.focusGap),
       Paint()

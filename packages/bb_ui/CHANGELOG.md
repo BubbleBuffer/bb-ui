@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+No call has to change, but most pictures do. What an app sees and what to look
+at is in the [0.46 migration guide](../../docs/migration-0.46.md).
+
+- Every corner has one straight cut. Corners of 12 px and more had two, which
+  looked like a curve made of few lines.
+- A box has four different corners everywhere, not only where it used a shape of
+  the theme. Cards, bubbles, code blocks, option rows and tooltips now take
+  `context.shape`, so a theme profile changes them too.
+- `Radii.uneven(size)` gives four different corners around one size. The
+  `radius` of `Pressable`, `Hover`, `Button.icon` and `MenuSurface` is read this
+  way, and the focus ring and the outline of a failed action follow it.
+- The dashed outlines in the chat have cut corners as well.
+
+Breaking:
+
+- `Blocks.twoCuts`, `Blocks.wide` and `Blocks.middle` are gone. Nothing replaces
+  them: a corner reaches as far as its radius says.
+
 ## 0.45.0
 
 Nothing changes without a call.

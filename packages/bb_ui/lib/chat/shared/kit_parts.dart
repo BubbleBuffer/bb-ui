@@ -187,7 +187,7 @@ class BarSurface extends StatelessWidget {
             ears: roomy,
             depth: roomy ? Blocks.cardDepth : 0,
             color: t.surface,
-            borderRadius: Radii.panel,
+            borderRadius: context.shape.panel,
             padding: padding,
             child: child,
           ),

@@ -56,7 +56,7 @@ class _ContextRowState extends State<ContextRow> {
   Widget build(BuildContext context) {
     final t = context.bb;
     final button = widget.onTap != null;
-    final radius = Radii.field;
+    final radius = context.shape.field;
     final border = widget.dashed
         ? null
         : Border.all(
@@ -536,7 +536,7 @@ class ContextDetail extends StatelessWidget {
           DecoratedBox(
             decoration: BlockDecoration(
               color: t.surface2,
-              borderRadius: Radii.field,
+              borderRadius: context.shape.field,
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -645,7 +645,7 @@ class _TokenBar extends StatelessWidget {
             color: color,
             trackColor: t.seam,
             height: KitSizes.shareBar,
-            borderRadius: BorderRadius.circular(Radii.sm),
+            borderRadius: Radii.pill,
           ),
         ),
         SizedBox(
@@ -736,7 +736,7 @@ class _BackButton extends StatelessWidget {
       control: _BackButton,
       touchTarget: false,
       semanticLabel: 'Back to the list',
-      borderRadius: Radii.ctl,
+      borderRadius: context.shape.ctl,
       hoverBackground: t.hover,
       pressedBackground: t.pressed,
       lift: 0,

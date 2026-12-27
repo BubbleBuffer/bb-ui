@@ -51,6 +51,50 @@ void main() {
     expect(hit(50, const Offset(10, 10)), isFalse);
   });
 
+  testWidgets('a card has four different corners and so does its focus ring', (
+    tester,
+  ) async {
+    final node = FocusNode();
+    addTearDown(node.dispose);
+    final manager = FocusManager.instance;
+    manager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    addTearDown(
+      () => manager.highlightStrategy = FocusHighlightStrategy.automatic,
+    );
+    await _pump(
+      tester,
+      Pressable(
+        focusNode: node,
+        intent: const Ping('card'),
+        control: Pressable,
+        radius: Radii.lg,
+        builder: (_, _) => const SizedBox.square(dimension: 80),
+      ),
+    );
+    node.requestFocus();
+    await tester.pumpAndSettle();
+    final surface = find.byType(AnimatedContainer);
+    final box =
+        (tester.widget<AnimatedContainer>(surface).decoration!
+                as BlockDecoration)
+            .borderRadius!
+            .resolve(TextDirection.ltr);
+    expect({
+      box.topLeft,
+      box.topRight,
+      box.bottomRight,
+      box.bottomLeft,
+    }, hasLength(4));
+    final ring = tester
+        .widgetList<CustomPaint>(
+          find.descendant(of: surface, matching: find.byType(CustomPaint)),
+        )
+        .map((paint) => paint.foregroundPainter)
+        .nonNulls
+        .single;
+    expect((ring as dynamic).radius, box);
+  });
+
   testWidgets('a press pushes the face in and it springs back', (tester) async {
     await _pump(tester, const Button.primary(label: 'Go', intent: Ping()));
     final rest = tester.getTopLeft(find.text('Go'));

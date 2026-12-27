@@ -76,12 +76,14 @@ class CxFlash extends StatefulWidget {
     required this.active,
     required this.token,
     required this.child,
-    this.radius = const BorderRadius.all(Radius.circular(Radii.md)),
+    this.radius,
   });
 
   final bool active;
   final int token;
-  final BorderRadius radius;
+
+  /// Null uses the theme's field corners.
+  final BorderRadius? radius;
   final Widget child;
 
   @override
@@ -138,7 +140,7 @@ class _CxFlashState extends State<CxFlash> with SingleTickerProviderStateMixin {
         final a = _c.isAnimating ? (1 - _c.value) * _pulsePeak : 0.0;
         return DecoratedBox(
           decoration: BlockDecoration(
-            borderRadius: widget.radius,
+            borderRadius: widget.radius ?? context.shape.field,
             color: a == 0 ? null : t.accent.withValues(alpha: a * Alpha.wash),
           ),
           child: child,
@@ -160,7 +162,7 @@ class CxTag extends StatelessWidget {
     return DecoratedBox(
       decoration: BlockDecoration(
         color: t.pressed,
-        borderRadius: BorderRadius.circular(Radii.sm),
+        borderRadius: Radii.uneven(Radii.sm),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.xs),

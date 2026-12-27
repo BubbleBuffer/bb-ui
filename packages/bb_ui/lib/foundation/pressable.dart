@@ -320,8 +320,11 @@ class _PressableState extends State<Pressable> {
         ? FailCue(
             failures: _runs.failures,
             action: _runs.current,
-            borderRadius:
-                widget.borderRadius ?? BorderRadius.circular(widget.radius),
+            borderRadius: pressCorners(
+              context,
+              widget.radius,
+              widget.borderRadius,
+            ),
             builder: (failed) => surface(failed: failed),
           )
         : surface();

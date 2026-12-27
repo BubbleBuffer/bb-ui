@@ -852,7 +852,15 @@ class Radii {
   static const panel = Contract.radiusPanel;
   static const pill = BorderRadius.all(Radius.circular(999));
 
-  /// A uniform corner of [sm], [md], [lg] or [sheet].
+  /// Four different corners around [size], in the proportions of [panel].
+  static BorderRadius uneven(double size) => BorderRadius.only(
+    topLeft: Radius.circular(size * .85),
+    topRight: Radius.circular(size * 1.3),
+    bottomRight: Radius.circular(size * .7),
+    bottomLeft: Radius.circular(size * 1.15),
+  );
+
+  /// Four equal corners, for a small mark. A box takes [uneven].
   static BorderRadius all(double r) => BorderRadius.all(Radius.circular(r));
 }
 

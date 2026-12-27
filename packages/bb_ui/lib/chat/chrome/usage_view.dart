@@ -75,7 +75,7 @@ class UsageByModel extends StatelessWidget {
       child: DecoratedBox(
         decoration: BlockDecoration(
           color: theme.surface,
-          borderRadius: Radii.field,
+          borderRadius: context.shape.field,
           border: Border.all(color: theme.seam),
         ),
         child: Padding(
