@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui' show Size;
 
 /// Where the board comes from and its comments go: the local server, or
@@ -6,6 +7,10 @@ abstract interface class BoardSource {
   Future<String> readBoard();
   Future<String> readComments();
   Future<void> writeComments(String text);
+
+  /// The bytes of a picture in the board's folder, or null when there is none
+  /// of that [name].
+  Future<Uint8List?> readPicture(String name);
 
   /// Fires when a file in the board's folder has changed.
   Stream<void> get changes;

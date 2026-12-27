@@ -2,6 +2,7 @@
 
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart' show Size;
 import 'package:web/web.dart' as web;
@@ -16,15 +17,18 @@ class BrowserSource implements BoardSource {
   final _events = web.EventSource('api/changes');
   final _changes = StreamController<void>.broadcast();
 
-  Future<String> _fetch(String path, [web.RequestInit? init]) async {
-    final web.Response response;
+  Future<web.Response> _send(String path, [web.RequestInit? init]) async {
     try {
-      response = await web.window
+      return await web.window
           .fetch(path.toJS, init ?? web.RequestInit())
           .toDart;
     } on Object {
       throw Exception('the server does not answer');
     }
+  }
+
+  Future<String> _fetch(String path, [web.RequestInit? init]) async {
+    final response = await _send(path, init);
     final text = (await response.text().toDart).toDart;
     if (!response.ok) throw Exception(text);
     return text;
@@ -45,6 +49,14 @@ class BrowserSource implements BoardSource {
       body: text.toJS,
     ),
   );
+
+  @override
+  Future<Uint8List?> readPicture(String name) async {
+    final path = name.split('/').map(Uri.encodeComponent).join('/');
+    final response = await _send('api/pictures/$path');
+    if (!response.ok) return null;
+    return (await response.arrayBuffer().toDart).toDart.asUint8List();
+  }
 
   @override
   Stream<void> get changes => _changes.stream;

@@ -6,14 +6,15 @@
 //        [--size phone|desktop] [--theme light|dark] [--browser <file>]
 //
 // The folder holds board.json. The page loads it again when it changes, and
-// comments go to comments.json beside it: the one file this server writes.
+// comments go to comments.json beside it: the one file this server writes. Of
+// the rest of the folder it serves the pictures only.
 // --app is the built app, by default build/web here. Needs Node 22 and no
 // packages. It listens on 127.0.0.1 only. See docs/mockups.md.
 
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { existsSync, watch } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rename, rm, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rename, rm, stat, unlink, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
@@ -32,6 +33,14 @@ const types = {
   '.otf': 'font/otf',
   '.ttf': 'font/ttf',
 };
+
+const pictures = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+};
+const pictureType = (file) => pictures[extname(file).toLowerCase()];
 
 /// Starts the server and resolves to { port, close } once it listens.
 export async function serve({ board, app, port = 0 }) {
@@ -90,6 +99,12 @@ export async function serve({ board, app, port = 0 }) {
         const none = '{"v":1,"comments":[]}\n';
         return answer(200, await readOr(comments, none), types['.json']);
       }
+      if (path.startsWith('/api/pictures/')) {
+        const file = await pictureIn(board, path.slice('/api/pictures/'.length));
+        return file === null
+          ? answer(404, 'There is no such picture in the folder')
+          : answer(200, await readFile(file), pictureType(file));
+      }
       const file = normalize(join(app, path === '/' ? 'index.html' : path));
       if (!file.startsWith(app + sep)) return answer(403, 'Outside the app');
       const bytes = await readOr(file, null, null);
@@ -104,8 +119,8 @@ export async function serve({ board, app, port = 0 }) {
 
   // Editors save in several steps, so wait for a quiet moment.
   let quiet;
-  const watcher = watch(board, (_, name) => {
-    if (name !== 'board.json' && name !== 'comments.json') return;
+  const watcher = watch(board, { recursive: true }, (_, name) => {
+    if (name !== 'board.json' && name !== 'comments.json' && !pictureType(name ?? '')) return;
     clearTimeout(quiet);
     quiet = setTimeout(() => {
       for (const listener of listeners) listener.write('data: changed\n\n');
@@ -128,6 +143,21 @@ export async function serve({ board, app, port = 0 }) {
       return new Promise((done) => server.close(done));
     },
   };
+}
+
+// The picture's own file, or null for anything else: a path or a link that
+// leads out of the folder, and a file or a link's target of another type.
+async function pictureIn(board, name) {
+  const file = resolve(board, name);
+  if (!file.startsWith(board + sep) || !pictureType(file)) return null;
+  try {
+    const [folder, target] = await Promise.all([realpath(board), realpath(file)]);
+    const inside = target.startsWith(folder + sep) && pictureType(target);
+    return inside && (await stat(target)).isFile() ? target : null;
+  } catch (error) {
+    if (['ENOENT', 'ENOTDIR', 'ELOOP', 'ERR_INVALID_ARG_VALUE'].includes(error.code)) return null;
+    throw error;
+  }
 }
 
 async function readOr(file, fallback, encoding = 'utf8') {

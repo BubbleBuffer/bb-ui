@@ -344,37 +344,62 @@
           },
           "children": [
             {
-              "type": "facts",
-              "items": [
-                {
-                  "label": "Edited",
-                  "value": "Yesterday"
-                },
-                {
-                  "label": "Words",
-                  "value": "412"
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "label": "Text editor",
-              "height": 320
-            },
-            {
-              "type": "actions",
+              "type": "columns",
               "children": [
                 {
-                  "type": "button",
-                  "id": "delete",
-                  "label": "Delete",
-                  "kind": "danger",
-                  "confirm": {
-                    "title": "Delete this note?",
-                    "message": "It stays in the trash for 30 days.",
-                    "confirmLabel": "Delete",
-                    "danger": true
-                  }
+                  "children": [
+                    {
+                      "type": "box",
+                      "label": "Text editor",
+                      "height": 320
+                    }
+                  ]
+                },
+                {
+                  "children": [
+                    {
+                      "type": "facts",
+                      "items": [
+                        {
+                          "label": "Edited",
+                          "value": "Yesterday"
+                        },
+                        {
+                          "label": "Words",
+                          "value": "412"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "card",
+                      "title": "Photos",
+                      "children": [
+                        {
+                          "type": "box",
+                          "label": "Photo strip",
+                          "height": 160,
+                          "picture": "coast.png"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "actions",
+                      "children": [
+                        {
+                          "type": "button",
+                          "id": "delete",
+                          "label": "Delete",
+                          "kind": "danger",
+                          "confirm": {
+                            "title": "Delete this note?",
+                            "message": "It stays in the trash for 30 days.",
+                            "confirmLabel": "Delete",
+                            "danger": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }

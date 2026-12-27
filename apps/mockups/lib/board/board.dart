@@ -75,7 +75,7 @@ class Shell {
 sealed class Piece {
   const Piece(this.path);
 
-  /// `/children/2`, or `/children/2/children/0` inside a section.
+  /// `/children/2`, or `/children/2/children/0` inside a section or a card.
   final String path;
 }
 
@@ -88,9 +88,32 @@ class KitPiece extends Piece {
 
 /// Something the kit has no part for.
 class BoxPiece extends Piece {
-  const BoxPiece(super.path, this.label, this.height);
+  const BoxPiece(
+    super.path,
+    this.label, {
+    this.height,
+    this.picture,
+    this.round = false,
+  });
   final String label;
   final double? height;
+
+  /// A picture of it: a file in the board's folder.
+  final String? picture;
+  final bool round;
+}
+
+/// A card with a box in it, which [SurfaceView] cannot draw.
+class CardPiece extends Piece {
+  const CardPiece(super.path, this.pieces, {this.title, this.detail});
+  final List<Piece> pieces;
+  final String? title, detail;
+}
+
+/// Groups side by side, or below each other in a narrow window.
+class ColumnsPiece extends Piece {
+  const ColumnsPiece(super.path, this.groups);
+  final List<List<Piece>> groups;
 }
 
 class Screen {
@@ -109,6 +132,24 @@ class Screen {
 
   /// Every id a person can point at on this screen.
   final Set<String> ids;
+
+  /// Its boxes, those inside cards and columns too.
+  Iterable<BoxPiece> get boxes => _boxes(pieces);
+}
+
+Iterable<BoxPiece> _boxes(List<Piece> pieces) sync* {
+  for (final piece in pieces) {
+    switch (piece) {
+      case KitPiece():
+        break;
+      case BoxPiece():
+        yield piece;
+      case CardPiece(:final pieces):
+        yield* _boxes(pieces);
+      case ColumnsPiece(:final groups):
+        yield* groups.expand(_boxes);
+    }
+  }
 }
 
 /// The id [Screen.go] and comments use for the shell's back button.
@@ -153,14 +194,21 @@ class Board {
 
   Version? version(String? id) => versions.where((v) => v.id == id).firstOrNull;
 
+  /// This board, with what else turned out to be wrong.
+  Board withMistakes(List<Mistake> more) => Board(
+    title: title,
+    screens: screens,
+    versions: versions,
+    mistakes: [...mistakes, ...more],
+  );
+
   /// The boxes of every version, each label once.
   List<Missing> get missing {
     final places = <String, Set<String>>{};
     for (final version in versions) {
       for (final row in screens) {
-        for (final piece in version.screens[row.id]?.pieces ?? <Piece>[]) {
-          if (piece is! BoxPiece) continue;
-          (places[piece.label] ??= {}).add('${version.name}, ${row.title}');
+        for (final box in version.screens[row.id]?.boxes ?? <BoxPiece>[]) {
+          (places[box.label] ??= {}).add('${version.name}, ${row.title}');
         }
       }
     }
@@ -200,6 +248,20 @@ const _single = ['action', 'trailing', 'empty', 'status'];
 
 /// Fields of a node or an item that hold nodes.
 const _several = ['children', 'actions'];
+
+/// The groups that fit side by side.
+const _mostGroups = 3;
+
+/// What a box can show.
+const _pictures = ['.png', '.jpg', '.jpeg', '.webp'];
+
+/// Whether a box stands in [node] or in a part of it that can hold one.
+bool _holdsBox(Object? node) => switch (node) {
+  {'type': 'box'} => true,
+  {'type': 'card' || 'section', 'children': final List<Object?> children} =>
+    children.any(_holdsBox),
+  _ => false,
+};
 
 class _Reader {
   final _mistakes = <Mistake>[];
@@ -337,15 +399,17 @@ class _Reader {
     );
   }
 
-  // Splits the content at its sections, so a box can stand among the nodes
-  // and a comment finds the node it is about.
+  // Splits the content at its sections and columns, and at the cards with a box
+  // in them, so a box can stand among the nodes and a comment finds the node it
+  // is about.
   void _pieces(
     Json json,
     String at,
     String path,
     List<Piece> out,
-    Set<String> ids,
-  ) {
+    Set<String> ids, {
+    bool columns = true,
+  }) {
     final children = json['children'];
     if (children == null) return;
     if (children is! List) {
@@ -360,12 +424,31 @@ class _Reader {
         continue;
       }
       if (node['type'] == 'box') {
-        final height = node['height'];
+        out.add(_box(node, where, here));
+      } else if (node['type'] == 'columns' && columns) {
+        final groups = node['children'];
+        if (groups is! List ||
+            groups.length < 2 ||
+            groups.length > _mostGroups) {
+          _note(where, 'Columns need two or three groups in "children".');
+          continue;
+        }
         out.add(
-          BoxPiece(
+          ColumnsPiece(here, [
+            for (final (at, group) in _objects(node, 'children', where))
+              _group(group, at, '$here${at.substring(where.length)}', ids),
+          ]),
+        );
+      } else if (node['type'] == 'card' && _holdsBox(node)) {
+        _check({...node, 'children': const <Object?>[]}, where, ids);
+        final inside = <Piece>[];
+        _pieces(node, where, here, inside, ids, columns: false);
+        out.add(
+          CardPiece(
             here,
-            _text(node, 'label', where) ?? '?',
-            height is num && height > 0 ? height.toDouble() : null,
+            inside,
+            title: _optional(node, 'title'),
+            detail: _optional(node, 'detail'),
           ),
         );
       } else if (node['type'] == 'section') {
@@ -373,7 +456,7 @@ class _Reader {
         final heading = {...node, 'children': const <Object?>[]};
         _check(heading, where, ids);
         out.add(KitPiece(here, heading));
-        _pieces(node, where, here, out, ids);
+        _pieces(node, where, here, out, ids, columns: columns);
       } else {
         _check(node, where, ids);
         out.add(KitPiece(here, node));
@@ -381,11 +464,55 @@ class _Reader {
     }
   }
 
+  List<Piece> _group(Json json, String at, String path, Set<String> ids) {
+    final out = <Piece>[];
+    if (json['children'] == null) _note(at, 'A group needs "children".');
+    _pieces(json, at, path, out, ids, columns: false);
+    return out;
+  }
+
+  BoxPiece _box(Json json, String at, String path) {
+    final height = json['height'];
+    final shape = json['shape'];
+    if (shape != null && shape != 'plain' && shape != 'round') {
+      _note(at, 'There is no shape "$shape", only plain and round.');
+    }
+    var picture = json['picture'];
+    if (picture != null &&
+        (picture is! String ||
+            !_pictures.any(picture.toLowerCase().endsWith) ||
+            picture
+                .split(RegExp(r'[/\\]'))
+                .any((p) => p.isEmpty || p == '..'))) {
+      _note(
+        at,
+        'A picture is a PNG, JPEG or WebP file in the board\'s folder, '
+        'not "$picture".',
+      );
+      picture = null;
+    }
+    return BoxPiece(
+      path,
+      _text(json, 'label', at) ?? '?',
+      height: height is num && height > 0 ? height.toDouble() : null,
+      picture: picture as String?,
+      round: shape == 'round',
+    );
+  }
+
   // Notes what the kit will not draw of a node, and collects its ids.
   void _check(Json node, String at, Set<String> ids) {
     final type = node['type'];
     if (type == 'box') {
-      _note(at, 'A box stands between other parts or in a section, not here.');
+      _note(
+        at,
+        'A box stands between other parts, in a section or in a card, '
+        'not here.',
+      );
+      return;
+    }
+    if (type == 'columns') {
+      _note(at, 'Columns stand between other parts or in a section, not here.');
       return;
     }
     final required = _required[type];

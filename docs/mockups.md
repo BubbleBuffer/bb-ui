@@ -20,8 +20,8 @@ needs Node 22 and no packages.
 A board is a folder with `board.json`, kept beside the app it is for and not in
 this repository. The open page follows the file: save it and the page shows the
 change, with what is open and set still in place. Comments go to
-`comments.json` in the same folder. The server writes no other file, listens on
-127.0.0.1 only, and refuses a request with a foreign `Host` or `Origin`.
+`comments.json` in the same folder. The server writes no other file, serves no
+others but the pictures in the folder, listens on 127.0.0.1 only, and refuses a request with a foreign `Host` or `Origin`.
 
 ## Format
 
@@ -51,9 +51,20 @@ change, with what is open and set still in place. Comments go to
 
 - **`children`** are the nodes of [SurfaceView](surface.md), unchanged.
 - **`box`** stands for something the kit has no part for: a dashed area with a
-  `label` and an optional `height`. It goes among a screen's `children` or a
-  section's, not in a card or a row. The board lists every box under "Not in the
-  kit yet".
+  `label` and an optional `height`. It goes among a screen's `children`, a
+  section's or a card's, not in a row or a list. The board lists every box under
+  "Not in the kit yet".
+  - `picture` shows what it will look like: a PNG, JPEG or WebP file in the
+    board's folder or a folder in it, as in `"faces/happy.png"`. All of it shows
+    and nothing is stretched. No SVG, and no link that leads out of the folder.
+  - `shape` is `plain` (the default) or `round`, which cuts the middle of the
+    picture to a circle.
+  - The box stays on the list. A picture that is not there is a mistake on the
+    board, and the dashed area stays.
+- **`columns`** puts two or three groups side by side in a wide window and below
+  each other on a phone. It is a part of the board, not of SurfaceView, and goes
+  among a screen's or a section's `children`:
+  `{"type": "columns", "children": [{"children": […]}, {"children": […]}]}`.
 - **`go`** leads from the `id` of a control or an item to a screen. A button that
   asks first (`confirm`) goes once it is confirmed.
 - **`shell`** is what stands around the content:
