@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.39.0
 
 What changes without a call: Esc in a `SearchField`, what happens when a keyboard
 opens over a sheet or a panel, and the output of the migrate tool.
