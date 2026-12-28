@@ -1,6 +1,6 @@
 name: bb_mascots
-description: Bubbles and Baron, the house cats, with their poses and what they do when they are touched.
-version: 0.50.0
+description: Bubbles, Baron and LilBub, the house cats, with their poses and what they do when they are touched.
+version: 0.51.0
 publish_to: none
 resolution: workspace
 
@@ -23,3 +23,4 @@ flutter:
   assets:
     - packages/bb_mascots/art/bubbles.json
     - packages/bb_mascots/art/baron.json
+    - packages/bb_mascots/art/lilbub.json

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.0
+
+- `bb_mascots` and `bb-web/mascots` have a third cat, `Mascot.lilbub`; a `switch` over `Mascot` needs the new case.
+
 ## 0.50.0
 
 - `CodeEditor` turns off keyboard suggestions and auto-capitalisation.

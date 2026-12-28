@@ -53,7 +53,7 @@ function Save() {
   drawings are in `src/generated/motions.ts`, from `parity/icons/`. Icons use
   `createIconArt`, so that a page of icons does not carry the code for chains,
   outlines and touch.
-- `src/mascots/` holds Bubbles and Baron, built on their own as
+- `src/mascots/` holds Bubbles, Baron and LilBub, built on their own as
   `dist/mascots.js`. The files in `art/` are copies of those in
   `packages/bb_mascots/lib/art`, written by `scripts/sync-shared-sources.sh`.
 - `src/internal/` holds helpers the components share.
@@ -124,7 +124,7 @@ whether an action plays or waits.
 it is given, also when that changes; with it states switch at once and actions,
 loops and pokes do nothing.
 
-## Bubbles and Baron
+## Bubbles, Baron and LilBub
 
 The house cats have an entry of their own, which needs no Solid and no styles. A
 page that does not import it carries nothing of it, and a cat's artwork is loaded
@@ -153,6 +153,9 @@ wobble; `interactive: false` turns that off. From the side it reaches a third
 further to both sides, so leave room where it walks. The bottom edge of the box
 is the edge it sits on, 7 of its 200 units up. With less motion it changes pose
 at once, is there at once after `walkTo`, and is still otherwise.
+
+LilBub, a calico with a dark screen for a face, mint eyes and a light at the tip
+of its tail, is shown only when asked for by name.
 
 The Flutter twin is [`bb_mascots`](../bb_mascots/README.md).
 

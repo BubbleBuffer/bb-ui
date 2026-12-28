@@ -39,7 +39,7 @@ done
 
 src=packages/bb_mascots/lib/art
 dst=packages/bb_web/src/mascots/art
-for f in bubbles.json baron.json; do
+for f in bubbles.json baron.json lilbub.json; do
   if [ "$mode" != "--check" ]; then
     cp "$src/$f" "$dst/$f"
   elif ! cmp -s "$src/$f" "$dst/$f"; then

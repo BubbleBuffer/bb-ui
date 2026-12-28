@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { cats, createMascot, petted, poses, seated, way, type Mascot, type MascotPose, type Stance } from '../src/mascots/mascots.ts';
 import { page } from './page.ts';
 
-test('both files have what the poses, the hands and the eyes need', async () => {
+test('all files have what the poses, the hands and the eyes need', async () => {
   for (const name of Object.keys(cats) as Mascot[]) {
     const art = await cats[name].art();
     for (const { state, loop, sided } of [...Object.values<Stance>(poses), petted, seated]) {
@@ -43,6 +43,8 @@ test('asked to, it says the name of the one shown', () => {
   assert.equal(name(), 'Bubbles');
   cat.mascot = 'baron';
   assert.equal(name(), 'Baron');
+  cat.mascot = 'lilbub';
+  assert.equal(name(), 'LilBub');
   cat.destroy();
 });
 

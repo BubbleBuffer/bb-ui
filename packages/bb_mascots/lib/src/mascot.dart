@@ -5,12 +5,13 @@ import 'mascot_tokens.dart';
 
 enum Mascot {
   bubbles('Bubbles', Eyes.bubbles),
-  baron('Baron', Eyes.baron);
+  baron('Baron', Eyes.baron),
+  lilbub('LilBub', Eyes.lilbub);
 
   const Mascot(this.label, this.eyes);
 
   /// The one that keeps this theme company: Baron the dark one, Bubbles the
-  /// light one.
+  /// light one. LilBub is not chosen here; ask for it by name.
   factory Mascot.fitting({required bool dark}) => dark ? baron : bubbles;
 
   /// Its name, for people to read or hear.

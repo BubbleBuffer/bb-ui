@@ -120,7 +120,7 @@ final mascotsSection = CatalogSection('mascots', 'Mascots', [
         ),
     ]),
     summary:
-        'Bubbles or Baron in a pose. They answer a tap, can be petted and do '
-        'a trick.',
+        'Bubbles, Baron or LilBub in a pose. They answer a tap, can be petted '
+        'and do a trick.',
   ),
 ]);

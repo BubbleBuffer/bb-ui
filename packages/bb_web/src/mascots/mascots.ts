@@ -1,4 +1,4 @@
-// The house cats, Bubbles and Baron, for any page. The twin of the Flutter
+// The house cats, Bubbles, Baron and LilBub, for any page. The twin of the Flutter
 // package bb_mascots: the same names, the same ways from pose to pose.
 import { createMotionArt, type MotionArt, type MotionArtHandle } from '../motion/motion-art.ts';
 
@@ -45,6 +45,7 @@ const artwork = async (file: Promise<{ default: unknown }>) => (await file).defa
 export const cats = {
   bubbles: { label: 'Bubbles', art: () => artwork(import('./art/bubbles.json', { with: { type: 'json' } })), eyes: { x: 2.4, up: 2.4, down: 2.4 } },
   baron: { label: 'Baron', art: () => artwork(import('./art/baron.json', { with: { type: 'json' } })), eyes: { x: 3.9, up: 2, down: 1.4 } },
+  lilbub: { label: 'LilBub', art: () => artwork(import('./art/lilbub.json', { with: { type: 'json' } })), eyes: { x: 4, up: 3, down: 2 } },
 };
 export type Mascot = keyof typeof cats;
 

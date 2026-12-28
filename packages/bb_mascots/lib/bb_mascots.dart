@@ -1,4 +1,4 @@
-/// The house cats, Bubbles and Baron.
+/// The house cats, Bubbles, Baron and LilBub.
 library;
 
 export 'src/mascot.dart' show Mascot, MascotFacing, MascotPose;

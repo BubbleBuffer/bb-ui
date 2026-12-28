@@ -74,7 +74,7 @@ Future<List<String>> _stops(WidgetTester tester, double seconds) async {
 }
 
 void main() {
-  test('both files have what the poses, the hands and the eyes need', () {
+  test('all files have what the poses, the hands and the eyes need', () {
     for (final mascot in Mascot.values) {
       final file = File('lib/art/${mascot.name}.json').readAsStringSync();
       final art = motionFromJson(jsonDecode(file) as Map<String, Object?>);
@@ -226,7 +226,7 @@ void main() {
       for (final mascot in Mascot.values) {
         await _show(
           tester,
-          MascotView(size: 200, named: true, onTap: onTap),
+          MascotView(mascot: mascot, size: 200, named: true, onTap: onTap),
           dark: mascot == Mascot.baron,
         );
         expect(find.bySemanticsLabel(mascot.label), findsOneWidget);

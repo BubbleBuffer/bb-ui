@@ -1,7 +1,9 @@
 # bb_mascots
 
 Bubbles and Baron, the house cats. Bubbles keeps a light theme company and Baron
-a dark one, unless the app picks one.
+a dark one, unless the app picks one. LilBub, a calico with a dark screen for a
+face, mint eyes and a light at the tip of its tail, is shown only when asked
+for by name.
 
 ```dart
 import 'package:bb_mascots/bb_mascots.dart';
@@ -20,7 +22,7 @@ cat.trick(); // once; it sits up for it and goes back to its pose
 cat.happy(); // the same, shorter
 ```
 
-The same for a web page, from the [web kit](../bb_web/README.md#bubbles-and-baron):
+The same for a web page, from the [web kit](../bb_web/README.md#bubbles-baron-and-lilbub):
 
 ```ts
 import { createMascot } from 'bb-web/mascots';
@@ -69,13 +71,13 @@ dependencies:
   bb_mascots:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.50.0
+      ref: v0.51.0
       path: packages/bb_mascots
 dependency_overrides:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.50.0
+      ref: v0.51.0
       path: packages/bb_ui
 ```
 

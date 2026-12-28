@@ -55,6 +55,7 @@ abstract final class MascotUnits {
 abstract final class Eyes {
   static const bubbles = EyeRange(x: 2.4, up: 2.4, down: 2.4);
   static const baron = EyeRange(x: 3.9, up: 2, down: 1.4);
+  static const lilbub = EyeRange(x: 4, up: 3, down: 2);
 
   static const parts = [
     'look-left',
