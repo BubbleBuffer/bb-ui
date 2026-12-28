@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last eleven points.
+Nothing changes without a call, except the last twelve points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -86,6 +86,9 @@ Nothing changes without a call, except the last eleven points.
   a panel of a fixed size.
 - A `Button` with `expand` puts a label that does not fit on two lines and grows
   with it, instead of cutting it off. In a row it stays on one line.
+- A mouse press in `CodeView` or `CodeEditor` takes the focus from a text field;
+  it was lost before. On the web `CodeEditor` also takes typing with the
+  accessibility tree on.
 
 ## 0.46.0
 
