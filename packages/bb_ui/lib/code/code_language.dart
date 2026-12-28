@@ -27,10 +27,37 @@ enum CodeToken {
 /// The characters from [start] up to [end] of a line are a [token].
 typedef CodeRun = ({int start, int end, CodeToken token});
 
+/// What an editor does for a language while someone types.
+class CodeTyping {
+  const CodeTyping({
+    this.comment,
+    this.commentEnd = '',
+    this.quotes = '"\'',
+    this.indentAfter,
+  });
+
+  /// What starts a comment; null when the language has none.
+  final String? comment;
+
+  /// What ends it, when that is not the end of the line.
+  final String commentEnd;
+
+  /// The signs that come in pairs around a text.
+  final String quotes;
+
+  /// A regular expression for the end of a line that the next one is indented
+  /// after. An open bracket always counts.
+  final String? indentAfter;
+}
+
 /// A language code can be coloured in. The kit's own are in
 /// `package:bb_ui/code_languages.dart`; an app passes the ones it wants.
 abstract class CodeLanguage {
-  const CodeLanguage(this.name, {this.aliases = const []});
+  const CodeLanguage(
+    this.name, {
+    this.aliases = const [],
+    this.typing = const CodeTyping(),
+  });
 
   /// The language's name, as a screen reader says it: `Dart`.
   final String name;
@@ -38,6 +65,9 @@ abstract class CodeLanguage {
   /// What a code fence calls it and what its files end in, in lower case:
   /// `dart`, `yml`.
   final List<String> aliases;
+
+  /// What an editor does for it.
+  final CodeTyping typing;
 
   /// Starts colouring a text.
   CodeColoring color();

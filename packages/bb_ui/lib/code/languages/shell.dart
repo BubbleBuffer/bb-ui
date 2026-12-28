@@ -46,6 +46,11 @@ final CodeLanguage shell = Grammar(
     'shell', 'sh', 'bash', 'zsh', 'ksh', 'console', 'shellscript', //
     'bashrc', 'zshrc', 'profile',
   ],
+  typing: const CodeTyping(
+    comment: '#',
+    quotes: '"\'`',
+    indentAfter: r'\b(then|do|else)$',
+  ),
   {
     'root': Mode(_code),
     'here': Mode(const [], token: CodeToken.string, end: End.line),

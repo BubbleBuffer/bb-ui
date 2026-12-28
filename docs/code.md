@@ -14,10 +14,11 @@ CodeLanguages(
 )
 ```
 
-Below a `CodeLanguages`, `CodeBlock`, `DiffView` and `CodeView` are coloured. A
-`CodeBlock` goes by the word after its fence, the other two by the file's ending.
+Below a `CodeLanguages`, `CodeBlock`, `DiffView`, `CodeView` and `CodeEditor` are
+coloured. A `CodeBlock` goes by the word after its fence, the others by the
+file's ending.
 A language that is not there, or a name nobody knows, gives plain code. Without a
-`CodeLanguages` all three are plain.
+`CodeLanguages` all of them are plain.
 
 ## CodeView
 
@@ -67,6 +68,77 @@ further rows, and one of more than 10,000 is plain.
 Characters that draw nothing or turn the reading direction are shown as `�`, so
 that no code can look like other code. They are copied as they are.
 
+## CodeEditor
+
+```dart
+import 'package:bb_ui/code_editor.dart';
+
+final code = CodeEditorController(text: source);
+
+CodeEditor(
+  controller: code,
+  title: 'lib/main.dart',
+  marks: problems,
+  onChanged: check,
+)
+```
+
+`CodeView` with a caret: the same rows, colours, marks and search. `title`,
+`language`, `marks`, `wrap` and `toolbar` are the same too.
+
+| Parameter | What it does |
+|---|---|
+| `controller` | Required. Holds the text, the selection and the steps to undo. The app disposes it. |
+| `onChanged` | Called after each change. |
+| `suggest` | Gives suggestions for a place. |
+| `signs` | The keys above a phone's keyboard, by default `codeSigns`. |
+| `focusNode`, `autofocus` | As on any control. |
+
+`controller.text` puts all lines together, so read it when it is needed: before
+a check that waits for a pause, or to save. `controller.version` counts the
+changes and tells whether there is something to save. Setting `text` starts anew,
+without steps to undo; `edit` changes a place and can be undone.
+
+Marks move with their lines while someone types, until the app gives others. The
+message at the caret's line is read out.
+
+| Key | What it does |
+|---|---|
+| Tab, Shift+Tab | One step in or out, for all selected lines. Ctrl+] and Ctrl+[ do the same. |
+| Escape, then Tab | On to the next control. |
+| Ctrl+/ | Lines into comments and back. |
+| Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z | Undo, redo. A word is one step. |
+| Ctrl+H | Search and replace. Cmd+Alt+F on a Mac. |
+| Ctrl+Space | Suggestions. Up and Down choose, Enter or Tab takes one, Escape closes the list. |
+| Ctrl+Left and Right, Ctrl+Backspace, Ctrl+Delete | By word. Alt on a Mac. |
+
+On a Mac, Cmd stands for Ctrl where the table does not say otherwise. The keys of
+`CodeView` work as well, only that the arrows move the caret.
+
+Tab does not hold anyone back: who comes with Tab goes on with Tab, until they
+type or move the caret. The ring around the code shows when Tab leaves.
+
+An open bracket or quote brings its other half, and typing that half goes over
+it. A new line keeps the indent, one step deeper after an open bracket. The step
+is the one the file has.
+
+### Suggestions
+
+```dart
+CodeEditor(
+  controller: code,
+  suggest: (query) => [
+    for (final name in names)
+      if (name.startsWith(query.word)) CodeSuggestion(name),
+  ],
+)
+```
+
+`suggest` may take its time; an answer that comes after more was typed is
+dropped. `query.asked` tells whether someone pressed Ctrl+Space. A suggestion can
+have an icon, a `detail`, another text to `insert` and a place for the `caret`
+in it.
+
 ## CodeText
 
 One coloured text without line numbers, for a place of your own. While the text
@@ -84,7 +156,9 @@ its own.
 
 `CodeLanguage` has a name, further names, and `color()`, which gives a
 `CodeColoring`: it takes lines and returns their runs. The runs of a line cover
-all of it, in order; it must not throw, whatever the text is.
+all of it, in order; it must not throw, whatever the text is. Its `typing` tells
+the editor the comment signs, the quotes, and what the next line is indented
+after.
 
 The kit's own languages are tables of rules on one engine in `lib/code/languages/`.
 A new one there is a table too: rules in the order they are tried, and modes for

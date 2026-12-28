@@ -38,6 +38,7 @@ final List<Rule> _code = [
 final CodeLanguage python = Grammar(
   'Python',
   aliases: const ['python', 'py', 'pyi', 'pyw', 'python3'],
+  typing: const CodeTyping(comment: '#', indentAfter: r':$'),
   {
     'root': Mode(_code),
     'inserted': inserted(_code),

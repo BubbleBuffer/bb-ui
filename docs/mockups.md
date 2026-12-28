@@ -61,6 +61,11 @@ others but the pictures in the folder, listens on 127.0.0.1 only, and refuses a 
     picture to a circle.
   - The box stays on the list. A picture that is not there is a mistake on the
     board, and the dashed area stays.
+- **`part`** is a widget of the app the board is for, in a build that knows it:
+  `{"type": "part", "name": "map", "data": {…}, "height": 300}`. `data` goes to
+  the widget. A part that is alone on its screen and has no `height` gets the
+  whole content area; elsewhere it stands where a box can. See "Parts of an
+  app".
 - **`columns`** puts two or three groups side by side in a wide window and below
   each other on a phone. It is a part of the board, not of SurfaceView, and goes
   among a screen's or a section's `children`:
@@ -84,6 +89,26 @@ On a phone the sidebar's items open as a sheet from a button in the title bar.
 A mistake never blanks the page. The board says what is wrong and where, as in
 `versions/list/notes/children/2: This toggle needs "value".`, and draws the
 rest.
+
+## Parts of an app
+
+An app that wants to try a widget of its own on the board, or show the screens
+in its own colours, builds the board itself. A small Flutter web app depends on
+`bb_mockups` by path and has a `main` of its own:
+
+```dart
+void main() => runApp(
+  MockupsApp(
+    BoardController(BrowserSource())..load(),
+    parts: {'map': (context, data) => MapMockup(data)},
+    profile: appTheme,
+  ),
+);
+```
+
+It brings the kit's fonts in its own pubspec, as every app does. `node
+serve.mjs <board folder> --app <its build/web>` serves it. A part a build does
+not know is a dashed area with its name.
 
 ## Comments
 

@@ -5,11 +5,14 @@
 // removed line has none. The code has the colours of the file's language when
 // the app gives that one with CodeLanguages.
 
+import 'dart:math' as math;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
 import '../../code/code_language.dart';
+import '../../code/code_rows.dart';
 import '../../code/code_scope.dart';
 import '../../code/code_text.dart';
 import '../../code/code_tokens.dart';
@@ -214,6 +217,7 @@ class _DiffRow extends StatelessWidget {
       DiffOp.ctx => (t.surface2, t.muted, ''),
     };
     final text = line.text.isEmpty ? ' ' : line.text;
+    final indent = text.length - text.trimLeft().length;
     final runs = this.runs;
     final code = CodeColors.of(t.colors, background: bg);
     final style = monoStyle(spec, runs == null ? ink : code[CodeToken.plain])
@@ -251,14 +255,31 @@ class _DiffRow extends StatelessWidget {
                 style: monoStyle(spec, line.op == DiffOp.ctx ? t.faint : ink),
               ),
             ),
-            if (runs == null || line.text.isEmpty)
-              Text(text, softWrap: false, style: style)
-            else
-              Text.rich(
-                TextSpan(children: codeSpans(text, runs, code)),
-                softWrap: false,
-                style: style,
+            Text.rich(
+              TextSpan(
+                children: [
+                  // A line that strikes out starts with the text.
+                  TextSpan(
+                    text: CodeRows.spaced(text.substring(0, indent)),
+                    style: const TextStyle(decoration: TextDecoration.none),
+                  ),
+                  ...codeSpans(text, [
+                    if (runs == null || line.text.isEmpty)
+                      (start: indent, end: text.length, token: CodeToken.plain)
+                    else
+                      for (final run in runs)
+                        if (run.end > indent)
+                          (
+                            start: math.max(run.start, indent),
+                            end: run.end,
+                            token: run.token,
+                          ),
+                  ], code),
+                ],
               ),
+              softWrap: false,
+              style: style,
+            ),
           ],
         ),
       ),

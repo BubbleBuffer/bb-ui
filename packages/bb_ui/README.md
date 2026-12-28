@@ -39,18 +39,18 @@ medium: ..., expanded: ...)`.
 ## Layout
 
 `lib/` has one folder per component group (`buttons/`, `choices/`, `canvas/`,
-`code/`, `devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `icons/`,
-`layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`, `search/`
-and `status/`). `foundation/` holds the shared base every group builds on:
+`code/`, `devices/`, `dialogs/`, `editor/`, `fields/`, `foundation/`, `graph/`,
+`icons/`, `layout/`, `lists/`, `menus/`, `motion/`, `navigation/`, `panels/`,
+`search/` and `status/`). `foundation/` holds the shared base every group builds on:
 `Hover`, `Pressable`, `TouchArea`, `selection` and the local intents.
 
 The files at the root of `lib/` are the public libraries: `bb_ui.dart`,
 `tokens.dart`, `chat.dart`, `chat_model.dart`, `chat_fake.dart`,
 `chat_testing.dart`, `search.dart`, `palette.dart`,
-`code.dart`, `code_languages.dart`,
+`code.dart`, `code_editor.dart`, `code_languages.dart`,
 `surface.dart`, `surface_model.dart`, `actions.dart`, `canvas.dart`,
-`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`
-and `feedback_sheet.dart`. Apps import only those public libraries, never a file inside a
+`viewport.dart`, `devices.dart`, `pairing.dart`, `session.dart`, `motion.dart`,
+`feedback_sheet.dart` and `graph.dart`. Apps import only those public libraries, never a file inside a
 group folder; files inside `lib/<group>/` may move between releases.
 
 ## Shape and press
@@ -116,6 +116,9 @@ CodeLanguages(
   child: CodeView(source, title: 'lib/main.dart'),
 )
 ```
+
+`package:bb_ui/code_editor.dart` has `CodeEditor`, the same to write in. It is a
+library of its own, so an app that only shows code does not carry it.
 
 ## Moving artwork
 
@@ -190,6 +193,32 @@ The kit's icons move with the same player. The format's fields are described by
 the types in `packages/bb_web/src/motion/motion-art.ts`; the web kit plays the
 same files with `createMotionArt`. The `sizes` of a file, its outlines for small
 drawings, are left out here.
+
+## Graph editor
+
+`package:bb_ui/graph.dart` edits boxes with arrows between them: states and
+what leads from one to the next. `bb_ui.dart` does not export it.
+
+```dart
+import 'package:bb_ui/graph.dart';
+
+final controller = GraphController(
+  Graph(
+    start: 'off',
+    nodes: [GraphNode(id: 'off', name: 'Off'), GraphNode(id: 'on', name: 'On')],
+    links: [GraphLink(id: 'up', from: 'off', to: 'on', data: 'Tap')],
+  ),
+);
+
+GraphEditor(
+  controller: controller,
+  look: GraphLook(linkLabel: (graph, link) => '${link.data}'),
+  rules: LampRules(), // optional: with it there is "Try"
+);
+```
+
+What a box or an arrow means stays the app's. Everything else, the keys and the
+way it works by touch: [docs/graph.md](../../docs/graph.md).
 
 ## Feedback
 

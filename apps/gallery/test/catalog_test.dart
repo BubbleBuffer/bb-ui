@@ -15,6 +15,9 @@ const _allowlist = {
   'RevealRow': 'scroll plumbing of ListReveal, draws nothing',
   'CodeFindBar': 'the search bar inside CodeView',
   'CodeGutter': 'the line numbers inside CodeView',
+  'CodePane': 'what CodeView and CodeEditor share, draws nothing itself',
+  'CodeKeys': 'the keys above a phone keyboard inside CodeEditor',
+  'CodeSuggestions': 'the list of suggestions inside CodeEditor',
   'ActivityGroupView': 'chat widget shown in the agent gallery app',
   'AgentChatPane': 'chat widget shown in the agent gallery app',
   'AgentComposer': 'chat widget shown in the agent gallery app',
@@ -124,6 +127,8 @@ void main() {
           'fields/field_box.dart',
           'foundation/route_focus.dart',
           'foundation/run_tracker.dart',
+          'graph/graph_map.dart',
+          'graph/graph_panel.dart',
           'icons/icon_motion.dart',
         }.contains(path)) {
           declared.add(widget.name);

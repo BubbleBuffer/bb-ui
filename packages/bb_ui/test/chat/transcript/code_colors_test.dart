@@ -75,7 +75,7 @@ void main() {
                 newStart: 1,
                 lines: [
                   DiffLine(DiffOp.del, '/*'),
-                  DiffLine(DiffOp.del, 'final old = 1;'),
+                  DiffLine(DiffOp.del, '\tfinal old = 1;'),
                   DiffLine(DiffOp.ctx, 'final kept = 1;'),
                 ],
               ),
@@ -84,12 +84,18 @@ void main() {
         ),
       ),
     );
-    final removed = find.text('final old = 1;');
+    final removed = find.text('    final old = 1;');
     final gone = CodeColors.of(
       AppColors.light,
       background: AppColors.light.dangerBg,
     );
-    expect(drawn(tester, removed), {'final old = 1;': gone[CodeToken.comment]});
+    expect(drawn(tester, removed), {
+      '    ': null,
+      'final old = 1;': gone[CodeToken.comment],
+    });
+    // The gap before it is not struck through.
+    final gap = (tester.widget<Text>(removed).textSpan! as TextSpan).children!;
+    expect(gap.first.style!.decoration, TextDecoration.none);
     expect(
       tester.widget<Text>(removed).style!.decoration,
       TextDecoration.lineThrough,
@@ -98,5 +104,21 @@ void main() {
       drawn(tester, find.text('final kept = 1;'))['final'],
       code[CodeToken.keyword],
     );
+  });
+
+  testWidgets('tabs in a block end at their stops', (tester) async {
+    for (final languages in [
+      <CodeLanguage>[],
+      [Languages.dart],
+    ]) {
+      await pumpTranscript(
+        tester,
+        CodeLanguages(
+          languages: languages,
+          child: const CodeBlock('a\tb;\n\tc', language: 'dart'),
+        ),
+      );
+      expect(find.text('a   b;\n    c'), findsOneWidget);
+    }
   });
 }

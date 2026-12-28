@@ -9,6 +9,7 @@ import '../board/board.dart';
 import '../board/board_controller.dart';
 import '../board/comments.dart';
 import '../mockup_tokens.dart';
+import 'app_parts.dart';
 import 'comment_editor.dart';
 import 'screen_view.dart';
 
@@ -165,7 +166,7 @@ class _ScreenFrameState extends State<ScreenFrame> {
         child: MediaQuery(
           data: MediaQuery.of(context).copyWith(size: size),
           child: AppTheme.profile(
-            profile: ThemeProfile.standard,
+            profile: AppParts.profileOf(context),
             dark: _controller.dark,
             density: _controller.device == Device.phone
                 ? Density.touch

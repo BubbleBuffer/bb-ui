@@ -53,12 +53,14 @@ Map<String, Mode> _modes({String keywords = '', String types = ''}) {
 final CodeLanguage javascript = Grammar(
   'JavaScript',
   aliases: const ['javascript', 'js', 'jsx', 'mjs', 'cjs', 'node'],
+  typing: const CodeTyping(comment: '//', quotes: '"\'`'),
   _modes(),
 );
 
 final CodeLanguage typescript = Grammar(
   'TypeScript',
   aliases: const ['typescript', 'ts', 'tsx', 'mts', 'cts'],
+  typing: const CodeTyping(comment: '//', quotes: '"\'`'),
   _modes(
     keywords: _typeKeywords,
     types: 'any bigint boolean never number object string symbol unknown',

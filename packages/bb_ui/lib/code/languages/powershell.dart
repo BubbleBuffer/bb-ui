@@ -39,6 +39,7 @@ final List<Rule> _code = [
 final CodeLanguage powershell = Grammar(
   'PowerShell',
   aliases: const ['powershell', 'pwsh', 'ps1', 'psm1', 'psd1'],
+  typing: const CodeTyping(comment: '#'),
   ignoreCase: true,
   {
     'root': Mode(_code),

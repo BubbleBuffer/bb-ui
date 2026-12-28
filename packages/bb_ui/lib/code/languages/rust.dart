@@ -5,6 +5,7 @@ import 'parts.dart';
 final CodeLanguage rust = Grammar(
   'Rust',
   aliases: const ['rust', 'rs'],
+  typing: const CodeTyping(comment: '//', quotes: '"'),
   {
     'root': Mode([
       lineComment,
