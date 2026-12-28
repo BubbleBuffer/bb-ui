@@ -637,6 +637,7 @@ class _AgentChatPaneState extends State<AgentChatPane> {
       onOpenOutput: a.onOpenOutput,
       onOpenChild: a.onOpenChild,
       onLinkTap: a.onLinkTap,
+      onPathTap: a.onPathTap,
       onRefTap: a.onRefTap,
       onViewContext: widget.onOpenContext ?? a.onViewContext,
       onAnswerChildQuestion: _caps.has(KitCapability.answerChildQuestion)

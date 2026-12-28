@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.50.0
 
 - `CodeEditor` turns off keyboard suggestions and auto-capitalisation.
 - `NoticeBanner.message` is optional; without a message the title and actions share a wrapping row.
 - `RailLayout.backCloses` (default false) makes system Back close a rail sheet that lies over the page; `AgentWorkbench` passes true to close its compact workspace and rail sheets before the route pops, and wide layouts leave Back alone.
+- `AgentChatPane` passes `TranscriptActions.onPathTap` on, so a path pressed in a chat reaches the app.
 - `FileBrowser` shows an Up button before the crumbs when `up` is given, disabled at the top.
 
 ## 0.49.0

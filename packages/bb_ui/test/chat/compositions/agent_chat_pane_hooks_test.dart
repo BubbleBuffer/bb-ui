@@ -1,5 +1,5 @@
 // AgentChatPane passes the host's transcript hooks through: the item builder,
-// the activity summary and footer, and the edit-row open flag.
+// the activity summary and footer, the edit-row open flag and path taps.
 
 import 'package:bb_ui/chat.dart';
 import 'package:bb_ui/chat_fake.dart';
@@ -64,5 +64,26 @@ void main() {
       ),
     );
     expect(find.textContaining('Host summary'), findsWidgets);
+  });
+
+  testWidgets('a path tapped in the prose reaches the app', (tester) async {
+    final s = await playedBackend(tester);
+    final calls = <(String, int?)>[];
+    await pumpApp(
+      tester,
+      AgentChatPane(
+        backend: s.backend,
+        chatId: quotaChatId,
+        now: s.clock.now(),
+        transcriptActions: TranscriptActions(
+          onPathTap: (path, line) => calls.add((path, line)),
+        ),
+      ),
+    );
+    final transcript = tester.widget<TranscriptList>(
+      find.byType(TranscriptList),
+    );
+    transcript.actions.onPathTap!('lib/app.dart', 12);
+    expect(calls, [('lib/app.dart', 12)]);
   });
 }
