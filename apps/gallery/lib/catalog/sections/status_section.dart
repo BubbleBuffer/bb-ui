@@ -99,8 +99,7 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
     also: const ['DismissScope'],
     summary:
         'An inline message that says what happened, what is still true and '
-        'the next step. Without a message, its title and actions share one '
-        'row.',
+        'the next step. Without a message, title and actions share one row.',
   ),
   CatalogEntry(
     'EmptyState',
