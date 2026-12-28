@@ -8,10 +8,12 @@ import 'dart:math' as math;
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/motion.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'mascot.dart';
+import 'mascot_day.dart';
 import 'mascot_tokens.dart';
 
 /// Makes the [MascotView] it is given to do something once.
@@ -24,6 +26,11 @@ class MascotController {
 
   /// A short moment of joy, the same way as the [trick].
   void happy() => _view?._act('happy');
+
+  /// Walks along the edge until it is [x] right of where it was put, then goes
+  /// back to its pose. True when it got there, false when something else came in
+  /// between.
+  Future<bool> walkTo(double x) => _view?.walkTo(x) ?? Future.value(false);
 }
 
 /// A mascot. It goes to its [pose] when that changes, by the way a cat takes.
@@ -36,6 +43,7 @@ class MascotView extends StatefulWidget {
     super.key,
     this.mascot,
     this.pose = MascotPose.sitting,
+    this.day,
     this.facing = MascotFacing.left,
     required this.size,
     this.controller,
@@ -45,13 +53,17 @@ class MascotView extends StatefulWidget {
     this.semanticLabel,
     this.named = false,
   }) : assert(
-         onTap == null || semanticLabel != null || named,
+         (onTap == null && day == null) || semanticLabel != null || named,
          'What can be tapped needs a semanticLabel, or to be named.',
        );
 
   /// Which one; null for the one that fits the theme.
   final Mascot? mascot;
   final MascotPose pose;
+
+  /// Has it choose its pose by itself, instead of [pose]. It can then be tapped
+  /// also without [onTap], which wakes it.
+  final MascotDay? day;
 
   /// Which way it stands and walks.
   final MascotFacing facing;
@@ -82,16 +94,23 @@ class MascotView extends StatefulWidget {
   State<MascotView> createState() => _MascotViewState();
 }
 
-class _MascotViewState extends State<MascotView> {
+class _MascotViewState extends State<MascotView>
+    with SingleTickerProviderStateMixin
+    implements DayMascot {
   /// Read once and kept.
   static final _arts = <Mascot, MotionArt>{};
 
   final _art = MotionArtController();
   Mascot? _mascot;
-  bool _reduced = false;
+  bool _reduced = false, _focused = false;
+
+  /// Its day, when it has one, and the pose it is to have.
+  DayKeeper? _day;
+  MascotPose get _pose => _day?.pose ?? widget.pose;
+  double? _around;
 
   /// What it does now, what comes after, and what it waits for in between.
-  late Step _now = Step(widget.pose.stance, widget.facing);
+  late Step _now = Step(_pose.stance, widget.facing);
   List<Step> _next = const [];
   Timer? _hold;
 
@@ -101,11 +120,20 @@ class _MascotViewState extends State<MascotView> {
   Timer? _nudges;
   Offset? _pointer;
 
+  /// Where it goes on foot, how far it is from its place, and how fast it is,
+  /// from -1 to 1.
+  ({double to, Completer<bool> arrived})? _trip;
+  final _x = ValueNotifier<double>(0);
+  double _pace = 0;
+  late final Ticker _walk = createTicker(_travel);
+  Duration _last = Duration.zero;
+
   @override
   void initState() {
     super.initState();
     widget.controller?._view = this;
     if (widget.followPointer) _follow();
+    if (widget.day case final day?) _day = DayKeeper(day, this);
   }
 
   @override
@@ -113,10 +141,20 @@ class _MascotViewState extends State<MascotView> {
     super.didChangeDependencies();
     _choose();
     final reduced = Motion.of(context).reduced;
+    _day?.still = reduced;
+    if (_day case final day?) {
+      final around = MediaQuery.maybeSizeOf(context)?.width;
+      if (_around != null && _around != around) day.moved();
+      _around = around;
+    }
     if (reduced && !_reduced) {
       _hold?.cancel();
+      if (_trip case final trip?) {
+        _x.value = trip.to;
+        _stay(true);
+      }
       _next = const [];
-      _now = Step(_petted ? Stance.petted : widget.pose.stance, widget.facing);
+      _now = Step(_petted ? Stance.petted : _pose.stance, widget.facing);
     }
     _reduced = reduced;
   }
@@ -132,16 +170,28 @@ class _MascotViewState extends State<MascotView> {
       widget.followPointer ? _follow() : _unfollow();
     }
     _choose();
-    final turned = widget.pose.stance.sided && old.facing != widget.facing;
-    if (!_petted && (old.pose != widget.pose || turned)) _go(_toPose(_now));
+    final was = _day?.pose ?? old.pose;
+    if (widget.day case final day?) {
+      _day ??= DayKeeper(day, this)..still = _reduced;
+      _day!.day = day;
+    } else {
+      _day?.dispose();
+      _day = null;
+    }
+    final turned = _pose.stance.sided && old.facing != widget.facing;
+    if (was != _pose || turned) follow();
   }
 
   @override
   void dispose() {
     if (widget.controller?._view == this) widget.controller?._view = null;
     if (widget.followPointer) _unfollow();
+    _day?.dispose();
     _hold?.cancel();
     _nudges?.cancel();
+    _stay();
+    _walk.dispose();
+    _x.dispose();
     super.dispose();
   }
 
@@ -162,7 +212,13 @@ class _MascotViewState extends State<MascotView> {
   // ---- From pose to pose.
 
   List<Step> _toPose(Step from) =>
-      wayTo(widget.pose.stance, widget.facing, from: from);
+      wayTo(_pose.stance, widget.facing, from: from);
+
+  @override
+  void follow() {
+    // While it is petted or on its way it goes there afterwards.
+    if (!_petted && _trip == null) _go(_toPose(_now));
+  }
 
   /// Starts on new [steps]; what was on its way is dropped.
   void _go(List<Step> steps) {
@@ -200,14 +256,89 @@ class _MascotViewState extends State<MascotView> {
   /// Sits up, does it, and goes back to its pose.
   void _act(String action) {
     if (_reduced || _petted) return;
+    _stay();
     final sitting = MascotPose.sitting.stance;
     final there = wayTo(sitting, _now.facing, from: _now);
     final act = Step(sitting, _now.facing, action: action);
     _go([
       ...there.take(there.length - 1),
       act,
-      if (widget.pose != MascotPose.sitting) ..._toPose(act),
+      if (_pose != MascotPose.sitting) ..._toPose(act),
     ]);
+  }
+
+  // ---- Walking somewhere.
+
+  @override
+  double get away => _x.value;
+
+  @override
+  Rect? get place => switch (context.findRenderObject()) {
+    final RenderBox box when box.hasSize =>
+      box.localToGlobal(Offset.zero) & box.size,
+    _ => null,
+  };
+
+  @override
+  Future<bool> walkTo(double x) {
+    _stay();
+    if (_reduced || (x - _x.value).abs() < 1) {
+      _x.value = x;
+      return Future.value(true);
+    }
+    final trip = _trip = (to: x, arrived: Completer<bool>());
+    final facing = x > _x.value ? MascotFacing.right : MascotFacing.left;
+    _go(wayTo(MascotPose.walking.stance, facing, from: _now));
+    if (!_walk.isActive) {
+      _last = Duration.zero;
+      unawaited(_walk.start());
+    }
+    return trip.arrived.future;
+  }
+
+  /// Ends its trip where it is.
+  void _stay([bool arrived = false]) {
+    final trip = _trip;
+    _trip = null;
+    trip?.arrived.complete(arrived);
+  }
+
+  @override
+  void goHome() {
+    _stay();
+    _pace = 0;
+    _x.value = 0;
+    _go([Step(_pose.stance, widget.facing)]);
+  }
+
+  void _travel(Duration at) {
+    final seconds = math.min(
+      (at - _last).inMicroseconds / Duration.microsecondsPerSecond,
+      Walks.longestFrame,
+    );
+    _last = at;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final velocity = Walks.speed * box.size.width / MascotUnits.side;
+    final side = _now.facing == MascotFacing.right ? 1.0 : -1.0;
+    final walks = _now.stance == MascotPose.walking.stance;
+    if (_trip case (:final to, arrived: _)
+        when walks && (to - _x.value) * side <= velocity * Walks.slowing) {
+      _stay(true);
+      _go(_toPose(_now));
+    }
+    // Steps get longer and shorter in the time the walk takes to come and go,
+    // so the paws do not slide.
+    final by = seconds / Walks.ramp;
+    final wanted = _trip != null && walks ? side : 0.0;
+    _pace += (wanted - _pace).clamp(-by, by);
+    final size = _pace.abs();
+    if (size > 0) {
+      final eased = size * size * (3 - 2 * size);
+      _x.value += _pace.sign * eased * velocity * seconds;
+    } else if (_trip == null) {
+      _walk.stop();
+    }
   }
 
   // ---- Hands.
@@ -216,6 +347,7 @@ class _MascotViewState extends State<MascotView> {
 
   void _down(MotionArtTouch touch) {
     _touch = touch;
+    if (_touched) _day?.hold();
     _nudge(1);
   }
 
@@ -231,11 +363,19 @@ class _MascotViewState extends State<MascotView> {
     widget.onTap?.call();
   }
 
+  /// A key press: there is no part to touch, so it does its trick.
+  void _pressed() {
+    _day?.busy();
+    _act('trick');
+    widget.onTap?.call();
+  }
+
   void _held() {
     if (_touch?.chain != null) {
       _nudges = Timer.periodic(Tail.nudges, (_) => _nudge(Tail.nudge));
     } else if (_touched) {
       _petted = true;
+      _stay();
       _go(wayTo(Stance.petted, _now.facing, from: _now));
     }
   }
@@ -271,7 +411,7 @@ class _MascotViewState extends State<MascotView> {
     final box = context.findRenderObject();
     if (pointer == null || box is! RenderBox || !box.hasSize) return;
     final middle = box.size.center(Offset.zero).dx;
-    final eyes = Offset(middle, box.size.height * Eyes.level);
+    final eyes = Offset(middle + _x.value, box.size.height * Eyes.level);
     final way = pointer - box.localToGlobal(eyes);
     final far = way.distance;
     if (_now.stance.blind || far == 0) {
@@ -284,12 +424,18 @@ class _MascotViewState extends State<MascotView> {
 
   @override
   Widget build(BuildContext context) {
-    final MascotView(:size, :onTap, :interactive) = widget;
+    final MascotView(:size, :onTap, :day, :interactive) = widget;
     final art = _arts[_mascot];
     if (art == null) return SizedBox.square(dimension: size);
-    final tappable = interactive && onTap != null;
+    final tappable = interactive && (onTap != null || day != null);
     final label =
         widget.semanticLabel ?? (widget.named ? _mascot?.label : null);
+    Widget placed(Widget mascot) => ValueListenableBuilder(
+      valueListenable: _x,
+      builder: (_, x, child) =>
+          Transform.translate(offset: Offset(x, 0), child: child),
+      child: mascot,
+    );
     final Widget view = MotionArtView(
       art: art,
       state: _now.state,
@@ -300,19 +446,57 @@ class _MascotViewState extends State<MascotView> {
       height: size,
       semanticLabel: tappable ? null : label,
     );
-    if (!interactive) return IgnorePointer(child: view);
-    return Semantics(
-      button: tappable ? true : null,
-      label: tappable ? label : null,
-      onTap: tappable ? onTap : null,
-      child: GestureDetector(
-        excludeFromSemantics: true,
-        onTap: _tapped,
-        onLongPressStart: (_) => _held(),
-        onLongPressEnd: (_) => _letGo(),
-        onLongPressCancel: _letGo,
-        child: view,
+    if (!interactive) return placed(IgnorePointer(child: view));
+    final Widget touched = GestureDetector(
+      excludeFromSemantics: true,
+      onTap: _tapped,
+      onLongPressStart: (_) => _held(),
+      onLongPressEnd: (_) => _letGo(),
+      onLongPressCancel: _letGo,
+      child: view,
+    );
+    if (!tappable) return placed(touched);
+    return placed(
+      Semantics(
+        button: true,
+        label: label,
+        onTap: _pressed,
+        child: FocusableActionDetector(
+          onShowFocusHighlight: (shown) => setState(() => _focused = shown),
+          shortcuts: const {
+            SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+            SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+          },
+          actions: {
+            ActivateIntent: CallbackAction<ActivateIntent>(
+              onInvoke: (_) => _pressed(),
+            ),
+          },
+          child: CustomPaint(
+            foregroundPainter: _focused
+                ? _FocusFrame(context.colors.focus)
+                : null,
+            child: touched,
+          ),
+        ),
       ),
     );
   }
+}
+
+class _FocusFrame extends CustomPainter {
+  const _FocusFrame(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawRect(
+    Offset.zero & size,
+    Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = Stroke.bold,
+  );
+
+  @override
+  bool shouldRepaint(_FocusFrame old) => old.color != color;
 }
