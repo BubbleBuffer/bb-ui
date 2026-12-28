@@ -135,9 +135,6 @@ class _ContextPaneState extends State<ContextPane> {
   final _detailScroll = ScrollController();
   final _eventsScroll = ScrollController();
 
-  // The list and the detail keep their place when the pane gets wider or
-  // narrower.
-  final _nowKey = GlobalKey(), _detailKey = GlobalKey();
   Timer? _flashTimer;
   int _lastRequest = 0;
 
@@ -372,11 +369,11 @@ class _ContextPaneState extends State<ContextPane> {
             (_) => _ensureText(selectedId),
           );
         }
-        final summary = selectedId == null
+        final detailId = _selected ?? _defaultSelection(view);
+        final summary = detailId == null
             ? null
-            : _full[selectedId] ?? details?.summary(selectedId);
+            : _full[detailId] ?? details?.summary(detailId);
         final list = SingleChildScrollView(
-          key: _nowKey,
           controller: _nowScroll,
           padding: const EdgeInsets.fromLTRB(
             Space.md,
@@ -394,10 +391,14 @@ class _ContextPaneState extends State<ContextPane> {
             flashToken: _flashToken,
           ),
         );
-        Widget detail({bool back = false}) => summary == null || details == null
+        final detailWidth = (width * KitSizes.contextDetail.share).clamp(
+          KitSizes.contextDetail.min,
+          KitSizes.contextDetail.max,
+        );
+        final open = _detailOpen && summary != null;
+        final detail = summary == null || details == null
             ? const SizedBox.shrink()
             : SingleChildScrollView(
-                key: _detailKey,
                 controller: _detailScroll,
                 child: ContextDetail(
                   key: ValueKey('context-detail-${summary.id}'),
@@ -408,44 +409,44 @@ class _ContextPaneState extends State<ContextPane> {
                   loading:
                       widget.loadSummary != null &&
                       !_full.containsKey(summary.id),
-                  onBack: back ? _back : null,
+                  onBack: !wide && open ? _back : null,
                   onGoEpisode: _goEpisode,
                 ),
               );
-        final open = _detailOpen && summary != null;
         return _tabpanel(
           'What the model sees now',
-          wide
-              ? Row(
-                  children: [
-                    Expanded(child: list),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        border: Border(
-                          left: BorderSide(
-                            color: context.bb.colors.borderSubtle,
-                          ),
+          Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                right: wide ? detailWidth : 0,
+                child: Parked(parked: !wide && open, child: list),
+              ),
+              Positioned(
+                left: wide ? null : 0,
+                top: 0,
+                bottom: 0,
+                right: 0,
+                width: wide ? detailWidth : null,
+                child: Parked(
+                  parked: !wide && !open,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        left: BorderSide(
+                          color: context.bb.colors.borderSubtle,
                         ),
-                      ),
-                      child: SizedBox(
-                        width: (width * KitSizes.contextDetail.share).clamp(
-                          KitSizes.contextDetail.min,
-                          KitSizes.contextDetail.max,
-                        ),
-                        child: summary == null
-                            ? const SizedBox.shrink()
-                            : detail(),
                       ),
                     ),
-                  ],
-                )
-              : Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Parked(parked: open, child: list),
-                    if (open) detail(back: true),
-                  ],
+                    child: detail,
+                  ),
                 ),
+              ),
+            ],
+          ),
         );
       case ContextTab.history:
         return _tabpanel(
