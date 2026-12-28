@@ -791,6 +791,43 @@ class _RenderSegmentedLayout extends RenderBox
   }
 
   @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) =>
+      defaultComputeDistanceToHighestActualBaseline(baseline);
+
+  @override
+  double? computeDryBaseline(
+    BoxConstraints constraints,
+    TextBaseline baseline,
+  ) {
+    final all = _all;
+    if (all.isEmpty) return null;
+    final width = _widthIn(constraints);
+    if (!_fits(all, width)) {
+      return all.first.getDryBaseline(
+        BoxConstraints.tightFor(width: width),
+        baseline,
+      );
+    }
+    final widths = _rowWidths(all, width);
+    final places = [
+      for (final width in widths) BoxConstraints.tightFor(width: width),
+    ];
+    final heights = [
+      for (final (i, child) in all.indexed)
+        child.getDryLayout(places[i]).height,
+    ];
+    final height = heights.reduce(math.max);
+    double? highest;
+    for (final (i, child) in all.indexed) {
+      final own = child.getDryBaseline(places[i], baseline);
+      if (own == null) continue;
+      final down = (height - heights[i]) / 2 + own;
+      highest = highest == null ? down : math.min(highest, down);
+    }
+    return highest;
+  }
+
+  @override
   void performLayout() {
     final all = _all;
     final width = _widthIn(constraints);

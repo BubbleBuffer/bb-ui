@@ -296,6 +296,28 @@ void main() {
     expect(labelAt('Only on Wi-Fi').center.dy, closeTo(y, 0.1));
     expect(labelAt('Always ask').center.dy, closeTo(y, 0.1));
 
+    // A name beside it stands on the same line of text.
+    t.view.physicalSize = const Size(900, 480);
+    await _pump(
+      t,
+      IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [const Text('Sync', maxLines: 1), segmented()],
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    double lineOf(String text) {
+      final box = t.renderObject<RenderBox>(find.text(text));
+      return box.localToGlobal(Offset.zero).dy +
+          box.getDryBaseline(box.constraints, TextBaseline.alphabetic)!;
+    }
+
+    expect(lineOf('Sync'), closeTo(lineOf('Automatic'), 1));
+
     t.view.physicalSize = const Size(600, 480);
     await _pump(t, IntrinsicWidth(child: segmented()), textScale: 1.5);
     await t.pumpAndSettle();
