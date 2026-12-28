@@ -15,9 +15,12 @@ import '../dialogs/modal.dart';
 import '../fields/field.dart';
 import '../fields/settings_fields.dart';
 import '../foundation/pressable.dart';
+import '../foundation/tone_scope.dart';
 import '../icons/icons.dart';
+import '../layout/card_rows.dart';
 import '../layout/layout.dart';
 import '../layout/lines.dart';
+import '../layout/width_rows.dart';
 import '../panels/settings_panels.dart';
 import '../status/feedback.dart';
 import '../status/progress_bar.dart';
@@ -111,6 +114,10 @@ Widget _buildNode(
   if (node is SectionNode) return _section(context, node, firstOfSurface);
   if (node is RowNode) return _row(context, node);
   if (node is CardNode) return _card(context, node);
+  if (node is GridNode) return _grid(context, node);
+  if (node is SplitNode) return _split(context, node);
+  if (node is StatNode) return _stat(context, node);
+  if (node is TileNode) return _tile(context, node);
   if (node is ListNode) return _list(context, node);
   if (node is FactsNode) return _facts(context, node);
   if (node is TextNode) return _text(context, node);
@@ -174,7 +181,12 @@ Widget _row(BuildContext context, RowNode node) => SettingsRow(
   trailing: node.trailing == null ? null : _buildNode(context, node.trailing!),
 );
 
-Widget _card(BuildContext context, CardNode node) {
+Widget _card(BuildContext context, CardNode node) => _toned(
+  node.tone,
+  (context) => _box(context, _cardParts(context, node), tone: node.tone),
+);
+
+List<Widget> _cardParts(BuildContext context, CardNode node) {
   final c = context.colors;
   final children = <Widget>[];
   if (node.title != null || node.detail != null) {
@@ -218,7 +230,197 @@ Widget _card(BuildContext context, CardNode node) {
       ),
     );
   }
-  return _box(context, children);
+  return children;
+}
+
+// The nodes in rows by the room there is. A part with a frame is as high as its
+// row; any other keeps its height, at the top.
+Widget _grid(BuildContext context, GridNode node) => CardRows(
+  gap: Space.md,
+  wide: {
+    for (final (i, child) in node.children.indexed)
+      if (child case CardNode(wide: true) || TileNode(wide: true)) i,
+  },
+  children: [
+    for (final child in node.children)
+      if (child
+          case CardNode() ||
+              StatNode() ||
+              TileNode() ||
+              ListNode() ||
+              TableNode() ||
+              ChecklistNode())
+        _slot(_buildNode(context, child))
+      else
+        Column(
+          key: child is FieldNode ? _FieldKey(child.id) : null,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: _stack(context, [child], surface: true),
+        ),
+  ],
+);
+
+Widget _split(BuildContext context, SplitNode node) {
+  final groups = [
+    for (final nodes in [node.main, node.side])
+      if (nodes.isNotEmpty)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: _stack(context, nodes, surface: true),
+        ),
+  ];
+  return WidthRows(
+    plan: _SplitPlan(groups.length),
+    gap: Space.md,
+    // A section brings no space of its own when it comes first.
+    runGap: node.side.firstOrNull is SectionNode ? Space.xl : Space.md,
+    level: false,
+    children: groups,
+  );
+}
+
+// The main group has three fifths of the room, once the other one's two fifths
+// are wide enough for a card.
+class _SplitPlan extends RowPlan {
+  const _SplitPlan(this.count);
+  final int count;
+
+  static const _main = 3, _side = 2;
+
+  @override
+  int columns(double width) =>
+      (width - Space.md) * _side / (_main + _side) >= Widths.card ? count : 1;
+
+  @override
+  List<List<int>> rows(int columns) {
+    final all = [for (var i = 0; i < count; i++) i];
+    return columns > 1
+        ? [all]
+        : [
+            for (final i in all) [i],
+          ];
+  }
+
+  @override
+  int share(int child) => child == 0 ? _main : _side;
+
+  @override
+  bool operator ==(Object other) => other is _SplitPlan && other.count == count;
+
+  @override
+  int get hashCode => count;
+}
+
+Tone _toneOf(SurfaceTone tone) => switch (tone) {
+  SurfaceTone.neutral => Tone.neutral,
+  SurfaceTone.apricot => Tone.apricot,
+  SurfaceTone.sun => Tone.sun,
+  SurfaceTone.moss => Tone.moss,
+  SurfaceTone.sky => Tone.sky,
+  SurfaceTone.lilac => Tone.lilac,
+  SurfaceTone.paw => Tone.paw,
+};
+
+// What stands on a tone reads there.
+Widget _toned(SurfaceTone tone, WidgetBuilder builder) => ToneScope(
+  tone: _toneOf(tone),
+  child: Builder(builder: builder),
+);
+
+Widget _stat(BuildContext context, StatNode node) => MergeSemantics(
+  child: _toned(node.tone, (context) {
+    final c = context.colors;
+    final ty = context.type;
+    final value = Text(
+      node.value,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: tsDisplay(ty.h1, c.textPrimary, weight: Weight.displayStrong),
+    );
+    return _box(context, tone: node.tone, [
+      Padding(
+        padding: const EdgeInsets.all(Space.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.xxs,
+          children: [
+            Text(
+              node.label,
+              style: ts(ty.uiSmall, c.textSecondary, weight: Weight.strong),
+            ),
+            if (node.status == null)
+              value
+            else
+              InlineOrStacked(
+                main: value,
+                trailing: _status(context, node.status!),
+              ),
+            if (node.detail != null)
+              Text(
+                node.detail!,
+                style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
+              ),
+          ],
+        ),
+      ),
+    ]);
+  }),
+);
+
+Widget _tile(BuildContext context, TileNode node) {
+  final outer = context.colors;
+  final t = outer.tone(_toneOf(node.tone));
+  final selected = node.tone == SurfaceTone.neutral
+      ? outer.bgSelectedBlock
+      : t.pressed;
+  final content = _toned(
+    node.tone,
+    (context) => _listItemContent(
+      context,
+      ListItem(
+        id: node.id,
+        title: node.title,
+        detail: node.detail,
+        icon: node.icon,
+        status: node.status,
+      ),
+      strong: true,
+    ),
+  );
+  if (!node.tappable) {
+    return KeyedSubtree(
+      key: ValueKey(node.id),
+      child: _box(
+        context,
+        tone: node.tone,
+        color: node.selected ? selected : null,
+        [Padding(padding: const EdgeInsets.all(Space.md), child: content)],
+      ),
+    );
+  }
+  return Pressable(
+    key: ValueKey(node.id),
+    intent: SurfaceIntent(node.id),
+    control: Pressable,
+    controlKey: ValueKey(node.id),
+    label: node.title,
+    selected: node.selected,
+    held: node.selected,
+    selectedColor: selected,
+    background: t.fill,
+    hoverBackground: t.hover,
+    pressedBackground: t.pressed,
+    touchTarget: false,
+    borderRadius: context.shape.field,
+    border: Border.all(color: outer.edge, width: Stroke.regular),
+    depth: Blocks.depth,
+    padding: const EdgeInsets.all(Space.md),
+    builder: (context, state) =>
+        Opacity(opacity: state.enabled ? 1 : Alpha.muted, child: content),
+  );
 }
 
 Widget _list(BuildContext context, ListNode node) {
@@ -236,11 +438,19 @@ Widget _list(BuildContext context, ListNode node) {
   return _box(context, children);
 }
 
-Widget _box(BuildContext context, List<Widget> children) {
+Widget _box(
+  BuildContext context,
+  List<Widget> children, {
+  SurfaceTone tone = SurfaceTone.neutral,
+  Color? color,
+}) {
   final c = context.colors;
   return Container(
     clipBehavior: Clip.antiAlias,
     decoration: BlockDecoration(
+      color:
+          color ??
+          (tone == SurfaceTone.neutral ? null : c.tone(_toneOf(tone)).fill),
       border: Border.all(color: c.border),
       borderRadius: context.shape.field,
     ),
@@ -285,7 +495,11 @@ Widget _listItem(BuildContext context, ListItem item) {
   );
 }
 
-Widget _listItemContent(BuildContext context, ListItem item) {
+Widget _listItemContent(
+  BuildContext context,
+  ListItem item, {
+  bool strong = false,
+}) {
   final c = context.colors;
   final ty = context.type;
   final icon = _ico(item.icon);
@@ -297,7 +511,11 @@ Widget _listItemContent(BuildContext context, ListItem item) {
         item.title,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: ts(ty.item, c.textPrimary, weight: Weight.regular),
+        style: ts(
+          ty.item,
+          c.textPrimary,
+          weight: strong ? Weight.strong : Weight.regular,
+        ),
       ),
       if (item.detail != null)
         Text(

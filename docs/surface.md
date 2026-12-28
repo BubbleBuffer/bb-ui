@@ -10,7 +10,7 @@ Flutter, is `package:bb_ui/surface_model.dart`.
 - The description holds finished values: no expressions, conditions, bindings
   or templates. The owner computes and sends a new description when something
   changes.
-- The description says what is shown, never colours, sizes or positions.
+- The description says what is shown, never colour values, sizes or positions.
 - Compose existing kit widgets only. Draw no new control, and use tokens only,
   with no loose numbers.
 - Nothing in a description can crash the app. A wrong or unknown node becomes
@@ -40,7 +40,11 @@ the node below.
 |---|---|---|---|
 | `section` | `SectionNode` | `title`, `action?` (button), `children` | `SettingsHeading(top: Space.xl unless first child of the surface)` then children |
 | `row` | `RowNode` | `label`, `description?`, `stacked=false`, `trailing?` (node) | `SettingsRow` |
-| `card` | `CardNode` | `title?`, `detail?`, `children` | bordered box: `c.border`, radius `context.shape.field`, children separated by `HLine`, each padded `Space.md` |
+| `card` | `CardNode` | `title?`, `detail?`, `children`, `tone=neutral`, `wide=false` | bordered box: `c.border`, radius `context.shape.field`, children separated by `HLine`, each padded `Space.md` |
+| `grid` | `GridNode` | `children` | `CardRows`; see Using the room |
+| `split` | `SplitNode` | `main` (nodes), `side` (nodes) | two columns where both fit, `main` first and wider; else `main` above `side` |
+| `stat` | `StatNode` | `label`, `value` (text or number), `detail?`, `status?` (`StatusNode`), `tone=neutral` | same bordered box; the value large, in the display face |
+| `tile` | `TileNode` | `id`, `title`, `detail?`, `icon?`, `status?` (`StatusNode`), `tappable=false`, `selected=false`, `tone=neutral`, `wide=false` | same bordered box, or a raised `Pressable` when `tappable` |
 | `list` | `ListNode` | `items: [ListItem]`, `empty?` (`EmptyNode`) | same bordered box; one row per item; the empty node when items is empty |
 | `facts` | `FactsNode` | `items: [{label, value, copy=false}]` | `KeyValueRow` (`CopyableText` inline when `copy`) |
 | `table` | `TableNode` | `columns: [TableColumn]` (1 to 8), `rows: [[text]]` (at most 200, each as long as `columns`) | same bordered box as `list`; `Table` with header, dividers and cells of at most two lines |
@@ -83,6 +87,63 @@ out; the rest of the checklist stays.
 `neutral` → `neutral`, `good` → `positive`, `warning` → `attention`, `danger` →
 `danger`.
 
+`tone` on a `card`, `stat` or `tile` is the name of one of the kit's tones:
+`neutral`, `apricot`, `sun`, `moss`, `sky`, `lilac` or `paw`. It tells parts
+apart and is decoration: it never carries a meaning alone, so a state also has a
+word, such as a `status`.
+
+## Using the room
+
+A description names what belongs together, never columns, widths or breakpoints.
+The view looks at its own width, so one description fits a chat column, a phone,
+a web page and a window that is being resized.
+
+- `grid` puts its children in rows of two, and of three where they fit, or below
+  each other where two don't fit. Every row is filled and the order stays. A
+  `card` or `tile` with `wide: true` has a row to itself; any other node counts
+  as not wide, and `wide` outside a grid does nothing.
+- `split` is for two groups of which one goes with the other: a form and its
+  summary, a list and the details.
+- `stat` is made for a grid: one number or short value with its label.
+- `tile` is a card that stands for one thing. It has no picture: a description
+  cannot carry one yet.
+
+They can stand in each other, with the room they have there. A field keeps its
+draft and the focus while the width changes. Depth and the number of parts count
+as for every other node.
+
+An app from before these parts draws an `UnknownNode` for them, without their
+children. Give a node a `fallback` for it:
+
+```json
+{
+  "type": "grid",
+  "fallback": "48 builds today, 45 passed.",
+  "children": [
+    {"type": "stat", "label": "Builds today", "value": 48},
+    {
+      "type": "stat",
+      "label": "Passed",
+      "value": "94 %",
+      "status": {"type": "status", "text": "Good", "tone": "good"},
+      "tone": "moss"
+    },
+    {
+      "type": "card",
+      "title": "Build time",
+      "wide": true,
+      "children": [{"type": "chart", "values": [231, 219, 204, 192]}]
+    },
+    {"type": "tile", "id": "tests", "title": "Slow tests", "tappable": true},
+    {"type": "tile", "id": "machines", "title": "Machines", "tappable": true}
+  ]
+}
+```
+
+`packages/bb_ui/test/surface_examples/` has panels to test a sender against: in
+`valid/` each is read whole and written back as it was, and in `wrong/` every
+node of `children` becomes an `UnknownNode` with its `fallback`.
+
 ## Inputs and keys
 
 `SurfaceView` is a `Column` (`crossAxisAlignment.stretch`,
@@ -91,7 +152,7 @@ around it does that. Rows and sections bring their own space; every other node
 gets a `Space.md` gap above it unless it comes first. A control's `id` is the key tests and agents address:
 
 - `ValueKey('<id>')` on a toggle, menu choice, button, field input
-  (`fieldKey`), list item and checklist item.
+  (`fieldKey`), list item, checklist item and tile.
 - Segmented options: `ValueKey('<id>-<value>')`.
 - Field: `ValueKey('<id>-save')`, `ValueKey('<id>-cancel')` and
   `ValueKey('<id>-error')`.
@@ -110,7 +171,7 @@ kit's normal disabled look by placing an `Actions` with a disabled
 - Choice (segmented or menu): `SurfaceIntent(id, optionValue)`
 - Field save: `SurfaceIntent(id, trimmedText)`
 - Button: `SurfaceIntent(id, value)`
-- List item tap: `SurfaceIntent(id, null)`
+- List item or tile tap: `SurfaceIntent(id, null)`
 
 A button with `confirm` calls `showConfirm` first and sends the intent only
 when confirmed.

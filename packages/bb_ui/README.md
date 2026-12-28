@@ -91,7 +91,11 @@ block, and the status colours are not tones.
   wider. The page keeps its state when that changes. The places are one tab stop
   and the arrow keys open them. `leading` and `trailing` stand in the rail.
 - `TileGrid` puts as many columns as fit, and two on a phone. The child at
-  `wide` takes two; where that would leave a hole, the next tile moves up.
+  `wide` takes two; where that would leave a hole, the next tile moves up. Its
+  tiles are all of one height.
+- `CardRows` is for cards as high as what is in them: rows of one, two or three
+  by its own width, with a row to itself for each card in `wide`. The order never
+  changes, and a card keeps what is typed in it when the width does.
 - `Tile` has a picture, a title, a status and a `menu` (the button in its corner,
   a long press and a right click). `PartTile` is the small one, and `AddTile` the
   dashed place for a new one.

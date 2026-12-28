@@ -61,6 +61,7 @@ others but the pictures in the folder, listens on 127.0.0.1 only, and refuses a 
     picture to a circle.
   - The box stays on the list. A picture that is not there is a mistake on the
     board, and the dashed area stays.
+- `SurfaceView`'s `grid` and `split` work here too, without a box in them.
 - **`columns`** puts two or three groups side by side in a wide window and below
   each other on a phone. It is a part of the board, not of SurfaceView, and goes
   among a screen's or a section's `children`:

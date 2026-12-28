@@ -113,6 +113,33 @@ class _Grid extends StatelessWidget {
   );
 }
 
+/// Four cards of which the first has a row to itself.
+class _Cards extends StatelessWidget {
+  const _Cards();
+
+  static const _texts = [
+    ('Harbour', Tone.sky, 'A model of the old harbour, with every boat.'),
+    ('Lighthouse', Tone.apricot, 'It turns.'),
+    ('Ferry', Tone.neutral, 'Two decks, a ramp and room for twelve cars.'),
+    ('Crane', Tone.moss, 'Lifts a container.'),
+  ];
+
+  @override
+  Widget build(BuildContext context) => CardRows(
+    wide: const {0},
+    children: [
+      for (final (title, tone, text) in _texts)
+        TitledCard(
+          title: title,
+          tone: tone,
+          children: [
+            Text(text, style: ts(context.type.ui, context.colors.textPrimary)),
+          ],
+        ),
+    ],
+  );
+}
+
 const _filesCount = 12, _tasksCount = 3;
 
 final layoutSection = CatalogSection('layout', 'Text and layout', [
@@ -269,6 +296,16 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
     ]),
     summary:
         'A grid of tiles, one of them wide, that leaves no hole at any width.',
+  ),
+  CatalogEntry(
+    'CardRows',
+    (context, _) => const Examples([
+      Example('Narrow', SizedBox(width: Widths.dialog, child: _Cards())),
+      Example('Wide', SizedBox(width: Sample.wideWindow, child: _Cards())),
+    ]),
+    summary:
+        'Cards of any height in rows of one, two or three by the room there '
+        'is, with no hole and in their own order.',
   ),
   CatalogEntry(
     'TabStrip',
