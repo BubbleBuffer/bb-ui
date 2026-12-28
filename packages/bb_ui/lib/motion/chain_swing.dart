@@ -65,6 +65,17 @@ class ChainSwing {
   final List<Offset> _pieces;
   final _bound = <String, (PlainPath, List<ChainHold>)>{};
 
+  /// The most a point of the chain has moved since its joints were at [before].
+  double movedSince(List<double> before) {
+    var turned = 0.0;
+    for (var i = 0; i < angles.length; i++) {
+      turned += (angles[i] - before[i]).abs();
+    }
+    return turned * math.pi / _halfTurn * _length / angles.length;
+  }
+
+  late final _length = _pieces.fold(0.0, (sum, piece) => sum + piece.distance);
+
   /// The time that is not in a whole step yet.
   double _left = 0;
 

@@ -11,6 +11,11 @@ import 'motion_paint.dart';
 import 'motion_player.dart';
 import 'on_screen.dart';
 
+/// A move by less than this many pixels of the screen is not seen.
+const _seenMove = .25;
+
+const _lookEvery = Duration(milliseconds: 100);
+
 /// An artwork made of parts that move: its states, its actions and its loops.
 /// Show it with a [MotionArtView].
 ///
@@ -152,11 +157,15 @@ class _MotionArtViewState extends State<MotionArtView>
   final _canvas = GlobalKey();
   bool _reduced = false;
 
+  /// Of the screen, to a logical one.
+  double _pixels = 1;
+
   /// The loop that plays, whether it rests out of sight, and whether that is
   /// looked at after the next frame.
   String? _loop;
   bool _held = false;
   bool _watching = false;
+  Duration _looked = Duration.zero;
 
   MotionData get _art => widget.art._data;
 
@@ -183,6 +192,7 @@ class _MotionArtViewState extends State<MotionArtView>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _reduced = Motion.of(context).reduced;
+    _pixels = MediaQuery.devicePixelRatioOf(context);
     if (_reduced) _player.enter(_state, atOnce: true);
     _setLoop();
   }
@@ -259,16 +269,26 @@ class _MotionArtViewState extends State<MotionArtView>
     _watch();
   }
 
-  /// Looks after every frame whether a loop can be seen. It asks for no frames
-  /// itself: without one, nothing has moved in or out of sight.
+  /// How far a part has to move to be seen, in view box units.
+  double get _grain {
+    final shown = context.size!.longestSide / _art.viewBox.longestSide;
+    return shown == 0 ? 0 : _seenMove / (shown * _pixels);
+  }
+
+  /// Looks after a frame whether a loop can be seen: after every one while it
+  /// rests, and ten times a second while it plays. It asks for no frames itself:
+  /// without one, nothing has moved in or out of sight.
   void _watch() {
     if (_watching || _loop == null) return;
     _watching = true;
-    SchedulerBinding.instance.addPostFrameCallback((_) {
+    SchedulerBinding.instance.addPostFrameCallback((now) {
       _watching = false;
       if (!mounted || _loop == null) return;
+      if (!_held && now - _looked < _lookEvery) return _watch();
+      _looked = now;
       final held = !isOnScreen(context.findRenderObject());
       if (held != _held) _player.holdLoops(_held = held);
+      if (!held) _player.grain = _grain;
       _watch();
     });
   }
