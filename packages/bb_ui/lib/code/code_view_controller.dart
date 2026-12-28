@@ -11,7 +11,13 @@ abstract interface class CodeViewHost {
   void reveal(CodePosition place);
 
   /// Opens the bar for a search or a line number.
-  void openBar({required bool line});
+  void openBar({required bool line, bool replace = false});
+
+  /// The lines from [start] up to [end] became [count] others.
+  void linesReplaced(int start, int end, int count);
+
+  /// The whole text is another one.
+  void linesChanged();
 }
 
 /// Drives a `CodeView`: its search, its selection and where it stands.
@@ -21,16 +27,63 @@ class CodeViewController extends ChangeNotifier {
   CodeSelection _selection = const CodeSelection.at(CodePosition(0, 0));
 
   /// Called by the view.
-  void attach(CodeViewHost host, List<String> lines) {
-    _host = host;
-    if (identical(lines, _lines)) return;
+  void attach(CodeViewHost host) => _host = host;
+
+  /// The lines of a text, whatever they end in.
+  static List<String> split(String code) => [
+    for (final line in code.split('\n'))
+      line.endsWith('\r') ? line.substring(0, line.length - 1) : line,
+  ];
+
+  /// Called by the view, or by the text's owner.
+  void setLines(List<String> lines) {
     _lines = lines;
     _selection = CodeSelection(
       _within(_selection.base),
       _within(_selection.extent),
     );
     _find();
+    _host?.linesChanged();
   }
+
+  /// Replaces the lines from [start] up to [end] in place, and selects.
+  @protected
+  void changeLines(
+    int start,
+    int end,
+    List<String> lines,
+    CodeSelection selection,
+  ) {
+    var count = lines.length;
+    // A line that only moves down keeps its mark.
+    var last = end;
+    if (count > 1 && last > start && lines.last == _lines[last - 1]) {
+      last--;
+      count--;
+    }
+    final by = lines.length - (end - start);
+    _lines.replaceRange(start, end, lines);
+    _selection = selection;
+    if (_query.isNotEmpty) {
+      final at = _found.indexWhere((place) => place.start.line >= start);
+      _found = [
+        for (final place in _found)
+          if (place.start.line < start) place,
+        ..._foundIn(start, start + lines.length),
+        for (final place in _found)
+          if (place.start.line >= end) by == 0 ? place : place.moved(by),
+      ];
+      if (at >= 0 && _current >= at) _current = -1;
+    }
+    _host?.linesReplaced(start, last, count);
+  }
+
+  @protected
+  void openBar({required bool line, bool replace = false}) =>
+      _host?.openBar(line: line, replace: replace);
+
+  @protected
+  void reveal() => _host?.reveal(_selection.extent);
 
   /// Called by the view.
   void detach(CodeViewHost host) {
@@ -62,8 +115,10 @@ class CodeViewController extends ChangeNotifier {
   );
 
   /// The selected code, without line numbers.
-  String get selectedText {
-    final CodeSelection(:start, :end) = _selection;
+  String get selectedText => textIn(_selection);
+
+  String textIn(CodeSelection place) {
+    final CodeSelection(:start, :end) = place;
     if (start.line == end.line) {
       return _lines[start.line].substring(start.column, end.column);
     }
@@ -72,6 +127,25 @@ class CodeViewController extends ChangeNotifier {
       ..._lines.getRange(start.line + 1, end.line),
       _lines[end.line].substring(0, end.column),
     ].join('\n');
+  }
+
+  /// The place one character before or after [at], whatever that is made of.
+  CodePosition step(CodePosition at, int by) {
+    final line = _lines[at.line];
+    if (by > 0) {
+      if (at.column < line.length) {
+        final next = line.substring(at.column).characters.first.length;
+        return CodePosition(at.line, at.column + next);
+      }
+      return at.line + 1 < _lines.length ? CodePosition(at.line + 1, 0) : at;
+    }
+    if (at.column > 0) {
+      final before = line.substring(0, at.column).characters.last.length;
+      return CodePosition(at.line, at.column - before);
+    }
+    return at.line > 0
+        ? CodePosition(at.line - 1, _lines[at.line - 1].length)
+        : at;
   }
 
   /// Copies the selected code.
@@ -116,9 +190,13 @@ class CodeViewController extends ChangeNotifier {
       _found = const [];
       return;
     }
+    _found = _foundIn(0, _lines.length);
+  }
+
+  List<CodeSelection> _foundIn(int start, int end) {
     final pattern = RegExp(RegExp.escape(_query), caseSensitive: _matchCase);
     final found = <CodeSelection>[];
-    for (var i = 0; i < _lines.length && found.length < mostFound; i++) {
+    for (var i = start; i < end && found.length < mostFound; i++) {
       for (final match in pattern.allMatches(_lines[i])) {
         found.add(
           CodeSelection(
@@ -128,7 +206,7 @@ class CodeViewController extends ChangeNotifier {
         );
       }
     }
-    _found = found;
+    return found;
   }
 
   void findNext() => _step(1);
@@ -136,9 +214,15 @@ class CodeViewController extends ChangeNotifier {
 
   void _step(int by) {
     if (_found.isEmpty) return;
-    _current = _current < 0
-        ? (by > 0 ? 0 : _found.length - 1)
-        : (_current + by) % _found.length;
+    if (_current >= 0) {
+      _current = (_current + by) % _found.length;
+    } else {
+      final CodeSelection(:start, :end) = _selection;
+      _current = by > 0
+          ? _found.indexWhere((place) => !(place.start < end))
+          : _found.lastIndexWhere((place) => place.start < start);
+      if (_current < 0) _current = by > 0 ? 0 : _found.length - 1;
+    }
     _show();
   }
 

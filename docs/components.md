@@ -2300,6 +2300,17 @@ Also: CodeLanguages
   <img src="../apps/gallery/test/goldens/components/CodeView/wrapped_light.png" alt="CodeView, Wrapped">
 </picture>
 
+### CodeEditor
+
+A file to write in: colours, undo, indents, brackets, comments, replacing, errors at their lines and suggestions from the app.
+
+#### Marked lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeEditor/marked-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeEditor/marked-lines_light.png" alt="CodeEditor, Marked lines">
+</picture>
+
 ### CodeText
 
 A piece of code in the colours of its language. Text that grows is coloured again only where it changed.

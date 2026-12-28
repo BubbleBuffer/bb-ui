@@ -1,5 +1,5 @@
 import 'package:bb_ui/bb_ui.dart';
-import 'package:bb_ui/code.dart';
+import 'package:bb_ui/code_editor.dart';
 import 'package:bb_ui/code_languages.dart';
 import 'package:flutter/widgets.dart';
 
@@ -46,6 +46,42 @@ Widget _view({List<CodeMark> marks = const [], bool wrap = false}) => Stage(
   ),
 );
 
+class _Editor extends StatefulWidget {
+  const _Editor();
+
+  @override
+  State<_Editor> createState() => _EditorState();
+}
+
+class _EditorState extends State<_Editor> {
+  final _code = CodeEditorController(text: _source);
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stage(
+    width: Widths.palette,
+    height: Sample.wideFrame,
+    child: CodeLanguages(
+      languages: [Languages.dart],
+      child: CodeEditor(
+        controller: _code,
+        title: 'lib/notebook.dart',
+        marks: _marks,
+        suggest: (query) => [
+          for (final name in const ['limit', 'line', 'lines', 'path', 'parse'])
+            if (query.word.isNotEmpty && name.startsWith(query.word))
+              CodeSuggestion(name),
+        ],
+      ),
+    ),
+  );
+}
+
 Example _text(CodeLanguage language, String code) => Example(
   language.name,
   Builder(
@@ -73,6 +109,13 @@ final codeSection = CatalogSection('code', 'Code', [
     summary:
         'A file with line numbers and colours to read, search and copy from, '
         'with errors, warnings and changes at their lines.',
+  ),
+  CatalogEntry(
+    'CodeEditor',
+    (context, _) => const Examples([Example('Marked lines', _Editor())]),
+    summary:
+        'A file to write in: colours, undo, indents, brackets, comments, '
+        'replacing, errors at their lines and suggestions from the app.',
   ),
   CatalogEntry(
     'CodeText',

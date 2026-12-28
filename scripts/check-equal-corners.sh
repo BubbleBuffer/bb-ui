@@ -17,7 +17,7 @@ cd "$(git rev-parse --show-toplevel)"
 allowed='
 1 packages/bb_ui/lib/chat/chrome/crew_ledger.dart: a 4 px bar on the row edge
 1 packages/bb_ui/lib/chat/composer/question_prompt.dart: a small checkbox
-1 packages/bb_ui/lib/code/code_view.dart: the scrollbar, drawn by Flutter
+1 packages/bb_ui/lib/code/code_pane.dart: the scrollbar, drawn by Flutter
 1 packages/bb_ui/lib/dialogs/routes.dart: the scrollbar, drawn by Flutter
 '
 

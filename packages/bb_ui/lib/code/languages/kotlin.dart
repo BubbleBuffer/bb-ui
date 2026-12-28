@@ -31,6 +31,7 @@ final List<Rule> _code = [
 final CodeLanguage kotlin = Grammar(
   'Kotlin',
   aliases: const ['kotlin', 'kt', 'kts'],
+  typing: const CodeTyping(comment: '//'),
   {
     'root': Mode(_code),
     'comment': comment(nested: true),

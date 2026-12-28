@@ -15,6 +15,7 @@ void main() {
       'Card': true,
       'Notice': false, // Only an unrelated method hit and a name reference.
       'Counter': true,
+      'Pane': true, // Its state extends one that widgets share.
     };
     for (final MapEntry(key: name, value: hit) in cases.entries) {
       final entry = entries[name]!;

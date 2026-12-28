@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last two points.
+Nothing changes without a call, except the last four points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -18,6 +18,13 @@ Nothing changes without a call, except the last two points.
   `askName` asks for a name in one.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
+- `package:bb_ui/code_editor.dart`: `CodeEditor`, `CodeView` to write in. It
+  indents, closes brackets and quotes, turns lines into comments, finds and
+  replaces, undoes word by word, and shows errors at their lines. The app can
+  give suggestions. By touch it has handles and a row of keys for the signs a
+  phone's keyboard hides. Typing in 20,000 lines costs the same as in twenty.
+- `CodeLanguage.typing` says how a language is typed: its comment signs, its
+  quotes, and what the next line is indented after.
 - `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
   with arrows between them by mouse, touch and keyboard, with undo and a way to
   try the graph. See `docs/graph.md`.
@@ -25,6 +32,9 @@ Nothing changes without a call, except the last two points.
   not only its colours.
 - On touch a `SettingsRow` with a `Toggle` is as tall as its touch target (44, was
   60) and no longer stands out among the rows around it.
+- Tabs in `CodeBlock` and `DiffView` reach the next tab stop, as in `CodeView`.
+- A removed line in `DiffView` is struck through from its first character on, not
+  through its indent.
 
 ## 0.46.0
 

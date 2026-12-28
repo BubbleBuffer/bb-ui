@@ -156,7 +156,13 @@ class _State {
 
 /// A language as a table of modes; it starts in `root`.
 class Grammar extends CodeLanguage {
-  Grammar(super.name, this.modes, {super.aliases, this.ignoreCase = false});
+  Grammar(
+    super.name,
+    this.modes, {
+    super.aliases,
+    super.typing,
+    this.ignoreCase = false,
+  });
 
   final Map<String, Mode> modes;
   final bool ignoreCase;
