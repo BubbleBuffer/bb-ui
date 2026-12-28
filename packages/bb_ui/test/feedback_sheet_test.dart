@@ -68,6 +68,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(SheetSurface), phone ? findsOneWidget : findsNothing);
+      // The field is ready to type in, but a phone keeps its keyboard down.
+      expect(tester.testTextInput.isVisible, !phone);
       // Neither text nor a screenshot: nothing to send.
       await _tap(tester, 'feedback-send');
       expect(messages, isEmpty);

@@ -25,7 +25,6 @@ void main() {
   testWidgets('every status reads on a card in every tone', (t) async {
     for (final c in [AppColors.light, AppColors.darkTheme]) {
       for (final kind in StatusKind.values) {
-        late double plain;
         for (final tone in Tone.values) {
           await t.pumpWidget(
             Directionality(
@@ -53,12 +52,10 @@ void main() {
               .color!
               .computeLuminance();
           final contrast = (math.max(a, b) + .05) / (math.min(a, b) + .05);
-          if (tone == Tone.neutral) plain = contrast;
-          // No tone may cost a status its contrast.
           expect(
             contrast,
-            greaterThanOrEqualTo(math.min(4.5, plain - .01)),
-            reason: '${c.dark ? 'dark' : 'light'} $kind $tone, plain $plain',
+            greaterThanOrEqualTo(4.5),
+            reason: '${c.dark ? 'dark' : 'light'} $kind $tone',
           );
         }
       }
