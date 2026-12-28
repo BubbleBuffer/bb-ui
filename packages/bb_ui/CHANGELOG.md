@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last sixteen points.
+Nothing changes without a call, except the last seventeen points.
 
 - `TextLink`, and `OpenLinkIntent` for where it leads. The app opens the address.
 - `PhraseButton` is a small flat button for a short phrase: a question to ask, or
@@ -113,6 +113,9 @@ Nothing changes without a call, except the last sixteen points.
   a panel of a fixed size.
 - A `Button` with `expand` puts a label that does not fit on two lines and grows
   with it, instead of cutting it off. In a row it stays on one line.
+- A mouse press in `CodeView` or `CodeEditor` takes the focus from a text field;
+  it was lost before. On the web `CodeEditor` also takes typing with the
+  accessibility tree on.
 
 ## 0.46.0
 
