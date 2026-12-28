@@ -1279,6 +1279,26 @@ One list or menu row built on Pressable, with icon, detail, shortcut, danger, bu
   <img src="../apps/gallery/test/goldens/components/ListRow/tall-no-action-answers_light.png" alt="ListRow, Tall, no Action answers">
 </picture>
 
+### FileBrowser
+
+A folder to browse: crumbs, one filter field and a lazy list of files and folders with sizes.
+
+Also: CrumbBar, Crumb, FileItem
+
+#### Frame 280
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FileBrowser/frame-280_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FileBrowser/frame-280_light.png" alt="FileBrowser, Frame 280">
+</picture>
+
+#### Frame 720
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/FileBrowser/frame-720_dark.png">
+  <img src="../apps/gallery/test/goldens/components/FileBrowser/frame-720_light.png" alt="FileBrowser, Frame 720">
+</picture>
+
 ## Panels and settings
 
 ### SettingsRow

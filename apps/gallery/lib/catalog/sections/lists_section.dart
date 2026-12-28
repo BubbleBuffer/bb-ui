@@ -1,8 +1,19 @@
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/files.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../gallery_actions.dart';
 import '../catalog_model.dart';
+import '../catalog_tokens.dart';
+
+/// The two window widths of the file browser records.
+const _narrowFrame = 280.0;
+const _wideFrame = 720.0;
+
+/// Sample file sizes in bytes.
+const _notesBytes = 4301;
+const _invoiceBytes = 1363148;
+const _bundleBytes = 987654321;
 
 final listsSection = CatalogSection('lists', 'Lists and rows', [
   CatalogEntry(
@@ -365,5 +376,44 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
     summary:
         'One list or menu row built on Pressable, with icon, detail, shortcut, '
         'danger, busy and tall sheet forms.',
+  ),
+  CatalogEntry(
+    'FileBrowser',
+    (context, _) => Examples([
+      for (final width in const [_narrowFrame, _wideFrame])
+        Example(
+          'Frame ${width.round()}',
+          Stage(
+            width: width,
+            height: Sample.wideFrame,
+            child: FileBrowser(
+              crumbs: [
+                Crumb(label: 'Home', intent: pressed),
+                Crumb(label: 'Projects', intent: pressed),
+                Crumb(label: 'Blueprint', intent: pressed),
+              ],
+              items: const [
+                FileItem(name: 'Docs', folder: true),
+                FileItem(name: 'Archive', folder: true, hidden: true),
+                FileItem(name: 'notes.md', folder: false, size: _notesBytes),
+                FileItem(
+                  name: 'invoice.pdf',
+                  folder: false,
+                  size: _invoiceBytes,
+                ),
+                FileItem(name: 'bundle.zip', folder: false, size: _bundleBytes),
+              ],
+              open: (_) => pressed,
+              up: pressed,
+              selected: 'notes.md',
+              partial: true,
+            ),
+          ),
+        ),
+    ]),
+    also: const ['CrumbBar', 'Crumb', 'FileItem'],
+    summary:
+        'A folder to browse: crumbs, one filter field and a lazy list of files '
+        'and folders with sizes.',
   ),
 ]);

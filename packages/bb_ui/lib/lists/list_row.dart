@@ -34,6 +34,7 @@ class ListRow extends StatelessWidget {
     this.shortcut,
     this.selected = false,
     this.danger = false,
+    this.quiet = false,
     this.busy = false,
     this.tall = false,
     this.tooltip,
@@ -44,6 +45,7 @@ class ListRow extends StatelessWidget {
     this.firstLine = false,
     this.onHover,
     this.wrapHandler,
+    this.semanticLabel,
   });
 
   /// The row's label.
@@ -73,6 +75,9 @@ class ListRow extends StatelessWidget {
 
   /// Whether a destructive step colours the label and icon.
   final bool danger;
+
+  /// Whether the label and icon are drawn in the quiet text colour.
+  final bool quiet;
 
   /// Whether the row shows a `Spinner` in the leading slot and ignores taps.
   final bool busy;
@@ -109,6 +114,9 @@ class ListRow extends StatelessWidget {
   /// forward only.
   final VoidCallback Function(VoidCallback handler)? wrapHandler;
 
+  /// Read by a screen reader instead of the label and trailing content.
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
     Widget press = Pressable(
@@ -116,6 +124,7 @@ class ListRow extends StatelessWidget {
       control: markAs ?? ListRow,
       controlKey: controlKey ?? key,
       label: label,
+      semanticLabel: semanticLabel,
       icon: icon,
       selected: selected,
       busy: busy,
@@ -147,6 +156,8 @@ class ListRow extends StatelessWidget {
         ? c.textDisabled
         : danger
         ? c.palette.dangerInk
+        : quiet
+        ? c.textSecondary
         : null;
     final lead = state.busy
         ? Spinner(size: m.icon, color: color ?? c.iconPrimary)
@@ -215,6 +226,8 @@ class ListRow extends StatelessWidget {
         ? c.textDisabled
         : danger
         ? c.palette.dangerInk
+        : quiet
+        ? c.textSecondary
         : null;
     final lead = state.busy
         ? Spinner(size: IconSize.xl, color: color ?? c.iconPrimary)
