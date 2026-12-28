@@ -403,6 +403,48 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('the rail gives way when the page needs the room, and opens '
+        'over it until there is room again', (tester) async {
+      final controller = RailController();
+      addTearDown(controller.dispose);
+      Widget needs(double width) => RailLayout(
+        controller: controller,
+        rail: _rail(),
+        childMinWidth: width,
+        child: const Align(
+          alignment: Alignment.topLeft,
+          child: RailShowButton(),
+        ),
+      );
+      final row = find.text('Compact before fork');
+      Future<void> at(double width) async {
+        tester.view.physicalSize = Size(width, 640);
+        await tester.pumpAndSettle();
+      }
+
+      await pumpChrome(tester, needs(600), size: const Size(840, 640));
+      expect(row, findsOneWidget);
+      await at(839);
+      expect(row, findsNothing);
+      expect(controller.hidden, isFalse);
+
+      // By hand over the page, and closed by picking a row.
+      await tester.tap(find.byKey(const ValueKey('rail-show')));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byType(SessionRail)).width, 839);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(row, findsNothing);
+
+      controller.toggle(SizeClass.medium);
+      await tester.pumpAndSettle();
+      expect(row, findsOneWidget);
+      await at(840);
+      expect(tester.getSize(find.byType(SessionRail)).width, lessThan(241));
+      await at(839);
+      expect(row, findsNothing);
+    });
+
     testWidgets('compact: a sliding screen opened from the menu button and '
         'closed by picking a row', (tester) async {
       final controller = RailController();

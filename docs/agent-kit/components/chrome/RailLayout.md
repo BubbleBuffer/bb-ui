@@ -1,6 +1,6 @@
 # RailLayout
 
-The layout that places the session rail beside the chat: a column at medium and expanded widths, a sliding screen at compact width. This sheet also covers RailShowButton (the header button that brings the rail back), RailController (the show and hide state) and RailScope (what the layout passes down).
+The layout that places the session rail beside the chat: a column while there is room for both, a sliding screen over the chat at compact width and where the chat needs the room. This sheet also covers RailShowButton (the header button that brings the rail back), RailController (the show and hide state) and RailScope (what the layout passes down).
 
 ```dart
 import 'package:bb_ui/chat.dart';
@@ -24,6 +24,7 @@ import 'package:bb_ui/chat.dart';
 | `controller` | `RailController` | Required. Holds the hidden and open state. |
 | `rail` | `Widget` | Required. The rail (usually a `SessionRail`). |
 | `child` | `Widget` | Required. The chat area. |
+| `childMinWidth` | `double` | Default `0`. The least width `child` needs beside the rail. With less, the rail gives way as in compact. |
 
 ### RailShowButton
 
@@ -39,9 +40,11 @@ import 'package:bb_ui/chat.dart';
 | Member | Type | Notes |
 |---|---|---|
 | `hidden` | `bool` | Medium and expanded: the column is folded away. |
-| `open` | `bool` | Compact: the sliding screen is shown. |
-| `isVisible(SizeClass)` | `bool` | Compact: `open`. Otherwise: `!hidden`. |
-| `show(SizeClass)` / `hide(SizeClass)` | methods | Set `open` when compact, `hidden` otherwise. |
+| `open` | `bool` | Compact, or `gaveWay`: the rail is shown over the page. False again as soon as there is room for the column. |
+| `gaveWay` | `bool` | Above compact, but the page needs the column's room. |
+| `isVisible(SizeClass)` | `bool` | Compact, or `gaveWay`: `open`. Otherwise: `!hidden`. |
+| `show(SizeClass)` / `hide(SizeClass)` | methods | Set `open` when compact or `gaveWay`, `hidden` otherwise. |
+| `place(SizeClass, {over})` | method | For the layout: where the rail is now. |
 | `toggle(SizeClass)` | method | Hides when visible, shows when not. |
 
 Note: the constructor parameters are written `this._hidden` and `this._open` (`rail_model.dart:21`). Call sites outside the library use `RailController(open: true)` and `RailController(hidden: true)` (`apps/agent_gallery/lib/components/chrome.dart:303`, `:344`; `packages/bb_ui/test/chat/chrome/chrome_golden_test.dart:150`, `:172`). This was not compiled here, so whether those calls build is unverified.
@@ -55,6 +58,7 @@ An `InheritedWidget` that `RailLayout` installs. It is read with `RailScope.mayb
 | `controller` | `RailController` | Required. |
 | `sizeClass` | `SizeClass` | Required. The size class of the layout. |
 | `visible` | `bool` | Required. Whether the rail shows. |
+| `over` | `bool` | Whether the rail goes over the page instead of beside it. Default: when compact. |
 | `child` | `Widget` | Required. |
 
 ## Theme roles
@@ -67,15 +71,15 @@ An `InheritedWidget` that `RailLayout` installs. It is read with `RailScope.mayb
 
 ## Size classes
 
-- `RailLayout` checks `sizeClass.isCompact` (`rail_layout.dart:46`). Compact shows the rail as a sliding screen (`FractionalTranslation` over the child). Otherwise the rail is a column.
+- Below 600 px, and below `childMinWidth` + 240 px, the rail is a sliding screen (`FractionalTranslation` over the child). Otherwise it is a column. The choice reads the whole width, never the child's.
 - The column is `Layout.sidebarWidth` wide (`rail_layout.dart:117`). The value is 240.0 in `bb_tokens` (`tokens.dart:334`, in the `agent-kit-adapter` checkout). The worktree uses the bb_ui git dependency v0.6.0, which was not checked.
 - The column animates its width with `TweenAnimationBuilder`, using `Motion.of(context).sheet` and `Motion.ease`.
-- `RailShowButton` shows a `menu` glyph labelled `Sessions` at compact width, and a `panel left open` glyph labelled `Show sidebar` (shortcut `commandKeyHint('Ctrl+B')`) when the column is hidden. Otherwise it is `SizedBox.shrink()`. Outside a `RailLayout` it is also `SizedBox.shrink()` (`rail_layout.dart:178`).
+- `RailShowButton` shows a `menu` glyph labelled `Sessions` where the rail goes over the page, and a `panel left open` glyph labelled `Show sidebar` (shortcut `commandKeyHint('Ctrl+B')`) when the column is hidden. Otherwise it is `SizedBox.shrink()`. Outside a `RailLayout` it is also `SizedBox.shrink()` (`rail_layout.dart:178`).
 
 ## Accessibility
 
 - Ctrl+B and Cmd+B toggle the rail, through `CallbackShortcuts` (`rail_layout.dart:67`, `:72`).
-- Compact: while the rail covers the child, the child takes no focus and a screen reader skips it. The focus it had goes to the rail and comes back when the rail closes. The child keeps its state.
+- While the rail covers the child, the child takes no focus and a screen reader skips it. The focus it had goes to the rail and comes back when the rail closes. The child keeps its state.
 - The show button is labelled `Sessions` (compact) or `Show sidebar` (hidden), with the shortcut hint `Ctrl+B` (`commandKeyHint`, which shows `⌘` on macOS and iOS).
 - The show button's key is `rail-show`.
 - The column animation uses `Motion` durations. No reduced-motion check is in this file.

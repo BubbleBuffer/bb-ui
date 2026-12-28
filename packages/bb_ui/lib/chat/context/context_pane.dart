@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
+import '../shared/parked.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import '../transcript/transcript.dart';
@@ -133,6 +134,10 @@ class _ContextPaneState extends State<ContextPane> {
   final _nowScroll = ScrollController();
   final _detailScroll = ScrollController();
   final _eventsScroll = ScrollController();
+
+  // The list and the detail keep their place when the pane gets wider or
+  // narrower.
+  final _nowKey = GlobalKey(), _detailKey = GlobalKey();
   Timer? _flashTimer;
   int _lastRequest = 0;
 
@@ -371,6 +376,7 @@ class _ContextPaneState extends State<ContextPane> {
             ? null
             : _full[selectedId] ?? details?.summary(selectedId);
         final list = SingleChildScrollView(
+          key: _nowKey,
           controller: _nowScroll,
           padding: const EdgeInsets.fromLTRB(
             Space.md,
@@ -391,6 +397,7 @@ class _ContextPaneState extends State<ContextPane> {
         Widget detail({bool back = false}) => summary == null || details == null
             ? const SizedBox.shrink()
             : SingleChildScrollView(
+                key: _detailKey,
                 controller: _detailScroll,
                 child: ContextDetail(
                   key: ValueKey('context-detail-${summary.id}'),
@@ -405,6 +412,7 @@ class _ContextPaneState extends State<ContextPane> {
                   onGoEpisode: _goEpisode,
                 ),
               );
+        final open = _detailOpen && summary != null;
         return _tabpanel(
           'What the model sees now',
           wide
@@ -431,7 +439,13 @@ class _ContextPaneState extends State<ContextPane> {
                     ),
                   ],
                 )
-              : (_detailOpen && summary != null ? detail(back: true) : list),
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Parked(parked: open, child: list),
+                    if (open) detail(back: true),
+                  ],
+                ),
         );
       case ContextTab.history:
         return _tabpanel(

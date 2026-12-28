@@ -62,6 +62,13 @@ void main() {
           for (var i = 0; i < 8; i++) {
             await tester.pump(const Duration(milliseconds: 50));
           }
+          // On a phone the chat is in front until the workspace is asked for.
+          if (scene == GalleryScene.context && width < 600) {
+            await tester.tap(find.byKey(const ValueKey('header-workspace')));
+            for (var i = 0; i < 4; i++) {
+              await tester.pump(const Duration(milliseconds: 50));
+            }
+          }
           await expectLater(
             tall
                 ? find

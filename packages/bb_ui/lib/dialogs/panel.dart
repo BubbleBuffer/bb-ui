@@ -23,7 +23,7 @@ enum PanelPlace {
 
 /// Shows [builder] under [title]: a bottom sheet in a compact window, at
 /// [place] in a wider one. A window that is resized moves the open panel from
-/// one to the other and keeps what is typed in it.
+/// one to the other and keeps what is typed in it and how far it is scrolled.
 ///
 /// The content scrolls. [footer] stays in view below it, for the buttons. A
 /// field in the content with `autofocus` gets the focus. Escape, the close
@@ -74,6 +74,13 @@ class PanelRoute<T> extends PopupRoute<T> {
 
   // They keep their state when the panel changes its form.
   final _body = GlobalKey(), _foot = GlobalKey();
+  final _scroll = _KeptScroll();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Color? get barrierColor => barrier;
@@ -123,6 +130,7 @@ class PanelRoute<T> extends PopupRoute<T> {
                     ? Align(
                         alignment: Alignment.bottomCenter,
                         child: SheetSurface(
+                          scroll: _scroll,
                           footer: foot,
                           children: [head, body],
                         ),
@@ -131,6 +139,7 @@ class PanelRoute<T> extends PopupRoute<T> {
                         head: head,
                         body: body,
                         foot: foot,
+                        scroll: _scroll,
                         place: place,
                         width: width,
                       ),
@@ -215,11 +224,13 @@ class _Wide extends StatelessWidget {
     required this.head,
     required this.body,
     required this.foot,
+    required this.scroll,
     required this.place,
     required this.width,
   });
   final Widget head, body;
   final Widget? foot;
+  final ScrollController scroll;
   final PanelPlace place;
   final double width;
 
@@ -246,6 +257,7 @@ class _Wide extends StatelessWidget {
                     Flexible(
                       fit: side ? FlexFit.tight : FlexFit.loose,
                       child: SingleChildScrollView(
+                        controller: scroll,
                         padding: const EdgeInsets.only(bottom: Space.lg),
                         child: body,
                       ),
@@ -269,4 +281,17 @@ class _Wide extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Starts the next scroll view it is given to where the last one was.
+class _KeptScroll extends ScrollController {
+  _KeptScroll() : super(keepScrollOffset: false) {
+    addListener(() {
+      if (positions.length == 1) _at = position.pixels;
+    });
+  }
+  double _at = 0;
+
+  @override
+  double get initialScrollOffset => _at;
 }
