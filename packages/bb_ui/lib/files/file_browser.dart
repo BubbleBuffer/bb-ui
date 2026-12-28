@@ -16,14 +16,17 @@ import '../tokens.dart';
 import 'crumb_bar.dart';
 import 'file_item.dart';
 
+/// Bytes in one kilobyte, step or megabyte.
+const _kilo = 1024;
+
 /// A file's size in short form: `812 B`, `4.2 KB`, `1.3 MB`.
 String _formatSize(int bytes) {
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  if (bytes < 1024) return '$bytes B';
-  var value = bytes / 1024;
+  if (bytes < _kilo) return '$bytes B';
+  var value = bytes / _kilo;
   var unit = 1;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
+  while (value >= _kilo && unit < units.length - 1) {
+    value /= _kilo;
     unit++;
   }
   return '${value.toStringAsFixed(1)} ${units[unit]}';

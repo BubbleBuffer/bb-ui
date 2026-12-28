@@ -6,6 +6,15 @@ import '../../gallery_actions.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
+/// The two window widths of the file browser records.
+const _narrowFrame = 280.0;
+const _wideFrame = 720.0;
+
+/// Sample file sizes in bytes.
+const _notesBytes = 4301;
+const _invoiceBytes = 1363148;
+const _bundleBytes = 987654321;
+
 final listsSection = CatalogSection('lists', 'Lists and rows', [
   CatalogEntry(
     'MarkedRow',
@@ -371,7 +380,7 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
   CatalogEntry(
     'FileBrowser',
     (context, _) => Examples([
-      for (final width in const [280.0, 720.0])
+      for (final width in const [_narrowFrame, _wideFrame])
         Example(
           'Frame ${width.round()}',
           Stage(
@@ -386,9 +395,13 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
               items: const [
                 FileItem(name: 'Docs', folder: true),
                 FileItem(name: 'Archive', folder: true, hidden: true),
-                FileItem(name: 'notes.md', size: 4301),
-                FileItem(name: 'invoice.pdf', size: 1363148),
-                FileItem(name: 'bundle.zip', size: 987654321),
+                FileItem(name: 'notes.md', folder: false, size: _notesBytes),
+                FileItem(
+                  name: 'invoice.pdf',
+                  folder: false,
+                  size: _invoiceBytes,
+                ),
+                FileItem(name: 'bundle.zip', folder: false, size: _bundleBytes),
               ],
               open: (_) => pressed,
               up: pressed,

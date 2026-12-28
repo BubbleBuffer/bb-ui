@@ -69,11 +69,7 @@ class CrumbBar extends StatelessWidget {
 
     Widget separator() => Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.xxs),
-      child: Icon20(
-        Ico.chevronRight,
-        size: IconSize.xs,
-        color: c.iconTertiary,
-      ),
+      child: Icon20(Ico.chevronRight, size: IconSize.xs, color: c.iconTertiary),
     );
 
     return Semantics(
@@ -89,14 +85,14 @@ class CrumbBar extends StatelessWidget {
             final n = total;
             double cost(int keep, {required bool fullCurrent}) {
               final folded = n - keep;
-              var width = folded > 0 ? foldWidth : 0.0;
-              final separators = keep + (folded > 0 ? 1 : 0);
-              width += separators * sepWidth;
+              var used = folded > 0 ? foldWidth : 0.0;
+              final gaps = keep + (folded > 0 ? 1 : 0);
+              used += gaps * sepWidth;
               for (var i = n - keep; i < n; i++) {
-                width += widths[i];
+                used += widths[i];
               }
-              if (fullCurrent) width += currentWidth;
-              return width;
+              if (fullCurrent) used += currentWidth;
+              return used;
             }
 
             var keep = -1;

@@ -63,10 +63,10 @@ void main() {
     final opened = <String>[];
     final items = const [
       FileItem(name: 'Docs', folder: true),
-      FileItem(name: 'notes.log', size: 1363148),
-      FileItem(name: 'alpha.txt', size: 812),
-      FileItem(name: 'beta.txt', size: 4301),
-      FileItem(name: 'secret.txt', size: 10, hidden: true),
+      FileItem(name: 'notes.log', folder: false, size: 1363148),
+      FileItem(name: 'alpha.txt', folder: false, size: 812),
+      FileItem(name: 'beta.txt', folder: false, size: 4301),
+      FileItem(name: 'secret.txt', folder: false, size: 10, hidden: true),
     ];
     await _pump(
       tester,
@@ -221,7 +221,7 @@ void main() {
       tester,
       _browser(
         crumbs: const [Crumb(label: 'Home', intent: Ping('home'))],
-        items: const [FileItem(name: 'a.txt', size: 1)],
+        items: const [FileItem(name: 'a.txt', folder: false, size: 1)],
         open: (item) => Ping(item.name),
         up: const Ping('up'),
         autofocus: true,
