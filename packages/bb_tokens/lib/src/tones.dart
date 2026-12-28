@@ -72,6 +72,11 @@ const _lilacHue = 271.0;
 /// The sky as a wash; the palette's own is nearly grey.
 const _skySaturation = .66, _skyLightness = .78;
 
+/// The words on the fills of the status colours: the palette's own inks, which
+/// also stand on plain surfaces, are too close to these fills to read.
+const _onDanger = (light: Color(0xFF822B2B), dark: Color(0xFFF4C6C6));
+const _onOk = (light: Color(0xFF256234), dark: Color(0xFFAEDFB7));
+
 /// How much sun is in moss, so that it is not the green of "went well".
 const _mossSun = .35;
 
@@ -101,6 +106,11 @@ final _surfaces = Expando<Map<Tone, AppColors>>('surfaces');
 final _toned = Expando<bool>('toned');
 
 extension AppTones on AppColors {
+  /// A word on the danger and the "went well" fill, readable (at least 4.5:1)
+  /// there. A mark keeps the palette's `dangerInk` or `constructiveInk`.
+  Color get onDanger => dark ? _onDanger.dark : _onDanger.light;
+  Color get onOk => dark ? _onOk.dark : _onOk.light;
+
   /// The colours of [tone] in this theme. [Tone.neutral] is a raised surface
   /// as it is without a tone.
   ToneColors tone(Tone tone) =>

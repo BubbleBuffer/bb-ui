@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last two points.
+Nothing changes without a call, except the last four points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -22,6 +22,13 @@ Nothing changes without a call, except the last two points.
   not only its colours.
 - On touch a `SettingsRow` with a `Toggle` is as tall as its touch target (44, was
   60) and no longer stands out among the rows around it.
+- `StatusPill` words are readable: at least 4.5:1 on their own fill, for every
+  kind, in light and dark and on every tone. The words of `danger`, `positive` and
+  `offline` changed; marks and icons did not. `colors.onDanger` and `colors.onOk`
+  are the new inks, for a word on those two fills.
+- A field with `autofocus` in `showModalPanel` gets the focus, as in `showPanel`.
+  The feedback sheet opens ready to type in; on touch it does so only with
+  `autofocus: true`.
 
 ## 0.46.0
 

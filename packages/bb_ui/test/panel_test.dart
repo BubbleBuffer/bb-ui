@@ -52,6 +52,7 @@ void main() {
           place: PanelPlace.middle,
         ),
       ),
+      (desktop, () => showModalPanel<void>(page, form)),
     ]) {
       await pump(t, size);
       open();

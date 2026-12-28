@@ -66,15 +66,19 @@ class StatusPill extends StatelessWidget {
         : c.bgHover;
     final (Color fill, Color ink, Color mark) = switch (kind) {
       StatusKind.online => (quiet, c.textSecondary, p.statusDoneMark),
-      StatusKind.offline => (quiet, c.textTertiary, c.textTertiary),
+      StatusKind.offline => (quiet, c.textSecondary, c.textTertiary),
       StatusKind.active => (quiet, c.textSecondary, p.spaceMoss),
       StatusKind.attention => (
         c.statusFill(p.statusNeedsYouBg),
         p.statusNeedsYouInk,
         p.statusNeedsYouMark,
       ),
-      StatusKind.danger => (c.dangerBg, p.dangerInk, p.dangerInk),
-      StatusKind.positive => (c.okBg, p.constructiveInk, p.constructiveInk),
+      StatusKind.danger => (c.statusFill(p.danger), c.onDanger, p.dangerInk),
+      StatusKind.positive => (
+        c.statusFill(p.constructive),
+        c.onOk,
+        p.constructiveInk,
+      ),
       StatusKind.neutral => (quiet, c.textSecondary, c.textTertiary),
     };
     final t = tone == Tone.neutral ? null : c.tone(tone);
