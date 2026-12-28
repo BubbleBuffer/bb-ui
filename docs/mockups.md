@@ -61,6 +61,8 @@ others but the pictures in the folder, listens on 127.0.0.1 only, and refuses a 
     picture to a circle.
   - The box stays on the list. A picture that is not there is a mistake on the
     board, and the dashed area stays.
+- `SurfaceView`'s `grid` and `split` work here too, without a box or a
+  `part` in them.
 - **`part`** is a widget of the app the board is for, in a build that knows it:
   `{"type": "part", "name": "map", "data": {…}, "height": 300}`. `data` goes to
   the widget. A part that is alone on its screen and has no `height` gets the
