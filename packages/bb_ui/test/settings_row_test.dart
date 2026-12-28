@@ -56,4 +56,26 @@ void main() {
     expect(wide.width, _rowWidth);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('under a finger a switch adds no space to its touch target', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.touch,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: SettingsRow(
+              label: 'Loop',
+              trailing: Toggle(value: true, intent: (_) => Run(() {})),
+            ),
+          ),
+        ),
+      ),
+    );
+    final target = tester.element(find.byType(Toggle)).metrics.target.height;
+    expect(tester.getSize(find.byType(SettingsRow)).height, target);
+  });
 }

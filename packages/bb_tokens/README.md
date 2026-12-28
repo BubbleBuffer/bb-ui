@@ -8,7 +8,9 @@ strokes, opacities, layout, radii, motion, density and size classes. Version
 Import `package:bb_tokens/bb_tokens.dart` or the compatibility `tokens.dart`
 entry point. `AppTheme`, `AppColors`, `TypeScale`, `Space`, `ControlSize`, `IconSize`,
 `Stroke`, `Alpha`, `Widths`, `Heights`, `Sizes`, `Radii`, `Motion`, `Density`,
-`Metrics` and `SizeClass` are shared with `bb_ui`. `TypeSpec`s are made only
+`Metrics` and `SizeClass` are shared with `bb_ui`. `Tone` names the pastels a
+surface can take: `context.colors.tone(tone)` is its colours, and `on(tone)` the
+theme for what stands on it. `TypeSpec`s are made only
 by the type scale: a new kind of text is a new role here, not a size at a call
 site. Hosts supply the font assets;
 the gallery includes a complete font registration example and OFL licences.

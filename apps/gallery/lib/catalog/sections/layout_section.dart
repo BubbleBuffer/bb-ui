@@ -55,6 +55,64 @@ class _SplitDemoState extends State<_SplitDemo> {
   );
 }
 
+/// An app with three places, as wide as its stage.
+class _FrameDemo extends StatelessWidget {
+  const _FrameDemo(this.width);
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => Stage(
+    width: width,
+    height: Sample.frameHeight,
+    child: Live<String>(
+      initial: 'models',
+      builder: (context, value, put) => AppFrame<String>(
+        value: value,
+        intent: put,
+        destinations: const [
+          Destination(
+            value: 'models',
+            label: 'Models',
+            icon: Ico.home,
+            tone: Tone.sky,
+          ),
+          Destination(
+            value: 'library',
+            label: 'Library',
+            icon: Ico.library,
+            tone: Tone.moss,
+          ),
+          Destination(
+            value: 'settings',
+            label: 'Settings',
+            icon: Ico.settings,
+            tone: Tone.sun,
+          ),
+        ],
+        child: const SingleChildScrollView(
+          padding: EdgeInsets.all(Space.lg),
+          child: _Grid(),
+        ),
+      ),
+    ),
+  );
+}
+
+class _Grid extends StatelessWidget {
+  const _Grid();
+
+  @override
+  Widget build(BuildContext context) => TileGrid(
+    wide: 0,
+    children: [
+      Tile(title: 'Harbour', tone: Tone.sky, intent: pressed),
+      Tile(title: 'Lighthouse', tone: Tone.apricot, intent: pressed),
+      Tile(title: 'Ferry', intent: pressed),
+      AddTile(label: 'New model', intent: pressed),
+    ],
+  );
+}
+
 const _filesCount = 12, _tasksCount = 3;
 
 final layoutSection = CatalogSection('layout', 'Text and layout', [
@@ -191,6 +249,26 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
     summary:
         'Pads content clear of the phone status bar, gesture bar and '
         'keyboard.',
+  ),
+  CatalogEntry(
+    'AppFrame',
+    (context, _) => const Examples([
+      Example('Compact', _FrameDemo(Widths.form)),
+      Example('Wide', _FrameDemo(Sample.wideWindow)),
+    ]),
+    also: const ['Destination'],
+    summary:
+        'The main places of an app: a bar below the page on a phone, a rail '
+        'beside it on a wide window.',
+  ),
+  CatalogEntry(
+    'TileGrid',
+    (context, _) => const Examples([
+      Example('Two columns', SizedBox(width: Widths.form, child: _Grid())),
+      Example('Wide', SizedBox(width: Sample.wideWindow, child: _Grid())),
+    ]),
+    summary:
+        'A grid of tiles, one of them wide, that leaves no hole at any width.',
   ),
   CatalogEntry(
     'TabStrip',

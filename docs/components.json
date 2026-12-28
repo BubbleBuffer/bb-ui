@@ -40,6 +40,7 @@
         "glyph lg",
         "glyph xl",
         "glyph xxl",
+        "In a tone",
         "Busy"
       ]
     },
@@ -338,6 +339,20 @@
       ]
     },
     {
+      "name": "PanelRoute",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "A panel with a title and a footer: a sheet on a phone, beside the page or in the middle of it on a wide window.",
+      "also": [
+        "showPanel",
+        "askName"
+      ],
+      "examples": [
+        "Beside the page",
+        "Ask for a name"
+      ]
+    },
+    {
       "name": "ScreenScaffold",
       "group": "dialogs",
       "groupTitle": "Dialogs and sheets",
@@ -520,6 +535,44 @@
       ]
     },
     {
+      "name": "TitledCard",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A card with a title, an action and rows with a line between.",
+      "also": [],
+      "examples": [
+        "neutral",
+        "sky"
+      ]
+    },
+    {
+      "name": "Tile",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A block with a picture, a title, a status and a menu, and the dashed place where a new one goes.",
+      "also": [
+        "AddTile"
+      ],
+      "examples": [
+        "With a menu",
+        "Neutral",
+        "Add"
+      ]
+    },
+    {
+      "name": "PartTile",
+      "group": "panels",
+      "groupTitle": "Panels and settings",
+      "summary": "A small tile for one of many parts: a picture over its name.",
+      "also": [],
+      "examples": [
+        "Default",
+        "Selected",
+        "In a tone, selected",
+        "Add"
+      ]
+    },
+    {
       "name": "FoldableStackCard",
       "group": "panels",
       "groupTitle": "Panels and settings",
@@ -582,12 +635,14 @@
       "groupTitle": "Status and feedback",
       "summary": "A brief card shown over the page to confirm an action, with a line that counts down.",
       "also": [
-        "showToast"
+        "showToast",
+        "showActionToast"
       ],
       "examples": [
         "Toast",
         "Static, with progress",
-        "With content"
+        "With content",
+        "With an action"
       ]
     },
     {
@@ -604,7 +659,8 @@
         "danger",
         "positive",
         "neutral",
-        "With icon"
+        "With icon",
+        "In a tone"
       ]
     },
     {
@@ -942,6 +998,17 @@
       ]
     },
     {
+      "name": "SliderRow",
+      "group": "editor",
+      "groupTitle": "Editor controls",
+      "summary": "A slider with its label and its value above it.",
+      "also": [],
+      "examples": [
+        "Steps",
+        "Disabled"
+      ]
+    },
+    {
       "name": "ColorPickerPanel",
       "group": "editor",
       "groupTitle": "Editor controls",
@@ -1050,7 +1117,8 @@
       ],
       "examples": [
         "Default",
-        "With ears"
+        "With ears",
+        "In a tone"
       ]
     },
     {
@@ -1143,6 +1211,30 @@
       ]
     },
     {
+      "name": "AppFrame",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "The main places of an app: a bar below the page on a phone, a rail beside it on a wide window.",
+      "also": [
+        "Destination"
+      ],
+      "examples": [
+        "Compact",
+        "Wide"
+      ]
+    },
+    {
+      "name": "TileGrid",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "A grid of tiles, one of them wide, that leaves no hole at any width.",
+      "also": [],
+      "examples": [
+        "Two columns",
+        "Wide"
+      ]
+    },
+    {
       "name": "TabStrip",
       "group": "layout",
       "groupTitle": "Text and layout",
@@ -1228,6 +1320,25 @@
       ],
       "examples": [
         "Default"
+      ]
+    },
+    {
+      "name": "Tone",
+      "group": "colours",
+      "groupTitle": "Colours",
+      "summary": "Six named pastels, and neutral, for a card, a tile, a button, a pill or a place in an app.",
+      "also": [
+        "ToneColors",
+        "ToneScope"
+      ],
+      "examples": [
+        "neutral",
+        "apricot",
+        "sun",
+        "moss",
+        "sky",
+        "lilac",
+        "paw"
       ]
     },
     {
