@@ -3,6 +3,7 @@ import 'package:bb_ui/surface.dart';
 import 'package:flutter/widgets.dart';
 
 import '../catalog_model.dart';
+import '../catalog_tokens.dart';
 
 const _progressShare = 0.6;
 const _buildSeconds = [4, 6, 5, 8, 7, 9, 6, 10];
