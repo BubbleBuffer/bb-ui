@@ -4,6 +4,9 @@
 
 Nothing changes without a call, except the last eighteen points.
 
+- `Segmented` puts its segments under each other at the full width when their
+  labels do not fit in one row, and a label longer than the width takes two
+  lines.
 - `TextLink`, and `OpenLinkIntent` for where it leads. The app opens the address.
 - `PhraseButton` is a small flat button for a short phrase: a question to ask, or
   the blank in a sentence.
