@@ -82,6 +82,28 @@
       ]
     },
     {
+      "name": "PhraseButton",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A short phrase to press: a question, or the blank in a sentence.",
+      "also": [],
+      "examples": [
+        "Question",
+        "Blank",
+        "Off"
+      ]
+    },
+    {
+      "name": "TextLink",
+      "group": "buttons",
+      "groupTitle": "Buttons",
+      "summary": "A link or an action that reads as a part of the text around it.",
+      "also": [],
+      "examples": [
+        "Link"
+      ]
+    },
+    {
       "name": "Field",
       "group": "fields",
       "groupTitle": "Fields",
@@ -1226,6 +1248,27 @@
       "examples": [
         "Frame 240",
         "Frame 560"
+      ]
+    },
+    {
+      "name": "LabelledRow",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "A control with its name in a column before it, or above it when the space runs out.",
+      "also": [],
+      "examples": [
+        "Frame 240",
+        "Frame 320"
+      ]
+    },
+    {
+      "name": "Overhang",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "Lets a press reach what hangs out of a Stack.",
+      "also": [],
+      "examples": [
+        "Over an edge"
       ]
     },
     {

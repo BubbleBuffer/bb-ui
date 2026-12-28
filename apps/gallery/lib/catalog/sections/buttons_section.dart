@@ -300,4 +300,45 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
         'The one base for pressable controls: state, semantics, tooltip and '
         'touch size.',
   ),
+  CatalogEntry(
+    'PhraseButton',
+    summary: 'A short phrase to press: a question, or the blank in a sentence.',
+    (context, _) => Examples([
+      Example('Question', PhraseButton('What is new?', intent: Run(() {}))),
+      Example(
+        'Blank',
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.xs,
+          children: [
+            Text(
+              'Every',
+              style: ts(context.type.ui, context.colors.textPrimary),
+            ),
+            PhraseButton(
+              'morning',
+              width: Widths.label,
+              style: ts(context.type.ui, context.colors.textPrimary),
+              intent: Run(() {}),
+            ),
+          ],
+        ),
+      ),
+      const Example('Off', PhraseButton('What is new?', intent: null)),
+    ]),
+  ),
+  CatalogEntry(
+    'TextLink',
+    summary: 'A link or an action that reads as a part of the text around it.',
+    (context, _) => Examples([
+      Example(
+        'Link',
+        TextLink(
+          'Repository',
+          uri: Uri.parse('https://example.com'),
+          style: ts(context.type.ui, context.colors.textPrimary),
+        ),
+      ),
+    ]),
+  ),
 ]);

@@ -322,6 +322,42 @@ Also: TouchArea
   <img src="../apps/gallery/test/goldens/components/Pressable/busy_light.png" alt="Pressable, Busy">
 </picture>
 
+### PhraseButton
+
+A short phrase to press: a question, or the blank in a sentence.
+
+#### Question
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PhraseButton/question_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PhraseButton/question_light.png" alt="PhraseButton, Question">
+</picture>
+
+#### Blank
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PhraseButton/blank_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PhraseButton/blank_light.png" alt="PhraseButton, Blank">
+</picture>
+
+#### Off
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PhraseButton/off_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PhraseButton/off_light.png" alt="PhraseButton, Off">
+</picture>
+
+### TextLink
+
+A link or an action that reads as a part of the text around it.
+
+#### Link
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TextLink/link_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TextLink/link_light.png" alt="TextLink, Link">
+</picture>
+
 ## Fields
 
 ### Field
@@ -2653,6 +2689,35 @@ Puts an action beside text on one line, or below it when the space runs out.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/InlineOrStacked/frame-560_dark.png">
   <img src="../apps/gallery/test/goldens/components/InlineOrStacked/frame-560_light.png" alt="InlineOrStacked, Frame 560">
+</picture>
+
+### LabelledRow
+
+A control with its name in a column before it, or above it when the space runs out.
+
+#### Frame 240
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LabelledRow/frame-240_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LabelledRow/frame-240_light.png" alt="LabelledRow, Frame 240">
+</picture>
+
+#### Frame 320
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/LabelledRow/frame-320_dark.png">
+  <img src="../apps/gallery/test/goldens/components/LabelledRow/frame-320_light.png" alt="LabelledRow, Frame 320">
+</picture>
+
+### Overhang
+
+Lets a press reach what hangs out of a Stack.
+
+#### Over an edge
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Overhang/over-an-edge_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Overhang/over-an-edge_light.png" alt="Overhang, Over an edge">
 </picture>
 
 ### SystemInsets
