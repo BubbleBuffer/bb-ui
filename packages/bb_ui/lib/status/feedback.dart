@@ -1,8 +1,11 @@
 // Messages to the person: an inline notice, an empty state and a toast.
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../buttons/buttons.dart';
+import '../foundation/tone_scope.dart';
 import '../icons/icons.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
@@ -227,6 +230,7 @@ class ToastCard extends StatelessWidget {
     this.icon,
     this.progress,
     this.width = Widths.form,
+    this.action,
   });
   final String title;
   final String? message;
@@ -236,6 +240,10 @@ class ToastCard extends StatelessWidget {
   /// The time left, 1 down to 0; null draws no line.
   final double? progress;
   final double width;
+
+  /// The one thing to do about it, at the end: a `Button.secondary` such as
+  /// Undo. [showActionToast] shows a card with one.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -299,6 +307,7 @@ class ToastCard extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (action != null) ...[const Gap(Space.md), action!],
                   ],
                 ),
               ),
@@ -347,6 +356,79 @@ ToastHandle showToast(
   Alignment alignment = Alignment.topCenter,
   EdgeInsets margin = const EdgeInsets.only(top: Space.xxxl),
   bool showProgress = true,
+}) => _insertToast(
+  context,
+  builder: (context, progress, _) => builder(context, progress),
+  duration: duration,
+  alignment: alignment,
+  margin: margin,
+  showProgress: showProgress,
+);
+
+/// Shows a [ToastCard] with one button, such as "Undo", at the top centre. The
+/// button runs [action] and takes the toast away.
+///
+/// The time it stays stops while the pointer is on it or it has the focus, and
+/// does not run at all with a screen reader. F6 puts the focus on the button,
+/// from wherever it is, and Escape gives it back.
+ToastHandle showActionToast(
+  BuildContext context, {
+  required String title,
+  String? message,
+  Ico? icon,
+  required String actionLabel,
+  required Intent action,
+  Duration duration = Motion.toastAction,
+  Alignment alignment = Alignment.topCenter,
+  EdgeInsets margin = const EdgeInsets.fromLTRB(
+    Space.lg,
+    Space.xxxl,
+    Space.lg,
+    Space.xxxl,
+  ),
+}) {
+  // The page that shows it may be gone by the time the button is pressed.
+  final run = lastingHandler(context, action);
+  late final ToastHandle handle;
+  return handle = _insertToast(
+    context,
+    builder: (context, progress, button) => ToastCard(
+      title: title,
+      message: message,
+      icon: icon,
+      progress: progress,
+      action: KeyedSubtree(
+        key: button,
+        child: Button.secondary(
+          key: const ValueKey('toast-action'),
+          label: actionLabel,
+          intent: Run.open(
+            run == null
+                ? null
+                : () {
+                    handle.dismiss();
+                    run();
+                  },
+          ),
+        ),
+      ),
+    ),
+    duration: duration,
+    alignment: alignment,
+    margin: margin,
+    showProgress: true,
+    waits: true,
+  );
+}
+
+ToastHandle _insertToast(
+  BuildContext context, {
+  required _ToastBuilder builder,
+  required Duration duration,
+  required Alignment alignment,
+  required EdgeInsets margin,
+  required bool showProgress,
+  bool waits = false,
 }) {
   // Overlay.of looks above the context, and a navigator's overlay is below it.
   final own = context is StatefulElement ? context.state : null;
@@ -366,14 +448,14 @@ ToastHandle showToast(
   }
 
   entry = OverlayEntry(
-    builder: (context) => AppTheme(
-      colors: theme.colors,
-      density: theme.density,
+    builder: (context) => themeLike(
+      theme,
       child: _ToastHost(
         duration: duration,
         alignment: alignment,
         margin: margin,
         showProgress: showProgress && animate,
+        waits: waits,
         onDone: remove,
         builder: builder,
       ),
@@ -383,12 +465,20 @@ ToastHandle showToast(
   return ToastHandle._(remove);
 }
 
+/// Builds a toast from the time left; [button] goes on its button.
+typedef _ToastBuilder = Widget Function(
+  BuildContext context,
+  double? progress,
+  Key button,
+);
+
 class _ToastHost extends StatefulWidget {
   const _ToastHost({
     required this.duration,
     required this.alignment,
     required this.margin,
     required this.showProgress,
+    required this.waits,
     required this.onDone,
     required this.builder,
   });
@@ -396,8 +486,11 @@ class _ToastHost extends StatefulWidget {
   final Alignment alignment;
   final EdgeInsets margin;
   final bool showProgress;
+
+  /// Whether it stays while someone is at it: it has a button.
+  final bool waits;
   final VoidCallback onDone;
-  final Widget Function(BuildContext context, double? progress) builder;
+  final _ToastBuilder builder;
 
   @override
   State<_ToastHost> createState() => _ToastHostState();
@@ -406,6 +499,12 @@ class _ToastHost extends StatefulWidget {
 class _ToastHostState extends State<_ToastHost>
     with SingleTickerProviderStateMixin {
   late final AnimationController _ctl;
+  final _button = GlobalKey();
+  final _scope = FocusScopeNode(debugLabel: 'Toast');
+  bool _hovered = false, _focused = false;
+
+  /// What had the focus before the toast took it.
+  FocusNode? _before;
 
   @override
   void initState() {
@@ -413,28 +512,89 @@ class _ToastHostState extends State<_ToastHost>
     _ctl = AnimationController(vsync: this, duration: widget.duration)
       ..addStatusListener((s) {
         if (s == AnimationStatus.completed) widget.onDone();
-      })
-      ..forward();
+      });
+    if (widget.waits) HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _run();
   }
 
   @override
   void dispose() {
+    if (widget.waits) HardwareKeyboard.instance.removeHandler(_onKey);
+    if (_focused) _giveBack();
+    _scope.dispose();
     _ctl.dispose();
     super.dispose();
   }
 
+  void _run() {
+    final waits =
+        widget.waits &&
+        (_hovered || _focused || MediaQuery.accessibleNavigationOf(context));
+    if (waits) {
+      _ctl.stop();
+    } else if (!_ctl.isAnimating) {
+      _ctl.forward();
+    }
+  }
+
+  void _giveBack() {
+    final before = _before;
+    _before = null;
+    if (before != null && before.context != null) before.requestFocus();
+  }
+
+  bool _onKey(KeyEvent event) {
+    if (event is! KeyDownEvent) return false;
+    if (event.logicalKey == LogicalKeyboardKey.f6 && !_focused) {
+      _before = FocusManager.instance.primaryFocus;
+      _scope.requestFocus(_scope.traversalDescendants.firstOrNull);
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.escape && _focused) {
+      _giveBack();
+      return true;
+    }
+    return false;
+  }
+
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: widget.alignment,
-    child: Padding(
-      padding: widget.margin,
-      child: AnimatedBuilder(
-        animation: _ctl,
-        builder: (context, _) => widget.builder(
-          context,
-          widget.showProgress ? 1 - _ctl.value : null,
-        ),
+  Widget build(BuildContext context) {
+    Widget card = AnimatedBuilder(
+      animation: _ctl,
+      builder: (context, _) => widget.builder(
+        context,
+        widget.showProgress ? 1 - _ctl.value : null,
+        _button,
       ),
-    ),
-  );
+    );
+    if (widget.waits) {
+      card = FocusScope(
+        node: _scope,
+        onFocusChange: (focused) {
+          _focused = focused;
+          if (mounted) _run();
+        },
+        child: MouseRegion(
+          onEnter: (_) {
+            _hovered = true;
+            _run();
+          },
+          onExit: (_) {
+            _hovered = false;
+            _run();
+          },
+          child: card,
+        ),
+      );
+    }
+    return Align(
+      alignment: widget.alignment,
+      child: Padding(padding: widget.margin, child: card),
+    );
+  }
 }

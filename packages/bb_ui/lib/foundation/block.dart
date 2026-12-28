@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 import 'package:bb_tokens/tokens.dart';
 
 import 'motion_values.dart';
+import 'tone_scope.dart';
 
 /// The outline of a box with one straight cut per corner, clockwise in four
 /// groups of points: top left, top right, bottom right, bottom left.
@@ -510,6 +511,7 @@ class BlockCard extends StatefulWidget {
     this.ears = false,
     this.depth = Blocks.cardDepth,
     this.color,
+    this.tone = Tone.neutral,
     this.borderRadius,
     this.padding,
     this.width,
@@ -521,8 +523,12 @@ class BlockCard extends StatefulWidget {
   /// How much of the side shows below the face.
   final double depth;
 
-  /// The face; null uses the elevated background.
+  /// The face; null uses the [tone], which is the elevated background unless
+  /// one is chosen.
   final Color? color;
+
+  /// The colour of the card. What stands on it reads there: see [ToneScope].
+  final Tone tone;
 
   /// Null uses the panel corners.
   final BorderRadius? borderRadius;
@@ -571,21 +577,22 @@ class _BlockCardState extends State<BlockCard>
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final t = c.tone(widget.tone);
     final box = Container(
       width: widget.width,
       padding: widget.padding,
       decoration: BlockDecoration(
-        color: widget.color ?? c.bgElevated,
+        color: widget.color ?? t.fill,
         borderRadius: widget.borderRadius ?? context.shape.panel,
         border: Border.all(color: c.edge, width: Stroke.bold),
         depth: widget.depth,
-        side: c.side,
+        side: t.side,
         ears: widget.ears ? BlockEars.card : BlockEars.none,
         earLift: widget.ears ? _lift : null,
         earColor: c.accent,
         earInner: c.pawBg,
       ),
-      child: widget.child,
+      child: ToneScope(tone: widget.tone, child: widget.child),
     );
     // Always the same tree: a card that loses its ears while the keyboard
     // opens must keep what its fields hold.

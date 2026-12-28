@@ -95,6 +95,12 @@ abstract final class Sample {
   static const String comparison = '482916';
   static const double radiusSample = 56;
   static const double colourChip = 40;
+  static const double toneCard = 140;
+  static const double frameHeight = 520;
+  static const double wideWindow = 760;
+  static const double speed = 1.5;
+  static const double speedMax = 2;
+  static const int speedSteps = 8;
 
   /// Scales for the bars of the token tables.
   static const double widthScale = .5;

@@ -67,6 +67,40 @@ answer.
 pressed and springs back, for a pointer and for a key; `held` keeps it down
 while the control is busy or disabled. The sizes and springs are in `Blocks`.
 
+## Colour
+
+`Tone` is a colour option: `neutral`, the kit as it is, and six pastels in light
+and dark. `BlockCard`, `TitledCard`, `Tile`, `PartTile`, `StatusPill` and a
+`Destination` take a `tone`; a neutral `Button` takes a `fillTone`.
+
+```dart
+TitledCard(title: 'Movement', tone: Tone.sky, children: rows)
+```
+
+Text on a tone is at least 4.5:1, also hovered and pressed. A card hands its
+colours down, so quiet text and hairlines on it fit; `ToneScope` does the same
+for a surface of your own, with `context.colors.tone(tone)` for the fill. A menu
+or dialog opened from a toned card is neutral again. A tone tells things apart
+and says nothing by itself: a state also has a word, a mark or a pressed-in
+block, and the status colours are not tones.
+
+## The frame of an app
+
+- `AppFrame` shows the main places of an app from one list of `Destination`s: a
+  bar below the page while the frame is compact, a rail beside it when it is
+  wider. The page keeps its state when that changes. The places are one tab stop
+  and the arrow keys open them. `leading` and `trailing` stand in the rail.
+- `TileGrid` puts as many columns as fit, and two on a phone. The child at
+  `wide` takes two; where that would leave a hole, the next tile moves up.
+- `Tile` has a picture, a title, a status and a `menu` (the button in its corner,
+  a long press and a right click). `PartTile` is the small one, and `AddTile` the
+  dashed place for a new one.
+- `TitledCard` holds rows with a line between them, `SliderRow` is a slider with
+  its label and value.
+- `showPanel` shows a form or a few settings: a sheet on a phone, and at the
+  `PanelPlace` in a wider window. It moves when the window is resized and keeps
+  what is typed. `askName` asks for a name in one, and completes with it.
+
 ## Code
 
 `package:bb_ui/code.dart` colours and shows code. The languages are apart from
@@ -548,7 +582,9 @@ everything else, so the dark theme is the whole of a dark-first product.
   buttons, and `sideBySide`, which puts them in one row when the dialog is wide
   enough) and `ToastCard` with `showToast`,
   which places a card on the root overlay, counts down with a line along its
-  edge (none with reduced motion) and removes itself.
+  edge (none with reduced motion) and removes itself. `showActionToast` is one
+  with a button, such as Undo: it stays while it is in use, F6 puts the focus on
+  the button and Escape gives it back.
 - Canvas: `BbViewport` (zoom, offset, limits, bounds, fit, reveal and the
   screen/content mapping, no widgets) and `BbCanvas` (wheel, trackpad, touch,
   middle-button and Space panning, pointer routing to an app-side

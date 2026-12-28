@@ -187,6 +187,50 @@ final tokensSection = CatalogSection('colours', 'Colours', [
         'interface.',
   ),
   CatalogEntry(
+    'Tone',
+    (context, _) => Examples([
+      for (final tone in Tone.values)
+        Example(
+          tone.name,
+          BlockCard(
+            tone: tone,
+            width: Sample.toneCard,
+            padding: const EdgeInsets.all(Space.md),
+            child: Builder(
+              builder: (context) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Title',
+                    style: ts(
+                      context.type.ui,
+                      context.colors.textPrimary,
+                      weight: Weight.strong,
+                    ),
+                  ),
+                  Text(
+                    'Quiet text',
+                    style: ts(
+                      context.type.uiSmall,
+                      context.colors.textSecondary,
+                    ),
+                  ),
+                  Text(
+                    'Link',
+                    style: ts(context.type.uiSmall, context.colors.accentInk),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+    ]),
+    also: const ['ToneColors', 'ToneScope'],
+    summary:
+        'Six named pastels, and neutral, for a card, a tile, a button, a pill '
+        'or a place in an app.',
+  ),
+  CatalogEntry(
     'ThemeProfile',
     (context, _) => Examples([
       for (final (name, profile) in CatalogController.profiles)

@@ -195,6 +195,100 @@ final panelsSection = CatalogSection('panels', 'Panels and settings', [
         'properties.',
   ),
   CatalogEntry(
+    'TitledCard',
+    (context, _) => Examples([
+      for (final tone in [Tone.neutral, Tone.sky])
+        Example(
+          tone.name,
+          SizedBox(
+            width: Widths.form,
+            child: TitledCard(
+              title: 'Movement',
+              icon: Ico.play,
+              tone: tone,
+              action: Button.quiet(label: 'Reset', intent: pressed),
+              children: [
+                SliderRow(
+                  label: 'Speed',
+                  value: Sample.speed,
+                  max: Sample.speedMax,
+                  format: (value) => '$value×',
+                  intent: (_) => pressed,
+                ),
+                SliderRow(
+                  label: 'Sway',
+                  value: Sample.slider,
+                  max: Sample.speedMax,
+                  format: (value) => '$value×',
+                  intent: (_) => pressed,
+                ),
+              ],
+            ),
+          ),
+        ),
+    ]),
+    summary: 'A card with a title, an action and rows with a line between.',
+  ),
+  CatalogEntry(
+    'Tile',
+    (context, _) => Examples([
+      for (final (label, tile) in [
+        (
+          'With a menu',
+          Tile(
+            title: 'Harbour',
+            status: 'Draft',
+            tone: Tone.sky,
+            intent: pressed,
+            menu: (_) => [MenuItem(label: 'Rename', intent: pressed)],
+          ),
+        ),
+        (
+          'Neutral',
+          Tile(
+            title: 'Lighthouse',
+            status: 'Failed',
+            statusKind: StatusKind.danger,
+            intent: pressed,
+          ),
+        ),
+        ('Add', AddTile(label: 'New model', intent: pressed)),
+      ])
+        Example(label, SizedBox(width: Widths.tile, child: tile)),
+    ]),
+    also: const ['AddTile'],
+    summary:
+        'A block with a picture, a title, a status and a menu, and the dashed '
+        'place where a new one goes.',
+  ),
+  CatalogEntry(
+    'PartTile',
+    (context, _) => Examples([
+      Example('Default', PartTile(label: 'Roof', intent: pressed)),
+      Example(
+        'Selected',
+        PartTile(
+          label: 'Door',
+          selected: true,
+          selectable: true,
+          intent: pressed,
+        ),
+      ),
+      Example(
+        'In a tone, selected',
+        PartTile(
+          label: 'Window',
+          tone: Tone.apricot,
+          selected: true,
+          selectable: true,
+          intent: pressed,
+        ),
+      ),
+      Example('Add', AddTile.part(label: 'Add', intent: pressed)),
+    ]),
+    summary: 'A small tile for one of many parts: a picture over its name.',
+  ),
+  CatalogEntry(
     'FoldableStackCard',
     (context, _) {
       final c = context.colors;

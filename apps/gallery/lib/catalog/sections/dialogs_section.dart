@@ -218,6 +218,51 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         'or a tap outside.',
   ),
   CatalogEntry(
+    'PanelRoute',
+    (context, _) => Examples([
+      Example(
+        'Beside the page',
+        opener<String>(
+          'Edit',
+          (ctx) => showPanel<String>(
+            ctx,
+            title: 'Edit',
+            builder: (c) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Space.lg,
+              children: [
+                const Field(label: 'Title'),
+                SliderRow(
+                  label: 'Speed',
+                  value: Sample.speed,
+                  max: Sample.speedMax,
+                  format: (value) => '$value×',
+                  intent: (_) => pressed,
+                ),
+              ],
+            ),
+            footer: (c) => Button.primary(
+              label: 'Save',
+              intent: const PickIntent('Saved'),
+              expand: true,
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Ask for a name',
+        opener<String>(
+          'New',
+          (ctx) => askName(ctx, title: 'New model', confirmLabel: 'Create'),
+        ),
+      ),
+    ]),
+    also: const ['showPanel', 'askName'],
+    summary:
+        'A panel with a title and a footer: a sheet on a phone, beside the '
+        'page or in the middle of it on a wide window.',
+  ),
+  CatalogEntry(
     'ScreenScaffold',
     (context, _) => Examples([
       Example(
