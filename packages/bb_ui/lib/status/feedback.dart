@@ -19,17 +19,19 @@ enum NoticeKind { info, success, attention, danger }
 /// [title] is optional; the message alone is a calm hint. A [compact] banner
 /// is outlined with no fill and less padding, for a message inside a dense
 /// pane; it keeps the icon, the message, the [actions] and the dismiss button.
+/// [message] is optional too; without it (or with an empty one) the [title]
+/// and [actions] share a wrapping row, and a banner needs a title or a message.
 class NoticeBanner extends StatelessWidget {
   const NoticeBanner({
     super.key,
-    required this.message,
+    this.message,
     this.title,
     this.kind = NoticeKind.info,
     this.actions = const [],
     this.intent,
     this.compact = false,
-  });
-  final String message;
+  }) : assert(title != null || (message != null && message != ''));
+  final String? message;
   final String? title;
   final NoticeKind kind;
   final List<Widget> actions;
@@ -46,6 +48,8 @@ class NoticeBanner extends StatelessWidget {
     final c = context.colors;
     final p = c.palette;
     final ty = context.type;
+    final message = this.message;
+    final hasMessage = message != null && message.isNotEmpty;
     final (Ico icon, Color fill, Color ink, Color line) = switch (kind) {
       NoticeKind.info => (Ico.info, c.bgSecondary, c.iconSecondary, c.border),
       NoticeKind.success => (
@@ -88,34 +92,67 @@ class NoticeBanner extends StatelessWidget {
             ),
             Gap(compact ? Space.sm : Space.md),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (title != null) ...[
-                    Text(
-                      title!,
-                      style: ts(ty.ui, c.textPrimary, weight: Weight.strong),
-                    ),
-                    const Gap(Space.hair),
-                  ],
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: Space.hair),
-                    child: Text(
-                      message,
-                      style: ts(ty.ui, c.textPrimary, weight: Weight.regular),
-                    ),
-                  ),
-                  if (actions.isNotEmpty) ...[
-                    const Gap(Space.sm),
-                    Wrap(
+              child: hasMessage
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (title != null) ...[
+                          Text(
+                            title!,
+                            style: ts(
+                              ty.ui,
+                              c.textPrimary,
+                              weight: Weight.strong,
+                            ),
+                          ),
+                          const Gap(Space.hair),
+                        ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: Space.hair,
+                          ),
+                          child: Text(
+                            message,
+                            style: ts(
+                              ty.ui,
+                              c.textPrimary,
+                              weight: Weight.regular,
+                            ),
+                          ),
+                        ),
+                        if (actions.isNotEmpty) ...[
+                          const Gap(Space.sm),
+                          Wrap(
+                            spacing: Space.sm,
+                            runSpacing: Space.sm,
+                            children: actions,
+                          ),
+                        ],
+                      ],
+                    )
+                  : Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: Space.sm,
                       runSpacing: Space.sm,
-                      children: actions,
+                      children: [
+                        Text(
+                          title!,
+                          style: ts(
+                            ty.ui,
+                            c.textPrimary,
+                            weight: Weight.strong,
+                          ),
+                        ),
+                        if (actions.isNotEmpty)
+                          Wrap(
+                            spacing: Space.sm,
+                            runSpacing: Space.sm,
+                            children: actions,
+                          ),
+                      ],
                     ),
-                  ],
-                ],
-              ),
             ),
             if (intent != null)
               Padding(

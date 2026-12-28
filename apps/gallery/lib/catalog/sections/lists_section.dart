@@ -414,6 +414,6 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
     also: const ['CrumbBar', 'Crumb', 'FileItem'],
     summary:
         'A folder to browse: crumbs, one filter field and a lazy list of files '
-        'and folders with sizes.',
+        'and folders with sizes; with `up`, an Up button opens the parent.',
   ),
 ]);

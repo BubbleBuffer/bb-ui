@@ -526,7 +526,7 @@
       "name": "FileBrowser",
       "group": "lists",
       "groupTitle": "Lists and rows",
-      "summary": "A folder to browse: crumbs, one filter field and a lazy list of files and folders with sizes.",
+      "summary": "A folder to browse: crumbs, one filter field and a lazy list of files and folders with sizes; with `up`, an Up button opens the parent.",
       "also": [
         "CrumbBar",
         "Crumb",
@@ -666,7 +666,7 @@
       "name": "NoticeBanner",
       "group": "status",
       "groupTitle": "Status and feedback",
-      "summary": "An inline message that says what happened, what is still true and the next step.",
+      "summary": "An inline message that says what happened, what is still true and the next step. Without a message, title and actions share a wrapping row.",
       "also": [
         "DismissScope"
       ],

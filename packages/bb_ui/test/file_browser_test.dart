@@ -272,6 +272,53 @@ void main() {
     expect(ups, ['up', 'up']);
   });
 
+  testWidgets('the Up button opens the parent and is disabled at the top', (
+    tester,
+  ) async {
+    final ups = <String>[];
+    Finder upButton() => find.byWidgetPredicate(
+      (widget) => widget is Button && widget.semanticLabel == 'Up',
+    );
+    await _pump(
+      tester,
+      _browser(
+        crumbs: const [
+          Crumb(label: 'Home', intent: Ping('home')),
+          Crumb(label: 'Projects', intent: Ping('projects')),
+        ],
+        items: const [FileItem(name: 'a.txt', folder: false, size: 1)],
+        open: (item) => Ping(item.name),
+        up: const Ping('up'),
+      ),
+      onPing: (ping) => ups.add(ping.tag! as String),
+    );
+    await tester.pump();
+
+    expect(upButton(), findsOneWidget);
+    expect(tester.widget<Button>(upButton()).tooltip, 'Up');
+    await tester.tap(upButton());
+    await tester.pump();
+    expect(ups, ['up']);
+
+    ups.clear();
+    await _pump(
+      tester,
+      _browser(
+        crumbs: const [Crumb(label: 'Home', intent: Ping('home'))],
+        items: const [FileItem(name: 'a.txt', folder: false, size: 1)],
+        open: (item) => Ping(item.name),
+        up: const Ping('up'),
+      ),
+      onPing: (ping) => ups.add(ping.tag! as String),
+    );
+    await tester.pump();
+
+    expect(upButton(), findsOneWidget);
+    await tester.tap(upButton());
+    await tester.pump();
+    expect(ups, isEmpty);
+  });
+
   testWidgets('five thousand rows build lazily and scroll to the last', (
     tester,
   ) async {

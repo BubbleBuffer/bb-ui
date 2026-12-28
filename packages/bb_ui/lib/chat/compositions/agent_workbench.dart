@@ -405,6 +405,26 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
     _workspaceInFront = shown;
   });
 
+  /// Whether a [PopScope] inside a pane takes Back before the sheet closes.
+  bool _paneBlocksBack() {
+    final root = _workspaceKey.currentContext;
+    if (root == null) return false;
+    var blocks = false;
+    void visit(Element element) {
+      if (blocks) return;
+      final widget = element.widget;
+      if (widget is Offstage && widget.offstage) return;
+      if (widget is PopScope && !widget.canPop) {
+        blocks = true;
+        return;
+      }
+      element.visitChildren(visit);
+    }
+
+    root.visitChildElements(visit);
+    return blocks;
+  }
+
   void _attachWorkspaceController(WorkspaceController? controller) {
     controller?.addListener(_workspaceControllerChanged);
     _takeWorkspaceRequest();
@@ -448,6 +468,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
       color: t.canvas,
       child: RailLayout(
         controller: _rail,
+        backCloses: true,
         childMinWidth: _hasWorkspace && _workspaceShown
             ? SizeClass.mediumWidth
             : 0,
@@ -473,14 +494,21 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
         ),
         child: Builder(
           builder: (context) {
-            final whole =
-                RailScope.maybeOf(context)?.sizeClass ?? SizeClass.expanded;
+            final rail = RailScope.maybeOf(context);
+            final whole = rail?.sizeClass ?? SizeClass.expanded;
+            final railUp = rail != null && rail.over && rail.visible;
             _fit(oneAtATime: whole.isCompact);
             _workspaceForceFront = false;
             return AdaptiveLayout(
               builder: (context, area) => LayoutBuilder(
-                builder: (context, box) =>
-                    _area(context, t, whole, area, box.maxWidth),
+                builder: (context, box) => _area(
+                  context,
+                  t,
+                  whole,
+                  area,
+                  box.maxWidth,
+                  railUp: railUp,
+                ),
               ),
             );
           },
@@ -494,8 +522,9 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
     BbTheme t,
     SizeClass whole,
     SizeClass area,
-    double width,
-  ) {
+    double width, {
+    required bool railUp,
+  }) {
     final shown = _workspaceVisible;
     final ledger = whole.isExpanded && !shown;
     final sheet = _sheet(context, t, whole, ledger);
@@ -522,39 +551,53 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
         ),
       ),
     );
+    final sheetUp = whole.isCompact && shown;
+    final Widget result;
     if (_oneAtATime) {
-      return Stack(
+      result = Stack(
         fit: StackFit.expand,
         children: [
           sheet,
           Positioned.fill(child: workspace),
         ],
       );
-    }
-    if (!shown) return sheet;
-    final padded = Padding(
-      padding: const EdgeInsets.fromLTRB(0, Space.md, Space.md, Space.md),
-      child: workspace,
-    );
-    if (area.isMedium) {
-      const pane = KitSizes.workspaceMedium;
-      final w = math.min(pane.max, math.max(pane.min, width * pane.share));
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: sheet),
-          SizedBox(width: w, child: padded),
-        ],
+    } else if (!shown) {
+      result = sheet;
+    } else {
+      final padded = Padding(
+        padding: const EdgeInsets.fromLTRB(0, Space.md, Space.md, Space.md),
+        child: workspace,
       );
+      if (area.isMedium) {
+        const pane = KitSizes.workspaceMedium;
+        final w = math.min(pane.max, math.max(pane.min, width * pane.share));
+        result = Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: sheet),
+            SizedBox(width: w, child: padded),
+          ],
+        );
+      } else {
+        const chat = KitSizes.chatExpanded;
+        final w = math.min(chat.max, math.max(chat.min, width * chat.share));
+        result = Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(width: w, child: sheet),
+            Expanded(child: padded),
+          ],
+        );
+      }
     }
-    const chat = KitSizes.chatExpanded;
-    final w = math.min(chat.max, math.max(chat.min, width * chat.share));
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SizedBox(width: w, child: sheet),
-        Expanded(child: padded),
-      ],
+    return PopScope(
+      canPop: !(sheetUp && !railUp),
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !sheetUp || railUp) return;
+        if (_paneBlocksBack()) return;
+        _showWorkspace(false);
+      },
+      child: result,
     );
   }
 

@@ -1281,7 +1281,7 @@ One list or menu row built on Pressable, with icon, detail, shortcut, danger, bu
 
 ### FileBrowser
 
-A folder to browse: crumbs, one filter field and a lazy list of files and folders with sizes.
+A folder to browse: crumbs, one filter field and a lazy list of files and folders with sizes; with `up`, an Up button opens the parent.
 
 Also: CrumbBar, Crumb, FileItem
 
@@ -1568,7 +1568,7 @@ Draws a page from a plain JSON description with the kit's components and sends e
 
 ### NoticeBanner
 
-An inline message that says what happened, what is still true and the next step.
+An inline message that says what happened, what is still true and the next step. Without a message, title and actions share a wrapping row.
 
 Also: DismissScope
 

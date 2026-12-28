@@ -39,6 +39,7 @@ class RailLayout extends StatefulWidget {
     required this.rail,
     required this.child,
     this.childMinWidth = 0,
+    this.backCloses = false,
   });
 
   final RailController controller;
@@ -48,6 +49,10 @@ class RailLayout extends StatefulWidget {
   /// The least width [child] needs beside the rail. It may change with what is
   /// open in [child], but not with the width [child] gets.
   final double childMinWidth;
+
+  /// Whether system Back closes a rail sheet that lies over the page before
+  /// the route pops. Default false: Back is left to the route.
+  final bool backCloses;
 
   @override
   State<RailLayout> createState() => _RailLayoutState();
@@ -130,7 +135,15 @@ class _RailLayoutState extends State<RailLayout> {
               const SingleActivator(LogicalKeyboardKey.keyB, meta: true): () =>
                   controller.toggle(sizeClass),
             },
-            child: body,
+            child: PopScope(
+              canPop: !(widget.backCloses && over && visible),
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop && widget.backCloses && over && visible) {
+                  controller.hide(sizeClass);
+                }
+              },
+              child: body,
+            ),
           ),
         );
       },
