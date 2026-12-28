@@ -2314,6 +2314,17 @@ Also: CodeLanguages
   <img src="../apps/gallery/test/goldens/components/CodeView/wrapped_light.png" alt="CodeView, Wrapped">
 </picture>
 
+### CodeEditor
+
+A file to write in: colours, undo, indents, brackets, comments, replacing, errors at their lines and suggestions from the app.
+
+#### Marked lines
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CodeEditor/marked-lines_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CodeEditor/marked-lines_light.png" alt="CodeEditor, Marked lines">
+</picture>
+
 ### CodeText
 
 A piece of code in the colours of its language. Text that grows is coloured again only where it changed.
@@ -2397,6 +2408,33 @@ Also: ZoomActions
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ZoomControl/without-fit_dark.png">
   <img src="../apps/gallery/test/goldens/components/ZoomControl/without-fit_light.png" alt="ZoomControl, Without fit">
+</picture>
+
+## Graph editor
+
+### GraphEditor
+
+Edits boxes with arrows between them by mouse, touch and keyboard, with undo and a way to try them (`package:bb_ui/graph.dart`).
+
+#### Wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/GraphEditor/wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/GraphEditor/wide_light.png" alt="GraphEditor, Wide">
+</picture>
+
+#### Narrow
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/GraphEditor/narrow_dark.png">
+  <img src="../apps/gallery/test/goldens/components/GraphEditor/narrow_light.png" alt="GraphEditor, Narrow">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/GraphEditor/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/GraphEditor/selected_light.png" alt="GraphEditor, Selected">
 </picture>
 
 ## Navigation and focus

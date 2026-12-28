@@ -50,10 +50,16 @@ Map<String, Mode> _modes(String more) => {
   'text': text('"', line: true, inside: const [escape]),
 };
 
-final CodeLanguage c = Grammar('C', aliases: const ['c', 'h'], _modes(''));
+final CodeLanguage c = Grammar(
+  'C',
+  aliases: const ['c', 'h'],
+  typing: const CodeTyping(comment: '//'),
+  _modes(''),
+);
 
 final CodeLanguage cpp = Grammar(
   'C++',
   aliases: const ['cpp', 'c++', 'cc', 'cxx', 'hpp', 'hh', 'hxx', 'ino'],
+  typing: const CodeTyping(comment: '//'),
   _modes(_cppKeywords),
 );

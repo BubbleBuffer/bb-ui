@@ -111,6 +111,10 @@ abstract final class CodeSizes {
   /// How strong the other places a search found are tinted.
   static const double foundTint = .55;
 
+  /// A place no more than this many rows out of view moves the code by as much;
+  /// one further off comes to the middle.
+  static const int stepRows = 3;
+
   /// The least number of characters in a wrapped row.
   static const int columns = 12;
 

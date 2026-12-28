@@ -29,3 +29,17 @@ class _CounterState extends State<Counter> {
   @override
   Widget build(BuildContext context) => const SizedBox();
 }
+
+class Pane extends StatefulWidget {
+  const Pane({super.key});
+
+  @override
+  State<Pane> createState() => _PaneState();
+}
+
+class _PaneState extends SharedState<Pane> {
+  @override
+  Widget build(BuildContext context) => const SizedBox();
+}
+
+abstract class SharedState<W extends StatefulWidget> extends State<W> {}

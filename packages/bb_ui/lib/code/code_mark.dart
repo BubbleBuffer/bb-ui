@@ -20,6 +20,9 @@ class CodeMark {
   /// Stands below the line.
   final String? message;
 
+  /// The same mark [by] lines further down.
+  CodeMark moved(int by) => CodeMark(line + by, kind, message);
+
   @override
   bool operator ==(Object other) =>
       other is CodeMark &&
@@ -66,6 +69,12 @@ class CodeSelection {
   CodePosition get start => extent < base ? extent : base;
   CodePosition get end => extent < base ? base : extent;
   bool get isEmpty => base == extent;
+
+  /// The same places [by] lines further down.
+  CodeSelection moved(int by) => CodeSelection(
+    CodePosition(base.line + by, base.column),
+    CodePosition(extent.line + by, extent.column),
+  );
 
   @override
   bool operator ==(Object other) =>

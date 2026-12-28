@@ -29,6 +29,7 @@ const _shared = [blockComment, Rule(r'@[\w-]+', CodeToken.keyword), ..._short];
 final Grammar css = Grammar(
   'CSS',
   aliases: const ['css', 'scss', 'less'],
+  typing: const CodeTyping(comment: '/*', commentEnd: '*/'),
   {
     'root': Mode(const [
       ..._shared,

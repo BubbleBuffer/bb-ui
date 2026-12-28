@@ -1038,6 +1038,16 @@
       ]
     },
     {
+      "name": "CodeEditor",
+      "group": "code",
+      "groupTitle": "Code",
+      "summary": "A file to write in: colours, undo, indents, brackets, comments, replacing, errors at their lines and suggestions from the app.",
+      "also": [],
+      "examples": [
+        "Marked lines"
+      ]
+    },
+    {
       "name": "CodeText",
       "group": "code",
       "groupTitle": "Code",
@@ -1084,6 +1094,18 @@
       "examples": [
         "With fit",
         "Without fit"
+      ]
+    },
+    {
+      "name": "GraphEditor",
+      "group": "graph",
+      "groupTitle": "Graph editor",
+      "summary": "Edits boxes with arrows between them by mouse, touch and keyboard, with undo and a way to try them (`package:bb_ui/graph.dart`).",
+      "also": [],
+      "examples": [
+        "Wide",
+        "Narrow",
+        "Selected"
       ]
     },
     {

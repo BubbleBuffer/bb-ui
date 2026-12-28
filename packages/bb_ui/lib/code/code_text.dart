@@ -4,9 +4,10 @@ import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
 import 'code_language.dart';
+import 'code_rows.dart';
 import 'code_tokens.dart';
 
-/// [line] in the colours of its [runs].
+/// [line] in the colours of its [runs], and its tabs up to their stops.
 List<InlineSpan> codeSpans(
   String line,
   List<CodeRun> runs,
@@ -14,7 +15,10 @@ List<InlineSpan> codeSpans(
 ) => [
   for (final run in runs)
     TextSpan(
-      text: line.substring(run.start, run.end),
+      text: CodeRows.spaced(
+        line.substring(run.start, run.end),
+        line.contains('\t') ? CodeRows.cells(line, 0, run.start) : 0,
+      ),
       style: run.token == CodeToken.plain
           ? null
           : TextStyle(color: colors[run.token]),

@@ -42,6 +42,7 @@ void main() {
         'chat/',
         'chat_model/',
         'code/',
+        'graph/',
         'surface/',
         'dialogs/feedback_sheet.dart',
         'motion/motion_art.dart',
@@ -55,7 +56,21 @@ void main() {
     // Chats and pages take colours, and the app says for which languages.
     ('chat.dart', ['code/languages/', 'code/code_view.dart']),
     ('surface.dart', ['code/languages/', 'code/code_view.dart']),
-    ('code.dart', ['code/languages/', 'chat/', 'chat_model/', 'surface/']),
+    (
+      'code.dart',
+      [
+        'code/languages/',
+        'code/code_editor.dart',
+        'devices/',
+        'chat/',
+        'chat_model/',
+        'surface/',
+      ],
+    ),
+    (
+      'code_editor.dart',
+      ['code/languages/', 'chat/', 'chat_model/', 'surface/'],
+    ),
   ]) {
     test('$entry does not reach ${kept.join(', ')}', () {
       final files = _reach(entry);
