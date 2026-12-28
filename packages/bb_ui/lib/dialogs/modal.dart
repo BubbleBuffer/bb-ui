@@ -18,20 +18,26 @@ import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../menus/menu.dart';
 import '../tokens.dart';
+import 'dialog_buttons.dart';
 import 'routes.dart';
 
 /// Shows [builder] in a centred panel, [width] x [height] at most (and a
 /// margin smaller than the window). A [shrink] panel is as tall as its content.
 /// Escape and a tap on the barrier close it.
+///
+/// With a [footer], such as `DialogButtons`, the content scrolls and the footer
+/// stays in view below it. The content brings its own padding.
 Future<T?> showModalPanel<T>(
   BuildContext context,
   WidgetBuilder builder, {
+  WidgetBuilder? footer,
   double width = Widths.content,
   double height = Heights.dialog,
   bool shrink = false,
 }) => Navigator.of(context).push(
   ModalPanelRoute<T>(
     builder: builder,
+    footer: footer,
     width: width,
     height: height,
     shrink: shrink,
@@ -48,10 +54,12 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     required this.height,
     required this.shrink,
     required this.barrier,
+    this.footer,
     this.duration = Motion.fast,
     this.opener,
   });
   final WidgetBuilder builder;
+  final WidgetBuilder? footer;
   final double width, height;
   final bool shrink;
   final Color barrier;
@@ -89,7 +97,28 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     // it less room; a fixed panel holds a body that scrolls itself.
     // The key keeps its state when it moves into the scroll view and back.
     final body = KeyedSubtree(key: _body, child: builder(context));
-    final content = shrink && keyboard > 0
+    final foot = footer;
+    final content = foot != null
+        ? Column(
+            mainAxisSize: shrink ? MainAxisSize.min : MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Flexible(
+                fit: shrink ? FlexFit.loose : FlexFit.tight,
+                child: SingleChildScrollView(child: body),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.xl,
+                  Space.sm,
+                  Space.xl,
+                  Space.lg,
+                ),
+                child: Builder(builder: foot),
+              ),
+            ],
+          )
+        : shrink && keyboard > 0
         ? SingleChildScrollView(child: body)
         : body;
     final panel = Padding(
@@ -130,9 +159,9 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
 /// Asks to confirm an action. Completes with true when confirmed.
 ///
 /// [danger] colours the confirm button as a destructive step. With
-/// [sideBySide] the two buttons share one row (cancel, then confirm) when the
-/// dialog is wide enough for both, and stack otherwise. [body] stands between
-/// the [message] and the buttons, for what the person has to look at first, and
+/// [sideBySide] the two buttons share one row (cancel, then confirm) when both
+/// labels fit, and stack otherwise. [body] stands between the [message] and the
+/// buttons, for what the person has to look at first. What is above the buttons
 /// scrolls when it is too tall.
 Future<bool> showConfirm(
   BuildContext context, {
@@ -181,12 +210,9 @@ class ConfirmBox extends StatelessWidget {
   final Widget? body;
   final bool danger;
 
-  /// Put the buttons in one row when the box is wide enough for both.
+  /// Put the buttons in one row when both labels fit.
   final bool sideBySide;
   final ValueChanged<bool> onDone;
-
-  /// The narrowest a button gets before the pair stacks instead.
-  static const _minButtonWidth = 120.0;
 
   @override
   Widget build(BuildContext context) {
@@ -199,13 +225,11 @@ class ConfirmBox extends StatelessWidget {
       intent: Run(() => onDone(true)),
       fill: true,
       outline: false,
-      expand: true,
     );
     final cancel = Button.secondary(
       key: const ValueKey('confirm-cancel'),
       label: cancelLabel,
       intent: Run(() => onDone(false)),
-      expand: true,
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -218,52 +242,43 @@ class ConfirmBox extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: tsDisplay(
-              context.type.h3,
-              c.textPrimary,
-              weight: Weight.display,
+          // The buttons stay in sight however tall it is.
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: tsDisplay(
+                      context.type.h3,
+                      c.textPrimary,
+                      weight: Weight.display,
+                    ),
+                  ),
+                  if (message != null) ...[
+                    const Gap(Space.xs),
+                    Text(
+                      message!,
+                      textAlign: TextAlign.center,
+                      style: ts(
+                        ty.uiSmall,
+                        c.textSecondary,
+                        weight: Weight.regular,
+                      ),
+                    ),
+                  ],
+                  if (body != null) ...[const Gap(Space.md), body!],
+                ],
+              ),
             ),
           ),
-          if (message != null) ...[
-            const Gap(Space.xs),
-            Text(
-              message!,
-              textAlign: TextAlign.center,
-              style: ts(ty.uiSmall, c.textSecondary, weight: Weight.regular),
-            ),
-          ],
-          if (body != null) ...[
-            const Gap(Space.md),
-            // The buttons stay in sight however tall it is.
-            Flexible(child: SingleChildScrollView(child: body)),
-          ],
           const Gap(Space.lg),
-          if (sideBySide)
-            LayoutBuilder(
-              builder: (context, box) {
-                if (box.maxWidth < 2 * _minButtonWidth + Space.sm) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [ok, const Gap(Space.sm), cancel],
-                  );
-                }
-                return Row(
-                  children: [
-                    Expanded(child: cancel),
-                    const Gap(Space.sm),
-                    Expanded(child: ok),
-                  ],
-                );
-              },
-            )
-          else ...[
-            ok,
-            const Gap(Space.sm),
-            cancel,
-          ],
+          DialogButtons(
+            row: sideBySide ? DialogRow.even : DialogRow.none,
+            children: [cancel, ok],
+          ),
         ],
       ),
     );

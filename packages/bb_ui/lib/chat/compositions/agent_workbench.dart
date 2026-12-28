@@ -7,10 +7,12 @@
 //  * the whole width picks the rail (a column, or a sliding screen when
 //    compact) and whether the crew shows as a ledger beside the transcript
 //    (expanded, no workspace) or as a strip under the header;
-//  * the width beside the rail picks how the workspace sits: next to the chat
-//    when expanded (the chat takes 44%, 444 to 584 px), a narrower column when
-//    medium (40%, 240 to 420 px), a full-screen sheet over the chat when
-//    compact.
+//  * an open workspace stands next to the chat: the chat takes 44% of the
+//    width beside the rail when that is expanded (444 to 584 px), the
+//    workspace 40% when it is medium (240 to 420 px);
+//  * chat and workspace need 600 px together. Without them beside the rail, the
+//    rail gives way. Without them at all, the workspace does: the chat stays,
+//    and the workspace opens over it by hand.
 //
 // What the host supplies: per-model usage, the rail's detail text, the
 // workspace's panes, and the actions the kit cannot know (opening a file).
@@ -102,7 +104,8 @@ class AgentWorkbench extends StatefulWidget {
   /// What each workspace pane shows.
   final WorkspacePaneBuilder? workspacePaneBuilder;
 
-  /// Whether the workspace starts open.
+  /// Whether the workspace starts open, as soon as there is room for it beside
+  /// the chat.
   final bool initialWorkspaceShown;
 
   /// The rail's new-chat button. By default the workbench creates a chat
@@ -159,7 +162,17 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
   String? _selected;
   bool _listed = false;
   String? _listError;
+
+  // Whether the user wants the workspace, and where chat and workspace do not
+  // fit next to each other, whether it is in front of the chat.
   late bool _workspaceShown = widget.initialWorkspaceShown;
+  bool _workspaceInFront = false;
+  bool _oneAtATime = false;
+  final _workspaceFocus = FocusNode(
+    debugLabel: 'workbench workspace',
+    canRequestFocus: false,
+    skipTraversal: true,
+  );
   int _listing = 0;
   final ContextPaneController _context = ContextPaneController();
   ContextView? _contextView;
@@ -200,6 +213,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
   @override
   void dispose() {
     _context.dispose();
+    _workspaceFocus.dispose();
     _ownRail?.dispose();
     super.dispose();
   }
@@ -315,7 +329,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
     } else {
       controller.activate(existing.id);
     }
-    setState(() => _workspaceShown = true);
+    _showWorkspace(true);
     // The pane is built in the next frame when it was just added.
     WidgetsBinding.instance.addPostFrameCallback((_) => _context.showNow());
   }
@@ -372,7 +386,24 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
     }
   }
 
-  void _toggleWorkspace() => setState(() => _workspaceShown = !_workspaceShown);
+  bool get _workspaceVisible =>
+      _hasWorkspace && _workspaceShown && (!_oneAtATime || _workspaceInFront);
+
+  void _toggleWorkspace() => _showWorkspace(!_workspaceVisible);
+
+  void _showWorkspace(bool shown) => setState(() {
+    _workspaceShown = shown;
+    _workspaceInFront = shown;
+  });
+
+  /// Takes the room there is: when it runs out the chat stays, and the
+  /// workspace only with the focus in it. A choice made for lack of room ends
+  /// with it, so it does not cover the chat the next time.
+  void _fit({required bool oneAtATime}) {
+    if (oneAtATime == _oneAtATime) return;
+    _oneAtATime = oneAtATime;
+    _workspaceInFront = oneAtATime && _workspaceFocus.hasFocus;
+  }
 
   // ---------------------------------------------------------------- build
 
@@ -384,6 +415,9 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
       color: t.canvas,
       child: RailLayout(
         controller: _rail,
+        childMinWidth: _hasWorkspace && _workspaceShown
+            ? SizeClass.mediumWidth
+            : 0,
         rail: SessionRail(
           workspaceName: widget.workspaceName,
           groups: groupSessions(_chats, clock),
@@ -408,6 +442,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
           builder: (context) {
             final whole =
                 RailScope.maybeOf(context)?.sizeClass ?? SizeClass.expanded;
+            _fit(oneAtATime: whole.isCompact);
             return AdaptiveLayout(
               builder: (context, area) => LayoutBuilder(
                 builder: (context, box) =>
@@ -427,29 +462,33 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
     SizeClass area,
     double width,
   ) {
-    final shown = _hasWorkspace && _workspaceShown;
+    final shown = _workspaceVisible;
     final ledger = whole.isExpanded && !shown;
     final sheet = _sheet(context, t, whole, ledger);
     if (!_hasWorkspace) return sheet;
     final workspace = KeyedSubtree(
       key: _workspaceKey,
-      child: AgentWorkspace(
-        controller: widget.workspaceController!,
-        kinds: [
-          ...widget.workspaceKinds,
-          if (_canContext &&
-              !widget.workspaceKinds.any(
-                (k) => k.id == WorkspaceKind.context.id,
-              ))
-            WorkspaceKind.context,
-        ],
-        paneBuilder: _paneBuilder,
-        open: shown,
-        onClose: _toggleWorkspace,
-        sizeClass: area,
+      child: Focus(
+        focusNode: _workspaceFocus,
+        includeSemantics: false,
+        child: AgentWorkspace(
+          controller: widget.workspaceController!,
+          kinds: [
+            ...widget.workspaceKinds,
+            if (_canContext &&
+                !widget.workspaceKinds.any(
+                  (k) => k.id == WorkspaceKind.context.id,
+                ))
+              WorkspaceKind.context,
+          ],
+          paneBuilder: _paneBuilder,
+          open: shown,
+          onClose: _toggleWorkspace,
+          sizeClass: area,
+        ),
       ),
     );
-    if (area.isCompact) {
+    if (_oneAtATime) {
       return Stack(
         fit: StackFit.expand,
         children: [
@@ -498,7 +537,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
         showCrewStrip: !ledger,
         showApprovalNote: widget.showApprovalNote,
         sideBuilder: ledger ? _ledger : null,
-        workspaceShown: _hasWorkspace && _workspaceShown,
+        workspaceShown: _workspaceVisible,
         onToggleWorkspace: _hasWorkspace ? _toggleWorkspace : null,
         onSnapshot: _onSnapshot,
         onOpenChat: (id) {
@@ -514,28 +553,24 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
         onOpenContext: _hasWorkspace && _canContext ? _openContext : null,
       );
     }
+    // The chat itself, so it keeps its state when the sheet around it goes.
+    final kept = KeyedSubtree(key: _sheetKey, child: content);
     if (whole.isCompact) {
-      return KeyedSubtree(
-        key: _sheetKey,
-        child: ColoredBox(color: t.surface, child: content),
-      );
+      return ColoredBox(color: t.surface, child: kept);
     }
     final radius = context.shape.panel.copyWith(
       bottomLeft: Radius.zero,
       bottomRight: Radius.zero,
     );
-    return KeyedSubtree(
-      key: _sheetKey,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
-        child: DecoratedBox(
-          decoration: BlockDecoration(
-            color: t.surface,
-            borderRadius: radius,
-            boxShadow: t.colors.shadowStack,
-          ),
-          child: BlockClip(borderRadius: radius, child: content),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
+      child: DecoratedBox(
+        decoration: BlockDecoration(
+          color: t.surface,
+          borderRadius: radius,
+          boxShadow: t.colors.shadowStack,
         ),
+        child: BlockClip(borderRadius: radius, child: kept),
       ),
     );
   }

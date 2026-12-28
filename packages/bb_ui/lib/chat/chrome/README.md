@@ -29,11 +29,12 @@ Not in the barrel: `chrome_icons.dart` (the glyphs the chrome draws, taken from 
 - `RailLayout(controller:, rail: SessionRail(...), child: ...)` measures its own
   width. Above compact the rail is a 240 px column that folds to 0 and slides
   out (`controller.hidden`); compact shows the content full width with the rail
-  as a sliding screen over it (`controller.open`). Both animate with the
+  as a sliding screen over it (`controller.open`). `childMinWidth` makes the
+  rail give way like that at a larger width too. Both animate with the
   `sheet` motion token, and not at all when the platform reduces motion.
 - Inside the layout, the rail's hide button and `RailShowButton` use the
-  `RailScope`. `ChatHeader` includes a `RailShowButton`: the menu button in
-  compact, `panel-left-open` when the column is hidden, nothing otherwise.
+  `RailScope`. `ChatHeader` includes a `RailShowButton`: the menu button where
+  the rail goes over the page, `panel-left-open` when the column is hidden, nothing otherwise.
 - `ChatHeader` drops the tile, the branch and the meter's label when its own
   width is below the compact threshold; the title and branch truncate first.
 - `CrewStrip` is the medium/compact form of `CrewLedger`; the composition picks

@@ -1,4 +1,4 @@
-# Widget coverage, control inventory and test journeys
+# Widget coverage, control inventory, resizing and test journeys
 
 Add `bb_ui_testing` to a Flutter app with a Git dev dependency. Pin it to a
 release tag (the same `v<version>` as `bb_ui`) or to a reviewed commit that
@@ -144,6 +144,53 @@ and fails the test; delete it when the finding goes away.
 
 The helper writes `<view>.json` and `<view>.md` to `build/control-inventory`
 (set `reportDirectory`, or pass null to skip the files) before it fails.
+
+## Resizing
+
+`expectSurvivesResize` takes the page that is mounted and resizes it the way a
+window edge is dragged: from 1600 px wide down to 320 and back in steps of 20,
+and then through low windows (640 and 480 px high) at four widths. It is never
+mounted again, so what the page loses on the way stays lost. The rules it stands
+for are in [Layout](layout.md).
+
+```dart
+testWidgets('the main window survives a resize', (tester) async {
+  await tester.pumpWidget(const App());
+  final note = find.byType(EditableText);
+  await tester.enterText(note, 'draft');
+  await expectSurvivesResize(
+    tester,
+    keeps: {
+      'the draft': () => tester.widget<EditableText>(note).controller.text,
+    },
+    returns: {'the open list': () => find.text('Projects').evaluate().length},
+    reachable: {'Send': find.byKey(const ValueKey('send'))},
+    arrangement: () => find.byKey(const ValueKey('rail')).evaluate().isNotEmpty,
+  );
+});
+```
+
+It fails on:
+
+| What | When |
+| --- | --- |
+| An overflow or another exception | At any size, also during an animation. |
+| `keeps` | A value differs from the one at the start, at any size. A reader that throws counts as lost. |
+| `returns` | A value differs once the page has its first size again. For what may close while the window is narrow. |
+| `reachable` | A control cannot be hit without scrolling, in a window of `usableFrom` (360x480) or larger. |
+| The focus | It leaves the control that had it at the start. Turn it off with `keepsFocus: false` when that control may close. |
+| `arrangement` | A value comes back while the window goes on in one direction: the layout jitters. |
+
+The failure lists every distinct problem with the first size it was seen at and,
+for an error, the widget and the line that made it. `findResizeProblems` returns
+the same list instead of failing. Flutter reports an overflow once per widget,
+so fix one and run again to see what else it hid.
+
+Set the page up as a user leaves it: a field with text and the focus, a list
+that is scrolled, the panes open. A page that is only shown can lose nothing.
+Readers look for widgets with `skipOffstage: false` where a part may be closed.
+Text that is cut off with an ellipsis is not a problem to this check, and it
+does not change `Density`: run it once for each the app supports.
 
 ## Operating a running app
 

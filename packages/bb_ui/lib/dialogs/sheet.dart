@@ -99,8 +99,16 @@ Future<T?> showSheet<T>(BuildContext context, WidgetBuilder builder) =>
 /// The sheet's surface: rounded top, grab handle, drag down to close. The
 /// [children] scroll when they are taller than the sheet.
 class SheetSurface extends StatefulWidget {
-  const SheetSurface({super.key, required this.children, this.footer});
+  const SheetSurface({
+    super.key,
+    required this.children,
+    this.footer,
+    this.scroll,
+  });
   final List<Widget> children;
+
+  /// Scrolls the [children]; without one the sheet has its own.
+  final ScrollController? scroll;
 
   /// Stays in view below the [children] while they scroll: the buttons.
   final Widget? footer;
@@ -161,6 +169,7 @@ class _SheetSurfaceState extends State<SheetSurface> {
               const Gap(Space.md),
               Flexible(
                 child: SingleChildScrollView(
+                  controller: widget.scroll,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,

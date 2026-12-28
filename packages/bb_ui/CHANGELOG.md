@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last seven points.
+Nothing changes without a call, except the last ten points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -23,6 +23,15 @@ Nothing changes without a call, except the last seven points.
 - `showPanel`: a sheet on a phone, beside the page or in the middle of it on a
   wide window, also while it is open. A field with `autofocus` gets the focus.
   `askName` asks for a name in one.
+- `bb_ui_testing` has `expectSurvivesResize`: it drags a page from 1600 px wide
+  to 320 and back and through low windows, and fails on an overflow, on typed
+  text, a focus or a scroll position that gets lost, and on a control that gets
+  out of reach. The rules are in [Layout](../../docs/layout.md).
+- `DialogButtons`: the buttons of a dialog, a panel or a sheet. One row with the
+  main one last and an optional `leading` on the other side; when the labels do
+  not fit, under each other at full width with the main one on top.
+- `showModalPanel` takes a `footer`, as `showPanel` does: it stays in view while
+  the content scrolls.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
 - `package:bb_ui/code_editor.dart`: `CodeEditor`, `CodeView` to write in. It
@@ -49,6 +58,24 @@ Nothing changes without a call, except the last seven points.
 - Tabs in `CodeBlock` and `DiffView` reach the next tab stop, as in `CodeView`.
 - A removed line in `DiffView` is struck through from its first character on, not
   through its indent.
+- A resized window loses less. `RailLayout` keeps the state of its rail and its
+  page across every width, and of a closed rail. `AgentWorkspace` keeps its panes
+  when it becomes a row of tabs. `AgentWorkbench` keeps the text and the focus of
+  its composer and the place in its transcript below 600 px, and when the side
+  column comes or goes. `ContextPane` keeps the place in its lists. `showPanel`
+  keeps how far it is scrolled when it becomes a sheet; `SheetSurface.scroll`
+  takes a controller.
+- The chat in `AgentWorkbench` is never covered by itself. An open workspace and
+  the chat need 600 px together: below 840 px the session rail gives way to them,
+  below 600 px the workspace too, unless the focus is in it. Both come back with
+  the room; opened by hand they go over the chat until then. A phone that starts
+  with `initialWorkspaceShown` shows the chat first. `RailLayout.childMinWidth`
+  gives any page this room, and a `RailController` that is `open` closes when the
+  rail is a column again.
+- In `showConfirm` everything above the buttons scrolls, so a long message or
+  large text no longer pushes them out of a low window. `sideBySide` stacks when
+  a label does not fit, not below a fixed width. The button of `askName` stays in
+  view below its field.
 - A mouse press in `CodeView` or `CodeEditor` takes the focus from a text field;
   it was lost before. On the web `CodeEditor` also takes typing with the
   accessibility tree on.

@@ -2,14 +2,16 @@
 // animated with the sheet motion tokens (`.rail-hidden`, `.rail-open` in the
 // mockup's app.css).
 //
-// Medium and expanded: the rail is a 240 px column that folds to 0 and slides
-// out. Compact: the content fills the width and the rail is a sliding screen
-// over it. Ctrl+B (Cmd+B) toggles it whenever focus is inside.
+// With room for both, the rail is a 240 px column that folds to 0 and slides
+// out. Compact, or when the content needs the room, the content fills the
+// width and the rail is a sliding screen over it. Ctrl+B (Cmd+B) toggles it
+// whenever focus is inside.
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../shared/parked.dart';
 import '../theme/theme.dart';
 import 'chrome_button.dart';
 import 'chrome_icons.dart';
@@ -19,66 +21,119 @@ import 'rail_model.dart';
 /// Lays out [rail] (a `SessionRail`) and [child] by the width of its own
 /// area, and shows or hides the rail as [controller] says.
 ///
-/// It measures its area with a `AdaptiveLayout`, so [child] sees that
-/// class unless it measures its own. [RailScope] carries the controller to
+/// Both keep their state when the area gets wider or narrower and while the
+/// rail is closed: what is typed, the focus and how far a list is scrolled.
+///
+/// The rail is the first to go when room gets short: below compact, and
+/// wherever [child] would get less than [childMinWidth] beside it. [child]
+/// then has the whole width, and the rail opens over it by hand. The column
+/// comes back with the room for it, unless the user had closed it.
+///
+/// [child] sees the size class of the whole area unless it measures its own.
+/// [RailScope] carries the controller to
 /// the rail's hide button and to `RailShowButton`.
-class RailLayout extends StatelessWidget {
+class RailLayout extends StatefulWidget {
   const RailLayout({
     super.key,
     required this.controller,
     required this.rail,
     required this.child,
+    this.childMinWidth = 0,
   });
 
   final RailController controller;
   final Widget rail;
   final Widget child;
 
+  /// The least width [child] needs beside the rail. It may change with what is
+  /// open in [child], but not with the width [child] gets.
+  final double childMinWidth;
+
+  @override
+  State<RailLayout> createState() => _RailLayoutState();
+}
+
+class _RailLayoutState extends State<RailLayout> {
+  // They move between the column and the sliding screen with their state.
+  final _railKey = GlobalKey(debugLabel: 'rail');
+  final _childKey = GlobalKey(debugLabel: 'beside the rail');
+
+  /// A rail that was never open is not built.
+  bool _opened = false;
+
   @override
   Widget build(BuildContext context) {
-    return AdaptiveLayout(
-      builder: (context, sizeClass) => ListenableBuilder(
-        listenable: controller,
-        builder: (context, _) {
-          final theme = context.bb;
-          final visible = controller.isVisible(sizeClass);
-          final duration = Motion.of(context).sheet;
-          final Widget body = sizeClass.isCompact
-              ? _Sliding(
-                  visible: visible,
-                  duration: duration,
-                  rail: rail,
-                  child: child,
-                )
-              : _Column(
-                  visible: visible,
-                  duration: duration,
-                  line: theme.railLine,
-                  rail: rail,
-                  child: child,
-                );
-          return RailScope(
-            controller: controller,
-            sizeClass: sizeClass,
-            visible: visible,
-            child: CallbackShortcuts(
-              bindings: {
-                const SingleActivator(
-                  LogicalKeyboardKey.keyB,
-                  control: true,
-                ): () =>
-                    controller.toggle(sizeClass),
-                const SingleActivator(
-                  LogicalKeyboardKey.keyB,
-                  meta: true,
-                ): () =>
-                    controller.toggle(sizeClass),
-              },
-              child: body,
-            ),
-          );
-        },
-      ),
+    final rail = KeyedSubtree(key: _railKey, child: widget.rail);
+    final child = KeyedSubtree(key: _childKey, child: widget.child);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final sizeClass = SizeClass.forWidth(box.maxWidth);
+        final over =
+            sizeClass.isCompact ||
+            box.maxWidth < widget.childMinWidth + Layout.sidebarWidth;
+        return SizeClassScope(
+          sizeClass: sizeClass,
+          child: _at(sizeClass, over: over, rail: rail, child: child),
+        );
+      },
+    );
+  }
+
+  Widget _at(
+    SizeClass sizeClass, {
+    required bool over,
+    required Widget rail,
+    required Widget child,
+  }) {
+    final controller = widget.controller;
+    // Whoever listens to the controller cannot build during this layout.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.controller == controller) {
+        controller.place(sizeClass, over: over);
+      }
+    });
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final theme = context.bb;
+        final visible = over ? controller.open : !controller.hidden;
+        final duration = Motion.of(context).sheet;
+        _opened |= visible;
+        final Widget body = over
+            ? _Sliding(
+                visible: visible,
+                opened: _opened,
+                duration: duration,
+                rail: rail,
+                child: child,
+              )
+            : _Column(
+                visible: visible,
+                opened: _opened,
+                duration: duration,
+                line: theme.railLine,
+                rail: rail,
+                child: child,
+              );
+        return RailScope(
+          controller: controller,
+          sizeClass: sizeClass,
+          visible: visible,
+          over: over,
+          child: CallbackShortcuts(
+            bindings: {
+              const SingleActivator(
+                LogicalKeyboardKey.keyB,
+                control: true,
+              ): () =>
+                  controller.toggle(sizeClass),
+              const SingleActivator(LogicalKeyboardKey.keyB, meta: true): () =>
+                  controller.toggle(sizeClass),
+            },
+            child: body,
+          ),
+        );
+      },
     );
   }
 }
@@ -86,13 +141,14 @@ class RailLayout extends StatelessWidget {
 class _Column extends StatelessWidget {
   const _Column({
     required this.visible,
+    required this.opened,
     required this.duration,
     required this.line,
     required this.rail,
     required this.child,
   });
 
-  final bool visible;
+  final bool visible, opened;
   final Duration duration;
   final Color line;
   final Widget rail;
@@ -108,7 +164,12 @@ class _Column extends StatelessWidget {
           duration: duration,
           curve: Motion.ease,
           builder: (context, v, _) {
-            if (v == 0) return const SizedBox.shrink();
+            if (v == 0) {
+              return _Closed(
+                opened: opened,
+                child: SizedBox(width: Layout.sidebarWidth, child: rail),
+              );
+            }
             return ClipRect(
               child: Align(
                 alignment: Alignment.centerRight,
@@ -136,15 +197,29 @@ class _Column extends StatelessWidget {
   }
 }
 
+/// A closed rail that was [opened] before: unseen and out of reach, but still
+/// there, so it opens again as it was left.
+class _Closed extends StatelessWidget {
+  const _Closed({required this.opened, required this.child});
+
+  final bool opened;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      opened ? Parked(parked: true, child: child) : const SizedBox.shrink();
+}
+
 class _Sliding extends StatefulWidget {
   const _Sliding({
     required this.visible,
+    required this.opened,
     required this.duration,
     required this.rail,
     required this.child,
   });
 
-  final bool visible;
+  final bool visible, opened;
   final Duration duration;
   final Widget rail;
   final Widget child;
@@ -219,7 +294,9 @@ class _SlidingState extends State<_Sliding> {
               duration: widget.duration,
               curve: Motion.ease,
               builder: (context, v, _) {
-                if (v == 0) return const SizedBox.shrink();
+                if (v == 0) {
+                  return _Closed(opened: widget.opened, child: widget.rail);
+                }
                 return FractionalTranslation(
                   translation: Offset(v - 1, 0),
                   child: widget.rail,
@@ -233,8 +310,8 @@ class _SlidingState extends State<_Sliding> {
   }
 }
 
-/// The header's button that brings the rail back: the menu button in
-/// compact (the sliding screen), `panel-left-open` when the column is
+/// The header's button that brings the rail back: the menu button when the
+/// rail goes over the page, `panel-left-open` when the column is
 /// hidden, and nothing while the rail shows or outside a [RailLayout].
 /// [gap] is the space after it, only when it shows.
 class RailShowButton extends StatelessWidget {
@@ -252,7 +329,7 @@ class RailShowButton extends StatelessWidget {
     final scope = RailScope.maybeOf(context);
     if (scope == null) return const SizedBox.shrink();
     final Widget button;
-    if (scope.sizeClass.isCompact) {
+    if (scope.over) {
       button = ChromeIconButton(
         glyphMenu,
         key: const ValueKey('rail-show'),

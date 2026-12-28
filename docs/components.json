@@ -307,6 +307,20 @@
       ]
     },
     {
+      "name": "DialogButtons",
+      "group": "dialogs",
+      "groupTitle": "Dialogs and sheets",
+      "summary": "The buttons of a dialog, panel or sheet: one row, or stacked when the labels do not fit.",
+      "also": [
+        "DialogRow"
+      ],
+      "examples": [
+        "Row",
+        "Even",
+        "Long labels"
+      ]
+    },
+    {
       "name": "InputBox",
       "group": "dialogs",
       "groupTitle": "Dialogs and sheets",
