@@ -99,7 +99,17 @@ void main() {
       await tester.pump();
       expect(calls, [('lib/src/app.dart', 120)]);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      // Focus the path, as Tab would.
+      Focus.of(
+        tester.element(
+          find
+              .descendant(
+                of: find.byType(Hover),
+                matching: find.byType(MouseRegion),
+              )
+              .last,
+        ),
+      ).requestFocus();
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();

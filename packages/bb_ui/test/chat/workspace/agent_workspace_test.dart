@@ -504,7 +504,6 @@ void main() {
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
       final rig = await _open(tester);
       final inits = List<String>.of(rig.inits);
       rig.controller.updateTab(
@@ -533,6 +532,7 @@ void main() {
       );
       expect(rig.controller.layout.tab('browser')!.unsaved, isTrue);
       expect(rig.controller.toJson().toString(), isNot(contains('unsaved')));
+      semantics.dispose();
     });
 
     testWidgets('an empty workspace offers the + menu', (tester) async {
