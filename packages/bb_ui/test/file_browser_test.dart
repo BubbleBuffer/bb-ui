@@ -57,10 +57,14 @@ Widget _browser({
 );
 
 void main() {
-  testWidgets('typing narrows by name, ignoring case, and Enter opens the '
-      'active row with its size, folder and hidden look', (tester) async {
+  testWidgets('the selected row is the one mark until keys move, and typing '
+      'filters while Enter opens', (tester) async {
     final handle = tester.ensureSemantics();
     final opened = <String>[];
+    List<String> marked() => [
+      for (final row in tester.widgetList<ListRow>(find.byType(ListRow)))
+        if (row.selected) row.label,
+    ];
     final items = const [
       FileItem(name: 'Docs', folder: true),
       FileItem(name: 'notes.log', folder: false, size: 1363148),
@@ -74,6 +78,7 @@ void main() {
         crumbs: const [Crumb(label: 'Home', intent: Ping('home'))],
         items: items,
         open: (item) => Ping(item.name),
+        selected: 'alpha.txt',
         autofocus: true,
       ),
       onPing: (ping) => opened.add(ping.tag! as String),
@@ -89,6 +94,21 @@ void main() {
       tester.widget<Text>(find.text('secret.txt')).style?.color,
       AppColors.light.textSecondary,
     );
+    expect(marked(), ['alpha.txt']);
+
+    await tester.tap(find.byType(EditableText));
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(opened, ['alpha.txt']);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+    expect(marked(), ['beta.txt']);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(opened, ['alpha.txt', 'beta.txt']);
+    opened.clear();
 
     await tester.enterText(find.byType(EditableText), 'TXT');
     await tester.pump();
@@ -96,6 +116,7 @@ void main() {
     expect(find.text('notes.log'), findsNothing);
     expect(find.text('alpha.txt'), findsOneWidget);
     expect(find.text('beta.txt'), findsOneWidget);
+    expect(marked(), ['alpha.txt']);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);

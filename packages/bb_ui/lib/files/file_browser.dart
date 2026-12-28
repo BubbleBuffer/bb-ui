@@ -47,6 +47,13 @@ String _formatSize(int bytes) {
 /// filter row, or in the middle before any rows are there. [message] takes
 /// the list's place, for an error or an empty folder; [partial] adds a quiet
 /// line at the end.
+///
+/// Only one row is marked. The [selected] item is marked while the filter
+/// field has not been typed in or moved with the keys since the folder opened;
+/// after that the active row is marked while the field has the focus. The
+/// first Up or Down starts from [selected] when there is one, and Enter
+/// without having typed or moved opens [selected], or the first row when
+/// nothing is selected.
 class FileBrowser extends StatefulWidget {
   /// Creates a file browser for one folder.
   const FileBrowser({
@@ -100,6 +107,7 @@ class _FileBrowserState extends State<FileBrowser> {
   final _reveal = ListReveal();
   final _filter = TextEditingController();
   late final _focus = FocusNode(onKeyEvent: _onKey);
+  bool _keysUsed = false;
   late final ListSearch<FileItem> _search = ListSearch<FileItem>(
     find: _find,
     idOf: (item) => item,
@@ -120,7 +128,9 @@ class _FileBrowserState extends State<FileBrowser> {
   void initState() {
     super.initState();
     _search.search('');
+    _syncSelected();
     _search.addListener(_changed);
+    _focus.addListener(_focusChanged);
   }
 
   @override
@@ -130,15 +140,19 @@ class _FileBrowserState extends State<FileBrowser> {
         _folder != old.crumbs.map((crumb) => crumb.label).join('\u0000');
     if (moved) {
       _filter.clear();
+      _keysUsed = false;
       _search.search('');
+      _syncSelected();
       _reveal.top();
     } else {
       _search.refresh();
+      if (!_keysUsed) _syncSelected();
     }
   }
 
   @override
   void dispose() {
+    _focus.removeListener(_focusChanged);
     _focus.dispose();
     _filter.dispose();
     _search.dispose();
@@ -148,6 +162,23 @@ class _FileBrowserState extends State<FileBrowser> {
 
   void _changed() {
     if (mounted) setState(() {});
+  }
+
+  void _focusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _syncSelected() {
+    final selected = widget.selected;
+    final at = selected == null
+        ? -1
+        : _search.items.indexWhere((item) => item.name == selected);
+    _search.activate(at < 0 ? 0 : at);
+  }
+
+  void _typed(String query) {
+    _keysUsed = true;
+    _search.search(query);
   }
 
   void _open(FileItem item) {
@@ -175,6 +206,15 @@ class _FileBrowserState extends State<FileBrowser> {
         _filter.text.isEmpty) {
       if (pressed) _up();
       return KeyEventResult.handled;
+    }
+    final moving =
+        key == LogicalKeyboardKey.arrowUp ||
+        key == LogicalKeyboardKey.arrowDown ||
+        key == LogicalKeyboardKey.pageUp ||
+        key == LogicalKeyboardKey.pageDown;
+    if (pressed && moving && !_keysUsed) {
+      _keysUsed = true;
+      setState(() {});
     }
     return _search.onKey(
       event,
@@ -224,6 +264,9 @@ class _FileBrowserState extends State<FileBrowser> {
         final item = items[i];
         final size = item.folder ? null : item.size;
         final sizeText = size == null ? null : _formatSize(size);
+        final marked = _keysUsed && _focus.hasFocus
+            ? i == _search.active
+            : item.name == widget.selected;
         return RevealRow(
           reveal: _reveal,
           index: i,
@@ -232,7 +275,7 @@ class _FileBrowserState extends State<FileBrowser> {
             intent: widget.open(item),
             icon: item.folder ? Ico.folder : Ico.page,
             quiet: item.hidden,
-            selected: item.name == widget.selected || i == _search.active,
+            selected: marked,
             semanticLabel: item.folder
                 ? '${item.name}, folder'
                 : sizeText == null
@@ -240,10 +283,13 @@ class _FileBrowserState extends State<FileBrowser> {
                 : '${item.name}, $sizeText',
             trailing: sizeText == null
                 ? null
-                : Text(
-                    sizeText,
-                    maxLines: 1,
-                    style: ts(ty.uiSmall, c.textTertiary),
+                : Padding(
+                    padding: const EdgeInsets.only(right: Blocks.patchWidth),
+                    child: Text(
+                      sizeText,
+                      maxLines: 1,
+                      style: ts(ty.uiSmall, c.textTertiary),
+                    ),
                   ),
           ),
         );
@@ -269,7 +315,7 @@ class _FileBrowserState extends State<FileBrowser> {
             focusNode: _focus,
             placeholder: 'Filter',
             autofocus: widget.autofocus,
-            onChanged: _search.search,
+            onChanged: _typed,
             trailing: widget.loading ? const Spinner() : null,
           ),
         ),

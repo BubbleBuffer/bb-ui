@@ -509,12 +509,17 @@ ignoring case, and clears when the folder changes. Folders show a folder icon
 without a size; files show one and their size as `812 B`, `4.2 KB` or `1.3 MB`.
 A hidden item uses the quiet text colour. Up and Down move the active row,
 Enter opens it with `open`, Backspace in an empty filter and Alt+Up run `up`.
-Changing folders clears the filter, returns the active row and scrolls to the
-top; refreshing only the items keeps all three. `loading` keeps the old rows
-and shows a spinner in the field, or in the middle before any rows exist;
-`message` takes the list's place; `partial` adds a quiet line at the end. Rows
-take the touch height from `ListRow`. A row tells a screen reader its name and
-`folder` or size, and the crumbs are a `Breadcrumbs` group.
+Only one row is marked: `selected` while the focused filter has not been typed
+in or moved with the keys since the folder opened, and the active row after
+that while the field has the focus. The first Up or Down starts from
+`selected` when there is one, and Enter without typing or moving opens
+`selected`, or the first row when nothing is selected. Changing folders clears
+the filter, returns the active row and scrolls to the top; refreshing only the
+items keeps all three. `loading` keeps the old rows and shows a spinner in the
+field, or in the middle before any rows exist; `message` takes the list's
+place; `partial` adds a quiet line at the end. Rows take the touch height from
+`ListRow`. A row tells a screen reader its name and `folder` or size, and the
+crumbs are a `Breadcrumbs` group.
 
 ```dart
 FileBrowser(

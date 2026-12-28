@@ -77,7 +77,7 @@ class CrumbBar extends StatelessWidget {
       explicitChildNodes: true,
       label: 'Breadcrumbs',
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        padding: const EdgeInsets.only(left: Space.xxs, right: Space.md),
         child: LayoutBuilder(
           builder: (context, constraints) {
             final room = constraints.maxWidth;
@@ -91,7 +91,7 @@ class CrumbBar extends StatelessWidget {
               for (var i = n - keep; i < n; i++) {
                 used += widths[i];
               }
-              if (fullCurrent) used += currentWidth;
+              if (fullCurrent) used += currentWidth + Space.sm;
               return used;
             }
 
@@ -152,11 +152,14 @@ class CrumbBar extends StatelessWidget {
             }
             row.add(
               Expanded(
-                child: Text(
-                  current.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: currentStyle,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: Space.sm),
+                  child: Text(
+                    current.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: currentStyle,
+                  ),
                 ),
               ),
             );
