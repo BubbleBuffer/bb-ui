@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last fourteen points.
+Nothing changes without a call, except the last sixteen points.
 
 - `TextLink`, and `OpenLinkIntent` for where it leads. The app opens the address.
 - `PhraseButton` is a small flat button for a short phrase: a question to ask, or
@@ -46,8 +46,10 @@ Nothing changes without a call, except the last fourteen points.
 - `DialogButtons`: the buttons of a dialog, a panel or a sheet. One row with the
   main one last and an optional `leading` on the other side; when the labels do
   not fit, under each other at full width with the main one on top.
-- `showModalPanel` takes a `footer`, as `showPanel` does: it stays in view while
-  the content scrolls.
+- `DialogFrame`: the inside of a dialog in `showModalPanel`. A title with an
+  optional step and a close button, a body that alone scrolls, and a footer. It
+  is part of the dialog's own widget, so its buttons follow the state there and
+  their Intents reach an `Actions` around it.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
 - `package:bb_ui/code_editor.dart`: `CodeEditor`, `CodeView` to write in. It
@@ -102,7 +104,15 @@ Nothing changes without a call, except the last fourteen points.
 - In `showConfirm` everything above the buttons scrolls, so a long message or
   large text no longer pushes them out of a low window. `sideBySide` stacks when
   a label does not fit, not below a fixed width. The button of `askName` stays in
-  view below its field.
+  view below its field. With a keyboard open the buttons of `showConfirm` stay
+  above it too, and a panel of `showModalPanel` uses more of the height left.
+- A `shrink` panel of `showModalPanel` scrolls when its content is taller than
+  the room, with or without a keyboard; it overflowed on a phone on its side.
+  Its content can no longer be a `ListView` or have an `Expanded` in it, and a
+  title and buttons of the app's own scroll with the rest: use `DialogFrame`, or
+  a panel of a fixed size.
+- A `Button` with `expand` puts a label that does not fit on two lines and grows
+  with it, instead of cutting it off. In a row it stays on one line.
 
 ## 0.46.0
 

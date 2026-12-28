@@ -10,6 +10,7 @@ import '../layout/layout.dart';
 import '../menus/keycap.dart';
 import '../status/spinner.dart';
 import '../tokens.dart';
+import 'label_lines.dart';
 
 /// The colour a [Button] draws its ink, border and fill with.
 enum ButtonTone {
@@ -242,7 +243,8 @@ class Button extends StatelessWidget {
   /// A leading icon.
   final Ico? icon;
 
-  /// Whether the button fills the available width.
+  /// Whether the button fills the available width. A [label] that does not fit
+  /// in it goes on in a second line, and the button grows with it.
   final bool expand;
 
   /// The shortcut that does the same, shown after the label as a key cap.
@@ -482,12 +484,7 @@ class Button extends StatelessWidget {
         widthFactor: expand ? null : 1,
         heightFactor: 1,
         child: icon == null && keyHint == null && open == null && !busy
-            ? Text(
-                label!,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: ts(labelStyle, ink),
-              )
+            ? _text(context, ts(labelStyle, ink))
             : Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -495,14 +492,7 @@ class Button extends StatelessWidget {
                     _leading(ink, leadingSize, busy: busy),
                     Gap(compact ? Space.xxs : Space.xs),
                   ],
-                  Flexible(
-                    child: Text(
-                      label!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: ts(labelStyle, ink),
-                    ),
-                  ),
+                  Flexible(child: _text(context, ts(labelStyle, ink))),
                   if (keyHint != null) ...[
                     const Gap(Space.xs),
                     ExcludeSemantics(child: Keycap(keyHint!, color: ink)),
@@ -514,6 +504,19 @@ class Button extends StatelessWidget {
                 ],
               ),
       ),
+    );
+  }
+
+  Widget _text(BuildContext context, TextStyle style) {
+    final wraps = expand || TwoLineLabels.of(context);
+    return Text(
+      label!,
+      maxLines: wraps ? 2 : 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: wraps ? TextAlign.center : null,
+      // An icon stays next to the longer line.
+      textWidthBasis: wraps ? TextWidthBasis.longestLine : null,
+      style: style,
     );
   }
 
@@ -532,11 +535,9 @@ class Button extends StatelessWidget {
           const Gap(Space.xs),
         ],
         Flexible(
-          child: Text(
-            label!,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: ts(context.type.ui, ink, weight: Weight.strong),
+          child: _text(
+            context,
+            ts(context.type.ui, ink, weight: Weight.strong),
           ),
         ),
         if (keyHint != null) ...[

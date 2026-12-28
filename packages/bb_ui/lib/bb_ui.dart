@@ -31,6 +31,7 @@ export 'menus/menu.dart';
 export 'navigation/mobile_navigation_gesture.dart';
 export 'dialogs/ask_name.dart';
 export 'dialogs/dialog_buttons.dart';
+export 'dialogs/dialog_frame.dart';
 export 'dialogs/modal.dart';
 export 'dialogs/panel.dart';
 export 'status/spinner.dart';

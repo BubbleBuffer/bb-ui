@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
+import '../buttons/label_lines.dart';
 import '../tokens.dart';
 
 /// How [DialogButtons] stand next to each other when they fit.
@@ -22,9 +23,9 @@ enum DialogRow {
 /// The buttons of a dialog, a panel or a sheet: in one row with the main one
 /// last, or, when their labels do not fit in it, under each other at the full
 /// width with the main one on top. The choice follows the labels and the text
-/// size, not a fixed width.
+/// size, not a fixed width. A label too long for that too takes a second line.
 ///
-/// Give it as the `footer` of `showPanel`, `showModalPanel` or `SheetSurface`:
+/// Give it as the `footer` of `showPanel`, `DialogFrame` or `SheetSurface`:
 /// it stays in view there while the content scrolls.
 ///
 /// ```dart
@@ -44,7 +45,15 @@ class DialogButtons extends MultiChildRenderObjectWidget {
     this.row = DialogRow.end,
   }) : assert(children.isNotEmpty),
        _hasLeading = leading != null,
-       super(children: [?leading, ...children]);
+       super(
+         children: [
+           for (final child in [?leading, ...children])
+             TwoLineLabels(
+               key: child.key == null ? null : ValueKey(child.key),
+               child: child,
+             ),
+         ],
+       );
 
   /// Whether the first child stands on the other side, below all others when
   /// they are stacked.

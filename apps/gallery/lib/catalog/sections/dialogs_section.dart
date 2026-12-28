@@ -163,6 +163,43 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     also: const ['DialogRow'],
   ),
   CatalogEntry(
+    'DialogFrame',
+    (context, _) => Examples([
+      Example(
+        'With a step',
+        Stage(
+          width: Widths.notice,
+          child: DialogFrame(
+            title: 'New model',
+            step: 'Step 1 of 2',
+            body: const [Field(label: 'Name')],
+            footer: DialogButtons(
+              children: [
+                Button.secondary(label: 'Cancel', intent: pressed),
+                Button.primary(label: 'Next', intent: pressed),
+              ],
+            ),
+          ),
+        ),
+      ),
+      Example(
+        'Opened',
+        opener<String>(
+          'New model',
+          (ctx) => showModalPanel<String>(
+            ctx,
+            (_) => const _NewModel(),
+            width: Widths.notice,
+            shrink: true,
+          ),
+        ),
+      ),
+    ]),
+    summary:
+        'The inside of a dialog: a title with a step and a close button, a body '
+        'that scrolls, and buttons that follow the state of the dialog.',
+  ),
+  CatalogEntry(
     'InputBox',
     (context, _) => Examples([
       Example(
@@ -502,4 +539,60 @@ class _PickerState extends State<_Picker> {
       ),
     );
   }
+}
+
+/// A dialog in two steps; its button waits for a name.
+class _NewModel extends StatefulWidget {
+  const _NewModel();
+
+  @override
+  State<_NewModel> createState() => _NewModelState();
+}
+
+class _NewModelState extends State<_NewModel> {
+  final _name = TextEditingController();
+  bool _last = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => DialogFrame(
+    title: 'New model',
+    step: _last ? 'Step 2 of 2' : 'Step 1 of 2',
+    body: [
+      if (_last)
+        Text(_name.text, style: ts(context.type.ui, context.colors.textPrimary))
+      else
+        Field(
+          label: 'Name',
+          controller: _name,
+          autofocus: true,
+          onChanged: (_) => setState(() {}),
+        ),
+    ],
+    footer: DialogButtons(
+      leading: _last
+          ? Button.quiet(
+              label: 'Back',
+              intent: Run(() => setState(() => _last = false)),
+            )
+          : null,
+      children: [
+        Button.primary(
+          label: _last ? 'Create' : 'Next',
+          intent: _last
+              ? const PickIntent('Created')
+              : Run(
+                  _name.text.isEmpty
+                      ? null
+                      : () => setState(() => _last = true),
+                ),
+        ),
+      ],
+    ),
+  );
 }
