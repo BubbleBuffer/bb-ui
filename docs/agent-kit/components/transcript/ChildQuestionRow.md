@@ -17,10 +17,10 @@ import 'package:bb_ui/chat.dart';
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="shots/child_question_composing-dark.png">
-  <img alt="The same pending question with the answer field open: a surface-coloured field with the hint 'Your answer', a note 'Goes to the child as the answer. The agent is told you answered.', and the buttons Cancel and Send answer, with Send answer disabled" src="shots/child_question_composing-light.png">
+  <img alt="The same pending question with the answer field open: a surface-coloured field with the hint 'Your answer', a note 'Goes to the child as the answer. The agent is told you answered.', and the buttons Cancel and Send, with Send disabled" src="shots/child_question_composing-light.png">
 </picture>
 
-*Composing: `initialComposing: true`. The field is empty, so Send answer is disabled. The note under the field says where the answer goes.*
+*Composing: `initialComposing: true`. The field is empty, so Send is disabled. The note under the field says where the answer goes.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="shots/child_question_no_answer-dark.png">
@@ -68,7 +68,7 @@ Actions, only while pending:
 - "Open child" (with an arrow glyph): drawn when `onOpenChild` is set.
 - "Answer yourself": drawn when `onAnswer` is set. It opens or closes the field.
 
-The field holds at least two lines and at most six. "Send answer" sends `(childId, questionId, trimmed text)` through `onAnswer`, then closes the field. Enter inserts a newline; sending is by the button only. Send answer is disabled while the trimmed text is empty.
+The field holds at least two lines and at most six. "Send" sends `(childId, questionId, trimmed text)` through `onAnswer`, then closes the field. Enter inserts a newline; sending is by the button only. Send is disabled while the trimmed text is empty.
 
 ## Theme roles
 
@@ -93,8 +93,8 @@ The field holds at least two lines and at most six. "Send answer" sends `(childI
 - The answer field: `Semantics(label: 'Your answer to the child', textField: true, multiline: true)`. The hint "Your answer" is drawn as text, outside the field's semantics, and only while the field is empty.
 - "Answer yourself" is wrapped in `Semantics(expanded: composing)`, so a screen reader reports whether the field is open.
 - Opening the field requests focus on the next frame.
-- The status and the answer are plain text. The "Open child", "Cancel" and "Send answer" controls are normal buttons, with their own semantics.
-- Enter adds a newline, so Send answer has no keyboard shortcut.
+- The status and the answer are plain text. The "Open child", "Cancel" and "Send" controls are normal buttons, with their own semantics.
+- Enter adds a newline, so Send has no keyboard shortcut.
 
 ## Gallery and tests
 

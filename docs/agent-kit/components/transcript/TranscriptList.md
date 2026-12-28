@@ -67,7 +67,7 @@ import 'package:bb_ui/chat.dart';
 | `onLinkTap` | `ValueChanged<String>?` | A markdown link was tapped. |
 | `onRefTap` | `ValueChanged<KitRef>?` | A context chip on a user message was tapped. |
 | `onViewContext` | `VoidCallback?` | "View" on a compaction marker. |
-| `onAnswerChildQuestion` | `void Function(String childId, String questionId, String text)?` | "Send answer" of a child question. Null leaves "Answer yourself" out. |
+| `onAnswerChildQuestion` | `void Function(String childId, String questionId, String text)?` | "Send" of a child question. Null leaves "Answer yourself" out. |
 | `onResume` | `VoidCallback?` | "Resume" on an interrupted notice. |
 | `onRewind` | `ValueChanged<UserMessage>?` | "Rewind from here" on a user message. Null leaves it out. |
 | `summaryOf` | `ActivitySummaryBuilder?` | Replaces the summary line of activity groups. |

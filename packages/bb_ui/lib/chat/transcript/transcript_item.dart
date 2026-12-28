@@ -89,7 +89,7 @@ class TranscriptActions {
   /// "View" on a compaction marker: open the Context pane on Now.
   final VoidCallback? onViewContext;
 
-  /// "Send answer" of a pending child question: `(childId, questionId,
+  /// "Send" of a pending child question: `(childId, questionId,
   /// text)`. Null leaves "Answer yourself" out.
   final void Function(String childId, String questionId, String text)?
   onAnswerChildQuestion;

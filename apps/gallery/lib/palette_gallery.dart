@@ -225,7 +225,8 @@ class _PaletteGalleryState extends State<PaletteGallery> {
                         Align(
                           alignment: Alignment.topLeft,
                           child: Button.secondary(
-                            label: 'Open the palette',
+                            label: 'Open',
+                            semanticLabel: 'Open the palette',
                             key: const ValueKey('palette-open'),
                             intent: const OpenCommandPaletteIntent(),
                           ),

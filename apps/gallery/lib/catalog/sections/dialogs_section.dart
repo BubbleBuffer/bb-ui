@@ -51,7 +51,7 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
           (ctx) => showConfirm(
             ctx,
             title: 'Delete Studio PC?',
-            message: 'This device forgets the PC and its key.',
+            message: 'You can pair it again later.',
             confirmLabel: 'Delete',
             cancelLabel: 'Keep',
             danger: true,
@@ -150,8 +150,11 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
           child: DialogButtons(
             leading: Button.quiet(label: 'Reset', intent: pressed),
             children: [
-              Button.secondary(label: 'Keep both copies', intent: pressed),
-              Button.primary(label: 'Overwrite the other', intent: pressed),
+              Button.secondary(
+                label: 'A label of some length',
+                intent: pressed,
+              ),
+              Button.primary(label: 'Another long label', intent: pressed),
             ],
           ),
         ),

@@ -366,7 +366,8 @@ class _SessionGalleryState extends State<SessionGallery> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Button.secondary(
-                            label: 'Show a toast',
+                            label: 'Show',
+                            semanticLabel: 'Show a toast',
                             size: ControlSize.xl,
                             intent: const ShowToastIntent(),
                           ),
