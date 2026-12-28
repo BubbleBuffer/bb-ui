@@ -514,28 +514,24 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
         onOpenContext: _hasWorkspace && _canContext ? _openContext : null,
       );
     }
+    // The chat itself, so it keeps its state when the sheet around it goes.
+    final kept = KeyedSubtree(key: _sheetKey, child: content);
     if (whole.isCompact) {
-      return KeyedSubtree(
-        key: _sheetKey,
-        child: ColoredBox(color: t.surface, child: content),
-      );
+      return ColoredBox(color: t.surface, child: kept);
     }
     final radius = context.shape.panel.copyWith(
       bottomLeft: Radius.zero,
       bottomRight: Radius.zero,
     );
-    return KeyedSubtree(
-      key: _sheetKey,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
-        child: DecoratedBox(
-          decoration: BlockDecoration(
-            color: t.surface,
-            borderRadius: radius,
-            boxShadow: t.colors.shadowStack,
-          ),
-          child: BlockClip(borderRadius: radius, child: content),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
+      child: DecoratedBox(
+        decoration: BlockDecoration(
+          color: t.surface,
+          borderRadius: radius,
+          boxShadow: t.colors.shadowStack,
         ),
+        child: BlockClip(borderRadius: radius, child: kept),
       ),
     );
   }

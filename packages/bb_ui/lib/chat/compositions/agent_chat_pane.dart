@@ -405,6 +405,10 @@ class _AgentChatPaneState extends State<AgentChatPane> {
   List<KitChoice> _profiles = const [];
   final TextEditingController _text = TextEditingController();
   final GlobalKey _composerKey = GlobalKey(debugLabel: 'chat pane composer');
+
+  /// The transcript and the dock keep their state when the side column comes or
+  /// goes with the width.
+  final GlobalKey _mainKey = GlobalKey(debugLabel: 'chat pane main');
   TranscriptController? _ownTranscript;
   TranscriptController get _transcript =>
       widget.transcriptController ??
@@ -867,6 +871,7 @@ class _AgentChatPaneState extends State<AgentChatPane> {
             trailing: trailing,
           );
     return LayoutBuilder(
+      key: _mainKey,
       builder: (context, box) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

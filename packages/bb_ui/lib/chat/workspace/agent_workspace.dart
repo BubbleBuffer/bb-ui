@@ -11,7 +11,8 @@
 //             and gets `onClose` from the chevron
 //
 // Pane contents sit in one flat stack keyed by tab id, so a pane keeps its
-// state when it is docked somewhere else.
+// state when it is docked somewhere else. The panes behind the front one stay
+// in the tree below expanded too, so a resized window loses none of them.
 
 import 'package:bb_ui/bb_ui.dart'
     show
@@ -45,6 +46,7 @@ import 'package:flutter/widgets.dart';
 import '../../actions.dart';
 import '../../foundation/block.dart';
 import '../../foundation/pressable.dart';
+import '../shared/parked.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'workspace_controller.dart';
@@ -230,6 +232,9 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
   final _bodyKey = GlobalKey();
   final _focus = FocusNode(debugLabel: 'AgentWorkspace');
 
+  /// By tab id: a pane moves between the tree and the tabs with its state.
+  final _paneKeys = <String, GlobalKey>{};
+
   WorkspaceGeometry? _geo;
   bool _expanded = true;
 
@@ -266,6 +271,14 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
   void _changed() {
     if (mounted) setState(() {});
   }
+
+  Widget _pane(BuildContext context, WorkspaceTab tab) => KeyedSubtree(
+    key: _paneKeys[tab.id] ??= GlobalKey(debugLabel: 'pane ${tab.id}'),
+    child: KeyedSubtree(
+      key: ValueKey('wp-pane-${tab.id}'),
+      child: widget.paneBuilder(context, tab),
+    ),
+  );
 
   WorkspaceKind _kind(String id) {
     for (final k in widget.kinds) {
@@ -486,6 +499,8 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
     Widget buildFor(BuildContext context, SizeClass sizeClass) {
       _expanded = sizeClass.isExpanded;
       final layout = _c.layout;
+      final open = {for (final tab in layout.tabs) tab.id};
+      _paneKeys.removeWhere((id, _) => !open.contains(id));
       final Widget body;
       if (layout.isEmpty) {
         body = _buildEmpty(context, t);
@@ -657,10 +672,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                       topLeft: Radius.zero,
                       topRight: Radius.zero,
                     ),
-                    child: KeyedSubtree(
-                      key: ValueKey('wp-pane-${tab.id}'),
-                      child: widget.paneBuilder(context, tab),
-                    ),
+                    child: _pane(context, tab),
                   ),
                 ),
               ),
@@ -903,6 +915,15 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
   ) {
     final tabs = layout.tabs;
     final front = layout.frontTab!;
+    // Behind the front pane, those the tree shows side by side, as far as they
+    // have been on screen.
+    final shown = [
+      for (final leaf in layout.leaves)
+        if (leaf.tabs.contains(front))
+          front
+        else if (_paneKeys.containsKey(leaf.active))
+          leaf.activeTab,
+    ];
     final bar = ConstrainedBox(
       constraints: BoxConstraints(
         minHeight: compact ? KitSizes.compactHeader : ControlSize.lg.height,
@@ -973,9 +994,16 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
         padding: EdgeInsets.all(compact ? 0 : Space.hair),
         child: BlockClip(
           borderRadius: compact ? BorderRadius.zero : context.shape.panel,
-          child: KeyedSubtree(
-            key: ValueKey('wp-pane-${front.id}'),
-            child: widget.paneBuilder(context, front),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              for (final tab in shown)
+                Parked(
+                  key: ValueKey('wp-stacked-${tab.id}'),
+                  parked: tab.id != front.id,
+                  child: _pane(context, tab),
+                ),
+            ],
           ),
         ),
       ),

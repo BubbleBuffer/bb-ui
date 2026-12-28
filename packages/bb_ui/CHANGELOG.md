@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last four points.
+Nothing changes without a call, except the last five points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -16,6 +16,10 @@ Nothing changes without a call, except the last four points.
 - `showPanel`: a sheet on a phone, beside the page or in the middle of it on a
   wide window, also while it is open. A field with `autofocus` gets the focus.
   `askName` asks for a name in one.
+- `bb_ui_testing` has `expectSurvivesResize`: it drags a page from 1600 px wide
+  to 320 and back and through low windows, and fails on an overflow, on typed
+  text, a focus or a scroll position that gets lost, and on a control that gets
+  out of reach. The rules are in [Layout](../../docs/layout.md).
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
 - `package:bb_ui/code_editor.dart`: `CodeEditor`, `CodeView` to write in. It
@@ -35,6 +39,12 @@ Nothing changes without a call, except the last four points.
 - Tabs in `CodeBlock` and `DiffView` reach the next tab stop, as in `CodeView`.
 - A removed line in `DiffView` is struck through from its first character on, not
   through its indent.
+- A resized window loses less. `RailLayout` keeps the state of its rail and its
+  page across every width, and of a closed rail. `AgentWorkspace` keeps its panes
+  when it becomes a row of tabs. `AgentWorkbench` keeps the text and the focus of
+  its composer and the place in its transcript below 600 px, and when the side
+  column comes or goes. `showPanel` keeps how far it is scrolled when it becomes
+  a sheet; `SheetSurface.scroll` takes a controller.
 
 ## 0.46.0
 

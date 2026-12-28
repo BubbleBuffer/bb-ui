@@ -10,6 +10,7 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../shared/parked.dart';
 import '../theme/theme.dart';
 import 'chrome_button.dart';
 import 'chrome_icons.dart';
@@ -19,10 +20,13 @@ import 'rail_model.dart';
 /// Lays out [rail] (a `SessionRail`) and [child] by the width of its own
 /// area, and shows or hides the rail as [controller] says.
 ///
+/// Both keep their state when the area gets wider or narrower and while the
+/// rail is closed: what is typed, the focus and how far a list is scrolled.
+///
 /// It measures its area with a `AdaptiveLayout`, so [child] sees that
 /// class unless it measures its own. [RailScope] carries the controller to
 /// the rail's hide button and to `RailShowButton`.
-class RailLayout extends StatelessWidget {
+class RailLayout extends StatefulWidget {
   const RailLayout({
     super.key,
     required this.controller,
@@ -35,7 +39,22 @@ class RailLayout extends StatelessWidget {
   final Widget child;
 
   @override
+  State<RailLayout> createState() => _RailLayoutState();
+}
+
+class _RailLayoutState extends State<RailLayout> {
+  // They move between the column and the sliding screen with their state.
+  final _railKey = GlobalKey(debugLabel: 'rail');
+  final _childKey = GlobalKey(debugLabel: 'beside the rail');
+
+  /// A rail that was never open is not built.
+  bool _opened = false;
+
+  @override
   Widget build(BuildContext context) {
+    final controller = widget.controller;
+    final rail = KeyedSubtree(key: _railKey, child: widget.rail);
+    final child = KeyedSubtree(key: _childKey, child: widget.child);
     return AdaptiveLayout(
       builder: (context, sizeClass) => ListenableBuilder(
         listenable: controller,
@@ -43,15 +62,18 @@ class RailLayout extends StatelessWidget {
           final theme = context.bb;
           final visible = controller.isVisible(sizeClass);
           final duration = Motion.of(context).sheet;
+          _opened |= visible;
           final Widget body = sizeClass.isCompact
               ? _Sliding(
                   visible: visible,
+                  opened: _opened,
                   duration: duration,
                   rail: rail,
                   child: child,
                 )
               : _Column(
                   visible: visible,
+                  opened: _opened,
                   duration: duration,
                   line: theme.railLine,
                   rail: rail,
@@ -86,13 +108,14 @@ class RailLayout extends StatelessWidget {
 class _Column extends StatelessWidget {
   const _Column({
     required this.visible,
+    required this.opened,
     required this.duration,
     required this.line,
     required this.rail,
     required this.child,
   });
 
-  final bool visible;
+  final bool visible, opened;
   final Duration duration;
   final Color line;
   final Widget rail;
@@ -108,7 +131,12 @@ class _Column extends StatelessWidget {
           duration: duration,
           curve: Motion.ease,
           builder: (context, v, _) {
-            if (v == 0) return const SizedBox.shrink();
+            if (v == 0) {
+              return _Closed(
+                opened: opened,
+                child: SizedBox(width: Layout.sidebarWidth, child: rail),
+              );
+            }
             return ClipRect(
               child: Align(
                 alignment: Alignment.centerRight,
@@ -136,15 +164,29 @@ class _Column extends StatelessWidget {
   }
 }
 
+/// A closed rail that was [opened] before: unseen and out of reach, but still
+/// there, so it opens again as it was left.
+class _Closed extends StatelessWidget {
+  const _Closed({required this.opened, required this.child});
+
+  final bool opened;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      opened ? Parked(parked: true, child: child) : const SizedBox.shrink();
+}
+
 class _Sliding extends StatefulWidget {
   const _Sliding({
     required this.visible,
+    required this.opened,
     required this.duration,
     required this.rail,
     required this.child,
   });
 
-  final bool visible;
+  final bool visible, opened;
   final Duration duration;
   final Widget rail;
   final Widget child;
@@ -219,7 +261,9 @@ class _SlidingState extends State<_Sliding> {
               duration: widget.duration,
               curve: Motion.ease,
               builder: (context, v, _) {
-                if (v == 0) return const SizedBox.shrink();
+                if (v == 0) {
+                  return _Closed(opened: widget.opened, child: widget.rail);
+                }
                 return FractionalTranslation(
                   translation: Offset(v - 1, 0),
                   child: widget.rail,
