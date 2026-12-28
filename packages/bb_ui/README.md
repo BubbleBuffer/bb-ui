@@ -476,9 +476,11 @@ menu look; `tall: true` is the 48 px sheet look with gutter padding and a check
 mark when `selected`. `label` and `intent` are required; the slots are `icon`
 (an `Ico`) or `leading` (any widget), a `detail` second line, `trailing` and
 `shortcut` (a trailing `Keycap`, before `trailing`). `danger` colours it for a
-destructive step; `busy` shows a `Spinner` in the leading slot, disables the
-row and keeps the enabled colours. `MenuItem` and `SheetItem` forward to
-`ListRow`; kept until apps have moved.
+destructive step; `quiet` draws the label and icon in the quiet text colour;
+`semanticLabel` is read instead of the label and trailing content; `busy` shows
+a `Spinner` in the leading slot, disables the row and keeps the enabled
+colours. `MenuItem` and `SheetItem` forward to `ListRow`; kept until apps have
+moved.
 
 ```dart
 ListRow(
@@ -488,6 +490,42 @@ ListRow(
   detail: 'Edits the title and the notes',
   shortcut: 'Ctrl+C',
   selected: true,
+)
+```
+
+## File browser
+
+`package:bb_ui/files.dart` browses a folder the app supplies: `FileBrowser`
+takes `crumbs` (`Crumb(label:, intent:)`), `items` (`FileItem(name:, folder:,
+size:, hidden:)`), `open` (an `Intent Function(FileItem)`) and optionally `up`,
+`selected` (a name), `loading`, `message`, `partial` and `autofocus`. Nothing
+reads a disk or speaks to a server.
+
+`CrumbBar` is one row: the last crumb is the current place as plain text and
+ellipsises; the earlier ones are quiet buttons with chevrons, and when they do
+not fit the first ones fold into a `…` button that opens a menu of them.
+`FileBrowser` puts it above one filter field that narrows the rows by name,
+ignoring case, and clears when the folder changes. Folders show a folder icon
+without a size; files show one and their size as `812 B`, `4.2 KB` or `1.3 MB`.
+A hidden item uses the quiet text colour. Up and Down move the active row,
+Enter opens it with `open`, Backspace in an empty filter and Alt+Up run `up`.
+Changing folders clears the filter, returns the active row and scrolls to the
+top; refreshing only the items keeps all three. `loading` keeps the old rows
+and shows a spinner in the field, or in the middle before any rows exist;
+`message` takes the list's place; `partial` adds a quiet line at the end. Rows
+take the touch height from `ListRow`. A row tells a screen reader its name and
+`folder` or size, and the crumbs are a `Breadcrumbs` group.
+
+```dart
+FileBrowser(
+  crumbs: const [
+    Crumb(label: 'Home', intent: OpenHome()),
+    Crumb(label: 'Drafts', intent: OpenDrafts()),
+  ],
+  items: items,
+  open: (item) => OpenItem(item.name),
+  up: const GoUp(),
+  selected: item?.name,
 )
 ```
 

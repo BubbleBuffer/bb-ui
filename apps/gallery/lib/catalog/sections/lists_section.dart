@@ -1,8 +1,10 @@
 import 'package:bb_ui/bb_ui.dart';
+import 'package:bb_ui/files.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../gallery_actions.dart';
 import '../catalog_model.dart';
+import '../catalog_tokens.dart';
 
 final listsSection = CatalogSection('lists', 'Lists and rows', [
   CatalogEntry(
@@ -365,5 +367,40 @@ final listsSection = CatalogSection('lists', 'Lists and rows', [
     summary:
         'One list or menu row built on Pressable, with icon, detail, shortcut, '
         'danger, busy and tall sheet forms.',
+  ),
+  CatalogEntry(
+    'FileBrowser',
+    (context, _) => Examples([
+      for (final width in const [280.0, 720.0])
+        Example(
+          'Frame ${width.round()}',
+          Stage(
+            width: width,
+            height: Sample.wideFrame,
+            child: FileBrowser(
+              crumbs: [
+                Crumb(label: 'Home', intent: pressed),
+                Crumb(label: 'Projects', intent: pressed),
+                Crumb(label: 'Blueprint', intent: pressed),
+              ],
+              items: const [
+                FileItem(name: 'Docs', folder: true),
+                FileItem(name: 'Archive', folder: true, hidden: true),
+                FileItem(name: 'notes.md', size: 4301),
+                FileItem(name: 'invoice.pdf', size: 1363148),
+                FileItem(name: 'bundle.zip', size: 987654321),
+              ],
+              open: (_) => pressed,
+              up: pressed,
+              selected: 'notes.md',
+              partial: true,
+            ),
+          ),
+        ),
+    ]),
+    also: const ['CrumbBar', 'Crumb', 'FileItem'],
+    summary:
+        'A folder to browse: crumbs, one filter field and a lazy list of files '
+        'and folders with sizes.',
   ),
 ]);

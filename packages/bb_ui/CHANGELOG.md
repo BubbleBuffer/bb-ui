@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `package:bb_ui/files.dart`: `FileBrowser`, `CrumbBar`, `Crumb` and `FileItem` list a folder's contents with a filter, crumbs, keys and sizes.
+
 ## 0.47.0
 
 Nothing changes without a call, except the last twenty points.
