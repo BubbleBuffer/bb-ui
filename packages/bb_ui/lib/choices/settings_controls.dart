@@ -4,6 +4,10 @@
 // bordered text field and a secondary button. Built from the UI kit's tokens
 // and parts.
 
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart' show precisionErrorTolerance;
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -412,6 +416,7 @@ class Segmented<T> extends StatefulWidget {
 
 class _SegmentedState<T> extends State<Segmented<T>> {
   late final _runs = RunTracker()..addListener(() => setState(() {}));
+  final _layout = GlobalKey();
 
   /// The segment pressed last: the one that shows the spinner.
   T? _picked;
@@ -436,21 +441,33 @@ class _SegmentedState<T> extends State<Segmented<T>> {
       return KeyEventResult.ignored;
     }
     final key = event.logicalKey;
-    if (key != LogicalKeyboardKey.arrowLeft &&
-        key != LogicalKeyboardKey.arrowRight) {
+    final horizontal =
+        key == LogicalKeyboardKey.arrowLeft ||
+        key == LogicalKeyboardKey.arrowRight;
+    final vertical =
+        key == LogicalKeyboardKey.arrowUp ||
+        key == LogicalKeyboardKey.arrowDown;
+    if (!horizontal && !(vertical && _stacked)) {
       return KeyEventResult.ignored;
     }
     final index = options.indexWhere((o) => o.value == value);
-    final right = key == LogicalKeyboardKey.arrowRight;
+    final forward =
+        key == LogicalKeyboardKey.arrowRight ||
+        key == LogicalKeyboardKey.arrowDown;
     // With nothing selected the arrows start at an end.
     final next = index < 0
-        ? (right ? 0 : options.length - 1)
-        : right
+        ? (forward ? 0 : options.length - 1)
+        : forward
         ? (index + 1) % options.length
         : (index - 1 + options.length) % options.length;
     change(options[next].value);
     return KeyEventResult.handled;
   }
+
+  bool get _stacked =>
+      (_layout.currentContext?.findRenderObject() as _RenderSegmentedLayout?)
+          ?.stacked ??
+      false;
 
   @override
   Widget build(BuildContext context) {
@@ -479,8 +496,10 @@ class _SegmentedState<T> extends State<Segmented<T>> {
           ? null
           : Text(
               option.label!,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              textWidthBasis: TextWidthBasis.longestLine,
               style: ts(
                 context.type.uiSmall,
                 fg,
@@ -499,8 +518,7 @@ class _SegmentedState<T> extends State<Segmented<T>> {
           if (option.icon != null)
             Icon20(option.icon!, size: iconSize, color: fg),
           if (option.icon != null && textWidget != null) const Gap(Space.xs),
-          if (textWidget != null)
-            expand ? Flexible(child: textWidget) : textWidget,
+          if (textWidget != null) Flexible(child: textWidget),
         ],
       );
       if (busy && picked) {
@@ -555,7 +573,7 @@ class _SegmentedState<T> extends State<Segmented<T>> {
         child: segment,
       );
       segment = KeyedSubtree(key: place, child: segment);
-      return expand ? Expanded(child: segment) : segment;
+      return segment;
     }
 
     Widget track({required bool failed}) => Focus(
@@ -579,8 +597,9 @@ class _SegmentedState<T> extends State<Segmented<T>> {
               width: Stroke.regular,
             ),
           ),
-          builder: (context, places) => Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+          builder: (context, places) => _SegmentLayout(
+            key: _layout,
+            expand: expand,
             children: [
               for (final (i, option) in options.indexed)
                 buildOption(option, places[i], failed),
@@ -602,4 +621,264 @@ class _SegmentedState<T> extends State<Segmented<T>> {
       child: shown,
     );
   }
+}
+
+class _SegmentLayout extends MultiChildRenderObjectWidget {
+  const _SegmentLayout({
+    super.key,
+    required super.children,
+    required this.expand,
+  });
+
+  final bool expand;
+
+  @override
+  _RenderSegmentedLayout createRenderObject(BuildContext context) =>
+      _RenderSegmentedLayout(
+        expand: expand,
+        direction: Directionality.of(context),
+      );
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderSegmentedLayout renderObject,
+  ) {
+    renderObject
+      ..expand = expand
+      ..direction = Directionality.of(context);
+  }
+}
+
+class _SegmentPlace extends ContainerBoxParentData<RenderBox> {}
+
+/// Lays the segments in one row while all labels fit unshortened, otherwise
+/// under each other at the full width. It decides from its own constraints,
+/// not from a window, and reports the row width as its intrinsic width.
+class _RenderSegmentedLayout extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _SegmentPlace>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _SegmentPlace> {
+  _RenderSegmentedLayout({required this._expand, required this._direction});
+
+  bool _expand;
+  TextDirection _direction;
+  bool _stacked = false;
+
+  /// Whether the last layout put the segments under each other.
+  bool get stacked => _stacked;
+
+  set expand(bool value) {
+    if (value == _expand) return;
+    _expand = value;
+    markNeedsLayout();
+  }
+
+  set direction(TextDirection value) {
+    if (value == _direction) return;
+    _direction = value;
+    markNeedsLayout();
+  }
+
+  List<RenderBox> get _all => getChildrenAsList();
+
+  static double _natural(RenderBox child) =>
+      child.getMaxIntrinsicWidth(double.infinity);
+
+  double _rowWidth(List<RenderBox> all) {
+    if (all.isEmpty) return 0.0;
+    final widths = [for (final child in all) _natural(child)];
+    if (_expand) return widths.reduce(math.max) * all.length;
+    return widths.fold(0.0, (sum, width) => sum + width);
+  }
+
+  bool _fits(List<RenderBox> all, double width) =>
+      _rowWidth(all) <= width + precisionErrorTolerance;
+
+  List<double> _rowWidths(List<RenderBox> all, double width) {
+    if (all.isEmpty) return const [];
+    if (!_expand) return [for (final child in all) _natural(child)];
+    if (!width.isFinite) return [for (final child in all) _natural(child)];
+    final each = width / all.length;
+    return [for (final _ in all) each];
+  }
+
+  double _widthIn(BoxConstraints constraints) =>
+      constraints.hasBoundedWidth ? constraints.maxWidth : _rowWidth(_all);
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _SegmentPlace) child.parentData = _SegmentPlace();
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) {
+    final all = _all;
+    if (all.isEmpty) return 0.0;
+    var widest = 0.0;
+    for (final child in all) {
+      widest = math.max(widest, child.getMinIntrinsicWidth(height));
+    }
+    return widest;
+  }
+
+  @override
+  double computeMaxIntrinsicWidth(double height) {
+    final all = _all;
+    if (all.isEmpty) return 0.0;
+    var widest = 0.0;
+    var sum = 0.0;
+    for (final child in all) {
+      final width = child.getMaxIntrinsicWidth(height);
+      widest = math.max(widest, width);
+      sum += width;
+    }
+    return _expand ? widest * all.length : sum;
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      _height(width, (child, w) => child.getMinIntrinsicHeight(w));
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      _height(width, (child, w) => child.getMaxIntrinsicHeight(w));
+
+  double _height(
+    double width,
+    double Function(RenderBox child, double width) heightOf,
+  ) {
+    final all = _all;
+    if (all.isEmpty) return 0.0;
+    if (_fits(all, width)) {
+      final widths = _rowWidths(all, width);
+      var height = 0.0;
+      for (final (i, child) in all.indexed) {
+        height = math.max(height, heightOf(child, widths[i]));
+      }
+      return height;
+    }
+    var height = 0.0;
+    for (final child in all) {
+      height += heightOf(child, width);
+    }
+    return height;
+  }
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final all = _all;
+    final width = _widthIn(constraints);
+    if (all.isEmpty) return constraints.constrain(Size(width, 0));
+    if (_fits(all, width)) {
+      final widths = _rowWidths(all, width);
+      var height = 0.0;
+      for (final (i, child) in all.indexed) {
+        final dry = child.getDryLayout(
+          BoxConstraints.tightFor(width: widths[i]),
+        );
+        height = math.max(height, dry.height);
+      }
+      final total = _expand ? width : widths.fold(0.0, (sum, w) => sum + w);
+      return constraints.constrain(Size(total, height));
+    }
+    var height = 0.0;
+    for (final child in all) {
+      final dry = child.getDryLayout(BoxConstraints.tightFor(width: width));
+      height += dry.height;
+    }
+    return constraints.constrain(Size(width, height));
+  }
+
+  @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) =>
+      defaultComputeDistanceToHighestActualBaseline(baseline);
+
+  @override
+  double? computeDryBaseline(
+    BoxConstraints constraints,
+    TextBaseline baseline,
+  ) {
+    final all = _all;
+    if (all.isEmpty) return null;
+    final width = _widthIn(constraints);
+    if (!_fits(all, width)) {
+      return all.first.getDryBaseline(
+        BoxConstraints.tightFor(width: width),
+        baseline,
+      );
+    }
+    final widths = _rowWidths(all, width);
+    final places = [
+      for (final width in widths) BoxConstraints.tightFor(width: width),
+    ];
+    final heights = [
+      for (final (i, child) in all.indexed)
+        child.getDryLayout(places[i]).height,
+    ];
+    final height = heights.reduce(math.max);
+    double? highest;
+    for (final (i, child) in all.indexed) {
+      final own = child.getDryBaseline(places[i], baseline);
+      if (own == null) continue;
+      final down = (height - heights[i]) / 2 + own;
+      highest = highest == null ? down : math.min(highest, down);
+    }
+    return highest;
+  }
+
+  @override
+  void performLayout() {
+    final all = _all;
+    final width = _widthIn(constraints);
+    if (all.isEmpty) {
+      _stacked = false;
+      size = constraints.constrain(Size(width, 0));
+      return;
+    }
+    final fits = _fits(all, width);
+    _stacked = !fits;
+    if (fits) {
+      final widths = _rowWidths(all, width);
+      var height = 0.0;
+      final sizes = <Size>[];
+      for (final (i, child) in all.indexed) {
+        child.layout(
+          BoxConstraints.tightFor(width: widths[i]),
+          parentUsesSize: true,
+        );
+        sizes.add(child.size);
+        height = math.max(height, child.size.height);
+      }
+      final total = _expand ? width : widths.fold(0.0, (sum, w) => sum + w);
+      size = constraints.constrain(Size(total, height));
+      var x = 0.0;
+      for (final (i, child) in all.indexed) {
+        final offset = _direction == TextDirection.ltr
+            ? Offset(x, (height - sizes[i].height) / 2)
+            : Offset(
+                size.width - x - widths[i],
+                (height - sizes[i].height) / 2,
+              );
+        (child.parentData! as _SegmentPlace).offset = offset;
+        x += widths[i];
+      }
+      return;
+    }
+    var y = 0.0;
+    for (final child in all) {
+      child.layout(BoxConstraints.tightFor(width: width), parentUsesSize: true);
+      (child.parentData! as _SegmentPlace).offset = Offset(0, y);
+      y += child.size.height;
+    }
+    size = constraints.constrain(Size(width, y));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      defaultPaint(context, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
 }
