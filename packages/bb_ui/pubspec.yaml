@@ -1,6 +1,6 @@
 name: bb_ui
 description: BubbleBuffer UI primitives for Flutter without Material, built on bb_tokens.
-version: 0.46.0
+version: 0.47.0
 publish_to: none
 resolution: workspace
 
