@@ -1,6 +1,9 @@
 // Colour swatches, swatch grids, an HSVA + hex colour picker panel, and a
 // popover helper anchored to a trigger widget.
 
+import 'dart:math' as math;
+import 'dart:ui' show SemanticsRole;
+
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
@@ -77,7 +80,8 @@ String formatHexColor(Color color, {bool includeAlpha = false}) {
   return '#$r$g$b';
 }
 
-/// A square colour swatch button.
+/// A square colour swatch button. By touch it takes presses in an area of the
+/// theme's target size around it, which takes no room.
 ///
 /// Renders a checkerboard underneath translucent colours and a diagonal line
 /// when [color] is `null` ("none").
@@ -90,6 +94,7 @@ class SwatchButton extends StatelessWidget {
     this.size,
     this.semanticLabel,
     this.tooltip,
+    this.oneOfMany = false,
   });
 
   /// The colour displayed by this swatch, or `null` for the "none" state.
@@ -101,7 +106,9 @@ class SwatchButton extends StatelessWidget {
   /// plain swatch in its normal look.
   final Intent? intent;
 
-  /// Draws a dark selection ring around the swatch.
+  /// Draws a ring in ink on the edge and a gap between it and the colour, so
+  /// the choice is seen on every colour, black and white too. The swatch keeps
+  /// its size.
   final bool selected;
 
   /// Optional square size; defaults to `ControlSize.xs` (pointer) or
@@ -113,6 +120,10 @@ class SwatchButton extends StatelessWidget {
 
   /// Optional tooltip shown on hover, focus, or long-press.
   final String? tooltip;
+
+  /// Whether picking this one unpicks the others beside it, as in a
+  /// [SwatchGrid]: a radio button to a screen reader.
+  final bool oneOfMany;
 
   @override
   Widget build(BuildContext context) {
@@ -136,10 +147,14 @@ class SwatchButton extends StatelessWidget {
         semanticLabel: label,
         tooltip: tooltip,
         selected: selected,
-        selectable: true,
+        selectable: !oneOfMany,
+        checked: oneOfMany ? selected : null,
+        oneOfMany: oneOfMany,
         // The ring shows the choice, not a fill behind the swatch.
         selectedColor: c.bgHover.withValues(alpha: 0),
-        touchTarget: false,
+        // By touch the press area reaches past the drawn swatch.
+        touchTarget: intent != null,
+        reachTarget: true,
         lift: 0,
         radius: Radii.sm,
         builder: (context, _) => Opacity(
@@ -151,15 +166,16 @@ class SwatchButton extends StatelessWidget {
               borderRadius: Radii.uneven(Radii.sm),
               border: Border.all(
                 color: selected
-                    ? c.edge
+                    ? c.textPrimary
                     : enabled
                     ? c.borderStrong
                     : c.borderSubtle,
                 width: selected ? Stroke.bold : Stroke.hair,
               ),
             ),
+            padding: selected ? const EdgeInsets.all(Space.hair) : null,
             child: BlockClip(
-              borderRadius: Radii.uneven(Radii.sm),
+              borderRadius: Radii.uneven(selected ? Radii.sm / 2 : Radii.sm),
               child: CustomPaint(
                 painter: _SwatchPainter(
                   color: color,
@@ -247,8 +263,10 @@ class SwatchGrid extends StatelessWidget {
     required this.intent,
     this.allowNone = false,
     this.swatchSize,
-    this.spacing = Space.xs,
-  });
+    this.spacing,
+    this.names,
+    this.semanticLabel,
+  }) : assert(names == null || names.length == colors.length);
 
   /// Preset colours shown in the grid.
   final List<Color> colors;
@@ -267,13 +285,29 @@ class SwatchGrid extends StatelessWidget {
   /// Optional square size for each swatch.
   final ControlSize? swatchSize;
 
-  /// Spacing between swatches horizontally and vertically.
-  final double spacing;
+  /// Spacing between swatches horizontally and vertically. Null is a small gap,
+  /// and by touch one that gives each swatch a whole press area of its own.
+  final double? spacing;
+
+  /// What the [colors] are called, for tooltips and screen readers. Without
+  /// names they go by their hex values.
+  final List<String>? names;
+
+  /// What the choice is about, such as "Colour".
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
     final intentFor = intent;
-    return Wrap(
+    final gap = context.touch
+        ? math.max(
+            Space.xs,
+            context.metrics.target.height -
+                (swatchSize ?? ControlSize.md).height,
+          )
+        : Space.xs;
+    final spacing = this.spacing ?? gap;
+    final swatches = Wrap(
       spacing: spacing,
       runSpacing: spacing,
       children: [
@@ -282,18 +316,27 @@ class SwatchGrid extends StatelessWidget {
             color: null,
             selected: selected == null,
             size: swatchSize,
+            oneOfMany: true,
             tooltip: 'None',
             intent: intentFor?.call(null),
           ),
-        for (final c in colors)
+        for (final (i, c) in colors.indexed)
           SwatchButton(
             color: c,
             selected: selected != null && selected!.toARGB32() == c.toARGB32(),
             size: swatchSize,
-            tooltip: formatHexColor(c),
+            oneOfMany: true,
+            tooltip: names?[i] ?? formatHexColor(c),
             intent: intentFor?.call(c),
           ),
       ],
+    );
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      role: SemanticsRole.radioGroup,
+      label: semanticLabel,
+      child: swatches,
     );
   }
 }

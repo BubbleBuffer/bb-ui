@@ -1,6 +1,8 @@
 // Horizontal slider with optional discrete divisions, keyboard stepping,
 // slider semantics, and preview/commit/cancel gesture callbacks.
 
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -266,6 +268,8 @@ class _BbSliderState extends State<BbSlider> {
         value: failed
             ? '${_formatSemantic(current)}, failed'
             : _formatSemantic(current),
+        minValue: '${widget.min}',
+        maxValue: '${widget.max}',
         increasedValue: _formatSemantic(increased),
         decreasedValue: _formatSemantic(decreased),
         onIncrease: enabled ? () => _commitValue(increased) : null,
@@ -362,10 +366,12 @@ class _SliderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cy = size.height / 2;
-    final trackLeft = thumbRadius;
-    final trackRight = (size.width - thumbRadius).clamp(trackLeft, size.width);
-    final trackSpan = trackRight - trackLeft;
-    final thumbX = trackLeft + trackSpan * fraction;
+    // The track fills the control's width, in line with what is above and below
+    // it, and the thumb stops with its edge at the track's end.
+    const trackLeft = 0.0;
+    final trackRight = size.width;
+    final trackSpan = math.max(0.0, trackRight - thumbRadius * 2);
+    final thumbX = thumbRadius + trackSpan * fraction;
     const trackHeight = Space.sm;
     final trackRadius = Radius.circular(trackHeight / 2);
 
@@ -396,7 +402,7 @@ class _SliderPainter extends CustomPainter {
     if (divisions != null && divisions! <= _maxVisibleTicks) {
       final tickPaint = Paint()..color = thumbFill;
       for (var i = 1; i < divisions!; i++) {
-        final tx = trackLeft + trackSpan * (i / divisions!);
+        final tx = thumbRadius + trackSpan * (i / divisions!);
         canvas.drawCircle(Offset(tx, cy), Stroke.hair, tickPaint);
       }
     }
