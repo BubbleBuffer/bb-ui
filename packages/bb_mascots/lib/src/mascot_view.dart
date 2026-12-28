@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/motion.dart';
@@ -143,6 +144,8 @@ class _MascotViewState extends State<MascotView>
     final reduced = Motion.of(context).reduced;
     _day?.still = reduced;
     if (_day case final day?) {
+      // Its place in the window is what may have moved.
+      // ignore: bb_lints/no_window_size
       final around = MediaQuery.maybeSizeOf(context)?.width;
       if (_around != null && _around != around) day.moved();
       _around = around;
@@ -334,7 +337,8 @@ class _MascotViewState extends State<MascotView>
     _pace += (wanted - _pace).clamp(-by, by);
     final size = _pace.abs();
     if (size > 0) {
-      final eased = size * size * (3 - 2 * size);
+      // Slow at both ends.
+      final eased = lerpDouble(size * size, 1 - (1 - size) * (1 - size), size)!;
       _x.value += _pace.sign * eased * velocity * seconds;
     } else if (_trip == null) {
       _walk.stop();

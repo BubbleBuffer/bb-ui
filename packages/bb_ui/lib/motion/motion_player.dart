@@ -43,6 +43,9 @@ final _shifting = SpringDescription.withDampingRatio(
 /// often, in seconds, whether one does.
 const _lookAgain = .045;
 
+/// In degrees.
+const _halfTurn = 180;
+
 /// While nothing but loops play, a slow move is drawn half as often as the
 /// screen can: within this many seconds only a move of so many grains is drawn.
 /// After such a move every frame is drawn for a moment, so that a walk does not
@@ -414,7 +417,8 @@ class MotionPlayer extends ChangeNotifier {
       final reach = art.viewBox.longestSide / 2;
       var most = 0.0;
       void moved(double by) => most = math.max(most, by.abs());
-      void turned(double degrees) => moved(degrees * math.pi / 180 * reach);
+      void turned(double degrees) =>
+          moved(degrees * math.pi / _halfTurn * reach);
       for (var i = 0; i < now.length; i++) {
         final (a, b) = (was[i], now[i]);
         moved(a.x - b.x);

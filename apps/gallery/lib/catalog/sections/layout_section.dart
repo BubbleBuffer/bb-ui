@@ -4,6 +4,9 @@ import 'package:flutter/widgets.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
+/// Of a sample slider.
+const _size = .4;
+
 Widget _block(BuildContext context, String text) => DecoratedBox(
   decoration: BlockDecoration(
     color: context.colors.bgHover,
@@ -270,7 +273,7 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
                 LabelledRow(
                   label: 'Size',
                   control: (name) => BbSlider(
-                    value: .4,
+                    value: _size,
                     semanticLabel: name,
                     intent: (_) => pressed,
                   ),
