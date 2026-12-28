@@ -130,7 +130,13 @@ class _RailLayoutState extends State<RailLayout> {
               const SingleActivator(LogicalKeyboardKey.keyB, meta: true): () =>
                   controller.toggle(sizeClass),
             },
-            child: body,
+            child: PopScope(
+              canPop: !(over && visible),
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop && over && visible) controller.hide(sizeClass);
+              },
+              child: body,
+            ),
           ),
         );
       },

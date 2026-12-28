@@ -5,7 +5,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../actions.dart' show intentHandler;
+import '../actions.dart' show Run, intentHandler;
 import '../fields/field.dart';
 import '../icons/icons.dart';
 import '../lists/list_cursor.dart';
@@ -43,8 +43,9 @@ String _formatSize(int bytes) {
 /// Up and Down move the active row, Enter runs [open] for it and Backspace in
 /// an empty filter or Alt+Up runs [up]. Changing [crumbs] empties the filter,
 /// returns the active row and scrolls to the top; changing only [items]
-/// keeps both. [loading] keeps the old rows and shows a [Spinner] in the
-/// filter row, or in the middle before any rows are there. [message] takes
+/// keeps both. With [up], an Up button stands before the crumbs and is
+/// disabled at the top. [loading] keeps the old rows and shows a [Spinner] in
+/// the filter row, or in the middle before any rows are there. [message] takes
 /// the list's place, for an error or an empty folder; [partial] adds a quiet
 /// line at the end.
 ///
@@ -299,10 +300,29 @@ class _FileBrowserState extends State<FileBrowser> {
 
   @override
   Widget build(BuildContext context) {
+    final up = widget.up;
+    final crumbs = CrumbBar(crumbs: widget.crumbs);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CrumbBar(crumbs: widget.crumbs),
+        if (up == null)
+          crumbs
+        else
+          Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: Space.xs),
+                child: Button.icon(
+                  Ico.arrowUp,
+                  key: const ValueKey('file-up'),
+                  semanticLabel: 'Up',
+                  tooltip: 'Up',
+                  intent: widget.crumbs.length <= 1 ? const Run(null) : up,
+                ),
+              ),
+              Expanded(child: crumbs),
+            ],
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
             Space.md,

@@ -103,6 +103,8 @@ class _CodeEditorState extends CodePaneState<CodeEditor> {
       inputType: TextInputType.multiline,
       inputAction: TextInputAction.newline,
       autocorrect: false,
+      enableSuggestions: false,
+      textCapitalization: TextCapitalization.none,
       smartDashesType: SmartDashesType.disabled,
       smartQuotesType: SmartQuotesType.disabled,
       keyboardAppearance: context.colors.dark

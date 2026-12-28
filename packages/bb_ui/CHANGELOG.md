@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `CodeEditor` turns off keyboard suggestions and auto-capitalisation.
+- `NoticeBanner.message` is optional; without a message the title and actions share one row.
+- `AgentWorkbench` closes the compact workspace sheet and the rail sheet on system Back before the route pops; wide layouts leave Back alone.
+- `FileBrowser` shows an Up button before the crumbs when `up` is given, disabled at the top.
+
 ## 0.49.0
 
 - `WorkspaceController.show()` and `hide()` ask the attached `AgentWorkbench` to show or hide the workspace.

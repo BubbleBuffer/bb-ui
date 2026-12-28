@@ -61,6 +61,7 @@ The workbench reads two classes, not the window width (the layout comment at `ag
 - The whole width gives the rail class (`RailScope`, from `RailLayout`). It picks the rail: a column, or a sliding screen when compact. It also picks the crew. The ledger shows beside the transcript when the whole width is expanded and no workspace is open (`ledger = whole.isExpanded && !shown`). Otherwise the crew shows as the strip under the header.
 - An open workspace and the chat need 600 px together. Below 840 px the rail gives way to them; it opens over the page from the menu button. Below 600 px the workspace gives way too and the chat stays, unless the focus is in the workspace. The header's workspace button opens it over the chat.
 - The workbench listens to its `WorkspaceController`: `show()` and `hide()` do what the header's workspace button does, beside the chat or as the compact full-screen sheet. A request waits until a workbench takes it (`takeShownRequest`), so one made before a workbench is attached is applied once by the first workbench that attaches.
+- System Back closes the compact workspace sheet and the rail sheet when either is open over the page, before the route pops. Beside the chat on a wide window Back is left to the route. A `PopScope` inside a pane takes Back first.
 - The area beside the rail is measured by a `AdaptiveLayout`. When the workspace is open:
   - expanded: the chat sheet is `min(584, max(444, 0.44 × width))` px and the workspace takes the rest;
   - medium: the workspace is a column on the right, `min(420, max(240, 0.4 × width))` px, and the chat takes the rest.
@@ -72,6 +73,7 @@ The workbench reads two classes, not the window width (the layout comment at `ag
 - Empty and failed list states: "Loading…" while the first list loads; "No chats yet" with a "New chat" button; a list error with a "Retry" button (`_empty`, `:562`).
 - The rail's show and hide buttons are labelled in `chrome/`: "Sessions" in compact (`chrome/rail_layout.dart`), "Show sidebar" when the column is hidden, and "Hide sidebar" (`chrome/session_rail.dart:132`).
 - The workbench adds no key bindings of its own. The approval keys 1, 2 and 3 come from the chat pane's approval bar (`AgentChatPane.md`).
+- System Back closes an open compact workspace sheet or rail sheet before the route pops; a `PopScope` inside a pane comes first.
 
 ## Gallery and tests
 

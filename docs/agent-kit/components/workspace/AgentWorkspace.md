@@ -78,6 +78,7 @@ The other five shots show the same layout at other sizes and states.
 - Dock by drag: a dragged tab shows a ghost (`wp-dock-ghost`) and a preview (`wp-dock-preview`). Five zones on each pane: left, right, top and bottom split the pane; the centre adds the tab to its group. A drop within about 22 px of the workspace edge makes a full-height or full-width split.
 - The + menu is a bb-ui popover (`showPopover` with a `MenuList`, key `wp-menu`; its barrier and Escape are the route's) that lists `kinds` (`wp-menu-<kind id>`). Choosing one adds a pane of that kind beside the pane the menu opened from (`besideLeaf`).
 - Keyboard: Escape cancels an active dock drag or a divider drag (the workspace has a focus node for these keys); it also closes an open + menu, which is a popover route. The workspace needs a `Navigator` above it for that menu.
+- System Back on the compact sheet closes it before the route pops, unless a `PopScope` inside a pane takes Back first.
 - Pane state: all pane contents sit in one flat stack keyed by tab id (`wp-content-<tab id>`), so a pane keeps its state when it is docked elsewhere or collapsed.
 - Unsaved tabs: a `WorkspaceTab` with `unsaved: true` shows an accent dot before its title and reads "<title>, unsaved" to a screen reader. `updateTab` changes it without rebuilding the pane's state.
 

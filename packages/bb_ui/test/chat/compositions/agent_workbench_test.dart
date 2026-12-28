@@ -354,6 +354,51 @@ void main() {
       expect(find.byType(AgentChatPane), findsOneWidget);
     });
 
+    testWidgets('compact: Back closes the sheet, then the next Back pops', (
+      tester,
+    ) async {
+      final s = await playedBackend(tester);
+      final ws = WorkspaceController(sampleLayout());
+      await pumpApp(tester, const SizedBox(), width: 390, height: 800);
+      final nav = tester.state<NavigatorState>(find.byType(Navigator));
+      nav
+          .push<void>(
+            PageRouteBuilder<void>(
+              pageBuilder: (context, animation, secondary) =>
+                  _bench(s.backend, s.clock, workspace: ws),
+            ),
+          )
+          .ignore();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('header-workspace')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await _settle(tester);
+      expect(find.byType(AgentWorkbench), findsOneWidget);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isTrue,
+      );
+
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await _settle(tester);
+      expect(find.byType(AgentWorkbench), findsOneWidget);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isFalse,
+      );
+
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await _settle(tester);
+      expect(find.byType(AgentWorkbench), findsNothing);
+    });
+
     testWidgets('controller show and hide drive the workspace, expanded', (
       tester,
     ) async {

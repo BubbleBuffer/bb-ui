@@ -148,6 +148,38 @@ void main() {
     expect((retried, dismissed), (1, 1));
   });
 
+  testWidgets('NoticeBanner without a message has no empty text', (
+    tester,
+  ) async {
+    for (final message in const <String?>[null, '']) {
+      await _pump(
+        tester,
+        Answer(
+          onPing: (_) {},
+          child: SizedBox(
+            width: 560,
+            child: NoticeBanner(
+              kind: NoticeKind.attention,
+              title: 'Offline',
+              message: message,
+              actions: const [
+                Button.quiet(label: 'Retry', intent: Ping('retry')),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Offline'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) => widget is Text && (widget.data ?? '').isEmpty,
+        ),
+        findsNothing,
+      );
+    }
+  });
+
   testWidgets('ConfirmBox takes its own cancel label', (tester) async {
     bool? answer;
     await _pump(

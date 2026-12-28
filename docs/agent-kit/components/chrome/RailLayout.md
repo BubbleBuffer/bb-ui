@@ -79,6 +79,7 @@ An `InheritedWidget` that `RailLayout` installs. It is read with `RailScope.mayb
 ## Accessibility
 
 - Ctrl+B and Cmd+B toggle the rail, through `CallbackShortcuts` (`rail_layout.dart:67`, `:72`).
+- System Back closes the rail sheet where it slides over the page, before the route pops.
 - While the rail covers the child, the child takes no focus and a screen reader skips it. The focus it had goes to the rail and comes back when the rail closes. The child keeps its state.
 - The show button is labelled `Sessions` (compact) or `Show sidebar` (hidden), with the shortcut hint `Ctrl+B` (`commandKeyHint`, which shows `⌘` on macOS and iOS).
 - The show button's key is `rail-show`.

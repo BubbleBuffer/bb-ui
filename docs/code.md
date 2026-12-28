@@ -86,6 +86,9 @@ CodeEditor(
 `CodeView` with a caret: the same rows, colours, marks and search. `title`,
 `language`, `marks`, `wrap` and `toolbar` are the same too.
 
+The keyboard gives no suggestions or auto-capitalisation, and no
+auto-correction, smart dashes or smart quotes.
+
 | Parameter | What it does |
 |---|---|
 | `controller` | Required. Holds the text, the selection and the steps to undo. The app disposes it. |
