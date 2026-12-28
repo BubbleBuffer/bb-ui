@@ -2,12 +2,35 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../board/board_controller.dart';
+import 'app_parts.dart';
 import 'board_page.dart';
 
+/// The board. An app that wants its own widgets on it has a `main` of its own:
+///
+/// ```dart
+/// runApp(
+///   MockupsApp(
+///     BoardController(BrowserSource())..load(),
+///     parts: {'map': (context, data) => MapMockup(data)},
+///     profile: appTheme,
+///   ),
+/// );
+/// ```
 class MockupsApp extends StatelessWidget {
-  const MockupsApp(this.controller, {super.key});
+  const MockupsApp(
+    this.controller, {
+    super.key,
+    this.parts = const {},
+    this.profile,
+  });
 
   final BoardController controller;
+
+  /// The app's widgets, by the name a `part` in the board has.
+  final Map<String, PartBuilder> parts;
+
+  /// The theme of the screens; the kit's when null.
+  final ThemeProfile? profile;
 
   @override
   Widget build(BuildContext context) => WidgetsApp(
@@ -20,7 +43,11 @@ class MockupsApp extends StatelessWidget {
       builder: (context, _) => AppTheme.profile(
         profile: ThemeProfile.standard,
         dark: controller.dark,
-        child: child!,
+        child: AppParts(
+          builders: parts,
+          profile: profile ?? ThemeProfile.standard,
+          child: child!,
+        ),
       ),
     ),
     home: ListenableBuilder(

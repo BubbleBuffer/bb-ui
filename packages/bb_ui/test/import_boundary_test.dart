@@ -42,6 +42,7 @@ void main() {
         'chat/',
         'chat_model/',
         'code/',
+        'graph/',
         'surface/',
         'dialogs/feedback_sheet.dart',
         'motion/motion_art.dart',

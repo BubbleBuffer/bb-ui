@@ -14,6 +14,7 @@
 - [Bubbles and Baron, for Flutter and the web](../packages/bb_mascots/README.md)
 - [Canvas: viewport and pointer routing](canvas.md)
 - [Code: colours, the viewer, the editor, blocks and diffs](code.md)
+- [Graph editor: boxes with arrows between them](graph.md)
 - [Verification and golden baselines](verification.md)
 - [Release history, notes and consumers](release.md)
 - [The agent kit: widgets, core and gallery](agent-kit/README.md)

@@ -25,6 +25,9 @@ Nothing changes without a call, except the last four points.
   phone's keyboard hides. Typing in 20,000 lines costs the same as in twenty.
 - `CodeLanguage.typing` says how a language is typed: its comment signs, its
   quotes, and what the next line is indented after.
+- `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
+  with arrows between them by mouse, touch and keyboard, with undo and a way to
+  try the graph. See `docs/graph.md`.
 - A toast has the whole theme of the page that shows it (corners and type too),
   not only its colours.
 - On touch a `SettingsRow` with a `Toggle` is as tall as its touch target (44, was
