@@ -523,6 +523,21 @@
       ]
     },
     {
+      "name": "FileBrowser",
+      "group": "lists",
+      "groupTitle": "Lists and rows",
+      "summary": "A folder to browse: crumbs, one filter field and a lazy list of files and folders with sizes.",
+      "also": [
+        "CrumbBar",
+        "Crumb",
+        "FileItem"
+      ],
+      "examples": [
+        "Frame 280",
+        "Frame 720"
+      ]
+    },
+    {
       "name": "SettingsRow",
       "group": "panels",
       "groupTitle": "Panels and settings",
