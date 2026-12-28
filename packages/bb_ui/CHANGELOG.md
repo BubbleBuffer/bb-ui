@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.47.0
 
 Nothing changes without a call, except the last twenty points.
+What an app may have to do is in the [0.47 migration
+guide](../../docs/migration-0.47.md).
 
 - `TextLink`, and `OpenLinkIntent` for where it leads. The app opens the address.
 - `PhraseButton` is a small flat button for a short phrase: a question to ask, or
