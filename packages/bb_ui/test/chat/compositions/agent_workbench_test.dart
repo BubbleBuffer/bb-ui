@@ -397,6 +397,32 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await _settle(tester);
       expect(find.byType(AgentWorkbench), findsNothing);
+
+      // On its own, an open rail sheet leaves Back to the route.
+      final rail = RailController(open: true);
+      nav
+          .push<void>(
+            PageRouteBuilder<void>(
+              pageBuilder: (context, animation, secondary) => RailLayout(
+                controller: rail,
+                rail: const Text('rail'),
+                child: const Text('page'),
+              ),
+            ),
+          )
+          .ignore();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await _settle(tester);
+      expect(find.byType(RailLayout), findsOneWidget);
+      expect(rail.open, isTrue);
+
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await _settle(tester);
+      expect(find.byType(RailLayout), findsNothing);
+      expect(rail.open, isTrue);
     });
 
     testWidgets('controller show and hide drive the workspace, expanded', (

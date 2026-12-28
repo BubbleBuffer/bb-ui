@@ -178,6 +178,47 @@ void main() {
         findsNothing,
       );
     }
+
+    const longTitle =
+        'Changes are kept on this device until you reconnect to the network.';
+    await _pump(
+      tester,
+      MediaQuery.withClampedTextScaling(
+        minScaleFactor: 1.3,
+        maxScaleFactor: 1.3,
+        child: Answer(
+          onPing: (_) {},
+          child: SizedBox(
+            width: 280,
+            child: NoticeBanner(
+              kind: NoticeKind.attention,
+              title: longTitle,
+              actions: const [
+                Button.quiet(label: 'Retry', intent: Ping('retry')),
+                Button.quiet(label: 'Details', intent: Ping('details')),
+              ],
+            ),
+          ),
+        ),
+      ),
+      size: const Size(280, 800),
+    );
+    expect(tester.takeException(), isNull);
+    final title = find.text(longTitle);
+    expect(title, findsOneWidget);
+    final text = tester.widget<Text>(title);
+    expect(text.data, longTitle);
+    expect(text.maxLines, isNull);
+    final titleRect = tester.getRect(title);
+    expect(titleRect.width, greaterThan(200));
+    expect(
+      tester.getRect(find.text('Retry')).top,
+      greaterThan(titleRect.bottom),
+    );
+    expect(
+      tester.getRect(find.text('Details')).top,
+      greaterThan(titleRect.bottom),
+    );
   });
 
   testWidgets('ConfirmBox takes its own cancel label', (tester) async {

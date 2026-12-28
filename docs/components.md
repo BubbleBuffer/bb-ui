@@ -1568,7 +1568,7 @@ Draws a page from a plain JSON description with the kit's components and sends e
 
 ### NoticeBanner
 
-An inline message that says what happened, what is still true and the next step. Without a message, title and actions share one row.
+An inline message that says what happened, what is still true and the next step. Without a message, title and actions share a wrapping row.
 
 Also: DismissScope
 

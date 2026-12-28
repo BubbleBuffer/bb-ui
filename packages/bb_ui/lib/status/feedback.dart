@@ -20,7 +20,7 @@ enum NoticeKind { info, success, attention, danger }
 /// is outlined with no fill and less padding, for a message inside a dense
 /// pane; it keeps the icon, the message, the [actions] and the dismiss button.
 /// [message] is optional too; without it (or with an empty one) the [title]
-/// and [actions] share one row, and a banner needs a title or a message.
+/// and [actions] share a wrapping row, and a banner needs a title or a message.
 class NoticeBanner extends StatelessWidget {
   const NoticeBanner({
     super.key,
@@ -131,27 +131,26 @@ class NoticeBanner extends StatelessWidget {
                         ],
                       ],
                     )
-                  : Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                  : Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: Space.sm,
+                      runSpacing: Space.sm,
                       children: [
-                        Expanded(
-                          child: Text(
-                            title!,
-                            style: ts(
-                              ty.ui,
-                              c.textPrimary,
-                              weight: Weight.strong,
-                            ),
+                        Text(
+                          title!,
+                          style: ts(
+                            ty.ui,
+                            c.textPrimary,
+                            weight: Weight.strong,
                           ),
                         ),
-                        if (actions.isNotEmpty) ...[
-                          const Gap(Space.sm),
+                        if (actions.isNotEmpty)
                           Wrap(
                             spacing: Space.sm,
                             runSpacing: Space.sm,
                             children: actions,
                           ),
-                        ],
                       ],
                     ),
             ),

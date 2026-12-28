@@ -666,7 +666,7 @@
       "name": "NoticeBanner",
       "group": "status",
       "groupTitle": "Status and feedback",
-      "summary": "An inline message that says what happened, what is still true and the next step. Without a message, title and actions share one row.",
+      "summary": "An inline message that says what happened, what is still true and the next step. Without a message, title and actions share a wrapping row.",
       "also": [
         "DismissScope"
       ],

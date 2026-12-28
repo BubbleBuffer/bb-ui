@@ -468,6 +468,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
       color: t.canvas,
       child: RailLayout(
         controller: _rail,
+        backCloses: true,
         childMinWidth: _hasWorkspace && _workspaceShown
             ? SizeClass.mediumWidth
             : 0,

@@ -3,8 +3,8 @@
 ## Unreleased
 
 - `CodeEditor` turns off keyboard suggestions and auto-capitalisation.
-- `NoticeBanner.message` is optional; without a message the title and actions share one row.
-- `AgentWorkbench` closes the compact workspace sheet and the rail sheet on system Back before the route pops; wide layouts leave Back alone.
+- `NoticeBanner.message` is optional; without a message the title and actions share a wrapping row.
+- `RailLayout.backCloses` (default false) makes system Back close a rail sheet that lies over the page; `AgentWorkbench` passes true to close its compact workspace and rail sheets before the route pops, and wide layouts leave Back alone.
 - `FileBrowser` shows an Up button before the crumbs when `up` is given, disabled at the top.
 
 ## 0.49.0
