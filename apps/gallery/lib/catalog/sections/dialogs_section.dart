@@ -115,6 +115,54 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
     also: const ['showConfirm'],
   ),
   CatalogEntry(
+    'DialogButtons',
+    (context, _) => Examples([
+      Example(
+        'Row',
+        Stage(
+          width: Widths.notice,
+          child: DialogButtons(
+            leading: Button.quiet(label: 'Reset', intent: pressed),
+            children: [
+              Button.secondary(label: 'Cancel', intent: pressed),
+              Button.primary(label: 'Save', intent: pressed),
+            ],
+          ),
+        ),
+      ),
+      Example(
+        'Even',
+        Stage(
+          width: Widths.notice,
+          child: DialogButtons(
+            row: DialogRow.even,
+            children: [
+              Button.secondary(label: 'Cancel', intent: pressed),
+              Button.primary(label: 'Save', intent: pressed),
+            ],
+          ),
+        ),
+      ),
+      Example(
+        'Long labels',
+        Stage(
+          width: Widths.dialog,
+          child: DialogButtons(
+            leading: Button.quiet(label: 'Reset', intent: pressed),
+            children: [
+              Button.secondary(label: 'Keep both copies', intent: pressed),
+              Button.primary(label: 'Overwrite the other', intent: pressed),
+            ],
+          ),
+        ),
+      ),
+    ]),
+    summary:
+        'The buttons of a dialog, panel or sheet: one row, or stacked when the '
+        'labels do not fit.',
+    also: const ['DialogRow'],
+  ),
+  CatalogEntry(
     'InputBox',
     (context, _) => Examples([
       Example(

@@ -4,8 +4,6 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../buttons/buttons.dart';
 import '../fields/field.dart';
-import '../layout/layout.dart';
-import '../tokens.dart';
 import 'panel.dart';
 
 /// Asks for a name, for something new or in place of [initial], which is then
@@ -22,27 +20,37 @@ Future<String?> askName(
   String label = 'Name',
   String confirmLabel = 'Save',
   String? Function(String name)? problem,
-}) => showPanel<String>(
-  context,
-  title: title,
-  place: PanelPlace.middle,
-  builder: (context) => _AskName(
-    initial: initial,
-    label: label,
-    confirmLabel: confirmLabel,
-    problem: problem,
-  ),
-);
+}) {
+  // What the button does with the name there is now; null while it is no good.
+  final done = ValueNotifier<VoidCallback?>(null);
+  return showPanel<String>(
+    context,
+    title: title,
+    place: PanelPlace.middle,
+    builder: (context) =>
+        _AskName(initial: initial, label: label, problem: problem, done: done),
+    footer: (context) => ValueListenableBuilder(
+      valueListenable: done,
+      builder: (context, done, _) => Button.primary(
+        key: const ValueKey('ask-name-ok'),
+        label: confirmLabel,
+        expand: true,
+        intent: Run(done),
+      ),
+    ),
+  );
+}
 
 class _AskName extends StatefulWidget {
   const _AskName({
     required this.initial,
     required this.label,
-    required this.confirmLabel,
     required this.problem,
+    required this.done,
   });
-  final String initial, label, confirmLabel;
+  final String initial, label;
   final String? Function(String name)? problem;
+  final ValueNotifier<VoidCallback?> done;
 
   @override
   State<_AskName> createState() => _AskNameState();
@@ -61,6 +69,12 @@ class _AskNameState extends State<_AskName> {
   bool _typed = false;
 
   @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  @override
   void dispose() {
     _text.dispose();
     super.dispose();
@@ -69,35 +83,24 @@ class _AskNameState extends State<_AskName> {
   String get _name => _text.text.trim();
   String? get _problem => _name.isEmpty ? null : widget.problem?.call(_name);
 
-  void _done() {
-    if (_name.isEmpty || _problem != null) return;
-    Navigator.of(context).pop(_name);
-  }
+  void _check() =>
+      widget.done.value = _name.isEmpty || _problem != null ? null : _done;
+
+  void _done() => Navigator.of(context).pop(_name);
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Field(
-        fieldKey: const ValueKey('ask-name'),
-        controller: _text,
-        label: widget.label,
-        error: _typed ? _problem : null,
-        autofocus: true,
-        textInputAction: TextInputAction.done,
-        textCapitalization: TextCapitalization.sentences,
-        onChanged: (_) => setState(() => _typed = true),
-        onSubmitted: (_) => _done(),
-      ),
-      const Gap(Space.lg),
-      Button.primary(
-        key: const ValueKey('ask-name-ok'),
-        label: widget.confirmLabel,
-        expand: true,
-        intent: Run(_name.isEmpty || _problem != null ? null : _done),
-      ),
-      const Gap(Space.sm),
-    ],
+  Widget build(BuildContext context) => Field(
+    fieldKey: const ValueKey('ask-name'),
+    controller: _text,
+    label: widget.label,
+    error: _typed ? _problem : null,
+    autofocus: true,
+    textInputAction: TextInputAction.done,
+    textCapitalization: TextCapitalization.sentences,
+    onChanged: (_) => setState(() {
+      _typed = true;
+      _check();
+    }),
+    onSubmitted: (_) => widget.done.value?.call(),
   );
 }
