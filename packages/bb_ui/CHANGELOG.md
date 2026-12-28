@@ -124,6 +124,8 @@ Nothing changes without a call, except the last eighteen points.
 - A mouse press in `CodeView` or `CodeEditor` takes the focus from a text field;
   it was lost before. On the web `CodeEditor` also takes typing with the
   accessibility tree on.
+- `ContextPane` keeps how far its detail is scrolled when the window becomes
+  narrow and wide again.
 
 ## 0.46.0
 
