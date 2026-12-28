@@ -369,7 +369,7 @@ class _ProviderSettingsState extends State<ProviderSettings> {
             alignment: Alignment.centerLeft,
             child: KitButton(
               key: const ValueKey('provider-retry'),
-              label: 'Try again',
+              label: 'Retry',
               onTap: _load,
             ),
           ),

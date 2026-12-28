@@ -107,11 +107,11 @@ void main() {
       );
       await tester.tap(find.text('Answer yourself'));
       await _settle(tester);
-      expect(find.text('Send answer'), findsOneWidget);
+      expect(find.text('Send'), findsOneWidget);
 
       await tester.enterText(find.byType(EditableText), 'Shared client');
       await _settle(tester);
-      await tester.tap(find.text('Send answer'));
+      await tester.tap(find.text('Send'));
       await _settle(tester);
       expect(sent, ('c7e4', 'cq2', 'Shared client'));
     });
@@ -214,7 +214,12 @@ void main() {
         'Shared client',
       );
       await _settle(tester);
-      await tester.tap(find.text('Send answer'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ChildQuestionRow),
+          matching: find.text('Send'),
+        ),
+      );
       await _settle(tester);
       final a = lastArgs(s.backend, 'answerChildQuestion');
       expect(a, [quotaChatId, 'c7e4', 'cq2', 'Shared client']);

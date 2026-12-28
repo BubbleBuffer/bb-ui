@@ -38,6 +38,13 @@ import 'dialog_stack.dart';
 /// );
 /// ```
 ///
+/// Say each thing once: the [title] has the subject and its name, a text in the
+/// [body] only what the title doesn't say and the person needs, and a button
+/// the verb alone, in one word, or two when one is unclear.
+///
+/// - Good: 'New model' with 'Save'.
+/// - Bad: 'New model', 'Create a new model here.' and 'Save new model'.
+///
 /// The dialog is announced with its [title]. The close button sends a
 /// [DismissIntent].
 class DialogFrame extends StatelessWidget {

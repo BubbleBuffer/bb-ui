@@ -26,8 +26,8 @@ void main() {
 
   testWidgets('a toast appears and closes by itself', (tester) async {
     await _pump(tester);
-    await tester.ensureVisible(find.text('Show a toast'));
-    await tester.tap(find.text('Show a toast'));
+    await tester.ensureVisible(find.text('Show'));
+    await tester.tap(find.text('Show'));
     await tester.pump();
     expect(find.text('Toast 1'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));

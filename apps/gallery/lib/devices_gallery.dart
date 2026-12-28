@@ -106,7 +106,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
     final yes = await showConfirm(
       context,
       title: 'Forget Studio PC?',
-      message: 'This device forgets the PC and its key.',
+      message: 'You can pair it again later.',
       confirmLabel: 'Forget',
       cancelLabel: 'Keep',
       danger: true,
@@ -139,7 +139,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           'Your PCs',
           subtitle: 'Other PCs paired with this device.',
           trailing: Button.secondary(
-            label: 'Pair a new PC',
+            label: 'Pair',
+            semanticLabel: 'Pair a new PC',
             icon: Ico.plus,
             size: ControlSize.xl,
             intent: const PairPcIntent(),
@@ -213,7 +214,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
       ],
       actions: [
         Button.primary(
-          label: 'Connect to Studio PC',
+          label: 'Connect',
+          semanticLabel: 'Connect to Studio PC',
           icon: Ico.monitorPlay,
           size: ControlSize.xxl,
           expand: true,
@@ -328,7 +330,7 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                             intent: UnavailableIntent(),
                           ),
                           Button.secondary(
-                            label: 'Try again',
+                            label: 'Retry',
                             icon: Ico.refresh,
                             intent: const TryAgainIntent(),
                           ),
@@ -342,7 +344,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                             intent: UnavailableIntent(),
                           ),
                           Button.quiet(
-                            label: 'Back to your PCs',
+                            label: 'Back',
+                            semanticLabel: 'Back to your PCs',
                             intent: const BackToPcsIntent(),
                           ),
                         ],
@@ -463,13 +466,14 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                               'arrived within 8 seconds.',
                           actions: [
                             Button.primary(
-                              label: 'Try again',
+                              label: 'Retry',
                               icon: Ico.refresh,
                               size: ControlSize.lg,
                               intent: const TryAgainIntent(),
                             ),
                             Button.secondary(
-                              label: 'Back to your PCs',
+                              label: 'Back',
+                              semanticLabel: 'Back to your PCs',
                               size: ControlSize.lg,
                               intent: const BackToPcsIntent(),
                             ),
@@ -491,7 +495,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                                   'Open the pairing screen on the PC, then '
                                   'enter its ID and code here.',
                               action: Button.primary(
-                                label: 'Pair a PC',
+                                label: 'Pair',
+                                semanticLabel: 'Pair a PC',
                                 icon: Ico.plus,
                                 intent: const PairPcIntent(),
                               ),
@@ -506,10 +511,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
                                 border: Border.all(color: c.border),
                               ),
                               child: ConfirmBox(
-                                title: 'Remove this PC?',
-                                message:
-                                    'This device forgets Office PC and its key. '
-                                    'To use it again, pair at the PC.',
+                                title: 'Remove Office PC?',
+                                message: 'To use it again, pair at the PC.',
                                 confirmLabel: 'Remove',
                                 danger: true,
                                 sideBySide: true,

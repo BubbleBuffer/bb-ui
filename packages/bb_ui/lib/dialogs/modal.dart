@@ -148,6 +148,23 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
 /// labels fit, and stack otherwise. [body] stands between the [message] and the
 /// buttons, for what the person has to look at first. What is above the buttons
 /// scrolls when it is too tall.
+///
+/// Say each thing once. [title] has the subject and its name. [message] is only
+/// for what the title doesn't say and the person needs; otherwise leave it out.
+/// [confirmLabel] is the verb alone: one word, or two when one is unclear, and
+/// no name, object or consequence.
+///
+/// ```dart
+/// // Good
+/// title: 'Delete Harbour?',
+/// message: 'Its 12 notes go too.',
+/// confirmLabel: 'Delete',
+///
+/// // Bad: everything twice
+/// title: 'Delete project?',
+/// message: 'This deletes the project Harbour.',
+/// confirmLabel: 'Delete Harbour and its notes',
+/// ```
 Future<bool> showConfirm(
   BuildContext context, {
   required String title,

@@ -149,7 +149,7 @@ void main() {
     }
   });
 
-  const long = 'Overwrite the copy on the other device';
+  const long = 'A label of many words to fill two lines';
   final text = 'A long story about what happens next. ' * 30;
 
   testWidgets('in reach in a low window with large text and long labels', (
@@ -160,13 +160,13 @@ void main() {
         'showConfirm $side': (
           () => showConfirm(
             page,
-            title: 'Overwrite the copy on the other device?',
+            title: 'A title of many words to fill two lines',
             message: text,
             confirmLabel: long,
-            cancelLabel: 'Keep both of them',
+            cancelLabel: 'Another long label',
             sideBySide: side,
           ),
-          [long, 'Keep both of them'],
+          [long, 'Another long label'],
         ),
       'showPanel': (
         () => showPanel<void>(
@@ -238,7 +238,7 @@ void main() {
 
   testWidgets('a long label takes a second line at the full width, and no more '
       'in a row', (t) async {
-    const label = 'Regenerate and clear';
+    const label = 'Long label for two';
     Future<Size> size(Widget button, {String label = label}) async {
       await pump(t, text: 1.5, child: SizedBox(width: 280, child: button));
       expect(t.takeException(), isNull);

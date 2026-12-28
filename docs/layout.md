@@ -39,6 +39,17 @@ to any size. The kit's frames keep to them, and
 | Your own arrangement | `AdaptiveLayout`, which measures its own width |
 | A label with a control | `SettingsRow`, `InlineOrStacked` |
 
+**Say each thing once in a dialog.** The title has the subject and its name. A
+description is only for what the title doesn't say and the person needs;
+otherwise there is none. A button is the verb alone: one word, or two when one
+is unclear, and no name, object or consequence. What a screen reader says stays
+full: give the button a `semanticLabel` when the verb needs its object there.
+
+| | Title | Description | Button |
+| --- | --- | --- | --- |
+| Good | Delete Harbour? | Its 12 notes go too. | Delete |
+| Bad | Delete project? | This deletes the project Harbour. | Delete Harbour and its notes |
+
 `SizeClass` is compact below 600 px, medium below 1000 and expanded from there.
 
 **Keep the state of what moves.** Flutter makes a widget anew when it gets

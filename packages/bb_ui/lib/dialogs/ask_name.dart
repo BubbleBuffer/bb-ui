@@ -13,6 +13,12 @@ import 'panel.dart';
 /// Enter confirms. The button is disabled while there is no name, or while
 /// [problem] says what is wrong with it, such as a name that is taken; that
 /// shows below the field once something is typed.
+///
+/// [title] says what gets the name, and [confirmLabel] is the verb alone, in one
+/// word, or two when one is unclear.
+///
+/// - Good: 'New model' with 'Create'.
+/// - Bad: 'Enter a name' with 'Create new model'.
 Future<String?> askName(
   BuildContext context, {
   required String title,
