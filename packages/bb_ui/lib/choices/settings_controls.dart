@@ -624,11 +624,11 @@ class _SegmentedState<T> extends State<Segmented<T>> {
 }
 
 class _SegmentLayout extends MultiChildRenderObjectWidget {
-  _SegmentLayout({
+  const _SegmentLayout({
     super.key,
-    required List<Widget> children,
+    required super.children,
     required this.expand,
-  }) : super(children: children);
+  });
 
   final bool expand;
 
@@ -659,11 +659,7 @@ class _RenderSegmentedLayout extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _SegmentPlace>,
         RenderBoxContainerDefaultsMixin<RenderBox, _SegmentPlace> {
-  _RenderSegmentedLayout({
-    required bool expand,
-    required TextDirection direction,
-  }) : _expand = expand,
-       _direction = direction;
+  _RenderSegmentedLayout({required this._expand, required this._direction});
 
   bool _expand;
   TextDirection _direction;
@@ -834,10 +830,7 @@ class _RenderSegmentedLayout extends RenderBox
     }
     var y = 0.0;
     for (final child in all) {
-      child.layout(
-        BoxConstraints.tightFor(width: width),
-        parentUsesSize: true,
-      );
+      child.layout(BoxConstraints.tightFor(width: width), parentUsesSize: true);
       (child.parentData! as _SegmentPlace).offset = Offset(0, y);
       y += child.size.height;
     }

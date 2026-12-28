@@ -137,11 +137,7 @@ void main() {
   testWidgets('a narrow Segmented stacks its labels, keeps the focus and the '
       'value across the switch, and arrows work when stacked', (t) async {
     const labels = ['Automatic', 'Only on Wi-Fi', 'Always ask'];
-    const keys = [
-      ValueKey('automatic'),
-      ValueKey('wifi'),
-      ValueKey('ask'),
-    ];
+    const keys = [ValueKey('automatic'), ValueKey('wifi'), ValueKey('ask')];
     t.view.physicalSize = const Size(600, 480);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -185,10 +181,7 @@ void main() {
     Rect labelAt(String label) => t.getRect(find.text(label));
     void visible(String label) {
       final paragraph = t.renderObject<RenderParagraph>(
-        find.descendant(
-          of: find.text(label),
-          matching: find.byType(RichText),
-        ),
+        find.descendant(of: find.text(label), matching: find.byType(RichText)),
       );
       expect(paragraph.didExceedMaxLines, isFalse, reason: label);
       final box = t.getRect(find.byType(Segmented<String>));
@@ -223,9 +216,7 @@ void main() {
     t.view.physicalSize = const Size(360, 480);
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
-    final options = [
-      for (final key in keys) t.getRect(find.byKey(key)),
-    ];
+    final options = [for (final key in keys) t.getRect(find.byKey(key))];
     final box = t.getRect(find.byType(Segmented<String>));
     for (final (i, label) in labels.indexed) {
       visible(label);
