@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.48.0
+
+Nothing changes without a call.
 
 - `package:bb_ui/files.dart`: `FileBrowser`, `CrumbBar`, `Crumb` and `FileItem` list a folder's contents with a filter, crumbs, keys and sizes.
+- `ListRow.quiet` draws a row in the quiet text colour, and `ListRow.semanticLabel` is read instead of its label.
 
 ## 0.47.0
 

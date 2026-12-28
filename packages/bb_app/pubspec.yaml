@@ -1,6 +1,6 @@
 name: bb_app
 description: The parts every BubbleBuffer app needs besides its UI (redaction, a log buffer, error hooks, the shake rule).
-version: 0.47.0
+version: 0.48.0
 publish_to: none
 resolution: workspace
 
