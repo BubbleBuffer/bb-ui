@@ -397,17 +397,26 @@ void main() {
           matching: find.byType(Scrollable, skipOffstage: false),
         )
         .first;
-    // Low enough for the list to scroll.
+    final detail = find
+        .ancestor(
+          of: find.byType(ContextDetail, skipOffstage: false),
+          matching: find.byType(Scrollable, skipOffstage: false),
+        )
+        .first;
+    // Low enough for the list and the detail to scroll.
     t.view.physicalSize = const Size(1600, 400);
     await t.pumpAndSettle();
     t.state<ScrollableState>(list).position.jumpTo(40);
+    t.state<ScrollableState>(detail).position.jumpTo(60);
     await expectSurvivesResize(
       t,
       height: 400,
       heights: const [],
       keeps: {
-        'the scroll position': () =>
+        'the scroll position of the list': () =>
             t.state<ScrollableState>(list).position.pixels,
+        'the scroll position of the detail': () =>
+            t.state<ScrollableState>(detail).position.pixels,
       },
     );
   });
