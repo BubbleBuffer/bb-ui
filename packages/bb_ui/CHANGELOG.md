@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.49.0
 
 - `WorkspaceController.show()` and `hide()` ask the attached `AgentWorkbench` to show or hide the workspace.
 - `WorkspaceController.updateTab` renames a tab or marks it unsaved; `WorkspaceTab.unsaved` shows an accent dot and reads "unsaved" to a screen reader.

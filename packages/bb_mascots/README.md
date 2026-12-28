@@ -69,13 +69,13 @@ dependencies:
   bb_mascots:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.48.0
+      ref: v0.49.0
       path: packages/bb_mascots
 dependency_overrides:
   bb_ui:
     git:
       url: https://github.com/BubbleBuffer/bb-ui
-      ref: v0.48.0
+      ref: v0.49.0
       path: packages/bb_ui
 ```
 
