@@ -217,6 +217,58 @@ class AppColors {
       ? Color.lerp(bgTertiary, const Color(0xFF000000), .25)!
       : Color.lerp(bgTertiary, textPrimary, .12)!;
 
+  /// These colours around another [accent], such as one the user picked. What
+  /// stands on it stays [onAccent], so it should be a light or middle tone.
+  AppColors withAccent(Color accent) => AppColors(
+    dark: dark,
+    bgPrimary: bgPrimary,
+    bgSecondary: bgSecondary,
+    bgTertiary: bgTertiary,
+    bgElevated: bgElevated,
+    bgHover: bgHover,
+    bgPressed: bgPressed,
+    bgSelectedBlock: bgSelectedBlock,
+    textSelection: textSelection,
+    textPrimary: textPrimary,
+    textSecondary: textSecondary,
+    textTertiary: textTertiary,
+    textDisabled: textDisabled,
+    iconPrimary: iconPrimary,
+    iconSecondary: iconSecondary,
+    iconTertiary: iconTertiary,
+    border: border,
+    borderSubtle: borderSubtle,
+    borderStrong: borderStrong,
+    borderTranslucent: borderTranslucent,
+    divider: divider,
+    accent: accent,
+    accentHover: Color.alphaBlend(textPrimary.withValues(alpha: .14), accent),
+    inlineCodeBg: inlineCodeBg,
+    inlineCodeText: inlineCodeText,
+    overlay: overlay,
+    desk: desk,
+    accentInk: Color.lerp(accent, textPrimary, .5)!,
+    onAccent: onAccent,
+    focus: focus,
+    thread: thread,
+    threadStrong: threadStrong,
+    okBg: okBg,
+    infoBg: infoBg,
+    attnBg: attnBg,
+    dangerBg: dangerBg,
+    pawBg: pawBg,
+    darkRail: darkRail,
+    darkRail2: darkRail2,
+    darkRailInk: darkRailInk,
+    darkRailMuted: darkRailMuted,
+    darkRailLine: darkRailLine,
+    shadow: shadow,
+    shadowHover: shadowHover,
+    shadowStack: shadowStack,
+    palette: palette,
+    stage: stage,
+  );
+
   static final light = _appColors(ProfileColors.light, dark: false);
 
   static final darkTheme = _appColors(ProfileColors.dark, dark: true);
@@ -528,6 +580,9 @@ abstract final class Alpha {
 
 /// Widths of floating, side and centred surfaces.
 abstract final class Widths {
+  /// A column of names before controls.
+  static const double label = 80;
+
   /// The least width of a number that shares its row with other numbers.
   static const double stat = 140;
 
@@ -647,6 +702,9 @@ abstract final class Sizes {
 /// weight axis. Fragment Mono is static (Regular only): code text keeps 400.
 enum Weight {
   regular(FontWeight.w400, Contract.typographyUiWeightRegular),
+
+  /// Running text, a little lighter than [regular].
+  book(FontWeight.w400, 400),
   strong(FontWeight.w700, Contract.typographyUiWeightStrong),
 
   /// Between regular and strong: the weight of a labelled control in the
