@@ -113,7 +113,7 @@ class NoticeBanner extends StatelessWidget {
                             vertical: Space.hair,
                           ),
                           child: Text(
-                            message!,
+                            message,
                             style: ts(
                               ty.ui,
                               c.textPrimary,
