@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../fields/fields.dart';
+import 'dialog_stack.dart';
 import 'modal.dart';
 import 'sheet.dart';
 import '../tokens.dart';
@@ -83,46 +84,50 @@ class PickerSheet extends StatelessWidget {
       child: list,
     );
     final s = search;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ?header,
-        ?above,
-        if (s != null) ...[
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
-            child: SearchField(
-              controller: s.controller,
-              focusNode: s.focusNode,
-              onChanged: s.onChanged,
-              placeholder: s.placeholder,
-              fieldKey: s.fieldKey,
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: DialogRoom.of(context)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ?header,
+          ?above,
+          if (s != null) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Layout.gutter),
+              child: SearchField(
+                controller: s.controller,
+                focusNode: s.focusNode,
+                onChanged: s.onChanged,
+                placeholder: s.placeholder,
+                fieldKey: s.fieldKey,
+              ),
+            ),
+            const Gap(Space.xxs),
+          ],
+          Flexible(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: listHeight ?? double.infinity,
+              ),
+              child: scroll,
             ),
           ),
-          const Gap(Space.xxs),
+          if (footer != null)
+            Container(
+              padding: const EdgeInsets.fromLTRB(
+                Layout.gutter,
+                Space.md,
+                Layout.gutter,
+                Space.lg,
+              ),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: c.divider)),
+              ),
+              child: footer,
+            ),
         ],
-        if (listHeight == null)
-          Flexible(child: scroll)
-        else
-          ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: listHeight!),
-            child: scroll,
-          ),
-        if (footer != null)
-          Container(
-            padding: const EdgeInsets.fromLTRB(
-              Layout.gutter,
-              Space.md,
-              Layout.gutter,
-              Space.lg,
-            ),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: c.divider)),
-            ),
-            child: footer,
-          ),
-      ],
+      ),
     );
   }
 }

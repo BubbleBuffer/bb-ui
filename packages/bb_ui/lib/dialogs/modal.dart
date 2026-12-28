@@ -19,25 +19,26 @@ import '../layout/layout.dart';
 import '../menus/menu.dart';
 import '../tokens.dart';
 import 'dialog_buttons.dart';
+import 'dialog_stack.dart';
 import 'routes.dart';
 
 /// Shows [builder] in a centred panel, [width] x [height] at most (and a
 /// margin smaller than the window). A [shrink] panel is as tall as its content.
 /// Escape and a tap on the barrier close it.
 ///
-/// With a [footer], such as `DialogButtons`, the content scrolls and the footer
-/// stays in view below it. The content brings its own padding.
+/// Give a dialog with a title or buttons a `DialogFrame`: both stay in view
+/// while its body scrolls. Other content of a [shrink] panel scrolls as a whole
+/// when it is taller than the room there is, so it can't be a `ListView` or have
+/// an `Expanded` in it.
 Future<T?> showModalPanel<T>(
   BuildContext context,
   WidgetBuilder builder, {
-  WidgetBuilder? footer,
   double width = Widths.content,
   double height = Heights.dialog,
   bool shrink = false,
 }) => Navigator.of(context).push(
   ModalPanelRoute<T>(
     builder: builder,
-    footer: footer,
     width: width,
     height: height,
     shrink: shrink,
@@ -54,12 +55,10 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     required this.height,
     required this.shrink,
     required this.barrier,
-    this.footer,
     this.duration = Motion.fast,
     this.opener,
   });
   final WidgetBuilder builder;
-  final WidgetBuilder? footer;
   final double width, height;
   final bool shrink;
   final Color barrier;
@@ -68,8 +67,6 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
   /// The context that opened the panel: controls inside find the Actions
   /// visible there (see [RouteOpener]).
   final BuildContext? opener;
-
-  final _body = GlobalKey();
 
   @override
   Color? get barrierColor => barrier;
@@ -90,39 +87,27 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
     // ignore: bb_lints/no_window_size
     final size = MediaQuery.sizeOf(context);
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    // With a keyboard there is little height left, so less of it goes to the
+    // space around the panel, which then has to clear the status bar.
+    final gap = math.max(Space.md, Space.xxxl - keyboard);
+    final top = math.min(keyboard, MediaQuery.paddingOf(context).top);
     final w = (size.width - 2 * Space.xxxl).clamp(Widths.panel, width);
-    final room = math.max(0.0, size.height - keyboard - 2 * Space.xxxl);
+    final room = math.max(0.0, size.height - keyboard - top - 2 * gap);
     final h = room.clamp(math.min(Heights.dialogMin, room), height).toDouble();
-    // A panel that is as tall as its content scrolls while a keyboard leaves
-    // it less room; a fixed panel holds a body that scrolls itself.
-    // The key keeps its state when it moves into the scroll view and back.
-    final body = KeyedSubtree(key: _body, child: builder(context));
-    final foot = footer;
-    final content = foot != null
-        ? Column(
-            mainAxisSize: shrink ? MainAxisSize.min : MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Flexible(
-                fit: shrink ? FlexFit.loose : FlexFit.tight,
-                child: SingleChildScrollView(child: body),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Space.xl,
-                  Space.sm,
-                  Space.xl,
-                  Space.lg,
-                ),
-                child: Builder(builder: foot),
-              ),
-            ],
+    // A panel that is as tall as its content scrolls when it has less room; a
+    // fixed panel holds a body that scrolls itself. A scroll view in the body
+    // stays the primary one.
+    final body = builder(context);
+    final content = shrink
+        ? LayoutBuilder(
+            builder: (context, room) => SingleChildScrollView(
+              primary: false,
+              child: DialogRoom(height: room.maxHeight, child: body),
+            ),
           )
-        : shrink && keyboard > 0
-        ? SingleChildScrollView(child: body)
         : body;
     final panel = Padding(
-      padding: EdgeInsets.only(bottom: keyboard),
+      padding: EdgeInsets.only(top: top, bottom: keyboard),
       child: Center(
         child: Shortcuts(
           shortcuts: const {
@@ -231,55 +216,56 @@ class ConfirmBox extends StatelessWidget {
       label: cancelLabel,
       intent: Run(() => onDone(false)),
     );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.xl,
-        Space.xl,
-        Space.xl,
-        Space.lg,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // The buttons stay in sight however tall it is.
-          Flexible(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: tsDisplay(
-                      context.type.h3,
-                      c.textPrimary,
-                      weight: Weight.display,
-                    ),
-                  ),
-                  if (message != null) ...[
-                    const Gap(Space.xs),
-                    Text(
-                      message!,
-                      textAlign: TextAlign.center,
-                      style: ts(
-                        ty.uiSmall,
-                        c.textSecondary,
-                        weight: Weight.regular,
-                      ),
-                    ),
-                  ],
-                  if (body != null) ...[const Gap(Space.md), body!],
-                ],
+    // The buttons stay in sight however tall the rest is.
+    return DialogStack(
+      body: Padding(
+        padding: EdgeInsets.fromLTRB(
+          Space.xl,
+          DialogRoom.isLow(context) ? Space.sm : Space.xl,
+          Space.xl,
+          0,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: tsDisplay(
+                  context.type.h3,
+                  c.textPrimary,
+                  weight: Weight.display,
+                ),
               ),
-            ),
+              if (message != null) ...[
+                const Gap(Space.xs),
+                Text(
+                  message!,
+                  textAlign: TextAlign.center,
+                  style: ts(
+                    ty.uiSmall,
+                    c.textSecondary,
+                    weight: Weight.regular,
+                  ),
+                ),
+              ],
+              if (body != null) ...[const Gap(Space.md), body!],
+            ],
           ),
-          const Gap(Space.lg),
-          DialogButtons(
-            row: sideBySide ? DialogRow.even : DialogRow.none,
-            children: [cancel, ok],
-          ),
-        ],
+        ),
+      ),
+      foot: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.xl,
+          Space.lg,
+          Space.xl,
+          Space.lg,
+        ),
+        child: DialogButtons(
+          row: sideBySide ? DialogRow.even : DialogRow.none,
+          children: [cancel, ok],
+        ),
       ),
     );
   }
