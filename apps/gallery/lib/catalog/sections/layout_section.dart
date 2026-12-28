@@ -316,7 +316,7 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
                 Positioned(
                   top: -Space.lg,
                   right: Space.lg,
-                  child: PhraseButton('New', intent: pressed),
+                  child: PhraseButton('Add', intent: pressed),
                 ),
               ],
             ),

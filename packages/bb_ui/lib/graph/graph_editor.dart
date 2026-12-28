@@ -196,7 +196,8 @@ class _GraphEditorState extends State<GraphEditor> {
           icon: Ico.gitBranch,
           title: 'No ${_session.look.words.nodes.toLowerCase()} yet',
           action: Button.primary(
-            label: 'Add ${_session.look.words.node.toLowerCase()}',
+            label: 'Add',
+            semanticLabel: 'Add ${_session.look.words.node.toLowerCase()}',
             icon: Ico.plus,
             intent: Run(_addNode),
           ),

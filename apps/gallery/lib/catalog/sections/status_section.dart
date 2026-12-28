@@ -110,9 +110,9 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
           width: Widths.notice,
           child: EmptyState(
             icon: Ico.inbox,
-            title: 'Nothing here yet',
-            message: 'Add a first note to start.',
-            action: Button.primary(label: 'New note', intent: pressed),
+            title: 'No notes yet',
+            message: 'They sync to your other devices.',
+            action: Button.primary(label: 'New', intent: pressed),
           ),
         ),
       ),

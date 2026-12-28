@@ -10,7 +10,7 @@
 //   pending   "Waiting for the agent to answer", Open child and, when the
 //             backend can take it, Answer yourself
 //
-// "Answer yourself" opens a small field under the row; Send answer calls
+// "Answer yourself" opens a small field under the row; Send calls
 // [ChildQuestionRow.onAnswer]. Without the callback (the backend lacks the
 // capability) the button is not drawn. There is no state for a parent that
 // is not running.
@@ -395,7 +395,8 @@ class _ChildQuestionRowState extends State<ChildQuestionRow> {
                               onTap: _toggle,
                             ),
                             KitButton(
-                              label: 'Send answer',
+                              label: 'Send',
+                              semanticLabel: 'Send answer',
                               kind: KitButtonKind.primary,
                               onTap: _text.text.trim().isEmpty ? null : _send,
                             ),

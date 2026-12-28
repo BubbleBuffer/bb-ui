@@ -253,7 +253,7 @@ with a `Space.sm` gap.
             {
               "type": "button",
               "id": "save-settings",
-              "label": "Save changes",
+              "label": "Save",
               "kind": "primary",
               "icon": "check",
               "value": "save"
@@ -326,12 +326,12 @@ with a `Space.sm` gap.
       "empty": {
         "type": "empty",
         "title": "No notes yet",
-        "message": "Create a note to see it here.",
+        "message": "They sync to your other devices.",
         "icon": "inbox",
         "action": {
           "type": "button",
           "id": "new-note",
-          "label": "New note",
+          "label": "New",
           "kind": "primary",
           "value": "new"
         }

@@ -37,7 +37,18 @@ to any size. The kit's frames keep to them, and
 | A dialog with steps, a state or its own actions | `DialogFrame` in `showModalPanel`: the title and the buttons stay, the body scrolls |
 | The buttons of a dialog, panel or sheet | `DialogButtons` as its `footer`: a row, stacked when the labels do not fit |
 | Your own arrangement | `AdaptiveLayout`, which measures its own width |
-| A label with a control | `SettingsRow`, `InlineOrStacked` |
+| A label with a control | `SettingsRow`, `LabelledRow`, `InlineOrStacked` |
+
+**Say each thing once in a dialog.** The title has the subject and its name. A
+description is only for what the title doesn't say and the person needs;
+otherwise there is none. A button is the verb alone: one word, or two when one
+is unclear, and no name, object or consequence. What a screen reader says stays
+full: give the button a `semanticLabel` when the verb needs its object there.
+
+| | Title | Description | Button |
+| --- | --- | --- | --- |
+| Good | Delete Harbour? | Its 12 notes go too. | Delete |
+| Bad | Delete project? | This deletes the project Harbour. | Delete Harbour and its notes |
 
 `SizeClass` is compact below 600 px, medium below 1000 and expanded from there.
 

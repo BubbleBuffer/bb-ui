@@ -204,7 +204,8 @@ class _NodePanel extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Button.danger(
             key: const ValueKey('graph-remove'),
-            label: 'Remove ${words.node.toLowerCase()}',
+            label: 'Remove',
+            semanticLabel: 'Remove ${words.node.toLowerCase()}',
             icon: Ico.trash,
             intent: Run(() => controller.removeNode(node.id)),
           ),
@@ -437,7 +438,8 @@ class _LinkPanel extends StatelessWidget {
           children: [
             Button.danger(
               key: const ValueKey('graph-remove'),
-              label: 'Remove ${look.words.link.toLowerCase()}',
+              label: 'Remove',
+              semanticLabel: 'Remove ${look.words.link.toLowerCase()}',
               icon: Ico.trash,
               intent: Run(() => controller.removeLink(link.id)),
             ),

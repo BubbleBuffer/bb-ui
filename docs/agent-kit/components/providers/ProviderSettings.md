@@ -68,7 +68,7 @@ Neither widget reads the size class. The width comes from the host. The base URL
 - The error line of `ProviderList` is a live region (`provider_settings.dart:103`) with the key `provider-error`.
 - Each Make default button has the semantic label "Make `provider/model` the default model" (`:233`). While it runs, the button reads "Making default…".
 - A model whose provider key is missing has a disabled Make default button (`onTap` is null).
-- `ProviderSettings` shows "Loading providers…" while it loads. A failed load shows "Could not load the providers." with the reason and a "Try again" button (`:361`, `:372`). These texts are not live regions.
+- `ProviderSettings` shows "Loading providers…" while it loads. A failed load shows "Could not load the providers." with the reason and a "Retry" button (`:361`, `:372`). These texts are not live regions.
 - The "Key found" and "Key missing" marks carry their labels through `StatusMark`.
 
 ## Gallery and tests

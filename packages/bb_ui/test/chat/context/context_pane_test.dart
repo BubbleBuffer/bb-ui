@@ -127,7 +127,7 @@ void main() {
       await tester.tap(find.text('Draft the stale-figure fix').first);
       await _settle(tester);
 
-      await tester.tap(find.text('Show the original messages'));
+      await tester.tap(find.text('Show messages'));
       await _settle(tester);
       expect(find.byType(ContextHistory), findsOneWidget);
       expect(find.byType(ContextNow), findsNothing);

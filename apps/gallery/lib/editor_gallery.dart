@@ -860,7 +860,8 @@ class _EditorGalleryState extends State<EditorGallery> {
                                   intent: SetSampleColorIntent.new,
                                 ),
                                 const Button.secondary(
-                                  label: 'Open picker popover',
+                                  label: 'Open',
+                                  semanticLabel: 'Open picker popover',
                                   intent: OpenPickerIntent(PickerTarget.sample),
                                 ),
                               ],
