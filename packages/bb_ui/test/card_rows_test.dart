@@ -151,30 +151,22 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('a card keeps its text, focus and scroll when it moves', (
-    t,
-  ) async {
+  testWidgets('a card keeps its state when the width, the order or the number '
+      'of cards changes', (t) async {
     final focus = FocusNode();
     addTearDown(focus.dispose);
-    Widget page() => CardRows(
+    Widget page(List<String> names) => CardRows(
+      wide: {
+        for (final (i, name) in names.indexed)
+          if (name == 'wide') i,
+      },
       children: [
-        const SizedBox(height: 40),
-        Column(
-          children: [
-            _Draft(focus),
-            SizedBox(
-              height: 60,
-              child: ListView(children: const [SizedBox(height: 500)]),
-            ),
-          ],
-        ),
-        const SizedBox(height: 40),
+        for (final name in names)
+          name == 'draft'
+              ? _Draft(key: ValueKey(name), focus)
+              : SizedBox(key: ValueKey(name), height: 40),
       ],
     );
-    await pump(t, 1200, page());
-    await t.enterText(find.byType(EditableText), 'half a sent');
-    await t.drag(find.byType(ListView), const Offset(0, -80));
-    await t.pump();
     double scrolled() => t
         .state<ScrollableState>(
           find.descendant(
@@ -184,13 +176,37 @@ void main() {
         )
         .position
         .pixels;
+    const names = ['wide', 'a', 'b', 'draft'];
+    await pump(t, 1200, page(names));
+    await t.tap(find.text('Count 0'));
+    await t.enterText(find.byType(EditableText), 'half a sent');
+    await t.drag(find.byType(ListView), const Offset(0, -80));
+    await t.pump();
     final before = scrolled();
     expect(before, greaterThan(0));
-    for (final width in const [600.0, 320.0, 600.0, 1200.0]) {
-      await pump(t, width, page());
-      expect(find.text('half a sent'), findsOneWidget, reason: '$width');
-      expect(focus.hasFocus, isTrue, reason: '$width');
-      expect(scrolled(), before, reason: '$width');
+    void kept(String when) {
+      expect(find.text('Count 1'), findsOneWidget, reason: when);
+      expect(find.text('half a sent'), findsOneWidget, reason: when);
+      expect(focus.hasFocus, isTrue, reason: when);
+      expect(scrolled(), before, reason: when);
+    }
+
+    // Rows of three, of two and of one, and back.
+    final places = <Offset>{};
+    for (final width in const [1200.0, 600.0, 320.0, 600.0, 1200.0]) {
+      await pump(t, width, page(names));
+      kept('$width');
+      places.add(t.getTopLeft(find.byType(_Draft)));
+    }
+    expect(places, hasLength(3));
+
+    for (final names in const [
+      ['new', 'wide', 'a', 'b', 'draft'],
+      ['draft', 'b', 'wide', 'new'],
+      ['b', 'draft'],
+    ]) {
+      await pump(t, 1200, page(names));
+      kept('$names');
     }
   });
 
@@ -217,8 +233,9 @@ void main() {
   });
 }
 
+/// A card with a counter, a field and a list that scrolls.
 class _Draft extends StatefulWidget {
-  const _Draft(this.focus);
+  const _Draft(this.focus, {super.key});
   final FocusNode focus;
 
   @override
@@ -227,6 +244,7 @@ class _Draft extends StatefulWidget {
 
 class _DraftState extends State<_Draft> {
   final _text = TextEditingController();
+  var _count = 0;
 
   @override
   void dispose() {
@@ -235,6 +253,17 @@ class _DraftState extends State<_Draft> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      Field(controller: _text, focusNode: widget.focus);
+  Widget build(BuildContext context) => Column(
+    children: [
+      Button.secondary(
+        label: 'Count $_count',
+        intent: Run(() => setState(() => _count++)),
+      ),
+      Field(controller: _text, focusNode: widget.focus),
+      SizedBox(
+        height: 60,
+        child: ListView(children: const [SizedBox(height: 500)]),
+      ),
+    ],
+  );
 }

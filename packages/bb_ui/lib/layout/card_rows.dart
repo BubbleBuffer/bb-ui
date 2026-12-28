@@ -17,7 +17,8 @@ import 'width_rows.dart';
 /// card may lay itself out by its room (`LayoutBuilder`).
 ///
 /// A card keeps its state (typed text, focus, scroll position) when the width
-/// changes and it moves to another row.
+/// changes and it moves to another row. Give the cards keys when they can be
+/// added, removed or put in another order.
 ///
 /// For cards as high as what is in them. `TileGrid` is for many tiles of one
 /// height. Every card is built, and it needs a bounded width.

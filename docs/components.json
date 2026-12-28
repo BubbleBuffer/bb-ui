@@ -595,6 +595,8 @@
         "Empty",
         "Facts and progress",
         "Chart, table and checklist",
+        "Grid, narrow",
+        "Grid, wide",
         "Unknown part"
       ]
     },
@@ -1221,6 +1223,17 @@
       "also": [],
       "examples": [
         "Two columns",
+        "Wide"
+      ]
+    },
+    {
+      "name": "CardRows",
+      "group": "layout",
+      "groupTitle": "Text and layout",
+      "summary": "Cards of any height in rows of one, two or three by the room there is, with no hole and in their own order.",
+      "also": [],
+      "examples": [
+        "Narrow",
         "Wide"
       ]
     },
