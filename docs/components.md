@@ -887,6 +887,33 @@ Also: showConfirm
   <img src="../apps/gallery/test/goldens/components/ConfirmBox/static-danger_light.png" alt="ConfirmBox, Static, danger">
 </picture>
 
+### DialogButtons
+
+The buttons of a dialog, panel or sheet: one row, or stacked when the labels do not fit.
+
+Also: DialogRow
+
+#### Row
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButtons/row_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButtons/row_light.png" alt="DialogButtons, Row">
+</picture>
+
+#### Even
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButtons/even_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButtons/even_light.png" alt="DialogButtons, Even">
+</picture>
+
+#### Long labels
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogButtons/long-labels_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogButtons/long-labels_light.png" alt="DialogButtons, Long labels">
+</picture>
+
 ### InputBox
 
 A framed field that holds one line of text, such as a folder path in a dialog.

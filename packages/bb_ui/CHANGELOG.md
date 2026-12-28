@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last eight points.
+Nothing changes without a call, except the last nine points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -27,6 +27,11 @@ Nothing changes without a call, except the last eight points.
   to 320 and back and through low windows, and fails on an overflow, on typed
   text, a focus or a scroll position that gets lost, and on a control that gets
   out of reach. The rules are in [Layout](../../docs/layout.md).
+- `DialogButtons`: the buttons of a dialog, a panel or a sheet. One row with the
+  main one last and an optional `leading` on the other side; when the labels do
+  not fit, under each other at full width with the main one on top.
+- `showModalPanel` takes a `footer`, as `showPanel` does: it stays in view while
+  the content scrolls.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
 - `package:bb_ui/code_editor.dart`: `CodeEditor`, `CodeView` to write in. It
@@ -67,6 +72,10 @@ Nothing changes without a call, except the last eight points.
   with `initialWorkspaceShown` shows the chat first. `RailLayout.childMinWidth`
   gives any page this room, and a `RailController` that is `open` closes when the
   rail is a column again.
+- In `showConfirm` everything above the buttons scrolls, so a long message or
+  large text no longer pushes them out of a low window. `sideBySide` stacks when
+  a label does not fit, not below a fixed width. The button of `askName` stays in
+  view below its field.
 
 ## 0.46.0
 

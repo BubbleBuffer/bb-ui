@@ -34,6 +34,7 @@ to any size. The kit's frames keep to them, and
 | A list of sessions beside or over a page | `RailLayout` with a `RailController` |
 | Panes beside a chat | `AgentWorkspace`, or the whole `AgentWorkbench` |
 | A form or a few settings over a page | `showPanel` |
+| The buttons of a dialog, panel or sheet | `DialogButtons` as its `footer`: a row, stacked when the labels do not fit |
 | Your own arrangement | `AdaptiveLayout`, which measures its own width |
 | A label with a control | `SettingsRow`, `InlineOrStacked` |
 
