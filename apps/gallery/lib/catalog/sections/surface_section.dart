@@ -3,6 +3,7 @@ import 'package:bb_ui/surface.dart';
 import 'package:flutter/widgets.dart';
 
 import '../catalog_model.dart';
+import '../catalog_tokens.dart';
 
 const _progressShare = 0.6;
 const _buildSeconds = [4, 6, 5, 8, 7, 9, 6, 10];
@@ -325,6 +326,8 @@ final surfaceSection = CatalogSection('surface', 'Surface', [
           ),
         ),
       ),
+      Example('Grid, narrow', _overview(Widths.dialog)),
+      Example('Grid, wide', _overview(Sample.wideWindow)),
       Example(
         'Unknown part',
         Stage(
@@ -358,6 +361,86 @@ final surfaceSection = CatalogSection('surface', 'Surface', [
         'components and sends each action as a SurfaceIntent.',
   ),
 ]);
+
+/// The same page in a narrow and in a wide place.
+Widget _overview(double width) => Stage(
+  width: width,
+  child: Padding(
+    padding: const EdgeInsets.all(Space.md),
+    child: _LiveSurface(
+      Surface.fromJson({
+        'v': 1,
+        'children': [
+          {
+            'type': 'grid',
+            'children': [
+              {
+                'type': 'stat',
+                'label': 'Passed',
+                'value': '94 %',
+                'detail': '45 of 48',
+                'status': {'type': 'status', 'text': 'Good', 'tone': 'good'},
+                'tone': 'moss',
+              },
+              {
+                'type': 'stat',
+                'label': 'Typical time',
+                'value': '10 s',
+                'tone': 'sky',
+              },
+              {
+                'type': 'card',
+                'title': 'Build time',
+                'wide': true,
+                'children': [
+                  {
+                    'type': 'chart',
+                    'values': _buildSeconds,
+                    'label': 'Last 8 builds',
+                    'style': 'bars',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            'type': 'split',
+            'main': [
+              {
+                'type': 'list',
+                'items': [
+                  {
+                    'id': 'build-14',
+                    'title': 'Faster start',
+                    'detail': 'main',
+                    'icon': 'gitCommit',
+                  },
+                  {
+                    'id': 'build-13',
+                    'title': 'New icons',
+                    'detail': 'main',
+                    'icon': 'gitCommit',
+                  },
+                ],
+              },
+            ],
+            'side': [
+              {
+                'type': 'tile',
+                'id': 'machines',
+                'title': 'Machines',
+                'detail': '3 in use',
+                'icon': 'server',
+                'tone': 'lilac',
+                'tappable': true,
+              },
+            ],
+          },
+        ],
+      }),
+    ),
+  ),
+);
 
 class _LiveSurface extends StatefulWidget {
   const _LiveSurface(this.surface);

@@ -12,6 +12,13 @@ Nothing changes without a call, except the last seven points.
   phone and a rail beside it on a wide window.
 - `TileGrid`, `Tile`, `PartTile` and `AddTile`: blocks with a picture, a status
   and a menu, in a grid with no holes.
+- `CardRows`: cards of any height in rows of one, two or three by the room there
+  is, without a hole. A card keeps its state when the width changes. `TileGrid`
+  stays for tiles of one height.
+- `Surface` parts that use the room: `grid`, `split`, `stat` and `tile`, and a
+  `tone` on a `card`. `stat`s next to each other stand up to four in a row, and
+  two on a phone. The version stays 1; an older app draws the `fallback` of
+  a part it does not know. A `switch` over `SurfaceNode` needs the new cases.
 - `TitledCard` and `SliderRow`.
 - `showPanel`: a sheet on a phone, beside the page or in the middle of it on a
   wide window, also while it is open. A field with `autofocus` gets the focus.

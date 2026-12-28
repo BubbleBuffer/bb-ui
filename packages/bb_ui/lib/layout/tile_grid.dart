@@ -13,6 +13,8 @@ import '../tokens.dart';
 /// the next child moves up into that place, and a wide child with no other
 /// after it takes one column: the only empty places are after the last tile.
 ///
+/// For tiles of one height. `CardRows` is for cards as high as what is in them.
+///
 /// Every child is built, so it is for dozens of tiles in a page that scrolls,
 /// not for thousands. It needs a bounded width.
 class TileGrid extends StatelessWidget {

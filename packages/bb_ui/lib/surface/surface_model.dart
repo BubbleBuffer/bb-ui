@@ -57,6 +57,10 @@ enum ChartStyle { line, bars }
 /// Which edge a [TableColumn]'s text aligns to.
 enum TableAlign { start, end }
 
+/// The colour of a [CardNode], [StatNode] or [TileNode], the kit's `Tone`s by
+/// name. It tells parts apart and says nothing by itself.
+enum SurfaceTone { neutral, apricot, sun, moss, sky, lilac, paw }
+
 /// A titled group of nodes.
 class SectionNode extends SurfaceNode {
   const SectionNode({
@@ -104,11 +108,21 @@ class RowNode extends SurfaceNode {
 
 /// A bordered card with an optional heading and children.
 class CardNode extends SurfaceNode {
-  const CardNode({this.title, this.detail, this.children = const []});
+  const CardNode({
+    this.title,
+    this.detail,
+    this.children = const [],
+    this.tone = SurfaceTone.neutral,
+    this.wide = false,
+  });
 
   final String? title;
   final String? detail;
   final List<SurfaceNode> children;
+  final SurfaceTone tone;
+
+  /// Whether it has a row of a [GridNode] to itself.
+  final bool wide;
 
   @override
   Map<String, Object?> toJson() => {
@@ -116,6 +130,105 @@ class CardNode extends SurfaceNode {
     if (title != null) 'title': title,
     if (detail != null) 'detail': detail,
     'children': [for (final child in children) child.toJson()],
+    if (tone != SurfaceTone.neutral) 'tone': tone.name,
+    if (wide) 'wide': true,
+  };
+}
+
+/// Nodes in rows, as many side by side as there is room for.
+class GridNode extends SurfaceNode {
+  const GridNode({this.children = const []});
+
+  final List<SurfaceNode> children;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'grid',
+    'children': [for (final child in children) child.toJson()],
+  };
+}
+
+/// Two groups that belong together, such as a form and its summary: side by
+/// side where both fit, else [main] above [side].
+class SplitNode extends SurfaceNode {
+  const SplitNode({this.main = const [], this.side = const []});
+
+  final List<SurfaceNode> main;
+  final List<SurfaceNode> side;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'split',
+    'main': [for (final child in main) child.toJson()],
+    'side': [for (final child in side) child.toJson()],
+  };
+}
+
+/// One number or short value with its label.
+class StatNode extends SurfaceNode {
+  const StatNode({
+    required this.label,
+    required this.value,
+    this.detail,
+    this.status,
+    this.tone = SurfaceTone.neutral,
+  });
+
+  final String label;
+  final String value;
+  final String? detail;
+  final StatusNode? status;
+  final SurfaceTone tone;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'stat',
+    'label': label,
+    'value': value,
+    if (detail != null) 'detail': detail,
+    if (status != null) 'status': status!.toJson(),
+    if (tone != SurfaceTone.neutral) 'tone': tone.name,
+  };
+}
+
+/// A card that stands for one thing and, when [tappable], opens it.
+class TileNode extends SurfaceNode {
+  const TileNode({
+    required this.id,
+    required this.title,
+    this.detail,
+    this.icon,
+    this.status,
+    this.tappable = false,
+    this.selected = false,
+    this.tone = SurfaceTone.neutral,
+    this.wide = false,
+  });
+
+  final String id;
+  final String title;
+  final String? detail;
+  final String? icon;
+  final StatusNode? status;
+  final bool tappable;
+  final bool selected;
+  final SurfaceTone tone;
+
+  /// Whether it has a row of a [GridNode] to itself.
+  final bool wide;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'tile',
+    'id': id,
+    'title': title,
+    if (detail != null) 'detail': detail,
+    if (icon != null) 'icon': icon,
+    if (status != null) 'status': status!.toJson(),
+    if (tappable) 'tappable': true,
+    if (selected) 'selected': true,
+    if (tone != SurfaceTone.neutral) 'tone': tone.name,
+    if (wide) 'wide': true,
   };
 }
 
@@ -645,6 +758,10 @@ class _SurfaceParser {
       'section' => _section(json, depth),
       'row' => _row(json, depth),
       'card' => _card(json, depth),
+      'grid' => _grid(json, depth),
+      'split' => _split(json, depth),
+      'stat' => _stat(json, depth),
+      'tile' => _tile(json, depth),
       'list' => _list(json, depth),
       'facts' => _facts(json),
       'text' => _text(json),
@@ -673,6 +790,10 @@ class _SurfaceParser {
     'section',
     'row',
     'card',
+    'grid',
+    'split',
+    'stat',
+    'tile',
     'list',
     'facts',
     'text',
@@ -724,8 +845,55 @@ class _SurfaceParser {
       title: _string(json['title']),
       detail: _string(json['detail']),
       children: children,
+      tone: _tone(json['tone']),
+      wide: json['wide'] == true,
     );
   }
+
+  GridNode? _grid(Map json, int depth) {
+    final children = _nodesList(json['children'], depth + 1);
+    return children == null ? null : GridNode(children: children);
+  }
+
+  SplitNode? _split(Map json, int depth) {
+    final main = _nodesList(json['main'], depth + 1);
+    final side = _nodesList(json['side'], depth + 1);
+    if (main == null || side == null) return null;
+    return SplitNode(main: main, side: side);
+  }
+
+  StatNode? _stat(Map json, int depth) {
+    final label = _string(json['label']);
+    final value = _textOrNumber(json['value']);
+    if (label == null || value == null) return null;
+    return StatNode(
+      label: label,
+      value: value,
+      detail: _string(json['detail']),
+      status: _optionalStatus(json['status'], depth + 1),
+      tone: _tone(json['tone']),
+    );
+  }
+
+  TileNode? _tile(Map json, int depth) {
+    final id = _string(json['id']);
+    final title = _string(json['title']);
+    if (id == null || title == null) return null;
+    return TileNode(
+      id: id,
+      title: title,
+      detail: _string(json['detail']),
+      icon: _string(json['icon']),
+      status: _optionalStatus(json['status'], depth + 1),
+      tappable: json['tappable'] == true,
+      selected: json['selected'] == true,
+      tone: _tone(json['tone']),
+      wide: json['wide'] == true,
+    );
+  }
+
+  static SurfaceTone _tone(Object? name) =>
+      SurfaceTone.values.asNameMap()[name] ?? SurfaceTone.neutral;
 
   ListNode? _list(Map json, int depth) {
     final rawItems = json['items'];
@@ -756,19 +924,13 @@ class _SurfaceParser {
         ? const <ButtonNode>[]
         : _buttons(rawActions, depth + 1);
     if (id == null || title == null || actions == null) return null;
-    StatusNode? status;
-    final rawStatus = raw['status'];
-    if (rawStatus is Map) {
-      final parsed = _child(rawStatus, depth + 1);
-      if (parsed is StatusNode) status = parsed;
-    }
     return ListItem(
       id: id,
       title: title,
       detail: _string(raw['detail']),
       meta: _string(raw['meta']),
       icon: _string(raw['icon']),
-      status: status,
+      status: _optionalStatus(raw['status'], depth + 1),
       actions: actions,
       selected: raw['selected'] == true,
       tappable: raw['tappable'] == true,
@@ -1042,6 +1204,12 @@ class _SurfaceParser {
     if (raw is! Map) return null;
     final parsed = _child(raw, depth);
     return parsed is ButtonNode ? parsed : null;
+  }
+
+  StatusNode? _optionalStatus(Object? raw, int depth) {
+    if (raw is! Map) return null;
+    final parsed = _child(raw, depth);
+    return parsed is StatusNode ? parsed : null;
   }
 
   List<SurfaceNode>? _nodesList(Object? raw, int depth) {

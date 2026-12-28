@@ -234,6 +234,10 @@ const _required = {
   'section': ['title'],
   'row': ['label'],
   'card': <String>[],
+  'grid': ['children'],
+  'split': ['main', 'side'],
+  'stat': ['label', 'value'],
+  'tile': ['id', 'title'],
   'list': ['items'],
   'facts': ['items'],
   'table': ['columns', 'rows'],
@@ -255,7 +259,7 @@ const _required = {
 const _single = ['action', 'trailing', 'empty', 'status'];
 
 /// Fields of a node or an item that hold nodes.
-const _several = ['children', 'actions'];
+const _several = ['children', 'actions', 'main', 'side'];
 
 /// The groups that fit side by side.
 const _mostGroups = 3;

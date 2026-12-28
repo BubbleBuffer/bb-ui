@@ -1442,6 +1442,20 @@ Draws a page from a plain JSON description with the kit's components and sends e
   <img src="../apps/gallery/test/goldens/components/SurfaceView/chart-table-and-checklist_light.png" alt="SurfaceView, Chart, table and checklist">
 </picture>
 
+#### Grid, narrow
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/grid-narrow_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/grid-narrow_light.png" alt="SurfaceView, Grid, narrow">
+</picture>
+
+#### Grid, wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SurfaceView/grid-wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SurfaceView/grid-wide_light.png" alt="SurfaceView, Grid, wide">
+</picture>
+
 #### Unknown part
 
 <picture>
@@ -2661,6 +2675,24 @@ A grid of tiles, one of them wide, that leaves no hole at any width.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TileGrid/wide_dark.png">
   <img src="../apps/gallery/test/goldens/components/TileGrid/wide_light.png" alt="TileGrid, Wide">
+</picture>
+
+### CardRows
+
+Cards of any height in rows of one, two or three by the room there is, with no hole and in their own order.
+
+#### Narrow
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CardRows/narrow_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CardRows/narrow_light.png" alt="CardRows, Narrow">
+</picture>
+
+#### Wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/CardRows/wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/CardRows/wide_light.png" alt="CardRows, Wide">
 </picture>
 
 ### TabStrip
