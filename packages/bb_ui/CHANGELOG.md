@@ -1,7 +1,5 @@
 # Changelog
 
-## Unreleased
-
 ## 0.48.0
 
 Nothing changes without a call.
