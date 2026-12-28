@@ -80,6 +80,7 @@ const _allowlist = {
   'OutlineSectionDivider': 'chat widget shown in the agent gallery app',
   'OutlineWhereStrip': 'chat widget shown in the agent gallery app',
   'PanelCard': 'chat widget shown in the agent gallery app',
+  'Parked': 'wrapper without a look, internal to RailLayout and AgentWorkspace',
   'PlanChecklist': 'chat widget shown in the agent gallery app',
   'ProviderList': 'chat widget shown in the agent gallery app',
   'ProviderSettings': 'chat widget shown in the agent gallery app',
