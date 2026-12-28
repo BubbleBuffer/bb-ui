@@ -90,6 +90,64 @@ void main() {
     );
   });
 
+  testWidgets('a part of the app gets its data and its colours', (
+    tester,
+  ) async {
+    final board = jsonEncode({
+      'v': 1,
+      'title': 'Parts',
+      'screens': [
+        {'id': 'one', 'title': 'One'},
+      ],
+      'versions': [
+        {
+          'id': 'a',
+          'name': 'A',
+          'screens': {
+            'one': {
+              'children': [
+                {
+                  'type': 'part',
+                  'name': 'map',
+                  'data': {'place': 'Home'},
+                },
+              ],
+            },
+          },
+        },
+      ],
+    });
+    final controller = await _open(tester, _Files(board));
+    expect(controller.board!.mistakes, isEmpty);
+    expect(find.text('This build has no part "map"'), findsOneWidget);
+
+    late Color ground;
+    late Size size;
+    await tester.pumpWidget(
+      MockupsApp(
+        controller,
+        key: UniqueKey(),
+        profile: ThemeProfile(
+          light: AppColors.darkTheme,
+          dark: AppColors.darkTheme,
+        ),
+        parts: {
+          'map': (context, data) => LayoutBuilder(
+            builder: (context, box) {
+              ground = context.colors.bgPrimary;
+              size = box.biggest;
+              return Text('${data['place']}');
+            },
+          ),
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+    expect(ground, AppColors.darkTheme.bgPrimary);
+    expect(size, controller.device.size);
+  });
+
   testWidgets('a broken board says where, and draws the rest', (tester) async {
     final files = _Files(
       jsonEncode({

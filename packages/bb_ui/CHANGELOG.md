@@ -18,6 +18,9 @@ Nothing changes without a call, except the last two points.
   `askName` asks for a name in one.
 - `showActionToast`: a toast with one button, such as Undo. It waits while it is
   in use, and F6 reaches it. `ToastCard.action` is the place for the button.
+- `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
+  with arrows between them by mouse, touch and keyboard, with undo and a way to
+  try the graph. See `docs/graph.md`.
 - A toast has the whole theme of the page that shows it (corners and type too),
   not only its colours.
 - On touch a `SettingsRow` with a `Toggle` is as tall as its touch target (44, was

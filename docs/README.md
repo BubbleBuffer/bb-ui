@@ -13,6 +13,7 @@
 - [Picking and saving files](../packages/bb_files/README.md)
 - [Bubbles and Baron, for Flutter and the web](../packages/bb_mascots/README.md)
 - [Canvas: viewport and pointer routing](canvas.md)
+- [Graph editor: boxes with arrows between them](graph.md)
 - [Code: colours, the viewer, blocks and diffs](code.md)
 - [Verification and golden baselines](verification.md)
 - [Release history, notes and consumers](release.md)
