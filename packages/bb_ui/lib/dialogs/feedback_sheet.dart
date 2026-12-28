@@ -16,6 +16,7 @@ import '../icons/icons.dart';
 import '../status/feedback.dart';
 import '../status/spinner.dart';
 import '../tokens.dart';
+import 'dialog_stack.dart';
 import 'modal.dart';
 import 'sheet.dart';
 
@@ -341,35 +342,29 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
         ],
       );
     }
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            Space.xl,
-            Space.xl,
-            Space.xl,
-            Space.md,
-          ),
-          child: title,
+    return DialogStack(
+      head: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.xl,
+          Space.xl,
+          Space.xl,
+          Space.md,
         ),
-        Flexible(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: Space.xl),
-            child: body,
-          ),
+        child: title,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: Space.xl),
+        child: body,
+      ),
+      foot: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.xl,
+          Space.lg,
+          Space.xl,
+          Space.xl,
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            Space.xl,
-            Space.lg,
-            Space.xl,
-            Space.xl,
-          ),
-          child: foot,
-        ),
-      ],
+        child: foot,
+      ),
     );
   }
 

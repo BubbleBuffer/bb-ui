@@ -914,6 +914,24 @@ Also: DialogRow
   <img src="../apps/gallery/test/goldens/components/DialogButtons/long-labels_light.png" alt="DialogButtons, Long labels">
 </picture>
 
+### DialogFrame
+
+The inside of a dialog: a title with a step and a close button, a body that scrolls, and buttons that follow the state of the dialog.
+
+#### With a step
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogFrame/with-a-step_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogFrame/with-a-step_light.png" alt="DialogFrame, With a step">
+</picture>
+
+#### Opened
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DialogFrame/opened_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DialogFrame/opened_light.png" alt="DialogFrame, Opened">
+</picture>
+
 ### InputBox
 
 A framed field that holds one line of text, such as a folder path in a dialog.
