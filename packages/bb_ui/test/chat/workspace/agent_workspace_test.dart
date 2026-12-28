@@ -500,6 +500,41 @@ void main() {
       expect(rig.controller.layout.leaf('b')!.active, 'browser');
     });
 
+    testWidgets('updateTab keeps the pane state and shows the unsaved dot', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+      final rig = await _open(tester);
+      final inits = List<String>.of(rig.inits);
+      rig.controller.updateTab(
+        'browser',
+        title: 'lib/src/app.dart',
+        unsaved: true,
+      );
+      await tester.pump();
+      expect(rig.inits, inits);
+      expect(find.text('lib/src/app.dart'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('lib/src/app.dart, unsaved'),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('wp-tab-browser')),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is DecoratedBox &&
+                w.decoration is BoxDecoration &&
+                (w.decoration as BoxDecoration).shape == BoxShape.circle,
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(rig.controller.layout.tab('browser')!.unsaved, isTrue);
+      expect(rig.controller.toJson().toString(), isNot(contains('unsaved')));
+    });
+
     testWidgets('an empty workspace offers the + menu', (tester) async {
       final rig = await _open(tester, layout: const WorkspaceLayout.empty());
       expect(find.text('No panes open'), findsOneWidget);

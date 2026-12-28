@@ -99,11 +99,20 @@ class DockTarget {
 /// and [id] which one. [title] overrides the kind's label.
 @immutable
 class WorkspaceTab {
-  const WorkspaceTab({required this.id, required this.kind, this.title});
+  const WorkspaceTab({
+    required this.id,
+    required this.kind,
+    this.title,
+    this.unsaved = false,
+  });
 
   final String id;
   final String kind;
   final String? title;
+
+  /// Whether the tab has changes that are not saved. It is not written to
+  /// [toJson]: a reopened workspace starts with every tab saved.
+  final bool unsaved;
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -122,10 +131,11 @@ class WorkspaceTab {
       other is WorkspaceTab &&
       other.id == id &&
       other.kind == kind &&
-      other.title == title;
+      other.title == title &&
+      other.unsaved == unsaved;
 
   @override
-  int get hashCode => Object.hash(id, kind, title);
+  int get hashCode => Object.hash(id, kind, title, unsaved);
 
   @override
   String toString() => 'WorkspaceTab($id, $kind)';
@@ -476,6 +486,32 @@ class WorkspaceLayout {
     )._uncollapsePath(l.id);
   }
 
+  /// Renames [tabId], marks it saved or unsaved, or both. Null fields keep
+  /// their current value; an unknown id changes nothing.
+  WorkspaceLayout updateTab(String tabId, {String? title, bool? unsaved}) {
+    final l = leafOfTab(tabId);
+    final tab = l?.tabById(tabId);
+    if (l == null || tab == null) return this;
+    final nextTitle = title ?? tab.title;
+    final nextUnsaved = unsaved ?? tab.unsaved;
+    if (nextTitle == tab.title && nextUnsaved == tab.unsaved) return this;
+    final updated = WorkspaceTab(
+      id: tab.id,
+      kind: tab.kind,
+      title: nextTitle,
+      unsaved: nextUnsaved,
+    );
+    return _rebuild(
+      _replace(
+        root!,
+        l.id,
+        (_) => l.copyWith(
+          tabs: [for (final t in l.tabs) t.id == tabId ? updated : t],
+        ),
+      ),
+    );
+  }
+
   /// Moves [tabId] to [target]. Dropping a lone tab on its own pane does
   /// nothing; centre on the own group does nothing either.
   WorkspaceLayout dock(String tabId, DockTarget target) {
@@ -710,31 +746,66 @@ class WorkspaceLayout {
       other is WorkspaceLayout &&
       other.maximised == maximised &&
       other.front == front &&
-      _jsonEquals(other.root?.toJson(), root?.toJson());
+      _nodeEquals(other.root, root);
 
   @override
-  int get hashCode => Object.hash(maximised, front, root?.toJson().toString());
+  int get hashCode => Object.hash(maximised, front, _nodeHash(root));
 }
 
 // ----- tree helpers -----
 
-bool _jsonEquals(Object? a, Object? b) {
-  if (a is Map && b is Map) {
-    if (a.length != b.length) return false;
-    for (final k in a.keys) {
-      if (!b.containsKey(k) || !_jsonEquals(a[k], b[k])) return false;
+bool _nodeEquals(WorkspaceNode? a, WorkspaceNode? b) {
+  if (identical(a, b)) return true;
+  if (a is WorkspaceLeaf && b is WorkspaceLeaf) {
+    return a.id == b.id &&
+        a.collapsed == b.collapsed &&
+        a.active == b.active &&
+        _tabsEqual(a.tabs, b.tabs);
+  }
+  if (a is WorkspaceSplit && b is WorkspaceSplit) {
+    if (a.id != b.id ||
+        a.collapsed != b.collapsed ||
+        a.axis != b.axis ||
+        a.children.length != b.children.length ||
+        a.weights.length != b.weights.length) {
+      return false;
+    }
+    for (var i = 0; i < a.children.length; i++) {
+      if (!_nodeEquals(a.children[i], b.children[i])) return false;
+      if (a.weights[i] != b.weights[i]) return false;
     }
     return true;
   }
-  if (a is List && b is List) {
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (!_jsonEquals(a[i], b[i])) return false;
-    }
-    return true;
-  }
-  return a == b;
+  return false;
 }
+
+bool _tabsEqual(List<WorkspaceTab> a, List<WorkspaceTab> b) {
+  if (identical(a, b)) return true;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
+int _nodeHash(WorkspaceNode? n) => switch (n) {
+  null => 0,
+  WorkspaceLeaf() => Object.hash(
+    'leaf',
+    n.id,
+    n.collapsed,
+    n.active,
+    Object.hashAll(n.tabs),
+  ),
+  WorkspaceSplit() => Object.hash(
+    'split',
+    n.id,
+    n.collapsed,
+    n.axis,
+    Object.hashAll(n.children.map(_nodeHash)),
+    Object.hashAll(n.weights),
+  ),
+};
 
 List<WorkspaceLeaf> _leavesOf(WorkspaceNode n) => switch (n) {
   WorkspaceLeaf() => [n],

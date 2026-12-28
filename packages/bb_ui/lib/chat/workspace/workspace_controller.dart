@@ -17,8 +17,18 @@ class WorkspaceController extends ChangeNotifier {
       WorkspaceController(WorkspaceLayout.fromJson(json));
 
   WorkspaceLayout _layout;
+  bool? _shownRequest;
+  int _shownRequestId = 0;
 
   WorkspaceLayout get layout => _layout;
+
+  /// The last visibility requested by [show] or [hide], or null before either
+  /// is called. `AgentWorkbench` listens and applies it.
+  bool? get shownRequest => _shownRequest;
+
+  /// Increases with each [show] or [hide], so a listener can tell a new
+  /// request from a layout notification.
+  int get shownRequestId => _shownRequestId;
 
   set layout(WorkspaceLayout value) {
     if (value == _layout) return;
@@ -57,6 +67,23 @@ class WorkspaceController extends ChangeNotifier {
   void closeLeaf(String leafId) => layout = _layout.closeLeaf(leafId);
 
   void activate(String tabId) => layout = _layout.activate(tabId);
+
+  /// Renames [tabId], marks it saved or unsaved, or both. Null fields keep
+  /// their value; an unknown id does nothing.
+  void updateTab(String tabId, {String? title, bool? unsaved}) =>
+      layout = _layout.updateTab(tabId, title: title, unsaved: unsaved);
+
+  /// Asks the attached workbench to show the workspace.
+  void show() => _requestShown(true);
+
+  /// Asks the attached workbench to hide the workspace.
+  void hide() => _requestShown(false);
+
+  void _requestShown(bool shown) {
+    _shownRequest = shown;
+    _shownRequestId++;
+    notifyListeners();
+  }
 
   void dock(String tabId, DockTarget target) =>
       layout = _layout.dock(tabId, target);

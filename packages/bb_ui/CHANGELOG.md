@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `WorkspaceController.show()` and `hide()` ask the attached `AgentWorkbench` to show or hide the workspace.
+- `WorkspaceController.updateTab` renames a tab or marks it unsaved; `WorkspaceTab.unsaved` shows an accent dot and reads "unsaved" to a screen reader.
+- `TranscriptActions.onPathTap` makes inline code that is a file path pressable, calling it with the path and line.
+
 ## 0.48.0
 
 Nothing changes without a call.

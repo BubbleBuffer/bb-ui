@@ -167,7 +167,9 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
   // fit next to each other, whether it is in front of the chat.
   late bool _workspaceShown = widget.initialWorkspaceShown;
   bool _workspaceInFront = false;
+  bool _workspaceForceFront = false;
   bool _oneAtATime = false;
+  int _seenWorkspaceRequest = 0;
   final _workspaceFocus = FocusNode(
     debugLabel: 'workbench workspace',
     canRequestFocus: false,
@@ -187,6 +189,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
   void initState() {
     super.initState();
     _selected = widget.initialChatId;
+    _attachWorkspaceController(widget.workspaceController);
     _refresh();
   }
 
@@ -208,10 +211,17 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
         widget.initialChatId != null) {
       _selected = widget.initialChatId;
     }
+    if (old.workspaceController != widget.workspaceController) {
+      old.workspaceController?.removeListener(_workspaceControllerChanged);
+      _attachWorkspaceController(widget.workspaceController);
+    } else {
+      _takeWorkspaceRequest();
+    }
   }
 
   @override
   void dispose() {
+    widget.workspaceController?.removeListener(_workspaceControllerChanged);
     _context.dispose();
     _workspaceFocus.dispose();
     _ownRail?.dispose();
@@ -396,13 +406,44 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
     _workspaceInFront = shown;
   });
 
+  void _attachWorkspaceController(WorkspaceController? controller) {
+    controller?.addListener(_workspaceControllerChanged);
+    _seenWorkspaceRequest = 0;
+    _takeWorkspaceRequest();
+  }
+
+  void _workspaceControllerChanged() {
+    final controller = widget.workspaceController;
+    if (controller == null || !_hasWorkspace) return;
+    if (controller.shownRequestId == _seenWorkspaceRequest) return;
+    _seenWorkspaceRequest = controller.shownRequestId;
+    final shown = controller.shownRequest;
+    if (shown != null) _showWorkspace(shown);
+  }
+
+  /// Applies a visibility request made before a workbench was attached, or
+  /// while the workbench had no workspace yet.
+  void _takeWorkspaceRequest() {
+    final controller = widget.workspaceController;
+    if (controller == null || !_hasWorkspace) return;
+    if (controller.shownRequestId == _seenWorkspaceRequest) return;
+    _seenWorkspaceRequest = controller.shownRequestId;
+    final shown = controller.shownRequest;
+    if (shown == null) return;
+    _workspaceShown = shown;
+    _workspaceInFront = shown;
+    _workspaceForceFront = shown;
+  }
+
   /// Takes the room there is: when it runs out the chat stays, and the
   /// workspace only with the focus in it. A choice made for lack of room ends
   /// with it, so it does not cover the chat the next time.
   void _fit({required bool oneAtATime}) {
     if (oneAtATime == _oneAtATime) return;
     _oneAtATime = oneAtATime;
-    _workspaceInFront = oneAtATime && _workspaceFocus.hasFocus;
+    _workspaceInFront =
+        oneAtATime && (_workspaceFocus.hasFocus || _workspaceForceFront);
+    _workspaceForceFront = false;
   }
 
   // ---------------------------------------------------------------- build
@@ -443,6 +484,7 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
             final whole =
                 RailScope.maybeOf(context)?.sizeClass ?? SizeClass.expanded;
             _fit(oneAtATime: whole.isCompact);
+            _workspaceForceFront = false;
             return AdaptiveLayout(
               builder: (context, area) => LayoutBuilder(
                 builder: (context, box) =>

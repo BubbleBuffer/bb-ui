@@ -54,6 +54,58 @@ void main() {
       expect(spans.last.text, contains('snake_case'));
     });
 
+    test('file paths in inline code', () {
+      const cases = <(String, (String, int?)?)>[
+        ('lib/src/app.dart:120', ('lib/src/app.dart', 120)),
+        ('lib/src/app.dart:120:5', ('lib/src/app.dart', 120)),
+        ('main.dart', ('main.dart', null)),
+        ('README.md', ('README.md', null)),
+        (r'C:\a b\c.txt', (r'C:\a b\c.txt', null)),
+        ('/api/users', null),
+        ('/api/users/', ('/api/users/', null)),
+        ('/api/users.json', ('/api/users.json', null)),
+        ('and/or', null),
+        ('lib/src/app', null),
+        ('docs/', ('docs/', null)),
+        ('./scripts/run', ('./scripts/run', null)),
+        ('../notes', ('../notes', null)),
+        ('~/notes', ('~/notes', null)),
+        ('not a path/a.dart', null),
+        ('https://example.com/a.dart', null),
+        ('web/src/quota-bar.tsx:8', ('web/src/quota-bar.tsx', 8)),
+      ];
+      for (final (input, expected) in cases) {
+        expect(parseFilePath(input), expected, reason: input);
+      }
+    });
+
+    testWidgets('a path in inline code calls back by pointer and Enter', (
+      tester,
+    ) async {
+      final calls = <(String, int?)>[];
+      await pumpTranscript(
+        tester,
+        TranscriptItemView(
+          const AssistantMessage(
+            id: 'm',
+            markdown: 'Open `lib/src/app.dart:120` now.',
+          ),
+          actions: TranscriptActions(
+            onPathTap: (path, line) => calls.add((path, line)),
+          ),
+        ),
+      );
+      await tester.tap(find.text('lib/src/app.dart:120'));
+      await tester.pump();
+      expect(calls, [('lib/src/app.dart', 120)]);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(calls, [('lib/src/app.dart', 120), ('lib/src/app.dart', 120)]);
+    });
+
     testWidgets('the default renderer draws prose and a code block', (
       tester,
     ) async {

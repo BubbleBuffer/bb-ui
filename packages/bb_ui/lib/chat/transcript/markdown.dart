@@ -24,6 +24,144 @@ const _headingBodyRank = 2;
 const _maxListDepth = 3;
 const _listCounterSlots = _maxListDepth + 1;
 
+final _pathLine = RegExp(r':(\d+)(?::\d+)?$');
+final _pathDrive = RegExp(r'^[A-Za-z]:[\\/]');
+final _pathScheme = RegExp(r'^[A-Za-z][A-Za-z0-9+.-]*:');
+final _pathSpace = RegExp(r'\s');
+final _pathExtension = RegExp(r'\.[A-Za-z0-9]+$');
+
+/// Extensions that make a bare file name a path without a separator.
+const _knownPathExtensions = {
+  'adoc',
+  'bash',
+  'bat',
+  'c',
+  'cc',
+  'cfg',
+  'cjs',
+  'clj',
+  'cmd',
+  'conf',
+  'cpp',
+  'cs',
+  'css',
+  'csv',
+  'cxx',
+  'dart',
+  'env',
+  'erl',
+  'ex',
+  'exs',
+  'fish',
+  'go',
+  'gql',
+  'gradle',
+  'graphql',
+  'h',
+  'hh',
+  'hpp',
+  'hs',
+  'htm',
+  'html',
+  'ini',
+  'java',
+  'js',
+  'json',
+  'jsx',
+  'kt',
+  'kts',
+  'less',
+  'lock',
+  'log',
+  'lua',
+  'm',
+  'markdown',
+  'md',
+  'mjs',
+  'ml',
+  'mm',
+  'nim',
+  'php',
+  'pl',
+  'proto',
+  'ps1',
+  'py',
+  'r',
+  'rb',
+  'rs',
+  'rst',
+  'sass',
+  'scala',
+  'scss',
+  'sh',
+  'sql',
+  'svelte',
+  'swift',
+  'tex',
+  'toml',
+  'ts',
+  'tsv',
+  'tsx',
+  'txt',
+  'v',
+  'vue',
+  'xml',
+  'yaml',
+  'yml',
+  'zig',
+  'zsh',
+};
+
+/// Reads inline code as a file path, returning `(path, line)`, or null when it
+/// is not a path.
+///
+/// A path has no spaces unless it starts with a drive (`C:\`) or `/`, and
+/// either contains `/` or `\` or is a bare name with a known code or text
+/// extension. A trailing `:12` or `:12:5` gives the line. No URL scheme is
+/// accepted, and a relative path with a separator needs an extension in its
+/// last part, a trailing separator, or a `./`, `../` or `~/` start.
+(String, int?)? parseFilePath(String text) {
+  var value = text.trim();
+  if (value.isEmpty) return null;
+  int? line;
+  final suffix = _pathLine.firstMatch(value);
+  if (suffix != null) {
+    line = int.parse(suffix.group(1)!);
+    value = value.substring(0, suffix.start);
+    if (value.isEmpty) return null;
+  }
+  final drive = _pathDrive.hasMatch(value);
+  final slash = value.startsWith('/') || value.startsWith(r'\');
+  if (!drive && !slash && _pathScheme.hasMatch(value)) return null;
+  if (value.contains(_pathSpace) && !drive && !value.startsWith('/')) {
+    return null;
+  }
+  final hasSeparator = value.contains('/') || value.contains(r'\');
+  if (!hasSeparator) {
+    final dot = value.lastIndexOf('.');
+    if (dot <= 0 || dot == value.length - 1) return null;
+    final extension = value.substring(dot + 1).toLowerCase();
+    return _knownPathExtensions.contains(extension) ? (value, line) : null;
+  }
+  if (drive) return (value, line);
+  final endsWithSeparator = value.endsWith('/') || value.endsWith(r'\');
+  final lastPart = value.split(RegExp(r'[\\/]')).last;
+  final hasExtension = _pathExtension.hasMatch(lastPart);
+  if (slash) {
+    return endsWithSeparator || hasExtension ? (value, line) : null;
+  }
+  final startsRelative =
+      value.startsWith('./') ||
+      value.startsWith('../') ||
+      value.startsWith('~/') ||
+      value.startsWith(r'.\') ||
+      value.startsWith(r'..\') ||
+      value.startsWith(r'~\');
+  return endsWithSeparator || hasExtension || startsRelative
+      ? (value, line)
+      : null;
+}
+
 /// Turns markdown text into widgets (`.prose` in the mockup). The kit calls
 /// it for assistant messages and child results.
 abstract interface class MarkdownRenderer {
@@ -36,6 +174,26 @@ abstract interface class MarkdownRenderer {
     bool streaming = false,
     ValueChanged<String>? onLinkTap,
   });
+}
+
+/// Gives the inline code under it an [onPathTap] handler.
+class PathTapScope extends InheritedWidget {
+  const PathTapScope({
+    super.key,
+    required this.onPathTap,
+    required super.child,
+  });
+
+  /// The handler for inline code that is a file path.
+  final void Function(String path, int? line)? onPathTap;
+
+  /// The nearest scope above [context], or null.
+  static PathTapScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PathTapScope>();
+
+  @override
+  bool updateShouldNotify(PathTapScope oldWidget) =>
+      oldWidget.onPathTap != onPathTap;
 }
 
 /// The default [MarkdownRenderer].
@@ -447,11 +605,13 @@ class MarkdownText extends StatefulWidget {
     super.key,
     required this.style,
     this.onLinkTap,
+    this.onPathTap,
   });
 
   final String text;
   final TextStyle style;
   final ValueChanged<String>? onLinkTap;
+  final void Function(String path, int? line)? onPathTap;
 
   @override
   State<MarkdownText> createState() => _MarkdownTextState();
@@ -478,29 +638,24 @@ class _MarkdownTextState extends State<MarkdownText> {
     final t = context.bb;
     _disposeRecognizers();
     final base = widget.style;
+    final onPathTap =
+        widget.onPathTap ?? PathTapScope.maybeOf(context)?.onPathTap;
     final spans = <InlineSpan>[];
     for (final m in parseMarkdownInline(widget.text)) {
       if (m.code) {
+        final path = onPathTap == null ? null : parseFilePath(m.text);
         spans.add(
           WidgetSpan(
             alignment: PlaceholderAlignment.baseline,
             baseline: TextBaseline.alphabetic,
-            child: DecoratedBox(
-              decoration: BlockDecoration(
-                color: t.codeBackground,
-                borderRadius: Radii.uneven(Radii.sm),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Space.xxs,
-                  vertical: Space.hair,
-                ),
-                child: Text(
-                  m.text,
-                  style: monoStyle(t.typeScale.code, t.codeInk),
-                ),
-              ),
-            ),
+            child: path == null
+                ? _inlineCode(t, m.text)
+                : _PathCode(
+                    text: m.text,
+                    path: path.$1,
+                    line: path.$2,
+                    onTap: onPathTap!,
+                  ),
           ),
         );
         continue;
@@ -536,5 +691,96 @@ class _MarkdownTextState extends State<MarkdownText> {
       );
     }
     return Text.rich(TextSpan(children: spans, style: base));
+  }
+
+  Widget _inlineCode(BbTheme t, String text) => DecoratedBox(
+    decoration: BlockDecoration(
+      color: t.codeBackground,
+      borderRadius: Radii.uneven(Radii.sm),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.xxs,
+        vertical: Space.hair,
+      ),
+      child: Text(text, style: monoStyle(t.typeScale.code, t.codeInk)),
+    ),
+  );
+}
+
+class _PathCode extends StatefulWidget {
+  const _PathCode({
+    required this.text,
+    required this.path,
+    required this.line,
+    required this.onTap,
+  });
+
+  final String text;
+  final String path;
+  final int? line;
+  final void Function(String path, int? line) onTap;
+
+  @override
+  State<_PathCode> createState() => _PathCodeState();
+}
+
+class _PathCodeState extends State<_PathCode> {
+  final FocusNode _focus = FocusNode(debugLabel: 'file path');
+  bool _focused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(_focusChanged);
+  }
+
+  void _focusChanged() {
+    if (!mounted) return;
+    setState(() => _focused = _focus.hasFocus);
+  }
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.bb;
+    final style = monoStyle(t.typeScale.code, t.codeInk);
+    return Pressable(
+      intent: Run(() => widget.onTap(widget.path, widget.line)),
+      control: _PathCode,
+      focusNode: _focus,
+      linkUrl: Uri(path: widget.path),
+      touchTarget: false,
+      lift: 0,
+      borderRadius: Radii.uneven(Radii.sm),
+      hoverColor: kTransparent,
+      pressedBackground: kTransparent,
+      builder: (context, state) => DecoratedBox(
+        decoration: BlockDecoration(
+          color: t.codeBackground,
+          borderRadius: Radii.uneven(Radii.sm),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.xxs,
+            vertical: Space.hair,
+          ),
+          child: Text(
+            widget.text,
+            style: state.hovered || _focused
+                ? style.copyWith(
+                    decoration: TextDecoration.underline,
+                    decorationColor: t.codeInk,
+                  )
+                : style,
+          ),
+        ),
+      ),
+    );
   }
 }

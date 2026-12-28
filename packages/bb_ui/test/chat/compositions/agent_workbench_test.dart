@@ -351,5 +351,59 @@ void main() {
       expect(find.byType(AgentWorkspace), findsOneWidget);
       expect(find.byType(AgentChatPane), findsOneWidget);
     });
+
+    testWidgets('controller show and hide drive the workspace, expanded', (
+      tester,
+    ) async {
+      final s = await playedBackend(tester);
+      final ws = WorkspaceController(sampleLayout());
+      // Requested before a workbench is attached: the last request counts.
+      ws.show();
+      await pumpApp(
+        tester,
+        _bench(s.backend, s.clock, workspace: ws),
+        width: 1600,
+        height: 900,
+      );
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsOneWidget);
+      ws.hide();
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsNothing);
+      ws.show();
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsOneWidget);
+    });
+
+    testWidgets('controller show and hide drive the compact sheet', (
+      tester,
+    ) async {
+      final s = await playedBackend(tester);
+      final ws = WorkspaceController(sampleLayout());
+      ws.show();
+      await pumpApp(
+        tester,
+        _bench(s.backend, s.clock, workspace: ws),
+        width: 390,
+        height: 800,
+      );
+      await _settle(tester);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isTrue,
+      );
+      ws.hide();
+      await _settle(tester);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isFalse,
+      );
+      ws.show();
+      await _settle(tester);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isTrue,
+      );
+    });
   });
 }

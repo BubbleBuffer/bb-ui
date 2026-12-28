@@ -31,6 +31,7 @@ import 'package:bb_ui/bb_ui.dart'
         PickIntent,
         Radii,
         ResizeHandle,
+        Sizes,
         Space,
         Stroke,
         ThemeX,
@@ -870,6 +871,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                                 key: ValueKey('wp-tab-${tab.id}'),
                                 label: _tabLabel(tab),
                                 icon: _kind(tab.kind).icon,
+                                unsaved: tab.unsaved,
                                 selected: tab.id == leaf.active,
                                 onTap: () => _c.activate(tab.id),
                               ),
@@ -954,6 +956,7 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
                             key: ValueKey('wp-ws-tab-${tab.id}'),
                             label: _tabLabel(tab),
                             icon: _kind(tab.kind).icon,
+                            unsaved: tab.unsaved,
                             selected: tab.id == front.id,
                             height: compact ? ControlSize.lg : ControlSize.xs,
                             onTap: () => _c.activate(tab.id),
@@ -1135,6 +1138,7 @@ class _TabChip extends StatelessWidget {
     super.key,
     required this.label,
     required this.icon,
+    this.unsaved = false,
     required this.selected,
     required this.onTap,
     this.height = ControlSize.xs,
@@ -1142,6 +1146,7 @@ class _TabChip extends StatelessWidget {
 
   final String label;
   final Ico icon;
+  final bool unsaved;
   final bool selected;
   final VoidCallback onTap;
   final ControlSize height;
@@ -1158,6 +1163,7 @@ class _TabChip extends StatelessWidget {
       hoverBackground: t.hover,
       lift: 0,
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      semanticLabel: unsaved ? '$label, unsaved' : null,
       builder: (context, state) => ConstrainedBox(
         constraints: BoxConstraints(minHeight: height.height),
         child: Row(
@@ -1165,6 +1171,18 @@ class _TabChip extends StatelessWidget {
           children: [
             Icon20(icon, size: IconSize.xs, color: t.faint),
             const Gap(Space.xs),
+            if (unsaved) ...[
+              SizedBox.square(
+                dimension: Sizes.dot,
+                child: DecoratedBox(
+                  decoration: BlockDecoration(
+                    color: t.accent,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              const Gap(Space.xxs),
+            ],
             Flexible(
               child: Text(
                 label,

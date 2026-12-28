@@ -65,6 +65,7 @@ import 'package:bb_ui/chat.dart';
 | `onOpenOutput` | `ValueChanged<ToolRow>?` | "Open full output" on an exec row. |
 | `onOpenChild` | `ValueChanged<String>?` | Gets the child's id. Used by spawn rows, return lines and the child question's "Open child". |
 | `onLinkTap` | `ValueChanged<String>?` | A markdown link was tapped. |
+| `onPathTap` | `void Function(String path, int? line)?` | Inline code that is a file path was pressed, with its line when it has one. Null leaves inline code inert. |
 | `onRefTap` | `ValueChanged<KitRef>?` | A context chip on a user message was tapped. |
 | `onViewContext` | `VoidCallback?` | "View" on a compaction marker. |
 | `onAnswerChildQuestion` | `void Function(String childId, String questionId, String text)?` | "Send" of a child question. Null leaves "Answer yourself" out. |
