@@ -2,8 +2,26 @@
 
 ## Unreleased
 
-Nothing changes without a call.
+Nothing changes without a call, except the two points before the last.
 
+- Colour as an option: `Tone` is neutral and six pastels, in light and dark.
+  `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
+  `Destination` take a `tone`, `Button` a `fillTone`. `ToneScope` gives any other
+  surface readable quiet text. The status colours are not tones and stay.
+- `AppFrame`: an app's main places from one list, as a bar below the page on a
+  phone and a rail beside it on a wide window.
+- `TileGrid`, `Tile`, `PartTile` and `AddTile`: blocks with a picture, a status
+  and a menu, in a grid with no holes.
+- `TitledCard` and `SliderRow`.
+- `showPanel`: a sheet on a phone, beside the page or in the middle of it on a
+  wide window, also while it is open. A field with `autofocus` gets the focus.
+  `askName` asks for a name in one.
+- `showActionToast`: a toast with one button, such as Undo. It waits while it is
+  in use, and F6 reaches it. `ToastCard.action` is the place for the button.
+- A toast has the whole theme of the page that shows it (corners and type too),
+  not only its colours.
+- On touch a `SettingsRow` with a `Toggle` is as tall as its touch target (44, was
+  60) and no longer stands out among the rows around it.
 - `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
   with arrows between them by mouse, touch and keyboard, with undo and a way to
   try the graph. See `docs/graph.md`.

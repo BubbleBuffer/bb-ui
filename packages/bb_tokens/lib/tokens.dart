@@ -10,6 +10,7 @@ import 'src/bb_tokens.g.dart';
 import 'src/touch_reach.dart';
 
 export 'src/bb_tokens.g.dart';
+export 'src/tones.dart';
 export 'src/touch_reach.dart';
 
 /// Bundled fonts used identically on every platform and in golden tests.
@@ -527,6 +528,8 @@ abstract final class Alpha {
 
 /// Widths of floating, side and centred surfaces.
 abstract final class Widths {
+  /// The least width of a tile in a grid.
+  static const double tile = 200;
   static const double popover = 220;
   static const double menu = 260;
   static const double tooltip = 280;
@@ -556,6 +559,9 @@ abstract final class Heights {
 
   /// A log or other long text that scrolls inside a form.
   static const double log = 220;
+
+  /// A tile with a picture, a title and a status.
+  static const double tile = 224;
 }
 
 /// Fixed sizes of small components: marks, tiles, handles and frames.
@@ -577,6 +583,9 @@ abstract final class Sizes {
 
   /// A small icon tile, such as a notice's icon.
   static const double tileSmall = 36;
+
+  /// The tile of a small part, and the picture in it.
+  static const double partTile = 96, partPicture = 64;
 
   /// The round mark above an empty state.
   static const double emptyMark = 56;
@@ -829,6 +838,9 @@ class Layout {
   static const textBlockHeight = 28.0;
   static const topbarHeight = 44.0;
   static const sidebarWidth = 240.0;
+
+  /// A rail of an app's main places, each an icon over its name.
+  static const railWidth = 92.0;
   static const sidebarRowHeight = 30.0;
   static const handleOffset = -44.0;
 
@@ -957,6 +969,9 @@ class Motion {
 
   /// How long a toast stays before it dismisses itself.
   static const toast = Duration(seconds: 4);
+
+  /// How long a toast with an action stays.
+  static const toastAction = Duration(seconds: 7);
 
   /// After a tooltip hides, how long the next one shows without the delay.
   static const warm = Duration(milliseconds: 300);

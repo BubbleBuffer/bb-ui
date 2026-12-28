@@ -108,19 +108,23 @@ class SettingsRow extends StatelessWidget {
         ),
       );
     }
+    final toggle = trailing;
+    const space = EdgeInsets.symmetric(vertical: Space.sm);
+    // Under a finger a switch brings room of its own above and below, so the
+    // row's space goes around the text only and does not add to it.
+    final roomy = toggle is Toggle && context.touch;
     final row = Padding(
-      padding: const EdgeInsets.symmetric(vertical: Space.sm),
+      padding: roomy ? EdgeInsets.zero : space,
       // The control keeps its own width at the right edge while the label
       // still fits beside it; on a narrow row or with large text it moves
       // under the label instead of squeezing it or overflowing.
       child: InlineOrStacked(
-        main: text,
+        main: roomy ? Padding(padding: space, child: text) : text,
         trailing: trailing!,
         gap: Space.lg,
         runGap: Space.md,
       ),
     );
-    final toggle = trailing;
     if (toggle is! Toggle ||
         toggle.pending ||
         intentHandler(context, toggle.intent(!toggle.value)) == null) {

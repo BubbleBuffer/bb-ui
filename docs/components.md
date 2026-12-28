@@ -238,6 +238,13 @@ The one button widget: tone, fill and outline properties with primary, secondary
   <img src="../apps/gallery/test/goldens/components/Button/glyph-xxl_light.png" alt="Button, glyph xxl">
 </picture>
 
+#### In a tone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Button/in-a-tone_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Button/in-a-tone_light.png" alt="Button, In a tone">
+</picture>
+
 #### Busy
 
 <picture>
@@ -915,6 +922,26 @@ Also: showModalPanel
   <img src="../apps/gallery/test/goldens/components/ModalPanelRoute/panel_light.png" alt="ModalPanelRoute, Panel">
 </picture>
 
+### PanelRoute
+
+A panel with a title and a footer: a sheet on a phone, beside the page or in the middle of it on a wide window.
+
+Also: showPanel, askName
+
+#### Beside the page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PanelRoute/beside-the-page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PanelRoute/beside-the-page_light.png" alt="PanelRoute, Beside the page">
+</picture>
+
+#### Ask for a name
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PanelRoute/ask-for-a-name_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PanelRoute/ask-for-a-name_light.png" alt="PanelRoute, Ask for a name">
+</picture>
+
 ### ScreenScaffold
 
 A full-screen page with a title, actions and a body, and back where there is a page below.
@@ -1279,6 +1306,83 @@ Also: PropertyRow
   <img src="../apps/gallery/test/goldens/components/PropertySection/collapsed_light.png" alt="PropertySection, Collapsed">
 </picture>
 
+### TitledCard
+
+A card with a title, an action and rows with a line between.
+
+#### neutral
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TitledCard/neutral_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TitledCard/neutral_light.png" alt="TitledCard, neutral">
+</picture>
+
+#### sky
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TitledCard/sky_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TitledCard/sky_light.png" alt="TitledCard, sky">
+</picture>
+
+### Tile
+
+A block with a picture, a title, a status and a menu, and the dashed place where a new one goes.
+
+Also: AddTile
+
+#### With a menu
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tile/with-a-menu_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tile/with-a-menu_light.png" alt="Tile, With a menu">
+</picture>
+
+#### Neutral
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tile/neutral_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tile/neutral_light.png" alt="Tile, Neutral">
+</picture>
+
+#### Add
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tile/add_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tile/add_light.png" alt="Tile, Add">
+</picture>
+
+### PartTile
+
+A small tile for one of many parts: a picture over its name.
+
+#### Default
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PartTile/default_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PartTile/default_light.png" alt="PartTile, Default">
+</picture>
+
+#### Selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PartTile/selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PartTile/selected_light.png" alt="PartTile, Selected">
+</picture>
+
+#### In a tone, selected
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PartTile/in-a-tone-selected_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PartTile/in-a-tone-selected_light.png" alt="PartTile, In a tone, selected">
+</picture>
+
+#### Add
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PartTile/add_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PartTile/add_light.png" alt="PartTile, Add">
+</picture>
+
 ### FoldableStackCard
 
 A card that folds open to reveal its body and footer, optionally stacked.
@@ -1438,7 +1542,7 @@ What a list or screen shows when it has nothing yet, with a step to add somethin
 
 A brief card shown over the page to confirm an action, with a line that counts down.
 
-Also: showToast
+Also: showToast, showActionToast
 
 #### Toast
 
@@ -1459,6 +1563,13 @@ Also: showToast
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToastCard/with-content_dark.png">
   <img src="../apps/gallery/test/goldens/components/ToastCard/with-content_light.png" alt="ToastCard, With content">
+</picture>
+
+#### With an action
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ToastCard/with-an-action_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ToastCard/with-an-action_light.png" alt="ToastCard, With an action">
 </picture>
 
 ### StatusPill
@@ -1519,6 +1630,13 @@ A short word in a pill that shows the status of something, repeated by a mark or
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/with-icon_dark.png">
   <img src="../apps/gallery/test/goldens/components/StatusPill/with-icon_light.png" alt="StatusPill, With icon">
+</picture>
+
+#### In a tone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/StatusPill/in-a-tone_dark.png">
+  <img src="../apps/gallery/test/goldens/components/StatusPill/in-a-tone_light.png" alt="StatusPill, In a tone">
 </picture>
 
 ### ProgressBar
@@ -2115,6 +2233,24 @@ A horizontal slider for choosing a value, with optional steps and keyboard contr
   <img src="../apps/gallery/test/goldens/components/BbSlider/disabled_light.png" alt="BbSlider, Disabled">
 </picture>
 
+### SliderRow
+
+A slider with its label and its value above it.
+
+#### Steps
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SliderRow/steps_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SliderRow/steps_light.png" alt="SliderRow, Steps">
+</picture>
+
+#### Disabled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SliderRow/disabled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SliderRow/disabled_light.png" alt="SliderRow, Disabled">
+</picture>
+
 ### ColorPickerPanel
 
 A colour picker with a saturation area, hue and alpha sliders and a hex field.
@@ -2330,6 +2466,13 @@ Also: BlockClip
   <img src="../apps/gallery/test/goldens/components/BlockCard/with-ears_light.png" alt="BlockCard, With ears">
 </picture>
 
+#### In a tone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/BlockCard/in-a-tone_dark.png">
+  <img src="../apps/gallery/test/goldens/components/BlockCard/in-a-tone_light.png" alt="BlockCard, In a tone">
+</picture>
+
 ### DpadScope
 
 Lets a D-pad remote move focus with arrows, activate with OK and go back.
@@ -2469,6 +2612,44 @@ Pads content clear of the phone status bar, gesture bar and keyboard.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SystemInsets/pane_dark.png">
   <img src="../apps/gallery/test/goldens/components/SystemInsets/pane_light.png" alt="SystemInsets, Pane">
+</picture>
+
+### AppFrame
+
+The main places of an app: a bar below the page on a phone, a rail beside it on a wide window.
+
+Also: Destination
+
+#### Compact
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AppFrame/compact_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AppFrame/compact_light.png" alt="AppFrame, Compact">
+</picture>
+
+#### Wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AppFrame/wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/AppFrame/wide_light.png" alt="AppFrame, Wide">
+</picture>
+
+### TileGrid
+
+A grid of tiles, one of them wide, that leaves no hole at any width.
+
+#### Two columns
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TileGrid/two-columns_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TileGrid/two-columns_light.png" alt="TileGrid, Two columns">
+</picture>
+
+#### Wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/TileGrid/wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/TileGrid/wide_light.png" alt="TileGrid, Wide">
 </picture>
 
 ### TabStrip
@@ -2628,6 +2809,61 @@ Also: KitInks
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/AppColors/default_dark.png">
   <img src="../apps/gallery/test/goldens/components/AppColors/default_light.png" alt="AppColors, Default">
+</picture>
+
+### Tone
+
+Six named pastels, and neutral, for a card, a tile, a button, a pill or a place in an app.
+
+Also: ToneColors, ToneScope
+
+#### neutral
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/neutral_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/neutral_light.png" alt="Tone, neutral">
+</picture>
+
+#### apricot
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/apricot_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/apricot_light.png" alt="Tone, apricot">
+</picture>
+
+#### sun
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/sun_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/sun_light.png" alt="Tone, sun">
+</picture>
+
+#### moss
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/moss_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/moss_light.png" alt="Tone, moss">
+</picture>
+
+#### sky
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/sky_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/sky_light.png" alt="Tone, sky">
+</picture>
+
+#### lilac
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/lilac_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/lilac_light.png" alt="Tone, lilac">
+</picture>
+
+#### paw
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/Tone/paw_dark.png">
+  <img src="../apps/gallery/test/goldens/components/Tone/paw_light.png" alt="Tone, paw">
 </picture>
 
 ### ThemeProfile

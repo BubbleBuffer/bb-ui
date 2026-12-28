@@ -64,6 +64,7 @@ class Button extends StatelessWidget {
     this.touchTarget = true,
     this.semanticLabel,
     this.open,
+    this.fillTone = Tone.neutral,
   }) : glyph = null,
        radius = null,
        width = null,
@@ -91,7 +92,8 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       command = null;
+       command = null,
+       fillTone = Tone.neutral;
 
   /// A sheet-filled, bordered second action.
   const Button.secondary({
@@ -108,6 +110,7 @@ class Button extends StatelessWidget {
     this.touchTarget = true,
     this.semanticLabel,
     this.open,
+    this.fillTone = Tone.neutral,
   }) : tone = ButtonTone.neutral,
        fill = false,
        outline = true,
@@ -139,7 +142,8 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       command = null;
+       command = null,
+       fillTone = Tone.neutral;
 
   /// A bordered action coloured for a destructive step.
   const Button.danger({
@@ -163,7 +167,8 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       command = null;
+       command = null,
+       fillTone = Tone.neutral;
 
   /// A filled action coloured for a destructive step.
   const Button.destructive({
@@ -187,7 +192,8 @@ class Button extends StatelessWidget {
        glyph = null,
        radius = null,
        width = null,
-       command = null;
+       command = null,
+       fillTone = Tone.neutral;
 
   /// Icon-only. With [fill] or [outline] it is a block as tall as the labelled
   /// one, for a place beside a `Field`.
@@ -210,6 +216,7 @@ class Button extends StatelessWidget {
     this.fill = false,
     this.outline = false,
     this.open,
+    this.fillTone = Tone.neutral,
   }) : label = null,
        expand = false,
        keyHint = null;
@@ -287,6 +294,11 @@ class Button extends StatelessWidget {
   /// `SelectButton` is the control for one value out of a list.
   final bool? open;
 
+  /// The colour of the face of a neutral button with a border or a fill. It has
+  /// no meaning: the label says what the button does. An accent, danger or
+  /// quiet button keeps its own colours.
+  final Tone fillTone;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -297,11 +309,17 @@ class Button extends StatelessWidget {
     final needsLook = fill || outline;
     final live = busy || (needsLook && intentHandler(context, intent) != null);
     final quiet = !fill && !outline;
-    final background = fill
+    final face =
+        fillTone != Tone.neutral && tone == ButtonTone.neutral && !quiet
+        ? c.tone(fillTone)
+        : null;
+    final background = face != null && live
+        ? face.fill
+        : fill
         ? (live ? _fill(c) : c.bgTertiary)
         : (outline ? c.bgPrimary : null);
-    final hoverBackground = fill ? _hover(c) : null;
-    final pressedBackground = fill ? _pressed(c) : null;
+    final hoverBackground = face?.hover ?? (fill ? _hover(c) : null);
+    final pressedBackground = face?.pressed ?? (fill ? _pressed(c) : null);
     final block = fill || outline;
     final border = block
         ? Border.all(color: live ? _edge(c) : c.thread, width: Stroke.bold)

@@ -98,6 +98,14 @@ final navigationSection = CatalogSection('navigation', 'Navigation and focus', [
             ),
           ),
         ),
+        Example(
+          'In a tone',
+          BlockCard(
+            tone: Tone.moss,
+            padding: const EdgeInsets.all(Space.lg),
+            child: label('A card in moss'),
+          ),
+        ),
       ]);
     },
     also: const ['BlockClip'],

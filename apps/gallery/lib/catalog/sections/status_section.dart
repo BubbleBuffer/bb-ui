@@ -172,8 +172,18 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
           width: Widths.notice,
         ),
       ),
+      Example(
+        'With an action',
+        ToastCard(
+          title: 'Harbour deleted',
+          icon: Ico.trash,
+          progress: Sample.toastProgress,
+          width: Widths.notice,
+          action: Button.secondary(label: 'Undo', intent: pressed),
+        ),
+      ),
     ]),
-    also: const ['showToast'],
+    also: const ['showToast', 'showActionToast'],
     summary:
         'A brief card shown over the page to confirm an action, with a line '
         'that counts down.',
@@ -186,6 +196,17 @@ final statusSection = CatalogSection('status', 'Status and feedback', [
       const Example(
         'With icon',
         StatusPill('Hosting', kind: StatusKind.active, icon: Ico.server),
+      ),
+      Example(
+        'In a tone',
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.sm,
+          children: [
+            for (final tone in Tone.values)
+              if (tone != Tone.neutral) StatusPill(tone.name, tone: tone),
+          ],
+        ),
       ),
     ]),
     summary:

@@ -198,6 +198,27 @@ final buttonsSection = CatalogSection('buttons', 'Buttons', [
           ),
         ),
       Example(
+        'In a tone',
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.sm,
+          children: [
+            Button.secondary(
+              label: 'Paint',
+              icon: Ico.palette,
+              fillTone: Tone.lilac,
+              intent: pressed,
+            ),
+            Button.icon(
+              Ico.star,
+              semanticLabel: 'Star',
+              fillTone: Tone.sun,
+              intent: pressed,
+            ),
+          ],
+        ),
+      ),
+      Example(
         'Busy',
         TickerMode(
           enabled: false,
