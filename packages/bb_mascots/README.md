@@ -44,9 +44,17 @@ await cat.walkTo(320);
 - **The edge** it sits on is 7 of its 200 units above the bottom of its box. Put
   the top of a panel there for one that peeks. From the side it reaches over a third
   of its size further to both sides.
-- **Walking** is on the spot. Moving it along is up to the app: it covers 73 of
-  its 200 units a second.
+  In a `Stack` whose edge it sits on, an `Overhang` around the `Stack` lets it be
+  touched where it hangs out.
+- **Walking**: `controller.walkTo(x)` takes it `x` to the right of where it was put
+  and back to its pose. The pose `walking` is on the spot, at 73 of its 200 units a
+  second, for an app that moves it along.
+- **Its own day**: `day: MascotDay()` leaves the pose to the mascot. It gets drowsy
+  and sleeps when nothing happens in the app, and wakes when somebody comes near.
+  With a `room`, which says how far it is free to its left, it also takes walks.
 - **Less motion**: it changes pose at once and is still otherwise.
+- **What it costs**: a slow loop is drawn at about 30 frames a second, a walk in
+  every frame. [Both side by side](../../docs/pictures/motion-rate.png).
 
 It needs the theme of `bb_ui` (`AppTheme`) above it.
 

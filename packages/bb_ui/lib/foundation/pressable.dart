@@ -58,6 +58,8 @@ class Pressable extends StatefulWidget {
     this.expanded,
     this.toggled,
     this.checked,
+    this.oneOfMany = false,
+    this.linkUrl,
     this.busy = false,
     this.touchTarget = true,
     this.wideTarget = true,
@@ -139,6 +141,13 @@ class Pressable extends StatefulWidget {
   /// is then a checkbox to a screen reader, not a button.
   final bool? checked;
 
+  /// Whether checking this one unchecks the others in its group: a radio button
+  /// to a screen reader. Needs [checked].
+  final bool oneOfMany;
+
+  /// Where the control leads, when it is a link and not a button.
+  final Uri? linkUrl;
+
   /// Whether the control is busy; a busy control is disabled, and keeps the
   /// keyboard focus.
   final bool busy;
@@ -204,6 +213,23 @@ class Pressable extends StatefulWidget {
     found?._press?.call();
   }
 
+  /// Does what a press on the name of a control does. [control] is a focus node
+  /// around that control. A button, a switch or a checkbox is pressed. A slider,
+  /// a field and a control of several parts get the focus.
+  static void pressName(FocusNode control) {
+    final parts = control.traversalDescendants.toList();
+    if (parts.isEmpty) return;
+    final only = parts.length == 1 ? parts.single.context : null;
+    final pressed = only?.findAncestorStateOfType<_PressableState>();
+    if (pressed != null) {
+      final around = Focus.maybeOf(pressed.context, createDependency: false);
+      if (around == control || (around?.ancestors.contains(control) ?? false)) {
+        return pressed._press?.call();
+      }
+    }
+    parts.first.requestFocus();
+  }
+
   @override
   State<Pressable> createState() => _PressableState();
 }
@@ -266,7 +292,13 @@ class _PressableState extends State<Pressable> {
       container: !marked,
       value: failed ? 'Failed' : null,
       // Read-only content is not a disabled button.
-      button: widget.intent != null && widget.checked == null,
+      button:
+          widget.intent != null &&
+          widget.checked == null &&
+          widget.linkUrl == null,
+      link: widget.linkUrl != null ? true : null,
+      linkUrl: widget.linkUrl,
+      inMutuallyExclusiveGroup: widget.oneOfMany ? true : null,
       enabled: widget.intent != null ? enabled : null,
       selected: widget.selected || widget.selectable ? widget.selected : null,
       expanded: widget.expanded,

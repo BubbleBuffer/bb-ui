@@ -3,6 +3,8 @@
 // `code`, **bold**, *italic* and [links](url) inline. Anything richer (tables,
 // images) is a host's own MarkdownRenderer.
 
+import 'dart:ui' show SemanticsRole;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -38,7 +40,10 @@ abstract interface class MarkdownRenderer {
 
 /// The default [MarkdownRenderer].
 class LeanMarkdownRenderer implements MarkdownRenderer {
-  const LeanMarkdownRenderer();
+  const LeanMarkdownRenderer({this.body});
+
+  /// The style of running text; null for the chat's own.
+  final TextStyle? body;
 
   @override
   Widget build(
@@ -46,7 +51,11 @@ class LeanMarkdownRenderer implements MarkdownRenderer {
     String markdown, {
     bool streaming = false,
     ValueChanged<String>? onLinkTap,
-  }) => _Prose(blocks: parseMarkdownBlocks(markdown), onLinkTap: onLinkTap);
+  }) => _Prose(
+    blocks: parseMarkdownBlocks(markdown),
+    body: body,
+    onLinkTap: onLinkTap,
+  );
 }
 
 // ---------------------------------------------------------------- blocks
@@ -302,31 +311,37 @@ List<MdSpan> parseMarkdownInline(String s) {
 // ---------------------------------------------------------------- widgets
 
 class _Prose extends StatelessWidget {
-  const _Prose({required this.blocks, this.onLinkTap});
+  const _Prose({required this.blocks, this.body, this.onLinkTap});
 
   final List<MdBlock> blocks;
+  final TextStyle? body;
   final ValueChanged<String>? onLinkTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
+    final body = this.body ?? ts(t.typeScale.body, t.ink);
     final children = <Widget>[];
     for (final b in blocks) {
       if (children.isNotEmpty) children.add(const Gap(Space.md));
       children.add(switch (b) {
         MdParagraph(:final text) => MarkdownText(
           text,
-          style: ts(t.typeScale.body, t.ink),
+          style: body,
           onLinkTap: onLinkTap,
         ),
-        MdHeading(:final level, :final text) => MarkdownText(
-          text,
-          style: level <= _headingBodyRank
-              ? ts(t.typeScale.h3, t.ink)
-              : ts(t.typeScale.body, t.ink, weight: Weight.strong),
-          onLinkTap: onLinkTap,
+        MdHeading(:final level, :final text) => Semantics(
+          header: true,
+          headingLevel: level,
+          child: MarkdownText(
+            text,
+            style: level <= _headingBodyRank
+                ? ts(t.typeScale.h3, t.ink)
+                : ts(t.typeScale.body, t.ink, weight: Weight.strong),
+            onLinkTap: onLinkTap,
+          ),
         ),
-        final MdList l => _ListBlock(list: l, onLinkTap: onLinkTap),
+        final MdList l => _ListBlock(list: l, body: body, onLinkTap: onLinkTap),
         MdQuote(:final text) => DecoratedBox(
           decoration: BoxDecoration(
             border: Border(
@@ -358,15 +373,16 @@ class _Prose extends StatelessWidget {
 }
 
 class _ListBlock extends StatelessWidget {
-  const _ListBlock({required this.list, this.onLinkTap});
+  const _ListBlock({required this.list, required this.body, this.onLinkTap});
 
   final MdList list;
+  final TextStyle body;
   final ValueChanged<String>? onLinkTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    final style = ts(t.typeScale.body, t.ink);
+    final style = body;
     final counters = List<int>.filled(_listCounterSlots, 0);
     final rows = <Widget>[];
     for (final item in list.items) {
@@ -377,38 +393,49 @@ class _ListBlock extends StatelessWidget {
         counters[l] = 0;
       }
       rows.add(
-        Padding(
-          padding: EdgeInsets.only(
-            left: Space.xs + item.level * Space.lg,
-            top: rows.isEmpty ? 0 : Space.xxs,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: KitSizes.listMarker,
-                child: Text(
-                  marker,
-                  textAlign: list.ordered ? TextAlign.start : TextAlign.center,
-                  style: style.copyWith(color: t.faint),
+        Semantics(
+          container: true,
+          role: SemanticsRole.listItem,
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: Space.xs + item.level * Space.lg,
+              top: rows.isEmpty ? 0 : Space.xxs,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: KitSizes.listMarker,
+                  child: Text(
+                    marker,
+                    textAlign: list.ordered
+                        ? TextAlign.start
+                        : TextAlign.center,
+                    style: style.copyWith(color: t.faint),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: MarkdownText(
-                  item.text,
-                  style: style,
-                  onLinkTap: onLinkTap,
+                Expanded(
+                  child: MarkdownText(
+                    item.text,
+                    style: style,
+                    onLinkTap: onLinkTap,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: rows,
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      role: SemanticsRole.list,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: rows,
+      ),
     );
   }
 }
@@ -498,7 +525,15 @@ class _MarkdownTextState extends State<MarkdownText> {
           _recognizers.add(recognizer);
         }
       }
-      spans.add(TextSpan(text: m.text, style: style, recognizer: recognizer));
+      spans.add(
+        TextSpan(
+          text: m.text,
+          style: style,
+          recognizer: recognizer,
+          // Where it leads, for tools and for a page made of these widgets.
+          semanticsIdentifier: link,
+        ),
+      );
     }
     return Text.rich(TextSpan(children: spans, style: base));
   }

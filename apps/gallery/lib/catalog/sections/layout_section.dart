@@ -4,6 +4,9 @@ import 'package:flutter/widgets.dart';
 import '../catalog_model.dart';
 import '../catalog_tokens.dart';
 
+/// Of a sample slider.
+const _size = .4;
+
 Widget _block(BuildContext context, String text) => DecoratedBox(
   decoration: BlockDecoration(
     color: context.colors.bgHover,
@@ -254,6 +257,74 @@ final layoutSection = CatalogSection('layout', 'Text and layout', [
     summary:
         'Puts an action beside text on one line, or below it when the '
         'space runs out.',
+  ),
+  CatalogEntry(
+    'LabelledRow',
+    (context, _) => Examples([
+      for (final width in const [Sample.narrowFrame, Widths.dialog])
+        Example(
+          'Frame ${width.round()}',
+          SizedBox(
+            width: width,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Space.md,
+              children: [
+                LabelledRow(
+                  label: 'Size',
+                  control: (name) => BbSlider(
+                    value: _size,
+                    semanticLabel: name,
+                    intent: (_) => pressed,
+                  ),
+                ),
+                LabelledRow(
+                  label: 'Night',
+                  control: (name) => Toggle(
+                    value: true,
+                    semanticLabel: name,
+                    intent: (_) => pressed,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+    ]),
+    summary:
+        'A control with its name in a column before it, or above it when the '
+        'space runs out.',
+  ),
+  CatalogEntry(
+    'Overhang',
+    (context, _) => Examples([
+      Example(
+        'Over an edge',
+        Padding(
+          padding: const EdgeInsets.only(top: Space.lg),
+          child: Overhang(
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                BlockCard(
+                  padding: const EdgeInsets.all(Space.xl),
+                  child: Text(
+                    'A card with its button on the edge',
+                    style: ts(context.type.ui, context.colors.textPrimary),
+                  ),
+                ),
+                Positioned(
+                  top: -Space.lg,
+                  right: Space.lg,
+                  child: PhraseButton('Add', intent: pressed),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ]),
+    summary: 'Lets a press reach what hangs out of a Stack.',
   ),
   CatalogEntry(
     'SystemInsets',

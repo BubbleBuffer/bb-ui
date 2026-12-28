@@ -2,6 +2,8 @@
 // uses it decides what plays, when and in which colours. The web kit's twin is
 // motion-art.ts; both are tested against the same samples.
 
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
@@ -27,12 +29,28 @@ const _settledWithin = 3.0;
 /// How many numbers of a place say where a part is.
 const _xAndY = 2;
 
+/// The least change of an opacity that can be seen.
+const _leastFade = 1 / 64;
+
 /// How a part goes to where it is shifted: softly, and not past it.
 const _shiftStiffness = 200.0;
 final _shifting = SpringDescription.withDampingRatio(
   mass: 1,
   stiffness: _shiftStiffness,
 );
+
+/// While nothing but loops play and none of them is seen to move, it looks this
+/// often, in seconds, whether one does.
+const _lookAgain = .045;
+
+/// In degrees.
+const _halfTurn = 180;
+
+/// While nothing but loops play, a slow move is drawn half as often as the
+/// screen can: within this many seconds only a move of so many grains is drawn.
+/// After such a move every frame is drawn for a moment, so that a walk does not
+/// change its rate between two steps.
+const _unhurried = 1 / 32, _hurried = 16, _staysHurried = .2;
 
 /// Two times this close are the same.
 const _rounding = 1e-9;
@@ -161,6 +179,20 @@ class MotionPlayer extends ChangeNotifier {
   List<double> _fillIn(String state, String id, MotionPart part) =>
       (art.states[state]!.paint[id]?.fill ?? part.fill)!.channels!;
 
+  /// The least move that can be seen, in view box units. While only loops play,
+  /// a frame in which no part has moved that far since the last one is not
+  /// drawn: a slow breath takes a few frames a second and a blink takes all.
+  /// At 0 every frame is drawn.
+  double grain = 0;
+
+  /// The poses and the bends that were drawn last, and when it looks at the
+  /// loops again.
+  List<PartPose>? _drawn;
+  Map<String, List<double>> _bends = const {};
+  double _nextGlance = 0;
+  double _drawnAt = 0;
+  double _hurriedUntil = 0;
+
   // ---- What is asked of it.
 
   /// Moves to [state] from wherever the parts are, at the speed they have, or
@@ -280,15 +312,22 @@ class MotionPlayer extends ChangeNotifier {
   List<int> get painted => _orders[_order]!;
 
   /// Whether there is more to come.
-  bool get moving =>
+  bool get moving => (_loops.isNotEmpty && _heldAt == null) || _movingBesides;
+
+  /// Whether anything but the loops, and the chains they drive, moves.
+  bool get _movingBesides =>
       _route.isNotEmpty ||
       _waiting != null ||
       _action != null ||
       _reorders.isNotEmpty ||
-      (_loops.isNotEmpty && _heldAt == null) ||
       _groups.any((group) => group.moving) ||
       _shifts.values.any((shift) => shift.moving) ||
-      _swings.entries.any((e) => !e.value.resting && !_stopped(e.key));
+      _swings.entries.any(
+        (e) =>
+            !e.value.resting &&
+            !_stopped(e.key) &&
+            !_loops.any((loop) => _drives(loop, e.key)),
+      );
 
   /// Where the parts are now, by their number.
   List<PartPose> get poses =>
@@ -365,7 +404,53 @@ class MotionPlayer extends ChangeNotifier {
 
   void _changed() {
     _poses = null;
+    _drawn = null;
     notifyListeners();
+  }
+
+  /// Whether a part is seen to have moved since the last frame that was drawn.
+  bool _shows() {
+    if (_time < _nextGlance) return false;
+    final (was, now) = (_drawn, poses);
+    if (was != null) {
+      // The far end of a part that turns or grows moves the most.
+      final reach = art.viewBox.longestSide / 2;
+      var most = 0.0;
+      void moved(double by) => most = math.max(most, by.abs());
+      void turned(double degrees) =>
+          moved(degrees * math.pi / _halfTurn * reach);
+      for (var i = 0; i < now.length; i++) {
+        final (a, b) = (was[i], now[i]);
+        moved(a.x - b.x);
+        moved(a.y - b.y);
+        turned(a.rotate - b.rotate);
+        moved((a.scaleX - b.scaleX) * reach);
+        moved((a.scaleY - b.scaleY) * reach);
+        moved((a.opacity - b.opacity) / _leastFade * grain);
+        moved((a.drawn - b.drawn) * reach);
+      }
+      for (final MapEntry(key: id, value: swing) in _swings.entries) {
+        moved(swing.movedSince(_bends[id]!));
+      }
+      final soon = _time - _drawnAt < _unhurried;
+      if (soon && most >= grain * _hurried) {
+        _hurriedUntil = _time + _staysHurried;
+      }
+      final hurries = _time < _hurriedUntil;
+      if (soon && !hurries) return false;
+      if (most < grain) {
+        // Where a quick move turns around it stands still for one frame only.
+        if (!hurries) _nextGlance = _time + _lookAgain;
+        return false;
+      }
+    }
+    _drawn = now;
+    _drawnAt = _time;
+    _bends = {
+      for (final MapEntry(key: id, value: swing) in _swings.entries)
+        id: List.of(swing.angles),
+    };
+    return true;
   }
 
   void _tick(Duration elapsed) {
@@ -380,7 +465,9 @@ class MotionPlayer extends ChangeNotifier {
     if (_heldAt == null) _loops.removeWhere((loop) => loop.goneAt(_time));
     if (_action case final action? when action.overAt(_time)) _action = null;
     if (!moving) _ticker.stop();
-    _changed();
+    if (grain == 0 || _movingBesides || !_ticker.isActive) return _changed();
+    _poses = null;
+    if (_shows()) notifyListeners();
   }
 
   double get _loopTime => _heldAt ?? _time;

@@ -257,4 +257,96 @@ void main() {
     await tester.pumpAndSettle();
     expect(_player(tester).art, isNot(same(bubbles)));
   });
+
+  testWidgets('left to itself it walks where it has room, sleeps when it is '
+      'quiet, and wakes for a mouse', (tester) async {
+    await _show(
+      tester,
+      MascotView(
+        size: 200,
+        day: MascotDay(room: (place) => place.left + 200),
+        semanticLabel: 'Bubbles',
+      ),
+    );
+    double at() => tester.getTopLeft(find.byType(MotionArtView)).dx - 100;
+
+    // 300 free, 67 of them for its tail: 60 to 100% of what is left.
+    await _stops(tester, 11);
+    expect(at(), 0);
+    final stops = await _stops(tester, 18);
+    expect(at(), inInclusiveRange(-235, -139));
+    expect(stops, contains('stand walk'));
+    expect(await _stops(tester, 45), contains('drowsy calm'));
+    expect(_does(tester).state, 'asleep');
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: const Offset(790, 590));
+    await tester.pump();
+    expect(await _stops(tester, 2), ['asleep asleep']);
+    await mouse.moveTo(_head + Offset(at(), 0));
+    expect(await _stops(tester, 4), contains('rest idle'));
+
+    // A hand on it stops a walk.
+    final controller = MascotController();
+    await _show(tester, MascotView(size: 200, controller: controller));
+    final arrived = controller.walkTo(300);
+    await _stops(tester, 3);
+    final stopped = at();
+    await tester.tapAt(_head + Offset(stopped, 0));
+    await _stops(tester, 5);
+    expect(await arrived, isFalse);
+    expect(at() - stopped, inInclusiveRange(0, 40));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a mascot that sits on the edge of a card is touched above it '
+      'too', (tester) async {
+    Future<int> tapsOf(Widget Function(Stack stack) around) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(),
+          child: AppTheme(
+            colors: AppColors.light,
+            density: Density.pointer,
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                children: [
+                  const SizedBox(height: 200),
+                  around(
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        const SizedBox(width: 400, height: 100),
+                        Positioned(
+                          top: -190,
+                          child: MascotView(
+                            size: 200,
+                            semanticLabel: 'Bubbles',
+                            onTap: () => taps++,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.tapAt(
+        tester.getTopLeft(find.byType(MotionArtView)) + const Offset(100, 100),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      return taps;
+    }
+
+    // Flutter stops a press at the edge of a Stack.
+    expect(await tapsOf((stack) => stack), 0);
+    expect(await tapsOf((stack) => Overhang(child: stack)), 1);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

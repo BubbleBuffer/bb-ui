@@ -105,4 +105,49 @@ void main() {
     await tester.tapAt(Offset(a.left - 2, a.center.dy));
     expect(pressed, isEmpty);
   });
+
+  testWidgets(
+    'by touch every swatch takes presses in 44 pixels and is drawn as '
+    'large as before',
+    (tester) async {
+      final picked = <Color?>[];
+      const colors = [Color(0xFF111111), Color(0xFF777777), Color(0xFFEEEEEE)];
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: const MediaQueryData(),
+            child: AppTheme(
+              colors: AppColors.light,
+              density: Density.touch,
+              child: Overlay.wrap(
+                child: Center(
+                  child: SwatchGrid(
+                    colors: colors,
+                    selected: null,
+                    intent: (color) => Run(() => picked.add(color)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final reach = Metrics.touch.target.height / 2 - 1;
+      for (final (i, color) in colors.indexed) {
+        final swatch = tester.getRect(find.byType(SwatchButton).at(i));
+        expect(swatch.size, Size.square(ControlSize.md.height));
+        for (final way in const [
+          Offset(-1, 0),
+          Offset(1, 0),
+          Offset(0, -1),
+          Offset(0, 1),
+        ]) {
+          picked.clear();
+          await tester.tapAt(swatch.center + way * reach);
+          expect(picked, [color], reason: '$i $way');
+        }
+      }
+    },
+  );
 }

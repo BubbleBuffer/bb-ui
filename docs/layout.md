@@ -37,7 +37,7 @@ to any size. The kit's frames keep to them, and
 | A dialog with steps, a state or its own actions | `DialogFrame` in `showModalPanel`: the title and the buttons stay, the body scrolls |
 | The buttons of a dialog, panel or sheet | `DialogButtons` as its `footer`: a row, stacked when the labels do not fit |
 | Your own arrangement | `AdaptiveLayout`, which measures its own width |
-| A label with a control | `SettingsRow`, `InlineOrStacked` |
+| A label with a control | `SettingsRow`, `LabelledRow`, `InlineOrStacked` |
 
 **Say each thing once in a dialog.** The title has the subject and its name. A
 description is only for what the title doesn't say and the person needs;

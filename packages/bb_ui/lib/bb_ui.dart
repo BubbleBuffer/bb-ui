@@ -51,6 +51,8 @@ export 'foundation/selection.dart';
 export 'foundation/tone_scope.dart' hide themeLike;
 export 'session.dart';
 export 'buttons/settings_buttons.dart';
+export 'buttons/phrase_button.dart';
+export 'buttons/text_link.dart';
 export 'choices/settings_controls.dart';
 export 'fields/settings_fields.dart';
 export 'panels/settings_panels.dart';

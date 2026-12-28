@@ -281,6 +281,16 @@ class Run extends Intent {
   }
 }
 
+/// Goes to [uri]: a link's Intent. The app answers it with an Action, usually
+/// one that hands the address to the system.
+class OpenLinkIntent extends ValueIntent {
+  const OpenLinkIntent(this.uri);
+  final Uri uri;
+
+  @override
+  List<Object?> get props => [uri];
+}
+
 /// Picks [value]. Inside a popover opened with `showPopover`, a control whose
 /// Intent is a `PickIntent` closes the popover with [value] as its result, so
 /// `MenuItem(intent: PickIntent(color))` needs no Action of the app's. An

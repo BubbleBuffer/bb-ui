@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../actions.dart';
 import '../foundation/pressable.dart';
 import '../icons/icons.dart';
+import '../layout/layout.dart';
 import '../status/spinner.dart';
 import '../tokens.dart';
 
@@ -19,7 +20,9 @@ class StacksCheckbox extends StatelessWidget {
     this.intent,
     this.fill,
     this.ink,
-  });
+    this.label,
+    this.semanticLabel,
+  }) : assert(label == null || semanticLabel == null, 'One name is enough.');
   final bool checked;
   final double size;
 
@@ -29,6 +32,14 @@ class StacksCheckbox extends StatelessWidget {
   /// that returns a future it shows a spinner until that is done.
   final Intent Function(bool checked)? intent;
   final Color? fill, ink;
+
+  /// What is checked, beside the box and part of the control: a tap on it
+  /// checks the box too.
+  final Widget? label;
+
+  /// What a screen reader calls a box without a [label], such as the text that
+  /// stands beside it.
+  final String? semanticLabel;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -38,12 +49,16 @@ class StacksCheckbox extends StatelessWidget {
       controlKey: key,
       isValue: true,
       checked: checked,
+      semanticLabel: semanticLabel,
+      hoverColor: label == null ? null : c.bgHover.withValues(alpha: 0),
+      pressedBackground: label == null ? null : c.bgHover.withValues(alpha: 0),
+      lift: label == null ? 1 : 0,
       touchTarget: intent != null,
       wideTarget: false,
       borderRadius: context.shape.ctl,
       builder: (context, state) {
         final on = state.enabled || state.busy;
-        return Opacity(
+        final box = Opacity(
           opacity: on || intent == null ? 1 : Alpha.muted,
           child: AnimatedContainer(
             duration: Motion.of(context).fast,
@@ -72,6 +87,15 @@ class StacksCheckbox extends StatelessWidget {
                   )
                 : null,
           ),
+        );
+        if (label == null) return box;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            box,
+            const Gap(Space.md),
+            Flexible(child: label!),
+          ],
         );
       },
     );

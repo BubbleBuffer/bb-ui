@@ -47,6 +47,11 @@ abstract final class Tail {
   static const nudge = .45;
 }
 
+/// The square the artwork is drawn in.
+abstract final class MascotUnits {
+  static const double side = 200;
+}
+
 abstract final class Eyes {
   static const bubbles = EyeRange(x: 2.4, up: 2.4, down: 2.4);
   static const baron = EyeRange(x: 3.9, up: 2, down: 1.4);
@@ -63,4 +68,38 @@ abstract final class Eyes {
 
   /// From this far off a pointer makes them look all the way.
   static const double farOff = 160;
+}
+
+/// Walking somewhere.
+abstract final class Walks {
+  /// Units a second on foot.
+  static const speed = 73.1;
+
+  /// How long the walk takes to come and go, in seconds, and how much of a
+  /// second at full speed it still covers then.
+  static const ramp = .25, slowing = .13;
+
+  /// A frame that comes late shows the motion late instead of skipping it.
+  static const longestFrame = .064;
+}
+
+/// The day of a mascot that is left to itself.
+abstract final class Days {
+  static const quiet = Duration(seconds: 30);
+  static const doze = Duration(seconds: 12);
+  static const shortestRest = Duration(seconds: 12);
+  static const longestRest = Duration(seconds: 24);
+
+  /// Before it walks off again when somebody has touched it.
+  static const afterHand = Duration(seconds: 8);
+
+  /// How near a pointer wakes it, as a share of its size, from a point this
+  /// far down.
+  static const near = .9, belly = .65;
+
+  /// How far it reaches over its box from the side, as a share of its size.
+  static const reach = 1 / 3;
+
+  /// The shortest way worth a walk, and the least share of its room it takes.
+  static const worth = 40.0, least = .6;
 }

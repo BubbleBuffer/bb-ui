@@ -1,6 +1,7 @@
 // An artwork with a view box, colours, easings and a loop of its own.
 
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:bb_ui/bb_ui.dart';
@@ -69,9 +70,10 @@ MotionPlayer _player(WidgetTester tester) => tester
 
 double _sway(WidgetTester tester) => _player(tester).poses.first.rotate;
 
-/// Lets a stopped ticker have its last frame, then says whether more come.
+/// Lets a loop see that it is out of sight and a stopped ticker have its last
+/// frame, then says whether more come.
 Future<bool> _ticks(WidgetTester tester) async {
-  await tester.pump(const Duration(milliseconds: 20));
+  await tester.pump(const Duration(milliseconds: 100));
   await tester.pump(const Duration(milliseconds: 20));
   return tester.binding.hasScheduledFrame;
 }
@@ -347,6 +349,83 @@ void main() {
     await show();
     expect(await _ticks(tester), isTrue);
   });
+
+  testWidgets('a loop draws only the frames in which a part is seen to move', (
+    tester,
+  ) async {
+    // Still for three seconds, a hop, and three seconds of creeping a tenth of
+    // a unit.
+    final art = MotionArt.fromJson(
+      _changed(
+        _json,
+        ['loops', 'sway'],
+        {
+          'duration': 8,
+          'parts': {
+            'handle': [
+              {'t': 0},
+              {'t': .5},
+              {'t': .52, 'x': 10},
+              {'t': .54},
+              {'t': 1, 'x': .1},
+            ],
+          },
+        },
+      ),
+    );
+    await _show(tester, MotionArtView(art: art, loop: 'sway'));
+    var drawn = 0;
+    _player(tester).addListener(() => drawn++);
+    Future<int> during(int frames) async {
+      drawn = 0;
+      for (var i = 0; i < frames; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      return drawn;
+    }
+
+    // The loop fades in.
+    await during(20);
+    expect(await during(200), 0);
+    // From 3.5 to 4.5 seconds. The hop takes twenty frames and is small on the
+    // screen, so every second one is drawn.
+    expect(await during(62), inInclusiveRange(7, 12));
+    expect(await during(180), 0);
+  });
+
+  testWidgets(
+    'a loop that swings fast keeps the full rate where it turns around',
+    (tester) async {
+      final art = MotionArt.fromJson(
+        _changed(
+          _json,
+          ['loops', 'sway'],
+          {
+            'duration': .5,
+            'parts': {
+              'handle': [
+                {'t': 0},
+                {'t': .5, 'x': 400},
+                {'t': 1},
+              ],
+            },
+          },
+        ),
+      );
+      await _show(tester, MotionArtView(art: art, loop: 'sway'));
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      var kept = 0, longest = 0;
+      _player(tester).addListener(() => kept = -1);
+      for (var i = 0; i < 120; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        longest = math.max(longest, ++kept);
+      }
+      // At the turn itself two frames can be the same picture.
+      expect(longest, lessThan(2));
+    },
+  );
 
   testWidgets('a loop in a lazy list and under another page rests too', (
     tester,

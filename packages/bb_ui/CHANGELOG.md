@@ -2,8 +2,24 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last thirteen points.
+Nothing changes without a call, except the last eighteen points.
 
+- `TextLink`, and `OpenLinkIntent` for where it leads. The app opens the address.
+- `PhraseButton` is a small flat button for a short phrase: a question to ask, or
+  the blank in a sentence.
+- `LabelledRow` puts a control's name in a column before it, or above it where
+  there is no room. A press on the name acts on the control.
+- `StacksCheckbox.label` puts a text beside the box that can be pressed too.
+- `SwatchGrid` takes `names` for its colours and tells a screen reader that one of
+  them is chosen; `Pressable` has `linkUrl` and `oneOfMany`; `BbSlider` tells its
+  range.
+- Markdown marks headings, lists and links for a screen reader.
+  `LeanMarkdownRenderer.body` sets the text style.
+- `AppColors.withAccent` puts another accent in a theme's colours.
+- `Overhang` lets a press reach what hangs out of a `Stack`.
+- `bb_mascots`: a mascot that can be tapped takes the keyboard's focus.
+  `MascotController.walkTo` takes it somewhere on foot, and `MascotView.day`
+  leaves its pose to itself: it dozes off, wakes, and walks where it has room.
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
   `Destination` take a `tone`, `Button` a `fillTone`. `ToneScope` gives any other
@@ -46,6 +62,17 @@ Nothing changes without a call, except the last thirteen points.
 - `package:bb_ui/graph.dart`, a library of its own: `GraphEditor` edits boxes
   with arrows between them by mouse, touch and keyboard, with undo and a way to
   try the graph. See `docs/graph.md`.
+- `BbSlider`'s track fills its width, so it lines up with the controls above and
+  below it. It used to start half a thumb further in.
+- A chosen `SwatchButton` has a ring on its edge and a gap before the colour, so
+  it stands out on every colour, black too.
+- On touch a `SwatchButton` takes presses in an area of 44 px, and looks as it
+  did. The swatches of a `SwatchGrid` stand further apart there, so that each has
+  its own; `spacing` still sets the gap.
+- A press on the name of a `SliderRow` puts the focus on its slider.
+- A `MotionArtView` whose loop only breathes draws a few frames a second, not
+  sixty. What moves by less than a quarter of a pixel is not drawn, and a slow
+  move is drawn half as often as the screen can. A quick one keeps every frame.
 - A toast has the whole theme of the page that shows it (corners and type too),
   not only its colours.
 - On touch a `SettingsRow` with a `Toggle` is as tall as its touch target (44, was
