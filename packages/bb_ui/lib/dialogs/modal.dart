@@ -13,6 +13,7 @@ import '../buttons/buttons.dart';
 import '../fields/fields.dart';
 import '../foundation/pop_in.dart';
 import '../foundation/pressable.dart';
+import '../foundation/route_focus.dart';
 import '../icons/icons.dart';
 import '../layout/layout.dart';
 import '../menus/menu.dart';
@@ -99,8 +100,7 @@ class ModalPanelRoute<T> extends PopupRoute<T> {
             SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
           },
           child: RouteDismissActions(
-            child: Focus(
-              autofocus: true,
+            child: RouteFocus(
               child: ConstrainedBox(
                 constraints: shrink
                     ? BoxConstraints(maxWidth: w, minWidth: w, maxHeight: h)

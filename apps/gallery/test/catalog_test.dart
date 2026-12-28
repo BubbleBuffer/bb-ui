@@ -125,6 +125,7 @@ void main() {
         // Plumbing that bb_ui does not export.
         if (!const {
           'fields/field_box.dart',
+          'foundation/route_focus.dart',
           'foundation/run_tracker.dart',
           'graph/graph_map.dart',
           'graph/graph_panel.dart',

@@ -90,6 +90,7 @@ Future<bool> showFeedbackSheet(
   Pattern? mark,
   String sendLabel = 'Send',
   String failure = FeedbackSheet.defaultFailure,
+  bool? autofocus,
 }) async {
   final compact = context.windowSizeClass.isCompact;
   Widget sheet(BuildContext context) => FeedbackSheet(
@@ -101,6 +102,7 @@ Future<bool> showFeedbackSheet(
     mark: mark,
     sendLabel: sendLabel,
     failure: failure,
+    autofocus: autofocus,
     panel: !compact,
   );
   final sent = compact
@@ -132,6 +134,7 @@ class FeedbackSheet extends StatefulWidget {
     this.sendLabel = 'Send',
     this.failure = defaultFailure,
     this.panel = false,
+    this.autofocus,
   });
 
   static const defaultFailure = 'Your feedback was not sent. Try again.';
@@ -164,6 +167,10 @@ class FeedbackSheet extends StatefulWidget {
 
   /// Whether it is drawn for a centred panel instead of a bottom sheet.
   final bool panel;
+
+  /// Whether the text field has the focus from the start. Null: only where that
+  /// does not open a keyboard over the sheet, so not on touch.
+  final bool? autofocus;
 
   @override
   State<FeedbackSheet> createState() => _FeedbackSheetState();
@@ -269,7 +276,7 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
           minLines: _lines,
           maxLines: null,
           readOnly: _sending,
-          autofocus: !context.touch,
+          autofocus: widget.autofocus ?? !context.touch,
           textCapitalization: TextCapitalization.sentences,
         ),
         if (widget.screenshot case final shot?) _screenshot(context, shot),
