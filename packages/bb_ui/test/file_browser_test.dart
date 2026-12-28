@@ -117,7 +117,7 @@ void main() {
             crumbs: [
               for (final label in const [
                 'Users',
-                'BreadCat',
+                'Anderson',
                 'Documents',
                 'Projects',
                 'Final folder',
@@ -139,7 +139,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MenuList), findsOneWidget);
     expect(find.text('Users'), findsOneWidget);
-    expect(find.text('BreadCat'), findsOneWidget);
+    expect(find.text('Anderson'), findsOneWidget);
 
     await tester.tap(find.text('Users'));
     await tester.pumpAndSettle();
