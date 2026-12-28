@@ -43,7 +43,7 @@ Nothing changes without a call, except the last five points.
   page across every width, and of a closed rail. `AgentWorkspace` keeps its panes
   when it becomes a row of tabs. `AgentWorkbench` keeps the text and the focus of
   its composer and the place in its transcript below 600 px, and when the side
-  column comes or goes. `showPanel` keeps how far it is scrolled when it becomes
+  column comes or goes. `ContextPane` keeps the place in its lists. `showPanel` keeps how far it is scrolled when it becomes
   a sheet; `SheetSurface.scroll` takes a controller.
 
 ## 0.46.0

@@ -20,6 +20,10 @@ to any size. The kit's frames keep to them, and
    arrangement once in each direction.
 6. **No smallest window size as an excuse.** A page is usable from 360x480 up.
 
+One exception to 3 and 4: an open workspace in `AgentWorkbench` covers the chat
+when the two have less than 600 px together. The composer is in reach again when
+the workspace is closed.
+
 ## How to build it
 
 | For | Use |
@@ -51,12 +55,12 @@ AdaptiveLayout(
 ```
 
 **Keep what is closed for lack of room.** Put it in an `Offstage` with an
-`ExcludeFocus` instead of leaving it out, or its state is gone when it comes
+`ExcludeFocus`, instead of leaving it out, or its state is gone when it comes
 back. `RailLayout` and `AgentWorkspace` do this.
 
 **Give the main content the room that is left** (`Expanded`) and the side
 columns a fixed or limited width. Choose the threshold so that the main content
-still has 360 px beside the columns that stay.
+is still usable beside the columns that stay.
 
 **Decide from the width you are given,** never from what the choice itself
 changes. A column that shows by the width of the page beside it takes that width

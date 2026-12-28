@@ -4,6 +4,8 @@
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat.dart';
+import 'package:bb_ui/chat/context/context_now.dart';
+import 'package:bb_ui/chat_fake.dart';
 import 'package:bb_ui_testing/bb_ui_testing.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -283,6 +285,38 @@ void main() {
       );
     });
   }
+
+  testWidgets('ContextPane', (t) async {
+    final details = quotaContextDetails();
+    await _pump(
+      t,
+      ContextPane(
+        view: quotaContextView(),
+        details: details,
+        loadSummary: (id) async => details.summary(id)!,
+        now: DateTime(2026, 10, 14),
+      ),
+    );
+    final list = find
+        .ancestor(
+          of: find.byType(ContextNow, skipOffstage: false),
+          matching: find.byType(Scrollable, skipOffstage: false),
+        )
+        .first;
+    // Low enough for the list to scroll.
+    t.view.physicalSize = const Size(1600, 400);
+    await t.pumpAndSettle();
+    t.state<ScrollableState>(list).position.jumpTo(40);
+    await expectSurvivesResize(
+      t,
+      height: 400,
+      heights: const [],
+      keeps: {
+        'the scroll position': () =>
+            t.state<ScrollableState>(list).position.pixels,
+      },
+    );
+  });
 
   for (final place in PanelPlace.values) {
     testWidgets('showPanel, ${place.name}', (t) async {
