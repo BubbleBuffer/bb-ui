@@ -118,7 +118,7 @@ class SessionRail extends StatelessWidget {
         (scope == null ? null : () => scope.controller.hide(scope.sizeClass));
     void select(ChatSummary chat) {
       onSelect?.call(chat);
-      if (scope != null && scope.sizeClass.isCompact) {
+      if (scope != null && scope.over) {
         scope.controller.open = false;
       }
     }

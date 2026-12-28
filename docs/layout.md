@@ -11,18 +11,20 @@ to any size. The kit's frames keep to them, and
 2. **Resizing never loses anything**: typed text, the focus, a selection, the
    scroll position, an open panel, a running animation. A part that moves, such
    as a side column that becomes a sheet, keeps its state.
-3. **Side columns give way before the main content.** The least important one
-   closes or becomes a sheet first, then the next. When the window grows again,
-   what the user had open comes back; what the user closed stays closed.
+3. **Side columns give way before the main content,** and never cover it by
+   themselves. The least important one goes first, then the next: in
+   `AgentWorkbench` the session rail, then the workspace; the chat stays. When
+   the window grows again, what the user had open comes back; what the user
+   closed stays closed.
+   - A part with the focus in it stays in front when the room runs out: the user
+     is working there.
+   - Without room for it, a part opens over the page by hand. That counts until
+     there is room for both again: it does not cover the page a second time.
 4. **Short windows count too.** At 480 px high the main action and the composer
    are still in reach.
 5. **No jitter at a threshold.** Dragging the edge slowly past one switches the
    arrangement once in each direction.
 6. **No smallest window size as an excuse.** A page is usable from 360x480 up.
-
-One exception to 3 and 4: an open workspace in `AgentWorkbench` covers the chat
-when the two have less than 600 px together. The composer is in reach again when
-the workspace is closed.
 
 ## How to build it
 
@@ -62,6 +64,18 @@ back. `RailLayout` and `AgentWorkspace` do this.
 columns a fixed or limited width. Choose the threshold so that the main content
 is still usable beside the columns that stay.
 
-**Decide from the width you are given,** never from what the choice itself
+`RailLayout` takes that as `childMinWidth`: where the page would get less beside
+the rail, the rail gives way. The width may depend on what is open in the page:
+
+```dart
+RailLayout(
+  controller: rail,
+  rail: const ProjectList(),
+  childMinWidth: previewOpen ? 600 : 0,
+  child: page,
+);
+```
+
+**Decide from the width you are given** and from what is open, never from what the choice itself
 changes. A column that shows by the width of the page beside it takes that width
 away and closes again.

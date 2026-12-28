@@ -522,7 +522,10 @@ class _AgentWorkspaceState extends State<AgentWorkspace> {
               offset: Offset(0, widget.open ? 0 : 1),
               duration: dur,
               curve: Motion.ease,
-              child: result,
+              child: TickerMode(
+                enabled: widget.open,
+                child: ExcludeFocus(excluding: !widget.open, child: result),
+              ),
             ),
           ),
         );

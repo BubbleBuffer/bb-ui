@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last seven points.
+Nothing changes without a call, except the last eight points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -60,6 +60,13 @@ Nothing changes without a call, except the last seven points.
   column comes or goes. `ContextPane` keeps the place in its lists. `showPanel`
   keeps how far it is scrolled when it becomes a sheet; `SheetSurface.scroll`
   takes a controller.
+- The chat in `AgentWorkbench` is never covered by itself. An open workspace and
+  the chat need 600 px together: below 840 px the session rail gives way to them,
+  below 600 px the workspace too, unless the focus is in it. Both come back with
+  the room; opened by hand they go over the chat until then. A phone that starts
+  with `initialWorkspaceShown` shows the chat first. `RailLayout.childMinWidth`
+  gives any page this room, and a `RailController` that is `open` closes when the
+  rail is a column again.
 
 ## 0.46.0
 
