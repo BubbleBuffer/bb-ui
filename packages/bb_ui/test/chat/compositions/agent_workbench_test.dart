@@ -13,9 +13,11 @@ import 'compositions_harness.dart';
 Widget _bench(
   ScriptedBackend backend,
   ManualClock clock, {
+  Key? key,
   WorkspaceController? workspace,
   bool workspaceShown = false,
 }) => AgentWorkbench(
+  key: key,
   backend: backend,
   initialChatId: quotaChatId,
   workspaceName: 'BubblePaw-base',
@@ -373,6 +375,20 @@ void main() {
       ws.show();
       await _settle(tester);
       expect(find.byType(AgentWorkspace), findsOneWidget);
+
+      // Closing with the header button uses up the request; a new workbench
+      // on the same controller does not reopen it.
+      await tester.tap(find.byKey(const ValueKey('header-workspace')));
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsNothing);
+      await pumpApp(
+        tester,
+        _bench(s.backend, s.clock, workspace: ws, key: UniqueKey()),
+        width: 1600,
+        height: 900,
+      );
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsNothing);
     });
 
     testWidgets('controller show and hide drive the compact sheet', (

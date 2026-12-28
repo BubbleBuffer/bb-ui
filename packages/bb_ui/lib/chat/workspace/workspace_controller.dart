@@ -18,17 +18,8 @@ class WorkspaceController extends ChangeNotifier {
 
   WorkspaceLayout _layout;
   bool? _shownRequest;
-  int _shownRequestId = 0;
 
   WorkspaceLayout get layout => _layout;
-
-  /// The last visibility requested by [show] or [hide], or null before either
-  /// is called. `AgentWorkbench` listens and applies it.
-  bool? get shownRequest => _shownRequest;
-
-  /// Increases with each [show] or [hide], so a listener can tell a new
-  /// request from a layout notification.
-  int get shownRequestId => _shownRequestId;
 
   set layout(WorkspaceLayout value) {
     if (value == _layout) return;
@@ -79,9 +70,16 @@ class WorkspaceController extends ChangeNotifier {
   /// Asks the attached workbench to hide the workspace.
   void hide() => _requestShown(false);
 
+  /// Returns the visibility requested by [show] or [hide] and clears it, or
+  /// null when there is none. A request waits until a workbench takes it.
+  bool? takeShownRequest() {
+    final shown = _shownRequest;
+    _shownRequest = null;
+    return shown;
+  }
+
   void _requestShown(bool shown) {
     _shownRequest = shown;
-    _shownRequestId++;
     notifyListeners();
   }
 

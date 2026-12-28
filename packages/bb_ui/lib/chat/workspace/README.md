@@ -16,9 +16,10 @@ Add a widget here as its own file, export it from `workspace.dart`, and add a
 gallery specimen and a golden (see `docs/agent-kit/agent-kit.md`).
 
 `WorkspaceController.show()` and `hide()` ask an attached `AgentWorkbench` to
-show or hide the workspace; `updateTab` changes a tab's title or `unsaved`
-mark. `unsaved` is displayed with an accent dot and not saved to the layout
-JSON.
+show or hide the workspace; the first workbench that attaches takes the
+pending request (`takeShownRequest`). `updateTab` changes a tab's title or
+`unsaved` mark. `unsaved` is displayed with an accent dot and not saved to the
+layout JSON.
 
 ## Files
 

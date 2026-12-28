@@ -169,7 +169,6 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
   bool _workspaceInFront = false;
   bool _workspaceForceFront = false;
   bool _oneAtATime = false;
-  int _seenWorkspaceRequest = 0;
   final _workspaceFocus = FocusNode(
     debugLabel: 'workbench workspace',
     canRequestFocus: false,
@@ -408,27 +407,20 @@ class _AgentWorkbenchState extends State<AgentWorkbench> {
 
   void _attachWorkspaceController(WorkspaceController? controller) {
     controller?.addListener(_workspaceControllerChanged);
-    _seenWorkspaceRequest = 0;
     _takeWorkspaceRequest();
   }
 
   void _workspaceControllerChanged() {
-    final controller = widget.workspaceController;
-    if (controller == null || !_hasWorkspace) return;
-    if (controller.shownRequestId == _seenWorkspaceRequest) return;
-    _seenWorkspaceRequest = controller.shownRequestId;
-    final shown = controller.shownRequest;
+    if (!_hasWorkspace) return;
+    final shown = widget.workspaceController?.takeShownRequest();
     if (shown != null) _showWorkspace(shown);
   }
 
   /// Applies a visibility request made before a workbench was attached, or
   /// while the workbench had no workspace yet.
   void _takeWorkspaceRequest() {
-    final controller = widget.workspaceController;
-    if (controller == null || !_hasWorkspace) return;
-    if (controller.shownRequestId == _seenWorkspaceRequest) return;
-    _seenWorkspaceRequest = controller.shownRequestId;
-    final shown = controller.shownRequest;
+    if (!_hasWorkspace) return;
+    final shown = widget.workspaceController?.takeShownRequest();
     if (shown == null) return;
     _workspaceShown = shown;
     _workspaceInFront = shown;
