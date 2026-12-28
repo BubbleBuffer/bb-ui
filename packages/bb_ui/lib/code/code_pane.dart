@@ -1115,6 +1115,10 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
                     bindings: inCode,
                     child: Focus(
                       focusNode: focus,
+                      // The text field of an editor says it has the focus. With a
+                      // second node that says so, browsers give the focus to
+                      // that one and typing goes nowhere.
+                      includeSemantics: !typing,
                       // What an input method works on is not ours to change.
                       onKeyEvent: (_, _) => composing == null
                           ? KeyEventResult.ignored
@@ -1133,9 +1137,14 @@ abstract class CodePaneState<W extends CodePane> extends State<W>
                               ? Border.all(color: c.focus, width: Stroke.bold)
                               : null,
                         ),
-                        child: Directionality(
-                          textDirection: TextDirection.ltr,
-                          child: _code(context),
+                        // A press here takes the focus. Outside this region a
+                        // field that has it would drop it after that, and the
+                        // code would not get it.
+                        child: TextFieldTapRegion(
+                          child: Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: _code(context),
+                          ),
                         ),
                       ),
                     ),

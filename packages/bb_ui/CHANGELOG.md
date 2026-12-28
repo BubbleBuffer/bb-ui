@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last six points.
+Nothing changes without a call, except the last seven points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -49,6 +49,9 @@ Nothing changes without a call, except the last six points.
 - Tabs in `CodeBlock` and `DiffView` reach the next tab stop, as in `CodeView`.
 - A removed line in `DiffView` is struck through from its first character on, not
   through its indent.
+- A mouse press in `CodeView` or `CodeEditor` takes the focus from a text field;
+  it was lost before. On the web `CodeEditor` also takes typing with the
+  accessibility tree on.
 
 ## 0.46.0
 
