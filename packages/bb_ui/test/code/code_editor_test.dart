@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind, Tristate;
+
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/code_editor.dart';
 import 'package:bb_ui/code_languages.dart';
@@ -199,6 +201,7 @@ void main() {
     List<CodeMark> marks = const [],
     CodeSuggest? suggest,
     Density density = Density.pointer,
+    Widget? above,
   }) => tester.pumpWidget(
     WidgetsApp(
       color: const Color(0xFF000000),
@@ -212,6 +215,7 @@ void main() {
         languages: Languages.all,
         child: Column(
           children: [
+            ?above,
             Expanded(
               child: CodeEditor(
                 controller: code,
@@ -335,6 +339,31 @@ void main() {
     await tester.pump();
     expect(inside(), isFalse);
     expect(code.text, '  ab\n');
+  });
+
+  testWidgets('a press takes the focus from a field', (tester) async {
+    await pump(tester, of('ab'), above: const Field(autofocus: true));
+    await tester.pump();
+    final code = find.textContaining('ab', findRichText: true).first;
+    await tester.tapAt(tester.getCenter(code), kind: PointerDeviceKind.mouse);
+    await tester.pump();
+    final focus = FocusManager.instance.primaryFocus!.context!;
+    expect(focus.findAncestorWidgetOfExactType<CodeEditor>(), isNotNull);
+    expect(shown(tester).text, 'ab');
+  });
+
+  // A browser gives the focus to the node that says it has it. If that is not
+  // the text field, typing goes nowhere.
+  testWidgets('only the text field says it has the focus', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester, of('ab'));
+    await tap(tester, 'ab');
+    final focused = find.semantics.byPredicate(
+      (node) => node.flagsCollection.isFocused == Tristate.isTrue,
+    );
+    expect(focused, findsOne);
+    expect(focused.evaluate().single.flagsCollection.isTextField, isTrue);
+    semantics.dispose();
   });
 
   testWidgets('a mark stays with its line', (tester) async {

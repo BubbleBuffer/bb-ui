@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing changes without a call, except the last twelve points.
+Nothing changes without a call, except the last thirteen points.
 
 - Colour as an option: `Tone` is neutral and six pastels, in light and dark.
   `Tile`, `PartTile`, `TitledCard`, `BlockCard`, `StatusPill` and a
@@ -91,6 +91,9 @@ Nothing changes without a call, except the last twelve points.
   screen reader still hears the full words. A test that finds a button by the old
   text needs the new one. How to word a dialog is in
   [Layout](../../docs/layout.md).
+- A mouse press in `CodeView` or `CodeEditor` takes the focus from a text field;
+  it was lost before. On the web `CodeEditor` also takes typing with the
+  accessibility tree on.
 
 ## 0.46.0
 
