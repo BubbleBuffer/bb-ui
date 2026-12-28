@@ -423,7 +423,17 @@ class _ContextPaneState extends State<ContextPane> {
                 top: 0,
                 bottom: 0,
                 right: wide ? detailWidth : 0,
-                child: Parked(parked: !wide && open, child: list),
+                child: Parked(
+                  parked: !wide && open,
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: wide ? null : double.infinity,
+                      child: list,
+                    ),
+                  ),
+                ),
               ),
               Positioned(
                 left: wide ? null : 0,
@@ -435,11 +445,13 @@ class _ContextPaneState extends State<ContextPane> {
                   parked: !wide && !open,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      border: Border(
-                        left: BorderSide(
-                          color: context.bb.colors.borderSubtle,
-                        ),
-                      ),
+                      border: wide
+                          ? Border(
+                              left: BorderSide(
+                                color: context.bb.colors.borderSubtle,
+                              ),
+                            )
+                          : null,
                     ),
                     child: detail,
                   ),
