@@ -41,7 +41,7 @@ the node below.
 | `section` | `SectionNode` | `title`, `action?` (button), `children` | `SettingsHeading(top: Space.xl unless first child of the surface)` then children |
 | `row` | `RowNode` | `label`, `description?`, `stacked=false`, `trailing?` (node) | `SettingsRow` |
 | `card` | `CardNode` | `title?`, `detail?`, `children`, `tone=neutral`, `wide=false` | bordered box: `c.border`, radius `context.shape.field`, children separated by `HLine`, each padded `Space.md` |
-| `grid` | `GridNode` | `children` | `CardRows`; see Using the room |
+| `grid` | `GridNode` | `children` | rows as in `CardRows`, `stat`s closer; see Using the room |
 | `split` | `SplitNode` | `main` (nodes), `side` (nodes) | two columns where both fit, `main` first and wider; else `main` above `side` |
 | `stat` | `StatNode` | `label`, `value` (text or number), `detail?`, `status?` (`StatusNode`), `tone=neutral` | same bordered box; the value large, in the display face |
 | `tile` | `TileNode` | `id`, `title`, `detail?`, `icon?`, `status?` (`StatusNode`), `tappable=false`, `selected=false`, `tone=neutral`, `wide=false` | same bordered box, or a raised `Pressable` when `tappable` |
@@ -101,9 +101,12 @@ a web page and a window that is being resized.
 - `grid` puts its children in rows of two, and of three where they fit, or below
   each other where two don't fit. Every row is filled and the order stays. A
   `card` or `tile` with `wide: true` has a row to itself; any other node counts
-  as not wide, and `wide` outside a grid does nothing.
+  as not wide, and `wide` outside a grid does nothing. Neighbouring `stat`s with
+  no other narrow part beside them stand closer: up to four in a row, two on a
+  phone, the rows as even as possible.
 - `split` is for two groups of which one goes with the other: a form and its
-  summary, a list and the details.
+  summary, a list and the details. When each is one part with a frame (`card`,
+  `stat`, `tile`, `list`, `table`, `checklist`), both end at the same height.
 - `stat` is made for a grid: one number or short value with its label.
 - `tile` is a card that stands for one thing. It has no picture: a description
   cannot carry one yet.

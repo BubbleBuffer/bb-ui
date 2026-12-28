@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/surface.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -118,6 +119,161 @@ void main() {
     expect(find.text('Harbour wall'), findsOneWidget);
     final input = t.widget<EditableText>(find.byType(EditableText));
     expect(input.focusNode.hasFocus, isTrue);
+  });
+
+  testWidgets('numbers next to each other stand closer than cards, in even '
+      'rows', (t) async {
+    for (final (width, kinds, expected) in const [
+      (291.0, 'nn', [1, 1]),
+      (292.0, 'nnnn', [2, 2]),
+      (444.0, 'nnnn', [2, 2]),
+      (444.0, 'nnnnn', [3, 2]),
+      (596.0, 'nnnn', [4]),
+      (596.0, 'nnnnn', [3, 2]),
+      (1200.0, 'nnnnnn', [3, 3]),
+      (1200.0, 'nnnnnnnn', [4, 4]),
+      (1200.0, 'nnnnw', [4, 1]),
+      (1200.0, 'nnnnc', [2, 3]),
+    ]) {
+      final names = [for (var i = 0; i < kinds.length; i++) 'part $i'];
+      await t.pumpWidget(const SizedBox());
+      await _pump(
+        t,
+        width,
+        SurfaceView(
+          Surface(
+            children: [
+              GridNode(
+                children: [
+                  for (final (i, name) in names.indexed)
+                    kinds[i] == 'n'
+                        ? StatNode(label: name, value: '4')
+                        : CardNode(title: name, wide: kinds[i] == 'w'),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+      final rows = <double, int>{};
+      for (final name in names) {
+        final top = t.getTopLeft(find.text(name)).dy;
+        rows[top] = (rows[top] ?? 0) + 1;
+      }
+      expect(rows.values, expected, reason: '$kinds at $width');
+    }
+  });
+
+  testWidgets('a status stands beside a value only where that keeps its line', (
+    t,
+  ) async {
+    const value = '3 min 12 s';
+    final beside = <bool>{};
+    for (var width = 140.0; width <= 600; width += 20) {
+      await _pump(
+        t,
+        width,
+        const SurfaceView(
+          Surface(
+            children: [
+              StatNode(
+                label: 'Typical time',
+                value: value,
+                status: StatusNode(text: 'Good', tone: StatusTone.good),
+              ),
+            ],
+          ),
+        ),
+      );
+      final words = t.getRect(find.text(value));
+      final pill = t.getRect(find.byType(StatusPill));
+      expect(pill.right, lessThanOrEqualTo(width), reason: '$width');
+      final sameLine = pill.top < words.bottom;
+      beside.add(sameLine);
+      if (sameLine) {
+        final text = t.renderObject<RenderParagraph>(find.text(value));
+        expect(
+          text.size.width,
+          closeTo(text.getMaxIntrinsicWidth(double.infinity), .01),
+          reason: '$width',
+        );
+      }
+    }
+    expect(beside, {false, true});
+  });
+
+  testWidgets('two frames beside each other end together', (t) async {
+    ListNode list(int count) => ListNode(
+      items: [for (var i = 0; i < count; i++) ListItem(id: '$i', title: 'Row')],
+    );
+    final frame = find.byWidgetPredicate(
+      (w) => w is Container && w.clipBehavior == Clip.antiAlias,
+    );
+    for (final count in const [1, 6]) {
+      await _pump(
+        t,
+        1200,
+        SurfaceView(
+          Surface(
+            children: [
+              SplitNode(
+                main: [list(count)],
+                side: const [StatNode(label: 'Waiting', value: '2')],
+              ),
+            ],
+          ),
+        ),
+      );
+      expect(frame, findsNWidgets(2));
+      expect(
+        t.getBottomLeft(frame.first).dy,
+        t.getBottomLeft(frame.last).dy,
+        reason: '$count rows',
+      );
+    }
+  });
+
+  testWidgets('a draft stays when its side of a split gets another part', (
+    t,
+  ) async {
+    const form = CardNode(
+      children: [FieldNode(id: 'name', value: '')],
+    );
+    const side = [StatNode(label: 'Pages', value: '4')];
+    Widget page(List<SurfaceNode> main) => SurfaceView(
+      Surface(
+        children: [SplitNode(main: main, side: side)],
+      ),
+    );
+    await _pump(t, 1200, page(const [form]));
+    await t.enterText(find.byType(EditableText), 'Harbour wall');
+    await _pump(t, 1200, page(const [form, StatNode(label: 'A', value: '1')]));
+    expect(find.text('Harbour wall'), findsOneWidget);
+  });
+
+  testWidgets('an id that is used twice crashes nothing', (t) async {
+    const tile = {'type': 'tile', 'id': 'x', 'title': 'Tile', 'tappable': true};
+    const still = {'type': 'tile', 'id': 'x', 'title': 'Tile'};
+    const field = {'type': 'field', 'id': 'x', 'label': 'Name', 'value': ''};
+    const parts = [tile, tile, still, still, field, field];
+    final surface = Surface.fromJson({
+      'v': 1,
+      'children': [
+        {'type': 'grid', 'children': parts},
+        {'type': 'split', 'main': parts, 'side': parts},
+        {
+          'type': 'split',
+          'main': [tile],
+          'side': [tile],
+        },
+      ],
+    });
+    for (final width in const [1200.0, 320.0, 1200.0]) {
+      await _pump(t, width, SurfaceView(surface));
+      expect(t.takeException(), isNull);
+      expect(find.text('Tile'), findsNWidgets(14));
+      expect(find.byType(EditableText), findsOneWidget);
+    }
   });
 
   testWidgets('a tappable tile sends its id, another one nothing', (t) async {

@@ -1,11 +1,9 @@
 // Cards of any height in rows that follow the room there is.
 
-import 'dart:math' as math;
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
+import 'card_plan.dart';
 import 'width_rows.dart';
 
 /// Lays cards out in rows by its own width, not the window's: one below the
@@ -45,65 +43,17 @@ class CardRows extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => WidthRows(
-    plan: _CardPlan(
-      [for (var i = 0; i < children.length; i++) wide.contains(i)],
-      minCardWidth,
-      gap,
+    plan: CardPlan(
+      [
+        for (var i = 0; i < children.length; i++)
+          wide.contains(i) ? CardPlace.wide : CardPlace.card,
+      ],
+      least: minCardWidth,
+      gap: gap,
     ),
     gap: gap,
     runGap: gap,
     level: true,
     children: children,
   );
-}
-
-const _pair = 2, _most = 3;
-
-class _CardPlan extends RowPlan {
-  const _CardPlan(this.wide, this.least, this.gap);
-  final List<bool> wide;
-  final double least, gap;
-
-  @override
-  int columns(double width) =>
-      ((width + gap) / (least + gap)).floor().clamp(1, _most);
-
-  // The cards between two wide ones fill rows of two; an odd one makes the
-  // last a row of three, or stands alone where three don't fit.
-  @override
-  List<List<int>> rows(int columns) {
-    final rows = <List<int>>[];
-    var run = <int>[];
-    void fill() {
-      var at = 0;
-      while (at < run.length) {
-        final left = run.length - at;
-        final take = left <= columns ? left : math.min(columns, _pair);
-        rows.add(run.sublist(at, at + take));
-        at += take;
-      }
-      run = [];
-    }
-
-    for (final (i, full) in wide.indexed) {
-      if (!full) {
-        run.add(i);
-        continue;
-      }
-      fill();
-      rows.add([i]);
-    }
-    fill();
-    return rows;
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      other is _CardPlan &&
-      listEquals(other.wide, wide) &&
-      other.least == least &&
-      other.gap == gap;
-
-  @override
-  int get hashCode => Object.hash(Object.hashAll(wide), least, gap);
 }

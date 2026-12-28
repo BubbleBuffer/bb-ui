@@ -12,11 +12,9 @@ import 'package:flutter/widgets.dart';
 abstract class RowPlan {
   const RowPlan();
 
-  /// How many children can stand side by side in [width].
-  int columns(double width);
-
-  /// The children of every row, as their indexes and in their own order.
-  List<List<int>> rows(int columns);
+  /// The children of every row where there is [room], as their indexes and in
+  /// their own order. Less room never gives longer rows.
+  List<List<int>> rows(double room);
 
   /// The share of a row's width a child gets.
   int share(int child) => 1;
@@ -24,8 +22,8 @@ abstract class RowPlan {
 
 /// Lays [children] out in the rows of [plan].
 ///
-/// The last arrangement stays until the room fits another one by
-/// [RenderWidthRows.slack], so neither a slow drag past a threshold nor a
+/// Rows get shorter as soon as they have to, and longer only with
+/// [RenderWidthRows.slack] to spare, so neither a slow drag past a threshold nor a
 /// scrollbar that appears makes the rows jump back and forth.
 ///
 /// Focus goes through one child before the next, and so does a screen reader.
@@ -87,8 +85,8 @@ class RenderWidthRows extends RenderBox
     required this._direction,
   });
 
-  /// How much more room than it needs an arrangement with more columns gets
-  /// before it replaces one with fewer. Wider than a scrollbar.
+  /// How much more room than they need longer rows get before they replace
+  /// shorter ones. Wider than a scrollbar.
   static const slack = 24.0;
 
   RowPlan _plan;
@@ -126,14 +124,15 @@ class RenderWidthRows extends RenderBox
     markNeedsLayout();
   }
 
-  /// The columns of the last layout; null before the first.
-  int? _columns;
+  /// The room the last layout planned with; null before the first.
+  double? _room;
 
-  int _columnsFor(double width) {
-    final fits = _plan.columns(width);
-    final last = _columns;
-    if (last == null || fits <= last) return fits;
-    return math.max(last, _plan.columns(width - slack));
+  /// The room to plan with at [width]: follows a narrower width at once and a
+  /// wider one [slack] behind.
+  double _roomFor(double width) {
+    final last = _room;
+    if (last == null || width <= last) return width;
+    return math.max(last, width - slack);
   }
 
   @override
@@ -144,7 +143,7 @@ class RenderWidthRows extends RenderBox
   /// Every row's children, each with its width.
   Iterable<List<(RenderBox, double)>> _rows(double width) sync* {
     final children = getChildrenAsList();
-    for (final row in _plan.rows(_columnsFor(width))) {
+    for (final row in _plan.rows(_roomFor(width))) {
       final room = width - _gap * (row.length - 1);
       final shares = row.fold(0, (sum, i) => sum + _plan.share(i));
       yield [
@@ -210,7 +209,7 @@ class RenderWidthRows extends RenderBox
   void performLayout() {
     assert(constraints.hasBoundedWidth, 'These rows need a bounded width.');
     final width = constraints.maxWidth;
-    _columns = _columnsFor(width);
+    _room = _roomFor(width);
     var top = 0.0;
     for (final (at, row) in _rows(width).indexed) {
       if (at > 0) top += _runGap;

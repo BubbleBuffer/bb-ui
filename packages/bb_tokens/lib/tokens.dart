@@ -528,6 +528,9 @@ abstract final class Alpha {
 
 /// Widths of floating, side and centred surfaces.
 abstract final class Widths {
+  /// The least width of a number that shares its row with other numbers.
+  static const double stat = 140;
+
   /// The least width of a tile in a grid.
   static const double tile = 200;
   static const double popover = 220;

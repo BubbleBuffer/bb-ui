@@ -3,6 +3,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart' show RenderFlex;
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
@@ -17,7 +18,7 @@ import '../fields/settings_fields.dart';
 import '../foundation/pressable.dart';
 import '../foundation/tone_scope.dart';
 import '../icons/icons.dart';
-import '../layout/card_rows.dart';
+import '../layout/card_plan.dart';
 import '../layout/layout.dart';
 import '../layout/lines.dart';
 import '../layout/width_rows.dart';
@@ -233,24 +234,37 @@ List<Widget> _cardParts(BuildContext context, CardNode node) {
   return children;
 }
 
+// The parts with a frame of their own.
+bool _framed(SurfaceNode node) =>
+    node is CardNode ||
+    node is StatNode ||
+    node is TileNode ||
+    node is ListNode ||
+    node is TableNode ||
+    node is ChecklistNode;
+
 // The nodes in rows by the room there is. A part with a frame is as high as its
 // row; any other keeps its height, at the top.
-Widget _grid(BuildContext context, GridNode node) => CardRows(
+Widget _grid(BuildContext context, GridNode node) => WidthRows(
+  plan: CardPlan(
+    [
+      for (final child in node.children)
+        switch (child) {
+          CardNode(wide: true) || TileNode(wide: true) => CardPlace.wide,
+          StatNode() => CardPlace.number,
+          _ => CardPlace.card,
+        },
+    ],
+    least: Widths.card,
+    gap: Space.md,
+  ),
   gap: Space.md,
-  wide: {
-    for (final (i, child) in node.children.indexed)
-      if (child case CardNode(wide: true) || TileNode(wide: true)) i,
-  },
+  runGap: Space.md,
+  level: true,
   children: [
     for (final child in node.children)
-      if (child
-          case CardNode() ||
-              StatNode() ||
-              TileNode() ||
-              ListNode() ||
-              TableNode() ||
-              ChecklistNode())
-        _slot(_buildNode(context, child))
+      if (_framed(child))
+        _buildNode(context, child)
       else
         Column(
           key: child is FieldNode ? _FieldKey(child.id) : null,
@@ -265,20 +279,57 @@ Widget _split(BuildContext context, SplitNode node) {
   final groups = [
     for (final nodes in [node.main, node.side])
       if (nodes.isNotEmpty)
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: _stack(context, nodes, surface: true),
-        ),
+        _Group(children: _stack(context, nodes, surface: true)),
   ];
   return WidthRows(
     plan: _SplitPlan(groups.length),
     gap: Space.md,
     // A section brings no space of its own when it comes first.
     runGap: node.side.firstOrNull is SectionNode ? Space.xl : Space.md,
-    level: false,
+    // Two frames beside each other end together.
+    level: [
+      node.main,
+      node.side,
+    ].every((nodes) => nodes.length == 1 && _framed(nodes.single)),
     children: groups,
   );
+}
+
+// The nodes of one side. The same widget for one node as for several, so a
+// draft stays when a new description adds one.
+class _Group extends Column {
+  const _Group({required super.children})
+    : super(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+      );
+
+  @override
+  RenderFlex createRenderObject(BuildContext context) => _RenderGroup(
+    direction: direction,
+    mainAxisSize: mainAxisSize,
+    crossAxisAlignment: crossAxisAlignment,
+    textDirection: getEffectiveTextDirection(context),
+  );
+}
+
+// A column whose only child fills the least height it is given.
+class _RenderGroup extends RenderFlex {
+  _RenderGroup({
+    super.direction,
+    super.mainAxisSize,
+    super.crossAxisAlignment,
+    super.textDirection,
+  });
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    final only = firstChild;
+    if (only == null || only != lastChild) return;
+    if (only.size.height >= constraints.minHeight) return;
+    only.layout(constraints, parentUsesSize: true);
+  }
 }
 
 // The main group has three fifths of the room, once the other one's two fifths
@@ -290,13 +341,9 @@ class _SplitPlan extends RowPlan {
   static const _main = 3, _side = 2;
 
   @override
-  int columns(double width) =>
-      (width - Space.md) * _side / (_main + _side) >= Widths.card ? count : 1;
-
-  @override
-  List<List<int>> rows(int columns) {
+  List<List<int>> rows(double room) {
     final all = [for (var i = 0; i < count; i++) i];
-    return columns > 1
+    return (room - Space.md) * _side / (_main + _side) >= Widths.card
         ? [all]
         : [
             for (final i in all) [i],
@@ -354,9 +401,13 @@ Widget _stat(BuildContext context, StatNode node) => MergeSemantics(
             if (node.status == null)
               value
             else
-              InlineOrStacked(
-                main: value,
-                trailing: _status(context, node.status!),
+              // Beside the value only where that stays on one line.
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: Space.md,
+                runSpacing: Space.sm,
+                children: [value, _status(context, node.status!)],
               ),
             if (node.detail != null)
               Text(
@@ -391,17 +442,19 @@ Widget _tile(BuildContext context, TileNode node) {
     ),
   );
   if (!node.tappable) {
-    return KeyedSubtree(
-      key: ValueKey(node.id),
-      child: _box(
-        context,
-        tone: node.tone,
-        color: node.selected ? selected : null,
-        [Padding(padding: const EdgeInsets.all(Space.md), child: content)],
+    return _slot(
+      KeyedSubtree(
+        key: ValueKey(node.id),
+        child: _box(
+          context,
+          tone: node.tone,
+          color: node.selected ? selected : null,
+          [Padding(padding: const EdgeInsets.all(Space.md), child: content)],
+        ),
       ),
     );
   }
-  return Pressable(
+  final button = Pressable(
     key: ValueKey(node.id),
     intent: SurfaceIntent(node.id),
     control: Pressable,
@@ -421,6 +474,7 @@ Widget _tile(BuildContext context, TileNode node) {
     builder: (context, state) =>
         Opacity(opacity: state.enabled ? 1 : Alpha.muted, child: content),
   );
+  return _slot(button);
 }
 
 Widget _list(BuildContext context, ListNode node) {
