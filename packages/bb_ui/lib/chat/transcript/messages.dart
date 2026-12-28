@@ -278,19 +278,27 @@ class AssistantProse extends StatelessWidget {
     super.key,
     this.renderer = const LeanMarkdownRenderer(),
     this.onLinkTap,
+    this.onPathTap,
   });
 
   final AssistantMessage message;
   final MarkdownRenderer renderer;
   final ValueChanged<String>? onLinkTap;
 
+  /// An inline code span that is a file path was pressed: its path and line.
+  final void Function(String path, int? line)? onPathTap;
+
   @override
-  Widget build(BuildContext context) => renderer.build(
-    context,
-    message.markdown,
-    streaming: message.streaming,
-    onLinkTap: onLinkTap,
-  );
+  Widget build(BuildContext context) {
+    final prose = renderer.build(
+      context,
+      message.markdown,
+      streaming: message.streaming,
+      onLinkTap: onLinkTap,
+    );
+    final tap = onPathTap;
+    return tap == null ? prose : PathTapScope(onPathTap: tap, child: prose);
+  }
 }
 
 /// A system line: small, centred, faint ("Context compacted").

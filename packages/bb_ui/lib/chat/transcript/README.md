@@ -53,6 +53,9 @@ callbacks, never a backend.
 - Hosts compose the plan (`PlanChecklist(snapshot.plan)`) and the interrupted
   notice (`InterruptedNotice`, from `RunInfo.outcome`) through
   `TranscriptList.leading` / `trailing`.
+- With `TranscriptActions.onPathTap`, inline code that parses as a file path
+  (`parseFilePath`) is a focusable link calling `(path, line)`. Fenced code
+  blocks are unchanged.
 - A control whose callback is missing is not drawn.
 
 Add a widget here as its own file, export it from `transcript.dart`, and add

@@ -13,9 +13,11 @@ import 'compositions_harness.dart';
 Widget _bench(
   ScriptedBackend backend,
   ManualClock clock, {
+  Key? key,
   WorkspaceController? workspace,
   bool workspaceShown = false,
 }) => AgentWorkbench(
+  key: key,
   backend: backend,
   initialChatId: quotaChatId,
   workspaceName: 'BubblePaw-base',
@@ -350,6 +352,74 @@ void main() {
       await _settle(tester);
       expect(find.byType(AgentWorkspace), findsOneWidget);
       expect(find.byType(AgentChatPane), findsOneWidget);
+    });
+
+    testWidgets('controller show and hide drive the workspace, expanded', (
+      tester,
+    ) async {
+      final s = await playedBackend(tester);
+      final ws = WorkspaceController(sampleLayout());
+      // Requested before a workbench is attached: the last request counts.
+      ws.show();
+      await pumpApp(
+        tester,
+        _bench(s.backend, s.clock, workspace: ws),
+        width: 1600,
+        height: 900,
+      );
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsOneWidget);
+      ws.hide();
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsNothing);
+      ws.show();
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsOneWidget);
+
+      // Closing with the header button uses up the request; a new workbench
+      // on the same controller does not reopen it.
+      await tester.tap(find.byKey(const ValueKey('header-workspace')));
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsNothing);
+      await pumpApp(
+        tester,
+        _bench(s.backend, s.clock, workspace: ws, key: UniqueKey()),
+        width: 1600,
+        height: 900,
+      );
+      await _settle(tester);
+      expect(find.byType(AgentWorkspace), findsNothing);
+    });
+
+    testWidgets('controller show and hide drive the compact sheet', (
+      tester,
+    ) async {
+      final s = await playedBackend(tester);
+      final ws = WorkspaceController(sampleLayout());
+      ws.show();
+      await pumpApp(
+        tester,
+        _bench(s.backend, s.clock, workspace: ws),
+        width: 390,
+        height: 800,
+      );
+      await _settle(tester);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isTrue,
+      );
+      ws.hide();
+      await _settle(tester);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isFalse,
+      );
+      ws.show();
+      await _settle(tester);
+      expect(
+        tester.widget<AgentWorkspace>(find.byType(AgentWorkspace)).open,
+        isTrue,
+      );
     });
   });
 }

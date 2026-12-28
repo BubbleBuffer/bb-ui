@@ -45,6 +45,7 @@ class TranscriptActions {
     this.onOpenOutput,
     this.onOpenChild,
     this.onLinkTap,
+    this.onPathTap,
     this.onRefTap,
     this.onViewContext,
     this.onAnswerChildQuestion,
@@ -82,6 +83,9 @@ class TranscriptActions {
 
   /// A markdown link was tapped.
   final ValueChanged<String>? onLinkTap;
+
+  /// An inline code span that is a file path was pressed: its path and line.
+  final void Function(String path, int? line)? onPathTap;
 
   /// A context chip of a user message was tapped.
   final ValueChanged<KitRef>? onRefTap;
@@ -173,6 +177,7 @@ class TranscriptItemView extends StatelessWidget {
       m,
       renderer: actions.markdown,
       onLinkTap: actions.onLinkTap,
+      onPathTap: actions.onPathTap,
     ),
     final SystemLine l => SystemLineView(l),
     final NoticeLine l => NoticeLineView(l),

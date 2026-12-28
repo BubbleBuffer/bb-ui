@@ -79,6 +79,7 @@ The other five shots show the same layout at other sizes and states.
 - The + menu is a bb-ui popover (`showPopover` with a `MenuList`, key `wp-menu`; its barrier and Escape are the route's) that lists `kinds` (`wp-menu-<kind id>`). Choosing one adds a pane of that kind beside the pane the menu opened from (`besideLeaf`).
 - Keyboard: Escape cancels an active dock drag or a divider drag (the workspace has a focus node for these keys); it also closes an open + menu, which is a popover route. The workspace needs a `Navigator` above it for that menu.
 - Pane state: all pane contents sit in one flat stack keyed by tab id (`wp-content-<tab id>`), so a pane keeps its state when it is docked elsewhere or collapsed.
+- Unsaved tabs: a `WorkspaceTab` with `unsaved: true` shows an accent dot before its title and reads "<title>, unsaved" to a screen reader. `updateTab` changes it without rebuilding the pane's state.
 
 ## Theme roles
 
@@ -99,7 +100,7 @@ Expanded: tree. Medium: tabbed column. Compact: sheet. The class follows the nea
 
 ## Layout model and controller
 
-`WorkspaceController` holds a `WorkspaceLayout` and notifies on each change. Its operations are `addPane`, `addTab`, `split`, `closeTab`, `closeLeaf`, `activate`, `dock`, `resize`, `evenSplit`, `collapse`, `restore`, `unfold`, `toggleCollapse`, `maximise`, `unmaximise` and `toggleMaximise`. No-op operations do not notify. `toJson`, `encode` and `decode` (and `WorkspaceController.fromJson`) save and restore the layout as JSON, so a host can persist it.
+`WorkspaceController` holds a `WorkspaceLayout` and notifies on each change. Its operations are `addPane`, `addTab`, `split`, `closeTab`, `closeLeaf`, `activate`, `updateTab`, `dock`, `resize`, `evenSplit`, `collapse`, `restore`, `unfold`, `toggleCollapse`, `maximise`, `unmaximise` and `toggleMaximise`. No-op operations do not notify. `show()` and `hide()` ask an attached `AgentWorkbench` to show or hide the workspace, as its header button does; `takeShownRequest()` returns and clears the pending request, so a request made before a workbench is attached is applied once by the first workbench that takes it. `updateTab(tabId, title:, unsaved:)` changes a tab's title or unsaved mark; an unknown id does nothing. `toJson`, `encode` and `decode` (and `WorkspaceController.fromJson`) save and restore the layout as JSON, so a host can persist it; the title is saved, `unsaved` is not.
 
 `layoutWorkspace` (in `workspace_geometry.dart`) places a layout in a size and returns a `WorkspaceGeometry`: the rectangles of nodes and leaves, the dividers and the edge tabs. `WorkspaceMetrics` holds the minimum pane size, the divider thickness and the edge tab size used for it.
 
@@ -121,6 +122,6 @@ Expanded: tree. Medium: tabbed column. Compact: sheet. The class follows the nea
 - `WorkspaceController` (`workspace_controller.dart`): the holder and the operations above.
 - `WorkspaceLayout` (`workspace_model.dart`): the immutable layout (`root`, `maximised`, `front`), with the operations (`addPane`, `dock`, `resize`, `collapse`, `maximise` and so on) and `toJson` and `fromJson`.
 - `WorkspaceNode`, with `WorkspaceLeaf` (a pane: tabs and an active tab) and `WorkspaceSplit` (a split: an axis, children and weights). A split's children may be collapsed.
-- `WorkspaceTab` (`id`, `kind`, `title`), `SplitAxis` (`row`, `column`), `DockSide` (`left`, `right`, `top`, `bottom`), `DockZone` (the four sides and `center`) and `DockTarget` (a leaf and a zone, or an outer edge).
+- `WorkspaceTab` (`id`, `kind`, `title`, `unsaved`), `SplitAxis` (`row`, `column`), `DockSide` (`left`, `right`, `top`, `bottom`), `DockZone` (the four sides and `center`) and `DockTarget` (a leaf and a zone, or an outer edge).
 - `WorkspaceKind`, `WorkspacePaneBuilder` and `WorkspaceIcons` (`agent_workspace.dart`).
 - `WorkspaceGeometry`, `DividerSpec`, `EdgeTabSpec`, `WorkspaceMetrics` and `layoutWorkspace` (`workspace_geometry.dart`).
