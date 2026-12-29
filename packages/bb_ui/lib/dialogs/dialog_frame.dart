@@ -53,7 +53,7 @@ class DialogFrame extends StatelessWidget {
     required this.title,
     this.step = '',
     required this.body,
-    required this.footer,
+    this.footer,
   });
   final String title;
 
@@ -63,7 +63,9 @@ class DialogFrame extends StatelessWidget {
 
   /// Under each other, at the full width.
   final List<Widget> body;
-  final Widget footer;
+
+  /// The buttons under the body; null leaves only the space below it.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -141,15 +143,17 @@ class DialogFrame extends StatelessWidget {
             children: body,
           ),
         ),
-        foot: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            Space.xl,
-            Space.sm,
-            Space.xl,
-            Space.lg,
-          ),
-          child: footer,
-        ),
+        foot: footer == null
+            ? const Gap(Space.lg)
+            : Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.xl,
+                  Space.sm,
+                  Space.xl,
+                  Space.lg,
+                ),
+                child: footer,
+              ),
       ),
     );
   }
