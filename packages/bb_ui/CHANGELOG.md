@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.1
+
+- `DeviceRow`: the icon on an `accent` tile keeps one colour, so in the light
+  theme its details no longer disappear into the tile.
+
 ## 0.52.0
 
 Nothing changes without a call.

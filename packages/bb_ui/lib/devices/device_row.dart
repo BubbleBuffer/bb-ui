@@ -70,6 +70,7 @@ class DeviceRow extends StatelessWidget {
               : selected
               ? c.bgPrimary
               : c.iconSecondary,
+          mono: accent,
         ),
       ),
     );
