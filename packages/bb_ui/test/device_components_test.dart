@@ -549,6 +549,47 @@ void main() {
     expect(find.byType(EdgeStripButton), findsNWidgets(2));
   });
 
+  testWidgets('a strip button without a label shows its name on a long press', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const EdgeStrip.docked(
+        items: [
+          EdgeStripButton(
+            icon: Ico.settings,
+            semanticLabel: 'Settings',
+            intent: Ping('settings'),
+          ),
+        ],
+      ),
+    );
+    expect(find.text('Settings'), findsNothing);
+    await tester.longPress(find.byType(EdgeStripButton));
+    await tester.pump(Motion.standard);
+    expect(find.text('Settings'), findsOneWidget);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('MetricsPanel has a close button when it gets an intent', (
+    tester,
+  ) async {
+    final hits = <Object?>[];
+    Widget panel(Intent? intent) => Answer(
+      onPing: (ping) => hits.add(ping.tag),
+      child: MetricsPanel(
+        title: 'Stream',
+        metrics: const [Metric('Delay', '12 ms')],
+        intent: intent,
+      ),
+    );
+    await _pump(tester, panel(null));
+    expect(find.byType(Button), findsNothing);
+    await _pump(tester, panel(const Ping('close')));
+    await tester.tap(find.byType(Button));
+    expect(hits, ['close']);
+  });
+
   testWidgets('StatusPill leads with an icon', (tester) async {
     await _pump(
       tester,

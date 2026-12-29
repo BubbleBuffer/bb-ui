@@ -674,7 +674,7 @@ everything else, so the dark theme is the whole of a dark-first product.
   scrolls sideways, with arrows at both ends; `pinLast` keeps the last group in view);
   `EdgeStrip.docked` is the bar along the bottom edge of a phone, with room
   `below` for a row of keys; `MetricsPanel` with `Sparkline`
-  shows live numbers; `DisplayPicker` draws the screens of a machine to scale
+  shows live numbers (`intent` gives it a close button); `DisplayPicker` draws the screens of a machine to scale
   as a map and a list, and the number keys 1 to 9 pick one.
 
 - On-screen keys: `KeyButton` runs its `intent` on a tap. With `repeats` it runs
