@@ -577,7 +577,10 @@ void main() {
     const action = Key('action');
     await _pump(
       tester,
-      const SectionHeader('Devices', trailing: SizedBox(key: action, height: 80)),
+      const SectionHeader(
+        'Devices',
+        trailing: SizedBox(key: action, height: 80),
+      ),
     );
     expect(
       tester.getCenter(find.text('Devices')).dy,
