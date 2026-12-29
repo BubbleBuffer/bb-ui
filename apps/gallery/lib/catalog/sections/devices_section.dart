@@ -67,6 +67,40 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
           ),
         ),
       ),
+      Example(
+        'Framed',
+        SizedBox(
+          width: Widths.sheet,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: Space.sm,
+            children: [
+              DeviceRow(
+                icon: Ico.monitorPlay,
+                title: 'Studio PC',
+                status: const StatusPill('Online', kind: StatusKind.online),
+                meta: const ['Last used today'],
+                framed: true,
+                accent: true,
+                semanticLabel: 'Connect to Studio PC',
+                intent: pressed,
+                trailing: Button.icon(
+                  Ico.more,
+                  semanticLabel: 'Studio PC options',
+                  intent: pressed,
+                ),
+              ),
+              DeviceRow(
+                icon: Ico.laptop,
+                title: 'Laptop',
+                meta: const ['Last used yesterday'],
+                framed: true,
+                intent: pressed,
+              ),
+            ],
+          ),
+        ),
+      ),
       const Example(
         'No Action answers',
         SizedBox(
@@ -386,6 +420,7 @@ final devicesSection = CatalogSection('devices', 'Devices and session', [
         ),
       ),
       const Example('Docked, with keys', KeyBarSpecimen()),
+      const Example('Docked, labelled', KeyBarSpecimen(labelled: true)),
     ]),
     also: const ['EdgeStripButton'],
     summary:

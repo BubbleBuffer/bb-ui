@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../fields/fields.dart';
+import 'dialog_frame.dart';
 import 'dialog_stack.dart';
 import 'modal.dart';
 import 'sheet.dart';
@@ -137,6 +138,10 @@ class PickerSheet extends StatelessWidget {
 /// ([desktopWidth], [desktopHeight]; [shrink] fits the panel to its content).
 /// [desktopScroll] scrolls the content inside the panel. Completes with what
 /// the picker pops.
+///
+/// With a [title], [builder] returns only the content: the sheet, or a
+/// `DialogFrame` in the panel, has the title and the close button, scrolls the
+/// content and pads it, so [desktopScroll] has nothing to do.
 Future<T?> showPickerSheet<T>(
   BuildContext context,
   WidgetBuilder builder, {
@@ -145,11 +150,13 @@ Future<T?> showPickerSheet<T>(
   bool shrink = true,
   bool desktopScroll = false,
   double? sheetHeightFactor,
+  String? title,
 }) {
   if (context.windowSizeClass.isCompact) {
     return showSheet<T>(
       context,
       (ctx) => SheetSurface(
+        title: title,
         children: [
           sheetHeightFactor == null
               ? builder(ctx)
@@ -165,7 +172,9 @@ Future<T?> showPickerSheet<T>(
   }
   return showModalPanel<T>(
     context,
-    desktopScroll
+    title != null
+        ? (ctx) => DialogFrame(title: title, body: [builder(ctx)])
+        : desktopScroll
         ? (ctx) => SingleChildScrollView(child: builder(ctx))
         : builder,
     width: desktopWidth,

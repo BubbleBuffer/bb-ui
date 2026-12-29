@@ -15,6 +15,8 @@ import '../foundation/pressable.dart';
 /// [trailing] is the row's action (a button or an overflow menu). The whole
 /// row taps when [intent] is set; the trailing widget takes its own taps.
 /// A [selected] row has the accent seam on its left edge and a raised tile.
+/// A [framed] row is a bordered block; [accent] draws its icon tile, and the
+/// border of a framed one, in the accent colour.
 class DeviceRow extends StatelessWidget {
   const DeviceRow({
     super.key,
@@ -25,6 +27,9 @@ class DeviceRow extends StatelessWidget {
     this.meta = const [],
     this.trailing,
     this.selected = false,
+    this.framed = false,
+    this.accent = false,
+    this.semanticLabel,
     this.intent,
   });
   final Ico icon;
@@ -34,6 +39,11 @@ class DeviceRow extends StatelessWidget {
   final List<String> meta;
   final Widget? trailing;
   final bool selected;
+  final bool framed;
+  final bool accent;
+
+  /// Read instead of the [title]; the rest of the row is read as it is.
+  final String? semanticLabel;
   final Intent? intent;
 
   @override
@@ -44,14 +54,22 @@ class DeviceRow extends StatelessWidget {
       width: Sizes.tile,
       height: Sizes.tile,
       decoration: BlockDecoration(
-        color: selected ? c.textPrimary : c.bgHover,
+        color: accent
+            ? c.accent
+            : selected
+            ? c.textPrimary
+            : c.bgHover,
         borderRadius: context.shape.field,
       ),
       child: Center(
         child: Icon20(
           icon,
           size: IconSize.xl,
-          color: selected ? c.bgPrimary : c.iconSecondary,
+          color: accent
+              ? c.onAccent
+              : selected
+              ? c.bgPrimary
+              : c.iconSecondary,
         ),
       ),
     );
@@ -64,7 +82,11 @@ class DeviceRow extends StatelessWidget {
           runSpacing: Space.xxs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(title, style: tsDisplay(context.type.title, c.textPrimary)),
+            Text(
+              title,
+              semanticsLabel: semanticLabel,
+              style: tsDisplay(context.type.title, c.textPrimary),
+            ),
             ?status,
           ],
         ),
@@ -95,6 +117,9 @@ class DeviceRow extends StatelessWidget {
         ],
       ],
     );
+    // A framed row keeps its own fill under the hover and press washes.
+    Color? over(Color wash) =>
+        framed ? Color.alphaBlend(wash, c.bgElevated) : null;
     return Stack(
       children: [
         Pressable(
@@ -105,8 +130,17 @@ class DeviceRow extends StatelessWidget {
           label: title,
           icon: icon,
           selected: selected,
-          selectedColor: c.bgHover,
-          borderRadius: context.shape.ctl,
+          selectedColor: over(c.bgHover) ?? c.bgHover,
+          hoverBackground: over(c.bgHover),
+          pressedBackground: over(c.bgPressed),
+          background: framed ? c.bgElevated : null,
+          border: framed
+              ? Border.all(
+                  color: accent ? c.accent : c.edge,
+                  width: Stroke.hair,
+                )
+              : null,
+          borderRadius: framed ? context.shape.panel : context.shape.ctl,
           padding: const EdgeInsets.fromLTRB(
             Space.lg,
             Space.md,

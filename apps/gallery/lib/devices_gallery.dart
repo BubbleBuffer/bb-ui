@@ -128,6 +128,8 @@ class _DevicesGalleryState extends State<DevicesGallery> {
           title: 'DESKTOP-K9TR',
           status: const StatusPill('Hosting', kind: StatusKind.active),
           meta: const ['Pixel 8 connected', 'Admin mode off'],
+          framed: true,
+          accent: true,
           trailing: Button.quiet(
             label: 'Manage',
             icon: Ico.settings,

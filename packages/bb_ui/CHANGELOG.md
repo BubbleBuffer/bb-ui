@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.52.0
+
+Nothing changes without a call.
+
+- `EdgeStrip.docked(labelled: true)` shows each button's label under its icon in equally wide items; `above` puts a widget over the controls on the same surface.
+- `DeviceRow.framed` draws the row as a bordered block, `accent` marks its icon tile and border in the accent colour, and `semanticLabel` is read instead of the title.
+- `SheetSurface.title` adds a title and a close button that stay in view while the content scrolls. `showPickerSheet(title:)` does the same on a phone and shows a `DialogFrame` with that title on a wider window.
+
 ## 0.51.1
 
 - `SectionHeader` without a subtitle centers its title beside a taller action.

@@ -11,8 +11,12 @@ import 'ping_support.dart';
 const _phone = Size(360, 640);
 const _homeIndicator = 24.0;
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
-  tester.view.physicalSize = _phone;
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Size size = _phone,
+}) async {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -135,6 +139,59 @@ void main() {
     expect(field.hasPrimaryFocus, isTrue);
     // On Linux a tap beside a text field takes its focus.
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
+  testWidgets('a labelled bar gives its items equal widths across the phone, '
+      'names under the icons and above over them', (tester) async {
+    final semantics = tester.ensureSemantics();
+    const names = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+    final hits = <Object?>[];
+    const width = 390.0;
+    await _pump(
+      tester,
+      size: const Size(width, 640),
+      Answer(
+        onPing: (ping) => hits.add(ping.tag),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: EdgeStrip.docked(
+            labelled: true,
+            pinLast: true,
+            above: const Text('Above'),
+            items: [
+              for (final name in names)
+                EdgeStripButton(
+                  icon: Ico.keyboard,
+                  label: name,
+                  semanticLabel: 'Open $name',
+                  intent: Ping(name),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    // The first frame already shows a bar that fits.
+    final opacity = find.descendant(
+      of: find.byType(EdgeStrip),
+      matching: find.byWidgetPredicate((w) => w is Opacity && w.opacity == 0),
+    );
+    expect(opacity, findsNothing);
+    await tester.pump();
+    final buttons = find.byType(EdgeStripButton);
+    for (var i = 0; i < names.length; i++) {
+      expect(tester.getSize(buttons.at(i)).width, width / names.length);
+      expect(find.text(names[i]), findsOneWidget);
+    }
+    expect(tester.getRect(buttons.last).right, width);
+    expect(find.bySemanticsLabel('Scroll controls right'), findsNothing);
+    expect(
+      tester.getRect(find.text('Above')).bottom,
+      lessThanOrEqualTo(tester.getRect(buttons.first).top),
+    );
+    await tester.tap(find.bySemanticsLabel('Open Six'));
+    expect(hits, ['Six']);
+    semantics.dispose();
+  });
 
   testWidgets('a latch key goes off, once, locked, and locks on a long press', (
     tester,
