@@ -386,10 +386,7 @@ class _EdgeStripState extends State<EdgeStrip> {
                   if (labelled)
                     controls()
                   else
-                    SizedBox(
-                      height: ControlSize.xxl.height,
-                      child: controls(),
-                    ),
+                    SizedBox(height: ControlSize.xxl.height, child: controls()),
                   if (below != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
@@ -688,9 +685,8 @@ class EdgeStripButton extends StatelessWidget {
               label!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              textScaler: MediaQuery.textScalerOf(
-                context,
-              ).clamp(maxScaleFactor: _maxLabelScale),
+              textScaler: MediaQuery.textScalerOf(context)
+                  .clamp(maxScaleFactor: _maxLabelScale),
               style: ts(
                 context.type.uiSmall,
                 signal

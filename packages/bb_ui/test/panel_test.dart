@@ -129,9 +129,8 @@ void main() {
 
   testWidgets('a titled picker keeps its title and close button in view, '
       'as a sheet and as a dialog', (t) async {
-    Widget rows(BuildContext _) => Column(
-      children: [for (var i = 0; i < 80; i++) Text('Row $i')],
-    );
+    Widget rows(BuildContext _) =>
+        Column(children: [for (var i = 0; i < 80; i++) Text('Row $i')]);
     for (final size in [phone, desktop]) {
       await pump(t, size);
       showPickerSheet<void>(page, rows, title: 'Files');

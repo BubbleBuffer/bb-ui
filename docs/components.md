@@ -1049,6 +1049,13 @@ Also: SheetHeader, SheetItem, showSheet
   <img src="../apps/gallery/test/goldens/components/SheetSurface/sheet_light.png" alt="SheetSurface, Sheet">
 </picture>
 
+#### Titled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/SheetSurface/titled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/SheetSurface/titled_light.png" alt="SheetSurface, Titled">
+</picture>
+
 #### Static
 
 <picture>
@@ -1987,6 +1994,13 @@ One row for a device in a list: its name, status, identifier and action.
   <img src="../apps/gallery/test/goldens/components/DeviceRow/hosting_light.png" alt="DeviceRow, Hosting">
 </picture>
 
+#### Framed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/DeviceRow/framed_dark.png">
+  <img src="../apps/gallery/test/goldens/components/DeviceRow/framed_light.png" alt="DeviceRow, Framed">
+</picture>
+
 #### No Action answers
 
 <picture>
@@ -2169,6 +2183,13 @@ Also: EdgeStripButton
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeStrip/docked-with-keys_dark.png">
   <img src="../apps/gallery/test/goldens/components/EdgeStrip/docked-with-keys_light.png" alt="EdgeStrip, Docked, with keys">
+</picture>
+
+#### Docked, labelled
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/EdgeStrip/docked-labelled_dark.png">
+  <img src="../apps/gallery/test/goldens/components/EdgeStrip/docked-labelled_light.png" alt="EdgeStrip, Docked, labelled">
 </picture>
 
 ### KeyButton
