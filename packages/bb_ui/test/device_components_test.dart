@@ -575,17 +575,23 @@ void main() {
     tester,
   ) async {
     final hits = <Object?>[];
-    Widget panel(Intent? intent) => Answer(
-      onPing: (ping) => hits.add(ping.tag),
-      child: MetricsPanel(
-        title: 'Stream',
-        metrics: const [Metric('Delay', '12 ms')],
-        intent: intent,
+    const metrics = [Metric('Delay', '12 ms')];
+    await _pump(
+      tester,
+      Answer(
+        onPing: (ping) => hits.add(ping.tag),
+        child: const Column(
+          children: [
+            MetricsPanel(title: 'Fixed', metrics: metrics),
+            MetricsPanel(
+              title: 'Stream',
+              metrics: metrics,
+              intent: Ping('close'),
+            ),
+          ],
+        ),
       ),
     );
-    await _pump(tester, panel(null));
-    expect(find.byType(Button), findsNothing);
-    await _pump(tester, panel(const Ping('close')));
     await tester.tap(find.byType(Button));
     expect(hits, ['close']);
   });
