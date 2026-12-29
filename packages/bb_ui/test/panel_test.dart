@@ -126,4 +126,31 @@ void main() {
     await t.pumpAndSettle();
     expect(name, 'Tower');
   });
+
+  testWidgets('a titled picker keeps its title and close button in view, '
+      'as a sheet and as a dialog', (t) async {
+    Widget rows(BuildContext _) =>
+        Column(children: [for (var i = 0; i < 80; i++) Text('Row $i')]);
+    for (final size in [phone, desktop]) {
+      await pump(t, size);
+      showPickerSheet<void>(page, rows, title: 'Files');
+      await t.pumpAndSettle();
+      expect(
+        find.byType(DialogFrame),
+        size == desktop ? findsOneWidget : findsNothing,
+      );
+      final title = t.getRect(find.text('Files'));
+      final close = find.byKey(const ValueKey('dialog-close'));
+      final closeAt = t.getRect(close);
+      final row = t.getTopLeft(find.text('Row 0'));
+      await t.drag(find.text('Row 5'), const Offset(0, -200));
+      await t.pumpAndSettle();
+      expect(t.getTopLeft(find.text('Row 0')).dy, lessThan(row.dy));
+      expect(t.getRect(find.text('Files')), title);
+      expect(t.getRect(close), closeAt);
+      await t.tap(close);
+      await t.pumpAndSettle();
+      expect(find.text('Files'), findsNothing);
+    }
+  });
 }

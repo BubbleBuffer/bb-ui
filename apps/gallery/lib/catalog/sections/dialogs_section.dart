@@ -419,6 +419,25 @@ final dialogsSection = CatalogSection('dialogs', 'Dialogs and sheets', [
         ),
       ),
       Example(
+        'Titled',
+        opener<String>(
+          'Titled',
+          (ctx) => showSheet<String>(
+            ctx,
+            (_) => const SheetSurface(
+              title: 'Files',
+              children: [
+                SheetItem(
+                  label: 'Copy link',
+                  icon: Ico.link,
+                  intent: PickIntent('Copied link'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      Example(
         'Static',
         Stage(
           width: Widths.dialog,

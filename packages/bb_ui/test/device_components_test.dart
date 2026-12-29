@@ -85,6 +85,41 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('an accent framed row and its trailing button are each reached '
+      'by name and tap their own', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final hits = <Object?>[];
+    await _pump(
+      tester,
+      Answer(
+        onPing: (ping) => hits.add(ping.tag),
+        child: const SizedBox(
+          width: 640,
+          child: DeviceRow(
+            icon: Ico.monitor,
+            title: 'Studio PC',
+            meta: ['Last mode Game'],
+            framed: true,
+            accent: true,
+            semanticLabel: 'Connect to Studio PC',
+            intent: Ping('row'),
+            trailing: Button.icon(
+              Ico.more,
+              semanticLabel: 'Options',
+              intent: Ping('more'),
+            ),
+          ),
+        ),
+      ),
+    );
+    final row = find.bySemanticsLabel(RegExp('Connect to Studio PC'));
+    expect(row, findsOneWidget);
+    await tester.tap(row);
+    await tester.tap(find.bySemanticsLabel('Options'));
+    expect(hits, ['row', 'more']);
+    semantics.dispose();
+  });
+
   testWidgets('buttons: disabled primary and secondary do not fire', (
     tester,
   ) async {

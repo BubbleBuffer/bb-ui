@@ -4,6 +4,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
+import '../buttons/buttons.dart';
 import '../icons/icons.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
@@ -98,14 +99,22 @@ Future<T?> showSheet<T>(BuildContext context, WidgetBuilder builder) =>
 
 /// The sheet's surface: rounded top, grab handle, drag down to close. The
 /// [children] scroll when they are taller than the sheet.
+///
+/// With a [title] the title and a close button, which sends a [DismissIntent],
+/// stay above the scrolling [children], which get the sheet's side padding.
+/// The sheet is announced by its title.
 class SheetSurface extends StatefulWidget {
   const SheetSurface({
     super.key,
     required this.children,
     this.footer,
     this.scroll,
+    this.title,
   });
   final List<Widget> children;
+
+  /// Names the sheet, above the [children].
+  final String? title;
 
   /// Scrolls the [children]; without one the sheet has its own.
   final ScrollController? scroll;
@@ -127,7 +136,8 @@ class _SheetSurfaceState extends State<SheetSurface> {
     // ignore: bb_lints/no_window_size
     final screen = MediaQuery.sizeOf(context);
     final safe = MediaQuery.paddingOf(context);
-    return Transform.translate(
+    final title = widget.title;
+    final sheet = Transform.translate(
       offset: Offset(0, _drag),
       child: GestureDetector(
         onVerticalDragUpdate: (d) =>
@@ -167,9 +177,44 @@ class _SheetSurfaceState extends State<SheetSurface> {
                 ),
               ),
               const Gap(Space.md),
+              if (title != null) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Layout.gutter,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            style: tsDisplay(
+                              context.type.h3,
+                              c.textPrimary,
+                              weight: Weight.displayStrong,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const Gap(Space.sm),
+                      const Button.icon(
+                        Ico.close,
+                        key: ValueKey('dialog-close'),
+                        semanticLabel: 'Close',
+                        intent: DismissIntent(),
+                      ),
+                    ],
+                  ),
+                ),
+                const Gap(Space.sm),
+              ],
               Flexible(
                 child: SingleChildScrollView(
                   controller: widget.scroll,
+                  padding: title == null
+                      ? null
+                      : const EdgeInsets.symmetric(horizontal: Layout.gutter),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -191,6 +236,14 @@ class _SheetSurfaceState extends State<SheetSurface> {
           ),
         ),
       ),
+    );
+    if (title == null) return sheet;
+    return Semantics(
+      scopesRoute: true,
+      namesRoute: true,
+      explicitChildNodes: true,
+      label: title,
+      child: sheet,
     );
   }
 }

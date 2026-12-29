@@ -14,9 +14,11 @@ const _functionKeys = [
   ['F7', 'F8', 'F9', 'F10', 'F11', 'F12'],
 ];
 
-/// A text field over a docked strip, with keys that say what they sent.
+/// A text field over a docked strip, with keys that say what they sent. A
+/// [labelled] strip names its buttons and has the modifiers over them.
 class KeyBarSpecimen extends StatefulWidget {
-  const KeyBarSpecimen({super.key});
+  const KeyBarSpecimen({super.key, this.labelled = false});
+  final bool labelled;
 
   @override
   State<KeyBarSpecimen> createState() => _KeyBarSpecimenState();
@@ -78,6 +80,7 @@ class _KeyBarSpecimenState extends State<KeyBarSpecimen> {
     builder: (anchor) => EdgeStripButton(
       key: ValueKey('open-$name'),
       icon: icon,
+      label: widget.labelled ? name : null,
       semanticLabel: name,
       menu: true,
       selected: _open == name,
@@ -121,6 +124,7 @@ class _KeyBarSpecimenState extends State<KeyBarSpecimen> {
             ),
           ),
           EdgeStrip.docked(
+            labelled: widget.labelled,
             items: [
               _item(
                 'Keys',
@@ -149,8 +153,21 @@ class _KeyBarSpecimenState extends State<KeyBarSpecimen> {
                   bottomRight: _key('PgDn', repeats: true),
                 ),
               ),
+              if (widget.labelled) ...[
+                EdgeStripButton(
+                  icon: Ico.folder,
+                  label: 'Files',
+                  intent: Run(() => _send('Files')),
+                ),
+                EdgeStripButton(
+                  icon: Ico.more,
+                  label: 'More',
+                  intent: Run(() => _send('More')),
+                ),
+              ],
             ],
-            below: _modifiers(),
+            above: widget.labelled ? _modifiers() : null,
+            below: widget.labelled ? null : _modifiers(),
           ),
         ],
       ),

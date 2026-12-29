@@ -1,6 +1,8 @@
 // Chrome at the edge of a full-screen surface: a small tab at rest and a strip
 // of grouped controls when open, hanging from the top or docked at the bottom.
 
+import 'dart:math' as math;
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
@@ -140,23 +142,36 @@ class EdgeTab extends StatelessWidget {
 /// upward: `showPopover(..., above: true, keepFocus: true)`. A tap on it leaves
 /// a text field and its on-screen keyboard as they are. Its colour runs on under
 /// what the system covers at the bottom edge (a home indicator).
+///
+/// With [labelled] each button shows its label under its icon, and the items
+/// share the width equally, at least `Sizes.dockItem` each.
 class EdgeStrip extends StatefulWidget {
   const EdgeStrip({super.key, required this.groups, this.pinLast = false})
     : docked = false,
-      below = null;
+      above = null,
+      below = null,
+      labelled = false;
 
   /// The bar along the bottom edge. Each of [items] is one control.
   const EdgeStrip.docked({
     super.key,
     required List<Widget> items,
     this.pinLast = false,
+    this.above,
     this.below,
+    this.labelled = false,
   }) : groups = items,
        docked = true;
   final List<Widget> groups;
 
   /// Whether it lies along the bottom edge instead of hanging from the top.
   final bool docked;
+
+  /// Something over the controls of a docked strip, on the same surface.
+  final Widget? above;
+
+  /// Whether the buttons of a docked strip show their names under their icons.
+  final bool labelled;
 
   /// Something under the controls of a docked strip, on the same surface, such
   /// as a `KeyPad` with one row of modifier keys above the keyboard.
@@ -244,7 +259,8 @@ class _EdgeStripState extends State<EdgeStrip> {
     final scrolls =
         _scroll.hasClients &&
         _scroll.position.hasContentDimensions &&
-        _scroll.position.maxScrollExtent > 0;
+        // Equal shares of the width can add up to a hair more than it.
+        _scroll.position.maxScrollExtent > _widthSlack;
     final atStart = !scrolls || _scroll.position.pixels <= 0;
     final atEnd =
         !scrolls || _scroll.position.pixels >= _scroll.position.maxScrollExtent;
@@ -252,15 +268,24 @@ class _EdgeStripState extends State<EdgeStrip> {
     final pin = widget.pinLast && groups.length > 1;
     final double padding = docked ? 0 : Space.xs;
     final double seamWidth = docked ? 0 : _seamWidth;
+    final above = widget.above;
     final below = widget.below;
+    final labelled = widget.labelled;
     Widget controls() => LayoutBuilder(
       builder: (context, box) {
+        // A labelled item's width is known before anything is measured.
+        final share = box.maxWidth / groups.length;
+        final itemWidth = labelled
+            ? math.max(share, Sizes.dockItem)
+            : share.clamp(Sizes.dockItem, ControlSize.xxl.height);
+        Widget slot(Widget item) =>
+            labelled ? SizedBox(width: itemWidth, child: item) : item;
+        final measured = labelled ? itemWidth : _pinnedWidth;
         // Until the pinned group is measured the layout may be wrong.
         // Hide that frame rather than let it jump.
-        final hide = widget.pinLast && _pinnedWidth == null;
+        final hide = widget.pinLast && measured == null;
         // The pinned group, its seam and the strip's padding come off the
         // width before the rest gets any.
-        final measured = _pinnedWidth;
         final room = box.maxWidth - padding * 2 - seamWidth - (measured ?? 0);
         final pinned = pin && (measured == null || room >= _minScrollWidth);
         final body = [
@@ -268,7 +293,7 @@ class _EdgeStripState extends State<EdgeStrip> {
             var i = 0;
             i < (pin ? groups.length - 1 : groups.length);
             i++
-          ) ...[if (i > 0 && !docked) const _Seam(), groups[i]],
+          ) ...[if (i > 0 && !docked) const _Seam(), slot(groups[i])],
         ];
         final row = Opacity(
           opacity: hide ? 0 : 1,
@@ -301,7 +326,10 @@ class _EdgeStripState extends State<EdgeStrip> {
                           ...body,
                           if (pin && !pinned) ...[
                             if (!docked) const _Seam(),
-                            _Natural(onWidth: _measured, child: groups.last),
+                            _Natural(
+                              onWidth: _measured,
+                              child: slot(groups.last),
+                            ),
                           ],
                         ],
                       ),
@@ -317,19 +345,13 @@ class _EdgeStripState extends State<EdgeStrip> {
                 ),
               if (pinned) ...[
                 if (!docked) const _Seam(),
-                _Natural(onWidth: _measured, child: groups.last),
+                _Natural(onWidth: _measured, child: slot(groups.last)),
               ],
             ],
           ),
         );
         if (!docked) return row;
-        return _Dock(
-          itemWidth: (box.maxWidth / groups.length).clamp(
-            Sizes.dockItem,
-            ControlSize.xxl.height,
-          ),
-          child: row,
-        );
+        return _Dock(itemWidth: itemWidth, labelled: labelled, child: row);
       },
     );
     if (docked) {
@@ -350,7 +372,21 @@ class _EdgeStripState extends State<EdgeStrip> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SizedBox(height: ControlSize.xxl.height, child: controls()),
+                  if (above != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.xs,
+                        Space.sm,
+                        Space.xs,
+                        Space.xs,
+                      ),
+                      child: above,
+                    ),
+                  // Labelled buttons set the height, which grows with text.
+                  if (labelled)
+                    controls()
+                  else
+                    SizedBox(height: ControlSize.xxl.height, child: controls()),
                   if (below != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
@@ -380,17 +416,28 @@ class _EdgeStripState extends State<EdgeStrip> {
   }
 }
 
-/// Tells the buttons of a docked strip how wide an icon is.
+/// Tells the buttons of a docked strip how wide an icon is, and whether it
+/// has its name under it.
 class _Dock extends InheritedWidget {
-  const _Dock({required this.itemWidth, required super.child});
+  const _Dock({
+    required this.itemWidth,
+    required this.labelled,
+    required super.child,
+  });
   final double itemWidth;
+  final bool labelled;
 
-  static double? itemWidthOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_Dock>()?.itemWidth;
+  static _Dock? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Dock>();
 
   @override
-  bool updateShouldNotify(_Dock old) => old.itemWidth != itemWidth;
+  bool updateShouldNotify(_Dock old) =>
+      old.itemWidth != itemWidth || old.labelled != labelled;
 }
+
+/// The most a label under an icon grows with the text size, so that names
+/// stay readable in a narrow slot.
+const _maxLabelScale = 1.3;
 
 /// The width of a [_Seam].
 const _seamWidth = Space.xxs * 2 + Stroke.hair + Space.hair * 2;
@@ -513,7 +560,8 @@ class _StripArrow extends StatelessWidget {
 /// opens a popover ([menu]). [selected] marks the one whose popover is open
 /// or whose state is on; [signal] draws the label in the accent colour for the
 /// live state ("Captured"). In a docked strip it has no chevron: the bar opens
-/// upward, and a screen reader hears whether a [menu] is open.
+/// upward, and a screen reader hears whether a [menu] is open. In a labelled
+/// one the [label] stands under the icon.
 class EdgeStripButton extends StatelessWidget {
   const EdgeStripButton({
     super.key,
@@ -542,8 +590,11 @@ class EdgeStripButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final ink = signal ? c.accentInk : c.textPrimary;
-    final dock = _Dock.itemWidthOf(context);
-    final iconOnly = dock != null && label == null;
+    final strip = _Dock.of(context);
+    final dock = strip?.itemWidth;
+    final labelled = strip?.labelled ?? false;
+    // In a labelled strip the slot gives the width.
+    final iconOnly = dock != null && label == null && !labelled;
     final control = Pressable(
       intent: intent,
       control: runtimeType,
@@ -559,46 +610,96 @@ class EdgeStripButton extends StatelessWidget {
       selectedColor: c.bgPressed,
       radius: Radii.md,
       padding: EdgeInsets.symmetric(
-        horizontal: iconOnly
+        horizontal: labelled
+            ? Space.hair
+            : iconOnly
             ? 0
             : label == null
             ? Space.xs
             : Space.md,
       ),
-      builder: (context, _) => SizedBox(
-        height: (dock == null ? ControlSize.md : ControlSize.xxl).height,
-        width: iconOnly ? dock : null,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon20(
-              icon,
-              size: dock == null ? IconSize.md : IconSize.lg,
-              color: signal ? c.accentInk : c.iconSecondary,
+      builder: (context, _) => labelled
+          ? _stacked(context)
+          : SizedBox(
+              height: (dock == null ? ControlSize.md : ControlSize.xxl).height,
+              width: iconOnly ? dock : null,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon20(
+                    icon,
+                    size: dock == null ? IconSize.md : IconSize.lg,
+                    color: signal ? c.accentInk : c.iconSecondary,
+                  ),
+                  if (label != null) ...[
+                    const Gap(Space.xs),
+                    Text(
+                      label!,
+                      style: ts(
+                        context.type.uiSmall,
+                        ink,
+                        weight: Weight.strong,
+                      ),
+                    ),
+                  ],
+                  if (menu && dock == null) ...[
+                    const Gap(Space.xxs),
+                    Icon20(
+                      selected ? Ico.chevronUp : Ico.chevronDown,
+                      size: IconSize.xs,
+                      color: c.iconTertiary,
+                    ),
+                  ],
+                ],
+              ),
             ),
-            if (label != null) ...[
-              const Gap(Space.xs),
-              Text(
-                label!,
-                style: ts(context.type.uiSmall, ink, weight: Weight.strong),
-              ),
-            ],
-            if (menu && dock == null) ...[
-              const Gap(Space.xxs),
-              Icon20(
-                selected ? Ico.chevronUp : Ico.chevronDown,
-                size: IconSize.xs,
-                color: c.iconTertiary,
-              ),
-            ],
-          ],
-        ),
-      ),
     );
     return Opacity(
       opacity: intentHandler(context, intent) == null ? Alpha.muted : 1,
       child: control,
+    );
+  }
+
+  /// The icon with the label under it.
+  Widget _stacked(BuildContext context) {
+    final c = context.colors;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: Sizes.dockLabelled),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon20(
+            icon,
+            size: IconSize.lg,
+            color: signal
+                ? c.accentInk
+                : selected
+                ? c.iconPrimary
+                : c.iconSecondary,
+          ),
+          if (label != null) ...[
+            const Gap(Space.xs),
+            Text(
+              label!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textScaler: MediaQuery.textScalerOf(context)
+                  .clamp(maxScaleFactor: _maxLabelScale),
+              style: ts(
+                context.type.uiSmall,
+                signal
+                    ? c.accentInk
+                    : selected
+                    ? c.textPrimary
+                    : c.textSecondary,
+                weight: Weight.strong,
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

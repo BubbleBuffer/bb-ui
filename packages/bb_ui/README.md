@@ -549,6 +549,8 @@ FileBrowser(
   one, so large text grows them instead of clipping.
 - Presentation follows the size class: a compact screen gets sheets instead
   of popovers, a full-screen command palette and full-width rows.
+  `showPickerSheet(title:)` is a sheet with that title and a close button there,
+  and a `DialogFrame` on a wider window (`SheetSurface.title`).
 
 The public library exports buttons, fields, hover/focus surfaces, icons, ruled
 lines, marked lists, menus, modals, pickers, reference chips, routing, search,
@@ -639,7 +641,9 @@ everything else, so the dark theme is the whole of a dark-first product.
   `icon:` leads with a glyph instead of the dot, and the quiet kinds keep a
   visible fill on dark bars.
 - `DeviceRow`: an icon tile, a name with a status, a monospace identifier, meta
-  facts and a trailing action. A `selected` row has the accent seam.
+  facts and a trailing action. A `selected` row has the accent seam. A `framed`
+  row is a bordered block, `accent` marks its tile and border, and
+  `semanticLabel` is read instead of the title.
   `DetailPanel` and `KeyValueRow` describe the selected item.
   `SectionHeader` and `SectionLabel` head a section.
 - Buttons: `Button` takes an `icon` from `Ico` and is drawn disabled while no
@@ -673,7 +677,8 @@ everything else, so the dark theme is the whole of a dark-first product.
   `EdgeStripButton`s hang from the top edge (a strip wider than its space
   scrolls sideways, with arrows at both ends; `pinLast` keeps the last group in view);
   `EdgeStrip.docked` is the bar along the bottom edge of a phone, with room
-  `below` for a row of keys; `MetricsPanel` with `Sparkline`
+  `above` or `below` for a row of keys, and with `labelled` each button's name
+  under its icon; `MetricsPanel` with `Sparkline`
   shows live numbers (`intent` gives it a close button); `DisplayPicker` draws the screens of a machine to scale
   as a map and a list, and the number keys 1 to 9 pick one.
 

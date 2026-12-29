@@ -178,6 +178,7 @@ Json _scales() => {
     'focusGap': Sizes.focusGap,
     'displayMap': Sizes.displayMap,
     'dockItem': Sizes.dockItem,
+    'dockLabelled': Sizes.dockLabelled,
     'arrowKeyWidth': Sizes.arrowKeyWidth,
     'arrowKeyHeight': Sizes.arrowKeyHeight,
     'latchDot': Sizes.latchDot,

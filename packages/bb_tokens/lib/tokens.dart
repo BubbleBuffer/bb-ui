@@ -686,6 +686,9 @@ abstract final class Sizes {
   /// where there is room.
   static const double dockItem = 40;
 
+  /// The least height of a docked strip's icon with its name under it.
+  static const double dockLabelled = 60;
+
   /// A key of an arrow pad, for a thumb that finds it without looking.
   static const double arrowKeyWidth = 56, arrowKeyHeight = 52;
 
