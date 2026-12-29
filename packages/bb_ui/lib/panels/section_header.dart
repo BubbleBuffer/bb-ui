@@ -52,7 +52,10 @@ class SectionHeader extends StatelessWidget {
     if (trailing == null) return text;
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.end,
+      // Level with the title; under a subtitle, level with the last line.
+      crossAxisAlignment: subtitle == null
+          ? WrapCrossAlignment.center
+          : WrapCrossAlignment.end,
       runSpacing: Space.md,
       children: [text, trailing!],
     );

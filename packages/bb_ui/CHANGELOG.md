@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.1
+
+- `SectionHeader` without a subtitle centers its title beside a taller action.
+
 ## 0.51.0
 
 - An `EdgeStripButton` without a label shows its `semanticLabel` as a tooltip, on touch after a long press.

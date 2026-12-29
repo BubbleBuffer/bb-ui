@@ -571,6 +571,23 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('SectionHeader centers its title beside a taller action', (
+    tester,
+  ) async {
+    const action = Key('action');
+    await _pump(
+      tester,
+      const SectionHeader(
+        'Devices',
+        trailing: SizedBox(key: action, height: 80),
+      ),
+    );
+    expect(
+      tester.getCenter(find.text('Devices')).dy,
+      moreOrLessEquals(tester.getCenter(find.byKey(action)).dy, epsilon: 1),
+    );
+  });
+
   testWidgets('MetricsPanel has a close button when it gets an intent', (
     tester,
   ) async {
