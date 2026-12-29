@@ -4,6 +4,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../buttons/buttons.dart';
+import '../icons/icons.dart';
 import '../tokens.dart';
 import '../layout/layout.dart';
 
@@ -131,6 +133,7 @@ class MetricsPanel extends StatelessWidget {
     this.trendCaption,
     this.trendValue,
     this.width = Widths.panel,
+    this.intent,
   });
   final String title;
   final String? hint;
@@ -138,6 +141,9 @@ class MetricsPanel extends StatelessWidget {
   final List<double> trend;
   final String? trendCaption, trendValue;
   final double width;
+
+  /// What the close button does; null draws no close button.
+  final Intent? intent;
 
   @override
   Widget build(BuildContext context) {
@@ -167,6 +173,13 @@ class MetricsPanel extends StatelessWidget {
               ),
               if (hint != null)
                 Text(hint!, style: mono.copyWith(color: c.textTertiary)),
+              if (intent != null)
+                Button.icon(
+                  Ico.close,
+                  glyph: IconSize.sm,
+                  semanticLabel: 'Close',
+                  intent: intent!,
+                ),
             ],
           ),
           if (trend.length > 1) ...[

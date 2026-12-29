@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.51.0
+
+- An `EdgeStripButton` without a label shows its `semanticLabel` as a tooltip, on touch after a long press.
+- `MetricsPanel.intent` gives the panel a close button.
+- `DialogFrame.footer` is optional.
+
 ## 0.50.0
 
 - `CodeEditor` turns off keyboard suggestions and auto-capitalisation.

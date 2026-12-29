@@ -528,7 +528,8 @@ class EdgeStripButton extends StatelessWidget {
   final Ico icon;
   final String? label;
 
-  /// Read instead of the [label]; the name of a button without one.
+  /// Read instead of the [label]; the name of a button without one, which also
+  /// shows it as a tooltip, on touch after a long press.
   final String? semanticLabel;
   final bool selected;
   final bool signal;
@@ -549,6 +550,7 @@ class EdgeStripButton extends StatelessWidget {
       controlKey: key,
       label: label,
       semanticLabel: semanticLabel ?? label,
+      tooltip: label == null ? semanticLabel : null,
       icon: icon,
       touchTarget: false,
       selected: selected,
