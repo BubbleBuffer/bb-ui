@@ -2,7 +2,6 @@
 CodePane # Abstract: what CodeView and CodeEditor share.
 DetailPanel
 InputBox
-MetricsPanel
 OneTimeCode
 PickerGroup
 QrFrame
