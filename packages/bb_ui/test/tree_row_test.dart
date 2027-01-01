@@ -35,6 +35,36 @@ Future<void> _pump(
 }
 
 void main() {
+  testWidgets('the chevron tells a screen reader it has the keyboard', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      TreeRow(
+        label: 'Group',
+        expanded: false,
+        chevronKey: const ValueKey('chevron'),
+        onToggleExpanded: () {},
+        intent: (press) => Ping(press),
+      ),
+    );
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pumpAndSettle();
+
+    expect(
+      t.getSemantics(find.byKey(const ValueKey('chevron'))),
+      isSemantics(
+        label: 'Expand Group',
+        isButton: true,
+        isFocused: true,
+        hasTapAction: true,
+      ),
+    );
+    handle.dispose();
+  });
+
   testWidgets('chevron tap toggles without selecting the row', (t) async {
     var expanded = false;
     var selected = 0;

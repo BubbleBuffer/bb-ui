@@ -1,0 +1,20 @@
+{
+  "component": "BlockCard",
+  "cases": [
+    {
+      "name": "cards",
+      "stage": [300, 260],
+      "child": {
+        "Column": {
+          "gap": 16,
+          "children": [
+            { "BlockCard": { "padding": 12, "child": { "Text": { "text": "As it comes" } } } },
+            { "BlockCard": { "padding": 12, "tone": "moss", "child": { "Text": { "text": "In a tone" } } } },
+            { "BlockCard": { "padding": 8, "depth": 0, "width": 180, "radius": 4, "color": "okBg", "child": { "Text": { "text": "Flat, set wide and coloured" } } } }
+          ]
+        }
+      }
+    },
+    { "name": "narrow", "stage": [200, 160], "themes": ["light"], "child": { "BlockCard": { "padding": 12, "child": { "Text": { "text": "Words that need more than one line of a narrow page" } } } } }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "component": "Spinner",
+  "cases": [
+    {
+      "name": "sizes",
+      "stage": [200, 100],
+      "child": { "Row": { "gap": 16, "children": [{ "Spinner": {} }, { "Spinner": { "size": "lg", "color": "accent" } }] } }
+    }
+  ]
+}

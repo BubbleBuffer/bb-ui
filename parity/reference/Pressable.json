@@ -1,0 +1,3705 @@
+{
+  "component": "Pressable",
+  "cases": {
+    "states": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              60.5,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60.5,
+              41
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              33.8,
+              41.5,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              54.3,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              54.3,
+              40
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.6,
+              35.3,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/Pressable/states.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              54.3,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              54.3,
+              40
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.6,
+              35.3,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/Pressable/states.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover go",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#f4efe7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.light.1-hover-go.png"
+      },
+      {
+        "frame": "2:press go",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#eeeae2ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              36.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.light.2-press-go.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "Go"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#f4efe7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.light.3-release.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/states.light.4-hover-off.png"
+      }
+    ],
+    "keyboard": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/keyboard.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/keyboard.dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/keyboard.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key Enter",
+        "theme": "light",
+        "log": [
+          "Go"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              57.7,
+              41
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              33.5,
+              34.4,
+              38.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/keyboard.light.2-key-Enter.png"
+      }
+    ],
+    "variants": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              43.3,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              67.8,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              81,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              65.9,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              61,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              56.9,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              148.6,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.3,
+              27.3,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              67.8,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.3,
+              51.8,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              81,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              129.8,
+              62,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.3,
+              49.9,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.3,
+              45,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.3,
+              40.9,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              327.3,
+              132.6,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              39,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              71,
+              60.2,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              118,
+              71.4,
+              38
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              58.4,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              215,
+              54.3,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              262,
+              50.2,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              309,
+              127.1,
+              35
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              33.1,
+              23,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              71,
+              60.2,
+              35
+            ],
+            "fill": "#dcd4c88c",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.1,
+              44.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              118,
+              71.4,
+              38
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              128.6,
+              52.4,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              177.1,
+              42.4,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              224.1,
+              38.3,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              271.1,
+              34.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              318.1,
+              111.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/Pressable/variants.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              39,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              71,
+              60.2,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              118,
+              71.4,
+              38
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              58.4,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              215,
+              54.3,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              262,
+              50.2,
+              35
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              309,
+              127.1,
+              35
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              33.1,
+              23,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              71,
+              60.2,
+              35
+            ],
+            "fill": "#3b3e45b3",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.1,
+              44.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              118,
+              71.4,
+              38
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              128.6,
+              52.4,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              177.1,
+              42.4,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              224.1,
+              38.3,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              271.1,
+              34.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              318.1,
+              111.1,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/Pressable/variants.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover flat",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              41.5,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              31.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.light.1-hover-flat.png"
+      },
+      {
+        "frame": "2:tap off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.light.2-tap-off.png"
+      },
+      {
+        "frame": "3:tap chosen",
+        "theme": "light",
+        "log": [
+          "Chosen"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              71,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              79.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.light.3-tap-chosen.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/variants.light.4-hover-off.png"
+      }
+    ],
+    "order": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/order.light.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/order.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "flat",
+            "label": "Flat",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              41.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Chosen",
+            "enabled": true,
+            "focused": true,
+            "selected": true,
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Disabled",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ]
+          },
+          {
+            "role": "button",
+            "id": "named",
+            "label": "Named for a screen reader",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              171,
+              62.5,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Opens",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              219,
+              58,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "link",
+            "label": "A link",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              267,
+              54.2,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "reach",
+            "label": "As a finger finds it",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              315,
+              139.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Flat",
+            "rect": [
+              32,
+              32.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              64.4,
+              36
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Chosen",
+            "rect": [
+              32,
+              80.9,
+              48.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              120,
+              76.9,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              33.5,
+              130.4,
+              57.9,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Named",
+            "rect": [
+              32,
+              179.9,
+              46.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Opens",
+            "rect": [
+              32,
+              227.9,
+              42,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "A link",
+            "rect": [
+              32,
+              275.9,
+              38.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "As a finger finds it",
+            "rect": [
+              32,
+              323.9,
+              123.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Pressable/order.light.2-key-Tab.png"
+      }
+    ]
+  }
+}

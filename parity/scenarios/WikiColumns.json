@@ -1,0 +1,29 @@
+{
+  "component": "WikiColumns",
+  "cases": [
+    {
+      "name": "wide",
+      "stage": [1200, 320],
+      "themes": ["light", "dark"],
+      "child": { "Page": { "child": { "Box": { "width": 1100, "height": 260, "child": { "WikiColumns": {
+        "name": "Handbook",
+        "pages": { "WikiPageList": { "name": "Handbook", "selected": "Start", "entries": [{ "title": "Start", "url": "#start" }, { "title": "Cats", "url": "#cats" }] } },
+        "page": { "Text": { "text": "The page itself" } },
+        "contents": { "Text": { "text": "On this page" } }
+      } } } } } }
+    },
+    {
+      "name": "narrow",
+      "stage": [380, 520],
+      "themes": ["light", "dark"],
+      "child": { "Page": { "child": { "Box": { "width": 332, "height": 440, "child": { "WikiColumns": {
+        "name": "Handbook",
+        "compact": true,
+        "pages": { "WikiPageList": { "name": "Handbook", "selected": "Start", "entries": [{ "title": "Start", "url": "#start" }, { "title": "Cats", "url": "#cats" }] } },
+        "page": { "Text": { "text": "The page itself" } },
+        "contents": { "Text": { "text": "On this page" } }
+      } } } } } },
+      "steps": [{ "tap": "label:Pages" }, { "key": "Escape" }]
+    }
+  ]
+}

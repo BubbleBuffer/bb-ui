@@ -36,6 +36,16 @@ const _stageSize = [400.0, 300.0];
 const _defaultThemes = ['light', 'dark', 'touch', 'pawth', 'pawth-dark'];
 const _shotKey = ValueKey<String>('parity-shot');
 
+/// The pictures of the scenarios, from parity/, beside what the app ships.
+class _Bundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) => key.startsWith('assets/shot')
+      ? Future.value(
+          ByteData.sublistView(File('../../parity/$key').readAsBytesSync()),
+        )
+      : rootBundle.load(key);
+}
+
 void _writeJson(String relative, Object data) {
   final file = File('$_out/$relative')..parent.createSync(recursive: true);
   file.writeAsStringSync(
@@ -219,36 +229,46 @@ class _Recorder {
     await tester.pumpWidget(
       RepaintBoundary(
         key: _shotKey,
-        child: WidgetsApp(
-          color: kMaskOpaque,
-          debugShowCheckedModeBanner: false,
-          pageRouteBuilder:
-              <T>(RouteSettings settings, WidgetBuilder builder) =>
-                  PageRouteBuilder<T>(
-                    settings: settings,
-                    pageBuilder: (context, animation, secondary) =>
-                        builder(context),
-                  ),
-          builder: (context, child) => look.wrap(
-            Actions(
-              actions: <Type, Action<Intent>>{ProbeIntent: ProbeAction(_run)},
-              child: child!,
+        child: DefaultAssetBundle(
+          bundle: _Bundle(),
+          child: WidgetsApp(
+            color: kMaskOpaque,
+            debugShowCheckedModeBanner: false,
+            pageRouteBuilder:
+                <T>(RouteSettings settings, WidgetBuilder builder) =>
+                    PageRouteBuilder<T>(
+                      settings: settings,
+                      pageBuilder: (context, animation, secondary) =>
+                          builder(context),
+                    ),
+            builder: (context, child) => look.wrap(
+              // No scrollbars, as on the web's pages when they are compared: each
+              // side draws its own.
+              ScrollConfiguration(
+                behavior: const ScrollBehavior().copyWith(scrollbars: false),
+                child: Actions(
+                  actions: <Type, Action<Intent>>{
+                    ProbeIntent: ProbeAction(_run),
+                  },
+                  child: child!,
+                ),
+              ),
             ),
-          ),
-          home: Builder(
-            builder: (context) => ColoredBox(
-              key: stageBackground,
-              color: context.colors.bgPrimary,
-              child: Align(
-                alignment: Alignment.topLeft,
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  // Taller than the stage is allowed: the shot clips it.
-                  child: OverflowBox(
-                    alignment: Alignment.topLeft,
-                    maxHeight: double.infinity,
-                    child: Builder(
-                      builder: (c) => buildNode(c, scenario['child'], _run),
+            home: Builder(
+              builder: (context) => ColoredBox(
+                key: stageBackground,
+                color: context.colors.bgPrimary,
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    // Taller than the stage is allowed: the shot clips it.
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      maxHeight: double.infinity,
+                      child: Builder(
+                        builder: (c) => buildNode(c, scenario['child'], _run),
+                      ),
                     ),
                   ),
                 ),
@@ -258,6 +278,13 @@ class _Recorder {
         ),
       ),
     );
+    await _settle();
+    // A test loads no picture by itself.
+    for (final element in find.byType(Image).evaluate().toList()) {
+      await tester.runAsync(
+        () => precacheImage((element.widget as Image).image, element),
+      );
+    }
     await _settle();
     if (_mouse == null) {
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -390,6 +417,19 @@ class _Recorder {
       case 'key':
         await _key(arg! as String);
         return 'key $arg';
+      case 'pressAt':
+        final at = (arg! as List<Object?>).cast<num>();
+        final p = Offset(at[0].toDouble(), at[1].toDouble());
+        await mouse.moveTo(p);
+        await tester.pump();
+        await mouse.down(p);
+        await tester.pump(const Duration(milliseconds: 150));
+        return 'pressAt ${at[0]},${at[1]}';
+      case 'moveAt':
+        final at = (arg! as List<Object?>).cast<num>();
+        await mouse.moveTo(Offset(at[0].toDouble(), at[1].toDouble()));
+        await tester.pump();
+        return 'moveAt ${at[0]},${at[1]}';
       case 'wait':
         final ms = (arg! as num).toInt();
         for (var t = 0; t < ms; t += 50) {

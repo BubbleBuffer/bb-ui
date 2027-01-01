@@ -1,0 +1,43 @@
+/// What an app sees in place of Flutter: the stand-in without its own names, so
+/// that nothing of an app's can clash with them.
+library;
+
+export 'core.dart'
+    hide
+        Css,
+        Dom,
+        Eased,
+        Env,
+        Handler,
+        Island,
+        IslandFrame,
+        IslandRoot,
+        Later,
+        Merge,
+        NodeWidget,
+        Owner,
+        Part,
+        Provide,
+        Scope,
+        States,
+        adopting,
+        building,
+        cssNum,
+        currentEnv,
+        currentPass,
+        decorationPart,
+        entering,
+        forced,
+        frameDrawn,
+        island,
+        islands,
+        nameIn,
+        onDeviceRead,
+        onWindowRead,
+        part,
+        partFor,
+        px,
+        retained,
+        scope,
+        scopes,
+        windowSize;

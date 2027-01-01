@@ -34,9 +34,11 @@ await cat.walkTo(320);
   `confused`, `waving`, `standing` and `walking`. The last two take a `facing`.
   `thinking` can stand in for a loading animation. A mascot finds its own way
   from any pose to any other, and each has the loop that belongs to it.
-- **Touch**: a tap makes it react, holding it pets it until the hand is gone, and
-  its tail and ears wobble. A mascot that sleeps wakes up first, and all of them
-  go back to their pose. `interactive: false` turns this off; `onTap` adds the
+- **Touch**: a tap makes it react, holding or stroking it pets it until the hand
+  is gone, and its tail and ears wobble. A stroke in any direction that begins on
+  the cat is hers, so nothing scrolls under it; one that begins beside it scrolls
+  as usual. A mascot that sleeps wakes up first, and all of them go back to their
+  pose. `interactive: false` turns this off; `onTap` adds the
   app's own answer to a tap.
 - **Its name**: `named: true` has a screen reader say the name of the cat shown,
   also when the theme picks it. `semanticLabel` says something else instead.

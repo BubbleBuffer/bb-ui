@@ -1,0 +1,47 @@
+{
+  "component": "Spinner",
+  "cases": {
+    "sizes": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [],
+        "shot": "shots/Spinner/sizes.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [],
+        "paint": [],
+        "shot": "shots/Spinner/sizes.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [],
+        "shot": "shots/Spinner/sizes.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [],
+        "paint": [],
+        "shot": "shots/Spinner/sizes.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [],
+        "paint": [],
+        "shot": "shots/Spinner/sizes.pawth-dark.start.png"
+      }
+    ]
+  }
+}

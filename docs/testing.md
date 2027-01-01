@@ -1,3 +1,6 @@
+---
+menu: Testing
+---
 # Widget coverage, control inventory, resizing and test journeys
 
 Add `bb_ui_testing` to a Flutter app with a Git dev dependency. Pin it to a

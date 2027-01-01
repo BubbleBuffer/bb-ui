@@ -1,0 +1,36 @@
+{
+  "component": "WikiPageList",
+  "cases": [
+    {
+      "name": "folders",
+      "stage": [300, 260],
+      "child": { "Box": { "width": 220, "child": { "WikiPageList": {
+        "name": "Handbook",
+        "selected": "Cats",
+        "open": ["0"],
+        "entries": [
+          { "title": "Guides", "children": [{ "title": "Cats", "url": "#cats" }, { "title": "A page with a very long title that needs two lines", "url": "#long" }] },
+          { "title": "Advanced", "children": [{ "title": "Builds", "url": "#builds" }] },
+          { "title": "About the whole of it", "menu": "About", "url": "#about" }
+        ]
+      } } } },
+      "steps": [{ "hover": "label:About" }, { "tap": "label:Advanced" }, { "tap": "label:Guides" }, { "hover": null }]
+    },
+    {
+      "name": "keyboard",
+      "stage": [300, 260],
+      "themes": ["light", "dark"],
+      "child": { "Box": { "width": 220, "child": { "WikiPageList": {
+        "name": "Handbook",
+        "selected": "Cats",
+        "open": ["0"],
+        "entries": [
+          { "title": "Guides", "children": [{ "title": "Cats", "url": "#cats" }, { "title": "A page with a very long title that needs two lines", "url": "#long" }] },
+          { "title": "Advanced", "children": [{ "title": "Builds", "url": "#builds" }] },
+          { "title": "About the whole of it", "menu": "About", "url": "#about" }
+        ]
+      } } } },
+      "steps": [{ "key": "Tab" }, { "key": "Enter" }]
+    }
+  ]
+}

@@ -12,6 +12,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,
@@ -81,6 +82,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,
@@ -150,6 +152,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               70,
@@ -219,6 +222,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,
@@ -288,6 +292,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,
@@ -357,6 +362,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               58,
@@ -428,11 +434,12 @@
             "id": "search",
             "label": "Search pages…",
             "value": "cat",
+            "enabled": true,
             "focused": true,
             "rect": [
               58,
               30,
-              212,
+              204,
               20
             ]
           },
@@ -520,11 +527,12 @@
             "id": "search",
             "label": "Search pages…",
             "value": "cat",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,
               30,
-              212,
+              204,
               20
             ]
           },
@@ -610,9 +618,9 @@
             "fill": "#fffaf1ff",
             "radius": [
               6,
+              10,
               6,
-              6,
-              6
+              8
             ],
             "border": {
               "width": 1,
@@ -658,6 +666,7 @@
             "id": "search",
             "label": "Search pages…",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               58,
@@ -729,6 +738,7 @@
             "id": "search",
             "label": "Search",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,
@@ -798,6 +808,7 @@
             "id": "search",
             "label": "Search",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               70,
@@ -869,6 +880,7 @@
             "id": "search",
             "label": "Find a device",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               58,

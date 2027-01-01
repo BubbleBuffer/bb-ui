@@ -1,0 +1,489 @@
+{
+  "component": "BbSlider",
+  "cases": {
+    "slides": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              44
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key ArrowRight",
+        "theme": "light",
+        "log": [
+          "Volume:0.45",
+          "onChangeEnd 0.45"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.2-key-ArrowRight.png"
+      },
+      {
+        "frame": "3:key Shift+ArrowLeft",
+        "theme": "light",
+        "log": [
+          "Volume:0.35",
+          "onChangeEnd 0.35"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.3-key-Shift-ArrowLeft.png"
+      },
+      {
+        "frame": "4:key Alt+ArrowUp",
+        "theme": "light",
+        "log": [
+          "Volume:0.36",
+          "onChangeEnd 0.36"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.4-key-Alt-ArrowUp.png"
+      },
+      {
+        "frame": "5:key Home",
+        "theme": "light",
+        "log": [
+          "Volume:0.00",
+          "onChangeEnd 0.00"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.5-key-Home.png"
+      },
+      {
+        "frame": "6:key End",
+        "theme": "light",
+        "log": [
+          "Volume:1.00",
+          "onChangeEnd 1.00"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.6-key-End.png"
+      },
+      {
+        "frame": "7:tapAt 189,46",
+        "theme": "light",
+        "log": [
+          "Volume:0.77",
+          "onChangeEnd 0.77"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.7-tapAt-189-46.png"
+      },
+      {
+        "frame": "8:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Volume",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/slides.light.8-hover-off.png"
+      }
+    ],
+    "keyboard": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Steps",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/keyboard.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Steps",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/keyboard.dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Steps",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/keyboard.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key ArrowRight",
+        "theme": "light",
+        "log": [
+          "Step:3.00",
+          "onChangeEnd 3.00"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Steps",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/keyboard.light.2-key-ArrowRight.png"
+      }
+    ],
+    "disabled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Off",
+            "enabled": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/disabled.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Off",
+            "enabled": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/disabled.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Off",
+            "enabled": false,
+            "rect": [
+              24,
+              24,
+              220,
+              44
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/disabled.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Off",
+            "enabled": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/disabled.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Off",
+            "enabled": false,
+            "rect": [
+              24,
+              24,
+              220,
+              24
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/BbSlider/disabled.pawth-dark.start.png"
+      }
+    ]
+  }
+}

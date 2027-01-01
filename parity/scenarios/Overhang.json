@@ -1,0 +1,18 @@
+{
+  "component": "Overhang",
+  "cases": [
+    {
+      "name": "above",
+      "stage": [300, 160],
+      "child": {
+        "Column": {
+          "children": [
+            { "Gap": { "extent": 24 } },
+            { "Overhang": { "lift": 16, "child": { "Fill": { "width": 200, "height": 60 } }, "above": { "Pressable": { "key": "badge", "label": "New", "intent": "Badge", "background": "bgElevated", "border": true, "touchTarget": false } } } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "badge" }, { "tap": "badge" }, { "tapAt": [200, 38] }, { "hover": null }]
+    }
+  ]
+}

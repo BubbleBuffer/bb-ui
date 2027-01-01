@@ -1,0 +1,623 @@
+{
+  "component": "Overhang",
+  "cases": {
+    "above": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              178.3,
+              42.4,
+              28.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              178.3,
+              42.4,
+              28.2,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              166.7,
+              32,
+              49.3,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              166.7,
+              32,
+              49.3,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              176.2,
+              41.8,
+              30.3,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              171.3,
+              32,
+              44.7,
+              38
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#dcd4c8ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              171.3,
+              32,
+              44.7,
+              38
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              180.8,
+              42.6,
+              25.7,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/Overhang/above.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              171.3,
+              32,
+              44.7,
+              38
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#3b3e45ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              171.3,
+              32,
+              44.7,
+              38
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              180.8,
+              42.6,
+              25.7,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/Overhang/above.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover badge",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              168.8,
+              31,
+              47.2,
+              39
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              178.3,
+              41.4,
+              28.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.light.1-hover-badge.png"
+      },
+      {
+        "frame": "2:tap badge",
+        "theme": "light",
+        "log": [
+          "Badge"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              168.8,
+              31,
+              47.2,
+              39
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              178.3,
+              41.4,
+              28.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.light.2-tap-badge.png"
+      },
+      {
+        "frame": "3:tapAt 200,38",
+        "theme": "light",
+        "log": [
+          "Badge"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              168.8,
+              31,
+              47.2,
+              39
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              178.3,
+              41.4,
+              28.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.light.3-tapAt-200-38.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "badge",
+            "label": "New",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              48,
+              200,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              168.8,
+              32,
+              47.2,
+              39
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "New",
+            "rect": [
+              178.3,
+              42.4,
+              28.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/Overhang/above.light.4-hover-off.png"
+      }
+    ]
+  }
+}

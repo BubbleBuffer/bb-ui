@@ -14,6 +14,7 @@ import 'sections/lists_section.dart';
 import 'sections/mascots_section.dart';
 import 'sections/menus_section.dart';
 import 'sections/navigation_section.dart';
+import 'sections/pages_section.dart';
 import 'sections/panels_section.dart';
 import 'sections/search_section.dart';
 import 'sections/status_section.dart';
@@ -28,6 +29,7 @@ final List<CatalogSection> sections = [
   menusSection,
   dialogsSection,
   listsSection,
+  pagesSection,
   panelsSection,
   surfaceSection,
   statusSection,

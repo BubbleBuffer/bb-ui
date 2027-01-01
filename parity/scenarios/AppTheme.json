@@ -1,0 +1,43 @@
+{
+  "component": "AppTheme",
+  "cases": [
+    {
+      "name": "dark-inside",
+      "stage": [300, 220],
+      "child": {
+        "AppTheme": {
+          "dark": true,
+          "child": {
+            "Column": {
+              "gap": 12,
+              "children": [
+                { "Text": { "text": "Dark inside any page" } },
+                { "Fill": { "width": 80, "height": 16, "color": "accent" } },
+                { "Pressable": { "key": "go", "label": "Go on", "intent": "Go", "background": "bgElevated", "border": true } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [{ "hover": "go" }, { "hover": null }, { "key": "Tab" }]
+    },
+    {
+      "name": "pawth-inside",
+      "stage": [300, 220],
+      "child": {
+        "AppTheme": {
+          "profile": "pawth",
+          "child": {
+            "Column": {
+              "gap": 12,
+              "children": [
+                { "Text": { "text": "The other profile" } },
+                { "BlockCard": { "padding": 12, "child": { "Text": { "text": "A card" } } } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

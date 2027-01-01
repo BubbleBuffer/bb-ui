@@ -1,0 +1,814 @@
+{
+  "component": "WidthRows",
+  "cases": {
+    "one-row": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              74,
+              60
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24,
+              148,
+              60
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              270,
+              24,
+              74,
+              60
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              24.9,
+              26.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              110,
+              24,
+              148,
+              60
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "text",
+            "text": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24.9,
+              148,
+              58.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              270,
+              24,
+              74,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              270,
+              24.9,
+              37.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/WidthRows/one-row.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              74,
+              60
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24,
+              148,
+              60
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              270,
+              24,
+              74,
+              60
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74,
+              60
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              24.9,
+              26.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              110,
+              24,
+              148,
+              60
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "text",
+            "text": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24.9,
+              148,
+              58.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              270,
+              24,
+              74,
+              60
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              270,
+              24.9,
+              37.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/WidthRows/one-row.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              74,
+              60
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24,
+              148,
+              60
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              270,
+              24,
+              74,
+              60
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              24.3,
+              28.3,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              110,
+              24,
+              148,
+              60
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "text",
+            "text": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24.3,
+              142.3,
+              59.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              270,
+              24,
+              74,
+              60
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              270,
+              24.3,
+              40.2,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/WidthRows/one-row.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              74,
+              57
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24,
+              148,
+              57
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              270,
+              24,
+              74,
+              57
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74,
+              57
+            ],
+            "fill": "#dcd4c8ff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              25.1,
+              24.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              110,
+              24,
+              148,
+              57
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "text",
+            "text": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              25.1,
+              137,
+              54.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              270,
+              24,
+              74,
+              57
+            ],
+            "fill": "#dcd4c8ff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              270,
+              25.1,
+              34.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/WidthRows/one-row.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              74,
+              57
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              24,
+              148,
+              57
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              270,
+              24,
+              74,
+              57
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              74,
+              57
+            ],
+            "fill": "#3b3e45ff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              25.1,
+              24.1,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              110,
+              24,
+              148,
+              57
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "text",
+            "text": "Two, which is much longer than the others are",
+            "rect": [
+              110,
+              25.1,
+              137,
+              54.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              270,
+              24,
+              74,
+              57
+            ],
+            "fill": "#3b3e45ff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              270,
+              25.1,
+              34.1,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/WidthRows/one-row.pawth-dark.start.png"
+      }
+    ],
+    "one-under-another": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              160,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two",
+            "rect": [
+              24,
+              62,
+              160,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              24,
+              100,
+              160,
+              30
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              30
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              24.9,
+              26.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              62,
+              160,
+              30
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "text",
+            "text": "Two",
+            "rect": [
+              24,
+              62.9,
+              26.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              30
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              24,
+              100.9,
+              37.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/WidthRows/one-under-another.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "One",
+            "rect": [
+              24,
+              24,
+              160,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Two",
+            "rect": [
+              24,
+              62,
+              160,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Three",
+            "rect": [
+              24,
+              100,
+              160,
+              30
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              30
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              24,
+              24.9,
+              26.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              62,
+              160,
+              30
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "text",
+            "text": "Two",
+            "rect": [
+              24,
+              62.9,
+              26.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              30
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "text",
+            "text": "Three",
+            "rect": [
+              24,
+              100.9,
+              37.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/WidthRows/one-under-another.dark.start.png"
+      }
+    ]
+  }
+}

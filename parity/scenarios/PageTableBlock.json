@@ -1,0 +1,16 @@
+{
+  "component": "PageTableBlock",
+  "cases": [
+    {
+      "name": "wide",
+      "stage": [400, 220],
+      "child": { "Box": { "width": 340, "child": { "PageTableBlock": { "header": ["Cat", "Weight", "Note"], "align": ["start", "end", "center"], "rows": [["Bubbles", "4 kg", "**in charge**"], ["Baron", "5 kg", "`asleep` most of the day, on anything"]] } } } }
+    },
+    {
+      "name": "narrow",
+      "stage": [240, 260],
+      "themes": ["light", "dark"],
+      "child": { "Box": { "width": 190, "child": { "PageTableBlock": { "compact": true, "header": ["Cat", "Note"], "align": ["start", "start"], "rows": [["Bubbles", "in charge of everything"]] } } } }
+    }
+  ]
+}

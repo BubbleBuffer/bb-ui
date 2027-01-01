@@ -567,6 +567,14 @@ void main() {
     );
   });
 
+  test('an artwork is read in steps and the last one gives it', () {
+    final read = MotionArt.reading(_json).toList();
+    // A step for each part at least, so that a page can let others in between.
+    expect(read.length, greaterThan(_lantern.data.parts.length));
+    expect(read.take(read.length - 1), everyElement(isNull));
+    expect(read.last!.data.parts.keys, _lantern.data.parts.keys);
+  });
+
   test('a faulty file names its field', () {
     for (final (json, path, value, message)
         in <(Map<String, Object?>, List<Object>, Object?, String)>[

@@ -1,0 +1,45 @@
+{
+  "component": "Toggle",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [160, 80],
+      "child": { "Toggle": { "key": "wifi", "value": false, "semanticLabel": "Wi-Fi", "intent": "Wifi" } },
+      "steps": [
+        { "hover": "wifi" },
+        { "press": "wifi" },
+        { "release": true },
+        { "hover": null },
+        { "key": "Tab" },
+        { "key": "Space" }
+      ]
+    },
+    {
+      "name": "on",
+      "stage": [160, 80],
+      "themes": ["light", "dark"],
+      "child": { "Toggle": { "key": "wifi", "value": true, "semanticLabel": "Wi-Fi", "intent": "Wifi" } }
+    },
+    {
+      "name": "labelled",
+      "stage": [200, 80],
+      "themes": ["light", "dark", "touch"],
+      "child": { "Toggle": { "key": "sync", "value": true, "label": "Sync", "intent": "Sync" } },
+      "steps": [{ "tap": "sync" }]
+    },
+    {
+      "name": "disabled",
+      "stage": [160, 80],
+      "themes": ["light", "dark"],
+      "disabled": ["Wifi"],
+      "child": { "Toggle": { "key": "wifi", "value": true, "semanticLabel": "Wi-Fi", "intent": "Wifi" } },
+      "steps": [{ "tap": "wifi" }]
+    },
+    {
+      "name": "pending",
+      "stage": [160, 80],
+      "themes": ["light"],
+      "child": { "Toggle": { "key": "wifi", "value": false, "pending": true, "semanticLabel": "Wi-Fi", "intent": "Wifi" } }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "component": "Toggle",
+    "case": "disabled",
+    "paint": { "alpha": 0.5 },
+    "why": "The recorder does not see the Opacity around a disabled switch (RenderOpacity composites its own layer); its screenshots are at half strength (Alpha.muted), its paint list is not."
+  },
+  {
+    "component": "Toggle",
+    "case": "states",
+    "frames": ["5:key Tab", "6:key Space"],
+    "semantics": { "focused": false },
+    "log": [],
+    "why": "Accepted difference: Tab after a mouse press is the browser's own. It goes on from the pressed switch, here to nothing, so the switch is not focused and Space does not flip it, where Flutter's Tab focuses the switch."
+  },
+  {
+    "component": "Toggle",
+    "case": "states",
+    "frames": ["2:press wifi", "3:release", "4:hover off"],
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "Toggle",
+    "case": "labelled",
+    "frames": ["1:tap sync"],
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "Toggle",
+    "case": "states",
+    "themes": ["touch"],
+    "frames": ["start"],
+    "semantics": { "rect": [17, 24, 44, 44] },
+    "why": "Accepted difference: by touch the switch takes a finger's width, 44 px, around the same drawing; Flutter's press area is as wide as the drawing, 30 px."
+  },
+  {
+    "component": "Pressable",
+    "case": "states",
+    "frames": ["2:press go", "3:release", "4:hover off"],
+    "node": "Go on",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "Pressable",
+    "case": "variants",
+    "frames": ["3:tap chosen", "4:hover off"],
+    "node": "Chosen",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "MenuItem",
+    "case": "states",
+    "frames": ["2:press copy", "3:release", "4:hover off"],
+    "node": "Copy",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "Overhang",
+    "case": "above",
+    "frames": ["2:tap badge", "3:tapAt 200,38", "4:hover off"],
+    "node": "New",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "MarkdownList",
+    "case": "lists",
+    "relabel": {"• Bubbles": "Bubbles", "• sleeps on the warm box": "sleeps on the warm box", "• Baron, who takes more than one line to describe to anybody": "Baron, who takes more than one line to describe to anybody", "9. Feed the cats": "Feed the cats", "10. Run  make": "Run make"},
+    "why": "Accepted difference: the web is a real list, whose items the browser numbers for a screen reader; the drawn mark is hidden from it. Flutter reads the mark as part of the item."
+  },
+  {
+    "component": "MarkdownText",
+    "case": "inline",
+    "relabel": {"Plain, bold, slanted and  code , in a paragraph that wraps.": "Plain, bold, slanted and code, in a paragraph that wraps."},
+    "why": "Accepted difference: Flutter puts a space on both sides of a widget that stands in a line, inline code here; the web reads the words as written."
+  },
+  {
+    "component": "MarkdownText",
+    "case": "inline",
+    "frames": ["1:tap label:a link"],
+    "node": "a link",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "TreeRow",
+    "case": "tree",
+    "frames": ["2:tap long"],
+    "node": "A name that is much too long for the width of this row",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "TreeRow",
+    "case": "tree",
+    "frames": ["3:tap label:Collapse Notes", "4:hover off"],
+    "node": "Collapse Notes",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "TreeRow",
+    "case": "tree",
+    "after": { "Collapse Notes": "Notes", "Expand Archive": "Archive" },
+    "why": "Accepted difference: the web reads a row before its chevron, in the order the keyboard goes on both sides; Flutter's reading order puts the chevron first."
+  },
+  {
+    "component": "TreeRow",
+    "case": "keyboard",
+    "after": { "Collapse Notes": "Notes", "Expand Archive": "Archive" },
+    "why": "Accepted difference: the web reads a row before its chevron, in the order the keyboard goes on both sides; Flutter's reading order puts the chevron first."
+  },
+  {
+    "component": "SelectButton",
+    "case": "states",
+    "frames": ["2:tap size", "3:hover option-Large"],
+    "keeps": ["Medium"],
+    "why": "Accepted difference: the menu is the browser's popover, which leaves the page under it in reach of a screen reader and of the pointer, where Flutter's route covers it."
+  },
+  {
+    "component": "SelectButton",
+    "case": "states",
+    "frames": ["2:tap size"],
+    "fill": {"at": [24, 24], "to": "#f4efe7ff"},
+    "why": "Accepted difference: the menu is the browser's popover, which leaves the page under it in reach of a screen reader and of the pointer, where Flutter's route covers it."
+  },
+  {
+    "component": "SelectButton",
+    "case": "menu-with-details",
+    "frames": ["1:tap detail"],
+    "keeps": ["One"],
+    "fill": {"at": [24, 24], "to": "#f4efe7ff"},
+    "why": "Accepted difference: the menu is the browser's popover, which leaves the page under it in reach of a screen reader and of the pointer, where Flutter's route covers it."
+  },
+  {
+    "component": "SelectButton",
+    "case": "states",
+    "frames": ["4:tap option-Large", "5:hover off"],
+    "node": "Medium",
+    "semantics": {"focused": true},
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "PageTableBlock",
+    "case": "wide",
+    "borders": {"from": 1.5, "to": 1},
+    "why": "Accepted difference: the browser snaps a border to whole pixels of the screen, so its 1.5 is 1 where a screen has one for each; with two or more it is Flutter's."
+  },
+  {
+    "component": "PageTableBlock",
+    "case": "narrow",
+    "borders": {"from": 1.5, "to": 1},
+    "why": "Accepted difference: the browser snaps a border to whole pixels of the screen, so its 1.5 is 1 where a screen has one for each; with two or more it is Flutter's."
+  },
+  {
+    "component": "PageTableBlock",
+    "case": "wide",
+    "relabel": {"asleep  most of the day, on anything": "asleep most of the day, on anything", " most of the day, on anything": "most of the day, on anything"},
+    "why": "Same words: the space where the line wraps begins the next line in Flutter, and the browser leaves it out."
+  },
+  {
+    "component": "WikiColumns",
+    "case": "narrow",
+    "frames": ["1:tap label:Pages"],
+    "node": "Close",
+    "semantics": {"focused": true},
+    "why": "Accepted difference: the panel is the browser's dialog, which puts the focus on its first control as it opens and gives it back to the button that opened it."
+  },
+  {
+    "component": "WikiColumns",
+    "case": "narrow",
+    "frames": ["2:key Escape"],
+    "node": "Pages",
+    "semantics": {"focused": true},
+    "why": "Accepted difference: the panel is the browser's dialog, which puts the focus on its first control as it opens and gives it back to the button that opened it."
+  },
+  {
+    "component": "WikiPageList",
+    "case": "folders",
+    "drops": ["Collapse Guides", "Expand Advanced", "Expand Guides", "Collapse Advanced"],
+    "why": "Accepted difference: on the web a folder is the browser's disclosure, one control for its arrow and its name, where Flutter has a button of its own on the arrow."
+  },
+  {
+    "component": "WikiPageList",
+    "case": "keyboard",
+    "drops": ["Collapse Guides", "Expand Advanced", "Expand Guides"],
+    "why": "Accepted difference: on the web a folder is the browser's disclosure, one control for its arrow and its name, where Flutter has a button of its own on the arrow."
+  },
+  {
+    "component": "WikiPageList",
+    "case": "folders",
+    "frames": ["2:tap label:Advanced"],
+    "node": "Advanced",
+    "semantics": {"focused": true},
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "WikiPageList",
+    "case": "folders",
+    "frames": ["3:tap label:Guides", "4:hover off"],
+    "node": "Guides",
+    "semantics": {"focused": true},
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  }
+]

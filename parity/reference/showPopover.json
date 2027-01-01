@@ -634,7 +634,7 @@
               62.8,
               44
             ],
-            "fill": "#282a2f0d",
+            "fill": "#f4efe7ff",
             "radius": [
               7,
               11,
@@ -930,67 +930,7 @@
         "frame": "8:tap one",
         "theme": "light",
         "log": [
-          "result one"
-        ],
-        "semantics": [
-          {
-            "role": "button",
-            "id": "open",
-            "label": "Open",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              24,
-              62.8,
-              44
-            ]
-          }
-        ],
-        "paint": [
-          {
-            "kind": "box",
-            "rect": [
-              24,
-              24,
-              62.8,
-              44
-            ],
-            "fill": "#fffaf1ff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Open",
-            "rect": [
-              38,
-              35.4,
-              34.8,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          }
-        ],
-        "shot": "shots/showPopover/menu.light.8-tap-one.png"
-      },
-      {
-        "frame": "9:tap open",
-        "theme": "light",
-        "log": [
-          "Open"
+          "pick:one"
         ],
         "semantics": [
           {
@@ -1077,11 +1017,27 @@
             }
           },
           {
+            "kind": "box",
+            "rect": [
+              32,
+              79,
+              244,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
             "kind": "text",
             "text": "One",
             "rect": [
               40,
-              84.9,
+              83.9,
               25.5,
               18.2
             ],
@@ -1107,14 +1063,72 @@
             "line": 20
           }
         ],
+        "shot": "shots/showPopover/menu.light.8-tap-one.png"
+      },
+      {
+        "frame": "9:tap open",
+        "theme": "light",
+        "log": [
+          "result null"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "open",
+            "label": "Open",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              62.8,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              62.8,
+              44
+            ],
+            "fill": "#f4efe7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Open",
+            "rect": [
+              38,
+              35.4,
+              34.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
         "shot": "shots/showPopover/menu.light.9-tap-open.png"
       },
       {
         "frame": "10:tapAt 440,340",
         "theme": "light",
-        "log": [
-          "result null"
-        ],
+        "log": [],
         "semantics": [
           {
             "role": "button",

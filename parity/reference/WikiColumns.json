@@ -1,0 +1,829 @@
+{
+  "component": "WikiColumns",
+  "cases": {
+    "wide": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              240,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              62,
+              240,
+              56
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Start",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              62,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              90,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "label": "The page itself",
+            "rect": [
+              296,
+              24,
+              128.7,
+              25
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Handbook",
+            "rect": [
+              24,
+              24,
+              115,
+              26
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 24,
+            "weight": 700,
+            "line": 26.4,
+            "tracking": -0.5
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              62,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Start",
+            "rect": [
+              60,
+              66.9,
+              32.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              66,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              60,
+              94.9,
+              27.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "The page itself",
+            "rect": [
+              296,
+              24.7,
+              128.7,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          }
+        ],
+        "shot": "shots/WikiColumns/wide.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              240,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              62,
+              240,
+              56
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Start",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              62,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              90,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "label": "The page itself",
+            "rect": [
+              296,
+              24,
+              128.7,
+              25
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Handbook",
+            "rect": [
+              24,
+              24,
+              115,
+              26
+            ],
+            "color": "#f3efe7ff",
+            "family": "Bricolage Grotesque",
+            "size": 24,
+            "weight": 700,
+            "line": 26.4,
+            "tracking": -0.5
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              62,
+              240,
+              28
+            ],
+            "fill": "#f0a0642e",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Start",
+            "rect": [
+              60,
+              66.9,
+              32.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              66,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              60,
+              94.9,
+              27.8,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "The page itself",
+            "rect": [
+              296,
+              24.7,
+              128.7,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          }
+        ],
+        "shot": "shots/WikiColumns/wide.dark.start.png"
+      }
+    ],
+    "narrow": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Pages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ]
+          },
+          {
+            "role": "text",
+            "label": "The page itself",
+            "rect": [
+              24,
+              86,
+              128.7,
+              25
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pages",
+            "rect": [
+              48,
+              33.7,
+              51.3,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          },
+          {
+            "kind": "text",
+            "text": "The page itself",
+            "rect": [
+              24,
+              86.7,
+              128.7,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          }
+        ],
+        "shot": "shots/WikiColumns/narrow.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Pages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ]
+          },
+          {
+            "role": "text",
+            "label": "The page itself",
+            "rect": [
+              24,
+              86,
+              128.7,
+              25
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ],
+            "fill": "#222428ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#f3efe7ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pages",
+            "rect": [
+              48,
+              33.7,
+              51.3,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          },
+          {
+            "kind": "text",
+            "text": "The page itself",
+            "rect": [
+              24,
+              86.7,
+              128.7,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          }
+        ],
+        "shot": "shots/WikiColumns/narrow.dark.start.png"
+      },
+      {
+        "frame": "1:tap label:Pages",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              18,
+              419,
+              316,
+              26
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Close",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              342,
+              418,
+              28,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              18,
+              454,
+              344,
+              56
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Start",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              18,
+              454,
+              344,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              18,
+              482,
+              344,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pages",
+            "rect": [
+              48,
+              33.7,
+              51.3,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          },
+          {
+            "kind": "text",
+            "text": "The page itself",
+            "rect": [
+              24,
+              86.7,
+              128.7,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              380,
+              520
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              392,
+              380,
+              128
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              172,
+              402,
+              36,
+              4
+            ],
+            "fill": "#b8ada1ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Handbook",
+            "rect": [
+              18,
+              420,
+              85.8,
+              24
+            ],
+            "color": "#282a2fff",
+            "family": "Bricolage Grotesque",
+            "size": 20,
+            "weight": 760,
+            "line": 26,
+            "tracking": -0.6
+          },
+          {
+            "kind": "icon",
+            "name": "close",
+            "rect": [
+              346,
+              422,
+              20,
+              20
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              18,
+              454,
+              344,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Start",
+            "rect": [
+              54,
+              458.9,
+              32.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              18,
+              458,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              54,
+              486.9,
+              27.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/WikiColumns/narrow.light.1-tap-label-Pages.png"
+      },
+      {
+        "frame": "2:key Escape",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Pages",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ]
+          },
+          {
+            "role": "text",
+            "label": "The page itself",
+            "rect": [
+              24,
+              86,
+              128.7,
+              25
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              99.3,
+              46
+            ],
+            "fill": "#f6f1e7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pages",
+            "rect": [
+              48,
+              33.7,
+              51.3,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          },
+          {
+            "kind": "text",
+            "text": "The page itself",
+            "rect": [
+              24,
+              86.7,
+              128.7,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 25.2
+          }
+        ],
+        "shot": "shots/WikiColumns/narrow.light.2-key-Escape.png"
+      }
+    ]
+  }
+}

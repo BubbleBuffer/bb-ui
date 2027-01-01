@@ -1,0 +1,152 @@
+{
+  "component": "PageShot",
+  "cases": {
+    "cover": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "A picture, its middle shown",
+            "rect": [
+              24,
+              24,
+              200,
+              80
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A picture, its top shown",
+            "rect": [
+              24,
+              120,
+              200,
+              80
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/PageShot/cover.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "A picture, its middle shown",
+            "rect": [
+              24,
+              24,
+              200,
+              80
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A picture, its top shown",
+            "rect": [
+              24,
+              120,
+              200,
+              80
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/PageShot/cover.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "A picture, its middle shown",
+            "rect": [
+              24,
+              24,
+              200,
+              80
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A picture, its top shown",
+            "rect": [
+              24,
+              120,
+              200,
+              80
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/PageShot/cover.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "A picture, its middle shown",
+            "rect": [
+              24,
+              24,
+              200,
+              80
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A picture, its top shown",
+            "rect": [
+              24,
+              120,
+              200,
+              80
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/PageShot/cover.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "A picture, its middle shown",
+            "rect": [
+              24,
+              24,
+              200,
+              80
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A picture, its top shown",
+            "rect": [
+              24,
+              120,
+              200,
+              80
+            ]
+          }
+        ],
+        "paint": [],
+        "shot": "shots/PageShot/cover.pawth-dark.start.png"
+      }
+    ]
+  }
+}

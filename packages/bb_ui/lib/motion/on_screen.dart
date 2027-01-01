@@ -6,6 +6,18 @@ import 'package:flutter/rendering.dart';
 bool isOnScreen(RenderObject? box) {
   if (box is! RenderBox || !box.attached || !box.hasSize) return false;
   var rect = Offset.zero & box.size;
+  // Most of what cannot be seen is outside of the window, which one look tells.
+  RenderObject top = box;
+  for (var above = box.parent; above != null; above = above.parent) {
+    top = above;
+  }
+  if (top is RenderView &&
+      !MatrixUtils.transformRect(
+        box.getTransformTo(null),
+        rect,
+      ).overlaps(Offset.zero & top.size)) {
+    return false;
+  }
   RenderObject child = box;
   for (var parent = box.parent; parent != null; parent = parent.parent) {
     if (!parent.paintsChild(child)) return false;

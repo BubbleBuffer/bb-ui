@@ -12,12 +12,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": false,
             "rect": [
+              38,
+              32,
+              180,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -47,15 +60,26 @@
             "text": "Password",
             "rect": [
               38,
-              31.6,
-              67.5,
-              20.8
+              32.9,
+              59.1,
+              18.2
             ],
             "color": "#6c645dff",
             "family": "Atkinson Hyperlegible Next",
-            "size": 16,
+            "size": 14,
             "weight": 450,
-            "line": 24
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/password.light.start.png"
@@ -70,12 +94,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": false,
             "rect": [
+              38,
+              32,
+              180,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -105,15 +142,26 @@
             "text": "Password",
             "rect": [
               38,
-              31.6,
-              67.5,
-              20.8
+              32.9,
+              59.1,
+              18.2
             ],
             "color": "#999da6ff",
             "family": "Atkinson Hyperlegible Next",
-            "size": 16,
+            "size": 14,
             "weight": 450,
-            "line": 24
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
           }
         ],
         "shot": "shots/ObscuredField/password.dark.start.png"
@@ -128,12 +176,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": false,
             "rect": [
+              38,
+              35,
+              180,
+              22
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              34,
               24,
-              24,
-              240,
-              44
+              24
             ]
           }
         ],
@@ -172,6 +233,17 @@
             "size": 16,
             "weight": 450,
             "line": 22
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              38,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/password.touch.start.png"
@@ -186,12 +258,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": false,
             "rect": [
+              38,
+              32.5,
+              180,
+              19
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -230,6 +315,17 @@
             "size": 13,
             "weight": 450,
             "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/password.pawth.start.png"
@@ -244,12 +340,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": false,
             "rect": [
+              38,
+              32.5,
+              180,
+              19
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -288,6 +397,17 @@
             "size": 13,
             "weight": 450,
             "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
           }
         ],
         "shot": "shots/ObscuredField/password.pawth-dark.start.png"
@@ -302,12 +422,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": true,
             "rect": [
+              38,
+              32,
+              180,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -337,15 +470,26 @@
             "text": "•••••••",
             "rect": [
               0,
-              1.6,
-              49.1,
-              22.4
+              0.9,
+              42.9,
+              19.1
             ],
             "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
-            "size": 16,
+            "size": 14,
             "weight": 450,
-            "line": 24
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/password.light.1-type-pass.png"
@@ -362,12 +506,25 @@
             "id": "pass",
             "label": "Password",
             "obscured": true,
+            "enabled": true,
             "focused": false,
             "rect": [
+              38,
+              32,
+              180,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -397,15 +554,26 @@
             "text": "•••••••",
             "rect": [
               0,
-              1.6,
-              49.1,
-              22.4
+              0.9,
+              42.9,
+              19.1
             ],
             "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
-            "size": 16,
+            "size": 14,
             "weight": 450,
-            "line": 24
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/password.light.2-key-Enter.png"
@@ -422,12 +590,25 @@
             "id": "pass",
             "label": "Account password",
             "obscured": true,
+            "enabled": true,
             "focused": true,
             "rect": [
+              38,
+              32,
+              180,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -457,15 +638,26 @@
             "text": "•••",
             "rect": [
               0,
-              1.6,
-              21,
-              22.4
+              0.9,
+              18.4,
+              19.1
             ],
             "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
-            "size": 16,
+            "size": 14,
             "weight": 450,
-            "line": 24
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/labelled.light.start.png"
@@ -482,12 +674,25 @@
             "id": "pass",
             "label": "Account password",
             "obscured": true,
+            "enabled": true,
             "focused": true,
             "rect": [
+              38,
+              32,
+              180,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Show text",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              226,
+              30,
               24,
-              24,
-              240,
-              36
+              24
             ]
           }
         ],
@@ -517,15 +722,26 @@
             "text": "••",
             "rect": [
               0,
-              1.6,
-              14,
-              22.4
+              0.9,
+              12.3,
+              19.1
             ],
             "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
-            "size": 16,
+            "size": 14,
             "weight": 450,
-            "line": 24
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "eye",
+            "rect": [
+              230,
+              34,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
           }
         ],
         "shot": "shots/ObscuredField/labelled.light.1-key-Backspace.png"

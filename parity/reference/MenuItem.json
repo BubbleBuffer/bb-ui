@@ -1,6 +1,198 @@
 {
   "component": "MenuItem",
   "cases": {
+    "on-hover": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              32,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/on-hover.light.start.png"
+      },
+      {
+        "frame": "1:hover copy",
+        "theme": "light",
+        "log": [
+          "onHover"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              32,
+              27.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/on-hover.light.1-hover-copy.png"
+      }
+    ],
+    "closes-menu": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              28.9,
+              41.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/closes-menu.light.start.png"
+      },
+      {
+        "frame": "1:tap closes",
+        "theme": "light",
+        "log": [
+          "Closes"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "closes",
+            "label": "Closes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              23,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Closes",
+            "rect": [
+              32,
+              27.9,
+              41.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/closes-menu.light.1-tap-closes.png"
+      }
+    ],
     "states": [
       {
         "frame": "start",
@@ -250,9 +442,7 @@
       {
         "frame": "1:hover copy",
         "theme": "light",
-        "log": [
-          "onHover"
-        ],
+        "log": [],
         "semantics": [
           {
             "role": "button",
@@ -494,9 +684,109 @@
           }
         ],
         "shot": "shots/MenuItem/states.light.4-hover-off.png"
+      }
+    ],
+    "keyboard": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/keyboard.light.start.png"
       },
       {
-        "frame": "5:key Tab",
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "copy",
+            "label": "Copy",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              32,
+              28,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "Copy",
+            "rect": [
+              60,
+              28.9,
+              31.2,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/MenuItem/keyboard.dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
         "theme": "light",
         "log": [],
         "semantics": [
@@ -542,10 +832,10 @@
             "line": 20
           }
         ],
-        "shot": "shots/MenuItem/states.light.5-key-Tab.png"
+        "shot": "shots/MenuItem/keyboard.light.1-key-Tab.png"
       },
       {
-        "frame": "6:key Enter",
+        "frame": "2:key Enter",
         "theme": "light",
         "log": [
           "Copy"
@@ -593,7 +883,7 @@
             "line": 20
           }
         ],
-        "shot": "shots/MenuItem/states.light.6-key-Enter.png"
+        "shot": "shots/MenuItem/keyboard.light.2-key-Enter.png"
       }
     ],
     "variants": [
@@ -690,19 +980,6 @@
             "rect": [
               24,
               240,
-              240,
-              28
-            ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
               240,
               28
             ]
@@ -879,21 +1156,6 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              280.9,
-              41.5,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 450,
-            "line": 20
           }
         ],
         "shot": "shots/MenuItem/variants.light.start.png"
@@ -991,19 +1253,6 @@
             "rect": [
               24,
               240,
-              240,
-              28
-            ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
               240,
               28
             ]
@@ -1180,37 +1429,6 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              24,
-              275,
-              240,
-              28
-            ],
-            "fill": "#ffffff0f",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              279.9,
-              41.5,
-              18.2
-            ],
-            "color": "#f3efe7ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 450,
-            "line": 20
           }
         ],
         "shot": "shots/MenuItem/variants.dark.start.png"
@@ -1308,19 +1526,6 @@
             "rect": [
               24,
               336,
-              240,
-              44
-            ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              388,
               240,
               44
             ]
@@ -1497,21 +1702,6 @@
             "size": 16,
             "weight": 450,
             "line": 22
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              399.6,
-              47.4,
-              20.8
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 16,
-            "weight": 450,
-            "line": 22
           }
         ],
         "shot": "shots/MenuItem/variants.touch.start.png"
@@ -1609,19 +1799,6 @@
             "rect": [
               24,
               240,
-              240,
-              28
-            ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
               240,
               28
             ]
@@ -1798,37 +1975,6 @@
             "size": 13,
             "weight": 450,
             "line": 18.9
-          },
-          {
-            "kind": "box",
-            "rect": [
-              24,
-              275,
-              240,
-              28
-            ],
-            "fill": "#dcd4c88c",
-            "radius": [
-              5,
-              8,
-              5,
-              7
-            ]
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              280.6,
-              38.5,
-              16.9
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 13,
-            "weight": 450,
-            "line": 18.9
           }
         ],
         "shot": "shots/MenuItem/variants.pawth.start.png"
@@ -1926,19 +2072,6 @@
             "rect": [
               24,
               240,
-              240,
-              28
-            ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
               240,
               28
             ]
@@ -2115,37 +2248,6 @@
             "size": 13,
             "weight": 450,
             "line": 18.9
-          },
-          {
-            "kind": "box",
-            "rect": [
-              24,
-              275,
-              240,
-              28
-            ],
-            "fill": "#3b3e45b3",
-            "radius": [
-              5,
-              8,
-              5,
-              7
-            ]
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              280.6,
-              38.5,
-              16.9
-            ],
-            "color": "#f3efe7ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 13,
-            "weight": 450,
-            "line": 18.9
           }
         ],
         "shot": "shots/MenuItem/variants.pawth-dark.start.png"
@@ -2243,19 +2345,6 @@
             "rect": [
               24,
               240,
-              240,
-              28
-            ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
               240,
               28
             ]
@@ -2428,21 +2517,6 @@
               18.2
             ],
             "color": "#b8ada1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 450,
-            "line": 20
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              280.9,
-              41.5,
-              18.2
-            ],
-            "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 450,
@@ -2547,19 +2621,6 @@
               240,
               28
             ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
-              240,
-              28
-            ]
           }
         ],
         "paint": [
@@ -2729,21 +2790,6 @@
               18.2
             ],
             "color": "#b8ada1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 450,
-            "line": 20
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              280.9,
-              41.5,
-              18.2
-            ],
-            "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 450,
@@ -2848,19 +2894,6 @@
               240,
               28
             ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
-              240,
-              28
-            ]
           }
         ],
         "paint": [
@@ -3034,31 +3067,14 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              280.9,
-              41.5,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 450,
-            "line": 20
           }
         ],
         "shot": "shots/MenuItem/variants.light.3-tap-disabled.png"
       },
       {
-        "frame": "4:tap closes",
+        "frame": "4:hover off",
         "theme": "light",
-        "log": [
-          "Closes"
-        ],
+        "log": [],
         "semantics": [
           {
             "role": "button",
@@ -3151,19 +3167,6 @@
               240,
               28
             ]
-          },
-          {
-            "role": "button",
-            "id": "closes",
-            "label": "Closes",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              24,
-              276,
-              240,
-              28
-            ]
           }
         ],
         "paint": [
@@ -3337,40 +3340,9 @@
             "size": 14,
             "weight": 450,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              24,
-              275,
-              240,
-              28
-            ],
-            "fill": "#282a2f0d",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
-            "kind": "text",
-            "text": "Closes",
-            "rect": [
-              32,
-              279.9,
-              41.5,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 450,
-            "line": 20
           }
         ],
-        "shot": "shots/MenuItem/variants.light.4-tap-closes.png"
+        "shot": "shots/MenuItem/variants.light.4-hover-off.png"
       }
     ],
     "detail": [
@@ -3646,27 +3618,11 @@
         ],
         "paint": [
           {
-            "kind": "box",
-            "rect": [
-              24,
-              23,
-              240,
-              48
-            ],
-            "fill": "#ffffff0f",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
             "kind": "text",
             "text": "Report.txt",
             "rect": [
               32,
-              29.9,
+              30.9,
               61.1,
               18.2
             ],
@@ -3681,7 +3637,7 @@
             "text": "Documents / Work / Reports / 2026 / report.txt",
             "rect": [
               32,
-              49.2,
+              50.2,
               222.7,
               15.6
             ],
@@ -3873,27 +3829,11 @@
         ],
         "paint": [
           {
-            "kind": "box",
-            "rect": [
-              24,
-              23,
-              240,
-              50
-            ],
-            "fill": "#282a2f0d",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ]
-          },
-          {
             "kind": "text",
             "text": "Report.txt",
             "rect": [
               32,
-              29.6,
+              30.6,
               69.8,
               20.8
             ],
@@ -3908,7 +3848,7 @@
             "text": "Documents / Work / Reports / 2026 / report.txt",
             "rect": [
               32,
-              51,
+              52,
               220.8,
               16
             ],
@@ -4100,27 +4040,11 @@
         ],
         "paint": [
           {
-            "kind": "box",
-            "rect": [
-              24,
-              23,
-              240,
-              47
-            ],
-            "fill": "#dcd4c88c",
-            "radius": [
-              5,
-              8,
-              5,
-              7
-            ]
-          },
-          {
             "kind": "text",
             "text": "Report.txt",
             "rect": [
               32,
-              30.1,
+              31.1,
               56.7,
               16.9
             ],
@@ -4135,7 +4059,7 @@
             "text": "Documents / Work / Reports / 2026 / report.txt",
             "rect": [
               32,
-              48.2,
+              49.2,
               222.7,
               15.6
             ],
@@ -4327,27 +4251,11 @@
         ],
         "paint": [
           {
-            "kind": "box",
-            "rect": [
-              24,
-              23,
-              240,
-              47
-            ],
-            "fill": "#3b3e45b3",
-            "radius": [
-              5,
-              8,
-              5,
-              7
-            ]
-          },
-          {
             "kind": "text",
             "text": "Report.txt",
             "rect": [
               32,
-              30.1,
+              31.1,
               56.7,
               16.9
             ],
@@ -4362,7 +4270,7 @@
             "text": "Documents / Work / Reports / 2026 / report.txt",
             "rect": [
               32,
-              48.2,
+              49.2,
               222.7,
               15.6
             ],
@@ -4719,6 +4627,217 @@
           }
         ],
         "shot": "shots/MenuItem/detail.light.1-hover-file.png"
+      },
+      {
+        "frame": "2:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "file",
+            "label": "Report.txt\nDocuments / Work / Reports / 2026 / report.txt",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "selected",
+            "label": "Selected\nSecond line",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Offline\nNo connection",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              136,
+              240,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "disabled",
+            "label": "Disabled\nUnavailable",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              192,
+              240,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Report.txt",
+            "rect": [
+              32,
+              30.9,
+              61.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Documents / Work / Reports / 2026 / report.txt",
+            "rect": [
+              32,
+              50.2,
+              222.7,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              80,
+              240,
+              48
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Selected",
+            "rect": [
+              32,
+              86.9,
+              54.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Second line",
+            "rect": [
+              32,
+              106.2,
+              62.6,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              32,
+              150,
+              20,
+              20
+            ],
+            "color": "#b8ada1ff"
+          },
+          {
+            "kind": "text",
+            "text": "Offline",
+            "rect": [
+              60,
+              142.9,
+              42.1,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "No connection",
+            "rect": [
+              60,
+              162.2,
+              77.3,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Disabled",
+            "rect": [
+              32,
+              198.9,
+              54.5,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Unavailable",
+            "rect": [
+              32,
+              218.2,
+              62.6,
+              15.6
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/MenuItem/detail.light.2-hover-off.png"
       }
     ]
   }

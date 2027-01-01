@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- `package:bb_ui/pages.dart` adds the pages a site is made of: `ProjectHome`, `ProjectPage`, `PostPage`, `PostsPage`, `WikiPage`, `ProjectCard` and their parts.
+- `PackedColumns` lays out blocks in weighted columns.
+- `AppColors.forPage`, `TypeScale.page` and `PageSizes` give the look and measures of a page people read.
+- `TextStyle.withWeight` sets a variable font's weight too; bold in Markdown is now the font's own bold.
+- Ordered Markdown lists end their numbers on one line and are as wide as the widest.
+- Inline code in Markdown that is a link can be pressed; `MarkdownText` takes `textAlign` and `paragraph`, and `MarkdownList` is public.
+- `MotionArtView.fingerReach`: a finger a little beside a drawing still touches it.
+- A mascot is petted by stroking it, with a finger or a mouse; a stroke that begins beside it scrolls what is around.
+- `MotionArt.reading` leaves the page time to answer while it reads on the web.
+- A swatch that can be chosen has an ink outline without gaps in its corners.
+- `PhraseButton` keeps its face under the hover and press tints, and can be read from its first frame.
+- `TextLink.selected` marks the current link of a set; a quiet link is underlined when focused.
+- `Pressable.link` marks a control that is a link with no address, and its builder's state says `focused`.
+- `TreeRow` takes `linkUrl` and `maxLines`, and says itself whether it is expanded.
+- On a raised face the hover and press tints lie on its own colour.
+- A large block button takes its side padding from the metrics.
+- `TreeRow`'s chevron tells a screen reader when it has the keyboard focus.
+
 ## 0.52.1
 
 - `DeviceRow`: the icon on an `accent` tile keeps one colour, so in the light
@@ -50,6 +70,8 @@ Nothing changes without a call, except the last twenty points.
 What an app may have to do is in the [0.47 migration
 guide](../../docs/migration-0.47.md).
 
+- `MotionArt.reading` reads an artwork a piece at a time, for a page that has
+  other things to do in between.
 - `TextLink`, and `OpenLinkIntent` for where it leads. The app opens the address.
 - `PhraseButton` is a small flat button for a short phrase: a question to ask, or
   the blank in a sentence.
@@ -59,6 +81,8 @@ guide](../../docs/migration-0.47.md).
 - `SwatchGrid` takes `names` for its colours and tells a screen reader that one of
   them is chosen; `Pressable` has `linkUrl` and `oneOfMany`; `BbSlider` tells its
   range.
+- Bold in Markdown is the font's own bold; until now its letters were only
+  thickened. `TextStyle.withWeight` sets a weight and the font's axis together.
 - Markdown marks headings, lists and links for a screen reader.
   `LeanMarkdownRenderer.body` sets the text style.
 - `AppColors.withAccent` puts another accent in a theme's colours.

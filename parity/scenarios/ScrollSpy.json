@@ -1,0 +1,11 @@
+{
+  "component": "ScrollSpy",
+  "cases": [
+    {
+      "name": "follows",
+      "stage": [280, 260],
+      "child": { "ScrollSpy": { "parts": ["Start here", "Set up", "Use it"], "height": 100, "width": 200, "part": 90 } },
+      "steps": [{ "hover": "label:Set up" }, { "tap": "label:Set up" }, { "tap": "label:Use it" }, { "tap": "label:Start here" }, { "hover": null }]
+    }
+  ]
+}

@@ -1,0 +1,862 @@
+{
+  "component": "BlockDecoration",
+  "cases": {
+    "faces": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              90,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              24,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              24,
+              90,
+              44
+            ],
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              84,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              84,
+              90,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              144,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f1a",
+                "x": 0,
+                "y": 4,
+                "blur": 12,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              144,
+              44,
+              44
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              190,
+              144,
+              90,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          }
+        ],
+        "shot": "shots/BlockDecoration/faces.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              90,
+              44
+            ],
+            "fill": "#222428ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              24,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              24,
+              90,
+              44
+            ],
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              84,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              84,
+              90,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              144,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#00000052",
+                "x": 0,
+                "y": 4,
+                "blur": 12,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              144,
+              44,
+              44
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              190,
+              144,
+              90,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          }
+        ],
+        "shot": "shots/BlockDecoration/faces.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              90,
+              44
+            ],
+            "fill": "#ece6dbff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              24,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              24,
+              90,
+              44
+            ],
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              84,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              84,
+              90,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              144,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f1a",
+                "x": 0,
+                "y": 4,
+                "blur": 12,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              144,
+              44,
+              44
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              190,
+              144,
+              90,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          }
+        ],
+        "shot": "shots/BlockDecoration/faces.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              90,
+              44
+            ],
+            "fill": "#dcd4c8ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              24,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              24,
+              90,
+              44
+            ],
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              84,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              84,
+              90,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              144,
+              90,
+              44
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#282a2f1a",
+                "x": 0,
+                "y": 4,
+                "blur": 12,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              144,
+              44,
+              44
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              190,
+              144,
+              90,
+              44
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          }
+        ],
+        "shot": "shots/BlockDecoration/faces.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              90,
+              44
+            ],
+            "fill": "#3b3e45ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              24,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              24,
+              90,
+              44
+            ],
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              84,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              236,
+              84,
+              90,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              144,
+              90,
+              44
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "shadow": [
+              {
+                "color": "#00000052",
+                "x": 0,
+                "y": 4,
+                "blur": 12,
+                "spread": 0
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              130,
+              144,
+              44,
+              44
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              190,
+              144,
+              90,
+              44
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          }
+        ],
+        "shot": "shots/BlockDecoration/faces.pawth-dark.start.png"
+      }
+    ]
+  }
+}

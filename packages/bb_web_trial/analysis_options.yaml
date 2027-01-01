@@ -1,0 +1,4 @@
+analyzer:
+  exclude:
+    # Written against the stand-in: tool/analyze.dart analyzes it.
+    - lib/app/**

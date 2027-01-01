@@ -96,6 +96,10 @@ block, and the status colours are not tones.
 - `CardRows` is for cards as high as what is in them: rows of one, two or three
   by its own width, with a row to itself for each card in `wide`. The order never
   changes, and a card keeps what is typed in it when the width does.
+- `PackedColumns` is for cards as high as what is in them, packed into two
+  columns by weight where two fit, and one otherwise. The shorter column's last
+  card stretches to end level, and a card keeps what is typed in it when the
+  width does.
 - `Tile` has a picture, a title, a status and a `menu` (the button in its corner,
   a long press and a right click). `PartTile` is the small one, and `AddTile` the
   dashed place for a new one.

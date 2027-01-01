@@ -80,6 +80,9 @@ String formatHexColor(Color color, {bool includeAlpha = false}) {
   return '#$r$g$b';
 }
 
+/// What a cut of 45 degrees loses when it moves a line inwards: 2 - √2.
+const _cutLoss = .586;
+
 /// A square colour swatch button. By touch it takes presses in an area of the
 /// theme's target size around it, which takes no room.
 ///
@@ -165,17 +168,17 @@ class SwatchButton extends StatelessWidget {
             decoration: BlockDecoration(
               borderRadius: Radii.uneven(Radii.sm),
               border: Border.all(
-                color: selected
-                    ? c.textPrimary
-                    : enabled
-                    ? c.borderStrong
-                    : c.borderSubtle,
+                // Ink, for a pale colour has no edge of its own.
+                color: selected || enabled ? c.textPrimary : c.borderSubtle,
                 width: selected ? Stroke.bold : Stroke.hair,
               ),
             ),
             padding: selected ? const EdgeInsets.all(Space.hair) : null,
             child: BlockClip(
-              borderRadius: Radii.uneven(selected ? Radii.sm / 2 : Radii.sm),
+              // A cut inside an outline is shorter, or gaps show between them.
+              borderRadius: selected
+                  ? Radii.uneven(Radii.sm / 2)
+                  : Radii.uneven(Radii.sm) - Radii.all(Stroke.hair * _cutLoss),
               child: CustomPaint(
                 painter: _SwatchPainter(
                   color: color,

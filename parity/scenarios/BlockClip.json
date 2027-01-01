@@ -1,0 +1,18 @@
+{
+  "component": "BlockClip",
+  "cases": [
+    {
+      "name": "clipped",
+      "stage": [300, 220],
+      "child": {
+        "Column": {
+          "gap": 16,
+          "children": [
+            { "BlockClip": { "radius": 16, "child": { "Fill": { "width": 160, "height": 60, "color": "accent" } } } },
+            { "BlockClip": { "radius": 16, "unclipped": true, "child": { "Fill": { "width": 160, "height": 60, "color": "accent" } } } }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,11 +1,10 @@
-// Paints what a MotionPlayer plays, and finds the part at a place.
+// Paints what a MotionPlay plays, and finds the part at a place.
 
 import 'dart:math' as math;
-
-import 'package:flutter/rendering.dart';
+import 'dart:ui';
 
 import 'motion_data.dart';
-import 'motion_player.dart';
+import 'motion_play.dart';
 
 const _halfTurn = 180;
 
@@ -15,16 +14,18 @@ const _faint = .01;
 /// How many places of a line are looked at over half its width.
 const _perReach = 2;
 
-/// Paints [player]'s artwork as it is now, in view box units.
+/// Paints [player]'s artwork as it is now, or in these [poses], in view box
+/// units.
 void paintMotion(
   Canvas canvas,
-  MotionPlayer player, {
+  MotionPlay player, {
   required Color ink,
   required Color accent,
   bool small = false,
+  List<PartPose>? poses,
 }) {
   final art = player.art;
-  final poses = player.poses;
+  poses ??= player.poses;
   final parts = art.parts.values.toList();
   for (final i in player.painted) {
     final part = parts[i];
@@ -87,7 +88,7 @@ void paintMotion(
 
 /// The topmost part that is painted at [at], in view box units. A part with a
 /// clip only marks what is under it.
-String? partAt(MotionPlayer player, Offset at) {
+String? partAt(MotionPlay player, Offset at) {
   final art = player.art;
   final poses = player.poses;
   final parts = art.parts.entries.toList();

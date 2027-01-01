@@ -1,3 +1,6 @@
+---
+menu: Layout
+---
 # Layout: every window at every size
 
 One set of rules for a phone, a web page and a desktop window that is dragged

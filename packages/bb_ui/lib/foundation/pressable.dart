@@ -16,6 +16,7 @@ class PressableState {
   const PressableState({
     required this.enabled,
     required this.hovered,
+    required this.focused,
     required this.selected,
     required this.busy,
   });
@@ -26,6 +27,9 @@ class PressableState {
 
   /// Whether a pointer is over the control.
   final bool hovered;
+
+  /// Whether the keyboard focus is shown on the control.
+  final bool focused;
 
   /// Whether the control is selected.
   final bool selected;
@@ -54,6 +58,7 @@ class Pressable extends StatefulWidget {
     this.icon,
     this.isValue = false,
     this.selected = false,
+    this.link = false,
     this.selectable = false,
     this.expanded,
     this.toggled,
@@ -124,6 +129,10 @@ class Pressable extends StatefulWidget {
 
   /// Whether the control is selected.
   final bool selected;
+
+  /// Whether the control is a link that acts here, with no address.
+  /// [linkUrl] is where a link leads.
+  final bool link;
 
   /// Whether the control is one of several to choose from, so a screen reader
   /// also hears that it is not [selected].
@@ -236,6 +245,7 @@ class Pressable extends StatefulWidget {
 
 class _PressableState extends State<Pressable> {
   bool _hovered = false;
+  bool _focused = false;
   final _presses = ValueNotifier(0);
   late final _runs = RunTracker()..addListener(_changed);
 
@@ -260,6 +270,11 @@ class _PressableState extends State<Pressable> {
   void _setHovered(bool hovered) {
     if (hovered == _hovered) return;
     setState(() => _hovered = hovered);
+  }
+
+  void _setFocused(bool focused) {
+    if (focused == _focused) return;
+    setState(() => _focused = focused);
   }
 
   @override
@@ -295,8 +310,9 @@ class _PressableState extends State<Pressable> {
       button:
           widget.intent != null &&
           widget.checked == null &&
-          widget.linkUrl == null,
-      link: widget.linkUrl != null ? true : null,
+          widget.linkUrl == null &&
+          !widget.link,
+      link: widget.linkUrl != null || widget.link ? true : null,
       linkUrl: widget.linkUrl,
       inMutuallyExclusiveGroup: widget.oneOfMany ? true : null,
       enabled: widget.intent != null ? enabled : null,
@@ -316,6 +332,7 @@ class _PressableState extends State<Pressable> {
         cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         selected: widget.selected,
         onHoverChanged: _setHovered,
+        onFocusHighlightChanged: _setFocused,
         radius: widget.radius,
         borderRadius: widget.borderRadius,
         padding: widget.padding,
@@ -341,6 +358,7 @@ class _PressableState extends State<Pressable> {
             PressableState(
               enabled: enabled,
               hovered: _hovered,
+              focused: _focused,
               selected: widget.selected,
               busy: busy,
             ),

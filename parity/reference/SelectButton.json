@@ -1,0 +1,2605 @@
+{
+  "component": "SelectButton",
+  "cases": {
+    "states": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/states.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#999da6ff"
+          }
+        ],
+        "shot": "shots/SelectButton/states.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              91,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              32,
+              91,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              35.3,
+              54,
+              19.5
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              93.5,
+              38,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/states.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              83.8,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              83.8,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              28.6,
+              46.8,
+              16.9
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              86.3,
+              30,
+              14,
+              14
+            ],
+            "color": "#625c55b3"
+          }
+        ],
+        "shot": "shots/SelectButton/states.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              83.8,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              83.8,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              28.6,
+              46.8,
+              16.9
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              86.3,
+              30,
+              14,
+              14
+            ],
+            "color": "#c6baacb3"
+          }
+        ],
+        "shot": "shots/SelectButton/states.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover size",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#f4efe7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/states.light.1-hover-size.png"
+      },
+      {
+        "frame": "2:tap size",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "option-Small",
+            "label": "Small",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              64,
+              204,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Medium",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              92,
+              204,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Large",
+            "label": "Large",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              120,
+              204,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              220,
+              105
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Small",
+            "rect": [
+              40,
+              68.9,
+              35.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              40,
+              96.9,
+              50.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              212,
+              98,
+              16,
+              16
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "text",
+            "text": "Large",
+            "rect": [
+              40,
+              124.9,
+              35.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SelectButton/states.light.2-tap-size.png"
+      },
+      {
+        "frame": "3:hover option-Large",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "option-Small",
+            "label": "Small",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              64,
+              204,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Medium",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              92,
+              204,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Large",
+            "label": "Large",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              120,
+              204,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              220,
+              105
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Small",
+            "rect": [
+              40,
+              68.9,
+              35.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              40,
+              96.9,
+              50.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              212,
+              98,
+              16,
+              16
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              32,
+              119,
+              204,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Large",
+            "rect": [
+              40,
+              123.9,
+              35.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          }
+        ],
+        "shot": "shots/SelectButton/states.light.3-hover-option-Large.png"
+      },
+      {
+        "frame": "4:tap option-Large",
+        "theme": "light",
+        "log": [
+          "Size:Large"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/states.light.4-tap-option-Large.png"
+      },
+      {
+        "frame": "5:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/states.light.5-hover-off.png"
+      }
+    ],
+    "compact": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/compact.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#999da6ff"
+          }
+        ],
+        "shot": "shots/SelectButton/compact.dark.start.png"
+      },
+      {
+        "frame": "1:tap size",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Size",
+            "rect": [
+              18,
+              242,
+              324,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Small",
+            "label": "Small",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              2,
+              266,
+              356,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Medium",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              2,
+              314,
+              356,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Large",
+            "label": "Large",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              2,
+              362,
+              356,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              0,
+              360,
+              420
+            ],
+            "fill": "#282a2f73"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              0,
+              212,
+              360,
+              208
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              162,
+              222,
+              36,
+              4
+            ],
+            "fill": "#b8ada1ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Size",
+            "rect": [
+              18,
+              242.2,
+              23.7,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Small",
+            "rect": [
+              58,
+              279.6,
+              40.3,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "box",
+            "rect": [
+              2,
+              314,
+              356,
+              48
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              58,
+              327.6,
+              57.6,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              324,
+              329,
+              18,
+              18
+            ],
+            "color": "#874016ff"
+          },
+          {
+            "kind": "text",
+            "text": "Large",
+            "rect": [
+              58,
+              375.6,
+              40.4,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/SelectButton/compact.light.1-tap-size.png"
+      },
+      {
+        "frame": "2:tap option-Large",
+        "theme": "light",
+        "log": [
+          "Size:Large"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "size",
+            "label": "Medium",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              87.4,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Medium",
+            "rect": [
+              33.5,
+              27.9,
+              50.4,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              89.9,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/compact.light.2-tap-option-Large.png"
+      }
+    ],
+    "disabled-and-empty": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              29.9,
+              33.6,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              73.1,
+              32,
+              14,
+              14
+            ],
+            "color": "#b8ada1ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              71.9,
+              53.7,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              97.2,
+              74,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#575b64ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              29.9,
+              33.6,
+              18.2
+            ],
+            "color": "#575b64ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              73.1,
+              32,
+              14,
+              14
+            ],
+            "color": "#575b64ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              71.9,
+              53.7,
+              18.2
+            ],
+            "color": "#999da6ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              97.2,
+              74,
+              14,
+              14
+            ],
+            "color": "#999da6ff"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              73,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              104.5,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              32,
+              73,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              37.3,
+              36,
+              19.5
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              75.5,
+              40,
+              14,
+              14
+            ],
+            "color": "#b8ada1ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              84,
+              104.5,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              91.3,
+              57.5,
+              19.5
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              101,
+              94,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              68.2,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              96.8,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              68.2,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6c645dff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              30.6,
+              31.2,
+              16.9
+            ],
+            "color": "#625c558c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              70.7,
+              32,
+              14,
+              14
+            ],
+            "color": "#625c558c"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              96.8,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              72.6,
+              49.8,
+              16.9
+            ],
+            "color": "#625c55b3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              93.3,
+              74,
+              14,
+              14
+            ],
+            "color": "#625c55b3"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              68.2,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              96.8,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              68.2,
+              28
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#999da6ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              30.6,
+              31.2,
+              16.9
+            ],
+            "color": "#c6baac8c",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              70.7,
+              32,
+              14,
+              14
+            ],
+            "color": "#c6baac8c"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              96.8,
+              36
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              72.6,
+              49.8,
+              16.9
+            ],
+            "color": "#c6baacb3",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 18.9
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              93.3,
+              74,
+              14,
+              14
+            ],
+            "color": "#c6baacb3"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:tap off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              29.9,
+              33.6,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              73.1,
+              32,
+              14,
+              14
+            ],
+            "color": "#b8ada1ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              71.9,
+              53.7,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              97.2,
+              74,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.light.1-tap-off.png"
+      },
+      {
+        "frame": "2:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "off",
+            "label": "Fixed",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "none",
+            "label": "Pick one",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              70.6,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Fixed",
+            "rect": [
+              33.5,
+              29.9,
+              33.6,
+              18.2
+            ],
+            "color": "#b8ada1ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              73.1,
+              32,
+              14,
+              14
+            ],
+            "color": "#b8ada1ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              64,
+              100.7,
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Pick one",
+            "rect": [
+              37.5,
+              71.9,
+              53.7,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              97.2,
+              74,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/disabled-and-empty.light.2-key-Tab.png"
+      }
+    ],
+    "menu-with-details": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "detail",
+            "label": "One",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              62.5,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              62.5,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              33.5,
+              27.9,
+              25.5,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              65,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          }
+        ],
+        "shot": "shots/SelectButton/menu-with-details.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "detail",
+            "label": "One",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              62.5,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              62.5,
+              28
+            ],
+            "fill": "#3c3f46ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              33.5,
+              27.9,
+              25.5,
+              18.2
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              65,
+              30,
+              14,
+              14
+            ],
+            "color": "#999da6ff"
+          }
+        ],
+        "shot": "shots/SelectButton/menu-with-details.dark.start.png"
+      },
+      {
+        "frame": "1:tap detail",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Numbers",
+            "rect": [
+              40,
+              70,
+              188,
+              16
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-One",
+            "label": "One\nAbout One",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              92,
+              204,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "option-Two",
+            "label": "Two\nAbout Two",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              32,
+              140,
+              204,
+              48
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              62.5,
+              28
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              33.5,
+              27.9,
+              25.5,
+              18.2
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              65,
+              30,
+              14,
+              14
+            ],
+            "color": "#6c645dff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              220,
+              145
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Numbers",
+            "rect": [
+              40,
+              70.2,
+              50.8,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "One",
+            "rect": [
+              40,
+              98.9,
+              25.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "About One",
+            "rect": [
+              40,
+              118.2,
+              57,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              212,
+              108,
+              16,
+              16
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "text",
+            "text": "Two",
+            "rect": [
+              40,
+              146.9,
+              25,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 450,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "About Two",
+            "rect": [
+              40,
+              166.2,
+              56.4,
+              15.6
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/SelectButton/menu-with-details.light.1-tap-detail.png"
+      }
+    ]
+  }
+}

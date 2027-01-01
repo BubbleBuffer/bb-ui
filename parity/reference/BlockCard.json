@@ -1,0 +1,789 @@
+{
+  "component": "BlockCard",
+  "cases": {
+    "cards": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "As it comes",
+            "rect": [
+              38,
+              38,
+              77.7,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In a tone",
+            "rect": [
+              38,
+              107,
+              59.7,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              172,
+              160,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              105.7,
+              53
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "As it comes",
+            "rect": [
+              38,
+              38.9,
+              77.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              93,
+              87.7,
+              53
+            ],
+            "fill": "#c7d0b6ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "In a tone",
+            "rect": [
+              38,
+              107.9,
+              59.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              162,
+              180,
+              60
+            ],
+            "fill": "#cad8cdff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              172.9,
+              122.5,
+              38.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/BlockCard/cards.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "As it comes",
+            "rect": [
+              38,
+              38,
+              77.7,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In a tone",
+            "rect": [
+              38,
+              107,
+              59.7,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              172,
+              160,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              105.7,
+              53
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "As it comes",
+            "rect": [
+              38,
+              38.9,
+              77.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              93,
+              87.7,
+              53
+            ],
+            "fill": "#3c573bff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "In a tone",
+            "rect": [
+              38,
+              107.9,
+              59.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              162,
+              180,
+              60
+            ],
+            "fill": "#cad8cd38",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              172.9,
+              122.5,
+              38.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/BlockCard/cards.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "As it comes",
+            "rect": [
+              38,
+              38,
+              83.2,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In a tone",
+            "rect": [
+              38,
+              107,
+              64,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              172,
+              160,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              111.2,
+              53
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "As it comes",
+            "rect": [
+              38,
+              38.3,
+              83.2,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              93,
+              92,
+              53
+            ],
+            "fill": "#c7d0b6ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "In a tone",
+            "rect": [
+              38,
+              107.3,
+              64,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              162,
+              180,
+              60
+            ],
+            "fill": "#cad8cdff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              172.3,
+              131.3,
+              39.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/BlockCard/cards.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "As it comes",
+            "rect": [
+              38,
+              38,
+              70,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In a tone",
+            "rect": [
+              38,
+              106,
+              54.1,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              170,
+              160,
+              38
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              98,
+              52
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "As it comes",
+            "rect": [
+              38,
+              39.1,
+              70,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              92,
+              82.1,
+              52
+            ],
+            "fill": "#c7d0b6ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "In a tone",
+            "rect": [
+              38,
+              107.1,
+              54.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              160,
+              180,
+              58
+            ],
+            "fill": "#cad8cdff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              171.1,
+              110.3,
+              35.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/BlockCard/cards.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "As it comes",
+            "rect": [
+              38,
+              38,
+              70,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In a tone",
+            "rect": [
+              38,
+              106,
+              54.1,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              170,
+              160,
+              38
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              98,
+              52
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "As it comes",
+            "rect": [
+              38,
+              39.1,
+              70,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              92,
+              82.1,
+              52
+            ],
+            "fill": "#3c573bff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "In a tone",
+            "rect": [
+              38,
+              107.1,
+              54.1,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              160,
+              180,
+              58
+            ],
+            "fill": "#cad8cdff",
+            "radius": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Flat, set wide and coloured",
+            "rect": [
+              34,
+              171.1,
+              110.3,
+              35.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/BlockCard/cards.pawth-dark.start.png"
+      }
+    ],
+    "narrow": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Words that need more than one line of a narrow page",
+            "rect": [
+              38,
+              38,
+              124,
+              80
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              152,
+              113
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Words that need more than one line of a narrow page",
+            "rect": [
+              38,
+              38.9,
+              112.4,
+              78.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/BlockCard/narrow.light.start.png"
+      }
+    ]
+  }
+}

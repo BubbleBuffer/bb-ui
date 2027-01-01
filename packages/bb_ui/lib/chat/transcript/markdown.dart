@@ -487,6 +487,7 @@ class _Prose extends StatelessWidget {
           text,
           style: body,
           onLinkTap: onLinkTap,
+          paragraph: true,
         ),
         MdHeading(:final level, :final text) => Semantics(
           header: true,
@@ -499,7 +500,11 @@ class _Prose extends StatelessWidget {
             onLinkTap: onLinkTap,
           ),
         ),
-        final MdList l => _ListBlock(list: l, body: body, onLinkTap: onLinkTap),
+        final MdList l => MarkdownList(
+          list: l,
+          body: body,
+          onLinkTap: onLinkTap,
+        ),
         MdQuote(:final text) => DecoratedBox(
           decoration: BoxDecoration(
             border: Border(
@@ -512,6 +517,7 @@ class _Prose extends StatelessWidget {
               text,
               style: ts(t.typeScale.body, t.muted),
               onLinkTap: onLinkTap,
+              paragraph: true,
             ),
           ),
         ),
@@ -530,8 +536,14 @@ class _Prose extends StatelessWidget {
   }
 }
 
-class _ListBlock extends StatelessWidget {
-  const _ListBlock({required this.list, required this.body, this.onLinkTap});
+/// A list of a Markdown text, its markers before its items.
+class MarkdownList extends StatelessWidget {
+  const MarkdownList({
+    super.key,
+    required this.list,
+    required this.body,
+    this.onLinkTap,
+  });
 
   final MdList list;
   final TextStyle body;
@@ -541,8 +553,24 @@ class _ListBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.bb;
     final style = body;
+    final markerStyle = style.copyWith(color: t.faint);
     final counters = List<int>.filled(_listCounterSlots, 0);
-    final rows = <Widget>[];
+    final markers = <String>[];
+    final widths = List<double>.filled(_listCounterSlots, 0);
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double measure(String text) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: markerStyle),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    }
+
     for (final item in list.items) {
       final marker = list.ordered
           ? '${list.start + counters[item.level]++}.'
@@ -550,6 +578,15 @@ class _ListBlock extends StatelessWidget {
       for (var l = item.level + 1; l < counters.length; l++) {
         counters[l] = 0;
       }
+      markers.add(marker);
+      if (list.ordered) {
+        final width = measure(marker);
+        if (width > widths[item.level]) widths[item.level] = width;
+      }
+    }
+    final rows = <Widget>[];
+    for (final (index, item) in list.items.indexed) {
+      final marker = markers[index];
       rows.add(
         Semantics(
           container: true,
@@ -563,15 +600,18 @@ class _ListBlock extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: KitSizes.listMarker,
+                  width: list.ordered
+                      ? widths[item.level]
+                      : KitSizes.listMarker,
                   child: Text(
                     marker,
                     textAlign: list.ordered
-                        ? TextAlign.start
+                        ? TextAlign.right
                         : TextAlign.center,
-                    style: style.copyWith(color: t.faint),
+                    style: markerStyle,
                   ),
                 ),
+                if (list.ordered) const Gap(Space.xxs),
                 Expanded(
                   child: MarkdownText(
                     item.text,
@@ -605,12 +645,19 @@ class MarkdownText extends StatefulWidget {
     super.key,
     required this.style,
     this.onLinkTap,
+    this.textAlign,
+    this.paragraph = false,
     this.onPathTap,
   });
 
   final String text;
   final TextStyle style;
   final ValueChanged<String>? onLinkTap;
+  final TextAlign? textAlign;
+
+  /// Whether [text] is a paragraph of running text, not a heading, a list's
+  /// item or a table's cell; the web says so with `<p>`.
+  final bool paragraph;
   final void Function(String path, int? line)? onPathTap;
 
   @override
@@ -643,6 +690,29 @@ class _MarkdownTextState extends State<MarkdownText> {
     final spans = <InlineSpan>[];
     for (final m in parseMarkdownInline(widget.text)) {
       if (m.code) {
+        final link = m.link;
+        if (link != null) {
+          TapGestureRecognizer? recognizer;
+          final tap = widget.onLinkTap;
+          if (tap != null) {
+            recognizer = TapGestureRecognizer()..onTap = () => tap(link);
+            _recognizers.add(recognizer);
+          }
+          spans.add(
+            TextSpan(
+              text: m.text,
+              style: monoStyle(t.typeScale.code, t.codeInk).copyWith(
+                color: t.accentInk,
+                backgroundColor: t.codeBackground,
+                decoration: TextDecoration.underline,
+                decorationColor: t.accentInk,
+              ),
+              recognizer: recognizer,
+              semanticsIdentifier: link,
+            ),
+          );
+          continue;
+        }
         final path = onPathTap == null ? null : parseFilePath(m.text);
         spans.add(
           WidgetSpan(
@@ -660,10 +730,8 @@ class _MarkdownTextState extends State<MarkdownText> {
         );
         continue;
       }
-      var style = base.copyWith(
-        // A bold run keeps the caller's role and takes the scale's bold.
-        // ignore: bb_lints/no_raw_text_style
-        fontWeight: m.bold ? Weight.strong.fontWeight : null,
+      // A bold run keeps the caller's role and takes the scale's bold.
+      var style = (m.bold ? base.withWeight(Weight.strong) : base).copyWith(
         fontStyle: m.italic ? FontStyle.italic : null,
       );
       TapGestureRecognizer? recognizer;
@@ -690,7 +758,10 @@ class _MarkdownTextState extends State<MarkdownText> {
         ),
       );
     }
-    return Text.rich(TextSpan(children: spans, style: base));
+    return Text.rich(
+      TextSpan(children: spans, style: base),
+      textAlign: widget.textAlign,
+    );
   }
 
   Widget _inlineCode(BbTheme t, String text) => DecoratedBox(

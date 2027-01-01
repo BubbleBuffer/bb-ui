@@ -1,0 +1,25 @@
+{
+  "component": "MarkdownText",
+  "cases": [
+    {
+      "name": "inline",
+      "stage": [320, 200],
+      "child": {
+        "Box": {
+          "width": 260,
+          "child": {
+            "Column": {
+              "gap": 16,
+              "children": [
+                { "MarkdownText": { "text": "Plain, **bold**, *slanted* and `code`, in a paragraph that wraps.", "paragraph": true } },
+                { "MarkdownText": { "text": "[a link](https://example.com) leads on", "onLinkTap": true } },
+                { "MarkdownText": { "text": "In the middle", "align": "center" } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [{ "tap": "label:a link" }]
+    }
+  ]
+}

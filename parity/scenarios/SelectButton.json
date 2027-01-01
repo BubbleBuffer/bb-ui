@@ -1,0 +1,41 @@
+{
+  "component": "SelectButton",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [720, 240],
+      "child": { "SelectButton": { "key": "size", "value": "Medium", "options": ["Small", "Medium", "Large"], "intent": "Size", "title": "Size" } },
+      "steps": [{ "hover": "size" }, { "tap": "size" }, { "hover": "option-Large" }, { "tap": "option-Large" }, { "hover": null }]
+    },
+    {
+      "name": "compact",
+      "stage": [360, 420],
+      "themes": ["light", "dark"],
+      "open": "In a compact window Flutter shows the options in a bottom sheet. The web part shows its popover, as long as sheets are not built.",
+      "child": { "SelectButton": { "key": "size", "value": "Medium", "options": ["Small", "Medium", "Large"], "intent": "Size", "title": "Size" } },
+      "steps": [{ "tap": "size" }, { "tap": "option-Large" }]
+    },
+    {
+      "name": "disabled-and-empty",
+      "stage": [300, 140],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 12,
+          "children": [
+            { "SelectButton": { "key": "off", "value": "Fixed", "options": ["Fixed"], "intent": "Off" } },
+            { "SelectButton": { "key": "none", "options": ["One", "Two"], "placeholder": "Pick one", "intent": "Pick", "size": "lg" } }
+          ]
+        }
+      },
+      "steps": [{ "tap": "off" }, { "key": "Tab" }]
+    },
+    {
+      "name": "menu-with-details",
+      "stage": [720, 320],
+      "themes": ["light", "dark"],
+      "child": { "SelectButton": { "key": "detail", "value": "One", "options": ["One", "Two"], "details": true, "menuHeader": "Numbers", "intent": "Number" } },
+      "steps": [{ "tap": "detail" }]
+    }
+  ]
+}

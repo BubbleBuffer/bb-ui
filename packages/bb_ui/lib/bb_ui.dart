@@ -21,6 +21,7 @@ export 'icons/icons.dart';
 export 'menus/key_chord.dart';
 export 'layout/app_frame.dart';
 export 'layout/card_rows.dart';
+export 'layout/packed_columns.dart';
 export 'layout/layout.dart';
 export 'layout/lines.dart';
 export 'lists/anchored_list.dart';

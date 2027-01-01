@@ -1,0 +1,24 @@
+{
+  "component": "WidthRows",
+  "cases": [
+    {
+      "name": "one-row",
+      "stage": [400, 150],
+      "child": { "Box": { "width": 320, "child": { "WidthRows": { "room": 250, "shares": ["1", "2", "1"], "level": true, "children": [
+        { "Fill": { "child": { "Text": { "text": "One" } } } },
+        { "Fill": { "color": "accent", "child": { "Text": { "text": "Two, which is much longer than the others are" } } } },
+        { "Fill": { "child": { "Text": { "text": "Three" } } } }
+      ] } } } }
+    },
+    {
+      "name": "one-under-another",
+      "stage": [220, 220],
+      "themes": ["light", "dark"],
+      "child": { "Box": { "width": 160, "child": { "WidthRows": { "room": 250, "shares": ["1", "2", "1"], "children": [
+        { "Fill": { "height": 30, "child": { "Text": { "text": "One" } } } },
+        { "Fill": { "height": 30, "color": "accent", "child": { "Text": { "text": "Two" } } } },
+        { "Fill": { "height": 30, "child": { "Text": { "text": "Three" } } } }
+      ] } } } }
+    }
+  ]
+}

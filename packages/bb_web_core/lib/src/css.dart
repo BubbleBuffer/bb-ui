@@ -1,0 +1,65 @@
+import 'passes.dart';
+
+const _chosen =
+    ':is([aria-checked=true],[aria-pressed=true],[aria-selected=true],[aria-current]:not([aria-current=false]))';
+
+/// What every page starts from: boxes are columns, as the stand-in assumes.
+final reset = [
+  '@layer ${layers.join(',')};',
+  '@layer r{*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid;min-width:0;min-height:0}}',
+  '@layer r{html{-webkit-text-size-adjust:100%}}',
+  // A link to a place in the page moves there the way the app scrolls to it.
+  '@layer r{@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}}',
+  '@layer r{body{font-synthesis:none;-webkit-font-smoothing:antialiased}}',
+  '@layer r{div,a,nav,main,header,footer,section,article,h1,h2,h3,h4,h5,h6,ul,ol,li,#app{display:flex;flex-direction:column}}',
+  '@layer r{a{color:inherit;text-decoration:none}}',
+  '@layer r{h1,h2,h3,h4,h5,h6{font:inherit}ul,ol{list-style:none}}',
+  // As in Flutter, a control beside a flexible child keeps its words whole:
+  // the child gives way.
+  '@layer r{[data-flex=row]>:is(button,a[href]){min-width:min-content}}',
+  '@layer r{main:focus,h1:focus,h2:focus,h3:focus{outline:none}}',
+  // Off the page until the keyboard is on it.
+  '@layer r{.skip{position:absolute;left:8px;top:-99px;z-index:9;padding:8px 16px;background:Canvas;color:CanvasText}.skip:focus-visible{top:8px;outline:2px solid}}',
+  '@layer r{button{display:flex;flex-direction:column;align-items:stretch;background:none;font:inherit;color:inherit;text-align:inherit;-webkit-tap-highlight-color:transparent}}',
+  // The browser's ring goes only where a part draws one of its own, which it
+  // says with `data-ring`: on the control, or on a box around a field.
+  '@layer r{:has(>[data-ring]):focus-visible,:has(>[data-ring]) :focus-visible{outline:none}}',
+  // Only where the script is there to hear Tab.
+  '@layer r{#app:not([data-tab]) :is([data-ready] input,[data-ready] textarea):focus-visible{outline:none}}',
+  '@layer r{#app{min-height:100vh}}',
+  // A page with a list of its own is the window's height, and the list scrolls.
+  '@layer r{#app:has([data-list]){height:100dvh}}',
+  '@layer r{svg{display:block;flex:none}}',
+  // A painter's drawing for dark devices, where it differs.
+  '@layer r{.bbd{display:none}@media (prefers-color-scheme:dark){.bbl{display:none}.bbd{display:block}}}',
+  // What a list holds keeps its height and scrolls.
+  '@layer r{[data-list]>*{flex-shrink:0}}',
+  '@layer r{input,textarea{font:inherit;color:inherit;background:none;resize:none}}',
+  '@layer r{[popover]:not(:popover-open){display:none}}',
+  // Read, not seen.
+  '@layer r{.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}',
+  '@layer r{[data-tight]>*{flex-grow:1}}',
+  // A box that is none hands on what it was told.
+  '@layer r{[data-through]>*{flex-grow:inherit}}',
+  '@layer r{[data-stack]>*{grid-area:1/1}}',
+  '@layer r{[data-spin]{animation:bbspin var(--spin) linear infinite}@keyframes bbspin{to{transform:rotate(1turn)}}}',
+  // High contrast paints every background in the page's own colour, so what is
+  // drawn with one has to say what it is: `data-ink` is a line of a shape, or
+  // with `mark` how far or what is set; `data-box` is a box with no line, and
+  // `data-ring` one that draws the focus. What is chosen is read from ARIA.
+  // A symbol drawn in the colour meant for a fill would be lost without it, so
+  // it takes the words' colour.
+  '@media (forced-colors:active){'
+      'svg{color:inherit!important}'
+      '[data-box]{outline:1px solid;outline-offset:-1px}'
+      '[data-ink]{forced-color-adjust:none;background-color:CanvasText}'
+      '[data-ink=mark],[data-ring]>*{forced-color-adjust:none;background-color:Highlight}'
+      '$_chosen [data-ink=line]{background-color:Highlight}'
+      '$_chosen:not(:has([data-ink=line])){outline:2px solid Highlight;outline-offset:-2px}'
+      ':focus-visible:not(:has(>[data-ring]),:has(>[data-ring]) *){outline:2px solid Highlight}'
+      '}',
+  '@layer r{[data-failed]{animation:bbshake 300ms ease}@keyframes bbshake{20%,60%{translate:-4px 0}40%,80%{translate:4px 0}}}',
+  '@layer r{input[type=range]::-webkit-slider-thumb{-webkit-appearance:none}}',
+  '@layer r{[data-eased],[data-eased] *{transition:background-color var(--ease),border-color var(--ease),color var(--ease),transform var(--ease),opacity var(--ease)}}',
+  '@layer r{@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}}',
+];

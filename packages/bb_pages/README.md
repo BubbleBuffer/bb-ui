@@ -97,6 +97,7 @@ The text.
 ```md
 ---
 title: Hunting
+menu: Hunting             # a short name in the page list; the heading keeps the title
 order: 1                # before pages without one; those are sorted by title
 ---
 

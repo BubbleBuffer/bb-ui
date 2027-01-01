@@ -2,8 +2,9 @@
 // play. The web kit's twin is motion-art.ts.
 
 import 'dart:math' as math;
+import 'dart:ui';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/physics.dart';
 
 import 'path_data.dart';
 

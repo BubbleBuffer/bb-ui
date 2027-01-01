@@ -24,7 +24,8 @@
         { "key": "Tab" },
         { "key": "Tab" },
         { "key": "Shift+Tab" },
-        { "tap": "second" }
+        { "tap": "second" },
+        { "hover": null }
       ]
     }
   ]

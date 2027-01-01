@@ -237,7 +237,7 @@ void main() {
         );
     List<bool> ringing() => [
       for (final p in tester.widgetList<CustomPaint>(find.byType(CustomPaint)))
-        if (p.painter case final MovingIcoPainter p) p.player.moving,
+        if (p.painter case final MovingIcoPainter p) p.moving,
     ];
 
     await show();

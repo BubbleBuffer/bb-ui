@@ -311,7 +311,7 @@ function buildTree(pages) {
   };
   for (const page of pages) {
     const dir = path.dirname(page.path);
-    const own = { title: page.title, page, data: page.data };
+    const own = { title: page.title, menu: page.data.menu, page, data: page.data };
     if (isIndex(page.path)) Object.assign(folder(dir), own);
     else folder(dir).children.push({ ...node(''), ...own });
   }

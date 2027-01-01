@@ -1,0 +1,619 @@
+{
+  "component": "CodeBlock",
+  "cases": {
+    "plain": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              36,
+              284,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              37.6,
+              284,
+              36.3
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/plain.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              36,
+              284,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              37.6,
+              284,
+              36.3
+            ],
+            "color": "#f3efe7ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/plain.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              36,
+              284,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              37.6,
+              284,
+              36.3
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/plain.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              36,
+              284,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              37.6,
+              284,
+              36.3
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/plain.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              36,
+              284,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit",
+            "rect": [
+              40,
+              37.6,
+              284,
+              36.3
+            ],
+            "color": "#f3efe7ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/plain.pawth-dark.start.png"
+      }
+    ],
+    "language": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code, dart",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              36,
+              193.2,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              37.6,
+              193.2,
+              36.3
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/language.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code, dart",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              36,
+              193.2,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              37.6,
+              193.2,
+              36.3
+            ],
+            "color": "#f3efe7ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/language.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code, dart",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              36,
+              193.2,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              37.6,
+              193.2,
+              36.3
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/language.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code, dart",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              36,
+              193.2,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              37.6,
+              193.2,
+              36.3
+            ],
+            "color": "#282a2fff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/language.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Code, dart",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ]
+          },
+          {
+            "role": "text",
+            "label": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              36,
+              193.2,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              300,
+              64
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "final name = 'Bubbles';\nprint(name);",
+            "rect": [
+              40,
+              37.6,
+              193.2,
+              36.3
+            ],
+            "color": "#f3efe7ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/CodeBlock/language.pawth-dark.start.png"
+      }
+    ]
+  }
+}

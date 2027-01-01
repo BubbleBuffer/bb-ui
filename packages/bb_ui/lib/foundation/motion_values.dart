@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
@@ -63,6 +65,85 @@ const _steps = 100;
 
 double _seconds(Duration d) =>
     d.inMicroseconds / Duration.microsecondsPerSecond;
+
+/// One value that moves as those of [MotionValues] do, on a controller of its
+/// own. Its whole way is known when it sets out, so a browser can run it
+/// without a frame of ours.
+class MotionValue {
+  MotionValue(TickerProvider vsync, double start)
+    : _controller = AnimationController.unbounded(value: start, vsync: vsync);
+
+  final AnimationController _controller;
+  _Way? _way;
+
+  Animation<double> get animation => _controller;
+  bool get moving => _controller.isAnimating;
+
+  /// Sends it to [target] by [move]. With [whenDone] it first finishes the
+  /// move it is on.
+  void to(double target, Move move, {bool whenDone = false}) {
+    final before = moving ? _way : null;
+    final next = whenDone && before != null
+        ? _Way(
+            move._from(before.target, 0, target),
+            target,
+            before: before,
+            since: _seconds(_controller.lastElapsedDuration ?? Duration.zero),
+          )
+        : _Way(
+            move._from(
+              _controller.value,
+              before == null ? 0 : _controller.velocity,
+              target,
+            ),
+            target,
+          );
+    _way = next;
+    _controller.animateWith(next);
+  }
+
+  /// Puts it at [target] at once.
+  void jump(double target) => _controller.value = target;
+
+  void dispose() => _controller.dispose();
+}
+
+/// A move to [target], after the rest of the one [before] it.
+class _Way extends Simulation {
+  _Way(this.move, this.target, {this.before, this.since = 0})
+    : wait = before == null ? 0 : math.max(0, before.length - since);
+  final Simulation move;
+  final double target;
+  final _Way? before;
+
+  /// How far [before] was, and how long it goes on.
+  final double since, wait;
+
+  /// When it is there.
+  late final double length = () {
+    final move = this.move;
+    if (move is _Ease) return wait + move.length;
+    var taken = 0.0;
+    while (!move.isDone(taken)) {
+      taken += 1 / _steps;
+    }
+    return wait + taken;
+  }();
+
+  @override
+  double x(double time) => time < wait
+      ? before!.x(since + time)
+      : move.isDone(time - wait)
+      ? target
+      : move.x(time - wait);
+
+  @override
+  double dx(double time) =>
+      time < wait ? before!.dx(since + time) : move.dx(time - wait);
+
+  @override
+  bool isDone(double time) => time >= wait && move.isDone(time - wait);
+}
 
 /// The motion engine of the kit's controls: a few values that move together on
 /// one ticker. Artworks and icons have the `MotionPlayer`.

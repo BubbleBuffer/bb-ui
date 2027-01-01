@@ -1,0 +1,20 @@
+{
+  "component": "Gap",
+  "cases": [
+    {
+      "name": "both-ways",
+      "stage": [300, 200],
+      "child": {
+        "Column": {
+          "children": [
+            { "Fill": { "width": 60, "height": 20 } },
+            { "Gap": { "extent": 24 } },
+            { "Row": { "children": [{ "Fill": { "width": 20, "height": 20 } }, { "Gap": { "extent": 40 } }, { "Fill": { "width": 20, "height": 20 } }] } },
+            { "Gap": { "extent": 0 } },
+            { "Fill": { "width": 60, "height": 20, "color": "accent" } }
+          ]
+        }
+      }
+    }
+  ]
+}

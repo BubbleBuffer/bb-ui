@@ -269,6 +269,7 @@ void main() {
         for (var i = 0; i < labels.length; i++) {
           final picture = _picturePath(entry, labels[i], brightness);
           if (!openers[i]) {
+            await _loadImages(tester);
             await expectLater(
               find.byType(Example).at(i),
               matchesGoldenFile(picture),

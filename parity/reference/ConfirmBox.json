@@ -37,7 +37,7 @@
               48,
               112,
               272,
-              32
+              36
             ]
           },
           {
@@ -48,9 +48,9 @@
             "focused": false,
             "rect": [
               48,
-              152,
+              156,
               272,
-              32
+              36
             ]
           }
         ],
@@ -90,44 +90,9 @@
             "kind": "box",
             "rect": [
               48,
-              112,
+              156,
               272,
-              32
-            ],
-            "fill": "#de945fff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Move",
-            "rect": [
-              166.5,
-              117.4,
-              35.1,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              152,
-              272,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -146,8 +111,43 @@
             "text": "Cancel",
             "rect": [
               161.8,
-              157.4,
+              163.4,
               44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              112,
+              272,
+              36
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              166.5,
+              119.4,
+              35.1,
               18.2
             ],
             "color": "#282a2fff",
@@ -194,7 +194,7 @@
               48,
               112,
               272,
-              32
+              36
             ]
           },
           {
@@ -205,9 +205,9 @@
             "focused": false,
             "rect": [
               48,
-              152,
+              156,
               272,
-              32
+              36
             ]
           }
         ],
@@ -247,9 +247,44 @@
             "kind": "box",
             "rect": [
               48,
+              156,
+              272,
+              36
+            ],
+            "fill": "#3c3f46ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              161.8,
+              163.4,
+              44.4,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
               112,
               272,
-              32
+              36
             ],
             "fill": "#f0a064ff",
             "radius": [
@@ -268,46 +303,11 @@
             "text": "Move",
             "rect": [
               166.5,
-              117.4,
+              119.4,
               35.1,
               18.2
             ],
             "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              152,
-              272,
-              32
-            ],
-            "fill": "#ffffff0f",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#6b6f78ff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Cancel",
-            "rect": [
-              161.8,
-              157.4,
-              44.4,
-              18.2
-            ],
-            "color": "#f3efe7ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 720,
@@ -351,7 +351,7 @@
               48,
               109,
               272,
-              44
+              48
             ]
           },
           {
@@ -362,9 +362,9 @@
             "focused": false,
             "rect": [
               48,
-              161,
+              165,
               272,
-              44
+              48
             ]
           }
         ],
@@ -404,9 +404,44 @@
             "kind": "box",
             "rect": [
               48,
+              165,
+              272,
+              48
+            ],
+            "fill": "#f4efe7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              160.2,
+              177.8,
+              47.6,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
               109,
               272,
-              44
+              48
             ],
             "fill": "#de945fff",
             "radius": [
@@ -425,43 +460,8 @@
             "text": "Move",
             "rect": [
               165.2,
-              119.8,
+              121.8,
               37.6,
-              19.5
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 15,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              161,
-              272,
-              44
-            ],
-            "fill": "#282a2f0d",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Cancel",
-            "rect": [
-              160.2,
-              171.8,
-              47.6,
               19.5
             ],
             "color": "#282a2fff",
@@ -508,7 +508,7 @@
               48,
               105,
               272,
-              28
+              36
             ]
           },
           {
@@ -519,9 +519,9 @@
             "focused": false,
             "rect": [
               48,
-              141,
+              149,
               272,
-              28
+              36
             ]
           }
         ],
@@ -561,9 +561,44 @@
             "kind": "box",
             "rect": [
               48,
+              149,
+              272,
+              36
+            ],
+            "fill": "#e6e0d6ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              163.4,
+              157.1,
+              41.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
               105,
               272,
-              28
+              36
             ],
             "fill": "#de945fff",
             "radius": [
@@ -582,43 +617,8 @@
             "text": "Move",
             "rect": [
               167.7,
-              109.1,
+              113.1,
               32.5,
-              16.9
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 13,
-            "weight": 720,
-            "line": 18.9
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              141,
-              272,
-              28
-            ],
-            "fill": "#dcd4c88c",
-            "radius": [
-              5,
-              8,
-              5,
-              7
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Cancel",
-            "rect": [
-              163.4,
-              145.1,
-              41.2,
               16.9
             ],
             "color": "#282a2fff",
@@ -665,7 +665,7 @@
               48,
               105,
               272,
-              28
+              36
             ]
           },
           {
@@ -676,9 +676,9 @@
             "focused": false,
             "rect": [
               48,
-              141,
+              149,
               272,
-              28
+              36
             ]
           }
         ],
@@ -718,9 +718,44 @@
             "kind": "box",
             "rect": [
               48,
+              149,
+              272,
+              36
+            ],
+            "fill": "#34373dff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ],
+            "border": {
+              "width": 2,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              163.4,
+              157.1,
+              41.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
               105,
               272,
-              28
+              36
             ],
             "fill": "#f0a064ff",
             "radius": [
@@ -739,46 +774,11 @@
             "text": "Move",
             "rect": [
               167.7,
-              109.1,
+              113.1,
               32.5,
               16.9
             ],
             "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 13,
-            "weight": 720,
-            "line": 18.9
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              141,
-              272,
-              28
-            ],
-            "fill": "#3b3e45b3",
-            "radius": [
-              5,
-              8,
-              5,
-              7
-            ],
-            "border": {
-              "width": 2,
-              "color": "#6b6f78ff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Cancel",
-            "rect": [
-              163.4,
-              145.1,
-              41.2,
-              16.9
-            ],
-            "color": "#f3efe7ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 13,
             "weight": 720,
@@ -824,7 +824,7 @@
               48,
               112,
               272,
-              32
+              36
             ]
           },
           {
@@ -835,9 +835,9 @@
             "focused": false,
             "rect": [
               48,
-              152,
+              156,
               272,
-              32
+              36
             ]
           }
         ],
@@ -877,44 +877,9 @@
             "kind": "box",
             "rect": [
               48,
-              112,
+              156,
               272,
-              32
-            ],
-            "fill": "#c97f4aff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Move",
-            "rect": [
-              166.5,
-              117.4,
-              35.1,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              152,
-              272,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -933,8 +898,43 @@
             "text": "Cancel",
             "rect": [
               161.8,
-              157.4,
+              163.4,
               44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
+              112,
+              272,
+              36
+            ],
+            "fill": "#c97f4aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Move",
+            "rect": [
+              166.5,
+              119.4,
+              35.1,
               18.2
             ],
             "color": "#282a2fff",
@@ -983,7 +983,7 @@
               48,
               112,
               272,
-              32
+              36
             ]
           },
           {
@@ -994,9 +994,9 @@
             "focused": false,
             "rect": [
               48,
-              152,
+              156,
               272,
-              32
+              36
             ]
           }
         ],
@@ -1036,9 +1036,44 @@
             "kind": "box",
             "rect": [
               48,
+              156,
+              272,
+              36
+            ],
+            "fill": "#f4efe7ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              161.8,
+              163.4,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              48,
               112,
               272,
-              32
+              36
             ],
             "fill": "#de945fff",
             "radius": [
@@ -1057,43 +1092,8 @@
             "text": "Move",
             "rect": [
               166.5,
-              117.4,
+              119.4,
               35.1,
-              18.2
-            ],
-            "color": "#282a2fff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              152,
-              272,
-              32
-            ],
-            "fill": "#282a2f0d",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Cancel",
-            "rect": [
-              161.8,
-              157.4,
-              44.4,
               18.2
             ],
             "color": "#282a2fff",
@@ -1124,28 +1124,28 @@
           },
           {
             "role": "button",
-            "id": "confirm-ok",
-            "label": "Leave",
-            "enabled": true,
-            "focused": false,
-            "rect": [
-              48,
-              90,
-              172,
-              32
-            ]
-          },
-          {
-            "role": "button",
             "id": "confirm-cancel",
             "label": "Stay",
             "enabled": true,
             "focused": false,
             "rect": [
               48,
-              130,
-              172,
-              32
+              90,
+              82,
+              36
+            ]
+          },
+          {
+            "role": "button",
+            "id": "confirm-ok",
+            "label": "Leave",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              138,
+              90,
+              82,
+              36
             ]
           }
         ],
@@ -1171,43 +1171,8 @@
             "rect": [
               48,
               90,
-              172,
-              32
-            ],
-            "fill": "#ad4b4bff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Leave",
-            "rect": [
-              114.9,
-              95.4,
-              38.3,
-              18.2
-            ],
-            "color": "#fffaf1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              48,
-              130,
-              172,
-              32
+              82,
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1225,12 +1190,47 @@
             "kind": "text",
             "text": "Stay",
             "rect": [
-              119.7,
-              135.4,
+              74.7,
+              97.4,
               28.6,
               18.2
             ],
             "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              138,
+              90,
+              82,
+              36
+            ],
+            "fill": "#ad4b4bff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Leave",
+            "rect": [
+              159.9,
+              97.4,
+              38.3,
+              18.2
+            ],
+            "color": "#fffaf1ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 720,

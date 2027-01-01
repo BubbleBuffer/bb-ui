@@ -89,6 +89,7 @@ class _Still extends StatelessWidget {
 final mascotsSection = CatalogSection('mascots', 'Mascots', [
   CatalogEntry(
     'MascotView',
+    also: const ['MascotHands'],
     (context, _) => Examples([
       const Example('The one that fits the theme', _Cat()),
       for (final mascot in Mascot.values)

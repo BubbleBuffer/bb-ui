@@ -130,6 +130,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               152,
@@ -301,6 +302,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               152,
@@ -472,6 +474,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               152,
@@ -643,6 +646,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               152,
@@ -834,7 +838,7 @@
               62.8,
               44
             ],
-            "fill": "#282a2f0d",
+            "fill": "#f4efe7ff",
             "radius": [
               7,
               11,
@@ -876,6 +880,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               152,
@@ -1109,6 +1114,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               152,
@@ -1280,6 +1286,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               152,
@@ -1512,10 +1519,10 @@
             "role": "text",
             "label": "Short",
             "rect": [
-              48,
-              155.5,
-              304,
-              89
+              50,
+              157.5,
+              300,
+              80
             ]
           }
         ],

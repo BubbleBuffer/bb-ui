@@ -1,61 +1,37 @@
 // The public side of the motion player: an artwork from JSON, and the widget
 // that shows it.
 
+import 'dart:math' as math;
+import 'dart:ui' show PointerDeviceKind;
+
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
 import 'motion_data.dart';
-import 'motion_json.dart';
+import 'motion_model.dart';
 import 'motion_paint.dart';
 import 'motion_player.dart';
 import 'on_screen.dart';
 
-/// A move by less than this many pixels of the screen is not seen.
-const _seenMove = .25;
+export 'motion_model.dart' show MotionArt, MotionArtTouch;
 
 const _lookEvery = Duration(milliseconds: 100);
 
-/// An artwork made of parts that move: its states, its actions and its loops.
-/// Show it with a [MotionArtView].
-///
-/// Read it once and keep it. A view that gets another one starts over.
-@immutable
-class MotionArt {
-  /// Reads the JSON form of a motion, format version 1.
-  ///
-  /// Throws a [FormatException] that starts with the field at fault:
-  /// `parts[2].strokeWidth: must be above 0`. The outlines for small drawings
-  /// (`sizes`) are left out.
-  MotionArt.fromJson(Map<String, Object?> json) : _data = motionFromJson(json);
-
-  final MotionData _data;
-}
-
-/// Where a finger or a pointer came down on a [MotionArtView].
-@immutable
-class MotionArtTouch {
-  const MotionArtTouch(this.position, {this.part, this.chain});
-
-  /// In view box units.
-  final Offset position;
-
-  /// The topmost part that is painted there.
-  final String? part;
-
-  /// The chain that [part] is on.
-  final String? chain;
-}
+/// A scale to divide by where there is none.
+const _noScale = 1e-9;
 
 /// Plays the actions of the [MotionArtView]s it is given to, pokes their chains
 /// and shifts their parts.
-class MotionArtController {
+class MotionArtController implements MotionArtActs {
   final _views = <_MotionArtViewState>{};
 
   /// Plays [action] on top of the state, from its start. It takes the place of
   /// one that is still playing. An artwork can make an action wait until the
   /// state is reached; another state drops it. Without a view, or when the system asks for
   /// less motion, nothing plays.
+  @override
   void play(String action) {
     for (final view in _views) {
       view._play(action);
@@ -68,9 +44,10 @@ class MotionArtController {
   ///
   /// The point counts on the drawing at rest, so a [MotionArtTouch.position] is
   /// a few units off while the part is moved, which does not show.
+  @override
   void poke(String chain, double x, double y, [double force = 1]) {
     for (final view in _views) {
-      view._poke(chain, Offset(x, y), force);
+      view._poke(chain, x, y, force);
     }
   }
 
@@ -78,17 +55,20 @@ class MotionArtController {
   /// as eyes that follow a pointer. They go there softly and stay until they are
   /// shifted again; 0 and 0 takes them back. An edge does not follow a shift.
   /// When the system asks for less motion, nothing moves.
+  @override
   void shift(Iterable<String> parts, double x, double y) {
     for (final view in _views) {
-      view._shift(parts, Offset(x, y));
+      view._shift(parts, x, y);
     }
   }
 
   /// Whether other states still come before the one that was asked for. A new
   /// state counts from the end of the frame that brings it.
+  @override
   bool get passing => _views.any((view) => view._player.passing);
 
   /// Whether an action plays, or waits until its state is reached.
+  @override
   bool get playing => _views.any((view) => view._player.playing);
 }
 
@@ -110,6 +90,7 @@ class MotionArtView extends StatefulWidget {
     this.loop,
     this.controller,
     this.onTouch,
+    this.fingerReach = 0,
     this.width,
     this.height,
     this.fit = BoxFit.contain,
@@ -131,6 +112,9 @@ class MotionArtView extends StatefulWidget {
   /// painted. It takes no part in gestures, so whatever is around it still gets
   /// its taps and drags.
   final void Function(MotionArtTouch touch)? onTouch;
+
+  /// How far beside the drawing a finger still touches it, in logical pixels.
+  final double fingerReach;
   final double? width;
   final double? height;
 
@@ -153,21 +137,21 @@ class MotionArtView extends StatefulWidget {
 class _MotionArtViewState extends State<MotionArtView>
     with TickerProviderStateMixin {
   late MotionPlayer _player;
-  late String _state;
+  late MotionArtModel _model;
   final _canvas = GlobalKey();
   bool _reduced = false;
 
   /// Of the screen, to a logical one.
   double _pixels = 1;
 
-  /// The loop that plays, whether it rests out of sight, and whether that is
-  /// looked at after the next frame.
-  String? _loop;
-  bool _held = false;
+  /// Whether the loop is looked at after the next frame.
   bool _watching = false;
   Duration _looked = Duration.zero;
 
-  MotionData get _art => widget.art._data;
+  /// Whether animations run where this is, which tells when that changes.
+  ValueListenable<TickerModeData>? _mode;
+
+  MotionData get _art => widget.art.data;
 
   @override
   void initState() {
@@ -176,16 +160,14 @@ class _MotionArtViewState extends State<MotionArtView>
     widget.controller?._views.add(this);
   }
 
-  /// The state to be in, when the artwork has it.
-  String? get _wanted {
-    final state = widget.state ?? _art.initial;
-    return _art.states.containsKey(state) ? state : null;
+  void _start() {
+    final state = MotionArtModel.startIn(widget.art, widget.state);
+    _player = MotionPlayer(this, _art, state);
+    _model = MotionArtModel(_player, state);
   }
 
-  void _start() {
-    _state = _wanted ?? _art.initial;
-    _player = MotionPlayer(this, _art, _state);
-    _loop = null;
+  void _show() {
+    if (_model.show(widget.state, widget.loop, reduced: _reduced)) _watch();
   }
 
   @override
@@ -193,8 +175,12 @@ class _MotionArtViewState extends State<MotionArtView>
     super.didChangeDependencies();
     _reduced = Motion.of(context).reduced;
     _pixels = MediaQuery.devicePixelRatioOf(context);
-    if (_reduced) _player.enter(_state, atOnce: true);
-    _setLoop();
+    final mode = TickerMode.getValuesNotifier(context);
+    if (mode != _mode) {
+      _mode?.removeListener(_watch);
+      _mode = mode..addListener(_watch);
+    }
+    _show();
   }
 
   @override
@@ -207,16 +193,13 @@ class _MotionArtViewState extends State<MotionArtView>
     if (old.art != widget.art) {
       _player.dispose();
       _start();
-    } else if (old.state != widget.state) {
-      if (_wanted case final state?) {
-        _player.enter(_state = state, atOnce: _reduced);
-      }
     }
-    _setLoop();
+    _show();
   }
 
   @override
   void dispose() {
+    _mode?.removeListener(_watch);
     widget.controller?._views.remove(this);
     _player.dispose();
     super.dispose();
@@ -224,32 +207,27 @@ class _MotionArtViewState extends State<MotionArtView>
 
   void _play(String action) {
     assert(_has('action', _art.actions, action));
-    if (_art.actions.containsKey(action) && !_reduced) _player.play(action);
+    _model.play(action);
   }
 
-  void _poke(String chain, Offset at, double force) {
+  void _poke(String chain, double x, double y, double force) {
     assert(_has('chain', _art.chains, chain));
-    if (_art.chains.containsKey(chain) && !_reduced) {
-      _player.poke(chain, at, force);
-    }
+    _model.poke(chain, x, y, force);
   }
 
-  void _shift(Iterable<String> parts, Offset by) {
+  void _shift(Iterable<String> parts, double x, double y) {
     assert(parts.every((part) => _has('part', _art.parts, part)));
-    if (!_reduced) _player.shift(parts.where(_art.parts.containsKey), by);
+    _model.shift(parts, x, y);
   }
 
   void _touched(PointerDownEvent event) {
     final box = _canvas.currentContext!.findRenderObject()! as RenderBox;
     final at = box.globalToLocal(event.position) + _art.viewBox.topLeft;
-    final part = partAt(_player, at);
-    widget.onTouch?.call(
-      MotionArtTouch(
-        at,
-        part: part,
-        chain: part == null ? null : _art.chainOf(part),
-      ),
-    );
+    final reach = event.kind == PointerDeviceKind.touch
+        ? widget.fingerReach /
+              math.max(box.getTransformTo(null).getMaxScaleOnAxis(), _noScale)
+        : 0.0;
+    widget.onTouch?.call(_model.touch(at, reach: reach));
   }
 
   /// For the app's author. Whoever uses the app sees the artwork go on as if
@@ -259,37 +237,23 @@ class _MotionArtViewState extends State<MotionArtView>
       all.containsKey(name) ||
       (throw FlutterError('The artwork "${_art.name}" has no $kind "$name".'));
 
-  void _setLoop() {
-    final loop = _reduced || !_art.loops.containsKey(widget.loop)
-        ? null
-        : widget.loop;
-    if (loop == _loop) return;
-    _player.loop(_loop = loop, atOnce: _reduced);
-    _held = false;
-    _watch();
-  }
-
-  /// How far a part has to move to be seen, in view box units.
-  double get _grain {
-    final shown = context.size!.longestSide / _art.viewBox.longestSide;
-    return shown == 0 ? 0 : _seenMove / (shown * _pixels);
-  }
-
   /// Looks after a frame whether a loop can be seen: after every one while it
   /// rests, and ten times a second while it plays. It asks for no frames itself:
-  /// without one, nothing has moved in or out of sight.
+  /// without one, nothing has moved in or out of sight. Where animations are off
+  /// it does not look at all, and [_mode] says when they are on again.
   void _watch() {
-    if (_watching || _loop == null) return;
+    if (_watching || !_model.looping) return;
     _watching = true;
     SchedulerBinding.instance.addPostFrameCallback((now) {
       _watching = false;
-      if (!mounted || _loop == null) return;
-      if (!_held && now - _looked < _lookEvery) return _watch();
+      if (!mounted || !_model.looping) return;
+      if (!_model.resting && now - _looked < _lookEvery) return _watch();
       _looked = now;
-      final held = !isOnScreen(context.findRenderObject());
-      if (held != _held) _player.holdLoops(_held = held);
-      if (!held) _player.grain = _grain;
-      _watch();
+      final off = !_mode!.value.enabled;
+      final held = off || !isOnScreen(context.findRenderObject());
+      _model.rest(held);
+      if (!held) _model.shown(context.size!.longestSide, _pixels);
+      if (!off) _watch();
     });
   }
 

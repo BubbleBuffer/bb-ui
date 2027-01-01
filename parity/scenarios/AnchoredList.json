@@ -1,0 +1,7 @@
+{
+  "component": "AnchoredList",
+  "cases": [
+    { "name": "from-the-start", "stage": [260, 190], "child": { "Box": { "width": 200, "height": 130, "child": { "AnchoredList": { "count": 12, "padding": 8 } } } } },
+    { "name": "following", "stage": [260, 190], "themes": ["light"], "child": { "Box": { "width": 200, "height": 130, "child": { "AnchoredList": { "count": 12, "padding": 8, "following": true } } } } }
+  ]
+}

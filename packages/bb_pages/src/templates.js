@@ -119,9 +119,10 @@ ${items.join('\n')}
 
 /** @param {Page} page @param {any} node */
 function branch(page, node) {
+  const title = node.menu ?? node.title;
   const link = node.page
-    ? `<a href="${escape(page.to(node.page.out))}"${node.page.out === page.out ? ' aria-current="page"' : ''}>${escape(node.title)}</a>`
-    : escape(node.title);
+    ? `<a href="${escape(page.to(node.page.out))}"${node.page.out === page.out ? ' aria-current="page"' : ''}>${escape(title)}</a>`
+    : escape(title);
   if (!node.children.length) return `<li>${link}</li>`;
   return `<li><details${holds(node, page) ? ' open' : ''}><summary>${link}</summary><ul>${node.children.map((n) => branch(page, n)).join('')}</ul></details></li>`;
 }

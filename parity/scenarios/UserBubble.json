@@ -1,0 +1,23 @@
+{
+  "component": "UserBubble",
+  "cases": [
+    {
+      "name": "messages",
+      "stage": [360, 220],
+      "child": {
+        "Box": {
+          "width": 300,
+          "child": {
+            "Column": {
+              "gap": 16,
+              "children": [
+                { "Box": { "width": 300, "child": { "UserBubble": { "text": "Short one" } } } },
+                { "Box": { "width": 300, "child": { "UserBubble": { "text": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own." } } } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

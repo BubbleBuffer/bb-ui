@@ -23,6 +23,7 @@ class TextLink extends StatelessWidget {
     required this.style,
     this.intent,
     this.quiet = false,
+    this.selected = false,
     this.focusNode,
   });
 
@@ -33,9 +34,10 @@ class TextLink extends StatelessWidget {
     super.key,
     required Intent this.intent,
     required this.style,
+    this.quiet = false,
+    this.selected = false,
     this.focusNode,
-  }) : uri = null,
-       quiet = false;
+  }) : uri = null;
 
   final String label;
 
@@ -51,6 +53,10 @@ class TextLink extends StatelessWidget {
   /// Shows the line only under the pointer, for a name that is plainly a link
   /// by where it stands: in a navigation, or the title of a card.
   final bool quiet;
+
+  /// Whether this is the current link of a set, such as the section being
+  /// read in a page's contents.
+  final bool selected;
   final FocusNode? focusNode;
 
   @override
@@ -63,6 +69,8 @@ class TextLink extends StatelessWidget {
       controlKey: key,
       label: label,
       linkUrl: uri,
+      link: uri == null,
+      selected: selected,
       focusNode: focusNode,
       reachTarget: true,
       borderRadius: context.shape.ctl,
@@ -72,7 +80,7 @@ class TextLink extends StatelessWidget {
       builder: (context, state) => Text(
         label,
         style: style.copyWith(
-          decoration: quiet && !state.hovered
+          decoration: quiet && !state.hovered && !state.focused
               ? TextDecoration.none
               : TextDecoration.underline,
           decorationColor: quiet ? style.color : c.accent,

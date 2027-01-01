@@ -12,6 +12,7 @@
             "id": "title",
             "label": "Title",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -25,6 +26,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -118,6 +120,7 @@
             "id": "title",
             "label": "Title",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -131,6 +134,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -224,6 +228,7 @@
             "id": "title",
             "label": "Title",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -237,6 +242,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -330,6 +336,7 @@
             "id": "title",
             "label": "Title",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -343,6 +350,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -436,6 +444,7 @@
             "id": "title",
             "label": "Title",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -449,6 +458,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -542,6 +552,7 @@
             "id": "title",
             "label": "Title",
             "value": "Notes",
+            "enabled": true,
             "focused": true,
             "rect": [
               34,
@@ -555,6 +566,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -650,6 +662,7 @@
             "id": "title",
             "label": "Title",
             "value": "Notes",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -663,6 +676,7 @@
             "id": "tall",
             "label": "Tall",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,

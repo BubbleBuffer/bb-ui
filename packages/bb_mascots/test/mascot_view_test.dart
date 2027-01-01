@@ -156,6 +156,62 @@ void main() {
     await tail.up();
   });
 
+  testWidgets('in a scroll view, a stroke on the cat pets it and one beside '
+      'it scrolls', (tester) async {
+    final scroll = ScrollController();
+    addTearDown(scroll.dispose);
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(),
+        child: AppTheme(
+          colors: AppColors.light,
+          density: Density.pointer,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: SingleChildScrollView(
+              controller: scroll,
+              child: const Padding(
+                padding: EdgeInsets.fromLTRB(100, 100, 100, 900),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: MascotView(size: 200),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await _stops(tester, 1);
+    // Up, sideways, on the tail, and down from the gap between the ears.
+    for (final (from, by) in [
+      (_head, const Offset(0, -8)),
+      (_head, const Offset(8, 0)),
+      (_at(170, 135), const Offset(0, -8)),
+      (_at(100, 24), const Offset(0, 8)),
+    ]) {
+      final hand = await tester.startGesture(from);
+      for (var i = 0; i < 6; i++) {
+        await hand.moveBy(by);
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(await _stops(tester, 1), contains('petted calm'), reason: '$by');
+      expect(scroll.offset, 0);
+      await hand.up();
+      expect(await _stops(tester, 3), ['petted calm', 'rest idle']);
+    }
+    final beside = await tester.startGesture(_at(4, 4));
+    for (var i = 0; i < 6; i++) {
+      await beside.moveBy(const Offset(0, -8));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(scroll.offset, greaterThan(0));
+    expect(_does(tester).state, 'rest');
+    await beside.up();
+    await tester.pump(const Duration(seconds: 1));
+  });
+
   testWidgets('a tap, the trick and joy get an answer while it sits, then it '
       'lies down again', (tester) async {
     final controller = MascotController();
@@ -296,6 +352,30 @@ void main() {
     await _stops(tester, 5);
     expect(await arrived, isFalse);
     expect(at() - stopped, inInclusiveRange(0, 40));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('drowsy when the app was put by, it still falls asleep', (
+    tester,
+  ) async {
+    await _show(
+      tester,
+      const MascotView(
+        size: 200,
+        day: MascotDay(quiet: Duration(seconds: 2), doze: Duration(seconds: 5)),
+        semanticLabel: 'Bubbles',
+      ),
+    );
+    await _stops(tester, 3);
+    expect(_does(tester).state, 'drowsy');
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await _stops(tester, 8);
+    expect(_does(tester).state, 'asleep');
     await tester.pumpWidget(const SizedBox());
   });
 

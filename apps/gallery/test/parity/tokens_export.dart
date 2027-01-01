@@ -84,6 +84,8 @@ Json _themeJson(ParityTheme t) {
       'tallRow': n(m.tallRow),
       'field': n(m.field.height),
       'control': n(m.control.height),
+      'block': n(m.block.height),
+      'blockPadX': n(m.blockPadX),
       'target': n(m.target.height),
       'icon': n(m.icon.px),
       'iconSmall': n(m.iconSmall.px),
@@ -345,6 +347,7 @@ const _notTokens = {
   'Motion': {'easing'},
   'AppColors': {
     'dark',
+    'page',
     'palette',
     'light',
     'darkTheme',

@@ -286,33 +286,31 @@ class _BlockPainter extends BoxPainter {
       ..strokeWidth = width;
     if (line != null) outline.color = line.color;
 
-    if (depth > 0 && depth - push > 0) {
+    final filled = look.color?.a == 1 && look.image == null && width > 0;
+    if (depth > 0 && filled) {
+      // The face hides all of the side it lies on, so the side can stay as it
+      // is while the face moves: only what moves has to be drawn again.
+      final low = [...corners[2], ...corners[3]];
+      final base = moved(low, Offset(0, depth));
+      final room = math.max(0.0, low.first.dy - corners[1].last.dy);
+      final start = Offset(0, math.min(depth, room));
+      final right = corners[1].last + start, left = corners[0].first + start;
+      final side = _polygon([right, ...base, left]);
+      canvas.drawPath(side, paint..color = _side(look.color));
+      _facets(canvas, moved(low, -start), base, corners[2].length);
+      canvas.drawPath(
+        Path()..addPolygon([right, ...base, left], false),
+        outline,
+      );
+    } else if (depth > 0 && depth - push > 0) {
       final base = moved([...corners[2], ...corners[3]], Offset(0, depth));
-      final side =
-          look.side ?? Color.lerp(look.color, Blocks.shade, Blocks.sideShade)!;
       final right = [topRight.last, ...bottom];
       final under = [topRight.last, ...base];
       canvas.drawPath(
         _polygon([...right, topLeft.first, ...under.reversed]),
-        paint..color = side,
+        paint..color = _side(look.color),
       );
-      // The cut corners of the side catch the light differently.
-      final last = corners[2].length;
-      void shade(int from, int to, Color colour) {
-        for (var i = from; i < to; i++) {
-          canvas.drawPath(
-            _polygon([bottom[i], bottom[i + 1], base[i + 1], base[i]]),
-            paint..color = colour,
-          );
-        }
-      }
-
-      shade(0, last - 1, Blocks.shade.withValues(alpha: Blocks.facetShade));
-      shade(
-        last,
-        bottom.length - 1,
-        Blocks.light.withValues(alpha: Blocks.facetShade),
-      );
+      _facets(canvas, bottom, base, corners[2].length);
       if (width > 0) {
         canvas.drawPath(
           Path()..addPolygon([topRight.last, ...base, topLeft.first], false),
@@ -372,6 +370,35 @@ class _BlockPainter extends BoxPainter {
       border.paint(canvas, full, textDirection: direction);
       canvas.restore();
     }
+  }
+
+  Color _side(Color? face) =>
+      look.side ?? Color.lerp(face, Blocks.shade, Blocks.sideShade)!;
+
+  /// The cut corners of the side catch the light differently. The first [last]
+  /// points are the right corner, the others the left one.
+  static void _facets(
+    Canvas canvas,
+    List<Offset> top,
+    List<Offset> base,
+    int last,
+  ) {
+    final paint = Paint()..isAntiAlias = true;
+    void shade(int from, int to, Color colour) {
+      for (var i = from; i < to; i++) {
+        canvas.drawPath(
+          _polygon([top[i], top[i + 1], base[i + 1], base[i]]),
+          paint..color = colour,
+        );
+      }
+    }
+
+    shade(0, last - 1, Blocks.shade.withValues(alpha: Blocks.facetShade));
+    shade(
+      last,
+      top.length - 1,
+      Blocks.light.withValues(alpha: Blocks.facetShade),
+    );
   }
 
   /// [inner] with the corner reach of [outer]: an inset outline keeps its
@@ -468,22 +495,22 @@ class _Ears {
 /// Runs a block's press: down at once, and back up on a spring that
 /// overshoots a little.
 class BlockPress {
-  BlockPress(TickerProvider vsync) : _values = MotionValues(vsync, [0]);
+  BlockPress(TickerProvider vsync) : _at = MotionValue(vsync, 0);
 
-  final MotionValues _values;
+  final MotionValue _at;
   bool _down = false;
 
   /// How far the face is in: 0 is up, 1 is level with the bottom.
-  late final Animation<double> value = _values.animation(0);
+  Animation<double> get value => _at.animation;
 
   /// Pushes the face in.
   void down({bool reduced = false}) {
     if (_down) return;
     _down = true;
     if (reduced) {
-      _values.jump(0, 1);
+      _at.jump(1);
     } else {
-      _values.to(0, 1, const Move.ease(Motion.pressDown, Curves.easeOut));
+      _at.to(1, const Move.ease(Motion.pressDown, Curves.easeOut));
     }
   }
 
@@ -492,13 +519,13 @@ class BlockPress {
     if (!_down) return;
     _down = false;
     if (reduced) {
-      _values.jump(0, 0);
+      _at.jump(0);
     } else {
-      _values.to(0, 0, const Move.spring(Blocks.spring), whenDone: true);
+      _at.to(0, const Move.spring(Blocks.spring), whenDone: true);
     }
   }
 
-  void dispose() => _values.dispose();
+  void dispose() => _at.dispose();
 }
 
 /// A raised card: outline, side and, for something that waits for an answer,
@@ -541,14 +568,13 @@ class BlockCard extends StatefulWidget {
 
 class _BlockCardState extends State<BlockCard>
     with SingleTickerProviderStateMixin {
-  late final MotionValues _values;
-  late final Animation<double> _lift = _values.animation(0);
+  late final MotionValue _lift;
   bool _shown = false;
 
   @override
   void initState() {
     super.initState();
-    _values = MotionValues(this, [1]);
+    _lift = MotionValue(this, 1);
   }
 
   @override
@@ -559,18 +585,18 @@ class _BlockCardState extends State<BlockCard>
     if (!Motion.of(context).reduced && widget.ears) _spring(from: 0);
   }
 
-  void _spring({required double from}) => _values
-    ..jump(0, from)
-    ..to(0, 1, const Move.spring(Blocks.earSpring));
+  void _spring({required double from}) => _lift
+    ..jump(from)
+    ..to(1, const Move.spring(Blocks.earSpring));
 
   void _twitch() {
-    if (_values.moving || Motion.of(context).reduced) return;
+    if (_lift.moving || Motion.of(context).reduced) return;
     _spring(from: Blocks.twitch);
   }
 
   @override
   void dispose() {
-    _values.dispose();
+    _lift.dispose();
     super.dispose();
   }
 
@@ -588,7 +614,7 @@ class _BlockCardState extends State<BlockCard>
         depth: widget.depth,
         side: t.side,
         ears: widget.ears ? BlockEars.card : BlockEars.none,
-        earLift: widget.ears ? _lift : null,
+        earLift: widget.ears ? _lift.animation : null,
         earColor: c.accent,
         earInner: c.pawBg,
       ),

@@ -88,7 +88,7 @@
               62.8,
               44
             ],
-            "fill": "#ffffff0f",
+            "fill": "#3c3f46ff",
             "radius": [
               7,
               11,
@@ -127,12 +127,22 @@
         "semantics": [
           {
             "role": "text",
-            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "label": "Delete this page?",
             "rect": [
-              140,
-              157.5,
-              320,
-              185
+              166,
+              179.5,
+              268,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Its sub-pages are deleted too.",
+            "rect": [
+              166,
+              211.5,
+              268,
+              16
             ]
           },
           {
@@ -143,9 +153,9 @@
             "focused": false,
             "rect": [
               166,
-              247.5,
+              243.5,
               268,
-              32
+              36
             ]
           },
           {
@@ -158,7 +168,7 @@
               166,
               287.5,
               268,
-              32
+              36
             ]
           }
         ],
@@ -212,9 +222,9 @@
             "kind": "box",
             "rect": [
               140,
-              157.5,
+              153.5,
               320,
-              185
+              193
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -233,7 +243,7 @@
             "text": "Delete this page?",
             "rect": [
               231.9,
-              184.5,
+              180.5,
               136.1,
               24
             ],
@@ -249,7 +259,7 @@
             "text": "Its sub-pages are deleted too.",
             "rect": [
               219.4,
-              215.7,
+              211.7,
               161.3,
               15.6
             ],
@@ -263,9 +273,44 @@
             "kind": "box",
             "rect": [
               166,
-              247.5,
+              287.5,
               268,
-              32
+              36
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cancel",
+            "rect": [
+              277.8,
+              294.9,
+              44.4,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              166,
+              243.5,
+              268,
+              36
             ],
             "fill": "#ad4b4bff",
             "radius": [
@@ -284,46 +329,11 @@
             "text": "Delete",
             "rect": [
               278.6,
-              252.9,
+              250.9,
               42.8,
               18.2
             ],
             "color": "#fffaf1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              166,
-              287.5,
-              268,
-              32
-            ],
-            "fill": "#fffaf1ff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Cancel",
-            "rect": [
-              277.8,
-              292.9,
-              44.4,
-              18.2
-            ],
-            "color": "#282a2fff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 720,
@@ -339,12 +349,22 @@
         "semantics": [
           {
             "role": "text",
-            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "label": "Delete this page?",
             "rect": [
-              140,
-              157.5,
-              320,
-              185
+              166,
+              179.5,
+              268,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Its sub-pages are deleted too.",
+            "rect": [
+              166,
+              211.5,
+              268,
+              16
             ]
           },
           {
@@ -355,9 +375,9 @@
             "focused": false,
             "rect": [
               166,
-              247.5,
+              243.5,
               268,
-              32
+              36
             ]
           },
           {
@@ -370,7 +390,7 @@
               166,
               287.5,
               268,
-              32
+              36
             ]
           }
         ],
@@ -424,9 +444,9 @@
             "kind": "box",
             "rect": [
               140,
-              157.5,
+              153.5,
               320,
-              185
+              193
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -445,7 +465,7 @@
             "text": "Delete this page?",
             "rect": [
               231.9,
-              184.5,
+              180.5,
               136.1,
               24
             ],
@@ -461,7 +481,7 @@
             "text": "Its sub-pages are deleted too.",
             "rect": [
               219.4,
-              215.7,
+              211.7,
               161.3,
               15.6
             ],
@@ -475,44 +495,9 @@
             "kind": "box",
             "rect": [
               166,
-              247.5,
-              268,
-              32
-            ],
-            "fill": "#ad4b4be6",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Delete",
-            "rect": [
-              278.6,
-              252.9,
-              42.8,
-              18.2
-            ],
-            "color": "#fffaf1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              166,
               287.5,
               268,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -531,11 +516,46 @@
             "text": "Cancel",
             "rect": [
               277.8,
-              292.9,
+              294.9,
               44.4,
               18.2
             ],
             "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              166,
+              243.5,
+              268,
+              36
+            ],
+            "fill": "#ad4b4be6",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              250.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 720,
@@ -613,12 +633,22 @@
         "semantics": [
           {
             "role": "text",
-            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "label": "Delete this page?",
             "rect": [
-              140,
-              157.5,
-              320,
-              185
+              166,
+              179.5,
+              268,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Its sub-pages are deleted too.",
+            "rect": [
+              166,
+              211.5,
+              268,
+              16
             ]
           },
           {
@@ -629,9 +659,9 @@
             "focused": false,
             "rect": [
               166,
-              247.5,
+              243.5,
               268,
-              32
+              36
             ]
           },
           {
@@ -644,7 +674,7 @@
               166,
               287.5,
               268,
-              32
+              36
             ]
           }
         ],
@@ -698,9 +728,9 @@
             "kind": "box",
             "rect": [
               140,
-              157.5,
+              153.5,
               320,
-              185
+              193
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -719,7 +749,7 @@
             "text": "Delete this page?",
             "rect": [
               231.9,
-              184.5,
+              180.5,
               136.1,
               24
             ],
@@ -735,7 +765,7 @@
             "text": "Its sub-pages are deleted too.",
             "rect": [
               219.4,
-              215.7,
+              211.7,
               161.3,
               15.6
             ],
@@ -749,44 +779,9 @@
             "kind": "box",
             "rect": [
               166,
-              247.5,
-              268,
-              32
-            ],
-            "fill": "#ad4b4bff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Delete",
-            "rect": [
-              278.6,
-              252.9,
-              42.8,
-              18.2
-            ],
-            "color": "#fffaf1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              166,
               287.5,
               268,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -805,11 +800,46 @@
             "text": "Cancel",
             "rect": [
               277.8,
-              292.9,
+              294.9,
               44.4,
               18.2
             ],
             "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              166,
+              243.5,
+              268,
+              36
+            ],
+            "fill": "#ad4b4bff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              250.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 720,
@@ -887,12 +917,22 @@
         "semantics": [
           {
             "role": "text",
-            "label": "Delete this page?\nIts sub-pages are deleted too.",
+            "label": "Delete this page?",
             "rect": [
-              140,
-              157.5,
-              320,
-              185
+              166,
+              179.5,
+              268,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Its sub-pages are deleted too.",
+            "rect": [
+              166,
+              211.5,
+              268,
+              16
             ]
           },
           {
@@ -903,9 +943,9 @@
             "focused": false,
             "rect": [
               166,
-              247.5,
+              243.5,
               268,
-              32
+              36
             ]
           },
           {
@@ -918,7 +958,7 @@
               166,
               287.5,
               268,
-              32
+              36
             ]
           }
         ],
@@ -972,9 +1012,9 @@
             "kind": "box",
             "rect": [
               140,
-              157.5,
+              153.5,
               320,
-              185
+              193
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -993,7 +1033,7 @@
             "text": "Delete this page?",
             "rect": [
               231.9,
-              184.5,
+              180.5,
               136.1,
               24
             ],
@@ -1009,7 +1049,7 @@
             "text": "Its sub-pages are deleted too.",
             "rect": [
               219.4,
-              215.7,
+              211.7,
               161.3,
               15.6
             ],
@@ -1023,44 +1063,9 @@
             "kind": "box",
             "rect": [
               166,
-              247.5,
-              268,
-              32
-            ],
-            "fill": "#ad4b4bff",
-            "radius": [
-              7,
-              11,
-              6,
-              9
-            ],
-            "border": {
-              "width": 2,
-              "color": "#282a2fff"
-            }
-          },
-          {
-            "kind": "text",
-            "text": "Delete",
-            "rect": [
-              278.6,
-              252.9,
-              42.8,
-              18.2
-            ],
-            "color": "#fffaf1ff",
-            "family": "Atkinson Hyperlegible Next",
-            "size": 14,
-            "weight": 720,
-            "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              166,
               287.5,
               268,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1079,11 +1084,46 @@
             "text": "Cancel",
             "rect": [
               277.8,
-              292.9,
+              294.9,
               44.4,
               18.2
             ],
             "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              166,
+              243.5,
+              268,
+              36
+            ],
+            "fill": "#ad4b4bff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Delete",
+            "rect": [
+              278.6,
+              250.9,
+              42.8,
+              18.2
+            ],
+            "color": "#fffaf1ff",
             "family": "Atkinson Hyperlegible Next",
             "size": 14,
             "weight": 720,
@@ -1122,7 +1162,7 @@
               62.8,
               44
             ],
-            "fill": "#282a2f0d",
+            "fill": "#f4efe7ff",
             "radius": [
               7,
               11,
@@ -1240,7 +1280,7 @@
               60.3,
               44
             ],
-            "fill": "#dcd4c88c",
+            "fill": "#e6e0d6ff",
             "radius": [
               5,
               8,
@@ -1281,10 +1321,10 @@
             "role": "text",
             "label": "Leave?",
             "rect": [
-              140,
-              138.5,
-              320,
-              123
+              166,
+              162.5,
+              268,
+              26
             ]
           },
           {
@@ -1295,9 +1335,9 @@
             "focused": false,
             "rect": [
               166,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ]
           },
           {
@@ -1308,9 +1348,9 @@
             "focused": false,
             "rect": [
               304,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ]
           }
         ],
@@ -1364,9 +1404,9 @@
             "kind": "box",
             "rect": [
               140,
-              138.5,
+              136.5,
               320,
-              123
+              127
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1385,7 +1425,7 @@
             "text": "Leave?",
             "rect": [
               273.4,
-              165.5,
+              163.5,
               53.2,
               24
             ],
@@ -1400,9 +1440,9 @@
             "kind": "box",
             "rect": [
               166,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1435,9 +1475,9 @@
             "kind": "box",
             "rect": [
               304,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ],
             "fill": "#de945fff",
             "radius": [
@@ -1478,10 +1518,10 @@
             "role": "text",
             "label": "Leave?",
             "rect": [
-              140,
-              138.5,
-              320,
-              123
+              166,
+              162.5,
+              268,
+              26
             ]
           },
           {
@@ -1492,9 +1532,9 @@
             "focused": true,
             "rect": [
               166,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ]
           },
           {
@@ -1505,9 +1545,9 @@
             "focused": false,
             "rect": [
               304,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ]
           }
         ],
@@ -1561,9 +1601,9 @@
             "kind": "box",
             "rect": [
               140,
-              138.5,
+              136.5,
               320,
-              123
+              127
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1582,7 +1622,7 @@
             "text": "Leave?",
             "rect": [
               273.4,
-              165.5,
+              163.5,
               53.2,
               24
             ],
@@ -1597,9 +1637,9 @@
             "kind": "box",
             "rect": [
               166,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ],
             "fill": "#fffaf1ff",
             "radius": [
@@ -1632,9 +1672,9 @@
             "kind": "box",
             "rect": [
               304,
-              206.5,
+              204.5,
               130,
-              32
+              36
             ],
             "fill": "#de945fff",
             "radius": [
@@ -1696,7 +1736,7 @@
               62.8,
               44
             ],
-            "fill": "#282a2f0d",
+            "fill": "#f4efe7ff",
             "radius": [
               7,
               11,

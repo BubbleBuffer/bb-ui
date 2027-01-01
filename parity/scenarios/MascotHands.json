@@ -1,0 +1,28 @@
+{
+  "component": "MascotHands",
+  "cases": [
+    {
+      "name": "on-the-cat",
+      "stage": [260, 140],
+      "themes": ["light", "touch"],
+      "child": { "MascotHands": { "child": { "Fill": { "width": 120, "height": 60 } } } },
+      "steps": [
+        { "tapAt": [60, 50] },
+        { "pressAt": [60, 50] },
+        { "wait": 700 },
+        { "release": true },
+        { "pressAt": [40, 50] },
+        { "moveAt": [120, 60] },
+        { "release": true },
+        { "tapAt": [200, 110] }
+      ]
+    },
+    {
+      "name": "beside-the-cat",
+      "stage": [260, 140],
+      "themes": ["light"],
+      "child": { "MascotHands": { "beside": true, "child": { "Fill": { "width": 120, "height": 60 } } } },
+      "steps": [{ "pressAt": [60, 50] }, { "wait": 700 }, { "release": true }]
+    }
+  ]
+}
