@@ -453,18 +453,31 @@ final Sheet _rules = () {
   })..rules.addAll(style.textContent.split('\n'));
 }();
 
-/// What to tell of each observed element's size; an element is marked with its
-/// place here.
-final _watched = <List<void Function(double width)>>[];
+/// Who is told of an observed element's size. Kept on the element itself, so
+/// that they go when it does.
+class _Watchers {
+  final all = <_Watcher>[];
+}
+
+class _Watcher {
+  _Watcher(this.tell, this.of);
+  final void Function(double width) tell;
+
+  /// Whose it is, where that can leave while the element stays.
+  final Element? of;
+}
+
 final _resizes = _Resizes(_resized.toJS);
 
 void _resized(JSArray<_Resized> entries, JSObject _) {
   for (final entry in entries.toDart) {
-    final at = (entry.target as JSObject)
-        .getProperty<JSNumber>('bbAt'.toJS)
-        .toDartInt;
-    for (final told in _watched[at]) {
-      told(entry.contentRect.width);
+    final watchers =
+        (entry.target as JSObject)
+                .getProperty<JSBoxedDartObject>('bbTold'.toJS)
+                .toDart
+            as _Watchers;
+    for (final one in watchers.all) {
+      one.tell(entry.contentRect.width);
     }
   }
 }
@@ -548,12 +561,24 @@ class _Page {
   final _chosen = <_Node>[];
 
   int flags(_Live? parent, VNode node) =>
-      (node.filled != null && node.fills ? 1 : 0) |
+      (node.filled != null &&
+              parent?.node.css['flex-direction'] != 'column' &&
+              node.fills
+          ? 1
+          : 0) |
       (parent != null &&
               parent.node.loose &&
               node.fills &&
               !node.css.containsKey('width')
-          ? 2
+          // One of a share of the width is placed by this parent. Above the
+          // flags stands the bound taken with that width, so that a new one is
+          // a change too.
+          ? 2 |
+                (node.attrs.containsKey('data-share') &&
+                        parent.node.css['flex-direction'] != 'row'
+                    ? 16
+                    : 0) |
+                ((node.widest ?? 0) * 4).round() << 5
           : 0) |
       (node.talls &&
               !node.css.containsKey('flex-grow') &&
@@ -565,9 +590,15 @@ class _Page {
   static Css _with(Css css, VNode node, int flags) {
     if (flags == 0) return css;
     final all = {...css, if (flags & 1 != 0) ...node.filled!};
-    if (flags & 2 != 0) all.putIfAbsent('width', () => '100%');
+    if (flags & 2 != 0) {
+      all.putIfAbsent('width', () => '100%');
+      // Or only as much as a bound inside lets it take: it can be aligned.
+      if (node.widest case final most?)
+        all.putIfAbsent('max-width', () => px(most));
+    }
     if (flags & 4 != 0) all.putIfAbsent('flex-grow', () => '1');
     if (flags & 8 != 0) all['flex-grow'] = '1';
+    if (flags & 16 != 0) all['align-items'] = 'inherit';
     return all;
   }
 
@@ -761,17 +792,20 @@ class _Page {
     if (wrote) _touched(live);
   }
 
-  void watch(_Node element, void Function(double width) told) {
-    var at = (element as JSObject)
-        .getProperty<JSNumber?>('bbAt'.toJS)
-        ?.toDartInt;
-    if (at == null) {
-      at = _watched.length;
-      _watched.add([]);
-      (element as JSObject).setProperty('bbAt'.toJS, at.toJS);
+  void watch(_Node element, void Function(double width) tell, [Element? of]) {
+    var watchers =
+        (element as JSObject)
+                .getProperty<JSBoxedDartObject?>('bbTold'.toJS)
+                ?.toDart
+            as _Watchers?;
+    if (watchers == null) {
+      watchers = _Watchers();
+      (element as JSObject).setProperty('bbTold'.toJS, watchers.toJSBox);
       _resizes.observe(element);
     }
-    _watched[at].add(told);
+    watchers.all
+      ..removeWhere((one) => one.of?.unmounted ?? false)
+      ..add(_Watcher(tell, of));
   }
 
   void _list(_Live live) {
@@ -1216,7 +1250,7 @@ class _Page {
       element
         ..width = now
         ..markDirty();
-    });
+    }, element);
     final width = offered(box.clientWidth.toDouble());
     // Where the page was written in steps, it says what the step's start gives.
     // That is taken over, and watching then tells the exact width.
@@ -1295,6 +1329,8 @@ class _Page {
     final moved = [...changed];
     changed.clear();
     scroll(moved);
+    // Nothing reads these again, and they would keep what has left the page.
+    lists.clear();
   }
 
   // What was put off, taken over in slices between frames: the boxes first, in

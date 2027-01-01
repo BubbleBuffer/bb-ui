@@ -32,37 +32,141 @@ class Interval extends Curve {
   }
 }
 
+enum AnimationStatus {
+  dismissed,
+  forward,
+  reverse,
+  completed;
+
+  bool get isDismissed => this == dismissed;
+  bool get isCompleted => this == completed;
+  bool get isAnimating => this == forward || this == reverse;
+}
+
+typedef AnimationStatusListener = void Function(AnimationStatus status);
+
+/// A run under way, whose whole way is known, so that a browser can play it
+/// without a frame of ours. Times are in seconds.
+class AnimationRun {
+  AnimationRun(this.at, this.done, [this._length]);
+  final double Function(double seconds) at;
+  final bool Function(double seconds) done;
+  final double? _length;
+
+  /// How long it takes; looked for, up to ten seconds, where it is not said.
+  late final double lasts = _length ?? _find();
+  double _find() {
+    var taken = 0.0;
+    while (!done(taken) && taken < 10) {
+      taken += 1 / 60;
+    }
+    return taken;
+  }
+
+  /// How long it has been going.
+  double elapsed = 0;
+}
+
 abstract class Animation<T> extends Listenable {
   const Animation();
   T get value;
+  AnimationStatus get status => AnimationStatus.completed;
+  bool get isCompleted => status == AnimationStatus.completed;
+  bool get isDismissed => status == AnimationStatus.dismissed;
+
+  /// The controller this follows, if one.
+  AnimationController? get source => null;
+
+  /// The value this has while [source] is at [at].
+  T sample(double at) => value;
 
   @override
   void addListener(VoidCallback listener) {}
   @override
   void removeListener(VoidCallback listener) {}
+  void addStatusListener(AnimationStatusListener listener) {}
+  void removeStatusListener(AnimationStatusListener listener) {}
 }
 
 extension DriveAnimation on Animation<double> {
   Animation<U> drive<U>(Animatable<U> child) => _Driven(this, child);
 }
 
-class _Driven<T> extends Animation<T> {
-  const _Driven(this.parent, this.how);
+/// An animation that follows another one.
+abstract class _Following<T> extends Animation<T> {
+  const _Following(this.parent);
   final Animation<double> parent;
-  final Animatable<T> how;
+  T _of(double t);
   @override
-  T get value => how.transform(parent.value);
+  T get value => _of(parent.value);
+  @override
+  AnimationStatus get status => parent.status;
+  @override
+  AnimationController? get source => parent.source;
+  @override
+  T sample(double at) => _of(parent.sample(at));
   @override
   void addListener(VoidCallback listener) => parent.addListener(listener);
   @override
   void removeListener(VoidCallback listener) => parent.removeListener(listener);
+  @override
+  void addStatusListener(AnimationStatusListener listener) =>
+      parent.addStatusListener(listener);
+  @override
+  void removeStatusListener(AnimationStatusListener listener) =>
+      parent.removeStatusListener(listener);
+}
+
+class _Driven<T> extends _Following<T> {
+  const _Driven(super.parent, this.how);
+  final Animatable<T> how;
+  @override
+  T _of(double t) => how.transform(t);
+}
+
+class CurvedAnimation extends _Following<double> {
+  CurvedAnimation({
+    required Animation<double> parent,
+    required this.curve,
+    this.reverseCurve,
+  }) : super(parent);
+  final Curve curve;
+  final Curve? reverseCurve;
+  @override
+  double _of(double t) {
+    final along = status == AnimationStatus.reverse
+        ? reverseCurve ?? curve
+        : curve;
+    return t == 0 || t == 1 ? t : along.transform(t);
+  }
+
+  void dispose() {}
 }
 
 class AlwaysStoppedAnimation<T> extends Animation<T> {
   const AlwaysStoppedAnimation(this.value);
   @override
   final T value;
+  @override
+  AnimationStatus get status => AnimationStatus.forward;
 }
+
+class _Settled extends Animation<double> {
+  const _Settled(this.value, this.status);
+  @override
+  final double value;
+  @override
+  final AnimationStatus status;
+}
+
+const Animation<double> kAlwaysCompleteAnimation = _Settled(
+  1,
+  AnimationStatus.completed,
+);
+const Animation<double> kAlwaysDismissedAnimation = _Settled(
+  0,
+  AnimationStatus.dismissed,
+);
 
 typedef TickerCallback = void Function(Duration elapsed);
 
@@ -147,12 +251,22 @@ class AnimationController extends Animation<double> with ChangeNotifier {
   AnimationController({
     double? value,
     this.duration,
+    this.reverseDuration,
     this.lowerBound = 0,
     this.upperBound = 1,
     required TickerProvider vsync,
   }) : _value = value ?? lowerBound;
 
-  Duration? duration;
+  AnimationController.unbounded({
+    double value = 0,
+    this.duration,
+    this.reverseDuration,
+    required TickerProvider vsync,
+  }) : _value = value,
+       lowerBound = double.negativeInfinity,
+       upperBound = double.infinity;
+
+  Duration? duration, reverseDuration;
   final double lowerBound, upperBound;
   double _value;
 
@@ -160,12 +274,68 @@ class AnimationController extends Animation<double> with ChangeNotifier {
   int _run = 0;
   Completer<void>? _done;
 
+  /// The run under way, if one is.
+  AnimationRun? get run => _way;
+  AnimationRun? _way;
+
+  @override
+  AnimationController get source => this;
+  @override
+  double sample(double at) => at;
+
+  /// The way the last run went, and whether one has ended since a value was
+  /// set.
+  var _towards = AnimationStatus.forward;
+  var _ended = false;
+
+  @override
+  AnimationStatus get status => _way != null
+      ? _towards
+      : _value == upperBound
+      ? AnimationStatus.completed
+      : _value == lowerBound
+      ? AnimationStatus.dismissed
+      : !_ended
+      ? _towards
+      : _towards == AnimationStatus.reverse
+      ? AnimationStatus.dismissed
+      : AnimationStatus.completed;
+
+  // What follows the status is reached through [_moved] alone, which is set by
+  // the first that listens: a page with none of them carries none of it.
+  void Function()? _moved;
+  List<AnimationStatusListener>? _listening;
+  AnimationStatus? _told;
+
+  @override
+  void addStatusListener(AnimationStatusListener listener) {
+    (_listening ??= []).add(listener);
+    _told ??= status;
+    _moved = _tell;
+  }
+
+  @override
+  void removeStatusListener(AnimationStatusListener listener) =>
+      _listening?.remove(listener);
+
+  void _tell() {
+    final next = status;
+    if (next == _told) return;
+    _told = next;
+    for (final listener in [...?_listening]) {
+      listener(next);
+    }
+  }
+
   @override
   double get value => _value;
 
   set value(double next) {
     stop();
+    _towards = AnimationStatus.forward;
+    _ended = false;
     _set(next);
+    _moved?.call();
   }
 
   void _set(double next) {
@@ -177,52 +347,109 @@ class AnimationController extends Animation<double> with ChangeNotifier {
 
   bool get isAnimating => _done != null;
 
+  Duration? get lastElapsedDuration => _way == null
+      ? null
+      : Duration(microseconds: (_way!.elapsed * 1000000).round());
+
+  /// How fast the run under way changes the value, each second.
+  double get velocity {
+    final way = _way;
+    if (way == null) return 0;
+    const step = .001;
+    return (way.at(way.elapsed + step) - way.at(way.elapsed)) / step;
+  }
+
   void stop() {
     _run++;
+    _way = null;
     final done = _done;
     _done = null;
     done?.complete();
   }
 
+  void reset() => value = lowerBound;
+
   Future<void> forward({double? from}) {
     if (from != null) value = from;
-    return animateTo(upperBound);
+    return _ease(upperBound, null, Curves.linear, AnimationStatus.forward);
   }
 
   Future<void> reverse({double? from}) {
     if (from != null) value = from;
-    return animateTo(lowerBound);
+    return _ease(lowerBound, null, Curves.linear, AnimationStatus.reverse);
   }
 
   Future<void> animateTo(
     double target, {
     Duration? duration,
     Curve curve = Curves.linear,
-  }) {
-    stop();
+  }) => _ease(target, duration, curve, AnimationStatus.forward);
+
+  Future<void> animateBack(
+    double target, {
+    Duration? duration,
+    Curve curve = Curves.linear,
+  }) => _ease(target, duration, curve, AnimationStatus.reverse);
+
+  Future<void> _ease(
+    double target,
+    Duration? duration,
+    Curve curve,
+    AnimationStatus towards,
+  ) {
     final from = _value;
+    final whole = towards == AnimationStatus.reverse
+        ? reverseDuration ?? this.duration
+        : this.duration;
     // With motion turned off Flutter runs a twentieth of the time.
     final time =
         (duration ??
-                this.duration! *
-                    ((target - from).abs() / (upperBound - lowerBound)))
+                whole! * ((target - from).abs() / (upperBound - lowerBound)))
             .inMicroseconds /
-        1000 *
+        1000000 *
         (reducedMotion() ? .05 : 1);
+    return _play(
+      AnimationRun(
+        (at) => at >= time
+            ? target
+            : from + (target - from) * curve.transform(at / time),
+        (at) => at >= time,
+        time,
+      ),
+      towards,
+    );
+  }
+
+  Future<void> animateWith(Simulation simulation) => _play(
+    AnimationRun(simulation.x, simulation.isDone),
+    AnimationStatus.forward,
+  );
+
+  Future<void> _play(AnimationRun way, AnimationStatus towards) {
+    stop();
     final done = _done = Completer<void>();
     final run = _run;
+    _towards = towards;
+    _ended = false;
+    _way = way;
+    _moved?.call();
     double? start;
     void tick(double now) {
       if (run != _run) return;
       start ??= now;
-      final t = time <= 0 ? 1.0 : ((now - start!) / time).clamp(0.0, 1.0);
-      _set(from + (target - from) * (t == 1 ? 1 : curve.transform(t)));
+      final time = way.elapsed = (now - start!) / 1000;
+      final last = way.done(time);
+      // Before the value, so that who hears of it knows the run is over.
+      if (last) _way = null;
+      _set(way.at(time));
       frameDrawn();
       if (run != _run) return;
-      if (t < 1) {
+      if (!last) {
         nextFrame(tick);
       } else {
         _done = null;
+        _ended = true;
+        _moved?.call();
         done.complete();
       }
     }
@@ -234,6 +461,7 @@ class AnimationController extends Animation<double> with ChangeNotifier {
   @override
   void dispose() {
     stop();
+    _listening?.clear();
     super.dispose();
   }
 }
@@ -283,6 +511,11 @@ class SchedulerBinding {
     }
     if (!_running) frameDrawn();
   }
+
+  void scheduleFrame() => frameDrawn();
+
+  /// Has what waits for a frame run, though nothing else moves the page.
+  void ensureVisualUpdate() => frameDrawn();
 
   void addObserver(WidgetsBindingObserver observer) =>
       _observers[observer] ??= onHidden(

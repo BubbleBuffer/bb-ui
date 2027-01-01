@@ -137,14 +137,21 @@ async function settle(page) {
     for (let i = 0; i < 400; i++) {
       await frame();
       await frame();
+      // Only what runs by the clock moves by itself: a scroll view's is driven
+      // by where it is scrolled to.
+      const timed = document.getAnimations().filter((a) => a.timeline === document.timeline);
       // What turns for ever is pictured where it starts, the same every run.
-      for (const a of document.getAnimations()) if (a.effect.getTiming().iterations === Infinity) { a.pause(); a.currentTime = 0; }
-      if (document.getAnimations().every((a) => a.playState !== 'running')) return;
+      for (const a of timed) if (a.effect.getTiming().iterations === Infinity) { a.pause(); a.currentTime = 0; }
+      if (timed.every((a) => a.playState !== 'running')) return;
     }
   })()`);
 }
 
-async function frame(page, run, name, theme) {
+async function frame(page, run, name, theme, at) {
+  await settle(page);
+  // What opens under a resting pointer changes what is hovered without a mouse
+  // event; Chromium finds out on a timer, so say it now.
+  await page.mouse('mouseMoved', at.x, at.y, { button: at.down ? 'left' : 'none', buttons: at.down ? 1 : 0 });
   await settle(page);
   const shot = `shots/${run.component}/${run.spec.name}.${theme}.${name.replace(/[^A-Za-z0-9._-]+/g, '-')}.png`;
   const log = page.log.splice(0).filter((l) => l.startsWith('log: ')).map((l) => l.slice(5));
@@ -268,11 +275,11 @@ try {
           await page.go(`${server.url}parity/${component}.${spec.name}.${theme.startsWith('pawth') ? 'pawth' : 'standard'}.html`, 100, '#app > *');
           // The pointer stays where the steps left it, as in the Flutter recorder.
           await page.mouse('mouseMoved', at.x, at.y);
-          starts.push(await frame(page, { component, spec }, 'start', theme));
+          starts.push(await frame(page, { component, spec }, 'start', theme, at));
           if (i === 0) {
             for (const [n, s] of (spec.steps ?? []).entries()) {
               const name = `${n + 1}:${await step(page, at, s)}`;
-              steps.push(await frame(page, { component, spec }, name, theme));
+              steps.push(await frame(page, { component, spec }, name, theme, at));
             }
           }
           for (const line of page.log) if (line.startsWith('exception')) { console.log(`${component}/${spec.name}: ${line}`); broken = true; }

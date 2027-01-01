@@ -1,0 +1,16 @@
+{
+  "component": "MobileNavigationGesture",
+  "cases": [
+    {
+      "name": "content-as-it-is",
+      "stage": [320, 120],
+      "themes": ["light"],
+      "child": {
+        "MobileNavigationGesture": {
+          "child": { "Pressable": { "key": "open", "label": "Open", "intent": "Open" } }
+        }
+      },
+      "steps": [{ "tap": "open" }]
+    }
+  ]
+}

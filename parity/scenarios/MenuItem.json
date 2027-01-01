@@ -11,7 +11,6 @@
     },
     {
       "name": "closes-menu",
-      "refused": "MenuItem.closesMenu",
       "stage": [320, 140],
       "themes": ["light"],
       "child": { "Box": { "width": 240, "child": { "MenuItem": { "key": "closes", "label": "Closes", "closesMenu": true, "intent": "Closes" } } } },

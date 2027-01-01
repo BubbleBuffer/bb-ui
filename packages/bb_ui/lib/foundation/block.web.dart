@@ -124,7 +124,7 @@ Widget _layer(
   );
 }
 
-// These only shape ears, which are an error here.
+// These only shape ears, which are an error here: a card draws its own.
 // Not on the web, BlockDecoration: earLift, earColor, earInner
 Widget webBlockDecoration(
   BuildContext context,
@@ -279,7 +279,14 @@ Widget webBlockClip(BuildContext context, BlockClip clip) => Dom(
 );
 
 Widget webBlockCard(BuildContext context, BlockCard card) {
-  if (card.ears) throw UnsupportedError('BlockCard with ears');
+  final built = card.ears ? _EaredCard(card) : _card(context, card);
+  // As in Flutter, a set width gives way where there is not that much room.
+  return card.width == null
+      ? built
+      : Merge(css: const {'max-width': '100%'}, child: built);
+}
+
+Widget _card(BuildContext context, BlockCard card) {
   final c = context.colors;
   final tone = c.tone(card.tone);
   return Container(
@@ -294,4 +301,186 @@ Widget webBlockCard(BuildContext context, BlockCard card) {
     ),
     child: ToneScope(tone: card.tone, child: card.child),
   );
+}
+
+/// A card whose ears spring up as it shows and twitch under the pointer, as the
+/// kit's own does. The ears lie over its top edge.
+class _EaredCard extends StatefulWidget {
+  const _EaredCard(this.card);
+  final BlockCard card;
+  @override
+  State<_EaredCard> createState() => _EaredCardState();
+}
+
+class _EaredCardState extends State<_EaredCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _lift;
+  bool _shown = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lift = AnimationController.unbounded(value: 1, vsync: this)
+      ..addListener(_moved);
+  }
+
+  void _moved() => setState(() {});
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_shown) return;
+    _shown = true;
+    if (!Motion.of(context).reduced) _spring(from: 0);
+  }
+
+  void _spring({required double from}) => _lift
+    ..value = from
+    ..animateTo(1, duration: _Rise.time, curve: const _Rise());
+
+  @override
+  void dispose() {
+    _lift.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final card = widget.card;
+    final c = context.colors;
+    final face = card.color ?? c.tone(card.tone).fill;
+    final radius = card.borderRadius ?? context.shape.panel;
+    return MouseRegion(
+      onEnter: (_) {
+        if (_lift.isAnimating || Motion.of(context).reduced) return;
+        _spring(from: Blocks.twitch);
+      },
+      child: Dom(
+        css: {
+          'position': 'relative',
+          if (card.width case final width?) 'width': px(width),
+        },
+        attrs: const {'data-tight': ''},
+        children: [
+          _card(context, card),
+          for (final right in const [false, true])
+            _ear(
+              right: right,
+              radius: right ? radius.topRight.x : radius.topLeft.x,
+              up: _lift.value,
+              line: c.edge,
+              face: right ? c.accent : face,
+              inner: right ? face : c.pawBg,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The way of [Blocks.earSpring] as a curve in a fixed time. The spring itself
+/// would be carried by the script of every page, as the choice between cards
+/// with and without ears is only known once it is compiled.
+class _Rise extends Curve {
+  const _Rise();
+  static const time = Duration(milliseconds: 900);
+
+  @override
+  double transform(double t) {
+    if (t >= 1) return 1;
+    const s = Blocks.earSpring;
+    final seconds = t * time.inMilliseconds / 1000;
+    final decay = s.damping / (2 * s.mass);
+    final turn = math.sqrt(s.stiffness / s.mass - decay * decay);
+    return 1 -
+        math.exp(-decay * seconds) *
+            (math.cos(turn * seconds) +
+                decay / turn * math.sin(turn * seconds));
+  }
+}
+
+/// One ear above the top edge of a card, [up] of its height, its left or its
+/// [right] one: the line around it, its face and its inner ear.
+Widget _ear({
+  required bool right,
+  required double radius,
+  required double up,
+  required Color line,
+  required Color face,
+  required Color inner,
+}) {
+  const size = Blocks.ear;
+  const half = Stroke.bold / 2;
+  final (a, b) = Blocks.earTip;
+  final from = radius + half + Blocks.earInset;
+  final wide = from + size * Blocks.earFoot + Stroke.bold;
+  // The path of the edge, from the card's corner inwards, its base at 0.
+  final path = [
+    Offset(from, 0),
+    Offset(from + size * a.dx, -size * a.dy * up),
+    Offset(from + size * b.dx, -size * b.dy * up),
+    Offset(from + size * Blocks.earFoot, 0),
+  ];
+  final centre = (path.first.dx + path.last.dx) / 2;
+  final top = size * math.max(a.dy, b.dy) * up + Stroke.bold;
+  Widget part(Color color, List<Offset> points) => _span({
+    'position': 'absolute',
+    'inset': '0',
+    'background-color': color.css,
+    'clip-path': polygon([
+      for (final p in points)
+        '${px(right ? wide - p.dx : p.dx)} ${px(top + half + p.dy)}',
+    ]),
+  });
+  return _span(
+    {
+      'position': 'absolute',
+      'top': px(-top),
+      right ? 'right' : 'left': '0',
+      'width': px(wide),
+      'height': px(top + Stroke.bold),
+      'pointer-events': 'none',
+    },
+    [
+      part(line, _offset(path, half, 0)),
+      // Down over the card's own line, which does not run under an ear.
+      part(face, _offset(path, -half, half)),
+      part(inner, [
+        for (final p in path)
+          Offset(
+            p.dx + (centre - p.dx) * Blocks.earInnerX,
+            p.dy * (1 - Blocks.earInnerY),
+          ),
+      ]),
+    ],
+  );
+}
+
+/// The outline [by] outside the open path of an ear, or inside it for less than
+/// nothing, ending [below] its base.
+List<Offset> _offset(List<Offset> path, double by, double below) {
+  // Each edge moved along its normal, which points out of the ear.
+  final edges = [
+    for (var i = 0; i < path.length - 1; i++)
+      () {
+        final way = path[i + 1] - path[i];
+        final out = Offset(way.dy, -way.dx) / way.distance * by;
+        return (path[i] + out, way);
+      }(),
+  ];
+  Offset meet((Offset, Offset) one, (Offset, Offset) other) {
+    final (p, r) = one;
+    final (q, s) = other;
+    final cross = r.dx * s.dy - r.dy * s.dx;
+    if (cross.abs() < 1e-6) return q;
+    final t = ((q.dx - p.dx) * s.dy - (q.dy - p.dy) * s.dx) / cross;
+    return p + r * t;
+  }
+
+  final base = (Offset(0, below), const Offset(1, 0));
+  return [
+    meet(base, edges.first),
+    for (var i = 1; i < edges.length; i++) meet(edges[i - 1], edges[i]),
+    meet(edges.last, base),
+  ];
 }

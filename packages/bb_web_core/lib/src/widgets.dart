@@ -2,6 +2,7 @@
 // whose children stretch across it, like a block.
 import 'dart:async';
 
+import 'animation.dart';
 import 'canvas.dart';
 import 'draw.dart';
 import 'env.dart';
@@ -188,6 +189,7 @@ class Align extends StatelessWidget {
       fill: widthFactor == null,
       passes: false,
       loose: true,
+      attrs: const {'data-offer': ''},
       css: {
         'align-items': Alignment.flex(at.x),
         'justify-content': Alignment.flex(at.y),
@@ -249,6 +251,8 @@ class _Constrained extends StatelessWidget {
         css.containsKey('height') || css.containsKey('min-height');
     return Dom(
       fill: css['width'] == '100%',
+      // One of all the height there is takes it in a column that shares it out.
+      tall: css['height'] == '100%',
       passes: !css.containsKey('width'),
       // A box of a set size does not give way to its neighbours.
       css: {
@@ -448,13 +452,27 @@ class Eased extends StatelessWidget {
   );
 }
 
-class Tween<T extends Object?> {
+class Tween<T extends Object?> extends Animatable<T> {
   Tween({this.begin, this.end});
   T? begin, end;
+  T lerp(double t) => switch (begin) {
+    final Offset from => Offset.lerp(from, end as Offset?, t) as T,
+    final double from => lerpDouble(from, end as double?, t) as T,
+    _ => throw UnsupportedError('Tween of a ${begin.runtimeType}'),
+  };
+  @override
+  T transform(double t) => t == 0
+      ? begin as T
+      : t == 1
+      ? end as T
+      : lerp(t);
+  Animation<T> animate(Animation<double> parent) => parent.drive(this);
 }
 
 class ColorTween extends Tween<Color?> {
   ColorTween({super.begin, super.end});
+  @override
+  Color? lerp(double t) => Color.lerp(begin, end, t);
 }
 
 /// Built at its end value; CSS eases from one build to the next.
@@ -794,11 +812,6 @@ class Stack extends StatelessWidget {
     return Dom(
       // A loose child that takes the width it is offered takes the stack's.
       loose: fit == StackFit.loose,
-      // With none but placed children it is as large as it may be.
-      fill:
-          children.isNotEmpty && children.every((child) => child is Positioned),
-      tall:
-          children.isNotEmpty && children.every((child) => child is Positioned),
       css: {
         'position': 'relative',
         'display': 'grid',
@@ -845,8 +858,10 @@ class Positioned extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Dom(
     passes: false,
-    // Held at top and bottom, what is inside is as high as that.
-    attrs: {if (top != null && bottom != null) 'data-tight': ''},
+    // Where its height is settled, so is that of what is in it.
+    attrs: {
+      if (height != null || top != null && bottom != null) 'data-tight': '',
+    },
     css: {
       'position': 'absolute',
       if (left != null) 'left': px(left!),
@@ -1037,6 +1052,7 @@ class Semantics extends StatelessWidget {
     this.inMutuallyExclusiveGroup,
     this.scopesRoute,
     this.namesRoute,
+    this.validationResult = SemanticsValidationResult.none,
     this.sortKey,
     this.onTap,
     this.tag,
@@ -1058,6 +1074,7 @@ class Semantics extends StatelessWidget {
   final int? headingLevel;
   final String? label, value, hint, identifier, tag;
   final SemanticsRole? role;
+  final SemanticsValidationResult validationResult;
   final Object? sortKey;
   final VoidCallback? onTap;
   final Widget? child;
@@ -1098,6 +1115,10 @@ class Semantics extends StatelessWidget {
       if (identifier != null)
         (heading || container ? 'id' : 'data-id'): identifier!,
       'aria-label': ?label,
+      // The dialog of a route is named by this.
+      if (namesRoute ?? false) 'data-names': '',
+      if (validationResult == SemanticsValidationResult.invalid)
+        'aria-invalid': 'true',
       if (level > 6) ...{'role': 'heading', 'aria-level': '$level'},
       // The page's skip link leads here.
       if (role == SemanticsRole.main) ...{'id': 'main', 'tabindex': '-1'},
@@ -1454,6 +1475,13 @@ class FocusNode extends ChangeNotifier {
   /// Takes the focus from what is under the node.
   static void Function(String mark)? unfocuser;
 
+  /// Focuses the node's own element, where it takes the focus.
+  static void Function(String mark)? autofocuser;
+
+  /// Where the [Focus] that has this node stands.
+  BuildContext? get context => _context;
+  BuildContext? _context;
+
   bool _has = false;
   bool get hasFocus => _has;
   bool get hasPrimaryFocus => _has;
@@ -1485,6 +1513,44 @@ class FocusManager {
   FocusHighlightMode get highlightMode => byTouch() ?? currentEnv.touch
       ? FocusHighlightMode.touch
       : FocusHighlightMode.traditional;
+
+  /// A node for what has the focus in the page now, set where routes are.
+  static FocusNode? Function()? holder;
+
+  /// What has the focus, to give it back to later.
+  FocusNode? get primaryFocus => holder?.call();
+
+  final _early = <KeyEventResult Function(KeyEvent), bool Function(KeyEvent)>{};
+  void addEarlyKeyEventHandler(
+    KeyEventResult Function(KeyEvent event) handler,
+  ) => HardwareKeyboard.instance.addHandler(
+    _early[handler] ??= (event) => handler(event) == KeyEventResult.handled,
+  );
+  void removeEarlyKeyEventHandler(
+    KeyEventResult Function(KeyEvent event) handler,
+  ) {
+    final known = _early.remove(handler);
+    if (known != null) HardwareKeyboard.instance.removeHandler(known);
+  }
+}
+
+/// The node of a [FocusScope]: asking it for the focus asks the node given.
+class FocusScopeNode extends FocusNode {
+  FocusScopeNode({super.debugLabel});
+
+  @override
+  void requestFocus([FocusNode? node]) =>
+      node == null ? super.requestFocus() : node.requestFocus();
+
+  /// As far as it is used: what takes the focus first in the scope.
+  Iterable<FocusNode> get traversalDescendants => [
+    if (mark != null) FocusNode()..mark = mark,
+  ];
+
+  /// Gives [node] the focus where its own element takes it.
+  void autofocus(FocusNode node) {
+    if (node.mark case final mark?) FocusNode.autofocuser?.call(mark);
+  }
 }
 
 class Focus extends StatefulWidget {
@@ -1521,6 +1587,55 @@ class Focus extends StatefulWidget {
   State<Focus> createState() => _FocusState();
 }
 
+/// A [Focus] whose node holds the focus of what is below it.
+class FocusScope extends StatelessWidget {
+  const FocusScope({
+    super.key,
+    this.node,
+    this.autofocus = false,
+    this.canRequestFocus,
+    this.onFocusChange,
+    this.onKeyEvent,
+    required this.child,
+  });
+  final FocusScopeNode? node;
+  final bool autofocus;
+  final bool? canRequestFocus;
+  final void Function(bool hasFocus)? onFocusChange;
+  final FocusOnKeyEventCallback? onKeyEvent;
+  final Widget child;
+
+  /// The scope above: a route has one of its own.
+  static FocusScopeNode of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ScopeProvider>()?.node ??
+      FocusScopeNode();
+
+  @override
+  Widget build(BuildContext context) {
+    final node = this.node ?? FocusScopeNode();
+    return ScopeProvider(
+      node: node,
+      child: Focus(
+        focusNode: node,
+        canRequestFocus: canRequestFocus,
+        // A scope is not a stop of its own.
+        skipTraversal: true,
+        onFocusChange: onFocusChange,
+        onKeyEvent: onKeyEvent,
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Says which scope holds the focus of what is below.
+class ScopeProvider extends InheritedWidget {
+  const ScopeProvider({super.key, required this.node, required super.child});
+  final FocusScopeNode node;
+  @override
+  bool updateShouldNotify(ScopeProvider old) => !identical(old.node, node);
+}
+
 class _FocusScope extends InheritedNotifier<FocusNode> {
   const _FocusScope({super.notifier, required super.child});
 }
@@ -1542,8 +1657,12 @@ class _FocusState extends State<Focus> {
     final changed = widget.onFocusChange;
     final owner = (context as Element).owner;
     // Numbered as first built: the same order in the VM and in the browser.
-    node.mark ??= owner?.name('f') ?? 'f${FocusNode._marks++}';
+    node
+      ..mark ??= owner?.name('f') ?? 'f${FocusNode._marks++}'
+      .._context = context;
     void key(Object? event) {
+      // A key of an input method that is composing is its own.
+      if (composing(event)) return;
       if (keys!(node, keyOf(event)!) == KeyEventResult.handled) keyTaken(event);
     }
 
@@ -1918,6 +2037,26 @@ class MediaQuery extends InheritedWidget {
   static Brightness platformBrightnessOf(BuildContext context) =>
       of(context).platformBrightness;
   static TextScaler textScalerOf(BuildContext context) => TextScaler.noScaling;
+
+  // A browser keeps its own keyboard and bars off the page.
+  static EdgeInsets paddingOf(BuildContext context) => of(context).padding;
+  static EdgeInsets viewInsetsOf(BuildContext context) =>
+      of(context).viewInsets;
+  static bool accessibleNavigationOf(BuildContext context) => false;
+  static Widget removeViewInsets({
+    required BuildContext context,
+    bool removeLeft = false,
+    bool removeTop = false,
+    bool removeRight = false,
+    bool removeBottom = false,
+    required Widget child,
+  }) => child;
+  static Widget withClampedTextScaling({
+    Key? key,
+    double minScaleFactor = 0,
+    double maxScaleFactor = double.infinity,
+    required Widget child,
+  }) => child;
 }
 
 abstract final class Directionality {
@@ -1932,6 +2071,10 @@ class Intent {
 
 class ActivateIntent extends Intent {
   const ActivateIntent();
+}
+
+class DismissIntent extends Intent {
+  const DismissIntent();
 }
 
 abstract class Action<T extends Intent> {
@@ -1964,6 +2107,7 @@ class HardwareKeyboard {
   HardwareKeyboard._();
   static final instance = HardwareKeyboard._();
   final _handlers = <bool Function(KeyEvent event), void Function()>{};
+  bool get isShiftPressed => shiftHeld;
   void addHandler(bool Function(KeyEvent event) handler) =>
       _handlers[handler] ??= everyKey((event) => handler(keyOf(event)!));
   void removeHandler(bool Function(KeyEvent event) handler) =>
@@ -2004,6 +2148,17 @@ class FocusableActionDetector extends StatelessWidget {
     },
     children: [child],
   );
+}
+
+class ActionDispatcher {
+  const ActionDispatcher();
+  Object? invokeAction(
+    Action<Intent> action,
+    Intent intent, [
+    BuildContext? context,
+  ]) => action is ContextAction<Intent>
+      ? action.invoke(intent, context)
+      : action.invoke(intent);
 }
 
 class Actions extends InheritedWidget {
@@ -2091,31 +2246,170 @@ class AnimatedRotation extends StatelessWidget {
   );
 }
 
-/// There are no routes: what would use one says so.
-class Navigator {
-  static Navigator of(BuildContext context) =>
-      throw UnsupportedError('Navigator: a web page has no routes');
-  void pop([Object? result]) {}
-  Future<bool> maybePop() async => false;
-}
-
 /// Scrolls on its own where its parent bounds its height; a page scrolls as
-/// the document does.
+/// the document does. The positions are those of the scroll views in the page
+/// that have this controller.
 class ScrollController extends ChangeNotifier {
   ScrollController({
-    double initialScrollOffset = 0,
-    bool keepScrollOffset = true,
+    this.initialScrollOffset = 0,
+    this.keepScrollOffset = true,
     String? debugLabel,
   });
+  final double initialScrollOffset;
+  final bool keepScrollOffset;
+
+  /// The attribute of its scroll views, set as the first is built.
+  String? _mark;
+  static var _marks = 0;
+
+  void _scrolled(Object? event) => notifyListeners();
+
+  List<ScrollPosition> get positions => [
+    if (_mark case final mark?)
+      for (final element in scrollers(mark)) ScrollPosition._(element),
+  ];
+  bool get hasClients => positions.isNotEmpty;
+  ScrollPosition get position => positions.single;
+  double get offset => position.pixels;
+  void jumpTo(double offset) {
+    for (final position in positions) {
+      position.jumpTo(offset);
+    }
+  }
+}
+
+enum ScrollPositionAlignmentPolicy {
+  explicit,
+  keepVisibleAtEnd,
+  keepVisibleAtStart,
+}
+
+class ScrollPosition {
+  ScrollPosition._(this._element);
+  final Object _element;
+  double get pixels => scrollAt(_element).$1;
+  double get viewportDimension => scrollAt(_element).$2;
+  double get maxScrollExtent => scrollAt(_element).$3;
+  double get minScrollExtent => 0;
+  void jumpTo(double offset) => scrollTo(_element, offset);
+
+  /// Brings [object] into view, moving as little as that takes.
+  Future<void> ensureVisible(
+    RenderObject object, {
+    ScrollPositionAlignmentPolicy alignmentPolicy =
+        ScrollPositionAlignmentPolicy.explicit,
+  }) {
+    if (object is RenderBox) {
+      final box = object.localToGlobal(Offset.zero) & object.size;
+      scrollIntoBox(_element, box.top, box.bottom);
+    }
+    return Future.value();
+  }
 }
 
 class SingleChildScrollView extends StatelessWidget {
-  const SingleChildScrollView({super.key, this.controller, this.child});
+  const SingleChildScrollView({
+    super.key,
+    this.controller,
+    this.primary,
+    this.padding,
+    this.child,
+  });
   final ScrollController? controller;
+  final bool? primary;
+  final EdgeInsetsGeometry? padding;
   final Widget? child;
   @override
-  Widget build(BuildContext context) =>
-      Dom(css: const {'overflow': 'auto'}, children: [?child]);
+  Widget build(BuildContext context) {
+    final inner = padding == null
+        ? child
+        : Padding(padding: padding!, child: child);
+    final to = controller;
+    // Two boxes: one that takes the room, and in it the one that scrolls,
+    // which reaches a little past it while it has nothing to scroll
+    // (`data-scroll` in the reset).
+    return Dom(
+      attrs: const {'data-room': '', 'data-tight': ''},
+      children: [
+        Dom(
+          attrs: {
+            'data-scroll': '',
+            if (to != null)
+              'data-scroller': to._mark ??=
+                  (context as Element).owner?.name('s') ??
+                  's${ScrollController._marks++}',
+          },
+          on: to == null ? null : {'scroll': to._scrolled},
+          children: [?inner],
+        ),
+      ],
+    );
+  }
+}
+
+/// A list that scrolls. All its rows are built, not only those in view.
+class ListView extends StatelessWidget {
+  ListView({
+    super.key,
+    this.controller,
+    this.padding,
+    this.shrinkWrap = false,
+    this.primary,
+    List<Widget> children = const [],
+  }) : itemCount = children.length,
+       itemBuilder = ((_, i) => children[i]);
+  const ListView.builder({
+    super.key,
+    this.controller,
+    this.padding,
+    this.shrinkWrap = false,
+    this.primary,
+    required this.itemBuilder,
+    required int this.itemCount,
+  });
+  ListView.separated({
+    super.key,
+    this.controller,
+    this.padding,
+    this.shrinkWrap = false,
+    this.primary,
+    required Widget? Function(BuildContext, int) itemBuilder,
+    required IndexedWidgetBuilder separatorBuilder,
+    required int itemCount,
+  }) : itemCount = itemCount == 0 ? 0 : itemCount * 2 - 1,
+       itemBuilder = ((context, i) => i.isOdd
+           ? separatorBuilder(context, i ~/ 2)
+           : itemBuilder(context, i ~/ 2));
+  final ScrollController? controller;
+  final EdgeInsetsGeometry? padding;
+  final bool shrinkWrap;
+  final bool? primary;
+  final Widget? Function(BuildContext context, int index) itemBuilder;
+  final int itemCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = Dom(
+      css: const {'>*|flex-shrink': '0'},
+      children: [
+        for (var i = 0; i < itemCount; i++)
+          Builder(builder: (context) => itemBuilder(context, i) ?? const Dom()),
+      ],
+    );
+    final view = SingleChildScrollView(
+      controller: controller,
+      padding: padding,
+      child: rows,
+    );
+    return shrinkWrap
+        ? Flex(
+            direction: Axis.vertical,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [Flexible(child: view)],
+          )
+        : SizedBox.expand(child: view);
+  }
 }
 
 /// Text of a web page can be selected as it is.
@@ -2152,6 +2446,9 @@ class FractionallySizedBox extends StatelessWidget {
     return Dom(
       fill: true,
       tall: heightFactor != null,
+      // Where its parent does not stretch it, it is no wider than its share,
+      // and the parent places it (see settle).
+      attrs: {if (widthFactor != null) 'data-share': ''},
       css: {
         if (widthFactor != null) 'align-items': Alignment.flex(at.x),
         if (heightFactor != null) 'justify-content': Alignment.flex(at.y),

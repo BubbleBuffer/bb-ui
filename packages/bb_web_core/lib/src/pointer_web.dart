@@ -25,6 +25,8 @@ extension type _Event(JSObject _) implements JSObject {
   external _Element? get relatedTarget;
   external void preventDefault();
   external void stopPropagation();
+  external bool? get shiftKey;
+  external bool? get isComposing;
 }
 
 extension type _Element(JSObject _) implements JSObject {
@@ -498,8 +500,15 @@ void follow(Drag drag, Object event) {
   _on('pointercancel', up);
 }
 
+/// Whether Shift was held at the last key asked about.
+var shiftHeld = false;
+
+bool composing(Object? event) =>
+    _Event(event! as JSObject).isComposing ?? false;
+
 KeyEvent? keyOf(Object? event) {
   final e = _Event(event! as JSObject);
+  shiftHeld = e.shiftKey ?? false;
   final name = e.key;
   final key = LogicalKeyboardKey(name.length == 1 ? name.toLowerCase() : name);
   final character = name.length == 1 ? name : null;

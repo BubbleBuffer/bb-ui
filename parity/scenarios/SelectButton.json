@@ -11,7 +11,6 @@
       "name": "compact",
       "stage": [360, 420],
       "themes": ["light", "dark"],
-      "open": "In a compact window Flutter shows the options in a bottom sheet. The web part shows its popover, as long as sheets are not built.",
       "child": { "SelectButton": { "key": "size", "value": "Medium", "options": ["Small", "Medium", "Large"], "intent": "Size", "title": "Size" } },
       "steps": [{ "tap": "size" }, { "tap": "option-Large" }]
     },

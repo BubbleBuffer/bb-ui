@@ -1,0 +1,42 @@
+{
+  "component": "DialogStack",
+  "cases": [
+    {
+      "name": "as-tall-as-its-parts",
+      "stage": [320, 260],
+      "themes": ["light", "dark"],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "DialogStack": {
+              "head": { "Text": { "text": "Head" } },
+              "body": { "Fill": { "height": 80 } },
+              "foot": { "Pressable": { "key": "done", "label": "Done", "intent": "Done" } }
+            }
+          }
+        }
+      },
+      "steps": [{ "tap": "done" }]
+    },
+    {
+      "name": "body-gives-way",
+      "stage": [320, 260],
+      "themes": ["light"],
+      "child": {
+        "Box": {
+          "width": 240,
+          "height": 160,
+          "child": {
+            "DialogStack": {
+              "head": { "Text": { "text": "Head" } },
+              "body": { "Fill": { "height": 400 } },
+              "foot": { "Pressable": { "key": "done", "label": "Done", "intent": "Done" } }
+            }
+          }
+        }
+      },
+      "steps": [{ "tap": "done" }]
+    }
+  ]
+}

@@ -109,7 +109,8 @@ export function paintOf(extractPaint) {
 export function find(key) {
   const label = key.startsWith('label:') ? key.slice(6) : null;
   const el = label === null
-    ? document.getElementById(key) ?? document.querySelector(`[data-id="${CSS.escape(key)}"]`)
+    // The one that shows: a closed menu may hold the same names.
+    ? document.getElementById(key) ?? [...document.querySelectorAll(`[data-id="${CSS.escape(key)}"]`)].find((e) => e.getClientRects().length)
     : [...document.querySelectorAll('button, a, summary, input, textarea, [role]')].find((e) => (e.getAttribute('aria-label') ?? e.textContent).trim() === label && e.getClientRects().length);
   if (!el) return null;
   const r = el.getBoundingClientRect();

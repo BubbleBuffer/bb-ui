@@ -29,6 +29,7 @@ class Hover extends StatefulWidget {
     this.hoverColor,
     this.onHoverChanged,
     this.onFocusHighlightChanged,
+    this.onFocusChanged,
     this.lift = 1,
     this.shadow,
     this.hoverShadow,
@@ -45,6 +46,9 @@ class Hover extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap, onLongPress, onSecondaryTap;
   final ValueChanged<bool>? onFocusHighlightChanged;
+
+  /// Told when the surface gains or loses focus, also where no ring shows.
+  final ValueChanged<bool>? onFocusChanged;
   final double radius, lift;
   final BorderRadius? borderRadius;
   final bool selected;
@@ -146,6 +150,7 @@ class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
     return FocusableActionDetector(
       enabled: widget.onTap != null || widget.keepFocus,
       focusNode: widget.focusNode,
+      onFocusChange: widget.onFocusChanged,
       onShowFocusHighlight: (value) {
         if (value == _focus) return;
         setState(() => _focus = value);

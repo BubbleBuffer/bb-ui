@@ -366,6 +366,8 @@ enum StrokeCap { butt, round, square }
 
 enum StrokeJoin { miter, round, bevel }
 
+enum SemanticsValidationResult { none, valid, invalid }
+
 enum SemanticsRole {
   none,
   main,

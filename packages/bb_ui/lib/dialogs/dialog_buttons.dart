@@ -58,6 +58,7 @@ class DialogButtons extends MultiChildRenderObjectWidget {
   /// Whether the first child stands on the other side, below all others when
   /// they are stacked.
   final bool _hasLeading;
+  bool get hasLeading => _hasLeading;
   final DialogRow row;
 
   @override

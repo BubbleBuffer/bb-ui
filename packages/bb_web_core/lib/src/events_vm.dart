@@ -42,4 +42,10 @@ bool reducedMotion() => false;
 
 void announce(String message) {}
 
+// The scroll views of a controller, and moving them.
+List<Object> scrollers(String mark) => const [];
+(double, double, double) scrollAt(Object element) => (0, 0, 0);
+void scrollTo(Object element, double offset) {}
+void scrollIntoBox(Object element, double top, double bottom) {}
+
 bool? byTouch() => null;

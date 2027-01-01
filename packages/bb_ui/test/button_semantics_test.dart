@@ -55,4 +55,34 @@ void main() {
       handle.dispose();
     });
   }
+
+  testWidgets('a control with its own label reports the focus', (t) async {
+    final handle = t.ensureSemantics();
+    await t.pumpWidget(
+      AppTheme(
+        colors: AppColors.light,
+        density: Density.pointer,
+        child: WidgetsApp(
+          color: const Color(0xFF000000),
+          builder: (context, _) => Actions(
+            actions: {_Go: CallbackAction<_Go>(onInvoke: (_) => null)},
+            child: const Button.icon(
+              Ico.plus,
+              intent: _Go(),
+              semanticLabel: 'Go',
+            ),
+          ),
+        ),
+      ),
+    );
+    final node = find.bySemanticsLabel('Go');
+    expect(
+      t.getSemantics(node),
+      isSemantics(isFocusable: true, isFocused: false),
+    );
+    FocusScope.of(t.element(find.byType(Button))).nextFocus();
+    await t.pumpAndSettle();
+    expect(t.getSemantics(node), isSemantics(isFocused: true));
+    handle.dispose();
+  });
 }

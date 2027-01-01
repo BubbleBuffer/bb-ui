@@ -94,8 +94,6 @@ class _WebPressableState extends State<_WebPressable> {
   @override
   Widget build(BuildContext context) {
     final w = widget.pressable;
-    if (w.choose != null)
-      throw UnsupportedError('Pressable.choose (${w.control})');
     if (w.onLongPress != null || w.onSecondaryTap != null) {
       throw UnsupportedError(
         'Pressable long or secondary press (${w.control})',
@@ -107,7 +105,15 @@ class _WebPressableState extends State<_WebPressable> {
     }
     final intent = w.intent;
     _runs.current = w.isValue ? null : intent;
-    final handler = w.enabled ? _runs.handler(context, intent) : null;
+    final answered = w.enabled ? _runs.handler(context, intent) : null;
+    // What is picked where the control asks is then run, as in Flutter.
+    final handler = answered == null || w.choose == null
+        ? answered
+        : () async {
+            final picked = await w.choose!(context);
+            if (picked != null && mounted)
+              _runs.handler(context, picked)?.call();
+          };
     final running = _runs.runs(_runs.current);
     final busy = w.busy || running;
     final partLink = context.dependOnInheritedWidgetOfExactType<PartLink>();

@@ -44,32 +44,40 @@ class _Stage extends StatelessWidget implements NodeHost {
     return build(context, (value ?? <String, Object?>{}) as Json, this);
   }
 
+  // A navigator in the stage, for a part that opens a route, as the recorder
+  // has one. The stage's colour stands around it: the runner takes the page's
+  // first box for the stage, which is no part of what is compared.
   @override
-  Widget build(BuildContext context) => AppTheme.profile(
-    profile: shown.endsWith('.pawth')
-        ? ThemeProfile.pawth
-        : ThemeProfile.standard,
-    dark: MediaQuery.platformBrightnessOf(context) == Brightness.dark,
-    density: Density.forPlatform(defaultTargetPlatform),
-    child: Actions(
-      actions: <Type, Action<Intent>>{
-        ProbeIntent: _ProbeAction(
-          (scenario['disabled'] as List<Object?>? ?? const []).cast<String>(),
+  Widget build(BuildContext context) => WidgetsApp(
+    color: const Color(0xFF000000),
+    pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
+        PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (context, _, _) => builder(context),
         ),
-      },
-      child: Builder(
-        builder: (context) => ColoredBox(
-          color: context.colors.bgPrimary,
-          child: Align(
-            alignment: Alignment.topLeft,
-            child: Padding(
-              padding: const EdgeInsets.all(_inset),
-              child: Builder(
-                builder: (context) => child(context, scenario['child']),
-              ),
-            ),
+    builder: (context, navigator) => AppTheme.profile(
+      profile: shown.endsWith('.pawth')
+          ? ThemeProfile.pawth
+          : ThemeProfile.standard,
+      dark: MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+      density: Density.forPlatform(defaultTargetPlatform),
+      child: Actions(
+        actions: <Type, Action<Intent>>{
+          ProbeIntent: _ProbeAction(
+            (scenario['disabled'] as List<Object?>? ?? const []).cast<String>(),
           ),
+        },
+        child: Builder(
+          builder: (context) =>
+              ColoredBox(color: context.colors.bgPrimary, child: navigator),
         ),
+      ),
+    ),
+    home: Align(
+      alignment: Alignment.topLeft,
+      child: Padding(
+        padding: const EdgeInsets.all(_inset),
+        child: Builder(builder: (context) => child(context, scenario['child'])),
       ),
     ),
   );

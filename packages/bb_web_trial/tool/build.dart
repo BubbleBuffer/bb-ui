@@ -6,7 +6,9 @@
 // their islands, and the trial pages have kit.js and chat.js. A page without an
 // island loads no script. out/parity/ has one page for each parity case, with
 // parity.js.
-// `node tool/cache.mjs out` then names the files by content.
+// `node tool/cache.mjs out` then names the files by content. With --parity and
+// no site, out/parity/ and out/screens/, the sample of screens, are all it
+// builds, from the kit's own files.
 //
 //   dart run tool/build.dart --site <app folder> --fonts <folder> [--out out]
 //
@@ -39,7 +41,8 @@ Future<void> main(List<String> args) async {
     exit(64);
   }
 
-  // The parity pages alone need no site: they take the kit's own font files.
+  // The parity pages and the sample of screens need no site: they take the
+  // kit's own font files.
   final parity = args.contains('--parity');
   final site = parity ? '' : Directory(option('site')).absolute.path;
   final out = Directory(option('out', '$repo/packages/bb_web_trial/out'))
@@ -77,33 +80,39 @@ Future<void> main(List<String> args) async {
   }
   _copy(Directory('$repo/packages/bb_mascots/lib/art'), '$out/$_art');
 
-  final failed = parity
-      ? <String>[]
-      : await _site(out, work.path, {
-          'kit': _Page(
-            {
-              'kit.dart': '$trial/lib/app/kit.dart',
-              'site.dart': '$trial/lib/app/site.dart',
-              'cards/bb-ui/card.dart': '$site/content/projects/bb-ui/card.dart',
-            },
-            islands: [_Island('bb_ui', 'cards/bb-ui/card.dart', 'card')],
-          ),
-          'chat': _Page(
-            {'chat.dart': '$trial/lib/app/chat.dart'},
-            islands: [
-              _Island('chat', 'chat.dart', 'chatIsland', framed: false),
-            ],
-          ),
-          'twice': _Page(
-            {
-              'twice.dart': '$trial/lib/app/twice.dart',
-              'site.dart': '$trial/lib/app/site.dart',
-              'cards/bb-ui/card.dart': '$site/content/projects/bb-ui/card.dart',
-            },
-            islands: [_Island('bb_ui', 'cards/bb-ui/card.dart', 'card')],
-          ),
-          ..._sitePages(site, '${work.path}/made', trial),
-        });
+  // The sample app of screens, which check-screens.mjs drives.
+  final screens = _Page(
+    {'screens.dart': '$trial/lib/app/screens.dart'},
+    islands: [
+      _Island('screens', 'screens.dart', 'screensIsland', framed: false),
+    ],
+  );
+  final failed = await _site(out, work.path, {
+    'screens': screens,
+    if (!parity) ...{
+      'kit': _Page(
+        {
+          'kit.dart': '$trial/lib/app/kit.dart',
+          'site.dart': '$trial/lib/app/site.dart',
+          'cards/bb-ui/card.dart': '$site/content/projects/bb-ui/card.dart',
+        },
+        islands: [_Island('bb_ui', 'cards/bb-ui/card.dart', 'card')],
+      ),
+      'chat': _Page(
+        {'chat.dart': '$trial/lib/app/chat.dart'},
+        islands: [_Island('chat', 'chat.dart', 'chatIsland', framed: false)],
+      ),
+      'twice': _Page(
+        {
+          'twice.dart': '$trial/lib/app/twice.dart',
+          'site.dart': '$trial/lib/app/site.dart',
+          'cards/bb-ui/card.dart': '$site/content/projects/bb-ui/card.dart',
+        },
+        islands: [_Island('bb_ui', 'cards/bb-ui/card.dart', 'card')],
+      ),
+      ..._sitePages(site, '${work.path}/made', trial),
+    },
+  });
   // Every web part's scenario; one without is the contract check's failure.
   final compared = [
     for (final part in webRegistry(loadSources(kitPackages(repo))).$1)
@@ -500,7 +509,7 @@ ${_ahead(page.islands, out)}
   _list(out, pruned);
 
   String script(String page) =>
-      const {'kit', 'chat'}.contains(page) ? page : 'main';
+      const {'kit', 'chat', 'screens'}.contains(page) ? page : 'main';
   for (final one in {
     for (final MapEntry(key: name, value: page) in pages.entries)
       if (page.islands.isNotEmpty) script(name),

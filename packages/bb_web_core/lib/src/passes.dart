@@ -2,6 +2,7 @@
 // CSS: media queries for the device, container queries for the width, pseudo
 // classes for the states of a control.
 import 'node.dart';
+import 'ui.dart' show px;
 
 /// Layers, so a rule added later never wins over one that must beat it.
 const layers = ['r', 'b', 'm', 'c', 's', 't'];
@@ -13,11 +14,25 @@ const baseLayer = 1,
 
 /// Lets a box that takes the offered width do so where its parent would not
 /// stretch it. Safe to run twice.
-void settle(VNode node) {
-  if (node.filled case final more? when node.fills) node.css.addAll(more);
+void settle(VNode node, [bool column = false]) {
+  // What fills is the width, which in a column says nothing of the height.
+  if (node.filled case final more? when !column && node.fills) {
+    node.css.addAll(more);
+  }
+  final down = node.css['flex-direction'] == 'column';
   for (final child in node.children) {
-    settle(child);
-    if (node.loose && child.fills) _given(child, 'width', '100%');
+    settle(child, down);
+    if (node.loose && child.fills) {
+      _given(child, 'width', '100%');
+      // Or only as much as a bound inside it lets it take, so that it can
+      // still be aligned.
+      if (child.widest case final most?) _given(child, 'max-width', px(most));
+      // One of a share of the width is only that wide in Flutter here, so this
+      // parent places what is in it.
+      if (child.attrs.containsKey('data-share') &&
+          node.css['flex-direction'] != 'row')
+        child.css['align-items'] = 'inherit';
+    }
     // Beside others, growing would take their width.
     if (child.talls && node.css['flex-direction'] != 'row')
       _given(child, 'flex-grow', '1');

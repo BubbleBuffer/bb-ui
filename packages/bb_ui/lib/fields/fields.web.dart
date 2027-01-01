@@ -50,6 +50,14 @@ class _WebPlainFieldState extends State<_WebPlainField> {
     setState(() => _typed = widget.field.controller.text);
   }
 
+  /// What of the text is selected, as the browser is told.
+  String get _selected {
+    final selection = widget.field.controller.selection;
+    return selection.isValid
+        ? '${selection.start},${selection.end}'
+        : 'this.value.length,this.value.length';
+  }
+
   void _input(Object? event) {
     final text = eventValue(event);
     if (text == null) return;
@@ -86,10 +94,11 @@ class _WebPlainFieldState extends State<_WebPlainField> {
         'aria-label': field.semanticLabel ?? field.placeholder,
         if (field.readOnly) 'readonly': '',
         if (!field.enabled) 'disabled': '',
-        // The browser puts the caret at the start; Flutter at the end.
+        // The browser puts the caret at the start; Flutter at the end, or
+        // where the controller has its selection.
         if (field.autofocus) ...{
           'autofocus': '',
-          'onfocus': 'this.onfocus=null;this.setSelectionRange(this.value.length,this.value.length)',
+          'onfocus': 'this.onfocus=null;this.setSelectionRange($_selected)',
         },
         if (submits_) 'data-submit': '',
         'enterkeyhint': switch (action) {

@@ -79,7 +79,7 @@ const find=a=>document.getElementById(decodeURIComponent(a.hash.slice(1)));
 const look=()=>{waiting=false;let on=0;
 const root=document.documentElement;let box=links[0]&&find(links[0]);
 while(box&&box!==root&&!(box.scrollHeight>box.clientHeight&&/auto|scroll/.test(getComputedStyle(box).overflowY)))box=box.parentElement;
-box=box||root;const top=box===root?0:box.getBoundingClientRect().top;
+box=box||root;const top=box===root?0:box.getBoundingClientRect().top+(parseFloat(getComputedStyle(box).scrollPaddingTop)||0);
 links.forEach((a,i)=>{const part=find(a);if(part&&part.getBoundingClientRect().top-top<=line)on=i});
 if(box.scrollTop>=box.scrollHeight-box.clientHeight-1)on=links.length-1;
 links.forEach((a,i)=>i===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};

@@ -97,8 +97,10 @@ class Retained extends Owner {
     if (env.window != was.window) _again(_window);
   }
 
+  static bool _left(Element element) => element.unmounted;
+
   static void _again(Set<Element> readers) {
-    readers.removeWhere((e) => e.unmounted);
+    readers.removeWhere(_left);
     for (final element in [...readers]) {
       element.dependenciesChanged();
     }
@@ -118,6 +120,9 @@ class Retained extends Owner {
       }
     }
     if (_dirty.isNotEmpty) wake();
+    // What has left is not kept for the next change of the device or window.
+    _device.removeWhere(_left);
+    _window.removeWhere(_left);
     // Something above the island was built again, and with it the island.
     if (_top case final old?) {
       final top = _island(_root.node!)!;

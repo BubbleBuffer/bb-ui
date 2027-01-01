@@ -12,7 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../actions.dart';
-import '../dialogs/sheet.dart';
 import '../foundation/hover.dart';
 import '../foundation/motion_values.dart';
 import '../foundation/pressable.dart';
@@ -25,6 +24,7 @@ import '../menus/menu.dart';
 import '../menus/tooltip.dart';
 import '../status/spinner.dart';
 import '../tokens.dart';
+import 'select_sheet.dart';
 
 /// Switch: a 30x18 pill, accent when on. A [label] is drawn after it (an
 /// "On" or "Off", or the setting's name); [pending] holds the switch while the
@@ -235,22 +235,13 @@ class SelectButton<T> extends StatelessWidget {
     // A sheet on a phone-sized window, even from inside a narrow pane or
     // dialog; a popover elsewhere.
     if (context.windowSizeClass.isCompact) {
-      picked = await showSheet<T>(
+      picked = await showSelectSheet<T>(
         context,
-        (ctx) => SheetSurface(
-          children: [
-            if ((menuHeader ?? title) != null)
-              SheetHeader((menuHeader ?? title)!),
-            for (final o in options)
-              SheetItem(
-                key: ValueKey('option-${labelOf(o)}'),
-                label: labelOf(o),
-                detail: _detail(o),
-                selected: o == value,
-                intent: Run(() => Navigator.of(ctx).pop(o)),
-              ),
-          ],
-        ),
+        header: menuHeader ?? title,
+        options: options,
+        labelOf: labelOf,
+        detailOf: _detail,
+        value: value,
       );
     } else {
       picked = await showPopover<T>(
