@@ -50,3 +50,9 @@ void intoView(Object element, String block, {required bool smooth}) {}
 void scrollIntoBox(Object element, double top, double bottom) {}
 
 bool? byTouch() => null;
+
+Future<void> writeClipboard(String text) async {}
+Future<String?> readClipboard() async => null;
+void vibrate(int milliseconds) {}
+void scrollSideways(Object element, double by) {}
+Object? mousePressed(Object? event) => null;

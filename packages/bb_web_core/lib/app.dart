@@ -4,6 +4,7 @@ library;
 
 export 'core.dart'
     hide
+        Clipped,
         Css,
         Dom,
         Eased,
@@ -22,6 +23,7 @@ export 'core.dart'
         ScopeProvider,
         ScrollHost,
         States,
+        StyledKey,
         adopting,
         building,
         cssNum,

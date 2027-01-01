@@ -3,7 +3,6 @@
   "cases": [
     {
       "name": "on-hover",
-      "refused": "MenuItem.onHover",
       "stage": [320, 140],
       "themes": ["light"],
       "child": { "Box": { "width": 240, "child": { "MenuItem": { "key": "copy", "label": "Copy", "onHover": true, "intent": "Copy" } } } },

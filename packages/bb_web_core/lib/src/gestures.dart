@@ -245,8 +245,15 @@ class RenderBox extends RenderObject {
       ..y = corner.dy;
   }
 
-  Offset localToGlobal(Offset point) =>
-      _dom == null ? point : boxGlobal(_dom!, point);
+  Offset localToGlobal(Offset point, {RenderObject? ancestor}) {
+    final at = _dom == null ? point : boxGlobal(_dom!, point);
+    return ancestor is RenderBox
+        ? at - ancestor.localToGlobal(Offset.zero)
+        : at;
+  }
+
+  /// Whether it holds more than it shows.
+  bool get clipped => _dom != null && boxClipped(_dom!);
 
   /// Whether any of it is in the window.
   bool get onScreen => _dom != null && boxSeen(_dom!);

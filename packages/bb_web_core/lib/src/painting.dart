@@ -55,6 +55,12 @@ class EdgeInsets extends EdgeInsetsGeometry {
     bottom ?? this.bottom,
   );
   Size get collapsedSize => Size(left + right, top + bottom);
+  Rect inflateRect(Rect r) => Rect.fromLTRB(
+    r.left - left,
+    r.top - top,
+    r.right + right,
+    r.bottom + bottom,
+  );
 
   String? get css => left == 0 && top == 0 && right == 0 && bottom == 0
       ? null
@@ -277,7 +283,7 @@ class Border extends BoxBorder {
 
 enum BoxShape { rectangle, circle }
 
-enum BlendMode { srcOver }
+enum BlendMode { srcOver, dstIn, modulate }
 
 class BoxShadow {
   const BoxShadow({
@@ -401,6 +407,18 @@ class BoxConstraints {
   Size get biggest => Size(maxWidth, maxHeight);
   BoxConstraints loosen() =>
       BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight);
+  BoxConstraints deflate(EdgeInsetsGeometry edges) {
+    final across = edges.horizontal, down = edges.vertical;
+    final least = math.max(0.0, minWidth - across),
+        low = math.max(0.0, minHeight - down);
+    return BoxConstraints(
+      minWidth: least,
+      maxWidth: math.max(least, maxWidth - across),
+      minHeight: low,
+      maxHeight: math.max(low, maxHeight - down),
+    );
+  }
+
   BoxConstraints copyWith({
     double? minWidth,
     double? maxWidth,

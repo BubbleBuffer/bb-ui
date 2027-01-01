@@ -468,7 +468,7 @@ List<MdSpan> parseMarkdownInline(String s) {
 
 // ---------------------------------------------------------------- widgets
 
-class _Prose extends StatelessWidget {
+class _Prose extends StatefulWidget {
   const _Prose({required this.blocks, this.body, this.onLinkTap});
 
   final List<MdBlock> blocks;
@@ -476,13 +476,45 @@ class _Prose extends StatelessWidget {
   final ValueChanged<String>? onLinkTap;
 
   @override
+  State<_Prose> createState() => _ProseState();
+}
+
+class _ProseState extends State<_Prose> {
+  /// The block widgets of the last build and what each was made of: an
+  /// unchanged one is given again, so of a growing answer only its last block
+  /// is built.
+  var _made = <(Object, Widget)>[];
+
+  Object _of(MdBlock b) => switch (b) {
+    MdParagraph(:final text) => ('p', text),
+    MdHeading(:final level, :final text) => ('h', level, text),
+    MdQuote(:final text) => ('q', text),
+    MdCode(:final code, :final language) => ('c', language, code),
+    MdList(:final ordered, :final start, :final items) => (
+      'l',
+      ordered,
+      start,
+      items.map((i) => '${i.level} ${i.text}').join('\n'),
+    ),
+    MdRule() => 'r',
+  };
+
+  @override
   Widget build(BuildContext context) {
     final t = context.bb;
-    final body = this.body ?? ts(t.typeScale.body, t.ink);
+    final body = widget.body ?? ts(t.typeScale.body, t.ink);
+    final onLinkTap = widget.onLinkTap;
     final children = <Widget>[];
-    for (final b in blocks) {
+    final made = <(Object, Widget)>[];
+    for (final (at, b) in widget.blocks.indexed) {
       if (children.isNotEmpty) children.add(const Gap(Space.md));
-      children.add(switch (b) {
+      final of = (t, body, onLinkTap, _of(b));
+      if (at < _made.length && _made[at].$1 == of) {
+        made.add(_made[at]);
+        children.add(_made[at].$2);
+        continue;
+      }
+      final block = switch (b) {
         MdParagraph(:final text) => MarkdownText(
           text,
           style: body,
@@ -526,8 +558,11 @@ class _Prose extends StatelessWidget {
           language: language,
         ),
         MdRule() => HLine(color: t.seam),
-      });
+      };
+      made.add((of, block));
+      children.add(block);
     }
+    _made = made;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,

@@ -32,8 +32,10 @@ used. `../bb_web_trial/lib/app/lists.dart` is a sample with 5000 rows,
   `UserScrollNotification`; any other is the person's, arrow keys included,
   which Flutter tells without one. A person's scroll ends when nothing has
   moved for 150 ms.
-- **TranscriptList** does not build for the web yet: its items, and its Jump to
-  latest button (`TouchArea`), need what the stand-in does not have.
+- **TranscriptList** does not build for the web yet: its items need what the
+  stand-in does not have.
+- **SingleChildScrollView** goes both ways. Sideways it has no bar, and a
+  mouse drags it where `ScrollConfiguration` says a mouse drags.
 - A row that holds the focus or a text selection stays mounted.
 - A written page has the first rows of a list in its HTML.
 - **Find in page** sees only the mounted rows.
@@ -62,6 +64,47 @@ them, and `../bb_web_trial/check-screens.mjs` drives it in Chrome.
   that a focus ring at their edge is whole and is not something to scroll to.
   Once they scroll, they are their room and cut there, as in Flutter. A browser
   without scroll-driven animations keeps the 4 px also then.
+
+## When it draws
+
+As in Flutter, a change that comes by itself, such as a piece of a streaming answer from a timer or a socket, is drawn with the next frame, so all that came by then is one draw. What a press or a key, an animation's tick or a watched size changed is drawn before the frame under way, and so is a hidden page, which has no frames.
+
+A web part asks for CSS rules of its own with `PageRules`, which the page holds once. It writes no `style` element per use: with many, every rule added to the page styles it all again and loads its fonts anew.
+
+## Fields
+
+**EditableText** is a real `<textarea>` or `<input>`, so the caret, selection,
+undo and composed input are the browser's. Only what the code changed is written
+into it, and input formatters wait for a composition to end. The chat's
+composer is built on it; `../bb_web_trial/check-agent-chat-typing.mjs` drives
+it in Chrome, `test/editable_test.dart` holds the rest.
+`enableInteractiveSelection: false` (other than with `obscureText`) and an
+obscured field of several lines throw.
+## Fingers and the device
+
+- **GestureDetector** long press and secondary tap, and
+  **RawGestureDetector** with `LongPressGestureRecognizer` only; any other
+  recognizer throws `UnsupportedError`.
+- **Clipboard** reads and writes where the browser lets the page (HTTPS).
+  **HapticFeedback** vibrates a phone that can; iPhones cannot.
+- **FittedBox** with `scaleDown` measures its child once it is drawn; else only
+  `contain` around a `CustomPaint`.
+
+## Tables, movement and errors
+
+- **Table** is a CSS grid with the roles of a table, with intrinsic, flex, fixed
+  and fraction columns. **ShaderMask** is a CSS mask: a linear gradient with
+  `BlendMode.dstIn`; anything else throws `UnsupportedError`.
+- A widget with a **GlobalKey** that gets another parent keeps its state, its
+  node, how far it was scrolled and the focus.
+- `AnimationController.repeat` with an `AnimatedBuilder` is built again in
+  script each frame. The kit's pulsing dot, its busy bar and its sliding mark
+  are CSS: nothing runs on the main thread, and the dot and bar rest under
+  reduced motion.
+- A **build that throws** leaves a grey box in the widget's place, is printed
+  once, and is tried again when the widget builds again. Unlike Flutter's
+  release box it takes the width and at least 24 px, not all the room, and an
+  error while a written page is first taken over is not caught.
 
 ## Selection and keyboard shortcuts
 

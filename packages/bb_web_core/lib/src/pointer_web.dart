@@ -35,11 +35,14 @@ extension type _Event(JSObject _) implements JSObject {
   external bool get cancelBubble;
   external _Element? get target;
   external bool? get isComposing;
+  external int? get keyCode;
 }
 
 extension type _Element(JSObject _) implements JSObject {
   external int get offsetWidth;
   external int get offsetHeight;
+  external int get clientHeight;
+  external int get scrollHeight;
   external bool get isConnected;
   external _Element? get firstElementChild;
   external _Rect getBoundingClientRect();
@@ -180,6 +183,11 @@ Size boxSize(Object element) {
   if (_said(read.at, 'data-fit') case (final wide, final high))
     return Size(wide, high);
   return Size(read.width.toDouble(), read.height.toDouble());
+}
+
+bool boxClipped(Object element) {
+  final at = _Element(element as JSObject);
+  return at.scrollHeight > at.clientHeight + 1;
 }
 
 double boxScale(Object element) => _box(_Element(element as JSObject)).$3;
@@ -515,6 +523,61 @@ void follow(Drag drag, Object event) {
   _on('pointercancel', up);
 }
 
+/// Watches the press [event] began: [held] once it has stayed on its spot for
+/// [wait], and then [released] as it lifts, which is no tap. [cancelled] if it
+/// leaves its spot or the browser takes it before that.
+void pressHeld(
+  Object event, {
+  required Duration wait,
+  void Function()? held,
+  void Function()? released,
+  void Function()? cancelled,
+}) {
+  final down = _Event(event as JSObject);
+  if (down.button != 0) return;
+  final element = down.currentTarget;
+  final id = down.pointerId, from = Offset(down.clientX, down.clientY);
+  final slop = _kind(down.pointerType) == PointerDeviceKind.mouse ? 2.0 : 18.0;
+  var fired = false, over = false;
+  late final JSFunction move, up;
+  void end() {
+    over = true;
+    _off('pointermove', move);
+    _off('pointerup', up);
+    _off('pointercancel', up);
+  }
+
+  move = ((_Event e) {
+    if (e.pointerId != id || fired) return;
+    if ((Offset(e.clientX, e.clientY) - from).distance <= slop) return;
+    end();
+    cancelled?.call();
+  }).toJS;
+  up = ((_Event e) {
+    if (e.pointerId != id) return;
+    end();
+    if (fired) {
+      if (e.type == 'pointerup') _noTap();
+      released?.call();
+    } else if (e.type == 'pointercancel' ||
+        !(element?.contains(e.target) ?? true)) {
+      cancelled?.call();
+    }
+  }).toJS;
+  _on('pointermove', move);
+  _on('pointerup', up);
+  _on('pointercancel', up);
+  if (held == null) return;
+  _later(
+    (([JSAny? _]) {
+      if (over) return;
+      fired = true;
+      held();
+    }).toJS,
+    wait.inMilliseconds,
+  );
+}
+
 /// The modifiers held at the last key asked about.
 var shiftHeld = false, controlHeld = false, altHeld = false, metaHeld = false;
 
@@ -554,8 +617,12 @@ var _holding = false;
 /// Tells [run] each time the window loses the keyboard.
 void onLeft(void Function() run) => _on('blur', ((JSAny _) => run()).toJS);
 
-bool composing(Object? event) =>
-    _Event(event! as JSObject).isComposing ?? false;
+/// Safari says the Enter that ends a composition composes no longer, and marks
+/// it only by its old key code.
+bool composing(Object? event) {
+  final e = _Event(event! as JSObject);
+  return (e.isComposing ?? false) || e.keyCode == 229;
+}
 
 KeyEvent? keyOf(Object? event) {
   final e = _Event(event! as JSObject);

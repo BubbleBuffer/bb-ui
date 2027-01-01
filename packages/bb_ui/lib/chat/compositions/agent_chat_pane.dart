@@ -450,11 +450,56 @@ class _AgentChatPaneState extends State<AgentChatPane> {
   void dispose() {
     _close();
     _text.dispose();
+    _grown.dispose();
     _ownTranscript?.dispose();
     super.dispose();
   }
 
   // ----------------------------------------------------------------- feed
+
+  /// Counts the snapshots only the transcript was built again for.
+  final _grown = ValueNotifier<int>(0);
+
+  /// Whether [next] differs from [was] in what the transcript shows and in
+  /// nothing else the pane draws, as with each piece of a streaming answer.
+  /// The rest of the pane then stays. A host's builders get every snapshot.
+  bool _onlyTranscript(ChatSnapshot was, ChatSnapshot next) {
+    bool same(List<Object?> a, List<Object?> b) {
+      if (a.length != b.length) return false;
+      for (var i = 0; i < a.length; i++) {
+        if (!identical(a[i], b[i])) return false;
+      }
+      return true;
+    }
+
+    bool interrupted(ChatSnapshot s) =>
+        s.items.any((i) => i is InterruptedItem);
+
+    return widget.headerBuilder == null &&
+        widget.sideBuilder == null &&
+        widget.transcriptBuilder == null &&
+        widget.composerBuilder == null &&
+        widget.statusDetail == null &&
+        was.title == next.title &&
+        was.archived == next.archived &&
+        was.parentId == next.parentId &&
+        was.model == next.model &&
+        was.profile == next.profile &&
+        was.stale == next.stale &&
+        identical(was.workspace, next.workspace) &&
+        identical(was.run, next.run) &&
+        identical(was.usage, next.usage) &&
+        identical(was.context, next.context) &&
+        same(was.approvals, next.approvals) &&
+        same(was.questions, next.questions) &&
+        same(was.queue, next.queue) &&
+        same(was.plan, next.plan) &&
+        same(was.children, next.children) &&
+        same(was.jobs, next.jobs) &&
+        LiveStatus.of(was).step == LiveStatus.of(next).step &&
+        _awaited(was) == _awaited(next) &&
+        interrupted(was) == interrupted(next);
+  }
 
   void _open() {
     final id = widget.chatId;
@@ -472,7 +517,13 @@ class _AgentChatPaneState extends State<AgentChatPane> {
     _sub = feed.snapshots.listen(
       (snap) {
         if (!mounted || _feed != feed) return;
-        setState(() => _snapshot = snap);
+        final was = _snapshot;
+        if (was != null && _onlyTranscript(was, snap)) {
+          _snapshot = snap;
+          _grown.value++;
+        } else {
+          setState(() => _snapshot = snap);
+        }
         widget.onSnapshot?.call(snap);
       },
       onError: (Object error, StackTrace stack) {
@@ -841,6 +892,12 @@ class _AgentChatPaneState extends State<AgentChatPane> {
         ? widget.transcriptActions.awaiting?.call(context)
         : null;
     final slot = widget.transcriptBuilder;
+    // One object for all the transcript's own builds, so a row that did not
+    // change stays.
+    final actions = _actions();
+    // Where the resolved questions go does not move while an answer grows.
+    var inserts = <TranscriptInsert>[];
+    (int, String?)? insertsFor;
     final transcript = slot != null
         ? slot(
             context,
@@ -855,21 +912,32 @@ class _AgentChatPaneState extends State<AgentChatPane> {
               trailing: trailing,
             ),
           )
-        : TranscriptList(
-            key: ValueKey('transcript-$_id'),
-            items: snap.items,
-            plan: snap.plan,
-            inserts: _inserts(snap),
-            actions: _actions(),
-            running: running,
-            controller: _transcript,
-            layout: widget.turnLayout,
-            contentWidth: contentWidth,
-            gutter: m.gutter,
-            rowGap: m.rowGap,
-            gapBefore: m.gapBefore,
-            padding: m.listPadding,
-            trailing: trailing,
+        : ListenableBuilder(
+            listenable: _grown,
+            builder: (context, _) {
+              final now = _snapshot ?? snap;
+              final of = (now.items.length, now.items.lastOrNull?.id);
+              if (insertsFor != of) {
+                insertsFor = of;
+                inserts = _inserts(now);
+              }
+              return TranscriptList(
+                key: ValueKey('transcript-$_id'),
+                items: now.items,
+                plan: now.plan,
+                inserts: inserts,
+                actions: actions,
+                running: running,
+                controller: _transcript,
+                layout: widget.turnLayout,
+                contentWidth: contentWidth,
+                gutter: m.gutter,
+                rowGap: m.rowGap,
+                gapBefore: m.gapBefore,
+                padding: m.listPadding,
+                trailing: trailing,
+              );
+            },
           );
     return LayoutBuilder(
       key: _mainKey,
@@ -1131,14 +1199,18 @@ class _AgentChatPaneState extends State<AgentChatPane> {
           ),
         ?strip,
         // The composer is laid out first, at its own height, so its whole
-        // button row shows; the cards and the queue give way.
-        if (short)
-          ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: height),
-            child: SingleChildScrollView(primary: false, child: composer),
-          )
-        else
-          composer,
+        // button row shows; the cards and the queue give way. Flex 0 says so
+        // on the web too, where a child that says nothing shrinks with them.
+        Flexible(
+          key: const ValueKey('dock-composer'),
+          flex: 0,
+          child: short
+              ? ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: height),
+                  child: SingleChildScrollView(primary: false, child: composer),
+                )
+              : composer,
+        ),
       ],
     );
   }

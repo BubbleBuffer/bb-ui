@@ -108,6 +108,12 @@ class Retained extends Owner {
 
   /// Builds what is dirty, the shallowest first.
   List<Change> frame() {
+    for (final node in carried) {
+      node
+        ..carried = false
+        ..moved = null;
+    }
+    carried.clear();
     final changes = <Change>[];
     for (var round = 0; _dirty.isNotEmpty && round < 8; round++) {
       final batch = _dirty.toList()..sort((a, b) => a.depth - b.depth);
@@ -123,6 +129,7 @@ class Retained extends Owner {
     // What has left is not kept for the next change of the device or window.
     _device.removeWhere(_left);
     _window.removeWhere(_left);
+    unmountLeft();
     // Something above the island was built again, and with it the island.
     if (_top case final old?) {
       final top = _island(_root.node!)!;
@@ -141,6 +148,7 @@ class Retained extends Owner {
     adopting = stands;
     final change = _rebuild(element);
     adopting = was;
+    unmountLeft();
     // What was built anew can be where the island begins.
     if (_top case final top?) {
       final now = _island(_root.node!)!;

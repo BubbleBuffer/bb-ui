@@ -1,0 +1,23 @@
+{
+  "component": "ProgressBar",
+  "cases": [
+    {
+      "name": "amounts",
+      "stage": [240, 80],
+      "child": {
+        "Box": {
+          "width": 180,
+          "child": {
+            "Column": {
+              "gap": 16,
+              "children": [
+                { "Box": { "width": 180, "child": { "ProgressBar": { "value": 0.3, "semanticLabel": "Uploading" } } } },
+                { "Box": { "width": 180, "child": { "ProgressBar": { "value": 0.9, "semanticLabel": "Done", "color": "accent" } } } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

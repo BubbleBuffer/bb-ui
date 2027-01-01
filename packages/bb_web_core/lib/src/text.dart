@@ -15,6 +15,11 @@ class TextRange {
   final int start, end;
   bool get isValid => start >= 0 && end >= 0;
   bool get isCollapsed => start == end;
+  @override
+  bool operator ==(Object other) =>
+      other is TextRange && other.start == start && other.end == end;
+  @override
+  int get hashCode => Object.hash(start, end);
 }
 
 class TextSelection {
@@ -27,6 +32,13 @@ class TextSelection {
   int get end => math.max(baseOffset, extentOffset);
   bool get isValid => start >= 0;
   bool get isCollapsed => baseOffset == extentOffset;
+  @override
+  bool operator ==(Object other) =>
+      other is TextSelection &&
+      other.baseOffset == baseOffset &&
+      other.extentOffset == extentOffset;
+  @override
+  int get hashCode => Object.hash(baseOffset, extentOffset);
 }
 
 class TextEditingValue {
@@ -38,28 +50,51 @@ class TextEditingValue {
   final String text;
   final TextSelection selection;
   final TextRange composing;
+
+  TextEditingValue copyWith({
+    String? text,
+    TextSelection? selection,
+    TextRange? composing,
+  }) => TextEditingValue(
+    text: text ?? this.text,
+    selection: selection ?? this.selection,
+    composing: composing ?? this.composing,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is TextEditingValue &&
+      other.text == text &&
+      other.selection == selection &&
+      other.composing == composing;
+  @override
+  int get hashCode => Object.hash(text, selection, composing);
 }
 
-class TextEditingController extends ChangeNotifier {
-  TextEditingController({String? text}) : _text = text ?? '';
-  TextEditingController.fromValue(TextEditingValue value)
-    : _text = value.text,
-      selection = value.selection;
-  String _text;
+class TextEditingController extends ValueNotifier<TextEditingValue> {
+  TextEditingController({String? text})
+    : super(TextEditingValue(text: text ?? ''));
+  TextEditingController.fromValue(TextEditingValue value) : super(value);
 
-  /// What is selected where the field first takes the focus.
-  TextSelection selection = const TextSelection.collapsed(offset: -1);
-  String get text => _text;
-  set text(String next) {
-    if (next == _text) return;
-    _text = next;
-    notifyListeners();
+  String get text => value.text;
+  set text(String next) => value = TextEditingValue(text: next);
+
+  TextSelection get selection => value.selection;
+  set selection(TextSelection next) {
+    final composing = value.composing;
+    value = value.copyWith(
+      selection: next,
+      composing: next.start >= composing.start && next.end <= composing.end
+          ? composing
+          : TextRange.empty,
+    );
   }
 
-  TextEditingValue get value =>
-      TextEditingValue(text: _text, selection: selection);
+  void clear() => value = const TextEditingValue(
+    selection: TextSelection.collapsed(offset: 0),
+  );
 
-  void clear() => text = '';
+  void clearComposing() => value = value.copyWith(composing: TextRange.empty);
 }
 
 enum TextInputAction { none, done, go, search, send, next, previous, newline }
@@ -75,13 +110,64 @@ class TextInputType {
   static const multiline = TextInputType._('text');
   static const visiblePassword = TextInputType._('text');
   static const number = TextInputType._('decimal');
+  const TextInputType.numberWithOptions({
+    bool signed = false,
+    bool decimal = false,
+  }) : mode = decimal ? 'decimal' : 'numeric';
   static const emailAddress = TextInputType._('email');
   static const url = TextInputType._('url');
   static const phone = TextInputType._('tel');
 }
 
-class TextInputFormatter {
+abstract class TextInputFormatter {
   const TextInputFormatter();
+
+  /// What the field is to hold after the person changed [oldValue] to
+  /// [newValue].
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  );
+}
+
+class FilteringTextInputFormatter extends TextInputFormatter {
+  FilteringTextInputFormatter.allow(this.filterPattern)
+    : allow = true,
+      replacementString = '';
+  FilteringTextInputFormatter.deny(
+    this.filterPattern, {
+    this.replacementString = '',
+  }) : allow = false;
+
+  static final digitsOnly = FilteringTextInputFormatter.allow(RegExp('[0-9]'));
+
+  final Pattern filterPattern;
+  final bool allow;
+  final String replacementString;
+
+  String _filter(String text) => allow
+      ? filterPattern.allMatches(text).map((m) => m[0]!).join()
+      : text.replaceAll(filterPattern, replacementString);
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = _filter(newValue.text);
+    if (text == newValue.text) return newValue;
+    // The caret stays after what is kept of what was before it.
+    int at(int offset) => offset < 0
+        ? offset
+        : _filter(newValue.text.substring(0, offset)).length;
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection(
+        baseOffset: at(newValue.selection.baseOffset),
+        extentOffset: at(newValue.selection.extentOffset),
+      ),
+    );
+  }
 }
 
 typedef InlineSpan = TextSpan;

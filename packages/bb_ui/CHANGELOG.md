@@ -22,6 +22,8 @@
 - A `Pressable` with a `semanticLabel` tells a screen reader when it has the focus; `Hover.onFocusChanged` reports it.
 - `AnchoredList` on the web mounts only the rows near the view, and has `initialIndex`, `initialY`, `onTopIndexChanged` and the whole of its controller.
 - Fixed: with an empty composer, typing 1, 2 or 3 in another text field, such as a question's own answer, decided the waiting approval.
+- A streaming answer in `AgentChatPane` builds the transcript alone, and in it the growing row's last block.
+- Fixed: on the web each touch area wrote a style element, so that every press and every new look laid the whole page out again and loaded its fonts anew.
 
 ## 0.52.1
 

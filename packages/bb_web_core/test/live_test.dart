@@ -1,4 +1,6 @@
 // What the browser builds again, run in the VM: it retains the elements.
+import 'dart:async';
+
 import 'package:bb_web_core/core.dart';
 import 'package:bb_web_core/src/live.dart';
 import 'package:bb_web_core/src/node.dart';
@@ -263,6 +265,7 @@ void main() {
   });
 
   redraw();
+  moves();
 }
 
 /// A model that changes while the object stays.
@@ -314,5 +317,96 @@ void redraw() {
     expect(identical(after[3], before[3]), isTrue);
     after[3].on!['click']!(null);
     expect(heard, [1]);
+  });
+}
+
+var wrapped = false, broken = false, born = 0, ended = 0;
+final travels = GlobalKey();
+
+class Traveller extends StatefulWidget {
+  const Traveller({super.key});
+  @override
+  State<Traveller> createState() => _TravellerState();
+}
+
+class _TravellerState extends State<Traveller> {
+  @override
+  void initState() {
+    super.initState();
+    born++;
+  }
+
+  @override
+  void dispose() {
+    ended++;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (broken) throw StateError('broken');
+    return const Dom(tag: 'p', text: 'travels');
+  }
+}
+
+class Moves extends StatefulWidget {
+  const Moves({super.key});
+  @override
+  State<Moves> createState() => _MovesState();
+}
+
+class _MovesState extends State<Moves> {
+  @override
+  Widget build(BuildContext context) {
+    outer = setState;
+    final child = Traveller(key: travels);
+    return Dom(
+      children: [
+        wrapped ? Dom(tag: 'section', children: [child]) : child,
+        const Dom(text: 'stays'),
+      ],
+    );
+  }
+}
+
+void moves() {
+  test(
+    'a widget with a GlobalKey keeps its state and node under a new parent',
+    () {
+      wrapped = broken = false;
+      born = ended = 0;
+      final page = Retained(() => const Moves(), const Env())..first();
+      final node = page.tree.children.first;
+      for (final to in [true, false]) {
+        outer(() => wrapped = to);
+        page.frame();
+        final at = page.tree.children.first;
+        expect(identical(to ? at.children.single : at, node), isTrue);
+      }
+      expect([born, ended], [1, 0]);
+    },
+  );
+
+  test('a build that throws leaves the rest, says so once and can succeed', () {
+    wrapped = broken = false;
+    final said = <String>[];
+    runZoned(
+      () {
+        final page = Retained(() => const Moves(), const Env())..first();
+        for (final now in [true, true]) {
+          outer(() => broken = now);
+          page.frame();
+        }
+        expect(page.tree.children.first.attrs, contains('data-error'));
+        expect(texts(page.tree), ['stays']);
+        outer(() => broken = false);
+        page.frame();
+        expect(texts(page.tree), ['travels', 'stays']);
+      },
+      zoneSpecification: ZoneSpecification(
+        print: (self, parent, zone, line) => said.add(line),
+      ),
+    );
+    expect(said, hasLength(1));
   });
 }

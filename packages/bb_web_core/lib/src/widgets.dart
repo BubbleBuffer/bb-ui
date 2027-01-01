@@ -1,8 +1,13 @@
 // Flutter's layout widgets as boxes of CSS flexbox. A plain box is a column
 // whose children stretch across it, like a block.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'animation.dart';
+import 'route_dom_vm.dart'
+    if (dart.library.js_interop) 'route_dom_web.dart'
+    as dom;
+import 'scroll_behavior.dart';
 import 'canvas.dart';
 import 'draw.dart';
 import 'env.dart';
@@ -133,7 +138,34 @@ class KeyedSubtree extends StatelessWidget {
   const KeyedSubtree({super.key, required this.child});
   final Widget child;
   @override
-  Widget build(BuildContext context) => child;
+  Widget build(BuildContext context) => switch (key) {
+    final StyledKey key => _Styled(css: key.css, child: child),
+    _ => child,
+  };
+}
+
+/// The style of a [StyledKey] on its child, which needs a box for it: an anchor
+/// on a `display: contents` element holds nothing.
+class _Styled extends Merge {
+  const _Styled({required super.css, required super.child});
+  @override
+  (Map<String, String>, Css) over(VNode node) => (
+    attrs,
+    css.isNotEmpty && node.css['display'] == 'contents'
+        ? {...css, 'display': 'grid'}
+        : css,
+  );
+}
+
+/// A key that styles the child it is put on: for a web part, which hands keys
+/// to a builder and never sees what they end up on. Equal by [value] alone.
+class StyledKey extends ValueKey<Object> {
+  const StyledKey(super.value, this.css);
+  final Css css;
+  @override
+  bool operator ==(Object other) => other is StyledKey && other.value == value;
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A widget with a child that only changes what Flutter's pipeline does.
@@ -677,10 +709,32 @@ class Flex extends StatelessWidget {
         if (mainAxisAlignment != MainAxisAlignment.start)
           'justify-content': _justify[mainAxisAlignment.index],
         if (spacing != 0) 'gap': px(spacing),
+        if (!row && stretch && _shares) ...{
+          'display': 'grid',
+          'grid-template-columns': 'minmax(0,1fr)',
+          '>[data-gap]|height': 'var(--gap)',
+          'grid-template-rows': [
+            for (final c in children)
+              c is Flexible ? 'minmax(0,max-content)' : 'max-content',
+          ].join(' '),
+        },
       },
       children: children,
     );
   }
+
+  /// Whether this is a column as high as its children, several of which give
+  /// way alike. A flex box would take from all of them by their height; here,
+  /// as in Flutter, one that fits in its share keeps its height, and what it
+  /// leaves goes to the others.
+  bool get _shares =>
+      mainAxisSize == MainAxisSize.min &&
+      !children.any(
+        (c) =>
+            c is Spacer ||
+            c is Flexible && (c.fit == FlexFit.tight || c.flex != 1),
+      ) &&
+      children.whereType<Flexible>().length > 1;
 }
 
 class Row extends Flex {
@@ -927,6 +981,12 @@ class TextScaler {
   const TextScaler._();
   static const noScaling = TextScaler._();
   double scale(double size) => size;
+
+  /// Text grows with the browser's own setting, which nothing here holds back.
+  TextScaler clamp({
+    double minScaleFactor = 0,
+    double maxScaleFactor = double.infinity,
+  }) => this;
 }
 
 enum TextWidthBasis { parent, longestLine }
@@ -1061,6 +1121,9 @@ class Semantics extends StatelessWidget {
     this.validationResult = SemanticsValidationResult.none,
     this.sortKey,
     this.onTap,
+    this.onFocus,
+    this.expanded,
+    this.textField,
     this.tag,
     this.tagForChildren,
     this.child,
@@ -1083,6 +1146,14 @@ class Semantics extends StatelessWidget {
   final SemanticsValidationResult validationResult;
   final Object? sortKey;
   final VoidCallback? onTap;
+
+  /// Not called: the control that takes the focus is the browser's own, which
+  /// a reader focuses itself.
+  final VoidCallback? onFocus;
+  final bool? expanded;
+
+  /// Nothing to add: the field below is an input, which says so itself.
+  final bool? textField;
   final Widget? child;
 
   @override
@@ -1133,7 +1204,11 @@ class Semantics extends StatelessWidget {
     final element = tag ?? tagForChildren?.name ?? landmark;
     var inner = child ?? const Dom();
     // What is under it is not read, only the label.
-    if (excludeSemantics && label != null && as != 'img') {
+    final only = excludeSemantics && label != null && as != 'img';
+    if (expanded != null) {
+      inner = _Expanded(expanded: expanded!, child: inner);
+    }
+    if (heading && only) {
       attrs.remove('aria-label');
       inner = Dom(
         children: [
@@ -1151,9 +1226,118 @@ class Semantics extends StatelessWidget {
               if (!pointed(event)) onTap!();
             },
           };
+    if (only) {
+      attrs.remove('aria-label');
+      return _Only(
+        label: label!,
+        say: attrs,
+        tag: element,
+        on: press,
+        child: inner,
+      );
+    }
     return attrs.isEmpty && element == null
         ? inner
         : Merge(tag: element, attrs: attrs, on: press, child: inner);
+  }
+}
+
+/// A [Semantics] that has only its label read. Where there is a control below,
+/// it is what says so, and what is around and inside it is hidden from a
+/// screen reader: hiding the control would leave the focus on something a
+/// reader cannot see. Else the words stand beside what they are of.
+class _Only extends Merge {
+  const _Only({
+    required this.label,
+    required this.say,
+    super.tag,
+    super.on,
+    required super.child,
+  });
+  final String label;
+  final Map<String, String> say;
+
+  // On the box too, by which a change below it is seen.
+  @override
+  (Map<String, String>, Css) over(VNode node) =>
+      ({'data-said': '$label ${say.values.join(' ')}'}, const {});
+
+  @override
+  VNode decorate(VNode node) {
+    final named = _named(node);
+    final box =
+        named ??
+        VNode(
+          'div',
+          children: [
+            VNode('span', attrs: {'class': 'said'}, text: label),
+            _hidden(node),
+          ],
+        );
+    final under = named != null;
+    // What says it is the control; the rest goes on the box around.
+    return super.decorate(box)..attrs.addAll(under ? const {} : say);
+  }
+
+  static VNode _hidden(VNode node) =>
+      node.copy()..attrs['aria-hidden'] = 'true';
+
+  static bool _control(VNode node) =>
+      const {'button', 'input', 'textarea', 'select', 'a'}.contains(node.tag) ||
+      node.attrs.containsKey('tabindex');
+
+  /// [node] with its first control naming it all, or null where it has none.
+  VNode? _named(VNode node) {
+    if (_control(node)) {
+      return node.copy([for (final child in node.children) _hidden(child)])
+        ..attrs.addAll(say)
+        ..attrs['aria-label'] = label;
+    }
+    for (final (i, child) in node.children.indexed) {
+      if (_named(child) case final found?) {
+        return node.copy([
+          for (final (j, other) in node.children.indexed)
+            i == j
+                ? found
+                : other.tag == 'style' || other.children.any(_control)
+                ? other
+                : _hidden(other),
+        ]);
+      }
+    }
+    return null;
+  }
+}
+
+/// Says on the control below whether what it opens is open: a plain box that
+/// says so tells a reader nothing.
+class _Expanded extends Merge {
+  const _Expanded({required this.expanded, required super.child});
+  final bool expanded;
+
+  // Marked on the box too, by which a change is seen.
+  @override
+  (Map<String, String>, Css) over(VNode node) =>
+      ({'data-expanded': '$expanded'}, const {});
+
+  @override
+  VNode decorate(VNode node) {
+    final found = _on(node);
+    return (found ?? node)
+      ..attrs['data-expanded'] = '$expanded'
+      ..attrs.addAll(found == null ? {'aria-expanded': '$expanded'} : const {});
+  }
+
+  VNode? _on(VNode node) {
+    if (node.tag == 'button' || node.tag == 'a') {
+      return node.copy()..attrs['aria-expanded'] = '$expanded';
+    }
+    for (final (i, child) in node.children.indexed) {
+      if (_on(child) case final found?) {
+        return node.copy([...node.children]..[i] = found);
+      }
+    }
+    return null;
   }
 }
 
@@ -1205,6 +1389,9 @@ class GestureDetector extends StatefulWidget {
     this.onTap,
     this.onTapDown,
     this.onTapUp,
+    this.onTapCancel,
+    this.onLongPress,
+    this.onSecondaryTap,
     this.onPanDown,
     this.onPanStart,
     this.onPanUpdate,
@@ -1224,7 +1411,7 @@ class GestureDetector extends StatefulWidget {
   final Widget? child;
   final HitTestBehavior? behavior;
   final bool excludeFromSemantics;
-  final VoidCallback? onTap;
+  final VoidCallback? onTap, onTapCancel, onLongPress, onSecondaryTap;
   final void Function(TapDownDetails details)? onTapDown;
   final void Function(TapUpDetails details)? onTapUp;
   final void Function(DragDownDetails details)? onPanDown,
@@ -1293,7 +1480,10 @@ class _GestureDetectorState extends State<GestureDetector> {
         ..onCancel = w.onVerticalDragCancel;
     }
     final taps = w.onTap != null || w.onTapUp != null;
-    if (drag == null && !taps && w.onTapDown == null) return inner;
+    final presses =
+        w.onTapDown != null || w.onTapCancel != null || w.onLongPress != null;
+    final other = w.onSecondaryTap != null || w.onLongPress != null;
+    if (drag == null && !taps && !presses && !other) return inner;
     final css = <String, String>{};
     if (drag != null) {
       final slop = drag.touchSlop = MediaQuery.of(context)
@@ -1310,11 +1500,35 @@ class _GestureDetectorState extends State<GestureDetector> {
       css['user-select'] = css['-webkit-user-select'] =
           css['-webkit-touch-callout'] = 'none';
     }
+    // A finger held down is the long press's, not the browser's selection.
+    if (w.onLongPress != null && currentEnv.touch) {
+      css['user-select'] = css['-webkit-user-select'] =
+          css['-webkit-touch-callout'] = 'none';
+    }
     return Merge(
       css: css,
       on: {
-        if (drag != null || w.onTapDown != null)
+        if (other)
+          'contextmenu': (event) {
+            keepFocus(event);
+            // A finger's menu is the long press, which has its own call.
+            if (byTouch() != true) widget.onSecondaryTap?.call();
+          },
+        if (drag != null || presses)
           'pointerdown': (event) {
+            if (widget.onTapCancel != null || widget.onLongPress != null) {
+              pressHeld(
+                event!,
+                wait: kLongPressTimeout,
+                held: widget.onLongPress == null
+                    ? null
+                    : () {
+                        widget.onTapCancel?.call();
+                        widget.onLongPress?.call();
+                      },
+                cancelled: () => widget.onTapCancel?.call(),
+              );
+            }
             if (widget.onTapDown case final tapped?) {
               final at = pointerOf(event);
               tapped(
@@ -1475,6 +1689,16 @@ class FocusNode extends ChangeNotifier {
     if (mark != null) presser?.call(mark!);
   }
 
+  /// Gives the focus to the control after the node's, or before it.
+  static void Function(String mark, bool forward)? mover;
+  bool nextFocus() => _move(true);
+  bool previousFocus() => _move(false);
+  bool _move(bool forward) {
+    if (mark == null || mover == null) return false;
+    mover!(mark!, forward);
+    return true;
+  }
+
   /// Focuses the field under the node, or its first control.
   static void Function(String mark)? focuser;
 
@@ -1523,8 +1747,11 @@ class FocusManager {
   /// A node for what has the focus in the page now, set where routes are.
   static FocusNode? Function()? holder;
 
+  /// The node of the field being typed into, which says more than [holder].
+  static FocusNode? editing;
+
   /// What has the focus, to give it back to later.
-  FocusNode? get primaryFocus => holder?.call();
+  FocusNode? get primaryFocus => editing ?? holder?.call();
 
   final _early = <KeyEventResult Function(KeyEvent), bool Function(KeyEvent)>{};
   void addEarlyKeyEventHandler(
@@ -1664,6 +1891,9 @@ class _FocusState extends State<Focus> {
 
   @override
   void dispose() {
+    // A field taken off the page may leave without saying so.
+    if (identical(FocusManager.editing, widget.focusNode ?? _own))
+      FocusManager.editing = null;
     _own?.dispose();
     super.dispose();
   }
@@ -1691,6 +1921,14 @@ class _FocusState extends State<Focus> {
     }
 
     void focus(Object? event, bool has) {
+      // A field is the primary focus itself, told by the nearest node first.
+      if (typing(event)) {
+        if (has) {
+          FocusManager.editing ??= node;
+        } else if (identical(FocusManager.editing, node)) {
+          FocusManager.editing = null;
+        }
+      }
       if (within(event)) return;
       node._focused(has);
       changed?.call(has);
@@ -1744,8 +1982,13 @@ class _Focused extends Merge {
     final own = marks == null
         ? attrs
         : {...attrs, 'data-focus': '$marks ${attrs['data-focus']}'};
-    if (stop case final index? when !_takes(node, but: attrs)) {
-      return ({...own, 'tabindex': index}, {...css, 'outline': 'none'});
+    if (stop case final index?) {
+      if (!_takes(node, but: attrs)) {
+        return ({...own, 'tabindex': index}, {...css, 'outline': 'none'});
+      }
+      // The node is around the control that takes the focus: the next one
+      // from it is that control.
+      return ({...own, 'data-around': '${attrs['data-focus']}'}, css);
     }
     return (own, css);
   }
@@ -1768,25 +2011,149 @@ class FittedBox extends StatelessWidget {
   const FittedBox({
     super.key,
     this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
     this.clipBehavior = Clip.none,
     required this.child,
   });
   final BoxFit fit;
+  final Alignment alignment;
   final Clip clipBehavior;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final child = this.child;
+    if (fit == BoxFit.scaleDown) {
+      return _Scaled(alignment: alignment, child: child);
+    }
     if (fit != BoxFit.contain ||
         child is! CustomPaint ||
         child.size.isEmpty ||
         !child.size.width.isFinite) {
       throw UnsupportedError(
-        'FittedBox: only BoxFit.contain around a CustomPaint of its own size',
+        'FittedBox: only scaleDown, and contain around a CustomPaint of its own size',
       );
     }
     return _Fitted(child: child);
+  }
+}
+
+/// The child at its own size, shrunk as a whole where that is wider than the
+/// box: CSS has no way to tell, so the two are measured.
+class _Scaled extends StatefulWidget {
+  const _Scaled({required this.alignment, required this.child});
+  final Alignment alignment;
+  final Widget child;
+  @override
+  State<_Scaled> createState() => _ScaledState();
+}
+
+class _ScaledState extends State<_Scaled> {
+  var _scale = 1.0, _height = 0.0;
+  SizeWatch? _sizes;
+
+  void _measure() {
+    if (!mounted) return;
+    final element = domOf?.call(context);
+    if (element == null) return;
+    (_sizes ??= SizeWatch()).watch(sizedIn(element), _measure);
+    final room = (context.findRenderObject()! as RenderBox).size.width;
+    final (width, height) = dom.childSize(element);
+    final scale = width > room && width > 0 ? room / width : 1.0;
+    if ((scale - _scale).abs() < .001 && height == _height) return;
+    setState(() {
+      _scale = scale;
+      _height = height;
+    });
+  }
+
+  @override
+  void dispose() {
+    _sizes?.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    SchedulerBinding.instance.addPostFrameCallback((_) => _measure());
+    final at = widget.alignment;
+    final small = _scale < 1;
+    return Dom(
+      css: {
+        'flex-direction': 'row',
+        'justify-content': Alignment.flex(at.x),
+        'align-items': Alignment.flex(at.y),
+        'min-width': '0',
+        if (small) 'height': px(_height * _scale),
+      },
+      children: [
+        Dom(
+          css: {
+            'flex': '0 0 auto',
+            'width': 'max-content',
+            if (small) ...{
+              'scale': cssNum(_scale),
+              'transform-origin':
+                  '${cssNum((at.x + 1) * 50)}% ${cssNum((at.y + 1) * 50)}%',
+            },
+          },
+          children: [widget.child],
+        ),
+      ],
+    );
+  }
+}
+
+/// Builds around [child], text held to a number of lines, with whether it has
+/// more than it shows: only the browser knows. While not [held] the last answer
+/// stands.
+class Clipped extends StatefulWidget {
+  const Clipped({
+    super.key,
+    required this.held,
+    required this.child,
+    required this.builder,
+  });
+  final bool held;
+  final Widget child;
+  final Widget Function(Widget child, bool clipped) builder;
+  @override
+  State<Clipped> createState() => _ClippedState();
+}
+
+class _ClippedState extends State<Clipped> {
+  var _clipped = false;
+  BuildContext? _at;
+  SizeWatch? _sizes;
+
+  void _measure() {
+    final at = _at;
+    if (!mounted || !widget.held || at == null) return;
+    final element = domOf?.call(at);
+    if (element == null) return;
+    (_sizes ??= SizeWatch()).watch(sizedIn(element), _measure);
+    final clipped = (at.findRenderObject()! as RenderBox).clipped;
+    if (clipped != _clipped) setState(() => _clipped = clipped);
+  }
+
+  @override
+  void dispose() {
+    _sizes?.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    SchedulerBinding.instance.addPostFrameCallback((_) => _measure());
+    return widget.builder(
+      Builder(
+        builder: (context) {
+          _at = context;
+          return widget.child;
+        },
+      ),
+      _clipped,
+    );
   }
 }
 
@@ -2578,7 +2945,9 @@ Widget _scrollBox(
   ScrollController? controller,
   Widget? inner, {
   Map<String, String> attrs = const {},
+  Css css = const {},
   Handler? onScroll,
+  Handler? onDown,
 }) => ScrollHost(
   controller: controller,
   builder: (context, told) => Dom(
@@ -2586,13 +2955,16 @@ Widget _scrollBox(
     children: [
       Dom(
         attrs: {'data-scroll': '', ...attrs},
-        on: told == null && onScroll == null
+        css: css,
+        on: told == null && onScroll == null && onDown == null
             ? null
             : {
-                'scroll': (event) {
-                  told?.call(event);
-                  onScroll?.call(event);
-                },
+                if (told != null || onScroll != null)
+                  'scroll': (event) {
+                    told?.call(event);
+                    onScroll?.call(event);
+                  },
+                'pointerdown': ?onDown,
               },
         children: [?inner],
       ),
@@ -2603,6 +2975,7 @@ Widget _scrollBox(
 class SingleChildScrollView extends StatelessWidget {
   const SingleChildScrollView({
     super.key,
+    this.scrollDirection = Axis.vertical,
     this.controller,
     this.primary,
     this.padding,
@@ -2612,10 +2985,74 @@ class SingleChildScrollView extends StatelessWidget {
   final bool? primary;
   final EdgeInsetsGeometry? padding;
   final Widget? child;
+  final Axis scrollDirection;
+
   @override
-  Widget build(BuildContext context) => _scrollBox(
-    controller,
-    padding == null ? child : Padding(padding: padding!, child: child),
+  Widget build(BuildContext context) {
+    final behavior = ScrollConfiguration.of(context);
+    final inner = padding == null
+        ? child
+        : Padding(padding: padding!, child: child);
+    if (scrollDirection == Axis.vertical) {
+      return _scrollBox(
+        controller,
+        inner,
+        // It goes one way, and what is in it is as high as it asks to be.
+        css: {
+          'overflow-x': 'hidden',
+          '>*|flex-shrink': '0',
+          if (!behavior.scrollbars) 'scrollbar-width': 'none',
+        },
+      );
+    }
+    final dragged =
+        behavior.dragDevices?.contains(PointerDeviceKind.mouse) ?? false;
+    return _scrollBox(
+      controller,
+      inner,
+      attrs: const {'data-scroll': 'x'},
+      // Flutter gives a view that goes sideways no bar of its own.
+      css: {
+        'flex-direction': 'row',
+        'scrollbar-width': 'none',
+        '>*|flex-shrink': '0',
+        if (dragged) ...{'user-select': 'none', '-webkit-user-select': 'none'},
+      },
+      onDown: dragged ? _dragged : null,
+    );
+  }
+}
+
+/// The coasting that goes on, which a new press ends.
+var _coasting = 0;
+
+/// A mouse drags what a sideways view shows, and lets it coast.
+void _dragged(Object? event) {
+  _coasting++;
+  final view = mousePressed(event);
+  if (view == null) return;
+  follow(
+    Drag()
+      ..axis = Axis.horizontal
+      ..onUpdate = (details) {
+        scrollSideways(view, details.delta.dx);
+      }
+      ..onEnd = (details) {
+        final turn = _coasting;
+        var speed = details.primaryVelocity ?? 0;
+        double? last;
+        void coast(double now) {
+          final passed = last == null ? 16.0 : now - last!;
+          last = now;
+          if (turn != _coasting || speed.abs() < 40) return;
+          scrollSideways(view, speed * passed / 1000);
+          speed *= math.exp(-passed / 325);
+          nextFrame(coast);
+        }
+
+        if (!reducedMotion()) nextFrame(coast);
+      },
+    event!,
   );
 }
 
@@ -2736,6 +3173,8 @@ class FractionallySizedBox extends StatelessWidget {
       },
       children: [
         Dom(
+          // A height of the share is the child's height.
+          attrs: {if (heightFactor != null) 'data-tight': ''},
           css: {
             if (widthFactor case final share?)
               'width': '${cssNum(share * 100)}%',

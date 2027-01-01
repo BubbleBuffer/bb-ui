@@ -48,7 +48,10 @@ typedef AnimationStatusListener = void Function(AnimationStatus status);
 /// A run under way, whose whole way is known, so that a browser can play it
 /// without a frame of ours. Times are in seconds.
 class AnimationRun {
-  AnimationRun(this.at, this.done, [this._length]);
+  AnimationRun(this.at, this.done, [this._length, this.every]);
+
+  /// How long until it begins over, if it never ends.
+  final double? every;
   final double Function(double seconds) at;
   final bool Function(double seconds) done;
   final double? _length;
@@ -202,7 +205,9 @@ class Ticker {
         return rest();
       }
       from ??= now;
-      _tick(Duration(microseconds: ((now - from!) * 1000).round()));
+      atOnce(
+        () => _tick(Duration(microseconds: ((now - from!) * 1000).round())),
+      );
       frameDrawn();
       if (run == _run) nextFrame(frame);
     }
@@ -420,6 +425,35 @@ class AnimationController extends Animation<double> with ChangeNotifier {
     );
   }
 
+  /// Over and over between [min] and [max], from where the value is, as in
+  /// Flutter.
+  Future<void> repeat({
+    double? min,
+    double? max,
+    bool reverse = false,
+    Duration? period,
+  }) {
+    final low = min ?? lowerBound, high = max ?? upperBound;
+    final time = (period ?? duration!).inMicroseconds / 1000000;
+    final began = high == low
+        ? 0.0
+        : ((_value - low) / (high - low)).clamp(0, 1) * time;
+    return _play(
+      AnimationRun(
+        (at) {
+          final whole = (at + began) / time;
+          final part = whole - whole.floor();
+          final back = reverse && whole.floor().isOdd;
+          return low + (high - low) * (back ? 1 - part : part);
+        },
+        (at) => false,
+        double.infinity,
+        reverse ? time * 2 : time,
+      )..elapsed = 0,
+      AnimationStatus.forward,
+    );
+  }
+
   Future<void> animateWith(Simulation simulation) => _play(
     AnimationRun(simulation.x, simulation.isDone),
     AnimationStatus.forward,
@@ -441,7 +475,7 @@ class AnimationController extends Animation<double> with ChangeNotifier {
       final last = way.done(time);
       // Before the value, so that who hears of it knows the run is over.
       if (last) _way = null;
-      _set(way.at(time));
+      atOnce(() => _set(way.at(time)));
       frameDrawn();
       if (run != _run) return;
       if (!last) {
@@ -470,6 +504,18 @@ enum AppLifecycleState { detached, resumed, inactive, hidden, paused }
 
 mixin WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {}
+}
+
+/// Above zero while what changes is to be drawn before this frame.
+int drawNow = 0;
+
+void atOnce(void Function() change) {
+  drawNow++;
+  try {
+    change();
+  } finally {
+    drawNow--;
+  }
 }
 
 final _after = <void Function(Duration time)>[];
@@ -502,6 +548,11 @@ class SchedulerBinding {
   const SchedulerBinding._();
   static const instance = SchedulerBinding._();
 
+  /// Only a build is told apart: it is when no widget may be marked anew.
+  SchedulerPhase get schedulerPhase => building == null
+      ? SchedulerPhase.idle
+      : SchedulerPhase.persistentCallbacks;
+
   void addPostFrameCallback(void Function(Duration time) run) {
     _after.add(run);
     if (!_watching) {
@@ -528,6 +579,14 @@ class SchedulerBinding {
 }
 
 typedef WidgetsBinding = SchedulerBinding;
+
+enum SchedulerPhase {
+  idle,
+  transientCallbacks,
+  midFrameMicrotasks,
+  persistentCallbacks,
+  postFrameCallbacks,
+}
 
 class AnimatedBuilder extends StatefulWidget {
   const AnimatedBuilder({

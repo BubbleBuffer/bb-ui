@@ -8,7 +8,7 @@
 // parity.js.
 // `node tool/cache.mjs out` then names the files by content. With --parity and
 // no site, out/parity/ and the samples of screens and lists are all it
-// builds, from the kit's own files.
+// builds, from the kit's own files. --agent-chat adds out/agent_chat/.
 //
 //   dart run tool/build.dart --site <app folder> --fonts <folder> [--out out]
 //
@@ -103,7 +103,21 @@ Future<void> main(List<String> args) async {
     {'keys.dart': '$trial/lib/app/keys.dart'},
     islands: [_Island('keys', 'keys.dart', 'keysIsland', framed: false)],
   );
+  // The sample of the kit's whole chat, which the web does not build yet: asked
+  // for by name, so that the other builds stay green.
+  final agentChat = _Page(
+    {'agent_chat.dart': '$trial/lib/app/agent_chat.dart'},
+    islands: [
+      _Island(
+        'agent_chat',
+        'agent_chat.dart',
+        'agentChatIsland',
+        framed: false,
+      ),
+    ],
+  );
   final failed = await _site(out, work.path, {
+    if (args.contains('--agent-chat')) 'agent_chat': agentChat,
     'screens': screens,
     'lists': lists,
     'follow': follow,

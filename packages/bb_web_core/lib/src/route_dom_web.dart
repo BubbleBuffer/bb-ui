@@ -169,6 +169,25 @@ bool usable(Object element) {
 
 void focusOn(Object element) => _focus(element as _Element);
 
+/// Gives the focus to the stop in [app] after [from], or before it. From a box
+/// around a control (`data-around`), the next one is that control.
+void moveFocus(Object from, Object app, {required bool forward}) {
+  final at = from as _Element;
+  final found = (app as _Element).querySelectorAll(_takes);
+  final stops = [
+    for (var i = 0; i < found.length; i++)
+      if (found.item(i) case final one
+          when one.getAttribute('tabindex')?.toDart != '-1' && usable(one))
+        one,
+  ];
+  if (stops.isEmpty) return;
+  final around = at.getAttribute('data-around') != null;
+  var i = stops.indexWhere((one) => at.contains(one));
+  if (i < 0) return;
+  if (!(around && forward)) i = (i + (forward ? 1 : -1)) % stops.length;
+  _focus(stops[i]);
+}
+
 /// Gives the element of [mark] the focus, unless its scope has one.
 void autofocusMark(String mark) {
   final under = _find('[data-focus~="$mark"]');
@@ -268,14 +287,16 @@ Object? play(
   Object element,
   List<Map<String, String>> frames,
   double length,
-  double at,
-) {
+  double at, {
+  bool forever = false,
+}) {
   final playing = (element as _Element).animate(
     [for (final frame in frames) _object(frame)].toJS,
     JSObject()
       ..setProperty('duration'.toJS, (length * 1000).toJS)
       // Until the script writes the end itself.
-      ..setProperty('fill'.toJS, 'both'.toJS),
+      ..setProperty('fill'.toJS, 'both'.toJS)
+      ..setProperty('iterations'.toJS, (forever ? double.infinity : 1).toJS),
   );
   playing.setProperty('currentTime'.toJS, (at * 1000).toJS);
   return playing;

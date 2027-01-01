@@ -152,7 +152,11 @@ class _WebPlainFieldState extends State<_WebPlainField> {
           'height': '1lh',
       },
     );
-    final text = Focus(focusNode: field.focusNode, child: input);
+    final text = EditableText.around(
+      controller: field.controller,
+      focusNode: field.focusNode,
+      child: Focus(focusNode: field.focusNode, child: input),
+    );
     if (leading == null) return text;
     return Dom(
       fill: true,

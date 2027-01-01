@@ -522,7 +522,10 @@ class _AgentComposerState extends State<AgentComposer> {
               onPick: _pick,
             ),
           ),
+        // Keyed, as the field below: what comes and goes before them must not
+        // build the field anew, which on the web would drop its focus.
         GestureDetector(
+          key: const ValueKey('composer-frame'),
           onTap: _focus.requestFocus,
           child: FieldFrame(
             padding: EdgeInsets.fromLTRB(
@@ -556,6 +559,7 @@ class _AgentComposerState extends State<AgentComposer> {
                   Gap(touchRefs ? 0 : Space.sm),
                 ],
                 _Field(
+                  key: const ValueKey('composer-input'),
                   fieldKey: widget.keys.field,
                   controller: _controller,
                   focusNode: _focus,
@@ -835,6 +839,7 @@ class ComposerKeys {
 /// The multiline text field with its placeholder.
 class _Field extends StatelessWidget {
   const _Field({
+    super.key,
     required this.fieldKey,
     required this.controller,
     required this.focusNode,

@@ -138,9 +138,9 @@ Widget webBlockDecoration(
   if (d.backgroundBlendMode != null)
     throw UnsupportedError('BlockDecoration.backgroundBlendMode');
   final border = d.border as Border?;
-  if (border != null && !border.isUniform)
-    throw UnsupportedError('BlockDecoration with an uneven border');
-  final line = border?.top;
+  // Lines that differ by side are drawn over the face and cut as it is.
+  final uneven = border != null && !border.isUniform ? border : null;
+  final line = uneven == null ? border?.top : null;
   final width = line?.width ?? 0;
   // A circle is cut like any block: an octagon.
   final named = d.borderRadius?.resolve(TextDirection.ltr) ?? BorderRadius.zero;
@@ -197,6 +197,19 @@ Widget webBlockDecoration(
               ink: 'line',
             ),
           _layer(radius, face, top: push, bottom: depth - push, inset: width),
+          if (uneven != null)
+            _span({
+              'position': 'absolute',
+              'inset': '0',
+              'top': px(push),
+              'bottom': px(depth - push),
+              'clip-path': polygon(cutCorners(radius, unit: 'cqmin')),
+              'border-top': uneven.top.css,
+              'border-right': uneven.right.css,
+              // Flutter puts it below the side a pressable face shows.
+              'border-bottom': depth > 0 ? '0 none' : uneven.bottom.css,
+              'border-left': uneven.left.css,
+            }),
         ],
         // The corners as the decoration names them, for the parity check.
         '${named.topLeft.x},${named.topRight.x},${named.bottomRight.x},${named.bottomLeft.x}',
@@ -255,8 +268,9 @@ Widget _patch(
             'right': px(-line),
             'width':
                 'min(${px(Blocks.patchWidth)},${Blocks.patchShare * 100}cqw)',
+            // A zero without a unit is no length inside calc().
             'height':
-                'min(${px(Blocks.patchHeight)},calc(50cqh - ${px(depth / 2)}))',
+                'min(${px(Blocks.patchHeight)},calc(50cqh - ${depth / 2}px))',
             'background-color': color.css,
             'clip-path': polygon(['0 0', '100% 0', '100% 100%', at(a), at(b)]),
           }),

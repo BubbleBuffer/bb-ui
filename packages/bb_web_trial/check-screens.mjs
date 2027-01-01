@@ -251,10 +251,12 @@ try {
   await tab.until(`!document.querySelector('dialog')`, 'the dialog stays');
   await round();
   const before = await left();
-  for (let i = 0; i < 20; i++) await round();
+  for (let i = 0; i < 30; i++) await round();
   const after = await left();
-  check(after.elements === before.elements, 'no element is left after 20 openings', `${before.elements} -> ${after.elements}`);
-  check(after.listeners <= before.listeners, 'no listener is left', `${before.listeners} -> ${after.listeners}`);
+  check(after.elements === before.elements, 'no element is left after 30 openings', `${before.elements} -> ${after.elements}`);
+  // Chrome keeps the listeners of one screen gone by, or none; a leak grows
+  // with every opening.
+  check(after.listeners - before.listeners < 30, 'no opening leaves a listener', `${before.listeners} -> ${after.listeners}`);
   check(after.history <= before.history + 1, 'the history does not grow', `${before.history} -> ${after.history}`);
   // Chrome's note that a dialog's field asked for the focus while something had it: showModal gives it.
   const errors = tab.log.filter((line) => /^(exception|error|log):/.test(line) && !line.includes('Autofocus processing was blocked'));

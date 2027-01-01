@@ -231,10 +231,11 @@ class _Glyph extends StatelessWidget {
       ChatStatus.needsYou || ChatStatus.done || ChatStatus.failed => _box(
         BlockDecoration(color: style.mark, shape: BoxShape.circle),
       ),
-      ChatStatus.running => _Breathing(
-        enabled: animate && !BbTheme.reducedMotion(context),
-        period: KitMotion.standard.breathe,
-        child: _box(
+      ChatStatus.running => _breathing(
+        animate && !BbTheme.reducedMotion(context),
+        KitMotion.standard.breathe,
+        _scaleStart,
+        _box(
           BlockDecoration(
             color: style.mark,
             borderRadius: const BorderRadius.all(
@@ -279,6 +280,10 @@ class _Glyph extends StatelessWidget {
 
 /// The running mark's loop: opacity .35 to 1 and scale .8 to 1, back and
 /// forth (`breathe` in the mockup). Still, at full strength, when disabled.
+/// Made here, apart, so that the web can breathe by CSS.
+Widget _breathing(bool enabled, Duration period, double scale, Widget child) =>
+    _Breathing(enabled: enabled, period: period, child: child);
+
 class _Breathing extends StatefulWidget {
   const _Breathing({
     required this.enabled,

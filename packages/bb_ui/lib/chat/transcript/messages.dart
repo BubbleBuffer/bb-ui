@@ -84,43 +84,29 @@ class _UserBubbleState extends State<UserBubble> {
   /// The prompt's text, folded to [_foldLines] lines when it is longer, with
   /// Show more / Show less.
   Widget _text(BuildContext context, BbTheme t, String text, double width) {
-    final style = ts(t.typeScale.body, t.ink);
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
-      maxLines: _foldLines,
-    )..layout(maxWidth: math.max(width, 0));
-    final long = painter.didExceedMaxLines;
-    painter.dispose();
-    if (!long) return Text(text, style: style);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          text,
-          maxLines: _expanded ? null : _foldLines,
-          overflow: TextOverflow.ellipsis,
-          style: style,
+    final toggle = TouchArea(
+      minHeight: t.touch ? ControlSize.xl.height : 0,
+      child: Pressable(
+        intent: Run(() => setState(() => _expanded = !_expanded)),
+        control: UserBubble,
+        touchTarget: false,
+        lift: 0,
+        borderRadius: Radii.uneven(Radii.sm),
+        padding: const EdgeInsets.symmetric(vertical: Space.xxs),
+        semanticLabel: _expanded ? 'Show less' : 'Show more',
+        builder: (context, state) => Text(
+          _expanded ? 'Show less' : 'Show more',
+          style: ts(t.typeScale.uiSmall, t.muted, weight: Weight.strong),
         ),
-        TouchArea(
-          minHeight: t.touch ? ControlSize.xl.height : 0,
-          child: Pressable(
-            intent: Run(() => setState(() => _expanded = !_expanded)),
-            control: UserBubble,
-            touchTarget: false,
-            lift: 0,
-            borderRadius: Radii.uneven(Radii.sm),
-            padding: const EdgeInsets.symmetric(vertical: Space.xxs),
-            semanticLabel: _expanded ? 'Show less' : 'Show more',
-            builder: (context, state) => Text(
-              _expanded ? 'Show less' : 'Show more',
-              style: ts(t.typeScale.uiSmall, t.muted, weight: Weight.strong),
-            ),
-          ),
-        ),
-      ],
+      ),
+    );
+    return _folded(
+      text,
+      ts(t.typeScale.body, t.ink),
+      width,
+      _expanded,
+      toggle,
+      context,
     );
   }
 
@@ -134,93 +120,124 @@ class _UserBubbleState extends State<UserBubble> {
     final chips = message.refs
         .where((r) => r.start == null)
         .toList(growable: false);
-    final column = MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (chips.isNotEmpty)
-            Padding(
-              padding: EdgeInsets.only(bottom: tapRefs ? 0 : Space.xs),
-              child: Wrap(
-                alignment: WrapAlignment.end,
-                spacing: Space.xs,
-                runSpacing: tapRefs ? 0 : Space.xs,
-                children: [
-                  for (final ref in chips)
-                    _ContextChip(ref: ref, onTap: widget.onRefTap),
-                ],
-              ),
+    // Asked outside the Align, where the width is the parent's own to give.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const bubbleSize = KitSizes.userBubble;
+        final width = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : bubbleSize.max / bubbleSize.share;
+        final max = math.min(bubbleSize.max, width * bubbleSize.share);
+        final bubble = ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: max),
+          child: DecoratedBox(
+            decoration: BlockDecoration(
+              color: t.surface2,
+              borderRadius: context.shape.panel,
+              patch: t.colors.attnBg,
             ),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              const bubbleSize = KitSizes.userBubble;
-              final width = constraints.hasBoundedWidth
-                  ? constraints.maxWidth
-                  : bubbleSize.max / bubbleSize.share;
-              final max = math.min(bubbleSize.max, width * bubbleSize.share);
-              final bubble = ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: max),
-                child: DecoratedBox(
-                  decoration: BlockDecoration(
-                    color: t.surface2,
-                    borderRadius: context.shape.panel,
-                    patch: t.colors.attnBg,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Space.lg,
-                      vertical: Space.sm,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.lg,
+                vertical: Space.sm,
+              ),
+              child: _text(context, t, message.text, max - 2 * Space.lg),
+            ),
+          ),
+        );
+        final beside =
+            rewind &&
+            !touch &&
+            constraints.hasBoundedWidth &&
+            width - max - _rewindGap >= _rewindRoom;
+        // Takes the whole width: a parent that centres its child, as the
+        // transcript does, would put a short message in the middle.
+        return Align(
+          alignment: Alignment.centerRight,
+          heightFactor: 1,
+          child: MouseRegion(
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (chips.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.only(bottom: tapRefs ? 0 : Space.xs),
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: Space.xs,
+                      runSpacing: tapRefs ? 0 : Space.xs,
+                      children: [
+                        for (final ref in chips)
+                          _ContextChip(ref: ref, onTap: widget.onRefTap),
+                      ],
                     ),
-                    child: _text(context, t, message.text, max - 2 * Space.lg),
                   ),
-                ),
-              );
-              if (!rewind) return bubble;
-              final beside =
-                  !touch &&
-                  constraints.hasBoundedWidth &&
-                  width - max - _rewindGap >= _rewindRoom;
-              if (beside) {
-                return Row(
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: _rewind(t, visible: _hovered || _focused),
+                if (!rewind)
+                  bubble
+                else if (beside)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: _rewind(t, visible: _hovered || _focused),
+                        ),
                       ),
-                    ),
-                    const Gap(Space.xs),
-                    bubble,
-                  ],
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: [
+                      const Gap(Space.xs),
+                      bubble,
+                    ],
+                  )
+                else ...[
                   bubble,
                   Padding(
                     padding: EdgeInsets.only(top: touch ? 0 : Space.xxs),
                     child: _rewind(t, visible: touch || _hovered || _focused),
                   ),
                 ],
-              );
-            },
+              ],
+            ),
           ),
-        ],
-      ),
-    );
-    // Takes the whole width: a parent that centres its child, as the
-    // transcript does, would put a short message in the middle.
-    return Align(
-      alignment: Alignment.centerRight,
-      heightFactor: 1,
-      child: column,
+        );
+      },
     );
   }
+}
+
+/// [text] with [toggle] under it when it is longer than [_foldLines] lines.
+/// Apart, since the web learns that from its own layout.
+Widget _folded(
+  String text,
+  TextStyle style,
+  double width,
+  bool expanded,
+  Widget toggle,
+  BuildContext context,
+) {
+  final painter = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: _foldLines,
+  )..layout(maxWidth: math.max(width, 0));
+  final long = painter.didExceedMaxLines;
+  painter.dispose();
+  if (!long) return Text(text, style: style);
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        text,
+        maxLines: expanded ? null : _foldLines,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      ),
+      toggle,
+    ],
+  );
 }
 
 class _ContextChip extends StatelessWidget {

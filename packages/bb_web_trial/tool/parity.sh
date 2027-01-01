@@ -29,7 +29,7 @@ rm -rf "$work/reference" "$work/pages"
 (cd "$repo/apps/gallery" && PARITY_OUT="$work/reference" flutter test --tags parity) || failed+=('Flutter recording')
 
 step 'The web pages against the recording'
-(cd "$trial" && dart run tool/build.dart --parity --out "$work/pages") || failed+=('web build')
+(cd "$trial" && dart run tool/build.dart --parity --agent-chat --out "$work/pages") || failed+=('web build')
 if [ -d "$work/pages/parity" ]; then
   node "$trial/parity/run.mjs" "$work/pages" --reference "$work/reference" | tee "$work/run.log" || failed+=("differences (report: $work/pages/parity-recording/report.html)")
 fi
