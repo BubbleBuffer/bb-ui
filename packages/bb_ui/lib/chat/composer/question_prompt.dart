@@ -58,7 +58,9 @@ class QuestionPrompt extends StatefulWidget {
   /// Replaces the wall clock for "waiting 12m" (tests, the gallery).
   final DateTime? now;
 
-  /// Whether the composer is empty. Pressing a number in a focused, empty
+  /// Whether the composer has the focus and is empty. It is asked when any text
+  /// field outside the card has the focus, so it must say no for the others, or
+  /// a digit typed there picks an answer. Pressing a number in a focused, empty
   /// composer acts on the question. Without it, only keys outside text fields
   /// and inside the card do.
   final bool Function()? composerEmpty;

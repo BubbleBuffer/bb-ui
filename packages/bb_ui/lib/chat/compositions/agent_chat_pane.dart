@@ -957,7 +957,17 @@ class _AgentChatPaneState extends State<AgentChatPane> {
     final question = _caps.has(KitCapability.questions)
         ? snap.pendingQuestions.firstOrNull
         : null;
-    bool composerEmpty() => _text.text.trim().isEmpty;
+    // Only the composer's own field counts: a digit typed in any other field
+    // is text, however empty the composer is.
+    bool composerEmpty() {
+      final context = FocusManager.instance.primaryFocus?.context;
+      final widget = context?.widget;
+      final field = widget is EditableText
+          ? widget
+          : context?.findAncestorWidgetOfExactType<EditableText>();
+      return identical(field?.controller, _text) && _text.text.trim().isEmpty;
+    }
+
     final profiles = _caps.has(KitCapability.profiles)
         ? _withCurrent(_profiles, snap.profile)
         : const <KitChoice>[];

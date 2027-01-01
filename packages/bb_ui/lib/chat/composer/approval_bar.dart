@@ -65,7 +65,9 @@ class ApprovalBar extends StatefulWidget {
   /// Replaces the wall clock for "waiting 12m" (tests, the gallery).
   final DateTime? now;
 
-  /// Whether the composer is empty. Pressing 1, 2 or 3 in a focused, empty
+  /// Whether the composer has the focus and is empty. It is asked when any text
+  /// field outside the bar has the focus, so it must say no for the others, or
+  /// a digit typed there decides the approval. Pressing 1, 2 or 3 in a focused, empty
   /// composer acts on the approval. Without it, only keys outside text fields
   /// and inside the bar do.
   final bool Function()? composerEmpty;
