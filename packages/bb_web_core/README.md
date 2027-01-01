@@ -5,6 +5,39 @@ A DOM-only stand-in for Flutter: widgets become HTML and CSS, in the Dart VM
 a browser has a `.web.dart` part beside it; `../bb_web_trial` builds pages and
 holds the checks.
 
+## Long lists
+
+Only the rows near the view are mounted, about a view's height above and below
+it. The browser scrolls; empty boxes stand in for the other rows, as high as
+measured, or estimated for rows never seen, so the scrollbar settles as it is
+used. `../bb_web_trial/lib/app/lists.dart` is a sample with 5000 rows,
+`follow.dart` beside it one that follows a growing answer, and
+`../bb_web_trial/check-lists.mjs` drives both in Chrome.
+
+- **AnchoredList** does all its Flutter version does. The top row keeps its
+  place as rows above are added or change height; with `following`, the end.
+- **ListView**, `.builder` and `.separated` use the same windowing, with
+  `itemExtent`. Rows above that change height do not move the view; after rows
+  are added or removed a row is its index, as in Flutter.
+- **ScrollController**: `offset`, `position` and its extents, `jumpTo`,
+  `animateTo` (the browser's own smooth scroll: `curve` is not used),
+  listeners; a ListView opens at `initialScrollOffset`.
+  **Scrollable.ensureVisible** takes the start, middle or end for `alignment`.
+  `Scrollable.maybeOf` gives the scroll view around a context, null in the
+  page itself.
+- **NotificationListener** hears `ScrollStartNotification`,
+  `ScrollUpdateNotification`, `ScrollEndNotification`,
+  `UserScrollNotification` and `ScrollMetricsNotification`, with metrics and
+  `depth`. A scroll by the code is told as in Flutter, and never as a
+  `UserScrollNotification`; any other is the person's, arrow keys included,
+  which Flutter tells without one. A person's scroll ends when nothing has
+  moved for 150 ms.
+- **TranscriptList** does not build for the web yet: its items, and its Jump to
+  latest button (`TouchArea`), need what the stand-in does not have.
+- A row that holds the focus or a text selection stays mounted.
+- A written page has the first rows of a list in its HTML.
+- **Find in page** sees only the mounted rows.
+
 ## Screens, dialogs and menus
 
 Flutter code that opens a screen, a dialog, a panel, a sheet or a menu runs
@@ -29,3 +62,26 @@ them, and `../bb_web_trial/check-screens.mjs` drives it in Chrome.
   that a focus ring at their edge is whole and is not something to scroll to.
   Once they scroll, they are their room and cut there, as in Flutter. A browser
   without scroll-driven animations keeps the 4 px also then.
+
+## Selection and keyboard shortcuts
+
+`../bb_web_trial/lib/app/keys.dart` runs both here and in Flutter.
+`../bb_web_trial/check-keys.mjs` drives it in Chrome, and
+`../bb_ui/test/web_keys_test.dart` holds Flutter to the same list of keys
+(`../bb_web_trial/keys.json`).
+
+- **Selection** is the browser's own, with its copy, menu and phone handles. In
+  an app (`WidgetsApp` and what builds on it) text is selected only inside a
+  `SelectionArea`, a `SelectableRegion` or a `SelectableText`; on a page
+  without an app all text is, as before. Controls inside a selection area and
+  `SelectionContainer.disabled` are left out, as is text only read aloud. A
+  drag that selects presses nothing.
+- **Shortcuts**: `Shortcuts` with `Actions`, `CallbackShortcuts`,
+  `SingleActivator`, `CharacterActivator`, `LogicalKeySet`,
+  `FocusableActionDetector` and `HardwareKeyboard`. A key that no enabled
+  action handles is left to the browser. While nothing has the focus, keys go
+  to the scope of the route on top, as in Flutter: to what had the focus there
+  last, or to the scope itself. A dialog's scope comes before the page's.
+- **Fields** keep their editing keys: a shortcut on one of them is not heard
+  while typing. This differs from Flutter, where a shortcut on a bare letter
+  also fires while a field has the focus.

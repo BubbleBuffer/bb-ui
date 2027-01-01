@@ -3,6 +3,7 @@
 void openModal(Object element) {}
 void openPopover(Object element) {}
 void closeHost(Object element) {}
+void release(Object element) {}
 Object? focusedElement() => null;
 bool focusFree(Object element) => false;
 bool usable(Object element) => false;

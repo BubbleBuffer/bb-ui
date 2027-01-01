@@ -441,6 +441,15 @@ class NavigatorState extends State<Navigator>
     if (controller == null) {
       _remove(route);
     } else {
+      // While it leaves, what is behind takes presses, as in Flutter.
+      final host = route._layer?._host;
+      if (host != null && route._kind == _Kind.dialog) {
+        final free = dom.focusFree(host);
+        // What floats in it is not to leave with it.
+        _overlay._seat(without: route);
+        dom.release(host);
+        if (free) _giveBack(route);
+      }
       controller.reverse().whenComplete(() => _remove(route));
     }
   }
@@ -481,6 +490,17 @@ class NavigatorState extends State<Navigator>
       _missing('Navigator.pushAndRemoveUntil');
   Never removeRoute(Object route) => _missing('Navigator.removeRoute');
 
+  /// The focus goes back to what opened [route], or to what opened that.
+  void _giveBack(Route<Object?> route) {
+    if (route.requestFocus == false) return;
+    for (final opener in route._openers) {
+      if (dom.usable(opener)) {
+        dom.focusOn(opener);
+        break;
+      }
+    }
+  }
+
   void _remove(Route<Object?> route) {
     if (!mounted || !_stack.contains(route)) return;
     final host = route._layer?._host;
@@ -489,15 +509,7 @@ class NavigatorState extends State<Navigator>
       // What floats in it is not to leave with it.
       _overlay._seat(without: route);
       dom.closeHost(host);
-      // Back to what opened it, or to what opened that.
-      if (free && route.requestFocus != false) {
-        for (final opener in route._openers) {
-          if (dom.usable(opener)) {
-            dom.focusOn(opener);
-            break;
-          }
-        }
-      }
+      if (free) _giveBack(route);
     }
     _stack.remove(route);
     _changed();
@@ -791,7 +803,12 @@ class _LayerState extends State<_Layer> {
     final leaving = route._leaving;
     final content = Dom(
       key: const ValueKey('content'),
-      attrs: const {'data-tight': '', 'data-content': ''},
+      // Where keys go while nothing has the focus.
+      attrs: {
+        'data-tight': '',
+        'data-content': '',
+        if (!leaving) 'data-scope': '',
+      },
       css: {
         if (route._kind != _Kind.page) ...{
           'position': 'absolute',
@@ -1166,7 +1183,11 @@ class WidgetsApp extends StatelessWidget {
     this.title = '',
     required this.color,
     this.debugShowCheckedModeBanner = true,
+    this.localizationsDelegates,
   });
+
+  /// Not read: nothing here is translated by the app.
+  final Iterable<Object>? localizationsDelegates;
   final GlobalKey<NavigatorState>? navigatorKey;
   final Widget? home;
   final PageRoute<T> Function<T>(RouteSettings settings, WidgetBuilder builder)?
@@ -1186,74 +1207,14 @@ class WidgetsApp extends StatelessWidget {
                 pageRouteBuilder!<dynamic>(settings, (context) => home!),
           );
     final around = builder;
-    return around == null
-        ? navigator!
-        : Builder(builder: (context) => around(context, navigator));
+    // Its text is selected only where a widget says so.
+    return Merge(
+      attrs: const {'data-app': ''},
+      child: around == null
+          ? navigator!
+          : Builder(builder: (context) => around(context, navigator)),
+    );
   }
-}
-
-/// Keys pressed at or below [child] ask for an intent, as seen from where the
-/// focus is.
-class Shortcuts extends StatelessWidget {
-  const Shortcuts({super.key, required this.shortcuts, required this.child});
-  final Map<SingleActivator, Intent> shortcuts;
-  final Widget child;
-
-  /// The deepest element below [from] that shows where [event] happened.
-  static Element _at(Element from, Object? event) {
-    Element? found;
-    from.visitChildElements((child) {
-      if (found != null) return;
-      final element = child;
-      final shown = domOf?.call(element);
-      if (shown != null && dom.under(shown, event)) found = _at(element, event);
-    });
-    return found ?? from;
-  }
-
-  @override
-  Widget build(BuildContext context) => Merge(
-    on: {
-      'keydown': (event) {
-        final key = keyOf(event)!.logicalKey;
-        for (final MapEntry(key: activator, value: intent)
-            in shortcuts.entries) {
-          if (activator.trigger != key) continue;
-          final run = Actions.handler(_at(context as Element, event), intent);
-          if (run == null) continue;
-          keyTaken(event);
-          run();
-          return;
-        }
-      },
-    },
-    child: child,
-  );
-}
-
-class CallbackShortcuts extends StatelessWidget {
-  const CallbackShortcuts({
-    super.key,
-    required this.bindings,
-    required this.child,
-  });
-  final Map<SingleActivator, VoidCallback> bindings;
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => Merge(
-    on: {
-      'keydown': (event) {
-        final key = keyOf(event)!.logicalKey;
-        for (final MapEntry(key: activator, value: run) in bindings.entries) {
-          if (activator.trigger != key) continue;
-          keyTaken(event);
-          run();
-          return;
-        }
-      },
-    },
-    child: child,
-  );
 }
 
 /// A press here leaves a text field its focus.

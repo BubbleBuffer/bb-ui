@@ -10,6 +10,8 @@ extension type _Element(JSObject _) implements JSObject {
   external _Element? get firstElementChild;
   external int get offsetWidth;
   external int get offsetHeight;
+  external double scrollTop;
+  external double scrollLeft;
   external double get clientWidth;
   external double get clientHeight;
   external JSString? getAttribute(String name);
@@ -28,6 +30,7 @@ extension type _Element(JSObject _) implements JSObject {
   external void close();
   external void hidePopover();
   external void focus(JSObject options);
+  external void blur();
   external JSObject animate(JSArray<JSObject> frames, JSObject options);
 }
 
@@ -118,6 +121,31 @@ void closeHost(Object element) {
   }
 }
 
+/// Ends the modality of the dialog of a route on its way out, which keeps the
+/// rest of the page out of reach for as long as it is there. It stays above all,
+/// as a popover.
+void release(Object element) {
+  final host = element as _Element;
+  if (!host.isConnected || !host.matches(':modal')) return;
+  // Hidden for a moment, what scrolls in it would start again from the top.
+  final all = host.querySelectorAll('*');
+  final scrolled = [
+    for (var i = 0; i < all.length; i++)
+      if (all.item(i) case final one
+          when one.scrollTop != 0 || one.scrollLeft != 0)
+        (one, one.scrollTop, one.scrollLeft),
+  ];
+  host.close();
+  host.setAttribute('popover', 'manual');
+  host.showPopover();
+  for (final (one, top, left) in scrolled) {
+    one.scrollTop = top;
+    one.scrollLeft = left;
+  }
+  // The focus leaves with the pop, as in Flutter, not once the route is gone.
+  if (_focused case final at? when host.contains(at)) at.blur();
+}
+
 Object? focusedElement() {
   final at = _focused;
   return at == null || at == _body ? null : at;
@@ -141,9 +169,15 @@ bool usable(Object element) {
 
 void focusOn(Object element) => _focus(element as _Element);
 
+/// Gives the element of [mark] the focus, unless its scope has one.
 void autofocusMark(String mark) {
   final under = _find('[data-focus~="$mark"]');
-  if (under != null && under.matches(_takes)) _focus(under);
+  if (under == null || !under.matches(_takes)) return;
+  final at = _focused;
+  if (at == null ||
+      at == _body ||
+      at.matches('[data-route],[data-scope]') && at.contains(under))
+    _focus(under);
 }
 
 /// Keeps Tab going round within [host], as it does within a route.

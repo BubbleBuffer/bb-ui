@@ -10,6 +10,8 @@ import 'events_vm.dart' if (dart.library.js_interop) 'events_web.dart';
 import 'text.dart';
 import 'foundation.dart';
 import 'gestures.dart';
+import 'notifications.dart';
+import 'shortcuts.dart';
 import 'pointer.dart';
 import 'framework.dart';
 import 'node.dart';
@@ -17,6 +19,10 @@ import 'painting.dart';
 import 'path.dart';
 import 'tight.dart';
 import 'ui.dart';
+import 'window.dart';
+import 'window_vm.dart'
+    if (dart.library.js_interop) 'window_web.dart'
+    show SizeWatch;
 
 enum Axis { horizontal, vertical }
 
@@ -1645,6 +1651,18 @@ class _FocusState extends State<Focus> {
   FocusNode? _own;
 
   @override
+  void initState() {
+    super.initState();
+    if (!widget.autofocus) return;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      final node = widget.focusNode ?? _own;
+      // A scope that has the focus somewhere keeps it there.
+      if (mounted)
+        if (node?.mark case final mark?) FocusNode.autofocuser?.call(mark);
+    });
+  }
+
+  @override
   void dispose() {
     _own?.dispose();
     super.dispose();
@@ -1663,7 +1681,13 @@ class _FocusState extends State<Focus> {
     void key(Object? event) {
       // A key of an input method that is composing is its own.
       if (composing(event)) return;
-      if (keys!(node, keyOf(event)!) == KeyEventResult.handled) keyTaken(event);
+      switch (keys!(node, keyOf(event)!)) {
+        case KeyEventResult.handled:
+          keyTaken(event);
+        case KeyEventResult.skipRemainingHandlers:
+          keyKept(event);
+        case KeyEventResult.ignored:
+      }
     }
 
     void focus(Object? event, bool has) {
@@ -1683,7 +1707,10 @@ class _FocusState extends State<Focus> {
         // Where nothing inside takes the focus, this element does.
         stop:
             takes &&
-                (widget.focusNode != null || keys != null || changed != null)
+                (widget.autofocus ||
+                    widget.focusNode != null ||
+                    keys != null ||
+                    changed != null)
             ? (skips ? '-1' : '0')
             : null,
         attrs: {'data-focus': node.mark!},
@@ -2097,59 +2124,6 @@ class CallbackAction<T extends Intent> extends Action<T> {
   Object? invoke(T intent) => onInvoke(intent);
 }
 
-class SingleActivator {
-  const SingleActivator(this.trigger);
-  final LogicalKeyboardKey trigger;
-}
-
-/// Every key pressed on the page, wherever the focus is.
-class HardwareKeyboard {
-  HardwareKeyboard._();
-  static final instance = HardwareKeyboard._();
-  final _handlers = <bool Function(KeyEvent event), void Function()>{};
-  bool get isShiftPressed => shiftHeld;
-  void addHandler(bool Function(KeyEvent event) handler) =>
-      _handlers[handler] ??= everyKey((event) => handler(keyOf(event)!));
-  void removeHandler(bool Function(KeyEvent event) handler) =>
-      _handlers.remove(handler)?.call();
-}
-
-/// A control of its own: it takes the focus and the keys named in [shortcuts].
-class FocusableActionDetector extends StatelessWidget {
-  const FocusableActionDetector({
-    super.key,
-    this.shortcuts = const {},
-    this.actions = const {},
-    this.onShowFocusHighlight,
-    required this.child,
-  });
-  final Map<SingleActivator, Intent> shortcuts;
-  final Map<Type, Action<Intent>> actions;
-  final void Function(bool shown)? onShowFocusHighlight;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Dom(
-    attrs: const {'tabindex': '0'},
-    on: {
-      'keydown': (event) {
-        final key = keyOf(event)!.logicalKey;
-        for (final MapEntry(key: activator, value: intent)
-            in shortcuts.entries) {
-          if (activator.trigger != key) continue;
-          final action = actions[intent.runtimeType];
-          if (action != null && Actions._enabled(action, intent, context))
-            Actions._invoke(action, intent, context);
-          keyTaken(event);
-        }
-      },
-      'focusin': (event) => onShowFocusHighlight?.call(focusVisible(event)),
-      'focusout': (event) => onShowFocusHighlight?.call(false),
-    },
-    children: [child],
-  );
-}
-
 class ActionDispatcher {
   const ActionDispatcher();
   Object? invokeAction(
@@ -2257,16 +2231,13 @@ class ScrollController extends ChangeNotifier {
   });
   final double initialScrollOffset;
   final bool keepScrollOffset;
+  final _views = <ScrollableState>[];
 
-  /// The attribute of its scroll views, set as the first is built.
-  String? _mark;
-  static var _marks = 0;
-
-  void _scrolled(Object? event) => notifyListeners();
+  void _changed() => notifyListeners();
 
   List<ScrollPosition> get positions => [
-    if (_mark case final mark?)
-      for (final element in scrollers(mark)) ScrollPosition._(element),
+    for (final view in _views)
+      if (view._element != null) view.position,
   ];
   bool get hasClients => positions.isNotEmpty;
   ScrollPosition get position => positions.single;
@@ -2276,6 +2247,16 @@ class ScrollController extends ChangeNotifier {
       position.jumpTo(offset);
     }
   }
+
+  /// The browser's own smooth scroll, which has its own timing.
+  Future<void> animateTo(
+    double offset, {
+    required Duration duration,
+    required Curve curve,
+  }) => Future.wait([
+    for (final position in positions)
+      position.animateTo(offset, duration: duration, curve: curve),
+  ]);
 }
 
 enum ScrollPositionAlignmentPolicy {
@@ -2284,14 +2265,31 @@ enum ScrollPositionAlignmentPolicy {
   keepVisibleAtStart,
 }
 
-class ScrollPosition {
-  ScrollPosition._(this._element);
-  final Object _element;
-  double get pixels => scrollAt(_element).$1;
-  double get viewportDimension => scrollAt(_element).$2;
-  double get maxScrollExtent => scrollAt(_element).$3;
-  double get minScrollExtent => 0;
-  void jumpTo(double offset) => scrollTo(_element, offset);
+class ScrollPosition extends ChangeNotifier with ScrollMetrics {
+  ScrollPosition._(this._view);
+  final ScrollableState _view;
+  @override
+  void addListener(VoidCallback listener) {
+    super.addListener(listener);
+    _view._listen();
+  }
+
+  (double, double, double) get _at => switch (_view._element) {
+    final element? => scrollAt(element),
+    null => (0, 0, 0),
+  };
+  @override
+  double get pixels => _at.$1;
+  @override
+  double get viewportDimension => _at.$2;
+  @override
+  double get maxScrollExtent => _at.$3;
+  void jumpTo(double offset) => _view._jump(offset);
+  Future<void> animateTo(
+    double offset, {
+    required Duration duration,
+    required Curve curve,
+  }) => _view._animate(offset, duration);
 
   /// Brings [object] into view, moving as little as that takes.
   Future<void> ensureVisible(
@@ -2299,13 +2297,308 @@ class ScrollPosition {
     ScrollPositionAlignmentPolicy alignmentPolicy =
         ScrollPositionAlignmentPolicy.explicit,
   }) {
-    if (object is RenderBox) {
+    if (_view._element case final element? when object is RenderBox) {
       final box = object.localToGlobal(Offset.zero) & object.size;
-      scrollIntoBox(_element, box.top, box.bottom);
+      scrollIntoBox(element, box.top, box.bottom);
     }
     return Future.value();
   }
 }
+
+/// What a scroll view stands in: it tells the listeners above what the view
+/// does, and is what [Scrollable.maybeOf] finds.
+class ScrollHost extends ViewportWidget {
+  const ScrollHost({super.key, this.controller, required this.builder});
+  final ScrollController? controller;
+
+  /// The scroll view; [told] is to have its `scroll` events, and is null while
+  /// nothing asks about them, as in a page no script runs on.
+  final Widget Function(BuildContext context, Handler? told) builder;
+
+  @override
+  ScrollableState createState() => ScrollableState();
+}
+
+/// The one scroll view below a [ScrollHost]. A scroll the code made is told as
+/// Flutter tells it; any other is the person's.
+class ScrollableState extends State<ScrollHost> {
+  late final position = ScrollPosition._(this);
+
+  /// A smooth scroll ends, and a person's, when nothing moves for this long.
+  static const _rest = Duration(milliseconds: 150);
+
+  /// Where it was when last told of.
+  var _pixels = 0.0;
+  var _moving = false;
+  var _way = ScrollDirection.idle;
+  Timer? _quiet;
+
+  /// The smooth scroll of the code that runs, and where it goes.
+  Completer<void>? _run;
+  var _goal = 0.0;
+  SizeWatch? _sizes;
+  (double, double)? _size;
+
+  /// Whether the [position] has a listener.
+  var _asked = false;
+
+  void _listen() {
+    if (_asked) return;
+    _asked = true;
+    // Asked for while something builds, as often as not.
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  Object? get _element {
+    if (!mounted) return null;
+    final element = domOf?.call(context);
+    return element == null ? null : scrollerIn(element);
+  }
+
+  FixedScrollMetrics get _metrics {
+    final (pixels, viewport, max) = position._at;
+    return FixedScrollMetrics(
+      pixels: pixels,
+      viewportDimension: viewport,
+      maxScrollExtent: max,
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller?._views.add(this);
+    _soon();
+  }
+
+  @override
+  void didUpdateWidget(ScrollHost old) {
+    super.didUpdateWidget(old);
+    if (old.controller != widget.controller) {
+      old.controller?._views.remove(this);
+      widget.controller?._views.add(this);
+    }
+    _soon();
+  }
+
+  @override
+  void dispose() {
+    widget.controller?._views.remove(this);
+    _quiet?.cancel();
+    _sizes?.stop();
+    super.dispose();
+  }
+
+  /// A listener is told of the sizes once the view is laid out.
+  void _soon() {
+    if (listened(context)) {
+      SchedulerBinding.instance.addPostFrameCallback((_) => _measure());
+    }
+  }
+
+  void _measure() {
+    final element = _element;
+    if (element == null || !listened(context)) return;
+    (_sizes ??= SizeWatch()).watch(sizedIn(element), _measure);
+    final (_, viewport, max) = position._at;
+    if (_size == (viewport, max)) return;
+    _size = (viewport, max);
+    ScrollMetricsNotification(
+      metrics: _metrics,
+      context: context,
+    ).dispatch(context);
+  }
+
+  void _told() {
+    position.notifyListeners();
+    widget.controller?._changed();
+  }
+
+  void _update(double delta) => ScrollUpdateNotification(
+    metrics: _metrics,
+    context: context,
+    scrollDelta: delta,
+  ).dispatch(context);
+
+  void _turn(ScrollDirection way) {
+    if (way == _way) return;
+    _way = way;
+    UserScrollNotification(
+      metrics: _metrics,
+      context: context,
+      direction: way,
+    ).dispatch(context);
+  }
+
+  void _start() {
+    if (_moving) return;
+    _moving = true;
+    ScrollStartNotification(
+      metrics: _metrics,
+      context: context,
+    ).dispatch(context);
+  }
+
+  void _stop() {
+    _quiet?.cancel();
+    final run = _run;
+    _run = null;
+    if (_moving) {
+      _moving = false;
+      ScrollEndNotification(
+        metrics: _metrics,
+        context: context,
+      ).dispatch(context);
+      _turn(ScrollDirection.idle);
+    }
+    run?.complete();
+  }
+
+  /// The view's `scroll` event, which comes after every scroll, whoever made it.
+  void _scrolled(Object? event) {
+    final element = _element;
+    if (element == null) return;
+    final made = takeSet(element);
+    final now = scrollAt(element).$1;
+    final delta = now - _pixels;
+    _pixels = now;
+    if (listened(context)) _measure();
+    if (delta.abs() <= .5) return;
+    // Where the code put it, which told what there was to tell.
+    if (made != null && (made - now).abs() < 1) return _told();
+    if (_run != null && delta * (_goal - now + delta) < 0) {
+      // Against the way the code was going: the person took over.
+      _stop();
+    }
+    _start();
+    if (_run == null) {
+      _turn(delta < 0 ? ScrollDirection.forward : ScrollDirection.reverse);
+    }
+    _update(delta);
+    _told();
+    if (_run != null && (_goal - now).abs() < 1) return _stop();
+    _quiet?.cancel();
+    _quiet = Timer(_rest, _stop);
+  }
+
+  void _jump(double offset) {
+    final element = _element;
+    if (element == null) return;
+    _stop();
+    final before = scrollAt(element).$1;
+    scrollTo(element, offset);
+    final now = scrollAt(element).$1;
+    if (now == before) return;
+    _pixels = now;
+    _start();
+    _update(now - before);
+    _stop();
+    _told();
+  }
+
+  Future<void> _animate(double offset, Duration duration) {
+    final element = _element;
+    if (element == null) return Future.value();
+    final (now, _, max) = scrollAt(element);
+    final goal = offset.clamp(0.0, max < 0 ? 0.0 : max).toDouble();
+    if (duration == Duration.zero ||
+        reducedMotion() ||
+        (goal - now).abs() < 1) {
+      _jump(goal);
+      return Future.value();
+    }
+    _stop();
+    _pixels = now;
+    _goal = goal;
+    final run = _run = Completer<void>();
+    // Should no scroll event come.
+    _quiet = Timer(duration > _rest * 2 ? duration : _rest * 2, _stop);
+    scrollTo(element, goal, smooth: true);
+    return run.future;
+  }
+
+  @override
+  Widget build(BuildContext context) => _ScrollScope(
+    this,
+    child: widget.builder(
+      context,
+      widget.controller != null || _asked || listened(context)
+          ? _scrolled
+          : null,
+    ),
+  );
+}
+
+class _ScrollScope extends InheritedWidget {
+  const _ScrollScope(this.view, {required super.child});
+  final ScrollableState view;
+  @override
+  bool updateShouldNotify(_ScrollScope old) => view != old.view;
+}
+
+abstract final class Scrollable {
+  /// Brings [context]'s box into view: to the start, the middle or the end for
+  /// an [alignment] nearest 0, .5 or 1, and with a policy only as far as it
+  /// takes. The page around the list moves with it.
+  static Future<void> ensureVisible(
+    BuildContext context, {
+    double alignment = 0,
+    Duration duration = Duration.zero,
+    Curve curve = Curves.ease,
+    ScrollPositionAlignmentPolicy alignmentPolicy =
+        ScrollPositionAlignmentPolicy.explicit,
+  }) {
+    if (domOf?.call(context) case final element?) {
+      intoView(
+        element,
+        alignmentPolicy != ScrollPositionAlignmentPolicy.explicit
+            ? 'nearest'
+            : alignment < .25
+            ? 'start'
+            : alignment > .75
+            ? 'end'
+            : 'center',
+        smooth: duration != Duration.zero && !reducedMotion(),
+      );
+    }
+    return Future<void>.delayed(duration);
+  }
+
+  /// The scroll view [context] is in; null in the page itself, which scrolls
+  /// as the document does.
+  static ScrollableState? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ScrollScope>()?.view;
+}
+
+/// The box that takes the room and in it the one that scrolls, which reaches a
+/// little past it while it has nothing to scroll (`data-scroll` in the reset).
+Widget _scrollBox(
+  ScrollController? controller,
+  Widget? inner, {
+  Map<String, String> attrs = const {},
+  Handler? onScroll,
+}) => ScrollHost(
+  controller: controller,
+  builder: (context, told) => Dom(
+    attrs: const {'data-room': '', 'data-tight': ''},
+    children: [
+      Dom(
+        attrs: {'data-scroll': '', ...attrs},
+        on: told == null && onScroll == null
+            ? null
+            : {
+                'scroll': (event) {
+                  told?.call(event);
+                  onScroll?.call(event);
+                },
+              },
+        children: [?inner],
+      ),
+    ],
+  ),
+);
 
 class SingleChildScrollView extends StatelessWidget {
   const SingleChildScrollView({
@@ -2320,34 +2613,13 @@ class SingleChildScrollView extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final Widget? child;
   @override
-  Widget build(BuildContext context) {
-    final inner = padding == null
-        ? child
-        : Padding(padding: padding!, child: child);
-    final to = controller;
-    // Two boxes: one that takes the room, and in it the one that scrolls,
-    // which reaches a little past it while it has nothing to scroll
-    // (`data-scroll` in the reset).
-    return Dom(
-      attrs: const {'data-room': '', 'data-tight': ''},
-      children: [
-        Dom(
-          attrs: {
-            'data-scroll': '',
-            if (to != null)
-              'data-scroller': to._mark ??=
-                  (context as Element).owner?.name('s') ??
-                  's${ScrollController._marks++}',
-          },
-          on: to == null ? null : {'scroll': to._scrolled},
-          children: [?inner],
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => _scrollBox(
+    controller,
+    padding == null ? child : Padding(padding: padding!, child: child),
+  );
 }
 
-/// A list that scrolls. All its rows are built, not only those in view.
+/// A list that scrolls. Only the rows near the view are there: see [Windowed].
 class ListView extends StatelessWidget {
   ListView({
     super.key,
@@ -2355,6 +2627,8 @@ class ListView extends StatelessWidget {
     this.padding,
     this.shrinkWrap = false,
     this.primary,
+    this.itemExtent,
+    this.addAutomaticKeepAlives = true,
     List<Widget> children = const [],
   }) : itemCount = children.length,
        itemBuilder = ((_, i) => children[i]);
@@ -2364,6 +2638,8 @@ class ListView extends StatelessWidget {
     this.padding,
     this.shrinkWrap = false,
     this.primary,
+    this.itemExtent,
+    this.addAutomaticKeepAlives = true,
     required this.itemBuilder,
     required int this.itemCount,
   });
@@ -2373,10 +2649,12 @@ class ListView extends StatelessWidget {
     this.padding,
     this.shrinkWrap = false,
     this.primary,
+    this.addAutomaticKeepAlives = true,
     required Widget? Function(BuildContext, int) itemBuilder,
     required IndexedWidgetBuilder separatorBuilder,
     required int itemCount,
-  }) : itemCount = itemCount == 0 ? 0 : itemCount * 2 - 1,
+  }) : itemExtent = null,
+       itemCount = itemCount == 0 ? 0 : itemCount * 2 - 1,
        itemBuilder = ((context, i) => i.isOdd
            ? separatorBuilder(context, i ~/ 2)
            : itemBuilder(context, i ~/ 2));
@@ -2384,22 +2662,40 @@ class ListView extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final bool shrinkWrap;
   final bool? primary;
+  final double? itemExtent;
+
+  /// A row far from the view goes, unless it holds the focus or a selection.
+  final bool addAutomaticKeepAlives;
   final Widget? Function(BuildContext context, int index) itemBuilder;
   final int itemCount;
 
   @override
   Widget build(BuildContext context) {
-    final rows = Dom(
-      css: const {'>*|flex-shrink': '0'},
-      children: [
-        for (var i = 0; i < itemCount; i++)
-          Builder(builder: (context) => itemBuilder(context, i) ?? const Dom()),
-      ],
-    );
-    final view = SingleChildScrollView(
-      controller: controller,
-      padding: padding,
-      child: rows,
+    final to = controller;
+    final extent = itemExtent;
+    final view = Windowed(
+      count: itemCount,
+      extent: extent,
+      offset: to?.initialScrollOffset ?? 0,
+      item: (context, i) {
+        final row = Builder(
+          builder: (context) => itemBuilder(context, i) ?? const Dom(),
+        );
+        return extent == null ? row : SizedBox(height: extent, child: row);
+      },
+      box: (context, mark, onScroll, rows, _) {
+        final list = Dom(
+          attrs: {'data-rows': mark},
+          css: const {'>*|flex-shrink': '0'},
+          children: rows,
+        );
+        return _scrollBox(
+          to,
+          padding == null ? list : Padding(padding: padding!, child: list),
+          attrs: const {'data-window': ''},
+          onScroll: onScroll,
+        );
+      },
     );
     return shrinkWrap
         ? Flex(
@@ -2410,21 +2706,6 @@ class ListView extends StatelessWidget {
           )
         : SizedBox.expand(child: view);
   }
-}
-
-/// Text of a web page can be selected as it is.
-const emptyTextSelectionControls = Object();
-
-class SelectableRegion extends StatelessWidget {
-  const SelectableRegion({
-    super.key,
-    required this.selectionControls,
-    required this.child,
-  });
-  final Object selectionControls;
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => child;
 }
 
 /// Takes the room it is offered and holds its child to a share of it.

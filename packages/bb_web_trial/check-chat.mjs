@@ -6,6 +6,11 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { sleep } from './chrome.mjs';
 
+// A list mounts the rows near the view, with empty boxes for the others, and
+// says how many it has.
+const rowsOf = (list) => `${list}.querySelectorAll(':scope > :not([data-space])')`;
+const counted = `Number(document.querySelector('[data-list]').dataset.count)`;
+
 // Before any script of the page: what changes under #app, long tasks, and the
 // time from an event's arrival until everything it asked for is done.
 const watch = `
@@ -38,7 +43,7 @@ const watch = `
 const result = `(() => {
   take(watcher.takeRecords());
   const list = document.querySelector('[data-list]');
-  const now = new Set(list.children);
+  const now = new Set(${rowsOf('list')});
   const touched = new Set(), elements = new Set();
   for (const m of probe.records) {
     let e = m.target.nodeType === 1 ? m.target : m.target.parentElement;
@@ -58,7 +63,7 @@ const result = `(() => {
 const reset = `(() => {
   take(watcher.takeRecords());
   Object.assign(probe, { added: 0, removed: 0, ms: null, records: [] });
-  window.rows = new Set(document.querySelector('[data-list]').children);
+  window.rows = new Set(${rowsOf(`document.querySelector('[data-list]')`)});
 })()`;
 
 // Resolves after the frame that shows what the last click or letter asked for.
@@ -71,8 +76,17 @@ const ready = async (tab) => {
   for (let i = 0; i < 600 && !(await tab.js('document.getElementById("app").hasAttribute("data-ready")')); i++) await sleep(50);
 };
 
-// Every element under #app as it looks: where it is and how it is drawn.
-const looks = `[...document.querySelectorAll('#app *')].map((e) => {
+// Every element under #app as it looks: where it is and how it is drawn. Of a
+// list, only the rows in view: which others are mounted depends on how the
+// list got there.
+const looks = `[...document.querySelectorAll('#app *')].filter((e) => {
+  const list = e.parentElement.closest('[data-list]');
+  if (!list) return true;
+  let row = e;
+  while (row.parentElement !== list) row = row.parentElement;
+  const view = list.getBoundingClientRect(), box = row.getBoundingClientRect();
+  return !row.hasAttribute('data-space') && box.bottom > view.top && box.top < view.bottom;
+}).map((e) => {
   const s = getComputedStyle(e), r = e.getBoundingClientRect();
   // With no box of its own, only what it hands down shows.
   if (s.display === 'contents') return [e.tagName, s.display, s.color, s.fontSize, s.fontWeight, s.visibility].join(' ');
@@ -164,7 +178,8 @@ export async function checkChat({ out, server, browser, pictures }) {
     const m = Object.fromEntries(['added', 'removed', 'touched', 'rowsAdded', 'rowsRemoved', 'otherRows'].map((k) => [k, spread(name, k).mid]));
     console.log(`     ${label}: ${spread(name, 'ms').text} ms from the event to done; script ${spread(name, 'script').text}, style ${spread(name, 'style').text}, layout ${spread(name, 'layout').text}, together ${spread(name, 'frame').text} ms; elements added ${m.added}, removed ${m.removed}, touched ${m.touched}; rows added ${m.rowsAdded}, removed ${m.rowsRemoved}, others touched ${m.otherRows}`);
     if (name === 'send') {
-      check(m.rowsAdded === 1 && m.rowsRemoved === 0 && m.otherRows === 0, 'a message adds one row and touches no other');
+      // Rows that are now far above go.
+      check(m.rowsAdded === 1 && m.otherRows === 0, 'a message adds one row and touches no other');
       check(spread(name, 'script').mid < 100, 'a message takes under 100 ms of script', `${spread(name, 'script').mid.toFixed(1)} ms`);
       check(spread(name, 'frame').mid < 150, 'a message takes under 150 ms of script, style and layout', `${spread(name, 'frame').mid.toFixed(1)} ms`);
     }
@@ -185,15 +200,15 @@ export async function checkChat({ out, server, browser, pictures }) {
     await press(tab, 'button', 'Send');
     await focus(tab, filter);
     await type(tab, 'ok');
-    const before = await tab.js(`({ rows: document.querySelector('[data-list]').children.length, ready: document.getElementById('app').hasAttribute('data-ready') })`);
+    const before = await tab.js(`({ rows: ${counted}, ready: document.getElementById('app').hasAttribute('data-ready') })`);
     await held.release();
     await sleep(slow ? 3000 : 1800);
     const after = await tab.js(`(() => {
       const list = document.querySelector('[data-list]');
-      return { rows: list.children.length, composer: document.querySelector('textarea').value,
+      return { rows: ${counted}, composer: document.querySelector('textarea').value,
         filter: document.querySelector('input').value,
         sent: list.textContent.includes('typed early'),
-        ok: [...list.children].every((r) => r.textContent.toLowerCase().includes('ok')) };
+        ok: [...${rowsOf('list')}].every((r) => r.textContent.toLowerCase().includes('ok')) };
     })()`);
     const what = slow ? '390 px, 4 times slower' : '1200 px';
     check(!before.ready, `${what}: the page is used before the script`);
@@ -211,12 +226,12 @@ export async function checkChat({ out, server, browser, pictures }) {
     await held.paused;
     for (let i = 0; i < 200 && !(await tab.js('!!document.querySelector("textarea")').catch(() => false)); i++) await sleep(100);
     await sleep(500);
-    await press(tab, '[data-list] > :last-child button[aria-label="Remove message"]');
+    await press(tab, '[data-list] > :nth-last-child(2) button[aria-label="Remove message"]');
     await press(tab, 'button', 'Everyone');
     await press(tab, '[popover] button', 'Answers');
     await held.release();
     await sleep(1800);
-    const rows = await tab.js(`document.querySelector('[data-list]').children.length`);
+    const rows = await tab.js(counted);
     check(rows === 99, 'the early press on an icon removes and the early menu choice filters', `${rows} of 99 rows`);
     check(tab.log.length === 0, 'no console errors or warnings', tab.log.join(' / '));
     await tab.close();
@@ -227,7 +242,7 @@ export async function checkChat({ out, server, browser, pictures }) {
     const tab = await open({ slow: false, width: 1200 });
     await tab.go(url, 0);
     await ready(tab);
-    const field = () => tab.js(`(() => { const f = document.querySelector('textarea'); return { value: f.value, from: f.selectionStart, to: f.selectionEnd, focused: document.activeElement === f, same: f === window.field, rows: document.querySelector('[data-list]').children.length }; })()`);
+    const field = () => tab.js(`(() => { const f = document.querySelector('textarea'); return { value: f.value, from: f.selectionStart, to: f.selectionEnd, focused: document.activeElement === f, same: f === window.field, rows: ${counted} }; })()`);
     const undo = () => tab.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'z', code: 'KeyZ', windowsVirtualKeyCode: 90, modifiers: 2, commands: ['undo'] });
     // The answer to a message rebuilds the chat a moment later.
     const send = async () => {

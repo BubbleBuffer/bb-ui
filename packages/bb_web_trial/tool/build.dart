@@ -7,7 +7,7 @@
 // island loads no script. out/parity/ has one page for each parity case, with
 // parity.js.
 // `node tool/cache.mjs out` then names the files by content. With --parity and
-// no site, out/parity/ and out/screens/, the sample of screens, are all it
+// no site, out/parity/ and the samples of screens and lists are all it
 // builds, from the kit's own files.
 //
 //   dart run tool/build.dart --site <app folder> --fonts <folder> [--out out]
@@ -87,8 +87,27 @@ Future<void> main(List<String> args) async {
       _Island('screens', 'screens.dart', 'screensIsland', framed: false),
     ],
   );
+  // The sample app of long lists, which check-lists.mjs drives.
+  final lists = _Page(
+    {'lists.dart': '$trial/lib/app/lists.dart'},
+    islands: [_Island('lists', 'lists.dart', 'listsIsland', framed: false)],
+  );
+  // A list that follows its end until the person scrolls up, which the same
+  // check drives.
+  final follow = _Page(
+    {'follow.dart': '$trial/lib/app/follow.dart'},
+    islands: [_Island('follow', 'follow.dart', 'followIsland', framed: false)],
+  );
+  // The sample of selection and keys, which check-keys.mjs drives.
+  final keys = _Page(
+    {'keys.dart': '$trial/lib/app/keys.dart'},
+    islands: [_Island('keys', 'keys.dart', 'keysIsland', framed: false)],
+  );
   final failed = await _site(out, work.path, {
     'screens': screens,
+    'lists': lists,
+    'follow': follow,
+    'keys': keys,
     if (!parity) ...{
       'kit': _Page(
         {
@@ -509,7 +528,9 @@ ${_ahead(page.islands, out)}
   _list(out, pruned);
 
   String script(String page) =>
-      const {'kit', 'chat', 'screens'}.contains(page) ? page : 'main';
+      const {'kit', 'chat', 'screens', 'lists', 'follow', 'keys'}.contains(page)
+      ? page
+      : 'main';
   for (final one in {
     for (final MapEntry(key: name, value: page) in pages.entries)
       if (page.islands.isNotEmpty) script(name),

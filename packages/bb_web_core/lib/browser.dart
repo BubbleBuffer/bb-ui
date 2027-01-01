@@ -8,12 +8,14 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'core.dart';
+import 'src/events_web.dart' show setScroll;
 import 'src/gestures.dart' show domOf;
 import 'src/layout_builder.dart' show referenceWidth, writtenFor;
 import 'src/live.dart';
 import 'src/node.dart';
 import 'src/passes.dart';
-import 'src/pointer_web.dart' show readAgain;
+import 'src/pointer_web.dart'
+    show dragsPressNothing, forgetFocus, keysToScope, readAgain;
 
 extension type _Node(JSObject _) implements JSObject {
   external _Node? get firstElementChild;
@@ -746,10 +748,15 @@ class _Page {
     return (rest, written);
   }
 
+  /// Whether it is a list, which is told of each frame that changes it.
+  static bool _scrolls(VNode node) =>
+      node.attrs.containsKey('data-list') ||
+      node.attrs.containsKey('data-window');
+
   /// Notes the list [live] is in, whose scroll position may have to move.
   void _touched(_Live? live) {
     for (; live != null; live = live.parent) {
-      if (live.node.attrs.containsKey('data-list')) {
+      if (_scrolls(live.node)) {
         changed.add(live);
         return;
       }
@@ -826,8 +833,10 @@ class _Page {
     // when the field under it takes another line.
     watch(element, (_) {
       if (element.hasAttribute('data-follow')) {
-        element.scrollTop =
-            element.scrollHeight - element.clientHeight - live.gap;
+        setScroll(
+          element,
+          element.scrollHeight - element.clientHeight - live.gap,
+        );
       }
     });
   }
@@ -867,7 +876,7 @@ class _Page {
       live.children.add(made);
       at = at.nextElementSibling;
     }
-    if (node.attrs.containsKey('data-list')) _list(live);
+    if (_scrolls(node)) _list(live);
     return live..listen();
   }
 
@@ -952,7 +961,7 @@ class _Page {
       live.children.add(made);
       element.appendChild(made.element);
     }
-    if (node.attrs.containsKey('data-list')) _list(live);
+    if (_scrolls(node)) _list(live);
     return live..listen();
   }
 
@@ -1283,8 +1292,10 @@ class _Page {
       live.jump = jump;
       if (jumped) live.gap = 0;
       if (jumped || element.hasAttribute('data-follow')) {
-        element.scrollTop =
-            element.scrollHeight - element.clientHeight - live.gap;
+        setScroll(
+          element,
+          element.scrollHeight - element.clientHeight - live.gap,
+        );
       }
       // So the code learns what is in view also when nothing scrolled.
       element.dispatchEvent(_ScrollEvent('scroll'));
@@ -1517,6 +1528,9 @@ void _listen() {
     true.toJS,
   );
   domOf = (element) => ((element as Element).node?.shown as _Live?)?.element;
+  HardwareKeyboard.instance.watch();
+  dragsPressNothing();
+  keysToScope();
   FocusNode.focuser = (mark) {
     final under = app.querySelector('[data-focus~="$mark"]');
     if (under == null) return;
@@ -1526,8 +1540,10 @@ void _listen() {
   FocusNode.unfocuser = (mark) {
     final under = app.querySelector('[data-focus~="$mark"]');
     final active = _document.activeElement;
-    if (under != null && active != null && under.contains(active))
+    if (under != null && active != null && under.contains(active)) {
+      forgetFocus(active);
       active.blur();
+    }
   };
   FocusNode.presser = (mark) {
     final under = app.querySelector('[data-focus~="$mark"]');

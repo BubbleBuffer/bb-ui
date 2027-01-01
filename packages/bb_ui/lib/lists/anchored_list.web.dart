@@ -1,25 +1,43 @@
-// AnchoredList on the web: a scrolling column. The browser keeps the reader's
-// place as rows come and go above; with `following`, the runtime keeps the end
-// where it was. A long list is taken over from the written page row by row.
+// AnchoredList on the web: a scrolling column of the rows near the view. The
+// browser scrolls it; the runtime's windowed list keeps the reader's place and,
+// with `following`, the end, as rows come, go and grow.
 import 'package:bb_web_core/web.dart';
 import 'package:flutter/widgets.dart';
 
 import 'anchored_list.dart';
 
-final _lists = Expando<_WebAnchoredListState>();
+/// What the list of a controller is asked through.
+final _lists =
+    Expando<({WindowController window, List<String? Function(int)?> keyOf})>();
+
+({WindowController window, List<String? Function(int)?> keyOf}) _of(
+  AnchoredListController controller,
+) => _lists[controller] ??= (window: WindowController(), keyOf: [null]);
+
+void web$AnchoredListController$jumpToIndex(
+  AnchoredListController controller,
+  int index,
+  double? alignment,
+  double? offset,
+) => _of(controller).window.jumpTo(index, alignment: alignment, offset: offset);
 
 void web$AnchoredListController$jumpToEnd(AnchoredListController controller) =>
-    _lists[controller]?.jumpToEnd();
+    _of(controller).window.jumpToEnd();
 
-// The browser holds the reader's place by the element; initialY and
-// initialGlobalY belong to initialIndex, which is an error here.
-// Not on the web, AnchoredList: indexOf, initialY, initialGlobalY
-Widget webAnchoredList(BuildContext context, AnchoredList list) {
-  if (list.onTopIndexChanged != null || list.initialIndex != null) {
-    throw UnsupportedError('AnchoredList.onTopIndexChanged or initialIndex');
-  }
-  return _WebAnchoredList(list);
-}
+List<AnchoredRow> web$AnchoredListController$visible(
+  AnchoredListController controller,
+) => [
+  for (final row in _of(controller).window.seen)
+    (
+      index: row.index,
+      key: _of(controller).keyOf.first?.call(row.index),
+      top: row.top,
+      height: row.height,
+    ),
+];
+
+Widget webAnchoredList(BuildContext context, AnchoredList list) =>
+    _WebAnchoredList(list);
 
 class _WebAnchoredList extends StatefulWidget {
   const _WebAnchoredList(this.list);
@@ -29,71 +47,68 @@ class _WebAnchoredList extends StatefulWidget {
 }
 
 class _WebAnchoredListState extends State<_WebAnchoredList> {
-  int _jumps = 0;
-  (int, int)? _range;
+  int? _first, _last;
 
-  /// Each row as last given, so one that did not change is the same widget
-  /// and is skipped.
-  var _rows = <Key, Later>{};
-
-  Later _row(Key key, Widget child, Map<Key, Later> next) {
-    final was = _rows[key];
-    return next[key] = was != null && identical(was.child, child)
-        ? was
-        : Later(key: key, child: child);
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _lists[widget.list.controller] = this;
-  }
-
-  @override
-  void didUpdateWidget(_WebAnchoredList old) {
-    super.didUpdateWidget(old);
-    _lists[widget.list.controller] = this;
-  }
-
-  void jumpToEnd() => setState(() => _jumps++);
-
-  void _scrolled(Object? event) {
-    final range = inView(event);
-    if (range == null || range == _range) return;
-    _range = range;
-    widget.list.onVisibleRangeChanged?.call(range.$1, range.$2);
+  void _seen(List<SeenRow> rows) {
+    if (rows.isEmpty) return;
+    final first = rows.first.index, last = rows.last.index;
+    if (first == _first && last == _last) return;
+    if (first != _first) widget.list.onTopIndexChanged?.call(first);
+    _first = first;
+    _last = last;
+    widget.list.onVisibleRangeChanged?.call(first, last);
   }
 
   @override
   Widget build(BuildContext context) {
     final list = widget.list;
     final pad = list.padding;
-    final rows = <Key, Later>{};
-    final children = [
-      for (var i = 0; i < list.itemCount; i++)
-        _row(
-          ValueKey(list.keyOf?.call(i) ?? i),
-          list.itemBuilder(context, i),
-          rows,
+    final of = _of(list.controller);
+    final keyOf = list.keyOf, indexOf = list.indexOf;
+    final scroll = list.controller.scroll;
+    of.keyOf.first = keyOf;
+    return Windowed(
+      controller: of.window,
+      count: list.itemCount,
+      item: list.itemBuilder,
+      keyOf: keyOf == null ? null : (i) => keyOf(i) ?? i,
+      indexOf: keyOf == null || indexOf == null
+          ? null
+          : (key) => key is String ? indexOf(key) : null,
+      following: list.following,
+      start: list.initialIndex,
+      startY: list.initialY,
+      startGlobalY: list.initialGlobalY,
+      head: pad.top,
+      onSeen: _seen,
+      box: (context, mark, onScroll, rows, ends) => ScrollHost(
+        controller: scroll,
+        builder: (context, told) => Dom(
+          fill: true,
+          attrs: {
+            'data-list': '',
+            'data-rows': mark,
+            'data-count': '${list.itemCount}',
+            'data-jump': '$ends',
+            if (list.following) 'data-follow': '',
+          },
+          on: {
+            'scroll': (event) {
+              told?.call(event);
+              onScroll(event);
+            },
+          },
+          css: {
+            'position': 'relative',
+            'overflow-y': 'auto',
+            'overflow-anchor': 'none',
+            'flex': '1 1 0',
+            'padding':
+                '${px(pad.top)} ${px(pad.right)} ${px(pad.bottom)} ${px(pad.left)}',
+          },
+          children: rows,
         ),
-    ];
-    _rows = rows;
-    return Dom(
-      fill: true,
-      attrs: {
-        'data-list': '',
-        'data-jump': '$_jumps',
-        if (list.following) 'data-follow': '',
-      },
-      on: {'scroll': _scrolled},
-      css: {
-        'position': 'relative',
-        'overflow-y': 'auto',
-        'flex': '1 1 0',
-        'padding':
-            '${px(pad.top)} ${px(pad.right)} ${px(pad.bottom)} ${px(pad.left)}',
-      },
-      children: children,
+      ),
     );
   }
 }

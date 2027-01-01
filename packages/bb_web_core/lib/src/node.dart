@@ -1,5 +1,6 @@
 // The HTML a pass yields, with each node's style still as declarations.
 import 'framework.dart';
+import 'pointer.dart';
 import 'widgets.dart' show KeyedSubtree, Semantics;
 
 typedef Css = Map<String, String>;
@@ -380,7 +381,7 @@ class Merge extends NodeWidget {
           ? more
           : (event) {
               first(event);
-              more(event);
+              if (!type.startsWith('key') || !keyStopped(event)) more(event);
             };
     }
     return heard;

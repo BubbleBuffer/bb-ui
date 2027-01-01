@@ -34,8 +34,18 @@ final reset = [
   '@layer r{.bbd{display:none}@media (prefers-color-scheme:dark){.bbl{display:none}.bbd{display:block}}}',
   // What a list holds keeps its height and scrolls.
   '@layer r{[data-list]>*{flex-shrink:0}}',
+  // A windowed list keeps the reader's place itself.
+  '@layer r{[data-window]{overflow-anchor:none}}',
   '@layer r{input,textarea{font:inherit;color:inherit;background:none;resize:none}}',
   '@layer r{[popover]:not(:popover-open){display:none}}',
+  // An app's text is selected only where a widget says so, and its controls
+  // never. What only a screen reader gets is not copied.
+  '@layer r{[data-app]{-webkit-user-select:none;user-select:none}'
+      '[data-select]{-webkit-user-select:text;user-select:text}'
+      '[data-unselect],.said,.skip,[data-select] :is(button,summary,[role=button],[role=menuitem],[role=tab],[role=checkbox],[role=radio],[role=switch],[role=slider],[role=option]){-webkit-user-select:none;user-select:none}'
+      '[data-app] :is(input,textarea){-webkit-user-select:text;user-select:text}'
+      // A drag on a link selects its words instead of carrying it off.
+      '[data-select] a{-webkit-user-drag:none}}',
   // Read, not seen.
   '@layer r{.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}',
   '@layer r{[data-tight]>*{flex-grow:1}}',
