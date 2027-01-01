@@ -1,6 +1,6 @@
 name: bb_files
 description: Picking and saving files on Windows, Linux, Android and in a browser.
-version: 0.50.0
+version: 0.50.1
 publish_to: none
 resolution: workspace
 

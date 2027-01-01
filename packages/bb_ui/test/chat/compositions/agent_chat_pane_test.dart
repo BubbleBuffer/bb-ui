@@ -65,6 +65,46 @@ void main() {
       expect((d[2]! as ApprovalDecision).choice, ApprovalChoice.approve);
     });
 
+    testWidgets('a digit decides from the empty composer, not from another '
+        'text field', (tester) async {
+      final s = await playedBackend(tester);
+      final other = TextEditingController();
+      final focus = FocusNode();
+      addTearDown(other.dispose);
+      addTearDown(focus.dispose);
+      await pumpApp(
+        tester,
+        Column(
+          children: [
+            EditableText(
+              controller: other,
+              focusNode: focus,
+              style: const TextStyle(fontSize: 14),
+              cursorColor: const Color(0xFF000000),
+              backgroundCursorColor: const Color(0xFF000000),
+            ),
+            Expanded(child: _pane(s.backend, s.clock)),
+          ],
+        ),
+      );
+      focus.requestFocus();
+      await _settle(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+      await _settle(tester);
+      expect(find.text('Needs approval'), findsOneWidget);
+
+      await tester.showKeyboard(
+        find.descendant(
+          of: find.byType(AgentComposer),
+          matching: find.byType(EditableText),
+        ),
+      );
+      await _settle(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+      await _settle(tester);
+      expect(find.text('Needs approval'), findsNothing);
+    });
+
     testWidgets('deny sends the reason', (tester) async {
       final s = await playedBackend(tester);
       await pumpApp(tester, _pane(s.backend, s.clock));

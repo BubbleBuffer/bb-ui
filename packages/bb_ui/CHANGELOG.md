@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.1
+
+- Fixed: with an empty composer, typing 1, 2 or 3 in another text field, such as a question's own answer, decided the waiting approval.
+
 ## 0.50.0
 
 - `CodeEditor` turns off keyboard suggestions and auto-capitalisation.
