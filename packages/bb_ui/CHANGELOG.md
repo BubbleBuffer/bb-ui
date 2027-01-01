@@ -20,6 +20,7 @@
 - A large block button takes its side padding from the metrics.
 - `TreeRow`'s chevron tells a screen reader when it has the keyboard focus.
 - A `Pressable` with a `semanticLabel` tells a screen reader when it has the focus; `Hover.onFocusChanged` reports it.
+- `AnchoredList` on the web mounts only the rows near the view, and has `initialIndex`, `initialY`, `onTopIndexChanged` and the whole of its controller.
 - Fixed: with an empty composer, typing 1, 2 or 3 in another text field, such as a question's own answer, decided the waiting approval.
 
 ## 0.52.1

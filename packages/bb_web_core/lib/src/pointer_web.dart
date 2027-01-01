@@ -25,7 +25,15 @@ extension type _Event(JSObject _) implements JSObject {
   external _Element? get relatedTarget;
   external void preventDefault();
   external void stopPropagation();
+  external void stopImmediatePropagation();
   external bool? get shiftKey;
+  external bool? get ctrlKey;
+  external bool? get altKey;
+  external bool? get metaKey;
+  external String get code;
+  external bool getModifierState(String key);
+  external bool get cancelBubble;
+  external _Element? get target;
   external bool? get isComposing;
 }
 
@@ -36,7 +44,11 @@ extension type _Element(JSObject _) implements JSObject {
   external _Element? get firstElementChild;
   external _Rect getBoundingClientRect();
   external bool contains(JSObject? other);
+  external bool matches(String selectors);
   external String? getAttribute(String name);
+  external _Element? closest(String selectors);
+  external bool dispatchEvent(JSObject event);
+  external JSArray<_Element>? bbFocused;
   external _Read? bbRead;
   external _Element? bbShows;
   external bool? bbSeen;
@@ -177,7 +189,10 @@ external double get pixelRatio;
 
 /// Tells [handler] of every key until what is returned is called.
 void Function() everyKey(void Function(Object event) handler) {
-  final heard = ((_Event e) => handler(e as JSObject)).toJS;
+  // A key passed on to the focus scope has been heard here already.
+  final heard = ((_Event e) {
+    if (!_passed(e as JSObject)) handler(e as JSObject);
+  }).toJS;
   _on('keydown', heard, true);
   _on('keyup', heard, true);
   return () {
@@ -500,24 +515,234 @@ void follow(Drag drag, Object event) {
   _on('pointercancel', up);
 }
 
-/// Whether Shift was held at the last key asked about.
-var shiftHeld = false;
+/// The modifiers held at the last key asked about.
+var shiftHeld = false, controlHeld = false, altHeld = false, metaHeld = false;
+
+/// Whether the key is typed into a field or other text that is edited.
+bool typing(Object? event) {
+  // Nothing is typed where the focus is not.
+  if (_passed(event! as JSObject)) return false;
+  final at = _Event(event as JSObject).target;
+  return at != null &&
+      at.matches(
+        'textarea,[contenteditable]:not([contenteditable=false]),'
+        'input:not([type=range],[type=checkbox],[type=radio],[type=button],'
+        '[type=submit],[type=reset],[type=color],[type=file],[type=image])',
+      );
+}
+
+/// Keeps a handled key from the widgets around, and leaves it to the browser.
+void keyKept(Object? event) => _Event(event! as JSObject).stopPropagation();
+
+bool keyStopped(Object? event) => _Event(event! as JSObject).cancelBubble;
+
+/// Keeps a key from the page, and lets the widgets around still hear it.
+void keyHeld(Object? event) {
+  (event! as JSObject).setProperty('bbHeld'.toJS, true.toJS);
+  if (_holding) return;
+  _holding = true;
+  _on(
+    'keydown',
+    ((_Event e) {
+      if ((e as JSObject).has('bbHeld')) e.preventDefault();
+    }).toJS,
+  );
+}
+
+var _holding = false;
+
+/// Tells [run] each time the window loses the keyboard.
+void onLeft(void Function() run) => _on('blur', ((JSAny _) => run()).toJS);
 
 bool composing(Object? event) =>
     _Event(event! as JSObject).isComposing ?? false;
 
 KeyEvent? keyOf(Object? event) {
   final e = _Event(event! as JSObject);
+  // Windows says AltGr as Control and Alt, which it is not.
+  final graph = e.getModifierState('AltGraph');
   shiftHeld = e.shiftKey ?? false;
-  final name = e.key;
-  final key = LogicalKeyboardKey(name.length == 1 ? name.toLowerCase() : name);
-  final character = name.length == 1 ? name : null;
+  controlHeld = !graph && (e.ctrlKey ?? false);
+  altHeld = !graph && (e.altKey ?? false);
+  metaHeld = e.metaKey ?? false;
+  final key = LogicalKeyboardKey(_named(e.key, e.code));
+  final character = e.key.length == 1 ? e.key : null;
   if (e.type == 'keyup') return KeyUpEvent(key, character);
   return e.repeat
       ? KeyRepeatEvent(key, character)
       : KeyDownEvent(key, character);
 }
 
+const _marked = {
+  'Slash': '/',
+  'Comma': ',',
+  'Period': '.',
+  'Minus': '-',
+  'Equal': '=',
+  'BracketLeft': '[',
+  'BracketRight': ']',
+};
+
+/// Flutter's name of the key: which one it is, not what it types with Shift.
+String _named(String key, String code) {
+  if (const {'Shift', 'Control', 'Alt', 'Meta'}.contains(key)) return code;
+  if (code.startsWith('Numpad') &&
+      (key == 'Enter' || RegExp(r'^\d$').hasMatch(key)))
+    return code;
+  if (shiftHeld || altHeld) {
+    if (code.startsWith('Digit')) return code.substring(5);
+    if (_marked[code] case final mark?) return mark;
+    // Alt makes other characters of the letters on some systems.
+    if (altHeld && code.startsWith('Key') && !RegExp('[a-zA-Z]').hasMatch(key))
+      return code.substring(3).toLowerCase();
+  }
+  return key.length == 1 ? key.toLowerCase() : key;
+}
+
 void keyTaken(Object? event) => _Event(event! as JSObject)
   ..preventDefault()
   ..stopPropagation();
+
+/// A press that dragged to select text presses nothing: no click of it gets
+/// past here.
+void dragsPressNothing() {
+  var x = 0.0, y = 0.0, selected = false;
+  _on(
+    'pointerdown',
+    ((_Event e) {
+      x = e.clientX;
+      y = e.clientY;
+      selected = false;
+    }).toJS,
+    true,
+  );
+  _on('selectionchange', ((JSAny _) => selected = true).toJS, true);
+  _on(
+    'click',
+    ((_Event e) {
+      // A key's click has no pointer behind it.
+      if (e.detail == 0 || !selected) return;
+      if ((e.clientX - x).abs() < 4 && (e.clientY - y).abs() < 4) return;
+      final selection = _selection();
+      if (selection == null || selection.isCollapsed) return;
+      if (!selection.containsNode(e.target! as JSObject, true)) return;
+      e
+        ..preventDefault()
+        ..stopImmediatePropagation();
+    }).toJS,
+    true,
+  );
+}
+
+@JS('getSelection')
+external _Selection? _selection();
+
+extension type _Selection(JSObject _) implements JSObject {
+  external bool get isCollapsed;
+  external bool containsNode(JSObject node, bool partly);
+}
+
+bool _passed(JSObject event) => event.has('bbPassed');
+
+/// While nothing has the focus, Flutter's keys go to the scope of the route on
+/// top: to what had the focus there last, or to the scope itself. The browser
+/// gives them to the page, so they are passed on from here.
+void keysToScope() {
+  _on(
+    'focusin',
+    ((_Event e) {
+      final at = e.target;
+      final scope = at?.closest('[data-scope]');
+      if (at == null || scope == null || at == scope) return;
+      scope.bbFocused = [
+        for (final one in _heldIn(scope))
+          if (one != at && one.isConnected) one,
+        at,
+      ].toJS;
+    }).toJS,
+    true,
+  );
+  void pass(_Event e) {
+    final at = e.target;
+    if (at == null || _passed(e as JSObject) || (e.isComposing ?? false))
+      return;
+    // Only where nothing in a route has the focus: on the page, or on a dialog.
+    if (at != _root && at != _page && !at.matches('[data-route]')) return;
+    final to = _scopeTarget();
+    if (to == null || to == at) return;
+    final again = _KeyEvent(e.type, e as JSObject);
+    (again as JSObject).setProperty('bbPassed'.toJS, true.toJS);
+    e.stopPropagation();
+    if (!to.dispatchEvent(again) || (e as JSObject).has('bbHeld')) {
+      e.preventDefault();
+    }
+  }
+
+  _on('keydown', pass.toJS, true);
+  _on('keyup', pass.toJS, true);
+}
+
+/// Forgets that [element] had the focus: it was taken from it on purpose.
+void forgetFocus(Object element) {
+  final at = _Element(element as JSObject);
+  final scope = at.closest('[data-scope]');
+  if (scope == null) return;
+  scope.bbFocused = [
+    for (final one in _heldIn(scope))
+      if (one != at) one,
+  ].toJS;
+}
+
+List<_Element> _heldIn(_Element scope) => scope.bbFocused?.toDart ?? const [];
+
+/// The element the scope on top hears keys at.
+_Element? _scopeTarget() {
+  final all = _everyAll('[data-scope]');
+  _Element? page, over;
+  for (var i = 0; i < all.length; i++) {
+    final scope = all.item(i);
+    if (scope.closest('[inert],[data-keep]') != null ||
+        _style(scope).visibility == 'hidden')
+      continue;
+    // A dialog or a menu is before every page.
+    if (scope.closest('[data-route]') == null) {
+      page = scope;
+    } else {
+      over = scope;
+    }
+  }
+  final scope = over ?? page;
+  if (scope == null) return null;
+  for (final one in _heldIn(scope).reversed) {
+    if (one.isConnected &&
+        scope.contains(one as JSObject) &&
+        one.closest('[inert]') == null &&
+        _style(one).visibility != 'hidden')
+      return one;
+  }
+  return scope;
+}
+
+@JS('KeyboardEvent')
+extension type _KeyEvent._(JSObject _) implements JSObject {
+  external _KeyEvent(String type, JSObject like);
+}
+
+@JS('document.documentElement')
+external _Element get _root;
+@JS('document.body')
+external _Element get _page;
+@JS('document.querySelectorAll')
+external _Nodes _everyAll(String selectors);
+
+extension type _Nodes(JSObject _) implements JSObject {
+  external int get length;
+  external _Element item(int index);
+}
+
+@JS('getComputedStyle')
+external _Style _style(_Element element);
+
+extension type _Style(JSObject _) implements JSObject {
+  external String get visibility;
+}

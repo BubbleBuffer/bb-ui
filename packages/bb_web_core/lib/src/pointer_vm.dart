@@ -30,7 +30,15 @@ bool pointed(Object? event) => false;
 bool within(Object? event) => false;
 
 KeyEvent? keyOf(Object? event) => null;
-var shiftHeld = false;
+var shiftHeld = false, controlHeld = false, altHeld = false, metaHeld = false;
+bool typing(Object? event) => false;
+void keyKept(Object? event) {}
+bool keyStopped(Object? event) => false;
+void keyHeld(Object? event) {}
+void onLeft(void Function() run) {}
+void dragsPressNothing() {}
+void keysToScope() {}
+void forgetFocus(Object element) {}
 bool composing(Object? event) => false;
 
 /// Keeps a handled key from the page and from the widgets around.

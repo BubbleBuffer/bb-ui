@@ -35,9 +35,18 @@ async function open({ width = 1200, dark = false, still = false } = {}) {
   await tab.go(url, 0);
   for (let i = 0; i < 200 && !(await tab.js('document.getElementById("app").hasAttribute("data-ready")')); i++) await sleep(50);
   await sleep(500);
+  /** What [expression] gives once it gives something. */
+  tab.until = async (expression, otherwise) => {
+    for (const end = Date.now() + 20000; ;) {
+      const got = await tab.js(expression);
+      if (got) return got;
+      if (Date.now() > end) throw new Error(otherwise);
+      await sleep(50);
+    }
+  };
   /** Presses the control named [label] that is on top. */
   tab.press = async (label) => {
-    const at = await tab.js(`(() => {
+    const find = `(() => {
       const label = ${JSON.stringify(label)};
       const named = [...document.querySelectorAll('button,[role=button],[role=menuitem],[role=option]')].filter((e) => {
         const name = (e.getAttribute('aria-label') || e.innerText || '').trim().split('\\n')[0];
@@ -45,14 +54,15 @@ async function open({ width = 1200, dark = false, still = false } = {}) {
         e.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         const r = e.getBoundingClientRect();
         const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-        return !!hit && (e === hit || e.contains(hit) || hit.contains(e));
+        // Not an ancestor of it: a press there is not one on the control.
+        return !!hit && (e === hit || e.contains(hit));
       });
       const e = named[named.length - 1];
       if (!e) return null;
       const r = e.getBoundingClientRect();
       return [r.x + r.width / 2, r.y + r.height / 2];
-    })()`);
-    if (!at) throw new Error(`nothing to press named ${label}`);
+    })()`;
+    const at = await tab.until(find, `nothing to press named ${label}`);
     await tab.tap(...at);
     await sleep(250);
   };
@@ -207,6 +217,9 @@ try {
   // Nothing is left behind.
   await tab.send('Performance.enable');
   const left = async () => {
+    // Counted once every route closed is gone: one leaves when its way out has
+    // run, which no fixed time covers.
+    await tab.until(`!document.querySelector('dialog,[data-route]:not([data-overlay])')`, 'a route closed stays');
     await sleep(800);
     for (let i = 0; i < 3; i++) await tab.send('HeapProfiler.collectGarbage');
     const metrics = Object.fromEntries((await tab.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
@@ -224,6 +237,18 @@ try {
     await tab.esc();
     await tab.esc();
   };
+  // As in Flutter, what is behind a dialog on its way out takes a press at once.
+  await tab.press('Delete');
+  const behind = await tab.js(`(async () => {
+    const dialog = document.querySelector('dialog:modal');
+    const button = [...document.querySelectorAll('button')].find((e) => e.innerText.trim() === 'Rename');
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await new Promise(requestAnimationFrame);
+    const r = button.getBoundingClientRect();
+    return [dialog.isConnected, button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))];
+  })()`);
+  check(JSON.stringify(behind) === '[true,true]', 'what is behind a leaving dialog takes a press', JSON.stringify(behind));
+  await tab.until(`!document.querySelector('dialog')`, 'the dialog stays');
   await round();
   const before = await left();
   for (let i = 0; i < 20; i++) await round();
@@ -261,6 +286,7 @@ try {
   check(rename.scrolls > 0 && rename.cut <= 0 && rename.more === 0, 'the ring in a sheet is whole and nothing scrolls', JSON.stringify(rename));
   await narrow.esc();
   await narrow.press('Notify');
+  await narrow.until(`[...document.querySelectorAll('button')].some((e) => e.innerText.trim() === 'Undo')`, 'no toast');
   await sleep(600);
   const toast = await narrow.js(`(() => { const r = [...document.querySelectorAll('button')].find((e) => e.innerText.trim() === 'Undo').closest('[style*="max-width"], [class]').getBoundingClientRect(); const words = [...document.querySelectorAll('*')].find((e) => !e.children.length && e.textContent === 'Note saved').getBoundingClientRect(); return [words.left, innerWidth - r.right].map(Math.round); })()`);
   check(toast[0] >= 16 && toast[1] >= 16, 'a toast stays inside a narrow window', toast.join(' '));

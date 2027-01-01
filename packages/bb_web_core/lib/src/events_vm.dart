@@ -18,9 +18,6 @@ void keepTyping(Object? event) {}
 /// Takes the focus from the element an event came from.
 void leave(Object? event) {}
 
-/// The first and last child of a scrolling element that are in view.
-(int, int)? inView(Object? event) => null;
-
 void Function() watchReading(
   List<String> ids,
   double line,
@@ -43,9 +40,13 @@ bool reducedMotion() => false;
 void announce(String message) {}
 
 // The scroll views of a controller, and moving them.
-List<Object> scrollers(String mark) => const [];
+Object scrollerIn(Object element) => element;
+List<Object> sizedIn(Object element) => const [];
+void setScroll(Object element, double top) {}
+double? takeSet(Object element) => null;
 (double, double, double) scrollAt(Object element) => (0, 0, 0);
-void scrollTo(Object element, double offset) {}
+void scrollTo(Object element, double offset, {bool smooth = false}) {}
+void intoView(Object element, String block, {required bool smooth}) {}
 void scrollIntoBox(Object element, double top, double bottom) {}
 
 bool? byTouch() => null;

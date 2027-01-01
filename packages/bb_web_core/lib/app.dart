@@ -20,6 +20,7 @@ export 'core.dart'
         Provide,
         Scope,
         ScopeProvider,
+        ScrollHost,
         States,
         adopting,
         building,

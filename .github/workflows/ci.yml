@@ -370,6 +370,10 @@ jobs:
       - run: packages/bb_web_trial/tool/parity.sh "$RUNNER_TEMP/parity"
       - name: Screens, dialogs and menus driven as a person would
         run: node packages/bb_web_trial/check-screens.mjs "$RUNNER_TEMP/parity/pages"
+      - name: Long lists scrolled, jumped in and streamed into
+        run: node packages/bb_web_trial/check-lists.mjs "$RUNNER_TEMP/parity/pages"
+      - name: Selection and keyboard shortcuts
+        run: node packages/bb_web_trial/check-keys.mjs "$RUNNER_TEMP/parity/pages"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

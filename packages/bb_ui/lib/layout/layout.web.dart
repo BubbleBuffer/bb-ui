@@ -11,7 +11,13 @@ Widget webGap(BuildContext context, Gap gap) =>
 /// above is read before what it sits on, as in Flutter, and stays on top.
 Widget webOverhang(BuildContext context, Overhang overhang) {
   final stack = overhang.child! as Stack;
-  bool above(Widget child) => child is Positioned && (child.top ?? 0) < 0;
+  // A Positioned may come wrapped: an animation or a scope around it.
+  bool above(Widget child) => switch (child) {
+    Positioned() => (child.top ?? 0) < 0,
+    SingleChildRenderObjectWidget(:final child?) => above(child),
+    ProxyWidget(:final child) => above(child),
+    _ => false,
+  };
   return Stack(
     alignment: stack.alignment,
     fit: stack.fit,

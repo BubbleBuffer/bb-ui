@@ -16,19 +16,6 @@ extension type _Element(JSObject _) implements JSObject {
   external String? get type;
   external bool get isContentEditable;
   external void blur();
-  external double get scrollTop;
-  external int get clientHeight;
-  external _Children get children;
-}
-
-extension type _Children(JSObject _) implements JSObject {
-  external int get length;
-  external _Row item(int index);
-}
-
-extension type _Row(JSObject _) implements JSObject {
-  external int get offsetTop;
-  external int get offsetHeight;
 }
 
 /// The value of the field an event came from.
@@ -97,26 +84,6 @@ bool? byTouch() {
 
 /// Takes the focus from the element an event came from.
 void leave(Object? event) => (event as _Event).target.blur();
-
-/// The first and last child of a scrolling element that are in view. The
-/// element must be positioned, so its children measure from it.
-(int, int)? inView(Object? event) {
-  final list = (event as _Event).target;
-  final rows = list.children;
-  if (rows.length == 0) return null;
-  // The first row that ends below [y], or the last one.
-  int at(double y) {
-    var low = 0, high = rows.length - 1;
-    while (low < high) {
-      final middle = (low + high) ~/ 2;
-      final row = rows.item(middle);
-      row.offsetTop + row.offsetHeight > y ? high = middle : low = middle + 1;
-    }
-    return low;
-  }
-
-  return (at(list.scrollTop), at(list.scrollTop + list.clientHeight - 1));
-}
 
 extension type _Part(JSObject _) implements JSObject {
   external _Bounds getBoundingClientRect();
@@ -250,14 +217,6 @@ void announce(String message) {
   voice.textContent = message;
 }
 
-@JS('document.querySelectorAll')
-external _Found _all(String selectors);
-
-extension type _Found(JSObject _) implements JSObject {
-  external int get length;
-  external _Scroller item(int index);
-}
-
 extension type _Scroller(JSObject _) implements JSObject {
   external double get scrollTop;
   external set scrollTop(double value);
@@ -265,6 +224,15 @@ extension type _Scroller(JSObject _) implements JSObject {
   external int get scrollHeight;
   external _Box getBoundingClientRect();
   external _Scroller get parentElement;
+  external bool hasAttribute(String name);
+  external void scrollTo(JSObject options);
+  external void scrollIntoView(JSObject options);
+  external _Scroller? get firstElementChild;
+  external _Scroller? get nextElementSibling;
+  @JS('bbSet')
+  external double? get made;
+  @JS('bbSet')
+  external set made(double? top);
 }
 
 extension type _Box(JSObject _) implements JSObject {
@@ -272,33 +240,85 @@ extension type _Box(JSObject _) implements JSObject {
   external double get bottom;
 }
 
-/// The scroll views in the page that a controller marked [mark] has.
-List<Object> scrollers(String mark) {
-  final found = _all('[data-scroller="$mark"]');
-  return [for (var i = 0; i < found.length; i++) found.item(i)];
+/// The scroll view in [element], which stands for it: a list that is its own
+/// room is that, and in a room it is the box inside.
+Object scrollerIn(Object element) {
+  final at = element as _Scroller;
+  return at.hasAttribute('data-room') ? at.firstElementChild! : at;
 }
+
+/// What of a scroll view changes the sizes it tells of: itself and what is in
+/// it.
+List<Object> sizedIn(Object element) {
+  final found = <Object>[element];
+  for (
+    var child = (element as _Scroller).firstElementChild;
+    child != null;
+    child = child.nextElementSibling
+  ) {
+    found.add(child);
+  }
+  return found;
+}
+
+/// Scrolls [element] for the code, and notes where to: the `scroll` event that
+/// follows is then known not to be the person's.
+void setScroll(Object element, double top) {
+  final at = element as _Scroller;
+  at.scrollTop = top;
+  at.made = at.scrollTop;
+}
+
+/// Where the code put [element] since this was last asked.
+double? takeSet(Object element) {
+  final at = element as _Scroller;
+  final made = at.made;
+  if (made != null) at.made = null;
+  return made;
+}
+
+/// A scroll view's room, which it reaches a little past (`data-scroll`); a
+/// list that is its own room is that.
+_Scroller _room(_Scroller at) =>
+    at.hasAttribute('data-scroll') ? at.parentElement : at;
 
 /// How far it is scrolled, how high its room is and how far it goes.
 (double, double, double) scrollAt(Object element) {
   final at = element as _Scroller;
   return (
     at.scrollTop,
-    // Its room's height: at rest it reaches a little past it (`data-scroll`).
-    at.parentElement.clientHeight.toDouble(),
+    _room(at).clientHeight.toDouble(),
     (at.scrollHeight - at.clientHeight).toDouble(),
   );
 }
 
-void scrollTo(Object element, double offset) =>
-    (element as _Scroller).scrollTop = offset;
+void scrollTo(Object element, double offset, {bool smooth = false}) {
+  final at = element as _Scroller;
+  if (!smooth || reducedMotion()) {
+    setScroll(at, offset);
+    return;
+  }
+  at.scrollTo({'top': offset, 'behavior': 'smooth'}.jsify()! as JSObject);
+}
+
+/// Has the browser bring [element] to [block] of what scrolls around it.
+void intoView(Object element, String block, {required bool smooth}) =>
+    (element as _Scroller).scrollIntoView(
+      {
+            'block': block,
+            'inline': 'nearest',
+            'behavior': smooth ? 'smooth' : 'auto',
+          }.jsify()!
+          as JSObject,
+    );
 
 /// Scrolls as little as shows what is from [top] to [bottom] of the window.
 void scrollIntoBox(Object element, double top, double bottom) {
   final at = element as _Scroller;
-  final box = at.parentElement.getBoundingClientRect();
+  final box = _room(at).getBoundingClientRect();
   if (top < box.top) {
-    at.scrollTop += top - box.top;
+    setScroll(at, at.scrollTop + top - box.top);
   } else if (bottom > box.bottom) {
-    at.scrollTop += bottom - box.bottom;
+    setScroll(at, at.scrollTop + bottom - box.bottom);
   }
 }
