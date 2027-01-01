@@ -15,4 +15,6 @@ export 'src/widgets.dart';
 export 'src/painting.dart';
 export 'src/path.dart' show Path, PathMetric, Tangent;
 export 'src/text.dart';
+export 'src/routes.dart';
+export 'src/transitions.dart';
 export 'src/ui.dart';

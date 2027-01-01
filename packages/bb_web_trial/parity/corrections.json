@@ -164,6 +164,14 @@
     "why": "Same words: the space where the line wraps begins the next line in Flutter, and the browser leaves it out."
   },
   {
+    "component": "SelectButton",
+    "case": "compact",
+    "frames": ["2:tap option-Large"],
+    "node": "Medium",
+    "semantics": {"focused": true},
+    "why": "Accepted difference: the sheet is the browser's dialog, which gives the focus back to the button that opened it."
+  },
+  {
     "component": "WikiColumns",
     "case": "narrow",
     "frames": ["1:tap label:Pages"],
@@ -206,5 +214,65 @@
     "node": "Guides",
     "semantics": {"focused": true},
     "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
-  }
+  },
+ {
+  "component": "DialogButtons",
+  "case": "even",
+  "frames": [
+   "1:tap save"
+  ],
+  "node": "Save the page",
+  "semantics": {
+   "focused": true
+  },
+  "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+ },
+ {
+  "component": "DialogStack",
+  "case": "as-tall-as-its-parts",
+  "frames": [
+   "1:tap done"
+  ],
+  "node": "Done",
+  "semantics": {
+   "focused": true
+  },
+  "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+ },
+ {
+  "component": "DialogStack",
+  "case": "body-gives-way",
+  "frames": [
+   "1:tap done"
+  ],
+  "node": "Done",
+  "semantics": {
+   "focused": true
+  },
+  "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+ },
+ {
+  "component": "MobileNavigationGesture",
+  "case": "content-as-it-is",
+  "frames": [
+   "1:tap open"
+  ],
+  "node": "Open",
+  "semantics": {
+   "focused": true
+  },
+  "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+ },
+ {
+  "component": "MenuItem",
+  "case": "closes-menu",
+  "frames": [
+   "1:tap closes"
+  ],
+  "node": "Closes",
+  "semantics": {
+   "focused": true
+  },
+  "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+ }
 ]

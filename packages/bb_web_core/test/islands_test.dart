@@ -23,6 +23,12 @@ Widget column(BuildContext context) => const Column(
   children: [Text('a line')],
 );
 
+class Placed extends StatelessWidget {
+  const Placed({super.key});
+  @override
+  Widget build(BuildContext context) => const Positioned.fill(child: Text('a'));
+}
+
 Widget looks(BuildContext context) =>
     Text('${context.findAncestorWidgetOfExactType<Level>()?.level}');
 
@@ -102,6 +108,26 @@ void main() {
       () => write(() => const Level(3, child: Builder(builder: looks))),
       _naming('looks for Level'),
     );
+  });
+
+  test('a stack whose children are placed by their own widgets is tall', () {
+    // In a column of two, where the box is not one that fills the window.
+    final html = write(
+      () => const Column(
+        children: [
+          Text('above'),
+          SizedBox(
+            height: 200,
+            child: Padding(
+              padding: EdgeInsets.all(1),
+              child: Stack(children: [Placed()]),
+            ),
+          ),
+        ],
+      ),
+    );
+    final stack = RegExp('class="([^"]*)" data-stack').firstMatch(html)![1]!;
+    expect(RegExp('\\.$stack\\{[^}]*flex-grow:1').hasMatch(html), isTrue);
   });
 
   test('a stretching column in a loose stack takes its width', () {

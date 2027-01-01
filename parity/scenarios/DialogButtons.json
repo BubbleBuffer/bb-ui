@@ -1,0 +1,50 @@
+{
+  "component": "DialogButtons",
+  "cases": [
+    {
+      "name": "row",
+      "stage": [420, 140],
+      "themes": ["light", "dark"],
+      "child": {
+        "DialogButtons": {
+          "leading": { "Pressable": { "key": "reset", "label": "Reset", "intent": "Reset" } },
+          "children": [
+            { "Pressable": { "key": "cancel", "label": "Cancel", "intent": "Cancel" } },
+            { "Pressable": { "key": "save", "label": "Save", "intent": "Save" } }
+          ]
+        }
+      },
+      "steps": [{ "key": "Tab" }, { "key": "Tab" }, { "key": "Enter" }]
+    },
+    {
+      "name": "even",
+      "stage": [420, 140],
+      "themes": ["light"],
+      "child": {
+        "DialogButtons": {
+          "row": "even",
+          "children": [
+            { "Pressable": { "key": "cancel", "label": "Cancel", "intent": "Cancel", "border": true } },
+            { "Pressable": { "key": "save", "label": "Save the page", "intent": "Save", "border": true } }
+          ]
+        }
+      },
+      "steps": [{ "tap": "save" }]
+    },
+    {
+      "name": "stacked",
+      "stage": [240, 260],
+      "themes": ["light"],
+      "child": {
+        "DialogButtons": {
+          "leading": { "Pressable": { "key": "reset", "label": "Reset all", "intent": "Reset", "border": true } },
+          "children": [
+            { "Pressable": { "key": "cancel", "label": "Keep it as it was", "intent": "Cancel", "border": true } },
+            { "Pressable": { "key": "save", "label": "Save the page", "intent": "Save", "border": true } }
+          ]
+        }
+      },
+      "steps": [{ "key": "Tab" }, { "key": "Enter" }]
+    }
+  ]
+}

@@ -39,6 +39,18 @@ final reset = [
   // Read, not seen.
   '@layer r{.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}',
   '@layer r{[data-tight]>*{flex-grow:1}}',
+  // A focus ring painted just outside a box is not to be cut by the scroll
+  // view around it, or to give it something to scroll to: a scroll view
+  // reaches 4px past its room, as long as it has nothing to scroll. Once it
+  // has, it is just its room, and cuts there as Flutter's does. What reaches
+  // out of the room is only painted, so nothing around it gets more to scroll.
+  // A browser without scroll-driven animations keeps the reach.
+  '@layer r{[data-room]{contain:layout}}',
+  '@layer r{[data-scroll]{overflow:auto;margin:-4px;padding:4px;scroll-padding:4px;outline-offset:-4px;'
+      'animation:bbmore 1ms linear both!important;animation-timeline:scroll(self)!important}'
+      '@keyframes bbmore{from,to{margin:0;padding:0;scroll-padding:0;outline-offset:0}}}',
+  // What is placed in a box is no wider than it, whatever is in it.
+  '@layer r{[data-offer]>*{max-width:100%}}',
   // A box that is none hands on what it was told.
   '@layer r{[data-through]>*{flex-grow:inherit}}',
   '@layer r{[data-stack]>*{grid-area:1/1}}',

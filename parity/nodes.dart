@@ -14,6 +14,7 @@ import 'package:bb_ui/chat/transcript/code_block.dart';
 import 'package:bb_ui/chat/transcript/markdown.dart';
 import 'package:bb_ui/chat/transcript/messages.dart';
 import 'package:bb_ui/chat_model/items.dart';
+import 'package:bb_ui/dialogs/dialog_stack.dart';
 import 'package:bb_ui/layout/width_rows.dart';
 import 'package:bb_ui/pages/page_data.dart';
 import 'package:bb_ui/pages/page_parts.dart';
@@ -203,6 +204,16 @@ final Map<String, SharedNode> sharedNodes = {
     c,
     (c) => CodeBlock(_str(p, 'code')!, language: _str(p, 'language')),
   ),
+  'DialogButtons': (c, p, host) => DialogButtons(
+    row: _enum(DialogRow.values, p, 'row', DialogRow.end),
+    leading: _child(c, p, 'leading', host),
+    children: _children(c, p, host),
+  ),
+  'DialogStack': (c, p, host) => DialogStack(
+    head: host.child(c, p['head']),
+    body: host.child(c, p['body']),
+    foot: host.child(c, p['foot']),
+  ),
   'Gap': (c, p, host) => Gap(_num(p, 'extent')!),
   'Icon20': (c, p, host) => Icon20(
     _ico(p, 'icon')!,
@@ -244,6 +255,11 @@ final Map<String, SharedNode> sharedNodes = {
     onHold: () => host.log('onHold'),
     onStroke: () => host.log('onStroke'),
     onLetGo: () => host.log('onLetGo'),
+    child: host.child(c, p['child']),
+  ),
+  'MobileNavigationGesture': (c, p, host) => MobileNavigationGesture(
+    onUpdate: (_) => host.log('onUpdate'),
+    onEnd: (_) => host.log('onEnd'),
     child: host.child(c, p['child']),
   ),
   'Overhang': (c, p, host) => Overhang(

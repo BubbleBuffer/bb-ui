@@ -166,6 +166,9 @@ class DragUpdateDetails {
   final double? primaryDelta;
 }
 
+typedef GestureDragUpdateCallback = void Function(DragUpdateDetails details);
+typedef GestureDragEndCallback = void Function(DragEndDetails details);
+
 class DragEndDetails {
   const DragEndDetails({
     this.velocity = Velocity.zero,
@@ -231,9 +234,17 @@ class RenderBox extends RenderObject {
   Offset globalToLocal(Offset point) =>
       _dom == null ? point : boxLocal(_dom!, point);
 
-  /// Only the scale: what turned or moved the box is in [localToGlobal].
-  Matrix4 getTransformTo(RenderObject? ancestor) =>
-      Matrix4.scaled(_dom == null ? 1 : boxScale(_dom!));
+  /// Where in the window it is painted, and at what scale: what turned the box
+  /// is in [localToGlobal].
+  Matrix4 getTransformTo(RenderObject? ancestor) {
+    final at = _dom;
+    if (at == null) return Matrix4.identity();
+    final corner = boxGlobal(at, Offset.zero);
+    return Matrix4.scaled(boxScale(at))
+      ..x = corner.dx
+      ..y = corner.dy;
+  }
+
   Offset localToGlobal(Offset point) =>
       _dom == null ? point : boxGlobal(_dom!, point);
 
@@ -256,6 +267,7 @@ class LogicalKeyboardKey {
   static const space = LogicalKeyboardKey(' ');
   static const escape = LogicalKeyboardKey('Escape');
   static const tab = LogicalKeyboardKey('Tab');
+  static const f6 = LogicalKeyboardKey('F6');
   static const backspace = LogicalKeyboardKey('Backspace');
   static const delete = LogicalKeyboardKey('Delete');
   static const home = LogicalKeyboardKey('Home');

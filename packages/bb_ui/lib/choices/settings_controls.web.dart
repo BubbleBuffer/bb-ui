@@ -1,6 +1,7 @@
 // Toggle on the web: the same pill and thumb, moved by a CSS transition with
 // an overshoot in place of the spring. SelectButton: the same button, and its
-// menu as a popover of the browser's top layer.
+// menu as a popover of the browser's top layer, or in a compact window the
+// kit's sheet.
 import 'package:bb_web_core/web.dart';
 import 'package:flutter/widgets.dart';
 
@@ -12,6 +13,7 @@ import '../menus/menu.dart';
 import '../layout/layout.dart';
 import '../status/spinner.dart';
 import '../tokens.dart';
+import 'select_sheet.dart';
 import 'settings_controls.dart';
 
 /// About the path of the kit's spring.
@@ -125,8 +127,30 @@ class _WebSelectState extends State<_WebSelect> {
         : select.labelOf(current) as String;
     final height = ((select.size as ControlSize?) ?? ControlSize.sm).height;
     final header = select.menuHeader as String?;
+    // In a compact window the options are the kit's sheet, as in Flutter.
+    final compact = context.windowSizeClass.isCompact;
+    Future<Intent?> inSheet(BuildContext surface) async {
+      final Object? picked = await showSelectSheet<Object?>(
+        surface,
+        header: header ?? select.title as String?,
+        options: options,
+        labelOf: (option) => select.labelOf(option) as String,
+        detailOf: (option) {
+          final detail = select.detailOf == null
+              ? null
+              : select.detailOf(option) as String?;
+          return detail == null || detail.isEmpty ? null : detail;
+        },
+        value: current,
+      );
+      return picked == null || picked == current
+          ? null
+          : select.intent(picked) as Intent;
+    }
+
     final trigger = Pressable(
       intent: can ? Run(() {}) : const Run(null),
+      choose: compact ? inSheet : null,
       control: SelectButton,
       controlKey: select.key as Key?,
       isValue: true,
@@ -201,7 +225,8 @@ class _WebSelectState extends State<_WebSelect> {
     return Dom(
       css: {'anchor-name': '--$_id'},
       children: [
-        PopoverInvoker(id: _id, child: trigger),
+        // No target is an empty one: the page as written may name the menu.
+        PopoverInvoker(id: compact ? '' : _id, child: trigger),
         Dom(
           attrs: {
             'popover': 'auto',

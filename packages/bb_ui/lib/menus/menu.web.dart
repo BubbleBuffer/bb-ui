@@ -1,12 +1,22 @@
-// A menu row on the web is the list row; there is no route for it to close.
+// A menu row on the web is the list row, without following the pointer.
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
 import '../lists/list_row.dart';
 import 'menu.dart';
 
 Widget webMenuItem(BuildContext context, MenuItem item) {
-  if (item.closesMenu) throw UnsupportedError('MenuItem.closesMenu');
   if (item.onHover != null) throw UnsupportedError('MenuItem.onHover');
+  VoidCallback Function(VoidCallback handler)? wrap;
+  if (item.closesMenu &&
+      item.intent is! PickIntent<Object?> &&
+      ModalRoute.of(context) is PopoverRoute) {
+    final navigator = Navigator.of(context);
+    wrap = (handler) => () {
+      navigator.pop();
+      handler();
+    };
+  }
   return ListRow(
     label: item.label,
     intent: item.intent,
@@ -21,5 +31,6 @@ Widget webMenuItem(BuildContext context, MenuItem item) {
     controlKey: item.key,
     enabled: item.enabled,
     firstLine: item.firstLine,
+    wrapHandler: wrap,
   );
 }

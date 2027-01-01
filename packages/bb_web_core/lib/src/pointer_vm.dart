@@ -30,6 +30,8 @@ bool pointed(Object? event) => false;
 bool within(Object? event) => false;
 
 KeyEvent? keyOf(Object? event) => null;
+var shiftHeld = false;
+bool composing(Object? event) => false;
 
 /// Keeps a handled key from the page and from the widgets around.
 void keyTaken(Object? event) {}

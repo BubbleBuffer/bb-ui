@@ -19,6 +19,7 @@ export 'core.dart'
         Part,
         Provide,
         Scope,
+        ScopeProvider,
         States,
         adopting,
         building,

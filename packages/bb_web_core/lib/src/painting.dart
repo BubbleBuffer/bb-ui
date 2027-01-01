@@ -399,6 +399,19 @@ class BoxConstraints {
   bool get hasBoundedWidth => maxWidth.isFinite;
   bool get hasBoundedHeight => maxHeight.isFinite;
   Size get biggest => Size(maxWidth, maxHeight);
+  BoxConstraints loosen() =>
+      BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight);
+  BoxConstraints copyWith({
+    double? minWidth,
+    double? maxWidth,
+    double? minHeight,
+    double? maxHeight,
+  }) => BoxConstraints(
+    minWidth: minWidth ?? this.minWidth,
+    maxWidth: maxWidth ?? this.maxWidth,
+    minHeight: minHeight ?? this.minHeight,
+    maxHeight: maxHeight ?? this.maxHeight,
+  );
   double constrainWidth([double w = double.infinity]) =>
       math.min(maxWidth, math.max(minWidth, w));
   double constrainHeight([double h = double.infinity]) =>
@@ -611,11 +624,23 @@ abstract class Curve {
 
   /// Where the curve is at [t], for an animation the script runs.
   double transform(double t);
+
+  /// The same way, taken from its end.
+  Curve get flipped => _Flipped(this);
+}
+
+class _Flipped extends Curve {
+  const _Flipped(this.of);
+  final Curve of;
+  @override
+  double transform(double t) => 1 - of.transform(1 - t);
 }
 
 class Cubic extends Curve {
   const Cubic(this.a, this.b, this.c, this.d);
   final double a, b, c, d;
+  @override
+  Cubic get flipped => Cubic(1 - c, 1 - d, 1 - a, 1 - b);
   @override
   double transform(double t) {
     double at(double p, double q, double m) =>
@@ -733,10 +758,20 @@ class SpringSimulation extends Simulation {
 /// Only moves a box, or says at what scale one is shown: the two transforms the
 /// kit's boxes use.
 class Matrix4 {
-  const Matrix4.translationValues(this.x, this.y, double z) : scale = 1;
-  const Matrix4.scaled(this.scale) : x = 0, y = 0;
+  Matrix4.translationValues(this.x, this.y, double z) : scale = 1;
+  Matrix4.scaled(this.scale) : x = 0, y = 0;
   Matrix4.identity() : x = 0, y = 0, scale = 1;
-  final double x, y, scale;
+  double x, y, scale;
+
+  /// Turns it into what undoes it; 0 where nothing does.
+  double invert() {
+    if (scale == 0) return 0;
+    scale = 1 / scale;
+    x *= -scale;
+    y *= -scale;
+    return 1 / scale;
+  }
+
   double getMaxScaleOnAxis() => scale;
   String get css => 'translate(${px(x)},${px(y)})';
 }

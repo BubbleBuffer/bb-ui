@@ -19,6 +19,7 @@
 - On a raised face the hover and press tints lie on its own colour.
 - A large block button takes its side padding from the metrics.
 - `TreeRow`'s chevron tells a screen reader when it has the keyboard focus.
+- A `Pressable` with a `semanticLabel` tells a screen reader when it has the focus; `Hover.onFocusChanged` reports it.
 
 ## 0.52.1
 

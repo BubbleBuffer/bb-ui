@@ -101,11 +101,52 @@ class VNode {
   /// Asked once the subtree is settled, and then kept until something below
   /// it is replaced.
   bool get talls => _talls ??=
-      tall ||
-      !css.containsKey('height') &&
-          !css.containsKey('aspect-ratio') &&
-          children.any((c) => c.talls);
-  bool get fills => _fills ??= fill || passes && children.any((c) => c.fills);
+      // What is placed takes no room of its parent, so none is asked for it.
+      css['position'] != 'absolute' &&
+      (tall ||
+          _placedOnly ||
+          !css.containsKey('height') &&
+              !css.containsKey('aspect-ratio') &&
+              children.any((c) => c.talls));
+  bool get fills =>
+      _fills ??= fill || _placedOnly || passes && children.any((c) => c.fills);
+
+  /// A stack of nothing but placed children is as large as it may be, whatever
+  /// widgets stand between it and their places.
+  bool get _placedOnly =>
+      attrs.containsKey('data-stack') &&
+      children.isNotEmpty &&
+      children.every((c) => c.css['position'] == 'absolute');
+
+  /// The most a box that fills can be, in pixels, where a bound inside it says
+  /// so: the bound and the padding around it. Null where nothing bounds it.
+  num? get widest {
+    final own = css['max-width'];
+    if (own != null) return _pixels(own);
+    if (fill || !passes || css['flex-direction'] == 'row') return null;
+    VNode? only;
+    for (final child in children) {
+      // What is placed takes no room.
+      if (child.css['position'] == 'absolute') continue;
+      if (only != null) return null;
+      only = child;
+    }
+    final inner = only?.widest;
+    if (inner == null) return null;
+    // `padding` as CSS has it: all; or upright and across; or top, across,
+    // bottom; or top, right, bottom, left.
+    final sides = css['padding']?.split(' ');
+    if (sides == null) return inner;
+    final right = _pixels(sides[sides.length > 1 ? 1 : 0]);
+    final left = sides.length > 3 ? _pixels(sides[3]) : right;
+    return right == null || left == null ? null : inner + left + right;
+  }
+
+  static num? _pixels(String length) => length == '0'
+      ? 0
+      : length.endsWith('px')
+      ? num.tryParse(length.substring(0, length.length - 2))
+      : null;
   bool? _talls, _fills;
   void forget() => _talls = _fills = null;
 

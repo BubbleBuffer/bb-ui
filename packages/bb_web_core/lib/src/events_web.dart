@@ -249,3 +249,56 @@ void announce(String message) {
   }
   voice.textContent = message;
 }
+
+@JS('document.querySelectorAll')
+external _Found _all(String selectors);
+
+extension type _Found(JSObject _) implements JSObject {
+  external int get length;
+  external _Scroller item(int index);
+}
+
+extension type _Scroller(JSObject _) implements JSObject {
+  external double get scrollTop;
+  external set scrollTop(double value);
+  external int get clientHeight;
+  external int get scrollHeight;
+  external _Box getBoundingClientRect();
+  external _Scroller get parentElement;
+}
+
+extension type _Box(JSObject _) implements JSObject {
+  external double get top;
+  external double get bottom;
+}
+
+/// The scroll views in the page that a controller marked [mark] has.
+List<Object> scrollers(String mark) {
+  final found = _all('[data-scroller="$mark"]');
+  return [for (var i = 0; i < found.length; i++) found.item(i)];
+}
+
+/// How far it is scrolled, how high its room is and how far it goes.
+(double, double, double) scrollAt(Object element) {
+  final at = element as _Scroller;
+  return (
+    at.scrollTop,
+    // Its room's height: at rest it reaches a little past it (`data-scroll`).
+    at.parentElement.clientHeight.toDouble(),
+    (at.scrollHeight - at.clientHeight).toDouble(),
+  );
+}
+
+void scrollTo(Object element, double offset) =>
+    (element as _Scroller).scrollTop = offset;
+
+/// Scrolls as little as shows what is from [top] to [bottom] of the window.
+void scrollIntoBox(Object element, double top, double bottom) {
+  final at = element as _Scroller;
+  final box = at.parentElement.getBoundingClientRect();
+  if (top < box.top) {
+    at.scrollTop += top - box.top;
+  } else if (bottom > box.bottom) {
+    at.scrollTop += bottom - box.bottom;
+  }
+}

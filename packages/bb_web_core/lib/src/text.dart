@@ -9,15 +9,55 @@ import 'painting.dart';
 import 'ui.dart';
 import 'widgets.dart' show TextScaler;
 
+class TextRange {
+  const TextRange({required this.start, required this.end});
+  static const empty = TextRange(start: -1, end: -1);
+  final int start, end;
+  bool get isValid => start >= 0 && end >= 0;
+  bool get isCollapsed => start == end;
+}
+
+class TextSelection {
+  const TextSelection({required this.baseOffset, required this.extentOffset});
+  const TextSelection.collapsed({required int offset})
+    : baseOffset = offset,
+      extentOffset = offset;
+  final int baseOffset, extentOffset;
+  int get start => math.min(baseOffset, extentOffset);
+  int get end => math.max(baseOffset, extentOffset);
+  bool get isValid => start >= 0;
+  bool get isCollapsed => baseOffset == extentOffset;
+}
+
+class TextEditingValue {
+  const TextEditingValue({
+    this.text = '',
+    this.selection = const TextSelection.collapsed(offset: -1),
+    this.composing = TextRange.empty,
+  });
+  final String text;
+  final TextSelection selection;
+  final TextRange composing;
+}
+
 class TextEditingController extends ChangeNotifier {
   TextEditingController({String? text}) : _text = text ?? '';
+  TextEditingController.fromValue(TextEditingValue value)
+    : _text = value.text,
+      selection = value.selection;
   String _text;
+
+  /// What is selected where the field first takes the focus.
+  TextSelection selection = const TextSelection.collapsed(offset: -1);
   String get text => _text;
   set text(String next) {
     if (next == _text) return;
     _text = next;
     notifyListeners();
   }
+
+  TextEditingValue get value =>
+      TextEditingValue(text: _text, selection: selection);
 
   void clear() => text = '';
 }
@@ -43,6 +83,8 @@ class TextInputType {
 class TextInputFormatter {
   const TextInputFormatter();
 }
+
+typedef InlineSpan = TextSpan;
 
 class TextSpan {
   const TextSpan({this.text, this.style, this.children});

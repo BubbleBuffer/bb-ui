@@ -246,6 +246,7 @@ class Pressable extends StatefulWidget {
 class _PressableState extends State<Pressable> {
   bool _hovered = false;
   bool _focused = false;
+  bool _hasFocus = false;
   final _presses = ValueNotifier(0);
   late final _runs = RunTracker()..addListener(_changed);
 
@@ -322,6 +323,12 @@ class _PressableState extends State<Pressable> {
       checked: widget.checked,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
+      // With its own label the surface's node for focus is left out with the
+      // rest below it, so the focus is said here.
+      focusable: widget.semanticLabel != null
+          ? enabled || (busy && handler != null)
+          : null,
+      focused: widget.semanticLabel != null ? _hasFocus : null,
       // Hover already supplies the tap action when child semantics are kept;
       // a second one would conflict and split the button into two nodes.
       onTap: enabled && widget.semanticLabel != null ? handler : null,
@@ -333,6 +340,9 @@ class _PressableState extends State<Pressable> {
         selected: widget.selected,
         onHoverChanged: _setHovered,
         onFocusHighlightChanged: _setFocused,
+        onFocusChanged: widget.semanticLabel == null
+            ? null
+            : (focus) => setState(() => _hasFocus = focus),
         radius: widget.radius,
         borderRadius: widget.borderRadius,
         padding: widget.padding,
