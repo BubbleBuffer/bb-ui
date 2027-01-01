@@ -245,28 +245,40 @@ class CallbackShortcuts extends StatelessWidget {
 class FocusableActionDetector extends StatelessWidget {
   const FocusableActionDetector({
     super.key,
+    this.enabled = true,
+    this.focusNode,
     this.shortcuts = const {},
     this.actions = const {},
     this.onShowFocusHighlight,
+    this.onFocusChange,
     required this.child,
   });
+  final bool enabled;
+  final FocusNode? focusNode;
   final Map<ShortcutActivator, Intent> shortcuts;
   final Map<Type, Action<Intent>> actions;
   final void Function(bool shown)? onShowFocusHighlight;
+  final void Function(bool focused)? onFocusChange;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Actions(
-    actions: actions,
+    actions: enabled ? actions : const {},
     child: Shortcuts(
-      shortcuts: shortcuts,
-      child: Dom(
-        attrs: const {'tabindex': '0'},
-        on: {
-          'focusin': (event) => onShowFocusHighlight?.call(focusVisible(event)),
-          'focusout': (event) => onShowFocusHighlight?.call(false),
-        },
-        children: [child],
+      shortcuts: enabled ? shortcuts : const {},
+      child: Focus(
+        focusNode: focusNode,
+        canRequestFocus: enabled,
+        // Takes the focus itself where nothing inside does.
+        onFocusChange: onFocusChange ?? (_) {},
+        child: Dom(
+          on: {
+            'focusin': (event) =>
+                onShowFocusHighlight?.call(enabled && focusVisible(event)),
+            'focusout': (event) => onShowFocusHighlight?.call(false),
+          },
+          children: [child],
+        ),
       ),
     ),
   );

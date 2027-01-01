@@ -15,6 +15,7 @@ import 'package:bb_ui/chat/transcript/markdown.dart';
 import 'package:bb_ui/chat/transcript/messages.dart';
 import 'package:bb_ui/chat_model/items.dart';
 import 'package:bb_ui/dialogs/dialog_stack.dart';
+import 'package:bb_ui/foundation/sliding_mark.dart';
 import 'package:bb_ui/layout/width_rows.dart';
 import 'package:bb_ui/pages/page_data.dart';
 import 'package:bb_ui/pages/page_parts.dart';
@@ -115,8 +116,27 @@ final Map<String, SharedNode> sharedNodes = {
   'Box': (c, p, host) => SizedBox(
     width: _num(p, 'width'),
     height: _num(p, 'height'),
+    child: switch (_num(p, 'padding')) {
+      null => _child(c, p, 'child', host),
+      final padding => Padding(
+        padding: EdgeInsets.all(padding),
+        child: _child(c, p, 'child', host),
+      ),
+    },
+  ),
+  'TouchArea': (c, p, host) => TouchArea(
+    minHeight: _num(p, 'minHeight')!,
+    minWidth: _num(p, 'minWidth') ?? 0,
+    reach: _bool(p, 'reach'),
+    inset: _num(p, 'inset') ?? 0,
     child: _child(c, p, 'child', host),
   ),
+  'ProgressBar': (c, p, host) => ProgressBar(
+    value: _num(p, 'value'),
+    semanticLabel: _str(p, 'semanticLabel'),
+    color: _color(c, p, 'color'),
+  ),
+  'SlidingMark': (c, p, host) => const _Marked(),
   // The theme of a page people read, which a page puts around its parts.
   'Page': (c, p, host) =>
       PageTheme(child: Builder(builder: (c) => host.child(c, p['child']))),
@@ -444,6 +464,40 @@ final Map<String, SharedNode> sharedNodes = {
 };
 
 /// A field that owns its controller and focus.
+/// Three choices with the kit's mark behind the chosen one.
+class _Marked extends StatefulWidget {
+  const _Marked();
+  @override
+  State<_Marked> createState() => _MarkedState();
+}
+
+class _MarkedState extends State<_Marked> {
+  var _index = 0;
+
+  @override
+  Widget build(BuildContext context) => SlidingMark(
+    index: _index,
+    count: 3,
+    decoration: BoxDecoration(color: context.colors.bgPressed),
+    builder: (context, keys) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (i, name) in ['One', 'Two', 'Three'].indexed)
+          KeyedSubtree(
+            key: keys[i],
+            child: Pressable(
+              intent: Run(() => setState(() => _index = i)),
+              semanticLabel: name,
+              control: SlidingMark,
+              padding: const EdgeInsets.all(Space.sm),
+              builder: (context, state) => _words(context, name),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
 class _Field extends StatefulWidget {
   const _Field(this.props, this.host);
   final Json props;

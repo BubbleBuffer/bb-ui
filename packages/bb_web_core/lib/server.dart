@@ -23,6 +23,8 @@ String _escape(String s) => s
     .replaceAll('<', '&lt;')
     .replaceAll('"', '&quot;');
 
+final _closesStyle = RegExp('</(?=style)', caseSensitive: false);
+
 const _empty = {'input', 'img', 'br', 'hr', 'source'};
 
 /// The words of [node], for the name of a heading that has none.
@@ -148,7 +150,15 @@ void _html(
   if (_empty.contains(node.tag)) return;
   // A line break right after the tag is not part of a textarea's text.
   if (area) out.write('\n${_escape(node.value ?? '')}');
-  if (node.text != null) out.write(_escape(node.text!));
+  if (node.text case final text?) {
+    // HTML reads no entities in a style element: its text is written as it is,
+    // only kept from closing the element early.
+    out.write(
+      node.tag == 'style'
+          ? text.replaceAll(_closesStyle, r'<\/')
+          : _escape(text),
+    );
+  }
   if (node.markup case final light?) {
     if (node.darkMarkup case final dark?) {
       String marked(String svg, String name, String id) =>

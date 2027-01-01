@@ -256,6 +256,21 @@ Function? partFor(Object subject) =>
       return null;
     });
 
+/// Elements with a [GlobalKey] somewhere below that a build left out: unmounted
+/// once the frame is over, unless another place took them first, as in Flutter.
+final _leaving = <Element>{};
+
+/// Nodes whose element went to another place in this frame: the page moves what
+/// shows them instead of making it anew.
+final carried = <VNode>{};
+
+void unmountLeft() {
+  for (final element in [..._leaving]) {
+    element.unmount();
+  }
+  _leaving.clear();
+}
+
 class Element implements BuildContext {
   Element(this._widget, this.parent)
     : depth = parent == null ? 0 : parent.depth + 1,
@@ -266,8 +281,11 @@ class Element implements BuildContext {
   Owner? owner;
 
   Widget _widget;
-  final Element? parent;
-  final int depth;
+  Element? parent;
+  int depth;
+
+  /// The node this showed before it was moved, until it is built in its place.
+  VNode? _from;
   State? state;
 
   /// The element that gives each inherited widget to this one.
@@ -473,7 +491,8 @@ class Element implements BuildContext {
   Element _at(Widget child, int slot) {
     final key = child.key;
     if (key != null)
-      return (_keyed ??= {})[(child.runtimeType, key)] ??= Element(child, this);
+      return (_keyed ??= {})[(child.runtimeType, key)] ??=
+          (key is GlobalKey ? _take(key, child) : null) ?? Element(child, this);
     while (_placed.length <= slot) {
       _placed.add(null);
     }
@@ -488,11 +507,69 @@ class Element implements BuildContext {
     return _placed[slot] = Element(child, this).._place = slot;
   }
 
+  /// The element that has [key] somewhere else, moved here with its state.
+  Element? _take(GlobalKey key, Widget child) {
+    final found = key._element;
+    if (!retained ||
+        found == null ||
+        found.unmounted ||
+        found.owner != owner ||
+        found._widget.runtimeType != child.runtimeType)
+      return null;
+    for (Element? e = this; e != null; e = e.parent) {
+      if (identical(e, found)) return null;
+    }
+    if (!_leaving.remove(found)) found.parent?._forget(found);
+    found
+      ..parent = this
+      .._moved();
+    if (found.node case final was?) {
+      carried.add(was..carried = true);
+      found._from = was;
+    }
+    return found;
+  }
+
+  void _forget(Element child) {
+    for (var i = 0; i < _placed.length; i++) {
+      if (identical(_placed[i], child)) _placed[i] = null;
+    }
+    _keyed?.removeWhere((_, e) => identical(e, child));
+    _aside?.remove(child);
+  }
+
+  /// Everything below is built again where it now stands: what it inherits, and
+  /// asked for, may be another.
+  void _moved() {
+    depth = parent!.depth + 1;
+    inherited = parent!.inherited;
+    dirty = true;
+    if (_dependencies case final from?) {
+      for (final element in from) {
+        element._dependents?.remove(this);
+      }
+      _dependencies = null;
+      _newValues = true;
+    }
+    _children((child) => child._moved());
+  }
+
+  bool get _holdsGlobal {
+    var found = _widget.key is GlobalKey;
+    if (!found) _children((child) => found = found || child._holdsGlobal);
+    return found;
+  }
+
   /// Unmounts and forgets each child [keep] is not true of.
   void _drop(bool Function(Element child) keep) {
     bool gone(Element child) {
       if (keep(child)) return false;
-      child.unmount();
+      if (retained && child._holdsGlobal) {
+        // Cut off, so that nothing it builds reaches what is still shown.
+        _leaving.add(child..parent = null);
+      } else {
+        child.unmount();
+      }
       return true;
     }
 
@@ -535,7 +612,12 @@ class Element implements BuildContext {
         }
       }
     }
-    return element._render(child, fresh);
+    final result = element._render(child, fresh);
+    if (element._from case final was?) {
+      element._from = null;
+      if (!identical(result, was)) carried.add(result..moved = was);
+    }
+    return result;
   }
 
   /// [child] at place [slot], or where the browser's slice of time is up, a
@@ -579,8 +661,24 @@ class Element implements BuildContext {
     if (next is InheritedWidget) provide(next);
     if (entering?.call(this, next) case final leave?)
       return leave(_make(old, next, fresh));
-    return _make(old, next, fresh);
+    // Where the page is written, or taken over, an error is the build's own.
+    if (!retained || adopting) return _make(old, next, fresh);
+    try {
+      final result = _make(old, next, fresh);
+      _failed = false;
+      return result;
+    } catch (error, stack) {
+      // Said once, until it builds again.
+      if (!_failed) print('Exception in build: $error\n$stack');
+      _failed = true;
+      // As in Flutter, an error box stands for what this one would show, and
+      // what was built on the way is dropped.
+      _stamp = ++_builds;
+      return child(const _ErrorBox());
+    }
   }
+
+  var _failed = false;
 
   VNode _make(Widget old, Widget next, bool fresh) {
     if (!_asked) {
@@ -646,6 +744,23 @@ class Element implements BuildContext {
     if (_widget.key case final GlobalKey key when identical(key._element, this))
       key._element = null;
   }
+}
+
+/// What stands where a build threw: a grey box, as Flutter's release builds
+/// show.
+class _ErrorBox extends NodeWidget {
+  const _ErrorBox();
+  @override
+  VNode render(Element element) => VNode(
+    'div',
+    attrs: {'data-error': ''},
+    css: {
+      'background-color': 'rgb(192 192 192 / 94%)',
+      'align-self': 'stretch',
+      'flex': '1 1 auto',
+      'min-height': '24px',
+    },
+  );
 }
 
 /// Whether the slice of time the browser builds in is up.

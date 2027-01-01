@@ -24,10 +24,10 @@ const compared = JSON.parse(fs.readFileSync(path.join(out, 'parity/compared.json
 const allThemes = ['light', 'dark', 'touch', 'pawth', 'pawth-dark'];
 // A switch, a link, a box that is ticked and an item of a menu are each a button
 // to the Flutter recorder, and so is a slider, which has a tap there. A picture
-// and a group that have a name are each a text.
+// a group and a progress bar that have a name are each a text.
 const controls = ['button', 'switch', 'link', 'checkbox', 'radio', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'slider', 'textbox', 'searchbox', 'DisclosureTriangle'];
 const roleOf = Object.fromEntries(controls.map((r) => [r, r.endsWith('box') && r !== 'checkbox' ? 'textbox' : 'button']));
-Object.assign(roleOf, { StaticText: 'text', image: 'text', group: 'text', navigation: 'text' });
+Object.assign(roleOf, { StaticText: 'text', image: 'text', group: 'text', navigation: 'text', progressbar: 'text' });
 
 /** As in packages/bb_web/parity/run.mjs: what a screen reader would stop at. */
 async function semantics(page) {

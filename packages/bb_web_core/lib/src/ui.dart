@@ -224,6 +224,18 @@ class Rect {
       );
   static const zero = Rect.fromLTRB(0, 0, 0, 0);
   static const largest = Rect.fromLTRB(-1e9, -1e9, 1e9, 1e9);
+  static Rect? lerp(Rect? a, Rect? b, double t) {
+    if (a == null && b == null) return null;
+    final from = a ?? Rect.zero, to = b ?? Rect.zero;
+    double at(double x, double y) => x + (y - x) * t;
+    return Rect.fromLTRB(
+      at(from.left, to.left),
+      at(from.top, to.top),
+      at(from.right, to.right),
+      at(from.bottom, to.bottom),
+    );
+  }
+
   final double left, top, right, bottom;
   Size get size => Size(width, height);
   double get shortestSide => math.min(width.abs(), height.abs());
@@ -288,6 +300,10 @@ class RRect {
       bottomLeft = radius;
   final Rect outerRect;
   final Radius topLeft, topRight, bottomRight, bottomLeft;
+  double get tlRadiusX => topLeft.x;
+  double get trRadiusX => topRight.x;
+  double get brRadiusX => bottomRight.x;
+  double get blRadiusX => bottomLeft.x;
   double get left => outerRect.left;
   double get top => outerRect.top;
   double get right => outerRect.right;

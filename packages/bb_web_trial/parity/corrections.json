@@ -274,5 +274,59 @@
    "focused": true
   },
   "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
- }
+ },
+  {
+    "component": "TouchArea",
+    "case": "around",
+    "frames": ["start", "1:tap wifi"],
+    "rects": { "Wi-Fi": [24, 24, 72, 48] },
+    "why": "Accepted difference: on the web the area around a control is the control's own hit area, which the comparison takes as its box; Flutter's node keeps the control's size and is reached from around it."
+  },
+  {
+    "component": "TouchArea",
+    "case": "around",
+    "frames": ["1:tap wifi"],
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "TouchArea",
+    "case": "a frame around the control",
+    "themes": ["light"],
+    "frames": ["start", "1:tapAt 2,24"],
+    "rects": { "Wi-Fi": [24, 24, 42, 48] },
+    "why": "Accepted difference: on the web the area around a control is the control's own hit area, which the comparison takes as its box; here it reaches the frame's inset past the control too."
+  },
+  {
+    "component": "TouchArea",
+    "case": "a frame around the control",
+    "themes": ["touch"],
+    "frames": ["start"],
+    "rects": { "Wi-Fi": [23, 28, 44, 48] },
+    "why": "Accepted difference: on the web the area around a control is the control's own hit area, which the comparison takes as its box; here it reaches the frame's inset past the control too."
+  },
+  {
+    "component": "SlidingMark",
+    "case": "moves",
+    "frames": ["1:tap label:Two"],
+    "node": "Two",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "SlidingMark",
+    "case": "moves",
+    "frames": ["2:tap label:Three"],
+    "node": "Three",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  },
+  {
+    "component": "SlidingMark",
+    "case": "moves",
+    "frames": ["3:tap label:One"],
+    "node": "One",
+    "semantics": { "focused": true },
+    "why": "Accepted difference: a mouse or finger press focuses the control, as on the site's pages before this builder, and shows no ring; Flutter's own recording, from a widget test, gives a press no focus."
+  }
 ]

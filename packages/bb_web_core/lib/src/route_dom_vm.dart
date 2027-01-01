@@ -8,6 +8,7 @@ Object? focusedElement() => null;
 bool focusFree(Object element) => false;
 bool usable(Object element) => false;
 void focusOn(Object element) {}
+void moveFocus(Object from, Object app, {required bool forward}) {}
 void autofocusMark(String mark) {}
 void trapTab(Object? event, Object host) {}
 bool outside(Object? event, Object content) => false;
@@ -23,8 +24,9 @@ Object? play(
   Object element,
   List<Map<String, String>> frames,
   double length,
-  double at,
-) => null;
+  double at, {
+  bool forever = false,
+}) => null;
 void stopPlaying(Object playing) {}
 int historyDepth() => 0;
 void historyPush(int depth) {}

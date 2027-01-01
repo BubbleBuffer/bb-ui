@@ -27,6 +27,9 @@ abstract final class DefaultMaterialLocalizations {
 /// Text of a web page can be selected as it is.
 const emptyTextSelectionControls = Object();
 
+/// A kit's handles and menu for selected text. The browser's own stand here.
+abstract class TextSelectionControls {}
+
 class SelectableRegion extends StatelessWidget {
   const SelectableRegion({
     super.key,

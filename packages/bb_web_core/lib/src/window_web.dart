@@ -1,6 +1,7 @@
 // What a windowed list reads from the page, and what it writes.
 import 'dart:js_interop';
 
+import 'animation.dart' show atOnce;
 import 'events_web.dart' show setScroll;
 
 extension type _Element(JSObject _) implements JSObject {
@@ -153,7 +154,7 @@ class SizeWatch {
   void watch(List<Object> elements, void Function() changed) {
     _changed = changed;
     final resizes = _resizes ??= _Resizes(
-      ((JSAny _, JSAny _) => _changed?.call()).toJS,
+      ((JSAny _, JSAny _) => atOnce(() => _changed?.call())).toJS,
     );
     for (final element in _watched) {
       if (!elements.contains(element)) resizes.unobserve(element as JSObject);

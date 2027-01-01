@@ -161,7 +161,13 @@ class Sheet {
   /// so that a rebuild writes no rule out again only to find it there.
   final _named = <String, (String, Set<String>)>{};
 
+  /// A rule of [PageRules], in no layer but what it says itself.
+  void page(String rule) {
+    if (rules.add(rule)) added?.call('', '', rule);
+  }
+
   void add(VNode node, [String? scope]) {
+    node.pageRules?.forEach(page);
     if (node.control) scope = node.scope = scopeOf(node);
     node.name = name(
       node.css,

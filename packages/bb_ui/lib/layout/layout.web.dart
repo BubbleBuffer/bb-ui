@@ -4,8 +4,11 @@ import 'package:flutter/widgets.dart';
 
 import 'layout.dart';
 
-Widget webGap(BuildContext context, Gap gap) =>
-    Dom(css: {'flex': '0 0 ${px(gap.extent)}'});
+/// A column that is a grid reads it from `--gap`.
+Widget webGap(BuildContext context, Gap gap) => Dom(
+  attrs: const {'data-gap': ''},
+  css: {'flex': '0 0 var(--gap)', '--gap': px(gap.extent)},
+);
 
 /// A browser presses what a box shows past its edges as it is. What sticks out
 /// above is read before what it sits on, as in Flutter, and stays on top.

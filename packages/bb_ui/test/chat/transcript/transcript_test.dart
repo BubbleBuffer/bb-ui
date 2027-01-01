@@ -911,6 +911,37 @@ void main() {
       expect(ins, lessThan(sys));
       expect(end, greaterThan(sys));
     });
+
+    // Only the growing answer's row is replaced then: it has to be the right
+    // one, with the plan above the rows and an insert among them.
+    testWidgets('an answer that grows changes its own row', (tester) async {
+      const before = SystemLine(id: 's', text: 'Context compacted');
+      const inserts = [
+        TranscriptInsert(id: 'ins', afterItemId: 's', child: Text('inserted')),
+      ];
+      Future<void> pump(String answer) => pumpTranscript(
+        tester,
+        TranscriptList(
+          items: [
+            before,
+            AssistantMessage(id: 'a', markdown: answer),
+          ],
+          plan: planItems,
+          inserts: inserts,
+        ),
+        height: 3000,
+      );
+      await pump('One');
+      await tester.pumpAndSettle();
+      await pump('One two');
+      await tester.pumpAndSettle();
+      expect(find.text('Context compacted'), findsOneWidget);
+      expect(find.text('One'), findsNothing);
+      expect(
+        tester.getTopLeft(find.text('One two')).dy,
+        greaterThan(tester.getTopLeft(find.text('inserted')).dy),
+      );
+    });
   });
 
   group('undo that finishes later', () {

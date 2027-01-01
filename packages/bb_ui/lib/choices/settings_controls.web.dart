@@ -259,3 +259,57 @@ class _WebSelectState extends State<_WebSelect> {
     );
   }
 }
+
+/// The first and last segment of each row, by its layout's key.
+final _ends = Expando<(GlobalKey, GlobalKey)>();
+
+/// One row while every label fits whole, else each segment on a line of its
+/// own.
+Widget web$$_segmentLayout(
+  GlobalKey layout,
+  bool expand,
+  List<Widget> children,
+) {
+  final (first, last) = _ends[layout] ??= (GlobalKey(), GlobalKey());
+  return Dom(
+    attrs: {'data-inline': expand ? 'each' : 'all'},
+    css: {
+      'flex-direction': 'row',
+      'flex-wrap': 'wrap',
+      'align-items': 'center',
+      if (!expand) ...{'width': 'fit-content', 'max-width': '100%'},
+      '>*|flex': expand ? '1 1 0' : '0 0 auto',
+      '>*|min-width': 'max-content',
+      '[data-fits=false]>*|flex-basis': '100%',
+      // The track's inset belongs to the segments at its edge.
+      '>:not(:first-child)|--touch-l': '0',
+      '>:not(:last-child)|--touch-r': '0',
+      '[data-fits=false]>*|--touch-l': '1',
+      '[data-fits=false]>*|--touch-r': '1',
+      '[data-fits=false]>:not(:first-child)|--touch-t': '0',
+      '[data-fits=false]>:not(:last-child)|--touch-b': '0',
+    },
+    children: [
+      for (final (i, child) in children.indexed)
+        Dom(
+          children: [
+            i == 0
+                ? KeyedSubtree(key: first, child: child)
+                : i == children.length - 1
+                ? KeyedSubtree(key: last, child: child)
+                : child,
+          ],
+        ),
+    ],
+  );
+}
+
+bool web$$_segmentsStacked(GlobalKey layout) {
+  final (first, last) = _ends[layout] ?? (null, null);
+  final from = first?.currentContext?.findRenderObject();
+  final to = last?.currentContext?.findRenderObject();
+  return from is RenderBox &&
+      to is RenderBox &&
+      to.localToGlobal(Offset.zero).dy >=
+          from.localToGlobal(Offset.zero).dy + from.size.height;
+}

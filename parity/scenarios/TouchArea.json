@@ -1,0 +1,36 @@
+{
+  "component": "TouchArea",
+  "cases": [
+    {
+      "name": "around",
+      "stage": [200, 80],
+      "themes": ["light", "touch"],
+      "child": {
+        "TouchArea": {
+          "minHeight": 48,
+          "minWidth": 72,
+          "child": { "Toggle": { "key": "wifi", "value": false, "semanticLabel": "Wi-Fi", "intent": "Wifi" } }
+        }
+      },
+      "steps": [{ "tap": "wifi" }]
+    },
+    {
+      "name": "a frame around the control",
+      "stage": [200, 80],
+      "themes": ["light", "touch"],
+      "child": {
+        "TouchArea": {
+          "minHeight": 48,
+          "inset": 6,
+          "child": {
+            "Box": {
+              "padding": 6,
+              "child": { "Toggle": { "key": "wifi", "value": false, "semanticLabel": "Wi-Fi", "intent": "Wifi" } }
+            }
+          }
+        }
+      },
+      "steps": [{ "tapAt": [2, 24] }]
+    }
+  ]
+}

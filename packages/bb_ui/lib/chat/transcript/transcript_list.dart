@@ -12,6 +12,7 @@
 // mockup's `--content-width`) with a 16 px minimum gutter.
 
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
@@ -20,6 +21,7 @@ import '../shared/row_parts.dart';
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import 'edits_card.dart';
+import 'markdown.dart' show LeanMarkdownRenderer;
 import 'plan_checklist.dart';
 import 'transcript_item.dart';
 import 'turn_end.dart';
@@ -236,6 +238,34 @@ class _TranscriptListState extends State<TranscriptList> {
   // loaded above don't count as new.
   Set<String> _seen = const {};
 
+  /// The rows as last laid out.
+  _Laid? _laid;
+
+  /// Each kit row as last built, and what from.
+  final _made = <String, (List<Object?>, Widget)>{};
+
+  /// [make]s the widget of [row], or gives the one it gave for the same, so a
+  /// row that did not change is not built again while another one grows.
+  Widget _kept(_Row row, double gap, Widget Function() make) {
+    final a = widget.actions;
+    // A host's builders can read what is not in the item.
+    final from =
+        a.itemBuilder == null &&
+            a.activityFooter == null &&
+            a.summaryOf == null &&
+            a.markdown is LeanMarkdownRenderer
+        ? row.from
+        : null;
+    if (from == null) return make();
+    final of = [a, widget.contentWidth, widget.gutter, gap, ...from];
+    if (_made[row.id] case (final was, final made) when listEquals(was, of)) {
+      return made;
+    }
+    final made = make();
+    _made[row.id] = (of, made);
+    return made;
+  }
+
   int get _newCount {
     final ids = _indexById.keys.toList();
     final last = ids.lastIndexWhere(_seen.contains);
@@ -271,6 +301,7 @@ class _TranscriptListState extends State<TranscriptList> {
       _list.dispose();
       _list = AnchoredListController(scroll: widget.scroll);
     }
+    if (!_grew(old)) _laid = null;
     if (_following) _scheduleStick();
     _nextFrame(_updateSticky);
   }
@@ -513,22 +544,13 @@ class _TranscriptListState extends State<TranscriptList> {
                 null,
                 (context) =>
                     EditsCard(run, actions: widget.actions, openLast: open),
+                from: [...run, open],
               ),
             );
             continue;
           }
         }
-        out.add(
-          _Row(
-            i.id,
-            i,
-            (context) => TranscriptItemView(
-              i,
-              actions: widget.actions,
-              openEdit: newest,
-            ),
-          ),
-        );
+        out.add(_itemRow(i, newest));
       }
       final last = n == turns.length - 1;
       // A turn that starts with a message and holds work, and is over.
@@ -541,6 +563,7 @@ class _TranscriptListState extends State<TranscriptList> {
           null,
           (context) =>
               TurnEnd(summary, onReview: widget.actions.onReviewChanges),
+          from: turn,
         ),
       );
     }
@@ -552,9 +575,8 @@ class _TranscriptListState extends State<TranscriptList> {
     return widget.gapBefore?.call(prev.id, cur.id) ?? widget.rowGap;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final t = context.bb;
+  /// What the rows are, from the items, the inserts and the plan.
+  _Laid _layOut() {
     final items = widget.entries != null
         ? [
             for (final e in widget.entries!)
@@ -591,7 +613,6 @@ class _TranscriptListState extends State<TranscriptList> {
       for (final ins in after[null] ?? const <TranscriptInsert>[])
         (item: null, insert: ins),
     ];
-    final count = entries.length + (hasLeading ? 1 : 0) + (hasTrailing ? 1 : 0);
     _built = true;
     _prompts = [
       for (var i = 0; i < entries.length; i++)
@@ -608,6 +629,68 @@ class _TranscriptListState extends State<TranscriptList> {
       for (final e in entries) e.item?.id ?? e.insert!.id,
       if (hasTrailing) _trailingId,
     ];
+    return (entries: entries, leading: leading, rowIds: rowIds);
+  }
+
+  /// Whether [widget] differs from [old] in the words of one message at most,
+  /// as with each piece of a streaming answer. Its row is then replaced alone,
+  /// so a piece costs the same however long the chat is. A list changed in
+  /// place cannot be told apart, and is laid out again.
+  bool _grew(TranscriptList old) {
+    final laid = _laid;
+    final was = old.items, now = widget.items;
+    if (laid == null ||
+        old.entries != null ||
+        widget.entries != null ||
+        identical(was, now) ||
+        was.length != now.length ||
+        old.layout != widget.layout ||
+        !identical(old.actions, widget.actions) ||
+        old.running != widget.running ||
+        !listEquals(old.plan, widget.plan) ||
+        !identical(old.leading, widget.leading) ||
+        (old.trailing == null) != (widget.trailing == null) ||
+        !(identical(old.inserts, widget.inserts) ||
+            old.inserts.isEmpty && widget.inserts.isEmpty)) {
+      return false;
+    }
+    int? changed;
+    for (var i = 0; i < now.length; i++) {
+      if (identical(was[i], now[i])) continue;
+      if (changed != null) return false;
+      changed = i;
+    }
+    if (changed == null) return true;
+    final before = was[changed], after = now[changed];
+    if (before is! AssistantMessage ||
+        after is! AssistantMessage ||
+        before.id != after.id) {
+      return false;
+    }
+    final index = _indexById[after.id];
+    if (index == null) return false;
+    laid.entries[index - (laid.leading == null ? 0 : 1)] = (
+      item: _itemRow(after, false),
+      insert: null,
+    );
+    return true;
+  }
+
+  _Row _itemRow(TranscriptItem i, bool newest) => _Row(
+    i.id,
+    i,
+    (context) =>
+        TranscriptItemView(i, actions: widget.actions, openEdit: newest),
+    from: [i, newest],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.bb;
+    final (:entries, :leading, :rowIds) = _laid ??= _layOut();
+    final count = rowIds.length;
+    final hasLeading = leading != null;
+    final hasTrailing = widget.trailing != null;
     final opensAt = switch (_pending) {
       final p? => _indexById[p.itemId],
       null => null,
@@ -636,7 +719,7 @@ class _TranscriptListState extends State<TranscriptList> {
         final pillZone =
             _pillBottom +
             (isTouch(context) ? _pillTouchClearance : _pillPointerClearance);
-        final list = NotificationListener<Notification>(
+        Widget list = NotificationListener<Notification>(
           onNotification: _onNotification,
           child: AnchoredList(
             key: widget.viewportKey ?? _ownListKey,
@@ -671,15 +754,18 @@ class _TranscriptListState extends State<TranscriptList> {
               final item = entry.item!;
               final before = i > 0 ? entries[i - 1] : null;
               final prev = before?.item;
-              return column(
-                before != null && prev == null
-                    ? widget.rowGap
-                    : _gapBefore(prev, item),
-                Builder(builder: item.build),
+              final gap = before != null && prev == null
+                  ? widget.rowGap
+                  : _gapBefore(prev, item);
+              return _kept(
+                item,
+                gap,
+                () => column(gap, Builder(builder: item.build)),
               );
             },
           ),
         );
+        list = _centred(list);
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -745,6 +831,10 @@ class _TranscriptListState extends State<TranscriptList> {
     );
   }
 }
+
+/// Made here, apart, so that the web can keep the list's column in the middle
+/// beside a scrollbar that takes room.
+Widget _centred(Widget list) => list;
 
 /// The prompt scrolled off above the view, one line under the top edge; a
 /// tap scrolls to it.
@@ -842,11 +932,22 @@ class JumpToLatestButton extends StatelessWidget {
   }
 }
 
+/// The rows, what stands before them, and each row's id.
+typedef _Laid = ({
+  List<({_Row? item, TranscriptInsert? insert})> entries,
+  Widget? leading,
+  List<String?> rowIds,
+});
+
 /// One row of the list: a kit item or a host entry.
 class _Row {
-  const _Row(this.id, this.item, this.build);
+  const _Row(this.id, this.item, this.build, {this.from});
 
   final String id;
   final TranscriptItem? item;
   final WidgetBuilder build;
+
+  /// All a kit row is built from besides the list's actions and widths; null
+  /// for a host's entry.
+  final List<Object?>? from;
 }

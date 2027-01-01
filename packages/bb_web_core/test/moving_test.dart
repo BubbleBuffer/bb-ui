@@ -107,6 +107,8 @@ void main() {
         move(i);
         await frames();
       }
+      // Other test files run beside this one and may have taken the focus.
+      _eval('document.getElementById("control").focus()');
       expect(
         (computed('control', 'left'), computed('control', 'width'), rules()),
         ('51px', '99px', before),

@@ -2,6 +2,7 @@
 // is known, the browser plays it by itself; a value set by hand, as by a drag,
 // is written as it comes.
 import 'animation.dart';
+import 'events_vm.dart' if (dart.library.js_interop) 'events_web.dart';
 import 'framework.dart';
 import 'gestures.dart' show domOf;
 import 'node.dart';
@@ -27,6 +28,29 @@ class FadeTransition extends StatelessWidget {
     css: (value) => {'opacity': cssNum(value)},
     rest: 1,
     child: child,
+  );
+}
+
+/// [child] moved by shares of its own size.
+class FractionalTranslation extends StatelessWidget {
+  const FractionalTranslation({
+    super.key,
+    required this.translation,
+    this.transformHitTests = true,
+    this.child,
+  });
+  final Offset translation;
+  final bool transformHitTests;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Merge(
+    css: translation == Offset.zero
+        ? const {}
+        : {
+            'translate':
+                '${cssNum(translation.dx * 100)}% ${cssNum(translation.dy * 100)}%',
+          },
+    child: child ?? const Dom(),
   );
 }
 
@@ -157,14 +181,19 @@ class _MovingState<T> extends State<_Moving<T>> {
     _stop();
     if (run == null || element == null) return;
     _run = run;
+    final every = run.every;
+    // One that never ends moves nothing while motion is turned off.
+    if (every != null && reducedMotion()) return;
+    final length = every ?? run.lasts;
     _playing = dom.play(
       element,
       [
         for (var i = 0; i <= _steps; i++)
-          widget.css(animation.sample(run.at(run.lasts * i / _steps))),
+          widget.css(animation.sample(run.at(length * i / _steps))),
       ],
-      run.lasts,
+      length,
       run.elapsed,
+      forever: every != null,
     );
   }
 

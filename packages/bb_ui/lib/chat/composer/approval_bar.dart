@@ -341,7 +341,7 @@ class _ApprovalBarState extends State<ApprovalBar> {
     if (size.isCompact) {
       // Every label shows whole: equal thirds when they fit, else each at its
       // own width, wrapping when a row is full.
-      final foot = _ActionRow(spacing: Space.sm, children: actions);
+      final foot = _actionRow(Space.sm, actions);
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -368,9 +368,7 @@ class _ApprovalBarState extends State<ApprovalBar> {
       spacing: Space.sm,
       children: actions,
     );
-    return _Scroll(
-      child: _WrapActs(what: what, acts: acts),
-    );
+    return _Scroll(child: _wrapActs(what, acts));
   }
 
   Widget _denyBody(
@@ -708,6 +706,12 @@ class _WhatState extends State<_What> {
     ];
   }
 }
+
+/// The two rows are made here, apart, so that the web can lay them out by CSS.
+Widget _wrapActs(Widget what, Widget acts) => _WrapActs(what: what, acts: acts);
+
+Widget _actionRow(double spacing, List<Widget> children) =>
+    _ActionRow(spacing: spacing, children: children);
 
 /// The request and its actions, laid out like the mockup's flex row with wrap
 /// (`.ap-what{flex:1 1 280px}`, `.ap-acts{flex:1 0 auto; justify-content:

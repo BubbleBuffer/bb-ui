@@ -28,7 +28,10 @@ class States extends NodeWidget {
         ..control = true
         ..stateless = element;
     }
-    element.allStates = false;
+    // A control in another is built once for each of the other's states, each
+    // time with all of its own: at rest the last time, a pointer still on it
+    // would have the whole of both built again, over and over.
+    if (forced == 0) element.allStates = false;
 
     final VNode base;
     final others = <String, VNode>{};

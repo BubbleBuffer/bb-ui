@@ -455,10 +455,7 @@ class _SegmentedState<T> extends State<Segmented<T>> {
     return KeyEventResult.handled;
   }
 
-  bool get _stacked =>
-      (_layout.currentContext?.findRenderObject() as _RenderSegmentedLayout?)
-          ?.stacked ??
-      false;
+  bool get _stacked => _segmentsStacked(_layout);
 
   @override
   Widget build(BuildContext context) {
@@ -588,14 +585,10 @@ class _SegmentedState<T> extends State<Segmented<T>> {
               width: Stroke.regular,
             ),
           ),
-          builder: (context, places) => _SegmentLayout(
-            key: _layout,
-            expand: expand,
-            children: [
-              for (final (i, option) in options.indexed)
-                buildOption(option, places[i], failed),
-            ],
-          ),
+          builder: (context, places) => _segmentLayout(_layout, expand, [
+            for (final (i, option) in options.indexed)
+              buildOption(option, places[i], failed),
+          ]),
         ),
       ),
     );
@@ -613,6 +606,15 @@ class _SegmentedState<T> extends State<Segmented<T>> {
     );
   }
 }
+
+/// Made and asked here, apart, so that the web can lay the row out by CSS.
+Widget _segmentLayout(GlobalKey layout, bool expand, List<Widget> children) =>
+    _SegmentLayout(key: layout, expand: expand, children: children);
+
+bool _segmentsStacked(GlobalKey layout) =>
+    (layout.currentContext?.findRenderObject() as _RenderSegmentedLayout?)
+        ?.stacked ??
+    false;
 
 class _SegmentLayout extends MultiChildRenderObjectWidget {
   const _SegmentLayout({

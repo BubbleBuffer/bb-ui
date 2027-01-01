@@ -8,6 +8,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'core.dart';
+import 'src/animation.dart' show atOnce, drawNow;
 import 'src/events_web.dart' show setScroll;
 import 'src/gestures.dart' show domOf;
 import 'src/layout_builder.dart' show referenceWidth, writtenFor;
@@ -16,6 +17,7 @@ import 'src/node.dart';
 import 'src/passes.dart';
 import 'src/pointer_web.dart'
     show dragsPressNothing, forgetFocus, keysToScope, readAgain;
+import 'src/route_dom_web.dart' show moveFocus;
 
 extension type _Node(JSObject _) implements JSObject {
   external _Node? get firstElementChild;
@@ -28,8 +30,13 @@ extension type _Node(JSObject _) implements JSObject {
   external void dispatchEvent(JSObject event);
   external double get scrollTop;
   external set scrollTop(double top);
+  external double get scrollLeft;
+  external set scrollLeft(double left);
+  external void before(JSAny node);
+  external _Nodes querySelectorAll(String selectors);
   external double get offsetTop;
   external double get offsetHeight;
+  external double get offsetWidth;
   external int get scrollHeight;
   external int get clientHeight;
   external int get clientWidth;
@@ -112,6 +119,27 @@ void _rove(_Node group) {
   }
 }
 
+/// Says in `data-fits` whether the items of [row] stand in one line: each at
+/// the widest's width where it is marked `data-inline="each"`, else each at its
+/// own. CSS cannot ask that of a row's own words, so the row is laid out once
+/// as a grid that takes what they need.
+void _fit(_Node row) {
+  if (!row.isConnected) return;
+  final own = row.getAttribute('style');
+  final columns = row.getAttribute('data-inline') == 'each'
+      ? '1fr'
+      : 'max-content';
+  row.removeAttribute('data-fits');
+  row.setAttribute(
+    'style',
+    '${own ?? ''};display:grid;grid-auto-flow:column;'
+        'grid-auto-columns:$columns;width:max-content;max-width:none',
+  );
+  final need = row.offsetWidth;
+  own == null ? row.removeAttribute('style') : row.setAttribute('style', own);
+  row.setAttribute('data-fits', '${need <= row.offsetWidth}');
+}
+
 /// Arrow keys choose among radio buttons, round the ends, as on the browser's own.
 void _arrows(_Key event) {
   final step = switch (event.key) {
@@ -180,6 +208,7 @@ extension type _Document(JSObject _) implements JSObject {
   external _Node getElementById(String id);
   external _Nodes querySelectorAll(String selectors);
   external _Node createElement(String tag);
+  external _Node createComment(String text);
   external _Node createElementNS(String space, String tag);
   external void addEventListener(
     String type,
@@ -262,6 +291,14 @@ external JSArray _entries(String type);
 
 @JS('document.hidden')
 external bool get _hidden;
+
+@JS('window.event')
+external _Event? get _event;
+
+/// Whether an event of the page is being handled, such as a press or a key. A
+/// socket's message is none.
+bool get _inInput =>
+    (_event?.target as JSAny?)?.instanceOfString('Node') ?? false;
 
 /// Completes once the browser has drawn the page. A script from the cache is
 /// there before the first picture, which would otherwise wait for [attach].
@@ -445,7 +482,9 @@ final Sheet _rules = () {
   // Only a rule the page has not got yet is added, and one by one, so that
   // the browser does not read the whole sheet again.
   return Sheet((layer, at, rule) {
-    final into = blocks['$layer $at'] ??= block(layer, at);
+    final into = layer.isEmpty
+        ? sheet
+        : blocks['$layer $at'] ??= block(layer, at);
     try {
       into.insertRule(rule, into.cssRules.length);
     } catch (_) {
@@ -478,9 +517,11 @@ void _resized(JSArray<_Resized> entries, JSObject _) {
                 .getProperty<JSBoxedDartObject>('bbTold'.toJS)
                 .toDart
             as _Watchers;
-    for (final one in watchers.all) {
-      one.tell(entry.contentRect.width);
-    }
+    atOnce(() {
+      for (final one in watchers.all) {
+        one.tell(entry.contentRect.width);
+      }
+    });
   }
 }
 
@@ -623,6 +664,7 @@ class _Page {
   /// for every device.
   void style(_Live live, VNode? last) {
     final node = live.node;
+    node.pageRules?.forEach(_rules.page);
     final now = flags(live.parent, node);
     final same = identical(last, node);
     final scope = node.control
@@ -797,6 +839,25 @@ class _Page {
       wrote = true;
     });
     if (wrote) _touched(live);
+    if (next.attrs.containsKey('data-inline') &&
+        !(last?.attrs.containsKey('data-inline') ?? false))
+      _fitted(element);
+  }
+
+  /// Keeps [row], marked `data-inline`, told whether its items stand in one line.
+  /// It and they are watched: a new width, or new words, is another answer.
+  void _fitted(_Node row) {
+    void again(double _) => _onFrame(((JSAny _) => _fit(row)).toJS);
+    watch(row, again);
+    // The items of a row made here are not in it yet.
+    _onFrame(
+      ((JSAny _) {
+        var item = row.firstElementChild;
+        for (; item != null; item = item.nextElementSibling) {
+          watch(item, again);
+        }
+      }).toJS,
+    );
   }
 
   void watch(_Node element, void Function(double width) tell, [Element? of]) {
@@ -942,7 +1003,42 @@ class _Page {
     );
   }
 
+  /// What shows an element that moved to where [node] now stands.
+  _Live? _carried(VNode node) {
+    if (carried.isEmpty) return null;
+    for (VNode? n = node; n != null; n = n.origin) {
+      final was = n.moved ?? (n.carried ? n : null);
+      if (was?.shown case final _Live live) return live;
+    }
+    return null;
+  }
+
+  /// Takes [live] out of where it stands, leaving a placeholder that is patched
+  /// or dropped like what was there.
+  void _take(_Live live, _Live? parent) {
+    final old = live.parent;
+    if (old != null) {
+      final at = old.children.indexOf(live);
+      if (at >= 0) {
+        final stand = _Live(
+          _document.createElement('template'),
+          VNode('template'),
+          old,
+        );
+        old.children[at] = stand;
+        live.element.replaceWith(stand.element);
+      }
+    }
+    live.parent = parent;
+  }
+
   _Live _make(VNode node, _Live? parent) {
+    // The same element of the page, with what was typed into it and where it
+    // was scrolled to.
+    if (_carried(node) case final live?) {
+      _take(live, parent);
+      return patch(live, node);
+    }
     final element = node.tag == 'svg' || node.tag == 'path'
         ? _document.createElementNS('http://www.w3.org/2000/svg', node.tag)
         : _document.createElement(node.tag);
@@ -974,10 +1070,18 @@ class _Page {
   }
 
   _Live _replace(_Live live, VNode next) {
-    final made = make(next, live.parent);
-    if (live.parent case final parent?) _chosen.add(parent.element);
-    live.element.replaceWith(made.element);
-    _touched(live.parent);
+    final parent = live.parent;
+    final at = parent?.children.indexOf(live) ?? -1;
+    // Held apart from [live], which what is made may take for its own.
+    final place = _document.createComment('');
+    live.element.before(place);
+    final made = make(next, parent);
+    if (parent != null) _chosen.add(parent.element);
+    final stays = at < 0 ? null : parent!.children[at];
+    if (stays != null && !identical(stays, made)) stays.element.remove();
+    if (at < 0 && !identical(live, made)) live.element.remove();
+    place.replaceWith(made.element);
+    _touched(parent);
     return made;
   }
 
@@ -988,10 +1092,22 @@ class _Page {
       if (!live.unread) style(live, last);
       return live;
     }
+    // What moved away is not rewritten into something else, and what moved
+    // here is not built over what stood here.
+    if (carried.isNotEmpty) {
+      final moving = _carried(next);
+      if (moving != null ? !identical(moving, live) : last.carried)
+        return _replace(live, next);
+    }
     if (next.later != null) {
       // A box first built here is measured once the whole change is in.
       if (next.later!.widget is! Later) boxes.add(live);
-      return live..node = next;
+      // The element takes the box's own style now: it is measured with it, and
+      // what is built there is compared with this node.
+      live.node = next;
+      _attributes(live, next, last);
+      style(live, last);
+      return live;
     }
     // A row put off that changed before it was read is written anew.
     if (live.unread && last.later?.widget is Later) return _replace(live, next);
@@ -1086,13 +1202,12 @@ class _Page {
   }
 
   /// Puts [next] where [live] is among its parent's children.
-  void _place(_Live live, _Live next) {
+  void _place(_Live live, _Live next, _Live? parent, int at) {
     if (identical(live, next)) return;
-    final parent = live.parent;
     if (parent == null) {
       root = next;
     } else {
-      parent.children[parent.children.indexOf(live)] = next;
+      parent.children[at] = next;
     }
   }
 
@@ -1112,8 +1227,10 @@ class _Page {
     final live = old.shown as _Live?;
     // Already done with something above it.
     if (live == null || !identical(live.node, old)) return;
-    _place(live, patch(live, next));
-    _above(live.parent);
+    final parent = live.parent;
+    final at = parent?.children.indexOf(live) ?? -1;
+    _place(live, patch(live, next), parent, at);
+    _above(parent);
   }
 
   /// Builds what was put off at [live] and takes over, or fills, its element.
@@ -1134,20 +1251,22 @@ class _Page {
     final (old, next) = change;
     final at = old.shown as _Live?;
     if (at == null || !identical(at.node, old)) return;
+    final parent = at.parent;
+    final index = parent?.children.indexOf(at) ?? -1;
     if (stands && !_fits(at.element, next)) {
       // The one case the written page cannot stand: other elements at this
       // width, built in its place.
-      _place(at, _replace(at, next));
+      _place(at, _replace(at, next), parent, index);
       // What was put off would show as holes.
       measureBoxes();
-      _above(at.parent);
+      _above(parent);
     } else if (stands) {
-      _place(at, adopt(at.element, next, at.parent));
+      _place(at, adopt(at.element, next, parent), parent, index);
       // The page was written for this, so the boxes around keep their classes.
-      _above(at.parent, write: false);
+      _above(parent, write: false);
     } else {
-      _place(at, patch(at, next));
-      _above(at.parent);
+      _place(at, patch(at, next), parent, index);
+      _above(parent);
     }
   }
 
@@ -1317,9 +1436,11 @@ class _Page {
     dress?.call(tree.tree);
     final before = window;
     findWindow();
+    final restore = _hold();
     for (final change in changes) {
       apply(change);
     }
+    restore();
     // What fills the window can be another node, deep under one that stayed.
     for (final node in [...before, ...window]) {
       final live = node.shown as _Live?;
@@ -1342,6 +1463,34 @@ class _Page {
     scroll(moved);
     // Nothing reads these again, and they would keep what has left the page.
     lists.clear();
+  }
+
+  /// The page forgets where an element was scrolled to, and the focus in it,
+  /// when it moves: read before, and set again by what is returned.
+  void Function() _hold() {
+    if (carried.isEmpty) return () {};
+    final scrolled = <(_Node, double, double)>[];
+    final focused = _document.activeElement;
+    var held = false;
+    for (final node in carried) {
+      final live = node.shown as _Live?;
+      if (live == null) continue;
+      final below = live.element.querySelectorAll('*');
+      for (var i = -1; i < below.length; i++) {
+        final e = i < 0 ? live.element : below.item(i);
+        if (e.scrollTop != 0 || e.scrollLeft != 0)
+          scrolled.add((e, e.scrollTop, e.scrollLeft));
+      }
+      held |= focused != null && live.element.contains(focused);
+    }
+    return () {
+      for (final (e, top, left) in scrolled) {
+        e
+          ..scrollTop = top
+          ..scrollLeft = left;
+      }
+      if (held) focused!.focus();
+    };
   }
 
   // What was put off, taken over in slices between frames: the boxes first, in
@@ -1545,6 +1694,10 @@ void _listen() {
       active.blur();
     }
   };
+  FocusNode.mover = (mark, forward) {
+    final under = app.querySelector('[data-focus~="$mark"]');
+    if (under != null) moveFocus(under, app, forward: forward);
+  };
   FocusNode.presser = (mark) {
     final under = app.querySelector('[data-focus~="$mark"]');
     final pressed = under == null || under.matches('button')
@@ -1598,10 +1751,25 @@ void _take(
     frameDrawn();
   }
 
+  // As in Flutter, what comes by itself, such as text streaming in, waits for
+  // the next frame, so all that came by then is one draw. What a press, an
+  // animation's tick or a watched size changed is drawn before this frame, and
+  // so is a hidden page, which has no frames.
+  var queued = false;
   tree.wake = () {
-    if (waiting) return;
-    waiting = true;
-    _soon(draw.toJS);
+    if (queued) return;
+    if (drawNow > 0 || _inInput || _hidden) {
+      queued = true;
+      _soon(
+        (() {
+          queued = false;
+          draw();
+        }).toJS,
+      );
+    } else if (!waiting) {
+      waiting = true;
+      _onFrame(((JSAny _) => draw()).toJS);
+    }
   };
   page.redraw = draw;
 

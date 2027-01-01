@@ -1,4 +1,5 @@
 import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 
 extension type _Event(JSObject _) implements JSObject {
   external _Element get target;
@@ -6,6 +7,7 @@ extension type _Event(JSObject _) implements JSObject {
   external bool? get shiftKey;
   external bool? get altKey;
   external bool? get isComposing;
+  external int? get keyCode;
   external String? get pointerType;
   external void preventDefault();
 }
@@ -25,7 +27,10 @@ String? eventValue(Object? event) => (event as _Event).target.value;
 /// It then does nothing else.
 bool submits(Object? event) {
   final e = event as _Event;
-  if (e.key != 'Enter' || (e.shiftKey ?? false) || (e.isComposing ?? false))
+  if (e.key != 'Enter' ||
+      (e.shiftKey ?? false) ||
+      (e.isComposing ?? false) ||
+      e.keyCode == 229)
     return false;
   e.preventDefault();
   return true;
@@ -222,6 +227,16 @@ extension type _Scroller(JSObject _) implements JSObject {
   external set scrollTop(double value);
   external int get clientHeight;
   external int get scrollHeight;
+  external double get scrollLeft;
+  external set scrollLeft(double value);
+  external int get clientWidth;
+  external int get scrollWidth;
+  external String? getAttribute(String name);
+
+  /// A view that scrolls sideways; its offset goes along the width.
+  bool get sideways => getAttribute('data-scroll') == 'x';
+  double get offset => sideways ? scrollLeft : scrollTop;
+  set offset(double value) => sideways ? scrollLeft = value : scrollTop = value;
   external _Box getBoundingClientRect();
   external _Scroller get parentElement;
   external bool hasAttribute(String name);
@@ -265,8 +280,8 @@ List<Object> sizedIn(Object element) {
 /// follows is then known not to be the person's.
 void setScroll(Object element, double top) {
   final at = element as _Scroller;
-  at.scrollTop = top;
-  at.made = at.scrollTop;
+  at.offset = top;
+  at.made = at.offset;
 }
 
 /// Where the code put [element] since this was last asked.
@@ -286,9 +301,12 @@ _Scroller _room(_Scroller at) =>
 (double, double, double) scrollAt(Object element) {
   final at = element as _Scroller;
   return (
-    at.scrollTop,
-    _room(at).clientHeight.toDouble(),
-    (at.scrollHeight - at.clientHeight).toDouble(),
+    at.offset,
+    (at.sideways ? _room(at).clientWidth : _room(at).clientHeight).toDouble(),
+    (at.sideways
+            ? at.scrollWidth - at.clientWidth
+            : at.scrollHeight - at.clientHeight)
+        .toDouble(),
   );
 }
 
@@ -298,7 +316,8 @@ void scrollTo(Object element, double offset, {bool smooth = false}) {
     setScroll(at, offset);
     return;
   }
-  at.scrollTo({'top': offset, 'behavior': 'smooth'}.jsify()! as JSObject);
+  final way = at.sideways ? 'left' : 'top';
+  at.scrollTo({way: offset, 'behavior': 'smooth'}.jsify()! as JSObject);
 }
 
 /// Has the browser bring [element] to [block] of what scrolls around it.
@@ -321,4 +340,50 @@ void scrollIntoBox(Object element, double top, double bottom) {
   } else if (bottom > box.bottom) {
     setScroll(at, at.scrollTop + bottom - box.bottom);
   }
+}
+
+@JS('navigator.clipboard')
+external _Clipboard? get _clipboard;
+
+extension type _Clipboard(JSObject _) implements JSObject {
+  external JSPromise writeText(String text);
+  external JSPromise<JSString> readText();
+}
+
+@JS('navigator')
+external JSObject get _navigator;
+
+/// A page that is not served over HTTPS has no clipboard to write to.
+Future<void> writeClipboard(String text) async {
+  await _clipboard?.writeText(text).toDart;
+}
+
+Future<String?> readClipboard() async {
+  try {
+    return (await _clipboard?.readText().toDart)?.toDart;
+  } catch (_) {
+    return null;
+  }
+}
+
+void vibrate(int milliseconds) {
+  // Before a first touch of the page a browser only logs that it would not.
+  if (_navigator.has('vibrate'))
+    _navigator.callMethod('vibrate'.toJS, milliseconds.toJS);
+}
+
+/// Moves what [element] shows [by] pixels along, as a drag of it does.
+void scrollSideways(Object element, double by) =>
+    (element as _Scroller).scrollLeft -= by;
+
+/// The element [event] is heard on, for a press of a mouse; null for a
+/// finger, which the browser scrolls by itself.
+Object? mousePressed(Object? event) {
+  final press = event as _Press;
+  return press.pointerType == 'mouse' ? press.currentTarget : null;
+}
+
+extension type _Press(JSObject _) implements JSObject {
+  external String get pointerType;
+  external JSObject get currentTarget;
 }

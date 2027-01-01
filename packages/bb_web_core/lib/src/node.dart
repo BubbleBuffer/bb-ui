@@ -62,6 +62,9 @@ class VNode {
   /// What a field shows: written over what it holds only when they differ.
   String? value;
 
+  /// CSS rules the page is to hold once, as [PageRules] asks.
+  List<String>? pageRules;
+
   /// The child of a list this is, to be found again wherever it moves to.
   Object? key;
 
@@ -76,6 +79,11 @@ class VNode {
 
   /// The node this is a decorated copy of.
   VNode? origin;
+
+  /// Its element went to another place; and for what is built there, the node
+  /// it showed before. Both only for the frame in which it moved.
+  bool carried = false;
+  VNode? moved;
 
   /// The class that the states of the nodes below are chosen by.
   String? scope;
@@ -186,13 +194,13 @@ class VNode {
       !(control && stateless == null);
 
   /// A node of its own to decorate, sharing what is below.
-  VNode copy() =>
+  VNode copy([List<VNode>? under]) =>
       VNode(
           tag,
           css: {...css},
           attrs: {...attrs},
           on: on == null ? null : {...on!},
-          children: children,
+          children: under ?? children,
           text: text,
         )
         ..origin = this
@@ -209,10 +217,22 @@ class VNode {
         ..island = island
         ..script = script
         ..stateless = stateless
+        ..pageRules = pageRules
         ..own = own
         ..markup = markup
         ..darkMarkup = darkMarkup
         ..later = later;
+}
+
+/// CSS rules the page holds once, however many ask for them, and keeps. A
+/// style element for each would make every change of any rule style the whole
+/// page again and load its fonts anew. Each of [rules] is one whole rule.
+class PageRules extends NodeWidget {
+  const PageRules(this.rules, {super.key});
+  final List<String> rules;
+
+  @override
+  VNode render(Element element) => VNode('template')..pageRules = rules;
 }
 
 /// An element with its style, attributes and events.

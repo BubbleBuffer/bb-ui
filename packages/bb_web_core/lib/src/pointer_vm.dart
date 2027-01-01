@@ -4,6 +4,14 @@ import 'ui.dart';
 /// Follows the pointer that went down, telling [drag].
 void follow(Drag drag, Object event) {}
 
+void pressHeld(
+  Object event, {
+  required Duration wait,
+  void Function()? held,
+  void Function()? released,
+  void Function()? cancelled,
+}) {}
+
 /// Tells [route] of every pointer until what is returned is called.
 void Function() everyPointer(void Function(PointerEvent event) route) => () {};
 
@@ -11,6 +19,7 @@ Size boxSize(Object element) => Size.zero;
 Offset boxLocal(Object element, Offset point) => point;
 Offset boxGlobal(Object element, Offset point) => point;
 bool boxSeen(Object element) => false;
+bool boxClipped(Object element) => false;
 void onSight(void Function() run) {}
 void readAgain() {}
 double boxScale(Object element) => 1;

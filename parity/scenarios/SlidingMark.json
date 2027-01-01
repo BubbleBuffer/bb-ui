@@ -1,0 +1,12 @@
+{
+  "component": "SlidingMark",
+  "cases": [
+    {
+      "name": "moves",
+      "themes": ["light", "dark", "pawth", "pawth-dark"],
+      "stage": [300, 100],
+      "child": { "SlidingMark": {} },
+      "steps": [{ "tap": "label:Two" }, { "tap": "label:Three" }, { "tap": "label:One" }]
+    }
+  ]
+}

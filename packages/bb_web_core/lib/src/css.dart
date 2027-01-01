@@ -10,7 +10,7 @@ final reset = [
   '@layer r{html{-webkit-text-size-adjust:100%}}',
   // A link to a place in the page moves there the way the app scrolls to it.
   '@layer r{@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}}',
-  '@layer r{body{font-synthesis:none;-webkit-font-smoothing:antialiased}}',
+  '@layer r{body{font-synthesis:style;-webkit-font-smoothing:antialiased}}',
   '@layer r{div,a,nav,main,header,footer,section,article,h1,h2,h3,h4,h5,h6,ul,ol,li,#app{display:flex;flex-direction:column}}',
   '@layer r{a{color:inherit;text-decoration:none}}',
   '@layer r{h1,h2,h3,h4,h5,h6{font:inherit}ul,ol{list-style:none}}',
@@ -58,6 +58,7 @@ final reset = [
   '@layer r{[data-room]{contain:layout}}',
   '@layer r{[data-scroll]{overflow:auto;margin:-4px;padding:4px;scroll-padding:4px;outline-offset:-4px;'
       'animation:bbmore 1ms linear both!important;animation-timeline:scroll(self)!important}'
+      '[data-scroll=x]{animation-timeline:scroll(self inline)!important}'
       '@keyframes bbmore{from,to{margin:0;padding:0;scroll-padding:0;outline-offset:0}}}',
   // What is placed in a box is no wider than it, whatever is in it.
   '@layer r{[data-offer]>*{max-width:100%}}',
@@ -65,6 +66,11 @@ final reset = [
   '@layer r{[data-through]>*{flex-grow:inherit}}',
   '@layer r{[data-stack]>*{grid-area:1/1}}',
   '@layer r{[data-spin]{animation:bbspin var(--spin) linear infinite}@keyframes bbspin{to{transform:rotate(1turn)}}}',
+  // From `--pulse-opacity` and `--pulse-scale` to the element as it is, and
+  // back.
+  // Across by shares of its own width, over and over.
+  '@layer r{[data-slide]{animation:bbslide var(--slide) linear infinite}@keyframes bbslide{from{translate:var(--slide-from) 0}to{translate:var(--slide-to) 0}}}',
+  '@layer r{[data-pulse]{animation:bbpulse var(--pulse) cubic-bezier(.42,0,.58,1) infinite alternate}@keyframes bbpulse{from{opacity:var(--pulse-opacity);scale:var(--pulse-scale)}}}',
   // High contrast paints every background in the page's own colour, so what is
   // drawn with one has to say what it is: `data-ink` is a line of a shape, or
   // with `mark` how far or what is set; `data-box` is a box with no line, and
