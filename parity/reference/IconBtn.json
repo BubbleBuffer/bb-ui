@@ -1454,9 +1454,9 @@
             "fill": "#fffaf1ff",
             "radius": [
               6,
+              10,
               6,
-              6,
-              6
+              8
             ],
             "border": {
               "width": 1,
@@ -1616,9 +1616,9 @@
             "fill": "#fffaf1ff",
             "radius": [
               6,
+              10,
               6,
-              6,
-              6
+              8
             ],
             "border": {
               "width": 1,
@@ -1796,9 +1796,9 @@
             "fill": "#fffaf1ff",
             "radius": [
               6,
+              10,
               6,
-              6,
-              6
+              8
             ],
             "border": {
               "width": 1,

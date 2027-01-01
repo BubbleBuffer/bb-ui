@@ -73,13 +73,15 @@ test('javascript: and data: addresses are refused wherever a link can be', () =>
 test('wiki links lead to the finished pages, and pages know who links to them', () => {
   const out = site({
     'wiki/README.md': '# Start\n\n[a](sub/a.md#part-two) [[Beta]] [[beta|second]] [file](notes.txt)',
-    'wiki/sub/a.md': '# Alpha\n\n## Part two\n\n[up](../README.md) [folder](../)',
+    'wiki/sub/a.md': '---\nmenu: Short\n---\n# Alpha\n\n## Part two\n\n[up](../README.md) [folder](../)',
     'wiki/sub/beta.md': '# Beta',
   }, {}, { files: ['wiki/notes.txt'] });
   assert.match(out['wiki/index.html'], /<a href="sub\/a\.html#part-two">a<\/a> <a href="sub\/beta\.html">Beta<\/a> <a href="sub\/beta\.html">second<\/a> <a href="notes\.txt">/);
   assert.match(out['wiki/sub/a.html'], /<a href="\.\.\/index\.html">up<\/a> <a href="\.\.\/index\.html">folder<\/a>/);
   assert.match(out['wiki/sub/beta.html'], /Linked from<\/h2><ul><li><a href="\.\.\/index\.html">Start<\/a>/);
   assert.equal(out['wiki/notes.txt'], 'wiki/notes.txt');
+  assert.match(out['wiki/sub/a.html'], /<nav aria-label="Pages">[\s\S]*>Short<\/a>/);
+  assert.match(out['wiki/sub/a.html'], /<h1[^>]*>Alpha<\/h1>/);
 });
 
 test('broken links are errors with file and line, and warnings with loose', () => {

@@ -89,22 +89,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              76.6,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.light.start.png"
@@ -196,22 +180,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              76.6,
-              2
-            ],
-            "fill": "#f3efe7ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.dark.start.png"
@@ -303,22 +271,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              66,
-              78.8,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.touch.start.png"
@@ -410,22 +362,6 @@
             "size": 12,
             "weight": 720,
             "line": 16
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              74.9,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.pawth.start.png"
@@ -517,22 +453,6 @@
             "size": 12,
             "weight": 720,
             "line": 16
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              74.9,
-              2
-            ],
-            "fill": "#f3efe7ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.pawth-dark.start.png"
@@ -640,22 +560,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              76.6,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.light.1-hover-label-Views.png"
@@ -763,22 +667,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              59,
-              76.6,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.light.2-press-label-Views.png"
@@ -886,22 +774,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              76.6,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.light.3-release.png"
@@ -993,22 +865,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              76.6,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.light.4-hover-off.png"
@@ -1100,22 +956,6 @@
             "size": 11,
             "weight": 720,
             "line": 15
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              76.6,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           }
         ],
         "shot": "shots/TabStrip/states.light.5-key-Tab.png"
@@ -1195,22 +1035,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "icon",
@@ -1362,22 +1186,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#f3efe7ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "icon",
             "name": "search",
             "rect": [
@@ -1525,22 +1333,6 @@
             "size": 15,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              66,
-              41,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "icon",
@@ -1692,22 +1484,6 @@
             "line": 18.9
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              35.5,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "icon",
             "name": "search",
             "rect": [
@@ -1857,22 +1633,6 @@
             "line": 18.9
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              35.5,
-              2
-            ],
-            "fill": "#f3efe7ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "icon",
             "name": "search",
             "rect": [
@@ -2020,22 +1780,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "icon",
@@ -2189,22 +1933,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "icon",
             "name": "search",
             "rect": [
@@ -2354,22 +2082,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "icon",
@@ -2523,22 +2235,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "icon",
             "name": "search",
             "rect": [
@@ -2690,22 +2386,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#282a2fff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "icon",
             "name": "search",
             "rect": [
@@ -2843,22 +2523,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#b8ada1ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "text",
             "text": "Beta",
             "rect": [
@@ -2966,22 +2630,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#575b64ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "text",
@@ -3093,22 +2741,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              66,
-              41,
-              2
-            ],
-            "fill": "#b8ada1ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "text",
             "text": "Beta",
             "rect": [
@@ -3216,22 +2848,6 @@
             "size": 13,
             "weight": 720,
             "line": 18.9
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              35.5,
-              2
-            ],
-            "fill": "#625c558c",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "text",
@@ -3343,22 +2959,6 @@
             "line": 18.9
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              35.5,
-              2
-            ],
-            "fill": "#c6baac8c",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "text",
             "text": "Beta",
             "rect": [
@@ -3466,22 +3066,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#b8ada1ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "text",
@@ -3593,22 +3177,6 @@
             "line": 20
           },
           {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#b8ada1ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
-          },
-          {
             "kind": "text",
             "text": "Beta",
             "rect": [
@@ -3716,22 +3284,6 @@
             "size": 14,
             "weight": 720,
             "line": 20
-          },
-          {
-            "kind": "box",
-            "rect": [
-              32,
-              58,
-              38.2,
-              2
-            ],
-            "fill": "#b8ada1ff",
-            "radius": [
-              4,
-              4,
-              4,
-              4
-            ]
           },
           {
             "kind": "text",

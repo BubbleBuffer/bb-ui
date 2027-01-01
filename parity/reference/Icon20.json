@@ -1,0 +1,327 @@
+{
+  "component": "Icon20",
+  "cases": {
+    "icons": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              24,
+              24,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              60,
+              24,
+              18,
+              18
+            ],
+            "color": "#de945fff"
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              94,
+              24,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              126,
+              24,
+              14,
+              14
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              156,
+              24,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          }
+        ],
+        "shot": "shots/Icon20/icons.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              24,
+              24,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              60,
+              24,
+              18,
+              18
+            ],
+            "color": "#f0a064ff"
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              94,
+              24,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              126,
+              24,
+              14,
+              14
+            ],
+            "color": "#f3efe7ff"
+          },
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              156,
+              24,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff"
+          }
+        ],
+        "shot": "shots/Icon20/icons.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              24,
+              24,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              60,
+              24,
+              18,
+              18
+            ],
+            "color": "#de945fff"
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              94,
+              24,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              126,
+              24,
+              14,
+              14
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              156,
+              24,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          }
+        ],
+        "shot": "shots/Icon20/icons.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              24,
+              24,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              60,
+              24,
+              18,
+              18
+            ],
+            "color": "#de945fff"
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              94,
+              24,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              126,
+              24,
+              14,
+              14
+            ],
+            "color": "#282a2fff"
+          },
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              156,
+              24,
+              20,
+              20
+            ],
+            "color": "#282a2fff"
+          }
+        ],
+        "shot": "shots/Icon20/icons.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              24,
+              24,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff"
+          },
+          {
+            "kind": "icon",
+            "name": "trash",
+            "rect": [
+              60,
+              24,
+              18,
+              18
+            ],
+            "color": "#f0a064ff"
+          },
+          {
+            "kind": "icon",
+            "name": "check",
+            "rect": [
+              94,
+              24,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "icon",
+            "name": "ban",
+            "rect": [
+              126,
+              24,
+              14,
+              14
+            ],
+            "color": "#f3efe7ff"
+          },
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              156,
+              24,
+              20,
+              20
+            ],
+            "color": "#f3efe7ff"
+          }
+        ],
+        "shot": "shots/Icon20/icons.pawth-dark.start.png"
+      }
+    ]
+  }
+}

@@ -70,6 +70,7 @@ const _allowlist = {
   'KitButton': 'chat widget shown in the agent gallery app',
   'KitIcon': 'chat widget shown in the agent gallery app',
   'LiveStrip': 'chat widget shown in the agent gallery app',
+  'MarkdownList': 'chat widget shown in the agent gallery app',
   'MarkdownText': 'chat widget shown in the agent gallery app',
   'NoticeLineView': 'chat widget shown in the agent gallery app',
   'OutlineChapterCard': 'chat widget shown in the agent gallery app',

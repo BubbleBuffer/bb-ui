@@ -12,6 +12,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -24,6 +25,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -117,6 +119,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -129,6 +132,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -191,7 +195,7 @@
             ],
             "border": {
               "width": 2,
-              "color": "#999da6ff"
+              "color": "#575b64ff"
             }
           },
           {
@@ -222,6 +226,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -234,6 +239,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -296,7 +302,7 @@
             ],
             "border": {
               "width": 2,
-              "color": "#6c645dff"
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -327,6 +333,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -339,6 +346,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -401,7 +409,7 @@
             ],
             "border": {
               "width": 2,
-              "color": "#6c645dff"
+              "color": "#b8ada1ff"
             }
           },
           {
@@ -432,6 +440,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -444,6 +453,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -506,7 +516,7 @@
             ],
             "border": {
               "width": 2,
-              "color": "#999da6ff"
+              "color": "#575b64ff"
             }
           },
           {
@@ -537,6 +547,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -549,6 +560,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -642,6 +654,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -654,6 +667,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -747,6 +761,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               34,
@@ -759,6 +774,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -852,6 +868,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -864,6 +881,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": true,
             "rect": [
               38,
@@ -957,6 +975,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               34,
@@ -969,6 +988,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": false,
             "rect": [
               38,
@@ -1062,6 +1082,7 @@
             "id": "first",
             "label": "First",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               34,
@@ -1074,6 +1095,7 @@
             "role": "textbox",
             "id": "second",
             "value": "Second",
+            "enabled": true,
             "focused": true,
             "rect": [
               38,
@@ -1156,6 +1178,113 @@
           }
         ],
         "shot": "shots/FieldFrame/frame.light.6-tap-second.png"
+      },
+      {
+        "frame": "7:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "textbox",
+            "id": "first",
+            "label": "First",
+            "value": "",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              34,
+              32,
+              220,
+              20
+            ]
+          },
+          {
+            "role": "textbox",
+            "id": "second",
+            "value": "Second",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              38,
+              88,
+              212,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              240,
+              36
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 2,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "First",
+            "rect": [
+              34,
+              32.9,
+              30,
+              18.2
+            ],
+            "color": "#6c645dff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              76,
+              240,
+              44
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              6,
+              10,
+              6,
+              8
+            ],
+            "border": {
+              "width": 2,
+              "color": "#b8ada1ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Second",
+            "rect": [
+              0,
+              0.9,
+              47.9,
+              19.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/FieldFrame/frame.light.7-hover-off.png"
       }
     ]
   }

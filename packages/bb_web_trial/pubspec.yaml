@@ -1,0 +1,13 @@
+name: bb_web_trial
+description: Builds a page of bb-ui widgets to HTML, CSS and a dart2js script, without Flutter.
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  analyzer: ^14.0.0
+  brotli: ^1.1.0
+
+dev_dependencies:
+  test: ^1.26.0

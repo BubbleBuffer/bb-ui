@@ -1,0 +1,467 @@
+{
+  "component": "UserBubble",
+  "cases": {
+    "messages": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Short one",
+            "rect": [
+              238.3,
+              32,
+              69.7,
+              24
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              88,
+              223,
+              96
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              222.3,
+              24,
+              101.7,
+              40
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Short one",
+            "rect": [
+              238.3,
+              33.6,
+              69.7,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "box",
+            "rect": [
+              69,
+              80,
+              255,
+              112
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              89.6,
+              223,
+              92.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/UserBubble/messages.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Short one",
+            "rect": [
+              238.3,
+              32,
+              69.7,
+              24
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              88,
+              223,
+              96
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              222.3,
+              24,
+              101.7,
+              40
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Short one",
+            "rect": [
+              238.3,
+              33.6,
+              69.7,
+              20.8
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "box",
+            "rect": [
+              69,
+              80,
+              255,
+              112
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              89.6,
+              223,
+              92.8
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/UserBubble/messages.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Short one",
+            "rect": [
+              238.3,
+              32,
+              69.7,
+              22
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              86,
+              223,
+              88
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              222.3,
+              24,
+              101.7,
+              38
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Short one",
+            "rect": [
+              238.3,
+              32.6,
+              69.7,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          },
+          {
+            "kind": "box",
+            "rect": [
+              69,
+              78,
+              255,
+              104
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              86.6,
+              223,
+              86.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/UserBubble/messages.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Short one",
+            "rect": [
+              238.3,
+              32,
+              69.7,
+              24
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              88,
+              223,
+              96
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              222.3,
+              24,
+              101.7,
+              40
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Short one",
+            "rect": [
+              238.3,
+              33.6,
+              69.7,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "box",
+            "rect": [
+              69,
+              80,
+              255,
+              112
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              89.6,
+              223,
+              92.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/UserBubble/messages.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Short one",
+            "rect": [
+              238.3,
+              32,
+              69.7,
+              24
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              88,
+              223,
+              96
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              222.3,
+              24,
+              101.7,
+              40
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Short one",
+            "rect": [
+              238.3,
+              33.6,
+              69.7,
+              20.8
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          },
+          {
+            "kind": "box",
+            "rect": [
+              69,
+              80,
+              255,
+              112
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              12,
+              18,
+              10,
+              16
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A longer message that fills the bubble and then goes on to a second line, and a third\nwith a break of its own.",
+            "rect": [
+              85,
+              89.6,
+              223,
+              92.8
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/UserBubble/messages.pawth-dark.start.png"
+      }
+    ]
+  }
+}

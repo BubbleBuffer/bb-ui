@@ -2,19 +2,42 @@
   "component": "MenuItem",
   "cases": [
     {
+      "name": "on-hover",
+      "refused": "MenuItem.onHover",
+      "stage": [320, 140],
+      "themes": ["light"],
+      "child": { "Box": { "width": 240, "child": { "MenuItem": { "key": "copy", "label": "Copy", "onHover": true, "intent": "Copy" } } } },
+      "steps": [{ "hover": "copy" }]
+    },
+    {
+      "name": "closes-menu",
+      "refused": "MenuItem.closesMenu",
+      "stage": [320, 140],
+      "themes": ["light"],
+      "child": { "Box": { "width": 240, "child": { "MenuItem": { "key": "closes", "label": "Closes", "closesMenu": true, "intent": "Closes" } } } },
+      "steps": [{ "tap": "closes" }]
+    },
+    {
       "name": "states",
       "stage": [320, 140],
       "child": {
-        "Box": { "width": 240, "child": { "MenuItem": { "key": "copy", "label": "Copy", "icon": "copy", "onHover": true, "intent": "Copy" } } }
+        "Box": { "width": 240, "child": { "MenuItem": { "key": "copy", "label": "Copy", "icon": "copy", "intent": "Copy" } } }
       },
       "steps": [
         { "hover": "copy" },
         { "press": "copy" },
         { "release": true },
-        { "hover": null },
-        { "key": "Tab" },
-        { "key": "Enter" }
+        { "hover": null }
       ]
+    },
+    {
+      "name": "keyboard",
+      "stage": [320, 140],
+      "themes": ["light", "dark"],
+      "child": {
+        "Box": { "width": 240, "child": { "MenuItem": { "key": "copy", "label": "Copy", "icon": "copy", "intent": "Copy" } } }
+      },
+      "steps": [{ "key": "Tab" }, { "key": "Enter" }]
     },
     {
       "name": "variants",
@@ -33,14 +56,13 @@
                 { "MenuItem": { "key": "leading", "label": "Leading", "leading": { "Box": { "width": 20, "height": 20 } }, "intent": "Leading" } },
                 { "MenuItem": { "key": "long", "label": "A label that does not fit into the width of the row", "intent": "Long" } },
                 { "MenuItem": { "key": "off", "label": "Off", "icon": "ban", "intent": "Off" } },
-                { "MenuItem": { "key": "disabled", "label": "Disabled", "icon": "ban", "enabled": false, "intent": "Disabled" } },
-                { "MenuItem": { "key": "closes", "label": "Closes", "closesMenu": true, "intent": "Closes" } }
+                { "MenuItem": { "key": "disabled", "label": "Disabled", "icon": "ban", "enabled": false, "intent": "Disabled" } }
               ]
             }
           }
         }
       },
-      "steps": [{ "hover": "off" }, { "tap": "off" }, { "tap": "disabled" }, { "tap": "closes" }]
+      "steps": [{ "hover": "off" }, { "tap": "off" }, { "tap": "disabled" }, { "hover": null }]
     },
     {
       "name": "detail",
@@ -62,7 +84,7 @@
           }
         }
       },
-      "steps": [{ "hover": "file" }]
+      "steps": [{ "hover": "file" }, { "hover": null }]
     }
   ]
 }

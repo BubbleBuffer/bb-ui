@@ -1,0 +1,21 @@
+{
+  "component": "Icon20",
+  "cases": [
+    {
+      "name": "icons",
+      "stage": [300, 100],
+      "child": {
+        "Row": {
+          "gap": 16,
+          "children": [
+            { "Icon20": { "icon": "copy" } },
+            { "Icon20": { "icon": "trash", "size": "md", "color": "accent" } },
+            { "Icon20": { "icon": "check", "size": "sm", "filled": true, "color": "iconSecondary" } },
+            { "Icon20": { "icon": "ban", "size": "xs" } },
+            { "Icon20": { "icon": "copy", "mono": true } }
+          ]
+        }
+      }
+    }
+  ]
+}

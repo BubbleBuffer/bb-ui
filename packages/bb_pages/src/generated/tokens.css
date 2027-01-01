@@ -78,6 +78,7 @@
   --bb-size-focus-gap: 3px;
   --bb-size-display-map: 124px;
   --bb-size-dock-item: 40px;
+  --bb-size-dock-labelled: 60px;
   --bb-size-arrow-key-width: 56px;
   --bb-size-arrow-key-height: 52px;
   --bb-size-latch-dot: 4px;
@@ -243,6 +244,8 @@
   --bb-metric-tall-row: 64px;
   --bb-metric-field: 32px;
   --bb-metric-control: 32px;
+  --bb-metric-block: 36px;
+  --bb-metric-block-pad-x: 12px;
   --bb-metric-target: 24px;
   --bb-metric-icon: 20px;
   --bb-metric-icon-small: 16px;

@@ -1,0 +1,48 @@
+{
+  "component": "TreeRow",
+  "cases": [
+    {
+      "name": "tree",
+      "stage": [320, 220],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "Column": {
+              "children": [
+                { "TreeRow": { "key": "folder", "label": "Notes", "expanded": true, "icon": "copy", "intent": "Open" } },
+                { "TreeRow": { "key": "chosen", "label": "Cats", "depth": 1, "selected": true, "intent": "Cats" } },
+                { "TreeRow": { "key": "long", "label": "A name that is much too long for the width of this row", "depth": 1, "intent": "Long" } },
+                { "TreeRow": { "key": "closed", "label": "Archive", "expanded": false, "intent": "Archive" } },
+                { "TreeRow": { "key": "still", "label": "Nothing to do here" } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [{ "hover": "long" }, { "tap": "long" }, { "tap": "label:Collapse Notes" }, { "hover": null }]
+    },
+    {
+      "name": "keyboard",
+      "stage": [320, 220],
+      "themes": ["light", "dark"],
+      "child": {
+        "Box": {
+          "width": 240,
+          "child": {
+            "Column": {
+              "children": [
+                { "TreeRow": { "key": "folder", "label": "Notes", "expanded": true, "icon": "copy", "intent": "Open" } },
+                { "TreeRow": { "key": "chosen", "label": "Cats", "depth": 1, "selected": true, "intent": "Cats" } },
+                { "TreeRow": { "key": "long", "label": "A name that is much too long for the width of this row", "depth": 1, "intent": "Long" } },
+                { "TreeRow": { "key": "closed", "label": "Archive", "expanded": false, "intent": "Archive" } },
+                { "TreeRow": { "key": "still", "label": "Nothing to do here" } }
+              ]
+            }
+          }
+        }
+      },
+      "steps": [{ "key": "Tab" }, { "key": "Tab" }, { "key": "Enter" }]
+    }
+  ]
+}

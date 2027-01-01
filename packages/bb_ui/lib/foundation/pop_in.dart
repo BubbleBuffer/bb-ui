@@ -24,8 +24,7 @@ class PopIn extends StatefulWidget {
 }
 
 class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
-  late final MotionValues _values = MotionValues(this, [1]);
-  late final Animation<double> _scale = _values.animation(0);
+  late final MotionValue _scale = MotionValue(this, 1);
   bool _shown = false;
 
   @override
@@ -34,20 +33,20 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
     if (_shown) return;
     _shown = true;
     if (Motion.of(context).reduced) return;
-    _values
-      ..jump(0, widget.from)
-      ..to(0, 1, const Move.spring(Blocks.popSpring));
+    _scale
+      ..jump(widget.from)
+      ..to(1, const Move.spring(Blocks.popSpring));
   }
 
   @override
   void dispose() {
-    _values.dispose();
+    _scale.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) => ScaleTransition(
-    scale: _scale,
+    scale: _scale.animation,
     alignment: widget.alignment,
     child: widget.child,
   );

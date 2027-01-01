@@ -345,7 +345,9 @@ class Button extends StatelessWidget {
       radius: radius ?? Radii.md,
       padding: iconOnly
           ? EdgeInsets.zero
-          : EdgeInsets.symmetric(horizontal: quiet ? Space.sm : Space.md),
+          : EdgeInsets.symmetric(
+              horizontal: quiet ? Space.sm : context.metrics.blockPadX,
+            ),
       selectedColor: iconOnly ? c.bgPressed : null,
       background: background,
       hoverBackground: hoverBackground,

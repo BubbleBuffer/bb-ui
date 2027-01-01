@@ -1,23 +1,17 @@
-// Maps the node names of the parity scenarios to bb_ui widgets. To cover a
-// new component, add one entry to [registry]; nothing else knows its name.
+// Maps the node names of the parity scenarios to bb_ui widgets. A web part's
+// node goes into parity/nodes.dart, which the web compiler's parity pages build
+// too; one only Flutter records goes into [registry] here.
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-typedef Json = Map<String, Object?>;
+import '../../../../parity/nodes.dart';
 
-/// The intent every scenario control sends: a value intent, logged by name.
-class ProbeIntent extends ValueIntent {
-  const ProbeIntent(this.value);
-  final String value;
-
-  @override
-  List<Object?> get props => [value];
-}
+export '../../../../parity/nodes.dart' show Json, ProbeIntent;
 
 /// What a scenario run shares with the widgets it builds.
-class RunContext {
+class RunContext implements NodeHost {
   RunContext({
     required this.log,
     required this.disabled,
@@ -25,7 +19,7 @@ class RunContext {
     required this.opener,
   });
 
-  /// Adds a line to the log of the frame being recorded.
+  @override
   final void Function(String line) log;
 
   /// Intents that have no enabled handler.
@@ -38,6 +32,10 @@ class RunContext {
   final (BuildContext, Rect) Function() opener;
 
   final List<void Function()> disposers = [];
+
+  @override
+  Widget child(BuildContext context, Object? node) =>
+      buildNode(context, node, this);
 
   void disposeAll() {
     for (final d in disposers) {
@@ -107,7 +105,6 @@ void openRoute(RunContext run, Json spec) {
 
 String? _str(Json p, String k) => p[k] as String?;
 double? _num(Json p, String k) => (p[k] as num?)?.toDouble();
-int? _int(Json p, String k) => (p[k] as num?)?.toInt();
 bool _bool(Json p, String k) => p[k] == true;
 Key? _key(Json p) =>
     p['key'] == null ? null : ValueKey<String>(p['key']! as String);
@@ -249,26 +246,7 @@ ValueChanged<T>? _valueCallback<T>(RunContext run, Json p, String name) =>
 }
 
 final Map<String, NodeBuilder> registry = {
-  // Layout only.
-  'Text': (c, p, run) =>
-      Text(_str(p, 'text')!, style: ts(c.type.ui, c.colors.textPrimary)),
-  'Box': (c, p, run) => SizedBox(
-    width: _num(p, 'width'),
-    height: _num(p, 'height'),
-    child: _child(c, p, 'child', run),
-  ),
-  'Column': (c, p, run) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: _num(p, 'gap') ?? 0,
-    children: _children(c, p, run),
-  ),
-  'Row': (c, p, run) => Row(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: _num(p, 'gap') ?? 0,
-    children: _children(c, p, run),
-  ),
+  ...sharedNodes,
   // Buttons.
   'PrimaryButton': (c, p, run) => Button.primary(
     key: _key(p),
@@ -349,21 +327,6 @@ final Map<String, NodeBuilder> registry = {
     child: _child(c, p, 'child', run)!,
   ),
   'MenuHeader': (c, p, run) => MenuHeader(_str(p, 'text')!),
-  'MenuItem': (c, p, run) => MenuItem(
-    key: _key(p),
-    label: _str(p, 'label')!,
-    detail: _str(p, 'detail'),
-    intent: _intent(p),
-    icon: _ico(p, 'icon'),
-    leading: _child(c, p, 'leading', run),
-    trailing: _child(c, p, 'trailing', run),
-    selected: _bool(p, 'selected'),
-    danger: _bool(p, 'danger'),
-    onHover: _callback(run, p, 'onHover'),
-    firstLine: _bool(p, 'firstLine'),
-    enabled: p['enabled'] != false,
-    closesMenu: _bool(p, 'closesMenu'),
-  ),
   'MenuSeparator': (c, p, run) => const MenuSeparator(),
   'TabStrip': (c, p, run) => TabStrip<String>(
     value: _str(p, 'value')!,
@@ -424,38 +387,11 @@ final Map<String, NodeBuilder> registry = {
   ),
 
   // Fields.
-  'FieldFrame': (c, p, run) => FieldFrame(
-    key: _key(p),
-    height: _num(p, 'height'),
-    padding: _num(p, 'padding') == null
-        ? const EdgeInsets.symmetric(horizontal: Space.sm)
-        : EdgeInsets.symmetric(horizontal: _num(p, 'padding')!),
-    child: _child(c, p, 'child', run)!,
-  ),
   'InputBox': (c, p, run) => InputBox(
     key: _key(p),
     height: _num(p, 'height'),
     child: _child(c, p, 'child', run)!,
   ),
-  'PlainField': (c, p, run) {
-    final (controller, focus) = _fieldState(run, p);
-    final role = typeRoles[_str(p, 'style') ?? 'ui']!(c.type);
-    return PlainField(
-      key: _key(p),
-      controller: controller,
-      focusNode: focus,
-      style: ts(role, c.colors.textPrimary),
-      placeholder: _str(p, 'placeholder') ?? '',
-      onChanged: _valueCallback<String>(run, p, 'onChanged'),
-      onSubmitted: _valueCallback<String>(run, p, 'onSubmitted'),
-      autofocus: _bool(p, 'autofocus'),
-      semanticLabel: _str(p, 'semanticLabel'),
-      leading: _ico(p, 'leading'),
-      minLines: _int(p, 'minLines'),
-      maxLines: _int(p, 'maxLines') ?? 1,
-      readOnly: _bool(p, 'readOnly'),
-    );
-  },
   'SystemInsets': (c, p, run) => SystemInsets(
     color: _color(c, p, 'color')!,
     child: _child(c, p, 'child', run)!,

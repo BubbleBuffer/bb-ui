@@ -1,0 +1,18 @@
+{
+  "component": "PageShot",
+  "cases": [
+    {
+      "name": "cover",
+      "stage": [300, 240],
+      "child": {
+        "Column": {
+          "gap": 16,
+          "children": [
+            { "PageShot": { "picture": "assets/shot.png", "dark": "assets/shot-dark.png", "pictureWidth": 160, "pictureHeight": 120, "width": 200, "height": 80, "alt": "A picture, its middle shown" } },
+            { "PageShot": { "picture": "assets/shot.png", "pictureWidth": 160, "pictureHeight": 120, "width": 200, "height": 80, "top": true, "alt": "A picture, its top shown" } }
+          ]
+        }
+      }
+    }
+  ]
+}

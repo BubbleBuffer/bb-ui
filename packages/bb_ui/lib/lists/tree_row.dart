@@ -53,6 +53,8 @@ class TreeRow extends StatefulWidget {
     this.trailingAlwaysVisible = false,
     this.chevronKey,
     this.semanticLabel,
+    this.linkUrl,
+    this.maxLines = 1,
   });
 
   /// Primary text label for the row.
@@ -105,6 +107,12 @@ class TreeRow extends StatefulWidget {
 
   /// Accessible label override; defaults to [label].
   final String? semanticLabel;
+
+  /// Where the row leads, when it is a link and not a button.
+  final Uri? linkUrl;
+
+  /// How many lines the label may take before it ends with an ellipsis.
+  final int maxLines;
 
   @override
   State<TreeRow> createState() => TreeRowState();
@@ -262,11 +270,11 @@ class TreeRowState extends State<TreeRow> {
       chevronSlot = SizedBox(width: chevronDim, height: chevronDim);
     } else {
       final isExpanded = widget.expanded!;
+      // What is under the button keeps its semantics: its focus and its tap
+      // are how a screen reader learns where the keyboard is.
       chevronSlot = Semantics(
         button: true,
         label: '${isExpanded ? 'Collapse' : 'Expand'} ${widget.label}',
-        excludeSemantics: true,
-        onTap: widget.onToggleExpanded,
         child: Hover(
           key: widget.chevronKey,
           onTap: widget.onToggleExpanded,
@@ -308,7 +316,7 @@ class TreeRowState extends State<TreeRow> {
             onPointerDown: _labelDown,
             child: Text(
               widget.label,
-              maxLines: 1,
+              maxLines: widget.maxLines,
               overflow: TextOverflow.ellipsis,
               style: labelStyle,
             ),
@@ -330,7 +338,9 @@ class TreeRowState extends State<TreeRow> {
       isValue: true,
       label: widget.label,
       semanticLabel: widget.semanticLabel,
+      linkUrl: widget.linkUrl,
       selected: widget.selected,
+      expanded: widget.expanded,
       selectedColor: c.bgSelectedBlock,
       borderRadius: context.shape.ctl,
       lift: 0,
@@ -357,7 +367,7 @@ class TreeRowState extends State<TreeRow> {
               constraints: BoxConstraints(minHeight: m.row.height),
               child: Row(
                 children: [
-                  chevronSlot,
+                  SizedBox(width: chevronDim, height: chevronDim),
                   if (lead != null) ...[const Gap(Space.hair), lead],
                   const Gap(Space.xs),
                   Expanded(child: labelWidget),
@@ -383,28 +393,32 @@ class TreeRowState extends State<TreeRow> {
             child: press,
           )
         : press;
-    return Semantics(
-      expanded: widget.expanded,
-      child: Stack(
-        children: [
-          row,
-          if (widget.selected)
-            Positioned(
-              left: 0,
-              top: Space.xxs,
-              bottom: Space.xxs,
-              child: IgnorePointer(
-                child: Container(
-                  width: Stroke.seam,
-                  decoration: BlockDecoration(
-                    color: c.accent,
-                    borderRadius: Radii.pill,
-                  ),
+    return Stack(
+      children: [
+        row,
+        if (widget.selected)
+          Positioned(
+            left: 0,
+            top: Space.xxs,
+            bottom: Space.xxs,
+            child: IgnorePointer(
+              child: Container(
+                width: Stroke.seam,
+                decoration: BlockDecoration(
+                  color: c.accent,
+                  borderRadius: Radii.pill,
                 ),
               ),
             ),
-        ],
-      ),
+          ),
+        if (widget.expanded != null)
+          Positioned(
+            left: Space.xs + widget.depth * Space.lg,
+            top: 0,
+            bottom: 0,
+            child: Center(widthFactor: 1, child: chevronSlot),
+          ),
+      ],
     );
   }
 }

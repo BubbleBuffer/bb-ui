@@ -1,0 +1,152 @@
+{
+  "component": "BlockClip",
+  "cases": {
+    "clipped": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              60
+            ],
+            "fill": "#de945fff"
+          }
+        ],
+        "shot": "shots/BlockClip/clipped.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              60
+            ],
+            "fill": "#f0a064ff"
+          }
+        ],
+        "shot": "shots/BlockClip/clipped.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              60
+            ],
+            "fill": "#de945fff"
+          }
+        ],
+        "shot": "shots/BlockClip/clipped.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ],
+            "fill": "#de945fff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              60
+            ],
+            "fill": "#de945fff"
+          }
+        ],
+        "shot": "shots/BlockClip/clipped.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              160,
+              60
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              100,
+              160,
+              60
+            ],
+            "fill": "#f0a064ff"
+          }
+        ],
+        "shot": "shots/BlockClip/clipped.pawth-dark.start.png"
+      }
+    ]
+  }
+}

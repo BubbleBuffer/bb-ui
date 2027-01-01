@@ -1,6 +1,8 @@
 // Reads the JSON form of a motion, format version 1.
 
-import 'package:flutter/widgets.dart';
+import 'dart:ui';
+
+import 'package:flutter/physics.dart';
 
 import 'json_field.dart';
 import 'motion_data.dart';
@@ -11,7 +13,13 @@ const _version = 1;
 
 /// Reads [json]. Throws a [FormatException] that starts with the field at
 /// fault: `parts[2].strokeWidth: must be above 0`.
-MotionData motionFromJson(Map<String, Object?> json) {
+MotionData motionFromJson(Map<String, Object?> json) =>
+    motionReading(json).last!;
+
+/// [motionFromJson] a piece at a time, for a page that has other things to do
+/// in between: every step reads one outline, part, state, move, action or
+/// loop and gives null, and the last gives what was read.
+Iterable<MotionData?> motionReading(Map<String, Object?> json) sync* {
   final root = JsonField('', json);
   if (root['version'].value != _version) {
     root['version'].fail('must be $_version');
@@ -25,14 +33,18 @@ MotionData motionFromJson(Map<String, Object?> json) {
     viewBox.fail('must be x, y, a width and a height above 0');
   }
 
-  final outlines = root['outlines'].entries.map(
-    (id, outline) => MapEntry(id, _outline(outline)),
-  );
+  final outlines = <String, MotionOutline>{};
+  for (final MapEntry(key: id, value: outline)
+      in root['outlines'].entries.entries) {
+    outlines[id] = _outline(outline);
+    yield null;
+  }
   final parts = <String, MotionPart>{};
   for (final part in root['parts'].items) {
     final id = part['id'].text;
     if (parts.containsKey(id)) part['id'].fail('is there twice');
     parts[id] = _part(part, outlines);
+    yield null;
   }
   if (parts.isEmpty) root['parts'].fail('must not be empty');
 
@@ -83,22 +95,19 @@ MotionData motionFromJson(Map<String, Object?> json) {
   double near(JsonField field) =>
       lead == null ? field.fail('needs lead') : field.above0;
 
-  Map<String, MotionAction> actions(JsonField field, {bool loops = false}) => {
-    for (final MapEntry(key: name, value: action) in field.entries.entries)
-      name: MotionAction(
-        action['duration'].seconds(above: true),
-        ofParts(action['parts'], (keys) => _keys(keys, _poseKey)),
-        chains: loops
-            ? named(
-                action['chains'],
-                chains,
-                'chain',
-                (keys) => _keys(keys, _bendKey),
-              )
-            : const {},
-        near: loops ? null : action['near'].orNull(near),
-      ),
-  };
+  MotionAction act(JsonField action, {bool loops = false}) => MotionAction(
+    action['duration'].seconds(above: true),
+    ofParts(action['parts'], (keys) => _keys(keys, _poseKey)),
+    chains: loops
+        ? named(
+            action['chains'],
+            chains,
+            'chain',
+            (keys) => _keys(keys, _bendKey),
+          )
+        : const {},
+    near: loops ? null : action['near'].orNull(near),
+  );
 
   final orders = {
     for (final MapEntry(key: name, value: order)
@@ -116,26 +125,27 @@ MotionData motionFromJson(Map<String, Object?> json) {
     fill: field['fill'].orNull(_ownColor),
     pivot: field['pivot'].orNull(_point),
   );
-  final states = {
-    for (final MapEntry(key: name, value: state)
-        in root['states'].entries.entries)
-      name: MotionState(
-        shape: [
-          for (final shape in state['shape'].itemsOrNone)
-            outlines.values.any((o) => o.shapes.containsKey(shape.value))
-                ? shape.text
-                : shape.fail('no outline has this shape'),
-        ],
-        order: state['order'].orNull((f) => f.oneNamed(orders, 'order')),
-        set: ofParts(state['set'], _pose),
-        paint: ofParts(state['paint'], paint),
-        spring: state['enter']['spring'].orNull(_spring),
-        delays: ofParts(
-          state['enter']['parts'],
-          (part) => part['delay'].orNull((f) => f.seconds()) ?? Duration.zero,
-        ),
+  final states = <String, MotionState>{};
+  for (final MapEntry(key: name, value: state)
+      in root['states'].entries.entries) {
+    states[name] = MotionState(
+      shape: [
+        for (final shape in state['shape'].itemsOrNone)
+          outlines.values.any((o) => o.shapes.containsKey(shape.value))
+              ? shape.text
+              : shape.fail('no outline has this shape'),
+      ],
+      order: state['order'].orNull((f) => f.oneNamed(orders, 'order')),
+      set: ofParts(state['set'], _pose),
+      paint: ofParts(state['paint'], paint),
+      spring: state['enter']['spring'].orNull(_spring),
+      delays: ofParts(
+        state['enter']['parts'],
+        (part) => part['delay'].orNull((f) => f.seconds()) ?? Duration.zero,
       ),
-  };
+    );
+    yield null;
+  }
   for (final MapEntry(key: name, value: state) in states.entries) {
     for (final MapEntry(key: id, value: paint) in state.paint.entries) {
       if (paint.fill != null && parts[id]!.fill?.channels == null) {
@@ -191,10 +201,24 @@ MotionData motionFromJson(Map<String, Object?> json) {
         parts: ofParts(field['parts'], _stops),
       ),
     );
+    yield null;
+  }
+
+  final actions = <String, MotionAction>{};
+  for (final MapEntry(key: name, value: action)
+      in root['actions'].entries.entries) {
+    actions[name] = act(action);
+    yield null;
+  }
+  final loops = <String, MotionAction>{};
+  for (final MapEntry(key: name, value: loop)
+      in root['loops'].entries.entries) {
+    loops[name] = act(loop, loops: true);
+    yield null;
   }
 
   final stroke = root['stroke'];
-  return MotionData(
+  yield MotionData(
     name: root['name'].text,
     viewBox: box,
     cap: stroke['cap'].orNull((f) => f.oneOf(_caps)) ?? StrokeCap.round,
@@ -222,8 +246,8 @@ MotionData motionFromJson(Map<String, Object?> json) {
     initial: initial,
     states: states,
     transitions: transitions,
-    actions: actions(root['actions']),
-    loops: actions(root['loops'], loops: true),
+    actions: actions,
+    loops: loops,
   );
 }
 

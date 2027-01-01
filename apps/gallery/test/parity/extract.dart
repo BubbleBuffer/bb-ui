@@ -73,6 +73,11 @@ class PaintExtractor extends PaintingContext {
   void _paint(RenderObject child, Offset offset) {
     if (child is RenderParagraph) {
       _paragraph(child, offset);
+      // What stands in a line as a widget is painted as anything else is.
+      for (var c = child.firstChild; c != null; c = child.childAfter(c)) {
+        final at = (c.parentData! as TextParentData).offset;
+        if (at != null) paintChild(c, offset + at);
+      }
       return;
     }
     if (child is RenderEditable) {
@@ -96,6 +101,13 @@ class PaintExtractor extends PaintingContext {
           'color': hex(painter.color, opacity),
         });
         return;
+      }
+    }
+    // A table paints what decorates its rows itself, before what is in them.
+    if (child is RenderTable) {
+      for (final (i, d) in child.rowDecorations.indexed) {
+        if (d == null) continue;
+        _decoration(d, child.getRowBox(i).shift(offset), TextDirection.ltr);
       }
     }
     if (child is RenderDecoratedBox) {
@@ -139,12 +151,15 @@ class PaintExtractor extends PaintingContext {
       ? null
       : {'width': n(s.width), 'color': hex(s.color, opacity)};
 
-  void _decorated(RenderDecoratedBox box, Offset offset) {
-    final d = box.decoration;
+  void _decorated(RenderDecoratedBox box, Offset offset) => _decoration(
+    box.decoration,
+    offset & box.size,
+    box.configuration.textDirection ?? TextDirection.ltr,
+  );
+
+  void _decoration(Decoration d, Rect rect, TextDirection direction) {
     if (d is! BoxDecoration) return;
-    final radius = d.borderRadius?.resolve(
-      box.configuration.textDirection ?? TextDirection.ltr,
-    );
+    final radius = d.borderRadius?.resolve(direction);
     Json? border, borders;
     final b = d.border;
     if (b is Border) {
@@ -181,7 +196,7 @@ class PaintExtractor extends PaintingContext {
           },
     ];
     _box(
-      _global(offset & box.size),
+      _global(rect),
       fill: d.color,
       radius: radius == null
           ? null
@@ -283,11 +298,21 @@ class PaintExtractor extends PaintingContext {
   }
 
   void _paragraph(RenderParagraph p, Offset offset) {
-    final length = p.text.toPlainText(includeSemanticsLabels: false).length;
-    if (length == 0) return;
+    final plain = p.text.toPlainText(includeSemanticsLabels: false);
+    // A widget the words end or begin with is not part of their box.
+    final widget = String.fromCharCode(PlaceholderSpan.placeholderCodeUnit);
+    var start = 0, end = plain.length;
+    while (start < end && plain[start] == widget) {
+      start++;
+    }
+    while (end > start && plain[end - 1] == widget) {
+      end--;
+    }
+    if (start == end) return;
     final boxes = p.getBoxesForSelection(
-      TextSelection(baseOffset: 0, extentOffset: length),
+      TextSelection(baseOffset: start, extentOffset: end),
     );
+    final before = out.length;
     _text(
       p.text,
       boxes,
@@ -296,6 +321,10 @@ class PaintExtractor extends PaintingContext {
       clipToOwn: p.overflow != TextOverflow.visible,
       ellipsis: p.overflow == TextOverflow.ellipsis && p.didExceedMaxLines,
     );
+    // Nor is the space before it part of the words.
+    if (end < plain.length && out.length > before) {
+      out.last['text'] = (out.last['text']! as String).trimRight();
+    }
   }
 
   void _editable(RenderEditable e, Offset offset) {

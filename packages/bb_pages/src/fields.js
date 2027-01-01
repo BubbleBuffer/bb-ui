@@ -30,7 +30,7 @@ const FIELDS = {
     links, related: names, published: flag,
   },
   post: { template, title: text, description: text, date, tags: names, published: flag },
-  wiki: { template, title: text, order: number },
+  wiki: { template, title: text, menu: text, order: number },
   // The blog's own page, blog/index.md.
   blog: { title: text },
 };

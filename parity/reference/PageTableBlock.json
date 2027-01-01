@@ -1,0 +1,1739 @@
+{
+  "component": "PageTableBlock",
+  "cases": {
+    "wide": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Weight",
+            "rect": [
+              145.3,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              258.7,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "4 kg",
+            "rect": [
+              145.3,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge",
+            "rect": [
+              258.7,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Baron",
+            "rect": [
+              32,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "5 kg",
+            "rect": [
+              145.3,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "asleep\n most of the day, on anything",
+            "rect": [
+              258.7,
+              122,
+              97.3,
+              116
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#e4dccfff"
+              }
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              69,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1,
+                "color": "#ede6daff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.9,
+              28.5,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Weight",
+            "rect": [
+              183.9,
+              34.9,
+              58.8,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              287.3,
+              34.9,
+              40.1,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              79.9,
+              63.9,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "4 kg",
+            "rect": [
+              207.7,
+              79.9,
+              35,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "in charge",
+            "rect": [
+              267.9,
+              79.9,
+              78.9,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Baron",
+            "rect": [
+              32,
+              124.9,
+              46.3,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "5 kg",
+            "rect": [
+              208.1,
+              124.9,
+              34.5,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": " most of the day, on anything",
+            "rect": [
+              262.3,
+              124.9,
+              93.7,
+              110.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "box",
+            "rect": [
+              278.1,
+              125.7,
+              58.4,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "asleep",
+            "rect": [
+              282.1,
+              129.3,
+              50.4,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/PageTableBlock/wide.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Weight",
+            "rect": [
+              145.3,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              258.7,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "4 kg",
+            "rect": [
+              145.3,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge",
+            "rect": [
+              258.7,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Baron",
+            "rect": [
+              32,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "5 kg",
+            "rect": [
+              145.3,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "asleep\n most of the day, on anything",
+            "rect": [
+              258.7,
+              122,
+              97.3,
+              116
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#41444cff"
+              }
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              69,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1,
+                "color": "#363940ff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.9,
+              28.5,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Weight",
+            "rect": [
+              183.9,
+              34.9,
+              58.8,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              287.3,
+              34.9,
+              40.1,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              79.9,
+              63.9,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "4 kg",
+            "rect": [
+              207.7,
+              79.9,
+              35,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "in charge",
+            "rect": [
+              267.9,
+              79.9,
+              78.9,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Baron",
+            "rect": [
+              32,
+              124.9,
+              46.3,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "5 kg",
+            "rect": [
+              208.1,
+              124.9,
+              34.5,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": " most of the day, on anything",
+            "rect": [
+              262.3,
+              124.9,
+              93.7,
+              110.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "box",
+            "rect": [
+              278.1,
+              125.7,
+              58.4,
+              24
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "asleep",
+            "rect": [
+              282.1,
+              129.3,
+              50.4,
+              16.3
+            ],
+            "color": "#f0a064ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/PageTableBlock/wide.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Weight",
+            "rect": [
+              145.3,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              258.7,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "4 kg",
+            "rect": [
+              145.3,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge",
+            "rect": [
+              258.7,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Baron",
+            "rect": [
+              32,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "5 kg",
+            "rect": [
+              145.3,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "asleep\n most of the day, on anything",
+            "rect": [
+              258.7,
+              122,
+              97.3,
+              116
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#e4dccfff"
+              }
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              69,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1,
+                "color": "#ede6daff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.9,
+              28.5,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Weight",
+            "rect": [
+              183.9,
+              34.9,
+              58.8,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              287.3,
+              34.9,
+              40.1,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              79.9,
+              63.9,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "4 kg",
+            "rect": [
+              207.7,
+              79.9,
+              35,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "in charge",
+            "rect": [
+              267.9,
+              79.9,
+              78.9,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Baron",
+            "rect": [
+              32,
+              124.9,
+              46.3,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "5 kg",
+            "rect": [
+              208.1,
+              124.9,
+              34.5,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": " most of the day, on anything",
+            "rect": [
+              262.3,
+              124.9,
+              93.7,
+              110.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "box",
+            "rect": [
+              278.1,
+              125.7,
+              58.4,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "asleep",
+            "rect": [
+              282.1,
+              129.3,
+              50.4,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/PageTableBlock/wide.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Weight",
+            "rect": [
+              145.3,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              258.7,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "4 kg",
+            "rect": [
+              145.3,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge",
+            "rect": [
+              258.7,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Baron",
+            "rect": [
+              32,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "5 kg",
+            "rect": [
+              145.3,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "asleep\n most of the day, on anything",
+            "rect": [
+              258.7,
+              122,
+              97.3,
+              116
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#e4dccfff"
+              }
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              69,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1,
+                "color": "#ede6daff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.9,
+              28.5,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Weight",
+            "rect": [
+              183.9,
+              34.9,
+              58.8,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              287.3,
+              34.9,
+              40.1,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              79.9,
+              63.9,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "4 kg",
+            "rect": [
+              207.7,
+              79.9,
+              35,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "in charge",
+            "rect": [
+              267.9,
+              79.9,
+              78.9,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Baron",
+            "rect": [
+              32,
+              124.9,
+              46.3,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "5 kg",
+            "rect": [
+              208.1,
+              124.9,
+              34.5,
+              23.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": " most of the day, on anything",
+            "rect": [
+              262.3,
+              124.9,
+              93.7,
+              110.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "box",
+            "rect": [
+              278.1,
+              125.7,
+              58.4,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "asleep",
+            "rect": [
+              282.1,
+              129.3,
+              50.4,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/PageTableBlock/wide.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Weight",
+            "rect": [
+              145.3,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              258.7,
+              32,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "4 kg",
+            "rect": [
+              145.3,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge",
+            "rect": [
+              258.7,
+              77,
+              97.3,
+              29
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Baron",
+            "rect": [
+              32,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "5 kg",
+            "rect": [
+              145.3,
+              122,
+              97.3,
+              116
+            ]
+          },
+          {
+            "role": "text",
+            "label": "asleep\n most of the day, on anything",
+            "rect": [
+              258.7,
+              122,
+              97.3,
+              116
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#41444cff"
+              }
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              69,
+              340,
+              45
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1,
+                "color": "#363940ff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.9,
+              28.5,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Weight",
+            "rect": [
+              183.9,
+              34.9,
+              58.8,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              287.3,
+              34.9,
+              40.1,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              79.9,
+              63.9,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "4 kg",
+            "rect": [
+              207.7,
+              79.9,
+              35,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "in charge",
+            "rect": [
+              267.9,
+              79.9,
+              78.9,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 720,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "Baron",
+            "rect": [
+              32,
+              124.9,
+              46.3,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": "5 kg",
+            "rect": [
+              208.1,
+              124.9,
+              34.5,
+              23.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "text",
+            "text": " most of the day, on anything",
+            "rect": [
+              262.3,
+              124.9,
+              93.7,
+              110.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 18,
+            "weight": 400,
+            "line": 28.8
+          },
+          {
+            "kind": "box",
+            "rect": [
+              278.1,
+              125.7,
+              58.4,
+              24
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "asleep",
+            "rect": [
+              282.1,
+              129.3,
+              50.4,
+              16.3
+            ],
+            "color": "#f0a064ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          }
+        ],
+        "shot": "shots/PageTableBlock/wide.pawth-dark.start.png"
+      }
+    ],
+    "narrow": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              79,
+              27
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              127,
+              32,
+              79,
+              27
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              75,
+              79,
+              81
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge of everything",
+            "rect": [
+              127,
+              75,
+              79,
+              81
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              190,
+              43
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#e4dccfff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.3,
+              26.9,
+              22.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 720,
+            "line": 27.2
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              127,
+              34.3,
+              37.9,
+              22.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 720,
+            "line": 27.2
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              77.3,
+              60.4,
+              22.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 400,
+            "line": 27.2
+          },
+          {
+            "kind": "text",
+            "text": "in charge of everything",
+            "rect": [
+              127,
+              77.3,
+              78,
+              76.1
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 400,
+            "line": 27.2
+          }
+        ],
+        "shot": "shots/PageTableBlock/narrow.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Cat",
+            "rect": [
+              32,
+              32,
+              79,
+              27
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Note",
+            "rect": [
+              127,
+              32,
+              79,
+              27
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Bubbles",
+            "rect": [
+              32,
+              75,
+              79,
+              81
+            ]
+          },
+          {
+            "role": "text",
+            "label": "in charge of everything",
+            "rect": [
+              127,
+              75,
+              79,
+              81
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              190,
+              43
+            ],
+            "borders": {
+              "bottom": {
+                "width": 1.5,
+                "color": "#41444cff"
+              }
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Cat",
+            "rect": [
+              32,
+              34.3,
+              26.9,
+              22.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 720,
+            "line": 27.2
+          },
+          {
+            "kind": "text",
+            "text": "Note",
+            "rect": [
+              127,
+              34.3,
+              37.9,
+              22.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 720,
+            "line": 27.2
+          },
+          {
+            "kind": "text",
+            "text": "Bubbles",
+            "rect": [
+              32,
+              77.3,
+              60.4,
+              22.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 400,
+            "line": 27.2
+          },
+          {
+            "kind": "text",
+            "text": "in charge of everything",
+            "rect": [
+              127,
+              77.3,
+              78,
+              76.1
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 17,
+            "weight": 400,
+            "line": 27.2
+          }
+        ],
+        "shot": "shots/PageTableBlock/narrow.dark.start.png"
+      }
+    ]
+  }
+}

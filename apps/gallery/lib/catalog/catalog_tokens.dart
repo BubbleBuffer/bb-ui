@@ -1,4 +1,5 @@
 import 'package:bb_ui/bb_ui.dart';
+import 'package:flutter/widgets.dart';
 
 // The catalog's own layout values and sample data. Shared design values come
 // from bb_tokens; only what is particular to the catalog lives here.
@@ -105,4 +106,31 @@ abstract final class Sample {
   /// Scales for the bars of the token tables.
   static const double widthScale = .5;
   static const double msScale = .2;
+
+  /// The sample pages: their frames, and what their projects and posts say.
+  static const double pageFrame = 640;
+  static const double postFrame = 1100;
+  static const double postsFrame = 1400;
+  static const Color amberTint = Color(0xFFE0A15E);
+  static const Color sageTint = Color(0xFF7FA98B);
+  static const Color strawTint = Color(0xFFF8DF93);
+  static const Color leafTint = Color(0xFFD1ECC0);
+  static const Color peachTint = Color(0xFFF5CCA9);
+  static const Color skyTint = Color(0xFFC4DFF1);
+  static const Color lilacTint = Color(0xFFE0D0ED);
+  static const Color mintTint = Color(0xFFBFE3DC);
+  static const Color roseTint = Color(0xFFFFC9C6);
+  static const Size wideCover = Size(400, 100);
+  static const Size widePicture = Size(320, 200);
+  static const Size tallPicture = Size(120, 260);
+  static final DateTime day20261228 = DateTime(2026, 12, 28);
+  static final DateTime day20261003 = DateTime(2026, 10, 3);
+  static final DateTime day20260815 = DateTime(2026, 8, 15);
+  static final DateTime day20251105 = DateTime(2025, 11, 5);
+  static final DateTime day20261220 = DateTime(2026, 12, 20);
+  static final DateTime day20260601 = DateTime(2026, 6, 1);
+  static final DateTime day20260420 = DateTime(2026, 4, 20);
+  static final DateTime day20260211 = DateTime(2026, 2, 11);
+  static final DateTime day20251230 = DateTime(2025, 12, 30);
+  static final DateTime day20240302 = DateTime(2024, 3, 2);
 }

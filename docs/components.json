@@ -539,6 +539,91 @@
       ]
     },
     {
+      "name": "ProjectHome",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "A home page: a card for each project, laid out by the room.",
+      "also": [
+        "SiteHeader",
+        "PageTheme",
+        "PageFrame"
+      ],
+      "examples": [
+        "Page"
+      ]
+    },
+    {
+      "name": "ProjectPage",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "The page of a project, laid out by the room from its text.",
+      "also": [
+        "PageOpening",
+        "PageSection"
+      ],
+      "examples": [
+        "Page"
+      ]
+    },
+    {
+      "name": "PostPage",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "The page of a post, from its opening panel to its neighbours.",
+      "also": [
+        "PageContents",
+        "ScrollSpy",
+        "PageCover",
+        "PageEndCard",
+        "PageGallery",
+        "PageImage",
+        "PageShot"
+      ],
+      "examples": [
+        "Page"
+      ]
+    },
+    {
+      "name": "PostsPage",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "All posts: the newest across the page, then cards and years.",
+      "also": [
+        "PageHeadingRows",
+        "PackedColumns"
+      ],
+      "examples": [
+        "Page"
+      ]
+    },
+    {
+      "name": "WikiPage",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "A wiki page beside its list of pages and its own contents.",
+      "also": [
+        "WikiColumns",
+        "WikiPageList",
+        "PageTableBlock"
+      ],
+      "examples": [
+        "Page"
+      ]
+    },
+    {
+      "name": "ProjectCard",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "What a project is, on a home page. Its name leads to its page.",
+      "also": [
+        "ProjectIcon"
+      ],
+      "examples": [
+        "Wide",
+        "Plain"
+      ]
+    },
+    {
       "name": "SettingsRow",
       "group": "panels",
       "groupTitle": "Panels and settings",
@@ -1414,7 +1499,9 @@
       "group": "mascots",
       "groupTitle": "Mascots",
       "summary": "Bubbles or Baron in a pose. They answer a tap, can be petted and do a trick.",
-      "also": [],
+      "also": [
+        "MascotHands"
+      ],
       "examples": [
         "The one that fits the theme",
         "bubbles",

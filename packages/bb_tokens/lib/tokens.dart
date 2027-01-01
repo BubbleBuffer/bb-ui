@@ -145,6 +145,7 @@ class AppColors {
     required this.shadowStack,
     ProfileColors? palette,
     Color? stage,
+    this.page = false,
   }) : palette = palette ?? (dark ? ProfileColors.dark : ProfileColors.light),
        stage = stage ?? desk;
 
@@ -209,8 +210,13 @@ class AppColors {
   /// and of a panel over the page.
   final List<BoxShadow> shadow, shadowHover, shadowStack;
 
-  /// The outline of a block: ink in light, a light line in dark.
-  Color get edge => dark ? Color.lerp(thread, threadStrong, .3)! : textPrimary;
+  /// Whether these are the colours of a page people read, from [forPage].
+  final bool page;
+
+  /// The outline of a block: ink in light and on a page, a quieter light line
+  /// in dark.
+  Color get edge =>
+      dark && !page ? Color.lerp(thread, threadStrong, .3)! : textPrimary;
 
   /// The side of a neutral block.
   Color get side => dark
@@ -219,13 +225,49 @@ class AppColors {
 
   /// These colours around another [accent], such as one the user picked. What
   /// stands on it stays [onAccent], so it should be a light or middle tone.
-  AppColors withAccent(Color accent) => AppColors(
+  AppColors withAccent(Color accent) => _copy(
+    accent: accent,
+    accentHover: page
+        ? _lit(accent)
+        : Color.alphaBlend(textPrimary.withValues(alpha: .14), accent),
+    accentInk: Color.lerp(accent, textPrimary, .5)!,
+  );
+
+  /// These colours on a page people read rather than work in: outlines and the
+  /// focus ring in full ink, also in dark, a ground close to the cards on it,
+  /// and a hover as light as that ground.
+  AppColors forPage() {
+    if (page) return this;
+    final ground = dark ? desk : Color.lerp(desk, bgPrimary, .55)!;
+    return _copy(
+      page: true,
+      desk: ground,
+      bgPrimary: dark ? bgSecondary : bgPrimary,
+      bgHover: ground,
+      focus: textPrimary,
+      accentHover: _lit(accent),
+    );
+  }
+
+  static Color _lit(Color color) =>
+      Color.lerp(color, const Color(0xFFFFFFFF), .12)!;
+
+  AppColors _copy({
+    Color? bgPrimary,
+    Color? bgHover,
+    Color? accent,
+    Color? accentHover,
+    Color? accentInk,
+    Color? focus,
+    Color? desk,
+    bool? page,
+  }) => AppColors(
     dark: dark,
-    bgPrimary: bgPrimary,
+    bgPrimary: bgPrimary ?? this.bgPrimary,
     bgSecondary: bgSecondary,
     bgTertiary: bgTertiary,
     bgElevated: bgElevated,
-    bgHover: bgHover,
+    bgHover: bgHover ?? this.bgHover,
     bgPressed: bgPressed,
     bgSelectedBlock: bgSelectedBlock,
     textSelection: textSelection,
@@ -241,15 +283,15 @@ class AppColors {
     borderStrong: borderStrong,
     borderTranslucent: borderTranslucent,
     divider: divider,
-    accent: accent,
-    accentHover: Color.alphaBlend(textPrimary.withValues(alpha: .14), accent),
+    accent: accent ?? this.accent,
+    accentHover: accentHover ?? this.accentHover,
     inlineCodeBg: inlineCodeBg,
     inlineCodeText: inlineCodeText,
     overlay: overlay,
-    desk: desk,
-    accentInk: Color.lerp(accent, textPrimary, .5)!,
+    desk: desk ?? this.desk,
+    accentInk: accentInk ?? this.accentInk,
     onAccent: onAccent,
-    focus: focus,
+    focus: focus ?? this.focus,
     thread: thread,
     threadStrong: threadStrong,
     okBg: okBg,
@@ -267,6 +309,7 @@ class AppColors {
     shadowStack: shadowStack,
     palette: palette,
     stage: stage,
+    page: page ?? this.page,
   );
 
   static final light = _appColors(ProfileColors.light, dark: false);
@@ -706,7 +749,7 @@ abstract final class Sizes {
 enum Weight {
   regular(FontWeight.w400, Contract.typographyUiWeightRegular),
 
-  /// Running text, a little lighter than [regular].
+  /// Running text on a page, a little lighter than [regular].
   book(FontWeight.w400, 400),
   strong(FontWeight.w700, Contract.typographyUiWeightStrong),
 
@@ -826,6 +869,25 @@ class TypeScale {
     codeSmall: TypeSpec._(11, 16, Weight.regular),
   );
 
+  /// A page people read, by pointer and by touch: labels the size of its text.
+  /// `PageType` has the rest of a page's type.
+  static const page = TypeScale._(
+    pageTitle: TypeSpec._(48, 52.8, Weight.strong),
+    display: TypeSpec._(40, 44, Weight.strong),
+    h1: TypeSpec._(28, 30.8, Weight.strong),
+    h2: TypeSpec._(24, 26.4, Weight.strong),
+    h3: TypeSpec._(22, 24.2, Weight.strong),
+    title: TypeSpec._(18, 25.2, Weight.display),
+    body: TypeSpec._(18, 28.8, Weight.book),
+    item: TypeSpec._(18, 25.2, Weight.strong),
+    ui: TypeSpec._(18, 25.2, Weight.strong),
+    uiSmall: TypeSpec._(14, 20, Weight.strong),
+    caption: TypeSpec._(14, 20, Weight.book),
+    micro: TypeSpec._(12, 16, Weight.strong),
+    code: TypeSpec._(16, 24, Weight.book),
+    codeSmall: TypeSpec._(14, 20, Weight.book),
+  );
+
   static const touch = TypeScale._(
     pageTitle: TypeSpec._(28, 33.6, Weight.strong),
     display: TypeSpec._(28, 32, Weight.strong),
@@ -881,6 +943,22 @@ TextStyle ts(TypeSpec s, Color color, {Weight? weight, bool mono = false}) =>
       decoration: TextDecoration.none,
     );
 
+/// A style in another [Weight]. A variable font draws the weight its axis says
+/// and only thickens the letters for a bolder [TextStyle.fontWeight], so both
+/// are set here.
+extension TextWeight on TextStyle {
+  TextStyle withWeight(Weight weight) => copyWith(
+    fontWeight: weight.fontWeight,
+    fontVariations: fontVariations == null
+        ? null
+        : [
+            for (final one in fontVariations!)
+              if (one.axis != 'wght') one,
+            FontVariation('wght', weight.axis),
+          ],
+  );
+}
+
 /// Display typography, with the condensed variable axes of the display face.
 TextStyle tsDisplay(TypeSpec s, Color color, {Weight weight = Weight.display}) {
   return ts(s, color, weight: weight).copyWith(
@@ -893,6 +971,118 @@ TextStyle tsDisplay(TypeSpec s, Color color, {Weight weight = Weight.display}) {
     letterSpacing: _displayTracking * s.size,
   );
 }
+
+/// The measures of a page people read rather than work in.
+abstract final class PageSizes {
+  /// The widest its content and its title get.
+  static const double content = 1040;
+  static const double title = 540;
+
+  /// The least width of a project's card that shares its row.
+  static const double card = 320;
+
+  /// The line under the title where a [companion] sits beside it.
+  static const double besideCompanion = 200;
+
+  /// What sits on the edge of the first card, and its size on a phone.
+  static const double companion = 200;
+  static const double smallCompanion = 128;
+
+  /// How deep a companion sits into that edge, and how much stays free to its
+  /// right, as shares of its size.
+  static const double companionSits = .035;
+  static const double companionInset = 1 / 3;
+
+  /// A project's icon, also on a card across the page, and its corners as a
+  /// share of its size.
+  static const double icon = 56;
+  static const double wideIcon = 72;
+  static const double iconCorner = .15;
+
+  /// The facts beside a text.
+  static const double facts = 240;
+
+  /// Pictures share a row while it is at least this high, and a tall one alone
+  /// gets no higher than that.
+  static const double pictureRow = 240;
+  static const double picture = 560;
+
+  /// The shape of a cover's window.
+  static const double coverWindow = 16 / 10;
+}
+
+/// The type of a page people read rather than work in: a home page, a project
+/// page, an article. Each role has a size for a phone and one for more room.
+enum PageType {
+  /// The page's title.
+  title(
+    TypeSpec._(48, 52.8, Weight.strong),
+    TypeSpec._(34, 37.4, Weight.strong),
+  ),
+
+  /// The name on the card that leads a page.
+  leadName(
+    TypeSpec._(40, 44, Weight.strong),
+    TypeSpec._(28, 30.8, Weight.strong),
+  ),
+
+  /// A heading in the text, and the name on a wide card.
+  heading(
+    TypeSpec._(28, 30.8, Weight.strong),
+    TypeSpec._(28, 30.8, Weight.strong),
+  ),
+
+  /// The name on a card, and the name of the site.
+  name(
+    TypeSpec._(24, 26.4, Weight.strong),
+    TypeSpec._(24, 26.4, Weight.strong),
+  ),
+
+  /// A heading below [heading], and one inside a demo.
+  subheading(
+    TypeSpec._(22, 24.2, Weight.strong),
+    TypeSpec._(22, 24.2, Weight.strong),
+  ),
+
+  /// The sentence under the title.
+  lead(TypeSpec._(22, 31.9, Weight.book), TypeSpec._(20, 29, Weight.book)),
+
+  /// The text of a wide card.
+  wide(TypeSpec._(20, 29, Weight.book), TypeSpec._(18, 26.1, Weight.book)),
+
+  /// The text of a card that shares its row.
+  card(TypeSpec._(18, 26.1, Weight.book), TypeSpec._(17, 24.65, Weight.book)),
+
+  /// Running text.
+  body(TypeSpec._(18, 28.8, Weight.book), TypeSpec._(17, 27.2, Weight.book)),
+
+  /// A state or a date beside a name.
+  note(TypeSpec._(16, 22.4, Weight.book), TypeSpec._(16, 22.4, Weight.book));
+
+  const PageType(this.roomy, this.compact);
+  final TypeSpec roomy, compact;
+
+  bool get _display => index <= subheading.index;
+
+  /// The style in [color], for a phone when [compact].
+  TextStyle style(Color color, {required bool compact, Weight? weight}) {
+    final spec = compact ? this.compact : roomy;
+    final text = ts(spec, color, weight: weight);
+    return _display
+        ? text.copyWith(
+            fontFamily: displayFamily,
+            fontVariations: [
+              FontVariation('opsz', spec.size.clamp(_opszMin, _opszMax)),
+              const FontVariation('wdth', 100),
+              const FontVariation('wght', 700),
+            ],
+            letterSpacing: _pageTracking * spec.size,
+          )
+        : text;
+  }
+}
+
+const _pageTracking = -.02;
 
 const _opszMin = 12.0, _opszMax = 96.0, _displayWidth = 90.0;
 const _displayTracking = -.03;
@@ -1104,7 +1294,26 @@ class Metrics {
     required this.iconGap,
     required this.padX,
     required this.insetX,
+    this.block = ControlSize.lg,
+    this.blockPadX = Space.md,
   });
+
+  /// These sizes on a page people read, where buttons are as large as its text.
+  Metrics forPage() => Metrics._(
+    row: row,
+    listRow: listRow,
+    tallRow: tallRow,
+    field: field,
+    control: control,
+    target: target,
+    icon: icon,
+    iconSmall: iconSmall,
+    iconGap: iconGap,
+    padX: padX,
+    insetX: insetX,
+    block: ControlSize.standard,
+    blockPadX: Space.xl - Space.hair,
+  );
 
   /// The pointer sizes with 28 px fields and controls, for dense tools.
   static const dense = Metrics._(
@@ -1147,6 +1356,7 @@ class Metrics {
     iconGap: Space.md,
     padX: Space.md,
     insetX: Space.lg,
+    block: ControlSize.xxl,
   );
 
   /// A menu row.
@@ -1178,6 +1388,12 @@ class Metrics {
 
   /// A row's inset from the edge of its list.
   final double insetX;
+
+  /// A filled or outlined button, and a field beside one.
+  final ControlSize block;
+
+  /// Inside a filled or outlined button, left and right.
+  final double blockPadX;
 }
 
 /// How much room there is: compact (phone, narrow pane), medium, expanded.

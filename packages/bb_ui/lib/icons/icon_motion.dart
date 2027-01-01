@@ -47,9 +47,12 @@ class MovingIcon extends StatefulWidget {
   State<MovingIcon> createState() => _MovingIconState();
 }
 
-class _MovingIconState extends State<MovingIcon>
-    with SingleTickerProviderStateMixin {
+class _MovingIconState extends State<MovingIcon> with TickerProviderStateMixin {
   late final MotionPlayer _player;
+
+  /// An action with nothing else going on, as most are: its share is all
+  /// there is to know, so a browser can run it without a frame of ours.
+  late final _alone = AnimationController(vsync: this);
   Listenable? _presses;
 
   @override
@@ -73,12 +76,23 @@ class _MovingIconState extends State<MovingIcon>
   void _play() {
     final action = widget.icon.action;
     if (action == null || Motion.of(context).reduced) return;
-    _player.play(action);
+    if (_player.moving) return _player.play(action);
+    _alone
+      ..duration = widget.art.actions[action]!.duration
+      ..forward(from: 0);
+  }
+
+  /// The player takes over what plays alone.
+  void _join(String? action) {
+    if (!_alone.isAnimating) return;
+    _player.play(action!, share: _alone.value);
+    _alone.value = 0;
   }
 
   @override
   void didUpdateWidget(MovingIcon old) {
     super.didUpdateWidget(old);
+    if (old.icon != widget.icon) _join(old.icon.action);
     if (old.playOn != widget.playOn) _play();
     if (old.icon == widget.icon) return;
     _player.enter(widget.icon.state, atOnce: Motion.of(context).reduced);
@@ -87,6 +101,7 @@ class _MovingIconState extends State<MovingIcon>
   @override
   void dispose() {
     _listen(null);
+    _alone.dispose();
     _player.dispose();
     super.dispose();
   }
@@ -99,23 +114,30 @@ class _MovingIconState extends State<MovingIcon>
       widget.color,
       bean: widget.bean,
       player: _player,
+      alone: _alone,
     ),
   );
 }
 
 class MovingIcoPainter extends IcoPainter {
-  const MovingIcoPainter(
+  MovingIcoPainter(
     super.icon,
     super.color, {
     super.bean,
     required this.player,
-  }) : super(repaint: player);
+    required this.alone,
+  }) : super(repaint: Listenable.merge([player, alone]));
 
   final MotionPlayer player;
 
+  /// How far the icon's action is while [player] rests.
+  final AnimationController alone;
+
+  bool get moving => player.moving || alone.isAnimating;
+
   @override
   void paint(Canvas canvas, Size size) {
-    if (!player.moving) return super.paint(canvas, size);
+    if (!moving) return super.paint(canvas, size);
     paintInk(
       canvas,
       Offset.zero & size,
@@ -126,6 +148,9 @@ class MovingIcoPainter extends IcoPainter {
         ink: ink,
         accent: bean ?? ink,
         small: isSmallIcon(size.height),
+        poses: alone.isAnimating
+            ? player.posesIn(icon.action!, alone.value)
+            : null,
       ),
     );
   }

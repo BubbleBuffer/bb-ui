@@ -1,0 +1,3381 @@
+{
+  "component": "TreeRow",
+  "cases": {
+    "tree": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#f0a0642e",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              34,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              68,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              166,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              156,
+              240,
+              44
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              200,
+              240,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              36,
+              20,
+              20
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              82,
+              38,
+              33.6,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              39,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              240,
+              44
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              82,
+              27.2,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              3,
+              36
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              126,
+              180,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              170,
+              43,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              171,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              214,
+              108.6,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#eed9c6ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#514138ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover long",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.light.1-hover-long.png"
+      },
+      {
+        "frame": "2:tap long",
+        "theme": "light",
+        "log": [
+          "Long"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.light.2-tap-long.png"
+      },
+      {
+        "frame": "3:tap label:Collapse Notes",
+        "theme": "light",
+        "log": [
+          "toggle Notes"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.light.3-tap-label-Collapse-Notes.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/tree.light.4-hover-off.png"
+      }
+    ],
+    "keyboard": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/keyboard.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#f0a0642e",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/keyboard.dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/keyboard.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": true,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/keyboard.light.2-key-Tab.png"
+      },
+      {
+        "frame": "3:key Enter",
+        "theme": "light",
+        "log": [
+          "toggle Notes"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "label": "Collapse Notes",
+            "focused": true,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "folder",
+            "label": "Notes",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "chosen",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "long",
+            "label": "A name that is much too long for the width of this row",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Archive",
+            "focused": false,
+            "rect": [
+              30,
+              110,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "closed",
+            "label": "Archive",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              240,
+              28
+            ]
+          },
+          {
+            "role": "text",
+            "id": "still",
+            "label": "Nothing to do here",
+            "rect": [
+              24,
+              136,
+              240,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "icon",
+            "name": "copy",
+            "rect": [
+              56,
+              30,
+              16,
+              16
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Notes",
+            "rect": [
+              78,
+              30.2,
+              31,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              240,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A name that is much too long for the width of this row",
+            "rect": [
+              76,
+              86.2,
+              179.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16,
+            "ellipsis": true
+          },
+          {
+            "kind": "text",
+            "text": "Archive",
+            "rect": [
+              60,
+              114.2,
+              39.7,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              115,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Nothing to do here",
+            "rect": [
+              60,
+              142.2,
+              100.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/TreeRow/keyboard.light.3-key-Enter.png"
+      }
+    ]
+  }
+}

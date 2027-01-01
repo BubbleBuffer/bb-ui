@@ -1,0 +1,9 @@
+name: bb_web_core
+description: A DOM-only stand-in for Flutter. Widgets become HTML and CSS, in the Dart VM and in the browser.
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+
+dev_dependencies:
+  test: ^1.26.0

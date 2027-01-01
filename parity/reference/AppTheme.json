@@ -1,0 +1,1283 @@
+{
+  "component": "AppTheme",
+  "cases": {
+    "dark-inside": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              106.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              106.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              148.9,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              60.5,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              172.9,
+              128
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.3,
+              148.9,
+              19.5
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              98.5,
+              60.5,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              108.3,
+              41.5,
+              19.5
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              106.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              106.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover go",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              95,
+              57.7,
+              39
+            ],
+            "fill": "#ffffff0f",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              105.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.light.1-hover-go.png"
+      },
+      {
+        "frame": "2:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              106.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.light.2-hover-off.png"
+      },
+      {
+        "frame": "3:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Dark inside any page",
+            "rect": [
+              36,
+              36,
+              139,
+              20
+            ]
+          },
+          {
+            "role": "button",
+            "id": "go",
+            "label": "Go on",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              163,
+              123
+            ],
+            "fill": "#30333aff"
+          },
+          {
+            "kind": "text",
+            "text": "Dark inside any page",
+            "rect": [
+              36,
+              36.9,
+              139,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              80,
+              16
+            ],
+            "fill": "#f0a064ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              96,
+              57.7,
+              39
+            ],
+            "fill": "#30333aff",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Go on",
+            "rect": [
+              45.5,
+              106.4,
+              38.7,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/dark-inside.light.3-key-Tab.png"
+      }
+    ],
+    "pawth-inside": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "The other profile",
+            "rect": [
+              36,
+              36,
+              100.1,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A card",
+            "rect": [
+              50,
+              81,
+              38.2,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              124.1,
+              107
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "The other profile",
+            "rect": [
+              36,
+              37.1,
+              100.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              67,
+              66.2,
+              52
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "A card",
+            "rect": [
+              50,
+              82.1,
+              38.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/AppTheme/pawth-inside.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "The other profile",
+            "rect": [
+              36,
+              36,
+              100.1,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A card",
+            "rect": [
+              50,
+              81,
+              38.2,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              124.1,
+              107
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "The other profile",
+            "rect": [
+              36,
+              37.1,
+              100.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              67,
+              66.2,
+              52
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "A card",
+            "rect": [
+              50,
+              82.1,
+              38.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/AppTheme/pawth-inside.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "The other profile",
+            "rect": [
+              36,
+              36,
+              119,
+              20
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A card",
+            "rect": [
+              50,
+              82,
+              45.3,
+              20
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              143,
+              109
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "The other profile",
+            "rect": [
+              36,
+              36.3,
+              119,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              68,
+              73.3,
+              53
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "A card",
+            "rect": [
+              50,
+              82.3,
+              45.3,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AppTheme/pawth-inside.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "The other profile",
+            "rect": [
+              36,
+              36,
+              100.1,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A card",
+            "rect": [
+              50,
+              81,
+              38.2,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              124.1,
+              107
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "The other profile",
+            "rect": [
+              36,
+              37.1,
+              100.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              67,
+              66.2,
+              52
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "A card",
+            "rect": [
+              50,
+              82.1,
+              38.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/AppTheme/pawth-inside.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "The other profile",
+            "rect": [
+              36,
+              36,
+              100.1,
+              19
+            ]
+          },
+          {
+            "role": "text",
+            "label": "A card",
+            "rect": [
+              50,
+              81,
+              38.2,
+              19
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              124.1,
+              107
+            ],
+            "fill": "#f3efe7ff"
+          },
+          {
+            "kind": "text",
+            "text": "The other profile",
+            "rect": [
+              36,
+              37.1,
+              100.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "box",
+            "rect": [
+              36,
+              67,
+              66.2,
+              52
+            ],
+            "fill": "#fffaf1ff",
+            "radius": [
+              8,
+              12,
+              7,
+              10
+            ],
+            "border": {
+              "width": 2,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "A card",
+            "rect": [
+              50,
+              82.1,
+              38.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/AppTheme/pawth-inside.pawth-dark.start.png"
+      }
+    ]
+  }
+}

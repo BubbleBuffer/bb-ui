@@ -1,0 +1,290 @@
+{
+  "component": "MascotHands",
+  "cases": {
+    "on-the-cat": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.touch.start.png"
+      },
+      {
+        "frame": "1:tapAt 60,50",
+        "theme": "light",
+        "log": [
+          "onLetGo",
+          "onTap"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.1-tapAt-60-50.png"
+      },
+      {
+        "frame": "2:pressAt 60,50",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.2-pressAt-60-50.png"
+      },
+      {
+        "frame": "3:wait 700",
+        "theme": "light",
+        "log": [
+          "onHold"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.3-wait-700.png"
+      },
+      {
+        "frame": "4:release",
+        "theme": "light",
+        "log": [
+          "onLetGo"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.4-release.png"
+      },
+      {
+        "frame": "5:pressAt 40,50",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.5-pressAt-40-50.png"
+      },
+      {
+        "frame": "6:moveAt 120,60",
+        "theme": "light",
+        "log": [
+          "onStroke"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.6-moveAt-120-60.png"
+      },
+      {
+        "frame": "7:release",
+        "theme": "light",
+        "log": [
+          "onLetGo"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.7-release.png"
+      },
+      {
+        "frame": "8:tapAt 200,110",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/on-the-cat.light.8-tapAt-200-110.png"
+      }
+    ],
+    "beside-the-cat": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/beside-the-cat.light.start.png"
+      },
+      {
+        "frame": "1:pressAt 60,50",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/beside-the-cat.light.1-pressAt-60-50.png"
+      },
+      {
+        "frame": "2:wait 700",
+        "theme": "light",
+        "log": [
+          "onHold"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/beside-the-cat.light.2-wait-700.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "onLetGo"
+        ],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              120,
+              60
+            ],
+            "fill": "#ece6dbff"
+          }
+        ],
+        "shot": "shots/MascotHands/beside-the-cat.light.3-release.png"
+      }
+    ]
+  }
+}

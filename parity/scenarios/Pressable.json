@@ -1,0 +1,59 @@
+{
+  "component": "Pressable",
+  "cases": [
+    {
+      "name": "states",
+      "stage": [300, 120],
+      "child": { "Pressable": { "key": "go", "label": "Go on", "intent": "Go", "background": "bgElevated", "border": true, "depth": 2, "touchTarget": false } },
+      "steps": [{ "hover": "go" }, { "press": "go" }, { "release": true }, { "hover": null }]
+    },
+    {
+      "name": "keyboard",
+      "stage": [300, 120],
+      "themes": ["light", "dark"],
+      "child": { "Pressable": { "key": "go", "label": "Go on", "intent": "Go", "background": "bgElevated", "border": true, "depth": 2, "touchTarget": false } },
+      "steps": [{ "key": "Tab" }, { "key": "Enter" }]
+    },
+    {
+      "name": "variants",
+      "stage": [300, 340],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 12,
+          "children": [
+            { "Pressable": { "key": "flat", "label": "Flat", "intent": "Flat", "touchTarget": false } },
+            { "Pressable": { "key": "chosen", "label": "Chosen", "intent": "Chosen", "selected": true, "touchTarget": false } },
+            { "Pressable": { "key": "off", "label": "Disabled", "intent": "Off", "background": "bgElevated", "border": true, "touchTarget": false } },
+            { "Pressable": { "key": "named", "label": "Named", "semanticLabel": "Named for a screen reader", "tooltip": "A tip", "intent": "Named", "touchTarget": false } },
+            { "Pressable": { "key": "open", "label": "Opens", "expanded": false, "intent": "Open", "touchTarget": false } },
+            { "Pressable": { "key": "link", "label": "A link", "url": "#part", "intent": "Link", "touchTarget": false } },
+            { "Pressable": { "key": "reach", "label": "As a finger finds it", "intent": "Reach" } }
+          ]
+        }
+      },
+      "steps": [{ "hover": "flat" }, { "tap": "off" }, { "tap": "chosen" }, { "hover": null }]
+    },
+    {
+      "name": "order",
+      "stage": [300, 340],
+      "themes": ["light"],
+      "disabled": ["Off"],
+      "child": {
+        "Column": {
+          "gap": 12,
+          "children": [
+            { "Pressable": { "key": "flat", "label": "Flat", "intent": "Flat", "touchTarget": false } },
+            { "Pressable": { "key": "chosen", "label": "Chosen", "intent": "Chosen", "selected": true, "touchTarget": false } },
+            { "Pressable": { "key": "off", "label": "Disabled", "intent": "Off", "background": "bgElevated", "border": true, "touchTarget": false } },
+            { "Pressable": { "key": "named", "label": "Named", "semanticLabel": "Named for a screen reader", "tooltip": "A tip", "intent": "Named", "touchTarget": false } },
+            { "Pressable": { "key": "open", "label": "Opens", "expanded": false, "intent": "Open", "touchTarget": false } },
+            { "Pressable": { "key": "link", "label": "A link", "url": "#part", "intent": "Link", "touchTarget": false } },
+            { "Pressable": { "key": "reach", "label": "As a finger finds it", "intent": "Reach" } }
+          ]
+        }
+      },
+      "steps": [{ "key": "Tab" }, { "key": "Tab" }]
+    }
+  ]
+}

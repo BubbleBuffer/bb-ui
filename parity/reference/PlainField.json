@@ -12,6 +12,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -50,6 +51,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -88,6 +90,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -126,6 +129,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -164,6 +168,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -202,6 +207,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -242,6 +248,7 @@
             "id": "name",
             "label": "Name",
             "value": "Alice",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -282,6 +289,7 @@
             "id": "name",
             "label": "Name",
             "value": "Alice",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -322,6 +330,7 @@
             "id": "name",
             "label": "Name",
             "value": "",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -362,6 +371,7 @@
             "id": "city",
             "label": "City",
             "value": "Vienna",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -411,6 +421,7 @@
             "id": "city",
             "label": "City",
             "value": "Vienna",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -460,6 +471,7 @@
             "id": "city",
             "label": "City",
             "value": "Vienna",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -509,6 +521,7 @@
             "id": "city",
             "label": "City",
             "value": "Vienna",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -558,6 +571,7 @@
             "id": "city",
             "label": "City",
             "value": "Vienna",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -609,6 +623,7 @@
             "id": "city",
             "label": "City",
             "value": "Vienn",
+            "enabled": true,
             "focused": true,
             "rect": [
               24,
@@ -660,6 +675,7 @@
             "id": "title",
             "label": "Title",
             "value": "Large",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -700,6 +716,7 @@
             "id": "note",
             "label": "Note",
             "value": "A long note that wraps across three lines of words",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -738,6 +755,7 @@
             "id": "note",
             "label": "Note",
             "value": "A long note that wraps across three lines of words",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -778,6 +796,7 @@
             "id": "capped",
             "label": "Capped",
             "value": "This text is longer than the two lines that the field shows so the rest is cut off",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -816,6 +835,7 @@
             "id": "capped",
             "label": "Capped",
             "value": "This text is longer than the two lines that the field shows so the rest is cut off",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -856,6 +876,7 @@
             "id": "locked",
             "label": "Locked",
             "value": "Locked text",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,
@@ -894,6 +915,7 @@
             "id": "locked",
             "label": "Locked",
             "value": "Locked text",
+            "enabled": true,
             "focused": false,
             "rect": [
               24,

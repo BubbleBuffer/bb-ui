@@ -1,0 +1,23 @@
+{
+  "component": "BbSlider",
+  "cases": [
+    {
+      "name": "slides",
+      "stage": [300, 110],
+      "child": { "Box": { "width": 220, "child": { "BbSlider": { "value": 0.4, "semanticLabel": "Volume", "intent": "Volume" } } } },
+      "steps": [{ "key": "Tab" }, { "key": "ArrowRight" }, { "key": "Shift+ArrowLeft" }, { "key": "Alt+ArrowUp" }, { "key": "Home" }, { "key": "End" }, { "tapAt": [189, 46] }, { "hover": null }]
+    },
+    {
+      "name": "keyboard",
+      "stage": [300, 110],
+      "themes": ["light", "dark"],
+      "child": { "Box": { "width": 220, "child": { "BbSlider": { "value": 2, "max": 4, "divisions": 4, "semanticLabel": "Steps", "intent": "Step" } } } },
+      "steps": [{ "key": "Tab" }, { "key": "ArrowRight" }]
+    },
+    {
+      "name": "disabled",
+      "stage": [300, 110],
+      "child": { "Box": { "width": 220, "child": { "BbSlider": { "value": 0.7, "semanticLabel": "Off", "still": true } } } }
+    }
+  ]
+}

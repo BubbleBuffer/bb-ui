@@ -148,7 +148,7 @@ cat.destroy();
 instead, and without `label` it is decoration.
 
 Without `mascot`, Baron shows where the CSS `color-scheme` is dark and Bubbles
-elsewhere. A tap makes it react, holding it pets it, and its tail and ears
+elsewhere. A tap makes it react, holding or stroking it pets it, and its tail and ears
 wobble; `interactive: false` turns that off. From the side it reaches a third
 further to both sides, so leave room where it walks. The bottom edge of the box
 is the edge it sits on, 7 of its 200 units up. With less motion it changes pose

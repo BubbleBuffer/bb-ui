@@ -1,0 +1,31 @@
+{
+  "component": "BlockDecoration",
+  "cases": [
+    {
+      "name": "faces",
+      "stage": [400, 300],
+      "child": {
+        "Column": {
+          "gap": 16,
+          "children": [
+            { "Row": { "gap": 16, "children": [
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "bgTertiary", "radius": 10 } },
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "bgElevated", "radius": 10, "border": 1.5 } },
+              { "BlockDecoration": { "width": 90, "height": 44, "radius": 10, "border": 1.5 } }
+            ] } },
+            { "Row": { "gap": 16, "children": [
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "bgElevated", "radius": 10, "border": 1.5, "depth": 4 } },
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "bgElevated", "radius": 10, "border": 1.5, "depth": 4, "press": 1 } },
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "accent", "radius": 10, "depth": 4, "side": "edge" } }
+            ] } },
+            { "Row": { "gap": 16, "children": [
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "bgElevated", "radius": 10, "shadow": true } },
+              { "BlockDecoration": { "width": 44, "height": 44, "color": "accent", "shape": "circle" } },
+              { "BlockDecoration": { "width": 90, "height": 44, "color": "accent", "radius": 999 } }
+            ] } }
+          ]
+        }
+      }
+    }
+  ]
+}

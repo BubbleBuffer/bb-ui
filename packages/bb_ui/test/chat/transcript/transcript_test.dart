@@ -54,6 +54,32 @@ void main() {
       expect(spans.last.text, contains('snake_case'));
     });
 
+    testWidgets('a bold run is drawn in the bold of the font', (tester) async {
+      await pumpTranscript(
+        tester,
+        const SingleChildScrollView(
+          child: AssistantProse(
+            AssistantMessage(id: 'm1', markdown: 'plain **strong**'),
+          ),
+        ),
+      );
+      TextStyle? bold;
+      tester
+          .widget<RichText>(find.textContaining('strong', findRichText: true))
+          .text
+          .visitChildren((span) {
+            if (span is TextSpan && span.text == 'strong') bold = span.style;
+            return true;
+          });
+      expect(bold!.fontWeight, FontWeight.w700);
+      expect(
+        bold!.fontVariations!
+            .where((v) => v.axis == 'wght')
+            .map((v) => v.value),
+        [Weight.strong.axis],
+      );
+    });
+
     test('file paths in inline code', () {
       const cases = <(String, (String, int?)?)>[
         ('lib/src/app.dart:120', ('lib/src/app.dart', 120)),
@@ -145,6 +171,48 @@ void main() {
       // "See " is 4 characters wide; tap inside "the docs".
       await tester.tapAt(box + const Offset(50, 10));
       expect(tapped, 'x://y');
+    });
+
+    testWidgets('numbered lists share a right-aligned number column', (
+      tester,
+    ) async {
+      final markdown = [
+        for (var i = 1; i <= 11; i++) '$i. item $i',
+        '  1. nested one',
+        '  2. nested two',
+      ].join('\n');
+      await pumpTranscript(
+        tester,
+        SingleChildScrollView(
+          child: AssistantProse(AssistantMessage(id: 'm', markdown: markdown)),
+        ),
+      );
+      Finder item(String text) => find.byWidgetPredicate(
+        (w) => w is RichText && w.text.toPlainText() == text,
+      );
+      final tops = [for (var i = 1; i <= 11; i++) item('item $i')];
+      final left = tester.getTopLeft(tops.first).dx;
+      for (final finder in tops) {
+        expect(tester.getTopLeft(finder).dx, left);
+      }
+      final marker = tester.widgetList<Text>(find.text('1.')).first;
+      final widest = tester.widget<Text>(find.text('11.'));
+      expect(marker.textAlign, TextAlign.right);
+      expect(widest.textAlign, TextAlign.right);
+      expect(
+        tester.getSize(find.text('1.').first).width,
+        tester.getSize(find.text('11.')).width,
+      );
+      expect(
+        left - tester.getTopLeft(find.text('1.').first).dx,
+        tester.getSize(find.text('1.').first).width + Space.xxs,
+      );
+      final nestedOne = item('nested one'), nestedTwo = item('nested two');
+      expect(tester.getTopLeft(nestedOne).dx, tester.getTopLeft(nestedTwo).dx);
+      expect(
+        tester.widgetList<Text>(find.text('2.')).last.textAlign,
+        TextAlign.right,
+      );
     });
   });
 

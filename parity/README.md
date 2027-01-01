@@ -41,6 +41,9 @@ that recording. Flutter is the reference.
   `bgPrimary`, with loose constraints (it takes its own size, at most the rest
   of the stage in width). Its height is not limited: a child taller than the
   stage runs past the bottom edge and the shot clips it.
+- `open` gives the reason of a difference the new web builder has not closed
+  yet. Its run (`packages/bb_web_trial/parity/run.mjs`) says the case and its
+  reason every time without failing, and fails once the case matches.
 - `themes` are the themes the first frame is recorded in; the steps run only in
   the first one. Default: `light`, `dark`, `touch`, `pawth`, `pawth-dark`.
   `touch` is the standard light profile at touch density; the others are at

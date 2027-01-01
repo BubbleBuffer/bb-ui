@@ -1,0 +1,15 @@
+{
+  "component": "CodeBlock",
+  "cases": [
+    {
+      "name": "plain",
+      "stage": [360, 150],
+      "child": { "Box": { "width": 300, "child": { "CodeBlock": { "code": "cd build\nmake all && ./run --with a-line-that-is-too-long-to-fit" } } } }
+    },
+    {
+      "name": "language",
+      "stage": [360, 150],
+      "child": { "Box": { "width": 300, "child": { "CodeBlock": { "language": "dart", "code": "final name = 'Bubbles';\nprint(name);" } } } }
+    }
+  ]
+}

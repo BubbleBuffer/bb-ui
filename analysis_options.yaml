@@ -5,6 +5,12 @@ analyzer:
     # Pure Dart packages outside the workspace are analyzed on their own.
     - packages/bb_lints/**
     - packages/bb_release/**
+    # The web builder's packages, outside the workspace, and the web parts of
+    # the kit, written against its stand-in for Flutter: analyzed in the
+    # "web builder" job.
+    - packages/bb_web_core/**
+    - packages/bb_web_trial/**
+    - "**/*.web.dart"
 
 plugins:
   bb_lints:

@@ -10,6 +10,7 @@ environment:
 dependencies:
   bb_ui:
     path: ../bb_ui
+  clock: ^1.1.1
   flutter:
     sdk: flutter
 

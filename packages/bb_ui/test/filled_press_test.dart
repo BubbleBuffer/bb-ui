@@ -70,4 +70,53 @@ void main() {
       });
     }
   }
+
+  testWidgets(
+    'a raised face stays opaque, and a quick tap goes all the way in',
+    (tester) async {
+      const rest = Color(0xFFF6E7D8);
+      await tester.pumpWidget(
+        AppTheme(
+          colors: AppColors.light,
+          density: Density.pointer,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Center(
+              child: Hover(
+                onTap: () {},
+                background: rest,
+                depth: Blocks.depth,
+                child: const SizedBox(width: 80, height: 40),
+              ),
+            ),
+          ),
+        ),
+      );
+      BlockDecoration look() =>
+          tester
+                  .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+                  .decoration!
+              as BlockDecoration;
+
+      final finger = await tester.startGesture(
+        tester.getCenter(find.byType(Hover)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(look().color!.a, 1);
+      expect(look().color, isNot(rest));
+      await finger.up();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Hover));
+      var deepest = 0.0;
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 8));
+        final at = look().press!.value;
+        if (at > deepest) deepest = at;
+      }
+      expect(deepest, closeTo(1, .02));
+      await tester.pumpAndSettle();
+      expect(look().press!.value, 0);
+    },
+  );
 }

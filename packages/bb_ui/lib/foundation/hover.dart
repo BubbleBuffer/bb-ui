@@ -28,6 +28,7 @@ class Hover extends StatefulWidget {
     this.cursor = SystemMouseCursors.click,
     this.hoverColor,
     this.onHoverChanged,
+    this.onFocusHighlightChanged,
     this.lift = 1,
     this.shadow,
     this.hoverShadow,
@@ -43,6 +44,7 @@ class Hover extends StatefulWidget {
   });
   final Widget child;
   final VoidCallback? onTap, onLongPress, onSecondaryTap;
+  final ValueChanged<bool>? onFocusHighlightChanged;
   final double radius, lift;
   final BorderRadius? borderRadius;
   final bool selected;
@@ -129,17 +131,26 @@ class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
         widget.onLongPress != null ||
         widget.onSecondaryTap != null;
     final radius = pressCorners(context, widget.radius, widget.borderRadius);
+    // On a raised face the usual tint lies on its own colour, so the side
+    // does not show through. A colour that was asked for is used as it is.
+    Color over(Color tint) => widget.depth > 0 && widget.background != null
+        ? Color.alphaBlend(tint, widget.background!)
+        : tint;
     final bg = _down
-        ? (widget.pressedBackground ?? c.bgPressed)
+        ? (widget.pressedBackground ?? over(c.bgPressed))
         : widget.selected
         ? (widget.selectedColor ?? c.bgHover)
         : _hover && interactive
-        ? (widget.hoverBackground ?? widget.hoverColor ?? c.bgHover)
+        ? (widget.hoverBackground ?? widget.hoverColor ?? over(c.bgHover))
         : widget.background;
     return FocusableActionDetector(
       enabled: widget.onTap != null || widget.keepFocus,
       focusNode: widget.focusNode,
-      onShowFocusHighlight: (value) => setState(() => _focus = value),
+      onShowFocusHighlight: (value) {
+        if (value == _focus) return;
+        setState(() => _focus = value);
+        widget.onFocusHighlightChanged?.call(value);
+      },
       shortcuts: const {
         SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
         SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),

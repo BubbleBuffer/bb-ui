@@ -1,0 +1,1278 @@
+{
+  "component": "Toggle",
+  "cases": {
+    "states": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#ffffff33",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              37,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              39,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#ffffff33",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover wifi",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.1-hover-wifi.png"
+      },
+      {
+        "frame": "2:press wifi",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              25,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              27,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.2-press-wifi.png"
+      },
+      {
+        "frame": "3:release",
+        "theme": "light",
+        "log": [
+          "Wifi:true"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.3-release.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.4-hover-off.png"
+      },
+      {
+        "frame": "5:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.5-key-Tab.png"
+      },
+      {
+        "frame": "6:key Space",
+        "theme": "light",
+        "log": [
+          "Wifi:true"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/states.light.6-key-Space.png"
+      }
+    ],
+    "on": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/on.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/on.dark.start.png"
+      }
+    ],
+    "labelled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "sync",
+            "label": "Sync",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              64.5,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Sync",
+            "rect": [
+              62,
+              25.2,
+              26.5,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          }
+        ],
+        "shot": "shots/Toggle/labelled.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "sync",
+            "label": "Sync",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              64.5,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Sync",
+            "rect": [
+              62,
+              25.2,
+              26.5,
+              15.6
+            ],
+            "color": "#c6baacff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          }
+        ],
+        "shot": "shots/Toggle/labelled.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "sync",
+            "label": "Sync",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              66.7,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              37,
+              30,
+              18
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              39,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Sync",
+            "rect": [
+              62,
+              38,
+              28.7,
+              16
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 16
+          }
+        ],
+        "shot": "shots/Toggle/labelled.touch.start.png"
+      },
+      {
+        "frame": "1:tap sync",
+        "theme": "light",
+        "log": [
+          "Sync:false"
+        ],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "sync",
+            "label": "Sync",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              64.5,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "text",
+            "text": "Sync",
+            "rect": [
+              62,
+              25.2,
+              26.5,
+              15.6
+            ],
+            "color": "#625c55ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          }
+        ],
+        "shot": "shots/Toggle/labelled.light.1-tap-sync.png"
+      }
+    ],
+    "disabled": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/disabled.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#6b6f78ff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/disabled.dark.start.png"
+      },
+      {
+        "frame": "1:tap wifi",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              38,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/disabled.light.1-tap-wifi.png"
+      }
+    ],
+    "pending": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "button",
+            "id": "wifi",
+            "label": "Wi-Fi",
+            "enabled": false,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              30,
+              18
+            ],
+            "fill": "#00000029",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ],
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          },
+          {
+            "kind": "box",
+            "rect": [
+              26,
+              26,
+              14,
+              14
+            ],
+            "fill": "#ffffffff",
+            "border": {
+              "width": 1.5,
+              "color": "#282a2fff"
+            }
+          }
+        ],
+        "shot": "shots/Toggle/pending.light.start.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,669 @@
+{
+  "component": "AnchoredList",
+  "cases": {
+    "from-the-start": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Row 1",
+            "rect": [
+              24,
+              24,
+              200,
+              40
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 2",
+            "rect": [
+              24,
+              64,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 3",
+            "rect": [
+              24,
+              96,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 4",
+            "rect": [
+              24,
+              128,
+              200,
+              26
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Row 1",
+            "rect": [
+              32,
+              38.9,
+              37.6,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 2",
+            "rect": [
+              32,
+              70.9,
+              39.5,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 3",
+            "rect": [
+              32,
+              102.9,
+              39.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 4",
+            "rect": [
+              32,
+              134.9,
+              40.1,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AnchoredList/from-the-start.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Row 1",
+            "rect": [
+              24,
+              24,
+              200,
+              40
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 2",
+            "rect": [
+              24,
+              64,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 3",
+            "rect": [
+              24,
+              96,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 4",
+            "rect": [
+              24,
+              128,
+              200,
+              26
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Row 1",
+            "rect": [
+              32,
+              38.9,
+              37.6,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 2",
+            "rect": [
+              32,
+              70.9,
+              39.5,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 3",
+            "rect": [
+              32,
+              102.9,
+              39.8,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 4",
+            "rect": [
+              32,
+              134.9,
+              40.1,
+              18.2
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AnchoredList/from-the-start.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Row 1",
+            "rect": [
+              24,
+              24,
+              200,
+              40
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 2",
+            "rect": [
+              24,
+              64,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 3",
+            "rect": [
+              24,
+              96,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 4",
+            "rect": [
+              24,
+              128,
+              200,
+              26
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Row 1",
+            "rect": [
+              32,
+              38.3,
+              40.3,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 2",
+            "rect": [
+              32,
+              70.3,
+              42.4,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 3",
+            "rect": [
+              32,
+              102.3,
+              42.7,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 4",
+            "rect": [
+              32,
+              134.3,
+              43,
+              19.5
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 15,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AnchoredList/from-the-start.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Row 1",
+            "rect": [
+              24,
+              24,
+              200,
+              39
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 2",
+            "rect": [
+              24,
+              63,
+              200,
+              31
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 3",
+            "rect": [
+              24,
+              94,
+              200,
+              31
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 4",
+            "rect": [
+              24,
+              125,
+              200,
+              29
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Row 1",
+            "rect": [
+              32,
+              39.1,
+              34.1,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Row 2",
+            "rect": [
+              32,
+              70.1,
+              35.9,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Row 3",
+            "rect": [
+              32,
+              101.1,
+              36.2,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Row 4",
+            "rect": [
+              32,
+              132.1,
+              36.5,
+              16.9
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/AnchoredList/from-the-start.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Row 1",
+            "rect": [
+              24,
+              24,
+              200,
+              39
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 2",
+            "rect": [
+              24,
+              63,
+              200,
+              31
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 3",
+            "rect": [
+              24,
+              94,
+              200,
+              31
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 4",
+            "rect": [
+              24,
+              125,
+              200,
+              29
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Row 1",
+            "rect": [
+              32,
+              39.1,
+              34.1,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Row 2",
+            "rect": [
+              32,
+              70.1,
+              35.9,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Row 3",
+            "rect": [
+              32,
+              101.1,
+              36.2,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          },
+          {
+            "kind": "text",
+            "text": "Row 4",
+            "rect": [
+              32,
+              132.1,
+              36.5,
+              16.9
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 600,
+            "line": 18.9
+          }
+        ],
+        "shot": "shots/AnchoredList/from-the-start.pawth-dark.start.png"
+      }
+    ],
+    "following": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Row 9",
+            "rect": [
+              24,
+              24,
+              200,
+              26
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 10",
+            "rect": [
+              24,
+              50,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 11",
+            "rect": [
+              24,
+              82,
+              200,
+              32
+            ]
+          },
+          {
+            "role": "text",
+            "label": "Row 12",
+            "rect": [
+              24,
+              114,
+              200,
+              40
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Row 12",
+            "rect": [
+              32,
+              120.9,
+              45.7,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 11",
+            "rect": [
+              32,
+              88.9,
+              43.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 10",
+            "rect": [
+              32,
+              56.9,
+              46.8,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          },
+          {
+            "kind": "text",
+            "text": "Row 9",
+            "rect": [
+              32,
+              24.9,
+              39.3,
+              18.2
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 14,
+            "weight": 720,
+            "line": 20
+          }
+        ],
+        "shot": "shots/AnchoredList/following.light.start.png"
+      }
+    ]
+  }
+}

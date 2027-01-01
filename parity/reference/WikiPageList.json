@@ -1,0 +1,2955 @@
+{
+  "component": "WikiPageList",
+  "cases": {
+    "folders": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#f0a0642e",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              220
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              34,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              68,
+              220,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              166,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              156,
+              220,
+              44
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              200,
+              220,
+              44
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              38,
+              40.3,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              39,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              220,
+              44
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              82,
+              27.2,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              72,
+              3,
+              36
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              118,
+              162,
+              32
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              170,
+              56.3,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              171,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              214,
+              34.4,
+              16
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 13,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#eed9c6ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#514138ff",
+            "radius": [
+              5,
+              8,
+              5,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:hover label:About",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.light.1-hover-label-About.png"
+      },
+      {
+        "frame": "2:tap label:Advanced",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              172
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-1-0",
+            "label": "Builds",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              168,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Builds",
+            "rect": [
+              76,
+              146.2,
+              32.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              174.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.light.2-tap-label-Advanced.png"
+      },
+      {
+        "frame": "3:tap label:Guides",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              112
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              54,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-1-0",
+            "label": "Builds",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ],
+            "fill": "#282a2f0d",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              58.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              59,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Builds",
+            "rect": [
+              76,
+              86.2,
+              32.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              114.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.light.3-tap-label-Guides.png"
+      },
+      {
+        "frame": "4:hover off",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              112
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              54,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-1-0",
+            "label": "Builds",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              108,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              58.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              59,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Builds",
+            "rect": [
+              76,
+              86.2,
+              32.9,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              114.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/folders.light.4-hover-off.png"
+      }
+    ],
+    "keyboard": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/keyboard.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#f0a0642e",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#f0a064ff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#c6baacff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/keyboard.dark.start.png"
+      },
+      {
+        "frame": "1:key Tab",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              144
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Collapse Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-0",
+            "label": "Cats",
+            "enabled": true,
+            "focused": false,
+            "selected": true,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row-0-1",
+            "label": "A page with a very long title that needs two lines",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              32
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              114,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              112,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              140,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronDown",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ],
+            "fill": "#de945f24",
+            "radius": [
+              7,
+              11,
+              6,
+              9
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "Cats",
+            "rect": [
+              76,
+              58.2,
+              25.1,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 720,
+            "line": 16
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              56,
+              3,
+              20
+            ],
+            "fill": "#de945fff",
+            "radius": [
+              999,
+              999,
+              999,
+              999
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "A page with a very long title that needs two lines",
+            "rect": [
+              76,
+              80.2,
+              152.9,
+              31.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              118.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              119,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              146.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/keyboard.light.1-key-Tab.png"
+      },
+      {
+        "frame": "2:key Enter",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Handbook",
+            "rect": [
+              24,
+              24,
+              220,
+              84
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Guides",
+            "focused": false,
+            "rect": [
+              30,
+              26,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--0",
+            "label": "Guides",
+            "enabled": true,
+            "focused": true,
+            "rect": [
+              24,
+              24,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "label": "Expand Advanced",
+            "focused": false,
+            "rect": [
+              30,
+              54,
+              24,
+              24
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--1",
+            "label": "Advanced",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              52,
+              220,
+              28
+            ]
+          },
+          {
+            "role": "button",
+            "id": "wiki-row--2",
+            "label": "About",
+            "enabled": true,
+            "focused": false,
+            "rect": [
+              24,
+              80,
+              220,
+              28
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Guides",
+            "rect": [
+              60,
+              30.2,
+              37.2,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              31,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "Advanced",
+            "rect": [
+              60,
+              58.2,
+              52,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          },
+          {
+            "kind": "icon",
+            "name": "chevronRight",
+            "rect": [
+              35,
+              59,
+              14,
+              14
+            ],
+            "color": "#625c55ff"
+          },
+          {
+            "kind": "text",
+            "text": "About",
+            "rect": [
+              60,
+              86.2,
+              31.8,
+              15.6
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 12,
+            "weight": 450,
+            "line": 16
+          }
+        ],
+        "shot": "shots/WikiPageList/keyboard.light.2-key-Enter.png"
+      }
+    ]
+  }
+}

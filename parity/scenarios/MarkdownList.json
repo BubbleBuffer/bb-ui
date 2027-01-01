@@ -1,0 +1,23 @@
+{
+  "component": "MarkdownList",
+  "cases": [
+    {
+      "name": "lists",
+      "stage": [320, 300],
+      "child": {
+        "Box": {
+          "width": 260,
+          "child": {
+            "Column": {
+              "gap": 16,
+              "children": [
+                { "MarkdownList": { "items": [[0, "Bubbles"], [1, "sleeps on the **warm** box"], [0, "Baron, who takes more than one line to describe to anybody"]] } },
+                { "MarkdownList": { "ordered": true, "start": 9, "items": [[0, "Feed the cats"], [0, "Run `make`"]] } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

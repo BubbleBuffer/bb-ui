@@ -127,6 +127,11 @@ const slowing = 0.13;
 const longestFrame = 0.064;
 /** After this long, in milliseconds, a touch is a hand that stays. */
 const petAfter = 350;
+/** How far a finger or a mouse moves before it strokes, less than a page takes to scroll. */
+const touchSlop = 4;
+const mouseSlop = 2;
+/** How far beside the cat a finger still touches it, in pixels. */
+const fingerReach = 14;
 /** How long it goes on enjoying it after the hand is gone. */
 const afterglow = 0.9;
 /** Between two nudges while the tail or an ear is held, in milliseconds. */
@@ -245,11 +250,22 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
   };
   if (options.follow) page.addEventListener('pointermove', moved);
 
-  // ---- Hands. A hand that came down on the cat taps it, or pets it when it stays.
+  // ---- Hands. A hand that came down on the cat taps it, or pets it when it stays
+  // or strokes. `down` is where it came down on the cat.
+  let down: { id: number; x: number; y: number } | undefined;
   let hand: number | undefined;
   let nudges: number | undefined;
   let petting = false;
-  const letGo = (event?: Event) => {
+  const pet = () => {
+    hand = undefined;
+    if (petting) return;
+    petting = true;
+    stay();
+    go(way(stance, faces, petted, faces));
+  };
+  const letGo = (event?: PointerEvent) => {
+    if (event && event.pointerId !== down?.id) return;
+    down = undefined;
     page.clearInterval(nudges);
     page.clearTimeout(hand);
     if (hand !== undefined && event?.type === 'pointerup') act('tap');
@@ -258,20 +274,42 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
     petting = false;
     if (!gone) go([{ stance: petted, right: faces, hold: afterglow }, ...toPose(petted)]);
   };
+  // A finger may come down a little beside the cat.
+  const touched = (of: MotionArtHandle, { clientX, clientY, pointerType }: PointerEvent) => {
+    const at = of.touchAt({ clientX, clientY });
+    for (let i = 0; i < 16 && at.part === undefined && pointerType === 'touch'; i++) {
+      const far = i < 8 ? fingerReach / 2 : fingerReach;
+      const near = of.touchAt({
+        clientX: clientX + far * Math.cos((i * Math.PI) / 4),
+        clientY: clientY + far * Math.sin((i * Math.PI) / 4),
+      });
+      if (near.part !== undefined) return near;
+    }
+    return at;
+  };
   const pressed = (event: PointerEvent) => {
     if (!event.isPrimary || event.button || !art) return;
-    const { part, chain, x, y } = art.touchAt(event);
+    // One whose end never came.
+    letGo();
+    const { part, chain, x, y } = touched(art, event);
+    if (part !== undefined) down = { id: event.pointerId, x: event.clientX, y: event.clientY };
     if (chain) {
       art.poke(chain, x, y);
       nudges = page.setInterval(() => art?.poke(chain, x, y, 0.45), tickles);
     } else if (part !== undefined) {
-      hand = page.setTimeout(() => {
-        hand = undefined;
-        petting = true;
-        stay();
-        go(way(stance, faces, petted, faces));
-      }, petAfter);
+      hand = page.setTimeout(pet, petAfter);
     }
+  };
+  // A stroke is a hand from its first pixels, and no tap.
+  const stroked = (event: PointerEvent) => {
+    if (!down || event.pointerId !== down.id) return;
+    // It was let go where the page did not hear of it.
+    if (!event.buttons) return letGo();
+    const slop = event.pointerType === 'mouse' ? mouseSlop : touchSlop;
+    if (Math.hypot(event.clientX - down.x, event.clientY - down.y) <= slop) return;
+    page.clearInterval(nudges);
+    page.clearTimeout(hand);
+    pet();
   };
   if (options.interactive !== false) {
     // A long touch is a hand, not a selection.
@@ -279,6 +317,15 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
     box.style.setProperty('-webkit-user-select', 'none');
     box.style.setProperty('-webkit-touch-callout', 'none');
     box.addEventListener('pointerdown', pressed);
+    // The page's CSS cannot tell the cat from the rest of its box.
+    box.addEventListener(
+      'touchmove',
+      (event) => {
+        if (down && event.cancelable) event.preventDefault();
+      },
+      { passive: false },
+    );
+    page.addEventListener('pointermove', stroked);
     page.addEventListener('pointerup', letGo);
     page.addEventListener('pointercancel', letGo);
   }
@@ -346,6 +393,7 @@ export function createMascot(host: HTMLElement, options: MascotOptions = {}): Ma
       letGo();
       page.cancelAnimationFrame(frame);
       page.removeEventListener('pointermove', moved);
+      page.removeEventListener('pointermove', stroked);
       page.removeEventListener('pointerup', letGo);
       page.removeEventListener('pointercancel', letGo);
       art?.destroy();

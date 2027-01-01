@@ -1,0 +1,1041 @@
+{
+  "component": "MarkdownText",
+  "cases": {
+    "inline": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Plain, bold, slanted and \ncode\n, in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              260,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "https://example.com",
+            "label": "a link",
+            "focused": false,
+            "rect": [
+              20,
+              85,
+              47,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": " leads on",
+            "rect": [
+              58,
+              85,
+              74,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In the middle",
+            "rect": [
+              24,
+              128,
+              96.4,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain, bold, slanted and , in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              253.7,
+              46.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "Plain, ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "bold",
+                "color": "#282a2fff",
+                "weight": 720
+              },
+              {
+                "text": ", ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "slanted",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": " and ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": ", in a paragraph that wraps.",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              197.2,
+              24,
+              41.6,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "code",
+            "rect": [
+              201.2,
+              27.6,
+              33.6,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          },
+          {
+            "kind": "text",
+            "text": "a link leads on",
+            "rect": [
+              24,
+              89.6,
+              103.6,
+              20.8
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "a link",
+                "color": "#874016ff",
+                "weight": 450
+              },
+              {
+                "text": " leads on",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "In the middle",
+            "rect": [
+              24,
+              129.6,
+              96.4,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/MarkdownText/inline.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Plain, bold, slanted and \ncode\n, in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              260,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "https://example.com",
+            "label": "a link",
+            "focused": false,
+            "rect": [
+              20,
+              85,
+              47,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": " leads on",
+            "rect": [
+              58,
+              85,
+              74,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In the middle",
+            "rect": [
+              24,
+              128,
+              96.4,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain, bold, slanted and , in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              253.7,
+              46.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "Plain, ",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": "bold",
+                "color": "#f3efe7ff",
+                "weight": 720
+              },
+              {
+                "text": ", ",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": "slanted",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": " and ",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": ", in a paragraph that wraps.",
+                "color": "#f3efe7ff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              197.2,
+              24,
+              41.6,
+              24
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "code",
+            "rect": [
+              201.2,
+              27.6,
+              33.6,
+              16.3
+            ],
+            "color": "#f0a064ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          },
+          {
+            "kind": "text",
+            "text": "a link leads on",
+            "rect": [
+              24,
+              89.6,
+              103.6,
+              20.8
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "a link",
+                "color": "#f0a064ff",
+                "weight": 450
+              },
+              {
+                "text": " leads on",
+                "color": "#f3efe7ff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "In the middle",
+            "rect": [
+              24,
+              129.6,
+              96.4,
+              20.8
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/MarkdownText/inline.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Plain, bold, slanted and \ncode\n, in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              260,
+              46
+            ]
+          },
+          {
+            "role": "button",
+            "id": "https://example.com",
+            "label": "a link",
+            "focused": false,
+            "rect": [
+              20,
+              82,
+              47,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": " leads on",
+            "rect": [
+              58,
+              82,
+              74,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In the middle",
+            "rect": [
+              24,
+              124,
+              96.4,
+              22
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain, bold, slanted and , in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              253.7,
+              45.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22,
+            "runs": [
+              {
+                "text": "Plain, ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "bold",
+                "color": "#282a2fff",
+                "weight": 720
+              },
+              {
+                "text": ", ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "slanted",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": " and ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": ", in a paragraph that wraps.",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              197.2,
+              24,
+              41.6,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "code",
+            "rect": [
+              201.2,
+              27.6,
+              33.6,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          },
+          {
+            "kind": "text",
+            "text": "a link leads on",
+            "rect": [
+              24,
+              86.6,
+              103.6,
+              20.8
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22,
+            "runs": [
+              {
+                "text": "a link",
+                "color": "#874016ff",
+                "weight": 450
+              },
+              {
+                "text": " leads on",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "In the middle",
+            "rect": [
+              24,
+              124.6,
+              96.4,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 22
+          }
+        ],
+        "shot": "shots/MarkdownText/inline.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Plain, bold, slanted and \ncode\n, in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              260,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "https://example.com",
+            "label": "a link",
+            "focused": false,
+            "rect": [
+              20,
+              85,
+              47,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": " leads on",
+            "rect": [
+              58,
+              85,
+              74,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In the middle",
+            "rect": [
+              24,
+              128,
+              96.4,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain, bold, slanted and , in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              253.7,
+              46.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "Plain, ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "bold",
+                "color": "#282a2fff",
+                "weight": 720
+              },
+              {
+                "text": ", ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "slanted",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": " and ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": ", in a paragraph that wraps.",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              197.2,
+              24,
+              41.6,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "code",
+            "rect": [
+              201.2,
+              27.6,
+              33.6,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          },
+          {
+            "kind": "text",
+            "text": "a link leads on",
+            "rect": [
+              24,
+              89.6,
+              103.6,
+              20.8
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "a link",
+                "color": "#874016ff",
+                "weight": 450
+              },
+              {
+                "text": " leads on",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "In the middle",
+            "rect": [
+              24,
+              129.6,
+              96.4,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/MarkdownText/inline.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Plain, bold, slanted and \ncode\n, in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              260,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "https://example.com",
+            "label": "a link",
+            "focused": false,
+            "rect": [
+              20,
+              85,
+              47,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": " leads on",
+            "rect": [
+              58,
+              85,
+              74,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In the middle",
+            "rect": [
+              24,
+              128,
+              96.4,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain, bold, slanted and , in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              253.7,
+              46.4
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "Plain, ",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": "bold",
+                "color": "#f3efe7ff",
+                "weight": 720
+              },
+              {
+                "text": ", ",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": "slanted",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": " and ",
+                "color": "#f3efe7ff",
+                "weight": 450
+              },
+              {
+                "text": ", in a paragraph that wraps.",
+                "color": "#f3efe7ff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              197.2,
+              24,
+              41.6,
+              24
+            ],
+            "fill": "#2a2d33ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "code",
+            "rect": [
+              201.2,
+              27.6,
+              33.6,
+              16.3
+            ],
+            "color": "#f0a064ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          },
+          {
+            "kind": "text",
+            "text": "a link leads on",
+            "rect": [
+              24,
+              89.6,
+              103.6,
+              20.8
+            ],
+            "color": "#f0a064ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "a link",
+                "color": "#f0a064ff",
+                "weight": 450
+              },
+              {
+                "text": " leads on",
+                "color": "#f3efe7ff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "In the middle",
+            "rect": [
+              24,
+              129.6,
+              96.4,
+              20.8
+            ],
+            "color": "#f3efe7ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/MarkdownText/inline.pawth-dark.start.png"
+      },
+      {
+        "frame": "1:tap label:a link",
+        "theme": "light",
+        "log": [
+          "onLinkTap https://example.com"
+        ],
+        "semantics": [
+          {
+            "role": "text",
+            "label": "Plain, bold, slanted and \ncode\n, in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              260,
+              48
+            ]
+          },
+          {
+            "role": "button",
+            "id": "https://example.com",
+            "label": "a link",
+            "focused": false,
+            "rect": [
+              20,
+              85,
+              47,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": " leads on",
+            "rect": [
+              58,
+              85,
+              74,
+              30
+            ]
+          },
+          {
+            "role": "text",
+            "label": "In the middle",
+            "rect": [
+              24,
+              128,
+              96.4,
+              24
+            ]
+          }
+        ],
+        "paint": [
+          {
+            "kind": "text",
+            "text": "Plain, bold, slanted and , in a paragraph that wraps.",
+            "rect": [
+              24,
+              24,
+              253.7,
+              46.4
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "Plain, ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "bold",
+                "color": "#282a2fff",
+                "weight": 720
+              },
+              {
+                "text": ", ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": "slanted",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": " and ",
+                "color": "#282a2fff",
+                "weight": 450
+              },
+              {
+                "text": ", in a paragraph that wraps.",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "box",
+            "rect": [
+              197.2,
+              24,
+              41.6,
+              24
+            ],
+            "fill": "#f3efe7ff",
+            "radius": [
+              3.4,
+              5.2,
+              2.8,
+              4.6
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "code",
+            "rect": [
+              201.2,
+              27.6,
+              33.6,
+              16.3
+            ],
+            "color": "#874016ff",
+            "family": "Fragment Mono",
+            "size": 13.6,
+            "weight": 400,
+            "line": 20.4
+          },
+          {
+            "kind": "text",
+            "text": "a link leads on",
+            "rect": [
+              24,
+              89.6,
+              103.6,
+              20.8
+            ],
+            "color": "#874016ff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24,
+            "runs": [
+              {
+                "text": "a link",
+                "color": "#874016ff",
+                "weight": 450
+              },
+              {
+                "text": " leads on",
+                "color": "#282a2fff",
+                "weight": 450
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "text": "In the middle",
+            "rect": [
+              24,
+              129.6,
+              96.4,
+              20.8
+            ],
+            "color": "#282a2fff",
+            "family": "Atkinson Hyperlegible Next",
+            "size": 16,
+            "weight": 450,
+            "line": 24
+          }
+        ],
+        "shot": "shots/MarkdownText/inline.light.1-tap-label-a-link.png"
+      }
+    ]
+  }
+}

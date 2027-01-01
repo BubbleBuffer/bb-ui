@@ -1,0 +1,2243 @@
+// Flutter's layout widgets as boxes of CSS flexbox. A plain box is a column
+// whose children stretch across it, like a block.
+import 'dart:async';
+
+import 'canvas.dart';
+import 'draw.dart';
+import 'env.dart';
+import 'events_vm.dart' if (dart.library.js_interop) 'events_web.dart';
+import 'text.dart';
+import 'foundation.dart';
+import 'gestures.dart';
+import 'pointer.dart';
+import 'framework.dart';
+import 'node.dart';
+import 'painting.dart';
+import 'path.dart';
+import 'tight.dart';
+import 'ui.dart';
+
+enum Axis { horizontal, vertical }
+
+enum MainAxisAlignment {
+  start,
+  end,
+  center,
+  spaceBetween,
+  spaceAround,
+  spaceEvenly,
+}
+
+enum CrossAxisAlignment { start, end, center, stretch, baseline }
+
+enum MainAxisSize { min, max }
+
+enum VerticalDirection { up, down }
+
+enum FlexFit { tight, loose }
+
+enum WrapAlignment {
+  start,
+  end,
+  center,
+  spaceBetween,
+  spaceAround,
+  spaceEvenly,
+}
+
+enum WrapCrossAlignment { start, end, center }
+
+const _justify = [
+  'flex-start',
+  'flex-end',
+  'center',
+  'space-between',
+  'space-around',
+  'space-evenly',
+];
+
+typedef IndexedWidgetBuilder = Widget Function(BuildContext context, int index);
+
+typedef WidgetBuilder = Widget Function(BuildContext context);
+
+/// Hidden with its room kept, and then out of reach of the keyboard and of a
+/// screen reader, or not there at all.
+class Visibility extends StatelessWidget {
+  const Visibility({
+    super.key,
+    required this.child,
+    this.visible = true,
+    this.maintainSize = false,
+    this.maintainState = false,
+    this.maintainAnimation = false,
+  });
+  final Widget child;
+  final bool visible, maintainSize, maintainState, maintainAnimation;
+  @override
+  Widget build(BuildContext context) {
+    if (!maintainSize) return visible ? child : const SizedBox.shrink();
+    return Dom(css: {if (!visible) 'visibility': 'hidden'}, children: [child]);
+  }
+}
+
+class ExcludeFocus extends StatelessWidget {
+  const ExcludeFocus({super.key, this.excluding = true, required this.child});
+  final bool excluding;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) =>
+      Merge(attrs: {if (excluding) 'inert': ''}, child: child);
+}
+
+/// The one view of a page.
+abstract final class View {
+  static Object of(BuildContext context) => const Object();
+}
+
+abstract final class SemanticsService {
+  static void sendAnnouncement(
+    Object view,
+    String message,
+    TextDirection direction,
+  ) => announce(message);
+}
+
+class Builder extends StatelessWidget {
+  const Builder({super.key, required this.builder});
+  final Widget Function(BuildContext context) builder;
+  @override
+  Widget build(BuildContext context) => builder(context);
+}
+
+class StatefulBuilder extends StatefulWidget {
+  const StatefulBuilder({super.key, required this.builder});
+  final Widget Function(BuildContext context, void Function(VoidCallback))
+  builder;
+  @override
+  State<StatefulBuilder> createState() => _StatefulBuilderState();
+}
+
+class _StatefulBuilderState extends State<StatefulBuilder> {
+  @override
+  Widget build(BuildContext context) => widget.builder(context, setState);
+}
+
+class KeyedSubtree extends StatelessWidget {
+  const KeyedSubtree({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => child;
+}
+
+/// A widget with a child that only changes what Flutter's pipeline does.
+class _Same extends StatelessWidget {
+  const _Same({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => child;
+}
+
+class RepaintBoundary extends _Same {
+  const RepaintBoundary({super.key, required super.child});
+}
+
+class FocusTraversalGroup extends _Same {
+  const FocusTraversalGroup({super.key, Object? policy, required super.child});
+}
+
+class TapRegion extends _Same {
+  const TapRegion({super.key, required super.child});
+}
+
+class Padding extends StatelessWidget {
+  const Padding({super.key, required this.padding, this.child});
+  final EdgeInsetsGeometry padding;
+  final Widget? child;
+  @override
+  bool looksAs(Widget old) =>
+      old is Padding &&
+      old.padding == padding &&
+      Widget.looksTheSame(child, old.child);
+  @override
+  Widget build(BuildContext context) {
+    final css = padding.resolve(TextDirection.ltr).css;
+    // A box given more height than its content passes it on.
+    return Dom(
+      css: {'padding': ?css},
+      attrs: const {'data-tight': ''},
+      children: [?child],
+    );
+  }
+}
+
+class Align extends StatelessWidget {
+  const Align({
+    super.key,
+    this.alignment = Alignment.center,
+    this.widthFactor,
+    this.heightFactor,
+    this.child,
+  });
+  final AlignmentGeometry alignment;
+  final double? widthFactor, heightFactor;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) {
+    final at = alignment.resolve(TextDirection.ltr);
+    return Dom(
+      fill: widthFactor == null,
+      passes: false,
+      loose: true,
+      css: {
+        'align-items': Alignment.flex(at.x),
+        'justify-content': Alignment.flex(at.y),
+      },
+      children: [?child],
+    );
+  }
+}
+
+class Center extends Align {
+  const Center({super.key, super.widthFactor, super.heightFactor, super.child});
+}
+
+class SizedBox extends StatelessWidget {
+  const SizedBox({super.key, this.width, this.height, this.child});
+  const SizedBox.shrink({super.key, this.child}) : width = 0, height = 0;
+  const SizedBox.expand({super.key, this.child})
+    : width = double.infinity,
+      height = double.infinity;
+  SizedBox.square({super.key, double? dimension, this.child})
+    : width = dimension,
+      height = dimension;
+  SizedBox.fromSize({super.key, Size? size, this.child})
+    : width = size?.width,
+      height = size?.height;
+  final double? width, height;
+  final Widget? child;
+  @override
+  bool looksAs(Widget old) =>
+      old is SizedBox &&
+      old.width == width &&
+      old.height == height &&
+      Widget.looksTheSame(child, old.child);
+  @override
+  Widget build(BuildContext context) => _Constrained(
+    BoxConstraints.tightFor(width: width, height: height),
+    child,
+    shrink: false,
+  );
+}
+
+class ConstrainedBox extends StatelessWidget {
+  const ConstrainedBox({super.key, required this.constraints, this.child});
+  final BoxConstraints constraints;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => _Constrained(constraints, child);
+}
+
+class _Constrained extends StatelessWidget {
+  const _Constrained(this.constraints, this.child, {this.shrink = true});
+  final BoxConstraints constraints;
+  final Widget? child;
+  final bool shrink;
+  @override
+  Widget build(BuildContext context) {
+    final css = constraints.css;
+    final tightHeight =
+        css.containsKey('height') || css.containsKey('min-height');
+    return Dom(
+      fill: css['width'] == '100%',
+      passes: !css.containsKey('width'),
+      // A box of a set size does not give way to its neighbours.
+      css: {
+        ...css,
+        if (css.containsKey('width') || css.containsKey('height'))
+          'flex-shrink': '0',
+      },
+      attrs: {if (tightHeight) 'data-tight': ''},
+      children: [?child],
+    );
+  }
+}
+
+class ColoredBox extends StatelessWidget {
+  const ColoredBox({super.key, required this.color, this.child});
+  final Color color;
+  final Widget? child;
+  @override
+  // As in Flutter, a box held to a height holds its child to it.
+  Widget build(BuildContext context) => Dom(
+    css: {'background-color': color.css},
+    attrs: const {'data-tight': ''},
+    children: [?child],
+  );
+}
+
+class DecoratedBox extends StatelessWidget {
+  const DecoratedBox({
+    super.key,
+    required this.decoration,
+    this.position = DecorationPosition.background,
+    this.child,
+  });
+  final DecorationPosition position;
+  final Decoration decoration;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) {
+    // In front of the child: a box of the same size over it, which a pointer
+    // goes through.
+    if (position == DecorationPosition.foreground) {
+      return Dom(
+        css: const {'position': 'relative'},
+        attrs: const {'data-tight': ''},
+        children: [
+          ?child,
+          Dom(
+            css: const {
+              'position': 'absolute',
+              'inset': '0',
+              'pointer-events': 'none',
+            },
+            attrs: const {'data-tight': ''},
+            children: [DecoratedBox(decoration: decoration)],
+          ),
+        ],
+      );
+    }
+    final part = partFor(decoration);
+    if (part != null) {
+      return (part as Widget Function(BuildContext, Object, Widget?))(
+        context,
+        decoration,
+        child,
+      );
+    }
+    final d = decoration;
+    if (d is! BoxDecoration)
+      throw UnsupportedError('Unsupported decoration: ${d.runtimeType}');
+    return Dom(css: d.css, attrs: const {'data-tight': ''}, children: [?child]);
+  }
+}
+
+class Container extends StatelessWidget {
+  Container({
+    super.key,
+    this.alignment,
+    this.padding,
+    this.color,
+    this.decoration,
+    this.foregroundDecoration,
+    double? width,
+    double? height,
+    BoxConstraints? constraints,
+    this.margin,
+    this.transform,
+    this.child,
+    this.clipBehavior = Clip.none,
+  }) : constraints = width != null || height != null
+           ? BoxConstraints(
+               minWidth: width ?? constraints?.minWidth ?? 0,
+               maxWidth: width ?? constraints?.maxWidth ?? double.infinity,
+               minHeight: height ?? constraints?.minHeight ?? 0,
+               maxHeight: height ?? constraints?.maxHeight ?? double.infinity,
+             )
+           : constraints;
+  final AlignmentGeometry? alignment;
+  final EdgeInsetsGeometry? padding, margin;
+  final Color? color;
+  final Decoration? decoration, foregroundDecoration;
+  final BoxConstraints? constraints;
+  final Matrix4? transform;
+  final Widget? child;
+  final Clip clipBehavior;
+
+  @override
+  Widget build(BuildContext context) {
+    if (foregroundDecoration != null)
+      throw UnsupportedError('Container.foregroundDecoration');
+    var inner = child;
+    if (alignment != null) inner = Align(alignment: alignment!, child: inner);
+    // With nothing in it and no width of its own it takes what it is offered.
+    if (inner == null &&
+        (constraints?.maxWidth ?? double.infinity) == double.infinity)
+      inner = const Dom(fill: true);
+    final inset =
+        decoration?.padding.resolve(TextDirection.ltr) ?? EdgeInsets.zero;
+    final space =
+        inset + (padding?.resolve(TextDirection.ltr) ?? EdgeInsets.zero);
+    if (space.css != null) inner = Padding(padding: space, child: inner);
+    if (color != null) inner = ColoredBox(color: color!, child: inner);
+    if (decoration != null)
+      inner = DecoratedBox(decoration: decoration!, child: inner);
+    if (constraints != null) inner = _Constrained(constraints!, inner);
+    if (margin != null) inner = Padding(padding: margin!, child: inner);
+    if (transform != null)
+      inner = Merge(
+        css: {'transform': transform!.css},
+        child: inner ?? const Dom(),
+      );
+    return inner ?? const Dom();
+  }
+}
+
+/// A container whose changes CSS eases.
+class AnimatedContainer extends StatelessWidget {
+  const AnimatedContainer({
+    super.key,
+    required this.duration,
+    this.curve = Curves.linear,
+    this.alignment,
+    this.padding,
+    this.color,
+    this.decoration,
+    this.width,
+    this.height,
+    this.constraints,
+    this.margin,
+    this.transform,
+    this.child,
+  });
+  final Duration duration;
+  final Curve curve;
+  final AlignmentGeometry? alignment;
+  final EdgeInsetsGeometry? padding, margin;
+  final Color? color;
+  final Decoration? decoration;
+  final double? width, height;
+  final BoxConstraints? constraints;
+  final Matrix4? transform;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Eased(
+    duration: duration,
+    curve: curve,
+    child: Container(
+      alignment: alignment,
+      padding: padding,
+      color: color,
+      decoration: decoration,
+      width: width,
+      height: height,
+      constraints: constraints,
+      margin: margin,
+      transform: transform,
+      child: child,
+    ),
+  );
+}
+
+/// Eases the changes of colour and place of [child] and what is in it.
+class Eased extends StatelessWidget {
+  const Eased({
+    super.key,
+    required this.duration,
+    this.curve = Curves.ease,
+    required this.child,
+  });
+  final Duration duration;
+  final Curve curve;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Merge(
+    attrs: const {'data-eased': ''},
+    css: {'--ease': '${duration.inMilliseconds}ms ${curve.css}'},
+    child: child,
+  );
+}
+
+class Tween<T extends Object?> {
+  Tween({this.begin, this.end});
+  T? begin, end;
+}
+
+class ColorTween extends Tween<Color?> {
+  ColorTween({super.begin, super.end});
+}
+
+/// Built at its end value; CSS eases from one build to the next.
+class TweenAnimationBuilder<T extends Object?> extends StatefulWidget {
+  const TweenAnimationBuilder({
+    super.key,
+    required this.tween,
+    required this.duration,
+    this.curve = Curves.linear,
+    required this.builder,
+    this.child,
+    this.onEnd,
+  });
+  final Tween<T> tween;
+  final Duration duration;
+  final Curve curve;
+  final Widget Function(BuildContext context, T value, Widget? child) builder;
+  final Widget? child;
+  final VoidCallback? onEnd;
+  @override
+  State<TweenAnimationBuilder<T>> createState() => _TweenAnimationState<T>();
+}
+
+class _TweenAnimationState<T extends Object?>
+    extends State<TweenAnimationBuilder<T>> {
+  Timer? _end;
+
+  /// Says [TweenAnimationBuilder.onEnd] once a change that begins now is over.
+  void _began() {
+    _end?.cancel();
+    void wait() => _end = Timer(widget.duration, () => widget.onEnd?.call());
+    // Where the page is written nothing runs: it only hears that this moves.
+    retained ? wait() : nextFrame((_) {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final tween = widget.tween;
+    if (widget.onEnd != null && tween.begin != null && tween.begin != tween.end)
+      _began();
+  }
+
+  @override
+  void didUpdateWidget(TweenAnimationBuilder<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onEnd != null && widget.tween.end != oldWidget.tween.end)
+      _began();
+  }
+
+  @override
+  void dispose() {
+    _end?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Eased(
+    duration: widget.duration,
+    curve: widget.curve,
+    child: widget.builder(context, widget.tween.end as T, widget.child),
+  );
+}
+
+class Opacity extends StatelessWidget {
+  const Opacity({
+    super.key,
+    required this.opacity,
+    this.alwaysIncludeSemantics = false,
+    this.child,
+  });
+
+  /// What is see-through is read in a web page as it is.
+  final bool alwaysIncludeSemantics;
+  final double opacity;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Dom(
+    css: {if (opacity != 1) 'opacity': cssNum(opacity)},
+    children: [?child],
+  );
+}
+
+class IgnorePointer extends StatelessWidget {
+  const IgnorePointer({super.key, this.ignoring = true, this.child});
+  final bool ignoring;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Merge(
+    css: {if (ignoring) 'pointer-events': 'none'},
+    child: child ?? const Dom(),
+  );
+}
+
+class TickerModeData {
+  const TickerModeData({this.enabled = true});
+  final bool enabled;
+}
+
+class _AlwaysOn extends ValueListenable<TickerModeData> {
+  const _AlwaysOn();
+  @override
+  TickerModeData get value => const TickerModeData();
+  @override
+  void addListener(VoidCallback listener) {}
+  @override
+  void removeListener(VoidCallback listener) {}
+}
+
+/// The browser stops the frames of a page that cannot be seen by itself.
+abstract final class TickerMode {
+  static ValueListenable<TickerModeData> getValuesNotifier(
+    BuildContext context,
+  ) => const _AlwaysOn();
+}
+
+class Transform extends StatelessWidget {
+  const Transform.translate({super.key, required this.offset, this.child})
+    : scaleX = 1,
+      scaleY = 1;
+  const Transform.scale({
+    super.key,
+    double? scale,
+    double? scaleX,
+    double? scaleY,
+    this.child,
+  }) : offset = Offset.zero,
+       scaleX = scaleX ?? scale ?? 1,
+       scaleY = scaleY ?? scale ?? 1;
+  final Offset offset;
+  final double scaleX, scaleY;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Dom(
+    attrs: {
+      if (offset != Offset.zero)
+        'data-shift': '${cssNum(offset.dx)} ${cssNum(offset.dy)}',
+    },
+    css: {
+      if (offset != Offset.zero)
+        'transform': 'translate(${px(offset.dx)},${px(offset.dy)})',
+      if (scaleX != 1 || scaleY != 1)
+        'transform': 'scale(${cssNum(scaleX)},${cssNum(scaleY)})',
+    },
+    children: [?child],
+  );
+}
+
+class Flex extends StatelessWidget {
+  const Flex({
+    super.key,
+    required this.direction,
+    this.mainAxisAlignment = MainAxisAlignment.start,
+    this.mainAxisSize = MainAxisSize.max,
+    this.crossAxisAlignment = CrossAxisAlignment.center,
+    this.textDirection,
+    this.verticalDirection = VerticalDirection.down,
+    this.textBaseline,
+    this.spacing = 0,
+    this.children = const [],
+  });
+  final Axis direction;
+  final MainAxisAlignment mainAxisAlignment;
+  final MainAxisSize mainAxisSize;
+  final CrossAxisAlignment crossAxisAlignment;
+  final TextDirection? textDirection;
+  final VerticalDirection verticalDirection;
+  final TextBaseline? textBaseline;
+  final double spacing;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final row = direction == Axis.horizontal;
+    final stretch = crossAxisAlignment == CrossAxisAlignment.stretch;
+    return Dom(
+      fill: row ? mainAxisSize == MainAxisSize.max : stretch,
+      loose: !row && !stretch,
+      // A column that shares out its height has to be given all of it.
+      tall:
+          !row &&
+          mainAxisSize == MainAxisSize.max &&
+          children.any(
+            (c) => c is Spacer || c is Flexible && c.fit == FlexFit.tight,
+          ),
+      attrs: {'data-flex': row ? 'row' : 'column'},
+      css: {
+        'flex-direction': row ? 'row' : 'column',
+        'align-items': switch (crossAxisAlignment) {
+          CrossAxisAlignment.start => 'flex-start',
+          CrossAxisAlignment.end => 'flex-end',
+          CrossAxisAlignment.center => 'center',
+          CrossAxisAlignment.stretch => 'stretch',
+          CrossAxisAlignment.baseline => 'baseline',
+        },
+        if (mainAxisAlignment != MainAxisAlignment.start)
+          'justify-content': _justify[mainAxisAlignment.index],
+        if (spacing != 0) 'gap': px(spacing),
+      },
+      children: children,
+    );
+  }
+}
+
+class Row extends Flex {
+  const Row({
+    super.key,
+    super.mainAxisAlignment,
+    super.mainAxisSize,
+    super.crossAxisAlignment,
+    super.textDirection,
+    super.verticalDirection,
+    super.textBaseline,
+    super.spacing,
+    super.children,
+  }) : super(direction: Axis.horizontal);
+}
+
+class Column extends Flex {
+  const Column({
+    super.key,
+    super.mainAxisAlignment,
+    super.mainAxisSize,
+    super.crossAxisAlignment,
+    super.textDirection,
+    super.verticalDirection,
+    super.textBaseline,
+    super.spacing,
+    super.children,
+  }) : super(direction: Axis.vertical);
+}
+
+class Flexible extends StatelessWidget {
+  const Flexible({
+    super.key,
+    this.flex = 1,
+    this.fit = FlexFit.loose,
+    required this.child,
+  });
+  final int flex;
+  final FlexFit fit;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Dom(
+    fill: fit == FlexFit.tight && flex > 0,
+    css: {
+      'flex': flex == 0
+          ? 'none'
+          : fit == FlexFit.tight
+          ? '$flex 1 0'
+          : '0 $flex auto',
+    },
+    attrs: {if (fit == FlexFit.tight) 'data-tight': ''},
+    // A loose child that takes what it is offered takes the room that is left.
+    filled: fit == FlexFit.loose && flex > 0 ? {'flex': '$flex 1 0'} : null,
+    children: [child],
+  );
+}
+
+class Expanded extends Flexible {
+  const Expanded({super.key, super.flex, required super.child})
+    : super(fit: FlexFit.tight);
+}
+
+class Spacer extends StatelessWidget {
+  const Spacer({super.key, this.flex = 1});
+  final int flex;
+  @override
+  Widget build(BuildContext context) =>
+      Expanded(flex: flex, child: const SizedBox.shrink());
+}
+
+class Wrap extends StatelessWidget {
+  const Wrap({
+    super.key,
+    this.direction = Axis.horizontal,
+    this.alignment = WrapAlignment.start,
+    this.spacing = 0,
+    this.runAlignment = WrapAlignment.start,
+    this.runSpacing = 0,
+    this.crossAxisAlignment = WrapCrossAlignment.start,
+    this.textDirection,
+    this.children = const [],
+  });
+  final Axis direction;
+  final WrapAlignment alignment, runAlignment;
+  final double spacing, runSpacing;
+  final WrapCrossAlignment crossAxisAlignment;
+  final TextDirection? textDirection;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    if (direction != Axis.horizontal)
+      throw UnsupportedError('Wrap in a column');
+    return Dom(
+      // Spreading lines out takes the whole width.
+      fill: alignment != WrapAlignment.start,
+      passes: false,
+      css: {
+        'flex-direction': 'row',
+        'flex-wrap': 'wrap',
+        'align-content': _justify[runAlignment.index],
+        'align-items': const [
+          'flex-start',
+          'flex-end',
+          'center',
+        ][crossAxisAlignment.index],
+        if (alignment != WrapAlignment.start)
+          'justify-content': _justify[alignment.index],
+        if (spacing != 0) 'column-gap': px(spacing),
+        if (runSpacing != 0) 'row-gap': px(runSpacing),
+      },
+      children: children,
+    );
+  }
+}
+
+enum StackFit { loose, expand, passthrough }
+
+/// Children over each other in one grid cell; positioned ones absolute.
+class Stack extends StatelessWidget {
+  const Stack({
+    super.key,
+    this.alignment = AlignmentDirectional.topStart,
+    this.fit = StackFit.loose,
+    this.clipBehavior = Clip.hardEdge,
+    this.children = const [],
+  });
+  final AlignmentGeometry alignment;
+  final StackFit fit;
+  final Clip clipBehavior;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) {
+    final at = alignment.resolve(TextDirection.ltr);
+    return Dom(
+      // A loose child that takes the width it is offered takes the stack's.
+      loose: fit == StackFit.loose,
+      // With none but placed children it is as large as it may be.
+      fill:
+          children.isNotEmpty && children.every((child) => child is Positioned),
+      tall:
+          children.isNotEmpty && children.every((child) => child is Positioned),
+      css: {
+        'position': 'relative',
+        'display': 'grid',
+        'grid-template-columns': 'minmax(0,1fr)',
+        if (fit == StackFit.loose) 'align-items': Alignment.flex(at.y),
+        if (fit == StackFit.loose) 'justify-items': Alignment.flex(at.x),
+        if (clipBehavior != Clip.none) 'overflow': 'clip',
+      },
+      attrs: const {'data-stack': ''},
+      children: children,
+    );
+  }
+}
+
+class Positioned extends StatelessWidget {
+  const Positioned({
+    super.key,
+    this.left,
+    this.top,
+    this.right,
+    this.bottom,
+    this.width,
+    this.height,
+    required this.child,
+  });
+  const Positioned.fill({
+    super.key,
+    this.left = 0,
+    this.top = 0,
+    this.right = 0,
+    this.bottom = 0,
+    required this.child,
+  }) : width = null,
+       height = null;
+  Positioned.fromRect({super.key, required Rect rect, required this.child})
+    : left = rect.left,
+      top = rect.top,
+      width = rect.width,
+      height = rect.height,
+      right = null,
+      bottom = null;
+  final double? left, top, right, bottom, width, height;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Dom(
+    passes: false,
+    // Held at top and bottom, what is inside is as high as that.
+    attrs: {if (top != null && bottom != null) 'data-tight': ''},
+    css: {
+      'position': 'absolute',
+      if (left != null) 'left': px(left!),
+      if (top != null) 'top': px(top!),
+      if (right != null) 'right': px(right!),
+      if (bottom != null) 'bottom': px(bottom!),
+      if (width != null) 'width': px(width!),
+      if (height != null) 'height': px(height!),
+    },
+    children: [child],
+  );
+}
+
+class DefaultTextStyle extends InheritedWidget {
+  const DefaultTextStyle({
+    super.key,
+    required this.style,
+    this.textAlign,
+    this.softWrap = true,
+    this.overflow = TextOverflow.clip,
+    this.maxLines,
+    required super.child,
+  });
+  static Widget merge({
+    Key? key,
+    TextStyle? style,
+    TextAlign? textAlign,
+    required Widget child,
+  }) => Builder(
+    builder: (context) => DefaultTextStyle(
+      key: key,
+      style: DefaultTextStyle.of(context).style.merge(style),
+      textAlign: textAlign ?? DefaultTextStyle.of(context).textAlign,
+      child: child,
+    ),
+  );
+  final TextStyle style;
+  final TextAlign? textAlign;
+  final bool softWrap;
+  final TextOverflow overflow;
+  final int? maxLines;
+
+  static DefaultTextStyle of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<DefaultTextStyle>() ??
+      const DefaultTextStyle(style: TextStyle(), child: SizedBox.shrink());
+
+  @override
+  bool updateShouldNotify(DefaultTextStyle oldWidget) =>
+      oldWidget.style != style ||
+      oldWidget.textAlign != textAlign ||
+      oldWidget.softWrap != softWrap ||
+      oldWidget.overflow != overflow ||
+      oldWidget.maxLines != maxLines;
+}
+
+class TextScaler {
+  const TextScaler._();
+  static const noScaling = TextScaler._();
+  double scale(double size) => size;
+}
+
+enum TextWidthBasis { parent, longestLine }
+
+class Text extends StatelessWidget {
+  const Text.rich(
+    TextSpan this.span, {
+    super.key,
+    this.style,
+    this.textAlign,
+    this.softWrap,
+    this.overflow,
+    this.maxLines,
+    this.semanticsLabel,
+    this.textScaler,
+    this.textWidthBasis,
+  }) : data = null;
+  const Text(
+    this.data, {
+    super.key,
+    this.style,
+    this.textAlign,
+    this.softWrap,
+    this.overflow,
+    this.maxLines,
+    this.semanticsLabel,
+    this.textScaler,
+    this.textWidthBasis,
+  }) : span = null;
+  final TextWidthBasis? textWidthBasis;
+  final String? data;
+  final TextSpan? span;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final bool? softWrap;
+  final TextOverflow? overflow;
+  final int? maxLines;
+  final String? semanticsLabel;
+  final TextScaler? textScaler;
+
+  @override
+  bool looksAs(Widget old) =>
+      old is Text &&
+      data != null &&
+      data == old.data &&
+      style == old.style &&
+      textAlign == old.textAlign &&
+      softWrap == old.softWrap &&
+      overflow == old.overflow &&
+      maxLines == old.maxLines &&
+      semanticsLabel == old.semanticsLabel &&
+      textWidthBasis == old.textWidthBasis;
+
+  @override
+  Widget build(BuildContext context) {
+    final around = DefaultTextStyle.of(context);
+    final own = style;
+    final full = own == null || own.inherit ? around.style.merge(own) : own;
+    final lines = maxLines ?? around.maxLines;
+    final wraps = softWrap ?? around.softWrap;
+    final cut = overflow ?? full.overflow ?? around.overflow;
+    final align = textAlign ?? around.textAlign;
+    return Dom(
+      tag: 'span',
+      text: data,
+      children: [if (span case final span?) _spans(span)],
+      attrs: {'aria-label': ?semanticsLabel},
+      css: {
+        ...full.css,
+        'display': 'block',
+        if (textWidthBasis == TextWidthBasis.longestLine)
+          'width': 'fit-content',
+        'white-space': wraps && lines != 1 ? 'pre-wrap' : 'pre',
+        if (align != null) 'text-align': align.name,
+        // No wider than where it stands, also in a column that does not stretch.
+        if (lines == 1 || !wraps) ...{
+          'max-width': '100%',
+          'overflow': 'hidden',
+          if (cut == TextOverflow.ellipsis) 'text-overflow': 'ellipsis',
+        },
+        if (lines != null && lines > 1) ...{
+          'display': '-webkit-box',
+          '-webkit-line-clamp': '$lines',
+          '-webkit-box-orient': 'vertical',
+          'overflow': 'hidden',
+        },
+      },
+    );
+  }
+}
+
+/// The spans of a rich text, each a `span` with its own style.
+Widget _spans(TextSpan span) => Dom(
+  tag: 'span',
+  css: {if (span.style case final style?) ...style.css},
+  children: [
+    if (span.text case final text?) Dom(tag: 'span', text: text),
+    for (final child in span.children ?? const <TextSpan>[]) _spans(child),
+  ],
+);
+
+/// A landmark element's name, such as `header`.
+class SemanticsTag {
+  const SemanticsTag(this.name);
+  final String name;
+}
+
+class Semantics extends StatelessWidget {
+  const Semantics({
+    super.key,
+    this.container = false,
+    this.explicitChildNodes = false,
+    this.excludeSemantics = false,
+    this.enabled,
+    this.checked,
+    this.selected,
+    this.toggled,
+    this.button,
+    this.link,
+    this.header,
+    this.headingLevel,
+    this.image,
+    this.liveRegion,
+    this.label,
+    this.value,
+    this.hint,
+    this.identifier,
+    this.role,
+    this.inMutuallyExclusiveGroup,
+    this.scopesRoute,
+    this.namesRoute,
+    this.sortKey,
+    this.onTap,
+    this.tag,
+    this.tagForChildren,
+    this.child,
+  });
+  final SemanticsTag? tagForChildren;
+  final bool container, explicitChildNodes, excludeSemantics;
+  final bool? enabled,
+      checked,
+      selected,
+      toggled,
+      button,
+      link,
+      header,
+      image,
+      liveRegion;
+  final bool? inMutuallyExclusiveGroup, scopesRoute, namesRoute;
+  final int? headingLevel;
+  final String? label, value, hint, identifier, tag;
+  final SemanticsRole? role;
+  final Object? sortKey;
+  final VoidCallback? onTap;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final landmark = switch (role) {
+      SemanticsRole.main => 'main',
+      SemanticsRole.navigation => 'nav',
+      _ => null,
+    };
+    final named = switch (role) {
+      SemanticsRole.radioGroup => 'radiogroup',
+      SemanticsRole.list => 'list',
+      SemanticsRole.listItem => 'listitem',
+      SemanticsRole.status => 'status',
+      _ => null,
+    };
+    // What the flags make it.
+    final radio = checked != null && (inMutuallyExclusiveGroup ?? false);
+    final as = radio
+        ? 'radio'
+        : (button ?? false) && label != null
+        ? 'button'
+        : (image ?? false) && label != null
+        ? 'img'
+        : explicitChildNodes && label != null
+        ? 'group'
+        : null;
+    final level = headingLevel ?? 0;
+    // A heading is an element of its own, h1 to h6, so it needs no role.
+    final heading = level > 0 && level <= 6;
+    final attrs = {
+      // A landmark says what it is by its element; a name does not undo that.
+      'role': ?(named ?? (landmark == null ? as : null)),
+      if (radio) 'aria-checked': '$checked',
+      // A heading or a region of its own is something a link leads to.
+      if (identifier != null)
+        (heading || container ? 'id' : 'data-id'): identifier!,
+      'aria-label': ?label,
+      if (level > 6) ...{'role': 'heading', 'aria-level': '$level'},
+      // The page's skip link leads here.
+      if (role == SemanticsRole.main) ...{'id': 'main', 'tabindex': '-1'},
+      if (liveRegion ?? false) 'aria-live': 'polite',
+    };
+    final element = tag ?? tagForChildren?.name ?? landmark;
+    var inner = child ?? const Dom();
+    // What is under it is not read, only the label.
+    if (excludeSemantics && label != null && as != 'img') {
+      attrs.remove('aria-label');
+      inner = Dom(
+        children: [
+          Dom(tag: 'span', text: label, attrs: const {'class': 'said'}),
+          Merge(attrs: const {'aria-hidden': 'true'}, child: inner),
+        ],
+      );
+    }
+    if (heading) return _Heading(level: level, attrs: attrs, child: inner);
+    // A screen reader's press. A pointer's goes by what is drawn.
+    final press = onTap == null || as != 'radio' && as != 'button'
+        ? null
+        : <String, Handler>{
+            'click': (event) {
+              if (!pointed(event)) onTap!();
+            },
+          };
+    return attrs.isEmpty && element == null
+        ? inner
+        : Merge(tag: element, attrs: attrs, on: press, child: inner);
+  }
+}
+
+/// A heading: the box [child] yields under the heading's tag, or a heading
+/// around it where that box already is an element of its own, such as a link.
+class _Heading extends Merge {
+  const _Heading({
+    required this.level,
+    required super.attrs,
+    required super.child,
+  });
+  final int level;
+
+  @override
+  VNode decorate(VNode node) {
+    final heading = node.tag == 'div' || node.tag == 'span'
+        ? (node..tag = 'h$level')
+        : (VNode('h$level', children: [node])
+            ..fill = node.fills
+            ..passes = node.passes);
+    heading.attrs.addAll(attrs);
+    return heading;
+  }
+}
+
+class ExcludeSemantics extends StatelessWidget {
+  const ExcludeSemantics({super.key, this.excluding = true, this.child});
+  final bool excluding;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Merge(
+    attrs: {if (excluding) 'aria-hidden': 'true'},
+    child: child ?? const Dom(),
+  );
+}
+
+class MergeSemantics extends _Same {
+  const MergeSemantics({super.key, required super.child});
+}
+
+enum HitTestBehavior { deferToChild, opaque, translucent }
+
+class GestureDetector extends StatefulWidget {
+  const GestureDetector({
+    super.key,
+    this.child,
+    this.behavior,
+    this.excludeFromSemantics = false,
+    this.onTap,
+    this.onTapDown,
+    this.onTapUp,
+    this.onPanDown,
+    this.onPanStart,
+    this.onPanUpdate,
+    this.onPanEnd,
+    this.onPanCancel,
+    this.onHorizontalDragDown,
+    this.onHorizontalDragStart,
+    this.onHorizontalDragUpdate,
+    this.onHorizontalDragEnd,
+    this.onHorizontalDragCancel,
+    this.onVerticalDragDown,
+    this.onVerticalDragStart,
+    this.onVerticalDragUpdate,
+    this.onVerticalDragEnd,
+    this.onVerticalDragCancel,
+  });
+  final Widget? child;
+  final HitTestBehavior? behavior;
+  final bool excludeFromSemantics;
+  final VoidCallback? onTap;
+  final void Function(TapDownDetails details)? onTapDown;
+  final void Function(TapUpDetails details)? onTapUp;
+  final void Function(DragDownDetails details)? onPanDown,
+      onHorizontalDragDown,
+      onVerticalDragDown;
+  final void Function(DragStartDetails details)? onPanStart,
+      onHorizontalDragStart,
+      onVerticalDragStart;
+  final void Function(DragUpdateDetails details)? onPanUpdate,
+      onHorizontalDragUpdate,
+      onVerticalDragUpdate;
+  final void Function(DragEndDetails details)? onPanEnd,
+      onHorizontalDragEnd,
+      onVerticalDragEnd;
+  final VoidCallback? onPanCancel, onHorizontalDragCancel, onVerticalDragCancel;
+
+  @override
+  State<GestureDetector> createState() => _GestureDetectorState();
+}
+
+class _GestureDetectorState extends State<GestureDetector> {
+  Drag? _drag;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = widget;
+    final inner = w.child ?? const Dom();
+    final along = [
+      w.onHorizontalDragDown,
+      w.onHorizontalDragStart,
+      w.onHorizontalDragUpdate,
+      w.onHorizontalDragEnd,
+    ];
+    final down = [
+      w.onVerticalDragDown,
+      w.onVerticalDragStart,
+      w.onVerticalDragUpdate,
+      w.onVerticalDragEnd,
+    ];
+    final any = [w.onPanDown, w.onPanStart, w.onPanUpdate, w.onPanEnd];
+    Axis? axis;
+    Drag? drag;
+    if (any.any((c) => c != null)) {
+      drag = (_drag ??= Drag())
+        ..axis = null
+        ..onDown = w.onPanDown
+        ..onStart = w.onPanStart
+        ..onUpdate = w.onPanUpdate
+        ..onEnd = w.onPanEnd
+        ..onCancel = w.onPanCancel;
+    } else if (along.any((c) => c != null)) {
+      drag = (_drag ??= Drag())
+        ..axis = axis = Axis.horizontal
+        ..onDown = w.onHorizontalDragDown
+        ..onStart = w.onHorizontalDragStart
+        ..onUpdate = w.onHorizontalDragUpdate
+        ..onEnd = w.onHorizontalDragEnd
+        ..onCancel = w.onHorizontalDragCancel;
+    } else if (down.any((c) => c != null)) {
+      drag = (_drag ??= Drag())
+        ..axis = axis = Axis.vertical
+        ..onDown = w.onVerticalDragDown
+        ..onStart = w.onVerticalDragStart
+        ..onUpdate = w.onVerticalDragUpdate
+        ..onEnd = w.onVerticalDragEnd
+        ..onCancel = w.onVerticalDragCancel;
+    }
+    final taps = w.onTap != null || w.onTapUp != null;
+    if (drag == null && !taps && w.onTapDown == null) return inner;
+    final css = <String, String>{};
+    if (drag != null) {
+      final slop = drag.touchSlop = MediaQuery.of(context)
+          .gestureSettings
+          .touchSlop;
+      // The page scrolls where Flutter's list would win the finger: across the
+      // drag, or when the drag needs more of a way than the list does.
+      final early = axis == null && (slop ?? 18) * 2 < 18;
+      css['touch-action'] = switch (axis) {
+        Axis.vertical => 'pan-x pinch-zoom',
+        Axis.horizontal => 'pan-y pinch-zoom',
+        null => early ? 'pinch-zoom' : 'pan-y pinch-zoom',
+      };
+      css['user-select'] = css['-webkit-user-select'] =
+          css['-webkit-touch-callout'] = 'none';
+    }
+    return Merge(
+      css: css,
+      on: {
+        if (drag != null || w.onTapDown != null)
+          'pointerdown': (event) {
+            if (widget.onTapDown case final tapped?) {
+              final at = pointerOf(event);
+              tapped(
+                TapDownDetails(
+                  globalPosition: at.position,
+                  localPosition: at.localPosition,
+                  kind: at.kind,
+                ),
+              );
+            }
+            drag?.down(event);
+          },
+        if (taps)
+          'click': (event) {
+            if (widget.onTapUp case final tapped? when pointed(event)) {
+              final at = pointerOf(event);
+              tapped(
+                TapUpDetails(
+                  globalPosition: at.position,
+                  localPosition: at.localPosition,
+                  kind: at.kind,
+                ),
+              );
+            }
+            widget.onTap?.call();
+          },
+      },
+      child: inner,
+    );
+  }
+}
+
+class MouseCursor {
+  const MouseCursor(this.css);
+  final String css;
+  static const defer = MouseCursor('auto');
+}
+
+abstract final class SystemMouseCursors {
+  static const basic = MouseCursor('default');
+  static const click = MouseCursor('pointer');
+  static const text = MouseCursor('text');
+  static const forbidden = MouseCursor('not-allowed');
+  static const grab = MouseCursor('grab');
+  static const resizeLeftRight = MouseCursor('ew-resize');
+}
+
+/// The cursor is CSS; a pointer that only moves runs Dart only where asked.
+class MouseRegion extends StatelessWidget {
+  const MouseRegion({
+    super.key,
+    this.cursor = MouseCursor.defer,
+    this.onEnter,
+    this.onExit,
+    this.onHover,
+    this.opaque = true,
+    this.child,
+  });
+  final MouseCursor cursor;
+  final void Function(PointerEnterEvent event)? onEnter;
+  final void Function(PointerExitEvent event)? onExit;
+  final void Function(PointerHoverEvent event)? onHover;
+  final bool opaque;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) {
+    final inner = child ?? const Dom();
+    if (cursor == MouseCursor.defer &&
+        onEnter == null &&
+        onExit == null &&
+        onHover == null)
+      return inner;
+    void mouse(Object? event, void Function(PointerEvent at) tell) {
+      final at = pointerOf(event);
+      if (at.kind != PointerDeviceKind.touch) tell(at);
+    }
+
+    return Merge(
+      css: {if (cursor != MouseCursor.defer) 'cursor': cursor.css},
+      on: {
+        if (onEnter != null)
+          'pointerenter': (event) =>
+              mouse(event, (at) => onEnter!(at as PointerEnterEvent)),
+        if (onExit != null)
+          'pointerleave': (event) =>
+              mouse(event, (at) => onExit!(at as PointerExitEvent)),
+        if (onHover != null)
+          'pointermove': (event) => mouse(event, (at) {
+            if (at is PointerHoverEvent) onHover!(at);
+          }),
+      },
+      child: inner,
+    );
+  }
+}
+
+/// Every pointer over its child, whatever else takes it.
+class Listener extends StatelessWidget {
+  const Listener({
+    super.key,
+    this.onPointerDown,
+    this.onPointerMove,
+    this.onPointerUp,
+    this.onPointerCancel,
+    this.onPointerHover,
+    this.behavior = HitTestBehavior.deferToChild,
+    this.child,
+  });
+  final void Function(PointerDownEvent event)? onPointerDown;
+  final void Function(PointerMoveEvent event)? onPointerMove;
+  final void Function(PointerUpEvent event)? onPointerUp;
+  final void Function(PointerCancelEvent event)? onPointerCancel;
+  final void Function(PointerHoverEvent event)? onPointerHover;
+  final HitTestBehavior behavior;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => Merge(
+    on: {
+      if (onPointerDown != null)
+        'pointerdown': (event) =>
+            onPointerDown!(pointerOf(event) as PointerDownEvent),
+      if (onPointerUp != null)
+        'pointerup': (event) =>
+            onPointerUp!(pointerOf(event) as PointerUpEvent),
+      if (onPointerCancel != null)
+        'pointercancel': (event) =>
+            onPointerCancel!(pointerOf(event) as PointerCancelEvent),
+      if (onPointerMove != null || onPointerHover != null)
+        'pointermove': (event) {
+          final at = pointerOf(event);
+          if (at is PointerMoveEvent) onPointerMove?.call(at);
+          if (at is PointerHoverEvent) onPointerHover?.call(at);
+        },
+    },
+    child: child ?? const Dom(),
+  );
+}
+
+class FocusNode extends ChangeNotifier {
+  FocusNode({
+    String? debugLabel,
+    this.canRequestFocus = true,
+    this.skipTraversal = false,
+    this.onKeyEvent,
+  });
+
+  bool canRequestFocus, skipTraversal;
+  FocusOnKeyEventCallback? onKeyEvent;
+
+  /// The element of the [Focus] that has this node, set as it is built.
+  String? mark;
+  static int _marks = 0;
+
+  /// Presses the only control under the node, or focuses the first.
+  static void Function(String mark)? presser;
+  void press() {
+    if (mark != null) presser?.call(mark!);
+  }
+
+  /// Focuses the field under the node, or its first control.
+  static void Function(String mark)? focuser;
+
+  /// Takes the focus from what is under the node.
+  static void Function(String mark)? unfocuser;
+
+  bool _has = false;
+  bool get hasFocus => _has;
+  bool get hasPrimaryFocus => _has;
+  void requestFocus() {
+    if (mark != null) focuser?.call(mark!);
+  }
+
+  void unfocus() {
+    if (mark != null) unfocuser?.call(mark!);
+  }
+
+  void _focused(bool has) {
+    if (has == _has) return;
+    _has = has;
+    notifyListeners();
+  }
+}
+
+typedef FocusOnKeyEventCallback = KeyEventResult Function(
+  FocusNode node,
+  KeyEvent event,
+);
+
+enum FocusHighlightMode { touch, traditional }
+
+class FocusManager {
+  FocusManager._();
+  static final instance = FocusManager._();
+  FocusHighlightMode get highlightMode => byTouch() ?? currentEnv.touch
+      ? FocusHighlightMode.touch
+      : FocusHighlightMode.traditional;
+}
+
+class Focus extends StatefulWidget {
+  const Focus({
+    super.key,
+    this.focusNode,
+    this.autofocus = false,
+    this.canRequestFocus,
+    this.skipTraversal,
+    this.includeSemantics = true,
+    this.onKeyEvent,
+    this.onFocusChange,
+    required this.child,
+  });
+  final FocusNode? focusNode;
+  final bool autofocus, includeSemantics;
+  final bool? canRequestFocus, skipTraversal;
+  final FocusOnKeyEventCallback? onKeyEvent;
+  final void Function(bool hasFocus)? onFocusChange;
+  final Widget child;
+
+  /// The node of the nearest Focus above. What depends on it is built again
+  /// as the focus comes and goes.
+  static FocusNode? maybeOf(
+    BuildContext context, {
+    bool createDependency = true,
+  }) =>
+      (createDependency
+              ? context.dependOnInheritedWidgetOfExactType<_FocusScope>()
+              : context.getInheritedWidgetOfExactType<_FocusScope>())
+          ?.notifier;
+
+  @override
+  State<Focus> createState() => _FocusState();
+}
+
+class _FocusScope extends InheritedNotifier<FocusNode> {
+  const _FocusScope({super.notifier, required super.child});
+}
+
+class _FocusState extends State<Focus> {
+  /// The node of a Focus that was given none.
+  FocusNode? _own;
+
+  @override
+  void dispose() {
+    _own?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final node = widget.focusNode ?? (_own ??= FocusNode());
+    final keys = widget.onKeyEvent ?? node.onKeyEvent;
+    final changed = widget.onFocusChange;
+    final owner = (context as Element).owner;
+    // Numbered as first built: the same order in the VM and in the browser.
+    node.mark ??= owner?.name('f') ?? 'f${FocusNode._marks++}';
+    void key(Object? event) {
+      if (keys!(node, keyOf(event)!) == KeyEventResult.handled) keyTaken(event);
+    }
+
+    void focus(Object? event, bool has) {
+      if (within(event)) return;
+      node._focused(has);
+      changed?.call(has);
+    }
+
+    final takes = widget.canRequestFocus ?? node.canRequestFocus;
+    final skips = widget.skipTraversal ?? node.skipTraversal;
+    // A node is told of the focus only where script runs. Keys and a callback
+    // ask for it anywhere, so that a page without it there is told.
+    final told = owner != null || keys != null || changed != null;
+    return _FocusScope(
+      notifier: node,
+      child: _Focused(
+        // Where nothing inside takes the focus, this element does.
+        stop:
+            takes &&
+                (widget.focusNode != null || keys != null || changed != null)
+            ? (skips ? '-1' : '0')
+            : null,
+        attrs: {'data-focus': node.mark!},
+        on: !told
+            ? null
+            : {
+                if (keys != null) 'keydown': key,
+                if (keys != null) 'keyup': key,
+                'focusin': (event) => focus(event, true),
+                'focusout': (event) => focus(event, false),
+              },
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+class _Focused extends Merge {
+  const _Focused({
+    required this.stop,
+    super.attrs,
+    super.on,
+    required super.child,
+  });
+  final String? stop;
+
+  @override
+  (Map<String, String>, Css) over(VNode node) {
+    // An element can be that of several nodes, one within the other.
+    final marks = node.attrs['data-focus'];
+    final own = marks == null
+        ? attrs
+        : {...attrs, 'data-focus': '$marks ${attrs['data-focus']}'};
+    if (stop case final index? when !_takes(node, but: attrs)) {
+      return ({...own, 'tabindex': index}, {...css, 'outline': 'none'});
+    }
+    return (own, css);
+  }
+
+  static bool _takes(VNode node, {Map<String, String> but = const {}}) =>
+      const {'button', 'input', 'textarea', 'select', 'a'}.contains(node.tag) ||
+      node.attrs.containsKey('tabindex') ||
+      but.containsKey('tabindex') ||
+      // What is not built yet may hold one: the written page has it right.
+      node.later != null ||
+      node.children.any(_takes);
+}
+
+/// A painter that fills its box with one colour becomes that background.
+/// Anything else it draws needs a web part.
+/// A drawing of its own size, scaled to sit whole in the box around it. Only a
+/// [CustomPaint] can be scaled so: it draws at any scale, where other widgets
+/// are laid out by the browser.
+class FittedBox extends StatelessWidget {
+  const FittedBox({
+    super.key,
+    this.fit = BoxFit.contain,
+    this.clipBehavior = Clip.none,
+    required this.child,
+  });
+  final BoxFit fit;
+  final Clip clipBehavior;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final child = this.child;
+    if (fit != BoxFit.contain ||
+        child is! CustomPaint ||
+        child.size.isEmpty ||
+        !child.size.width.isFinite) {
+      throw UnsupportedError(
+        'FittedBox: only BoxFit.contain around a CustomPaint of its own size',
+      );
+    }
+    return _Fitted(child: child);
+  }
+}
+
+class _Fitted extends InheritedWidget {
+  const _Fitted({required super.child});
+  @override
+  bool updateShouldNotify(_Fitted old) => false;
+}
+
+class CustomPaint extends StatefulWidget {
+  const CustomPaint({
+    super.key,
+    this.painter,
+    this.foregroundPainter,
+    this.size = Size.zero,
+    this.child,
+  });
+  final CustomPainter? painter, foregroundPainter;
+  final Size size;
+  final Widget? child;
+
+  @override
+  State<CustomPaint> createState() => _CustomPaintState();
+}
+
+class _CustomPaintState extends State<CustomPaint> {
+  Painting? _behind, _before;
+  CustomPainter? _painter, _foreground;
+  // Asking paints twice over, so a painter that drew more is not asked again,
+  // and one that says it need not repaint keeps its answer.
+  var _plain = true;
+  CustomPainter? _asked;
+  String? _colour;
+
+  @override
+  void dispose() {
+    _painter?.removeListener(_again);
+    _foreground?.removeListener(_front);
+    _behind?.dispose();
+    _before?.dispose();
+    super.dispose();
+  }
+
+  void _again() {
+    _asked = null;
+    _behind?.again();
+  }
+
+  String? _fill(CustomPainter painter) {
+    final last = _asked;
+    if (last == null ||
+        last.runtimeType != painter.runtimeType ||
+        !identical(last, painter) && painter.shouldRepaint(last)) {
+      _colour = _oneColour(painter);
+    }
+    _asked = painter;
+    return _colour;
+  }
+
+  void _front() => _before?.again();
+
+  CustomPainter? _listen(
+    CustomPainter? old,
+    CustomPainter? now,
+    VoidCallback again,
+  ) {
+    if (!identical(old, now)) {
+      old?.removeListener(again);
+      now?.addListener(again);
+    }
+    return now;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final element = context as Element;
+    final size = widget.size, child = widget.child;
+    _painter = _listen(_painter, widget.painter, _again);
+    _foreground = _listen(_foreground, widget.foregroundPainter, _front);
+    if (child == null &&
+        context.dependOnInheritedWidgetOfExactType<_Fitted>() != null) {
+      return Dom(
+        fill: true,
+        tall: true,
+        // What a pointer finds the drawing's own units by.
+        attrs: {'data-fit': '${cssNum(size.width)} ${cssNum(size.height)}'},
+        css: const {'position': 'relative', 'isolation': 'isolate'},
+        children: [
+          if (_painter case final painter?)
+            _Surface(_behind ??= Painting(), painter, size, const {
+              'position': 'absolute',
+              'inset': '0',
+              'pointer-events': 'none',
+            }, fitted: true),
+        ],
+      );
+    }
+    // A box of one colour, as a swatch is, needs no drawing at all.
+    final fill = _plain && _foreground == null && _painter != null
+        ? _fill(_painter!)
+        : null;
+    if (_painter != null && fill == null) _plain = false;
+    if (fill != null || _painter == null && _foreground == null) {
+      // What is drawn keeps its colour in high contrast, as a canvas does.
+      return Dom(
+        fill: child == null,
+        tall: child == null,
+        css: {
+          'background-color': ?fill,
+          if (fill != null && child == null) 'forced-color-adjust': 'none',
+        },
+        children: [?child],
+      );
+    }
+    final box = child == null ? boxAbove(element) : null;
+    final wide =
+        child == null &&
+        size.width > 0 &&
+        size.width.isFinite &&
+        box!.width == null;
+    final high =
+        child == null &&
+        size.height > 0 &&
+        size.height.isFinite &&
+        box!.height == null;
+    Widget surface(
+      Painting painting,
+      CustomPainter painter, {
+      required bool behind,
+    }) => _Surface(painting, painter, size, {
+      'position': 'absolute',
+      'inset': '0',
+      'pointer-events': 'none',
+      if (behind) 'z-index': '-1',
+    });
+    return Dom(
+      fill: child == null && !wide,
+      tall: child == null && !high,
+      css: {
+        'position': 'relative',
+        'isolation': 'isolate',
+        if (wide) ...{'width': px(size.width), 'max-width': '100%'},
+        if (high) 'height': px(size.height),
+        if (wide || high) 'flex-shrink': '0',
+      },
+      children: [
+        if (_painter case final painter?)
+          surface(_behind ??= Painting(), painter, behind: true),
+        ?child,
+        if (_foreground case final painter?)
+          surface(_before ??= Painting(), painter, behind: false),
+      ],
+    );
+  }
+
+  /// The colour [painter] fills its whole box with, when that is all it does.
+  static String? _oneColour(CustomPainter painter) {
+    String? colour;
+    for (final size in const [Size(16, 16), Size(31, 23)]) {
+      final canvas = _Tried();
+      paintOn(painter, canvas, size);
+      final (path, paint) = canvas.drawn ?? (null, null);
+      if (canvas.more ||
+          path == null ||
+          paint!.shader != null ||
+          paint.style != PaintingStyle.fill)
+        return null;
+      if (path.svg != (Path()..addRect(Offset.zero & size)).svg) return null;
+      colour = paint.color.css;
+    }
+    return colour;
+  }
+}
+
+/// Notes whether a painter draws more than one shape.
+class _Tried extends Canvas {
+  (Path, Paint)? drawn;
+  var more = false;
+  @override
+  void save() {}
+  @override
+  void restore() {}
+  @override
+  void saveLayer(Rect? bounds, Paint paint) => more = true;
+  @override
+  void translate(double dx, double dy) => more = true;
+  @override
+  void scale(double sx, [double? sy]) => more = true;
+  @override
+  void rotate(double radians) => more = true;
+  @override
+  void clipPath(Path path, {bool doAntiAlias = true}) => more = true;
+  @override
+  void drawPath(Path path, Paint paint) {
+    if (drawn != null) more = true;
+    drawn = (path, paint);
+  }
+
+  @override
+  void drawText(String text, TextStyle style, Offset at, double baseline) =>
+      more = true;
+}
+
+class _Surface extends NodeWidget {
+  const _Surface(
+    this.painting,
+    this.painter,
+    this.own,
+    this.css, {
+    this.fitted = false,
+  });
+  final bool fitted;
+  final Painting painting;
+  final CustomPainter painter;
+  final Size own;
+  final Css css;
+  @override
+  VNode render(Element element) =>
+      painting.surface(element, painter, own, css, fitted: fitted);
+}
+
+class LayoutBuilder extends NodeWidget {
+  const LayoutBuilder({super.key, required this.builder});
+  final Widget Function(BuildContext context, BoxConstraints constraints)
+  builder;
+  @override
+  VNode render(Element element) => layoutBox(element, builder);
+}
+
+/// How a LayoutBuilder is built: by trying widths, or for the box's own.
+late VNode Function(
+  Element element,
+  Widget Function(BuildContext, BoxConstraints) builder,
+)
+layoutBox;
+
+class MediaQueryData {
+  const MediaQueryData({this.gestureSettings = const DeviceGestureSettings()});
+  final DeviceGestureSettings gestureSettings;
+  MediaQueryData copyWith({DeviceGestureSettings? gestureSettings}) =>
+      MediaQueryData(gestureSettings: gestureSettings ?? this.gestureSettings);
+  bool get disableAnimations => currentEnv.still;
+  bool get accessibleNavigation => false;
+  bool get highContrast => false;
+  Size get size => windowSize;
+  Brightness get platformBrightness =>
+      currentEnv.dark ? Brightness.dark : Brightness.light;
+  TextScaler get textScaler => TextScaler.noScaling;
+  EdgeInsets get padding => EdgeInsets.zero;
+  EdgeInsets get viewInsets => EdgeInsets.zero;
+  EdgeInsets get viewPadding => EdgeInsets.zero;
+}
+
+/// Reduced motion is left to CSS; the window's size is not known.
+class MediaQuery extends InheritedWidget {
+  const MediaQuery({super.key, required this.data, required super.child});
+  final MediaQueryData data;
+  @override
+  bool updateShouldNotify(MediaQuery oldWidget) =>
+      oldWidget.data.gestureSettings.touchSlop !=
+      data.gestureSettings.touchSlop;
+
+  static MediaQueryData of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<MediaQuery>()?.data ??
+      const MediaQueryData();
+  static MediaQueryData? maybeOf(BuildContext context) => of(context);
+  static bool disableAnimationsOf(BuildContext context) => currentEnv.still;
+  static bool? maybeDisableAnimationsOf(BuildContext context) =>
+      currentEnv.still;
+
+  /// The written page is built for a window of 1200; CSS lays out any other.
+  static Size sizeOf(BuildContext context) => windowSize;
+  static Size? maybeSizeOf(BuildContext context) => windowSize;
+  static double devicePixelRatioOf(BuildContext context) => pixelRatio;
+  static Brightness platformBrightnessOf(BuildContext context) =>
+      of(context).platformBrightness;
+  static TextScaler textScalerOf(BuildContext context) => TextScaler.noScaling;
+}
+
+abstract final class Directionality {
+  static TextDirection of(BuildContext context) => TextDirection.ltr;
+  static TextDirection? maybeOf(BuildContext context) => TextDirection.ltr;
+}
+
+class Intent {
+  const Intent();
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {}
+}
+
+class ActivateIntent extends Intent {
+  const ActivateIntent();
+}
+
+abstract class Action<T extends Intent> {
+  Object? invoke(T intent);
+  bool isEnabled(T intent) => true;
+}
+
+/// An action that is told where it was invoked from.
+abstract class ContextAction<T extends Intent> extends Action<T> {
+  @override
+  bool isEnabled(T intent, [BuildContext? context]) => true;
+  @override
+  Object? invoke(T intent, [BuildContext? context]);
+}
+
+class CallbackAction<T extends Intent> extends Action<T> {
+  CallbackAction({required this.onInvoke});
+  final Object? Function(T intent) onInvoke;
+  @override
+  Object? invoke(T intent) => onInvoke(intent);
+}
+
+class SingleActivator {
+  const SingleActivator(this.trigger);
+  final LogicalKeyboardKey trigger;
+}
+
+/// Every key pressed on the page, wherever the focus is.
+class HardwareKeyboard {
+  HardwareKeyboard._();
+  static final instance = HardwareKeyboard._();
+  final _handlers = <bool Function(KeyEvent event), void Function()>{};
+  void addHandler(bool Function(KeyEvent event) handler) =>
+      _handlers[handler] ??= everyKey((event) => handler(keyOf(event)!));
+  void removeHandler(bool Function(KeyEvent event) handler) =>
+      _handlers.remove(handler)?.call();
+}
+
+/// A control of its own: it takes the focus and the keys named in [shortcuts].
+class FocusableActionDetector extends StatelessWidget {
+  const FocusableActionDetector({
+    super.key,
+    this.shortcuts = const {},
+    this.actions = const {},
+    this.onShowFocusHighlight,
+    required this.child,
+  });
+  final Map<SingleActivator, Intent> shortcuts;
+  final Map<Type, Action<Intent>> actions;
+  final void Function(bool shown)? onShowFocusHighlight;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Dom(
+    attrs: const {'tabindex': '0'},
+    on: {
+      'keydown': (event) {
+        final key = keyOf(event)!.logicalKey;
+        for (final MapEntry(key: activator, value: intent)
+            in shortcuts.entries) {
+          if (activator.trigger != key) continue;
+          final action = actions[intent.runtimeType];
+          if (action != null && Actions._enabled(action, intent, context))
+            Actions._invoke(action, intent, context);
+          keyTaken(event);
+        }
+      },
+      'focusin': (event) => onShowFocusHighlight?.call(focusVisible(event)),
+      'focusout': (event) => onShowFocusHighlight?.call(false),
+    },
+    children: [child],
+  );
+}
+
+class Actions extends InheritedWidget {
+  const Actions({super.key, required this.actions, required super.child});
+  final Map<Type, Action<Intent>> actions;
+
+  /// The action of the nearest Actions above that has one for [type], however
+  /// many others stand nearer.
+  static Action<Intent>? _find(BuildContext context, Type type) =>
+      (context as Element)
+          .dependOnWhere<Actions>((above) => above.actions.containsKey(type))
+          ?.actions[type];
+
+  // A ContextAction is told where it is asked from.
+  static bool _enabled(
+    Action<Intent> action,
+    Intent intent,
+    BuildContext context,
+  ) => action is ContextAction<Intent>
+      ? action.isEnabled(intent, context)
+      : action.isEnabled(intent);
+  static Object? _invoke(
+    Action<Intent> action,
+    Intent intent,
+    BuildContext context,
+  ) => action is ContextAction<Intent>
+      ? action.invoke(intent, context)
+      : action.invoke(intent);
+
+  static VoidCallback? handler<T extends Intent>(
+    BuildContext context,
+    T intent,
+  ) {
+    final action = _find(context, intent.runtimeType);
+    if (action == null || !_enabled(action, intent, context)) return null;
+    // It may have been disabled since.
+    return () {
+      if (_enabled(action, intent, context)) _invoke(action, intent, context);
+    };
+  }
+
+  static Object? maybeInvoke<T extends Intent>(BuildContext context, T intent) {
+    final action = _find(context, intent.runtimeType);
+    return action == null || !_enabled(action, intent, context)
+        ? null
+        : _invoke(action, intent, context);
+  }
+
+  static Action<T>? maybeFind<T extends Intent>(
+    BuildContext context, {
+    T? intent,
+  }) => _find(context, intent?.runtimeType ?? T) as Action<T>?;
+
+  @override
+  bool updateShouldNotify(Actions oldWidget) => oldWidget.actions != actions;
+}
+
+abstract class ThemeExtension<T extends ThemeExtension<T>> {
+  const ThemeExtension();
+  ThemeExtension<T> copyWith();
+  ThemeExtension<T> lerp(covariant ThemeExtension<T>? other, double t);
+}
+
+/// Turned by CSS, over [duration].
+class AnimatedRotation extends StatelessWidget {
+  const AnimatedRotation({
+    super.key,
+    required this.turns,
+    required this.duration,
+    this.curve = Curves.linear,
+    this.child,
+  });
+  final double turns;
+  final Duration duration;
+  final Curve curve;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Eased(
+    duration: duration,
+    curve: curve,
+    child: Dom(
+      css: {'transform': 'rotate(${cssNum(turns)}turn)'},
+      children: [?child],
+    ),
+  );
+}
+
+/// There are no routes: what would use one says so.
+class Navigator {
+  static Navigator of(BuildContext context) =>
+      throw UnsupportedError('Navigator: a web page has no routes');
+  void pop([Object? result]) {}
+  Future<bool> maybePop() async => false;
+}
+
+/// Scrolls on its own where its parent bounds its height; a page scrolls as
+/// the document does.
+class ScrollController extends ChangeNotifier {
+  ScrollController({
+    double initialScrollOffset = 0,
+    bool keepScrollOffset = true,
+    String? debugLabel,
+  });
+}
+
+class SingleChildScrollView extends StatelessWidget {
+  const SingleChildScrollView({super.key, this.controller, this.child});
+  final ScrollController? controller;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) =>
+      Dom(css: const {'overflow': 'auto'}, children: [?child]);
+}
+
+/// Text of a web page can be selected as it is.
+const emptyTextSelectionControls = Object();
+
+class SelectableRegion extends StatelessWidget {
+  const SelectableRegion({
+    super.key,
+    required this.selectionControls,
+    required this.child,
+  });
+  final Object selectionControls;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => child;
+}
+
+/// Takes the room it is offered and holds its child to a share of it.
+class FractionallySizedBox extends StatelessWidget {
+  const FractionallySizedBox({
+    super.key,
+    this.widthFactor,
+    this.heightFactor,
+    this.alignment = Alignment.center,
+    this.child,
+  });
+  final double? widthFactor, heightFactor;
+  final AlignmentGeometry alignment;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = alignment.resolve(TextDirection.ltr);
+    return Dom(
+      fill: true,
+      tall: heightFactor != null,
+      css: {
+        if (widthFactor != null) 'align-items': Alignment.flex(at.x),
+        if (heightFactor != null) 'justify-content': Alignment.flex(at.y),
+      },
+      children: [
+        Dom(
+          css: {
+            if (widthFactor case final share?)
+              'width': '${cssNum(share * 100)}%',
+            if (heightFactor case final share?)
+              'height': '${cssNum(share * 100)}%',
+          },
+          children: [?child],
+        ),
+      ],
+    );
+  }
+}
+
+class AspectRatio extends StatelessWidget {
+  const AspectRatio({super.key, required this.aspectRatio, this.child});
+  final double aspectRatio;
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Dom(
+    css: {'aspect-ratio': cssNum(aspectRatio), 'width': '100%'},
+    fill: true,
+    children: [?child],
+  );
+}
+
+abstract class ImageProvider {
+  const ImageProvider();
+  String get url;
+}
+
+class AssetImage extends ImageProvider {
+  const AssetImage(this.assetName);
+  final String assetName;
+  @override
+  String get url => assetName;
+}
+
+enum BoxFit { fill, contain, cover, fitWidth, fitHeight, none, scaleDown }
+
+class Image extends StatelessWidget {
+  const Image({
+    super.key,
+    required this.image,
+    this.width,
+    this.height,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
+    this.semanticLabel,
+    this.excludeFromSemantics = false,
+  });
+  final ImageProvider image;
+  final double? width, height;
+  final bool excludeFromSemantics;
+  final BoxFit fit;
+  final Alignment alignment;
+  final String? semanticLabel;
+  @override
+  Widget build(BuildContext context) => Dom(
+    tag: 'img',
+    attrs: {
+      'src': image.url,
+      'alt': excludeFromSemantics ? '' : semanticLabel ?? '',
+      if (width != null) 'width': cssNum(width!),
+      if (height != null) 'height': cssNum(height!),
+    },
+    css: {
+      'width': width == null ? '100%' : px(width!),
+      'height': height == null ? '100%' : px(height!),
+      if (width != null || height != null) 'flex-shrink': '0',
+      'object-fit': switch (fit) {
+        BoxFit.fill => 'fill',
+        BoxFit.cover => 'cover',
+        BoxFit.contain => 'contain',
+        BoxFit.scaleDown => 'scale-down',
+        BoxFit.none => 'none',
+        _ => throw UnsupportedError('Image: $fit'),
+      },
+      if (alignment == Alignment.topCenter) 'object-position': 'top',
+    },
+  );
+}
+
+enum DecorationPosition { background, foreground }

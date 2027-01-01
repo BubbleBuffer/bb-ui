@@ -1,3 +1,6 @@
+---
+menu: Release
+---
 # Release history, notes and consumers
 
 `packages/bb_release` is a command-line tool for any git repository of Dart

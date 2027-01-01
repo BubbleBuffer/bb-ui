@@ -1,0 +1,252 @@
+{
+  "component": "Gap",
+  "cases": {
+    "both-ways": [
+      {
+        "frame": "start",
+        "theme": "light",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60,
+              20
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              20,
+              20
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              84,
+              68,
+              20,
+              20
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              88,
+              60,
+              20
+            ],
+            "fill": "#de945fff"
+          }
+        ],
+        "shot": "shots/Gap/both-ways.light.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60,
+              20
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              20,
+              20
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              84,
+              68,
+              20,
+              20
+            ],
+            "fill": "#222428ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              88,
+              60,
+              20
+            ],
+            "fill": "#f0a064ff"
+          }
+        ],
+        "shot": "shots/Gap/both-ways.dark.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "touch",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60,
+              20
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              20,
+              20
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              84,
+              68,
+              20,
+              20
+            ],
+            "fill": "#ece6dbff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              88,
+              60,
+              20
+            ],
+            "fill": "#de945fff"
+          }
+        ],
+        "shot": "shots/Gap/both-ways.touch.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60,
+              20
+            ],
+            "fill": "#dcd4c8ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              20,
+              20
+            ],
+            "fill": "#dcd4c8ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              84,
+              68,
+              20,
+              20
+            ],
+            "fill": "#dcd4c8ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              88,
+              60,
+              20
+            ],
+            "fill": "#de945fff"
+          }
+        ],
+        "shot": "shots/Gap/both-ways.pawth.start.png"
+      },
+      {
+        "frame": "start",
+        "theme": "pawth-dark",
+        "log": [],
+        "semantics": [],
+        "paint": [
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              24,
+              60,
+              20
+            ],
+            "fill": "#3b3e45ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              68,
+              20,
+              20
+            ],
+            "fill": "#3b3e45ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              84,
+              68,
+              20,
+              20
+            ],
+            "fill": "#3b3e45ff"
+          },
+          {
+            "kind": "box",
+            "rect": [
+              24,
+              88,
+              60,
+              20
+            ],
+            "fill": "#f0a064ff"
+          }
+        ],
+        "shot": "shots/Gap/both-ways.pawth-dark.start.png"
+      }
+    ]
+  }
+}

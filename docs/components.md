@@ -1306,6 +1306,93 @@ Also: CrumbBar, Crumb, FileItem
   <img src="../apps/gallery/test/goldens/components/FileBrowser/frame-720_light.png" alt="FileBrowser, Frame 720">
 </picture>
 
+## Pages
+
+### ProjectHome
+
+A home page: a card for each project, laid out by the room.
+
+Also: SiteHeader, PageTheme, PageFrame
+
+#### Page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProjectHome/page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProjectHome/page_light.png" alt="ProjectHome, Page">
+</picture>
+
+### ProjectPage
+
+The page of a project, laid out by the room from its text.
+
+Also: PageOpening, PageSection
+
+#### Page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProjectPage/page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProjectPage/page_light.png" alt="ProjectPage, Page">
+</picture>
+
+### PostPage
+
+The page of a post, from its opening panel to its neighbours.
+
+Also: PageContents, ScrollSpy, PageCover, PageEndCard, PageGallery, PageImage, PageShot
+
+#### Page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PostPage/page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PostPage/page_light.png" alt="PostPage, Page">
+</picture>
+
+### PostsPage
+
+All posts: the newest across the page, then cards and years.
+
+Also: PageHeadingRows, PackedColumns
+
+#### Page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/PostsPage/page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/PostsPage/page_light.png" alt="PostsPage, Page">
+</picture>
+
+### WikiPage
+
+A wiki page beside its list of pages and its own contents.
+
+Also: WikiColumns, WikiPageList, PageTableBlock
+
+#### Page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/WikiPage/page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/WikiPage/page_light.png" alt="WikiPage, Page">
+</picture>
+
+### ProjectCard
+
+What a project is, on a home page. Its name leads to its page.
+
+Also: ProjectIcon
+
+#### Wide
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProjectCard/wide_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProjectCard/wide_light.png" alt="ProjectCard, Wide">
+</picture>
+
+#### Plain
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/ProjectCard/plain_dark.png">
+  <img src="../apps/gallery/test/goldens/components/ProjectCard/plain_light.png" alt="ProjectCard, Plain">
+</picture>
+
 ## Panels and settings
 
 ### SettingsRow
@@ -2968,6 +3055,8 @@ Also: MotionArt, MotionArtController, MotionArtTouch
 ### MascotView
 
 Bubbles or Baron in a pose. They answer a tap, can be petted and do a trick.
+
+Also: MascotHands
 
 #### The one that fits the theme
 
