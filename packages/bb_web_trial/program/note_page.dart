@@ -55,7 +55,7 @@ String _write(String request) {
       : null;
   final preview = page['preview'];
   return pageHtml(
-    () => _Page(note, NoteFrom.fromJson(page['from'])),
+    () => _Page(note, NoteFrom.fromJson(page['from'], icon: page['icon'])),
     title: name,
     about: about,
     icon: page['icon'] is String ? _string(page['icon']) : null,

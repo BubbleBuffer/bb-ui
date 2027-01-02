@@ -5,15 +5,18 @@ import 'dart:ui' show SemanticsRole;
 import 'package:flutter/semantics.dart' show SemanticsTag;
 import 'package:flutter/widgets.dart';
 
+import '../actions.dart';
+import '../buttons/text_link.dart';
 import '../layout/layout.dart';
 import '../tokens.dart';
 import 'note_blocks.dart';
 import 'note_data.dart';
+import 'note_parts.dart';
 import 'note_text.dart';
 
 /// A shared [note]: its title and icon, its properties and its blocks on a
-/// sheet, and where it was shared [from] under it. The sheet fills a narrow
-/// window.
+/// sheet, with the app it was shared [from] over the sheet and under it. The
+/// sheet fills a narrow window.
 class NotePage extends StatelessWidget {
   const NotePage(
     this.note, {
@@ -48,7 +51,10 @@ class NotePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             mainAxisSize: MainAxisSize.min,
             children: [
-              NoteSheet(child: _article(context, title)),
+              NoteSheet(
+                above: from == null ? null : _app(context, from!),
+                child: _article(context, title),
+              ),
               if (from case final from?) _from(context, from),
             ],
           ),
@@ -120,6 +126,38 @@ class NotePage extends StatelessWidget {
     );
   }
 
+  /// The app's picture and name; the name leads to it where it has an address.
+  Widget _app(BuildContext context, NoteFrom from) {
+    final style = ts(
+      context.type.uiSmall,
+      context.colors.textSecondary,
+      weight: Weight.regular,
+    );
+    final url = from.url, open = onLinkTap;
+    final uri = url == null ? null : Uri.tryParse(url);
+    // As wide as the name, so that only the name is a link.
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (from.icon case final icon?) ...[
+          NoteMark(icon, image: imageOf?.call(icon)),
+          const Gap(Space.xs),
+        ],
+        Flexible(
+          child: uri == null
+              ? Text(from.label, style: style)
+              : TextLink(
+                  from.label,
+                  uri: uri,
+                  style: style,
+                  quiet: true,
+                  intent: open == null ? null : Run(() => open(url!)),
+                ),
+        ),
+      ],
+    );
+  }
+
   Widget _from(BuildContext context, NoteFrom from) => ColoredBox(
     color: context.colors.bgTertiary,
     child: Padding(
@@ -175,34 +213,64 @@ class NoteDesk extends StatelessWidget {
 /// The sheet a note lies on: in the middle of the desk with the kit's uneven
 /// corners, or all of a narrow window.
 class NoteSheet extends StatelessWidget {
-  const NoteSheet({super.key, required this.child});
+  const NoteSheet({super.key, this.above, required this.child});
+
+  /// What stands on the desk over the sheet, from its left edge.
+  final Widget? above;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final fills = constraints.maxWidth <= NoteSizes.fills;
-      return Padding(
-        padding: EdgeInsets.only(top: fills ? 0 : Space.xxl),
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: NoteSizes.sheet),
-            child: Container(
-              decoration: BlockDecoration(
-                color: context.colors.bgPrimary,
-                borderRadius: fills
-                    ? BorderRadius.zero
-                    : Radii.uneven(Radii.sheet),
-              ),
-              padding: fills
-                  ? NoteSizes.narrowSheetPadding
-                  : NoteSizes.sheetPadding,
-              child: child,
-            ),
+      final sheet = _column(
+        Container(
+          decoration: BlockDecoration(
+            color: context.colors.bgPrimary,
+            borderRadius: fills ? BorderRadius.zero : Radii.uneven(Radii.sheet),
           ),
+          padding: fills
+              ? NoteSizes.narrowSheetPadding
+              : NoteSizes.sheetPadding,
+          child: child,
         ),
       );
+      final above = this.above;
+      if (above == null) {
+        return Padding(
+          padding: EdgeInsets.only(top: fills ? 0 : Space.xxl),
+          child: sheet,
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // A narrow window's desk has the sheet's colour, but not here.
+          ColoredBox(
+            color: context.colors.bgTertiary,
+            child: _column(
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  // Over a sheet with no edge to see, in line with its words.
+                  horizontal: fills ? NoteSizes.narrowSheetPadding.left : 0,
+                  vertical: Space.md,
+                ),
+                child: Align(alignment: Alignment.centerLeft, child: above),
+              ),
+            ),
+          ),
+          sheet,
+        ],
+      );
     },
+  );
+
+  Widget _column(Widget child) => Align(
+    alignment: Alignment.topCenter,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: NoteSizes.sheet),
+      child: child,
+    ),
   );
 }

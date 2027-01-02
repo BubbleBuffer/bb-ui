@@ -462,7 +462,7 @@ final pagesSection = CatalogSection('pages', 'Pages', [
   CatalogEntry(
     'NotePage',
     summary: 'A shared note as a page: its title, properties and blocks.',
-    also: const ['NoteDesk', 'NoteSheet'],
+    also: const ['NoteDesk', 'NoteSheet', 'NoteMark'],
     (context, _) => Examples([
       Example(
         'Page',
@@ -485,7 +485,9 @@ final pagesSection = CatalogSection('pages', 'Pages', [
                 from: const NoteFrom(
                   'Lantern & co',
                   url: 'https://example.com',
+                  icon: 'https://example.com/icon.png',
                 ),
+                imageOf: (_) => _tall,
               ),
             ),
           ),

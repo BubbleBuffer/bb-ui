@@ -1,0 +1,20 @@
+{
+  "component": "NoteMark",
+  "cases": [
+    {
+      "name": "beside a name",
+      "stage": [
+        80,
+        60
+      ],
+      "themes": [
+        "light"
+      ],
+      "child": {
+        "NoteMark": {
+          "url": "assets/shot.png"
+        }
+      }
+    }
+  ]
+}

@@ -1377,7 +1377,7 @@ Also: WikiColumns, WikiPageList, PageTableBlock
 
 A shared note as a page: its title, properties and blocks.
 
-Also: NoteDesk, NoteSheet
+Also: NoteDesk, NoteSheet, NoteMark
 
 #### Page
 

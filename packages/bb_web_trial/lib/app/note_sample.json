@@ -871,6 +871,7 @@
   },
   "page": {
     "description": "Two nights by the sea with two cats.",
+    "icon": "icon.png",
     "fonts": "fonts",
     "from": {
       "label": "Scratch",

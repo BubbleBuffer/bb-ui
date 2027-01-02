@@ -986,7 +986,8 @@ abstract final class NoteSizes {
   static const double sheet = 816, fills = 640;
 
   /// Inside the sheet, wide and narrow.
-  static const sheetPadding = EdgeInsets.fromLTRB(48, 40, 48, 56);
+  static const sheetSide = 48.0;
+  static const sheetPadding = EdgeInsets.fromLTRB(sheetSide, 40, sheetSide, 56);
   static const narrowSheetPadding = EdgeInsets.fromLTRB(
     Space.xl,
     Space.lg,

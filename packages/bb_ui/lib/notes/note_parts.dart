@@ -3,6 +3,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
@@ -276,8 +277,11 @@ class _SidewaysState extends State<_Sideways> {
   static const _half = .5;
 
   bool _heard(ScrollMetrics at) {
-    final left = math.min(at.extentBefore, NoteSizes.cutFade);
-    final right = math.min(at.extentAfter, NoteSizes.cutFade);
+    // Columns that share a room can add up to a hair over it, which is no cut.
+    double fade(double cut) =>
+        cut > precisionErrorTolerance ? math.min(cut, NoteSizes.cutFade) : 0;
+    final left = fade(at.extentBefore);
+    final right = fade(at.extentAfter);
     if (left != _left || right != _right) {
       setState(() {
         _left = left;
@@ -395,26 +399,30 @@ class NoteTableView extends StatelessWidget {
               borderRadius: Radii.uneven(Radii.sm),
               border: Border.all(color: colors.border, width: Stroke.hair),
             ),
-            padding: const EdgeInsets.all(Stroke.hair),
             // The least width it is given is the room the columns share.
             child: LayoutBuilder(
-              builder: (context, room) => Table(
-                // A cell is as high as its row, for the line beside it.
-                defaultVerticalAlignment:
-                    TableCellVerticalAlignment.intrinsicHeight,
-                columnWidths: {
-                  for (var i = 0; i < columns; i++)
-                    i: _ReadingColumn(
-                      i,
-                      room.minWidth,
-                      headed: table.head.isNotEmpty,
-                    ),
-                },
-                children: [
-                  if (table.head.isNotEmpty) row(table.head, 0, head: true),
-                  for (final (i, cells) in table.rows.indexed)
-                    row(cells, i + (table.head.isEmpty ? 0 : 1)),
-                ],
+              // Cut as the outline is, just inside it, or the head's fill
+              // would stand past a cut corner.
+              builder: (context, room) => BlockClip(
+                borderRadius: Radii.uneven(Radii.sm - Stroke.hair / 2),
+                child: Table(
+                  // A cell is as high as its row, for the line beside it.
+                  defaultVerticalAlignment:
+                      TableCellVerticalAlignment.intrinsicHeight,
+                  columnWidths: {
+                    for (var i = 0; i < columns; i++)
+                      i: _ReadingColumn(
+                        i,
+                        room.minWidth,
+                        headed: table.head.isNotEmpty,
+                      ),
+                  },
+                  children: [
+                    if (table.head.isNotEmpty) row(table.head, 0, head: true),
+                    for (final (i, cells) in table.rows.indexed)
+                      row(cells, i + (table.head.isEmpty ? 0 : 1)),
+                  ],
+                ),
               ),
             ),
           ),
@@ -424,10 +432,74 @@ class NoteTableView extends StatelessWidget {
   }
 }
 
-/// One column of a table that shares [room] as a browser lays one out: by the
-/// widest cells where they all fit; else each keeps its longest word and takes
-/// of the rest by how much more its widest cell would have. A head's words are
-/// kept whole too, where there is room for all of them.
+/// How wide each column of a table is in [room]. [rows] are the table's, the
+/// head's first where [headed], each cell by the width it takes on one line;
+/// [words] is each column's longest word. Where every cell fits on one line,
+/// each does. Else no column is narrower than its longest word, nor than its
+/// head while all of those fit, and the room left goes first to keeping as
+/// many rows as it can on one line, then to what still wraps.
+List<double> noteColumnWidths(
+  List<List<double>> rows,
+  List<double> words,
+  double room, {
+  required bool headed,
+}) {
+  const cap = NoteSizes.tableColumnMost;
+  double sum(List<double> widths) => widths.fold(0, (a, b) => a + b);
+  final columns = [for (var i = 0; i < words.length; i++) i];
+  final whole = [
+    for (final i in columns)
+      rows.fold(0.0, (wide, row) => math.max(wide, row[i])),
+  ];
+  final wholeSum = sum(whole);
+  if (room >= wholeSum) {
+    return [for (final wide in whole) wide * room / wholeSum];
+  }
+  final least = [for (final word in words) math.min(word, cap)];
+  if (room <= sum(least)) return least;
+  final most = [for (final wide in whole) math.min(wide, cap)];
+  final mostSum = sum(most);
+  if (room >= mostSum) {
+    // Only what is wider than a column may be wraps, and takes the rest.
+    final over = wholeSum - mostSum;
+    return [
+      for (final i in columns)
+        most[i] + (whole[i] - most[i]) * (room - mostSum) / over,
+    ];
+  }
+  final heads = [
+    for (final i in columns)
+      headed && rows.first[i] <= cap
+          ? math.max(least[i], rows.first[i])
+          : least[i],
+  ];
+  final got = sum(heads) <= room ? heads : [...least];
+  var spare = room - sum(got);
+  // The row that costs least to keep on one line, as long as one can be paid.
+  final wrapping = [
+    for (final row in rows)
+      if (columns.every((i) => row[i] <= cap)) row,
+  ];
+  double cost(List<double> row) =>
+      columns.fold(0, (all, i) => all + math.max(0, row[i] - got[i]));
+  while (wrapping.isNotEmpty) {
+    var next = wrapping.first, least = cost(next);
+    for (final row in wrapping.skip(1)) {
+      final c = cost(row);
+      if (c < least) (next, least) = (row, c);
+    }
+    if (least > spare) break;
+    wrapping.remove(next);
+    spare -= least;
+    for (final i in columns) {
+      got[i] = math.max(got[i], next[i]);
+    }
+  }
+  final more = mostSum - sum(got);
+  return [for (final i in columns) got[i] + (most[i] - got[i]) * spare / more];
+}
+
+/// One column of a table that shares [room] as [noteColumnWidths] says.
 class _ReadingColumn extends TableColumnWidth {
   const _ReadingColumn(this.column, this.room, {required this.headed});
   final int column;
@@ -448,46 +520,22 @@ class _ReadingColumn extends TableColumnWidth {
   double _width(Iterable<RenderBox> cells) {
     if (cells.isEmpty) return 0;
     final table = cells.first.parent! as RenderTable;
-    final least = List.filled(table.columns, 0.0);
-    final most = List.filled(table.columns, 0.0);
-    final whole = List.filled(table.columns, 0.0);
-    var leastSum = 0.0, mostSum = 0.0, wholeSum = 0.0;
+    final rows = [
+      for (var y = 0; y < table.rows; y++) List.filled(table.columns, 0.0),
+    ];
+    final words = List.filled(table.columns, 0.0);
     for (var i = 0; i < table.columns; i++) {
-      for (final cell in table.column(i)) {
-        least[i] = math.max(
-          least[i],
-          cell.getMinIntrinsicWidth(double.infinity),
+      for (final (y, cell) in table.column(i).indexed) {
+        // A little over: words in exactly their own width can still wrap.
+        words[i] = math.max(
+          words[i],
+          cell.getMinIntrinsicWidth(double.infinity) + NoteSizes.tableSlack,
         );
-        most[i] = math.max(most[i], cell.getMaxIntrinsicWidth(double.infinity));
+        rows[y][i] =
+            cell.getMaxIntrinsicWidth(double.infinity) + NoteSizes.tableSlack;
       }
-      // A little over: words in exactly their own width can still wrap.
-      least[i] = math.min(
-        least[i] + NoteSizes.tableSlack,
-        NoteSizes.tableColumnMost,
-      );
-      most[i] = math.min(
-        most[i] + NoteSizes.tableSlack,
-        NoteSizes.tableColumnMost,
-      );
-      // A head wider than a column may be wraps whatever it is given.
-      final head = headed
-          ? table.column(i).first.getMaxIntrinsicWidth(double.infinity) +
-                NoteSizes.tableSlack
-          : 0.0;
-      whole[i] = head <= NoteSizes.tableColumnMost
-          ? math.max(least[i], head)
-          : least[i];
-      leastSum += least[i];
-      mostSum += most[i];
-      wholeSum += whole[i];
     }
-    if (room >= mostSum) return most[column] * room / mostSum;
-    if (room <= leastSum) return least[column];
-    final (from, sum) = room >= wholeSum
-        ? (whole, wholeSum)
-        : (least, leastSum);
-    final share = (room - sum) / (mostSum - sum);
-    return from[column] + (most[column] - from[column]) * share;
+    return noteColumnWidths(rows, words, room, headed: headed)[column];
   }
 }
 
@@ -575,6 +623,25 @@ class NoteImage extends StatelessWidget {
         ),
       );
     },
+  );
+}
+
+/// The small picture of the app a note comes from, beside the app's name.
+class NoteMark extends StatelessWidget {
+  const NoteMark(this.url, {super.key, this.image});
+  final String url;
+
+  /// What draws it in an app, where that is not the address as it is.
+  final ImageProvider? image;
+
+  @override
+  Widget build(BuildContext context) => Image(
+    image: image ?? NetworkImage(url),
+    width: IconSize.sm.px,
+    height: IconSize.sm.px,
+    // The name beside it says what it is.
+    excludeFromSemantics: true,
+    errorBuilder: (context, error, stack) => const SizedBox.shrink(),
   );
 }
 

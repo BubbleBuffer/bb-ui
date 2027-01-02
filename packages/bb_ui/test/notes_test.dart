@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/notes.dart';
+import 'package:bb_ui/notes/note_parts.dart' show NoteMark;
 import 'package:bb_ui/notes/note_text.dart' show noteSpanStyle;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -132,6 +133,38 @@ void main() {
       // The window is 800 tall.
       final foot = tester.getBottomLeft(_text('Shared from')).dy;
       expect(foot > 700, fills, reason: '$width wide ends at $foot');
+    }
+
+    // The app's name stands over the sheet too, as a link only where it has an
+    // address, and behind its picture where it has one.
+    for (final (url, icon) in const [
+      (null, null),
+      ('https://example.org', 'https://example.org/icon.png'),
+    ]) {
+      await _pump(
+        tester,
+        1200,
+        NotePage(
+          const Note(title: 'Ferry'),
+          from: NoteFrom('Scratch', url: url, icon: icon),
+          imageOf: (_) => _pixel,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final name = find.text('Scratch');
+      expect(name, findsOneWidget);
+      expect(
+        tester.getBottomLeft(name).dy,
+        lessThan(tester.getTopLeft(_text('Ferry')).dy),
+      );
+      expect(
+        find.byType(NoteMark),
+        icon == null ? findsNothing : findsOneWidget,
+      );
+      expect(
+        find.byType(TextLink),
+        url == null ? findsNothing : findsOneWidget,
+      );
     }
   });
 
@@ -341,11 +374,14 @@ void main() {
     // The sideways room a table of [head] over [rows] rows of [cells] has to
     // scroll, and how wide each of its columns is.
     var room = 0.0;
+    // How many of its rows are more than a line high.
+    var tall = 0;
     Future<(double, List<double>)> lay(
       double width,
       List<String> head,
       List<String> cells, {
       int rows = 1,
+      List<List<String>>? each,
     }) async {
       await _pump(
         tester,
@@ -363,9 +399,9 @@ void main() {
                       ],
                   ],
                   'rows': [
-                    for (var i = 0; i < rows; i++)
+                    for (final row in each ?? List.filled(rows, cells))
                       [
-                        for (final c in cells)
+                        for (final c in row)
                           [
                             {'text': c},
                           ],
@@ -386,7 +422,11 @@ void main() {
         ),
       );
       // Inside the table's border.
-      room = sideways.position.viewportDimension - 4;
+      room = sideways.position.viewportDimension - 2;
+      tall = [
+        for (var y = 0; y < table.rows; y++)
+          if (table.row(y).any((cell) => cell.size.height > 50)) y,
+      ].length;
       final first = table.row(0);
       return (
         sideways.position.maxScrollExtent,
@@ -404,7 +444,7 @@ void main() {
       'Two cats travel free',
       '48',
     ]);
-    expect(scrolls, 0);
+    expect(scrolls, closeTo(0, .001));
     expect(columns.reduce((a, b) => a + b), closeTo(room, 1));
     expect(columns[0], greaterThan(columns[5]));
 
@@ -414,21 +454,36 @@ void main() {
       ['Who pays', 'Where to book', 'Note'],
       ['Sam', 'Shop', long],
     );
-    expect(scrolls, 0);
+    expect(scrolls, closeTo(0, .001));
     for (final head in ['Who pays', 'Where to book']) {
       expect(tester.getSize(_text(head)).height, lessThan(40), reason: head);
     }
 
+    // Too narrow for both columns' longest: one row wraps for them, rather
+    // than every row in the column each squeezes.
+    (scrolls, columns) = await lay(
+      380,
+      ['A', 'B'],
+      [],
+      each: [
+        ['aaaa aaaa', 'b'],
+        ['a', 'bbbb bbbb bbbb'],
+        ['aaaa aaaa', 'b'],
+      ],
+    );
+    expect(scrolls, closeTo(0, .001));
+    expect(tall, 1);
+
     // A long cell wraps for the others' sake, an empty one takes little.
     (scrolls, columns) = await lay(360, ['A', 'B'], [long, '']);
-    expect(scrolls, 0);
+    expect(scrolls, closeTo(0, .001));
     expect(columns[0], greaterThan(300));
 
     // No column is made narrower than its longest word.
     (scrolls, columns) = await lay(390, ['A', 'B'], [long, word]);
     final alone = (await lay(1200, ['B'], [word])).$2;
     expect(alone.single, closeTo(room, 1));
-    expect(scrolls, 0);
+    expect(scrolls, closeTo(0, .001));
     expect(columns[1], greaterThan(200));
 
     // Too many columns scroll, and many rows change nothing about that.
@@ -442,6 +497,6 @@ void main() {
 
     // A word wider than a column may be is broken rather than scrolled to.
     (scrolls, columns) = await lay(390, ['A', 'B'], [word * 10, 'b']);
-    expect(scrolls, 0);
+    expect(scrolls, closeTo(0, .001));
   });
 }
