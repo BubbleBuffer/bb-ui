@@ -25,6 +25,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
+import '../shared/fading_scroll_view.dart';
 import '../shared/kit_parts.dart';
 import '../status/status.dart';
 import '../theme/kit_tokens.dart';
@@ -261,7 +262,8 @@ class _ApprovalBarState extends State<ApprovalBar> {
             builder: (context, box) {
               // Too little height for a fixed footer: the card scrolls as one
               // and takes less padding.
-              final whole = size.isCompact && box.maxHeight < _wholeScroll;
+              final whole =
+                  size.isCompact && box.maxHeight < cardLeastHeight(context);
               final v = touch ? Space.md : Space.sm;
               return BarSurface(
                 padding: EdgeInsets.fromLTRB(
@@ -354,12 +356,15 @@ class _ApprovalBarState extends State<ApprovalBar> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   what,
-                  if (whole) ...[const Gap(Space.sm), foot],
+                  // The space above the actions scrolls, so that a body with
+                  // more reaches down to them.
+                  const Gap(Space.sm),
+                  if (whole) foot,
                 ],
               ),
             ),
           ),
-          if (!whole) ...[const Gap(Space.sm), foot],
+          if (!whole) foot,
         ],
       );
     }
@@ -467,12 +472,15 @@ class _ApprovalBarState extends State<ApprovalBar> {
                   title,
                   const Gap(Space.sm),
                   field,
-                  if (whole) ...[const Gap(Space.sm), foot],
+                  // The space above the actions scrolls, so that a body with
+                  // more reaches down to them.
+                  const Gap(Space.sm),
+                  if (whole) foot,
                 ],
               ),
             ),
           ),
-          if (!whole) ...[const Gap(Space.sm), foot],
+          if (!whole) foot,
         ],
       );
     }
@@ -494,9 +502,6 @@ class _ApprovalBarState extends State<ApprovalBar> {
   }
 }
 
-/// Below this height the whole bar scrolls, its actions with it.
-const _wholeScroll = 240.0;
-
 /// Scrolls [child] when the bar is given less height than it needs. At its
 /// natural height it lays out exactly as [child] would.
 class _Scroll extends StatelessWidget {
@@ -505,8 +510,7 @@ class _Scroll extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      SingleChildScrollView(primary: false, child: child);
+  Widget build(BuildContext context) => FadingScrollView(child: child);
 }
 
 /// The two lines on the left: pill and age, then the action.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `AgentChatPane`: the cards above the composer share its height fairly, so a short approval no longer cuts off the buttons of the question below it. An approval or a question keeps its buttons in place down to 160 px (times the text scale), and several that do not fit scroll together. What the queue does not need goes to the cards, and a card with more to scroll to fades at that edge.
 - `package:bb_ui/pages.dart` adds the pages a site is made of: `ProjectHome`, `ProjectPage`, `PostPage`, `PostsPage`, `WikiPage`, `ProjectCard` and their parts.
 - `PackedColumns` lays out blocks in weighted columns.
 - `AppColors.forPage`, `TypeScale.page` and `PageSizes` give the look and measures of a page people read.

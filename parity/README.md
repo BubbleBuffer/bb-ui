@@ -56,7 +56,7 @@ that recording. Flutter is the reference.
   component holds a node too.
 - Layout-only nodes that are not components: `Text` `{text}` (type `ui`, colour
   `textPrimary`), `Box` `{width?, height?, child?}`, `Column` and `Row`
-  `{gap?, children}` (start-aligned, shrink-wrapped).
+  `{gap?, children}` (start-aligned, shrink-wrapped), `Scroll` `{child}`.
 - An `intent` is a string `X`. Both kits send `ProbeIntent(X)`, a value intent.
   Its handler logs `X`, then runs the entry of `opens` for `X`. An intent in
   `disabled` has no enabled handler. `pick:V` is `PickIntent(V)`; it has no
