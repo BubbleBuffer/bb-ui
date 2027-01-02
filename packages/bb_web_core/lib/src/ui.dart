@@ -354,6 +354,20 @@ class TextDecoration {
   static const none = TextDecoration._('none');
   static const underline = TextDecoration._('underline');
   static const lineThrough = TextDecoration._('line-through');
+
+  static TextDecoration combine(List<TextDecoration> decorations) {
+    final lines = {
+      for (final decoration in decorations)
+        if (decoration != none) ...decoration.css.split(' '),
+    };
+    return lines.isEmpty ? none : TextDecoration._(lines.join(' '));
+  }
+
+  @override
+  bool operator ==(Object other) => other is TextDecoration && other.css == css;
+
+  @override
+  int get hashCode => css.hashCode;
 }
 
 class Locale {

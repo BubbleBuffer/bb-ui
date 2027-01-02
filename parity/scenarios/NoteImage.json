@@ -1,0 +1,37 @@
+{
+  "component": "NoteImage",
+  "cases": [
+    {
+      "name": "half",
+      "stage": [
+        400,
+        240
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteImage": {
+              "blocks": [
+                {
+                  "kind": "image",
+                  "url": "assets/shot.png",
+                  "width": 50,
+                  "spans": [
+                    {
+                      "text": "The cabin"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

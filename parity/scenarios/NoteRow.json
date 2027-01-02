@@ -1,0 +1,44 @@
+{
+  "component": "NoteRow",
+  "cases": [
+    {
+      "name": "filled",
+      "stage": [
+        420,
+        160
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 360,
+          "child": {
+            "NoteRow": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "color": "red_background",
+                  "spans": [
+                    {
+                      "text": "A filled line, with its words in line."
+                    }
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "Words in their own lines."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -128,3 +128,24 @@ obscured field of several lines throw.
 - **Fields** keep their editing keys: a shortcut on one of them is not heard
   while typing. This differs from Flutter, where a shortcut on a bare letter
   also fires while a field has the focus.
+
+## Pages written by a program
+
+`pageHtml` (`lib/server.dart`) gives the HTML document of a widget;
+`writePage` writes it to a file. It takes the page's `meta` tags, icon, language
+and font addresses as data, and `previewTags` gives the tags chat apps build a
+link's preview from. An `href`, `src` or `srcset` is written only for `http`,
+`https`, `mailto`, a path from one `/` or a relative address.
+
+An app compiles a Dart file with a `main` into such a program with the kit's
+checkout:
+
+```sh
+cd <kit>/packages/bb_web_trial && dart pub get
+dart run tool/program.dart --entry <file.dart> --out <folder> [--source name=path ...]
+```
+
+`<folder>` gets the program, named as the file, and `fonts/` with the kit's
+fonts and licences. The web parts are registered before `main` runs.
+`../bb_web_trial/program/note_page.dart` is one: a note as JSON on stdin, the
+page on stdout, a process for each page.

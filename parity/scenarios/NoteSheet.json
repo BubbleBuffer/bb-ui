@@ -1,0 +1,66 @@
+{
+  "component": "NoteSheet",
+  "cases": [
+    {
+      "name": "narrow",
+      "stage": [
+        420,
+        200
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 360,
+          "child": {
+            "NoteSheet": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "A weekend with two cats."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "open": "the comparison reads the corners a box was built with; at this width the page cuts them away by a media rule"
+    },
+    {
+      "name": "wide",
+      "stage": [
+        1000,
+        220
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 900,
+          "child": {
+            "NoteSheet": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "A weekend with two cats."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

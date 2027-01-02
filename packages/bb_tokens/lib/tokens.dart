@@ -10,6 +10,7 @@ import 'src/bb_tokens.g.dart';
 import 'src/touch_reach.dart';
 
 export 'src/bb_tokens.g.dart';
+export 'src/content_colors.dart';
 export 'src/tones.dart';
 export 'src/touch_reach.dart';
 
@@ -235,7 +236,9 @@ class AppColors {
 
   /// These colours on a page people read rather than work in: outlines and the
   /// focus ring in full ink, also in dark, a ground close to the cards on it,
-  /// and a hover as light as that ground.
+  /// and a hover as light as that ground. In dark the cards take the quieter
+  /// surface's colour, so what is set off on them, such as code or a table's
+  /// head, takes the raised one.
   AppColors forPage() {
     if (page) return this;
     final ground = dark ? desk : Color.lerp(desk, bgPrimary, .55)!;
@@ -243,6 +246,8 @@ class AppColors {
       page: true,
       desk: ground,
       bgPrimary: dark ? bgSecondary : bgPrimary,
+      bgSecondary: dark ? bgElevated : bgSecondary,
+      inlineCodeBg: dark ? bgElevated : inlineCodeBg,
       bgHover: ground,
       focus: textPrimary,
       accentHover: _lit(accent),
@@ -254,6 +259,8 @@ class AppColors {
 
   AppColors _copy({
     Color? bgPrimary,
+    Color? bgSecondary,
+    Color? inlineCodeBg,
     Color? bgHover,
     Color? accent,
     Color? accentHover,
@@ -264,7 +271,7 @@ class AppColors {
   }) => AppColors(
     dark: dark,
     bgPrimary: bgPrimary ?? this.bgPrimary,
-    bgSecondary: bgSecondary,
+    bgSecondary: bgSecondary ?? this.bgSecondary,
     bgTertiary: bgTertiary,
     bgElevated: bgElevated,
     bgHover: bgHover ?? this.bgHover,
@@ -285,7 +292,7 @@ class AppColors {
     divider: divider,
     accent: accent ?? this.accent,
     accentHover: accentHover ?? this.accentHover,
-    inlineCodeBg: inlineCodeBg,
+    inlineCodeBg: inlineCodeBg ?? this.inlineCodeBg,
     inlineCodeText: inlineCodeText,
     overlay: overlay,
     desk: desk ?? this.desk,
@@ -971,6 +978,92 @@ TextStyle tsDisplay(TypeSpec s, Color color, {Weight weight = Weight.display}) {
     letterSpacing: _displayTracking * s.size,
   );
 }
+
+/// The measures of a note somebody reads, and of its blocks.
+abstract final class NoteSizes {
+  /// The widest its sheet gets, and from which window width down the sheet
+  /// fills the window.
+  static const double sheet = 816, fills = 640;
+
+  /// Inside the sheet, wide and narrow.
+  static const sheetPadding = EdgeInsets.fromLTRB(48, 40, 48, 56);
+  static const narrowSheetPadding = EdgeInsets.fromLTRB(
+    Space.xl,
+    Space.lg,
+    Space.xl,
+    40,
+  );
+
+  /// Above and below a line in its block, so a line of text takes 28 with a
+  /// mouse.
+  static const double pad = Space.hair, touchPad = 3;
+
+  /// The room above a heading of level 1, 2 and 3.
+  static const headingSpace = [32.0, 22.0, 16.0];
+  static const touchHeadingSpace = [20.0, 16.0, 12.0];
+
+  /// The column of a list's markers, and the marks in it.
+  static const double marker = 24, markBox = 8;
+  static const double disc = 6, ring = 5.5, ringStroke = 1.2, square = 5.5;
+  static const double checkbox = 22;
+
+  /// From a check box's column to its words: 8 from the box itself.
+  static const double checkboxSpace = Space.sm - (marker - checkbox) / 2;
+
+  /// The room a box (a table, code, a callout, an image, a bookmark) has above
+  /// and below beyond a line of words.
+  static const double boxSpace = Space.sm;
+
+  static const double calloutIcon = 32, emoji = 17;
+  static const double quoteBar = Stroke.seam;
+  static const double divider = 13;
+  static const double codeLabel = 24;
+  static const double imageLeast = 48;
+  static const double bookmark = 72, favicon = 14;
+
+  /// A linked note's line, and a line of the table of contents.
+  static const double pageRow = 28, pageIcon = 24, tocRow = 30;
+
+  /// Between two columns, and the least a column takes beside another.
+  static const double columnGap = 46, column = 180;
+
+  /// The width a table's column is not made wider than by its words: a longer
+  /// cell wraps.
+  static const double tableColumnMost = 280;
+
+  /// What a table's column has over its words, so that they do not wrap in
+  /// a width that is theirs but for the rounding.
+  static const double tableSlack = .05;
+
+  /// The length of the fade at an edge that cuts off what scrolls sideways.
+  static const double cutFade = 28;
+
+  static const double washOut = Space.hair;
+
+  /// Between the washes of two lines of words that follow each other.
+  static const double washGap = Space.xxs;
+
+  /// Inline code and a date against the text around them.
+  static const double codeScale = .85, dateScale = .8;
+}
+
+/// [base] as inline code: the fixed-width face, a little smaller.
+TextStyle inlineCodeStyle(TextStyle base, Color ink) => base.copyWith(
+  fontFamily: monoFamily,
+  fontFamilyFallback: monoFallback,
+  fontSize: base.fontSize! * NoteSizes.codeScale,
+  color: ink,
+);
+
+/// [base] as a date among words.
+TextStyle dateStyle(TextStyle base, Color ink) =>
+    base.copyWith(fontSize: base.fontSize! * NoteSizes.dateScale, color: ink);
+
+/// [base] at the size of an emoji that stands for an icon.
+TextStyle emojiStyle(TextStyle base) => base.copyWith(
+  fontSize: NoteSizes.emoji,
+  height: base.height! * base.fontSize! / NoteSizes.emoji,
+);
 
 /// The measures of a page people read rather than work in.
 abstract final class PageSizes {

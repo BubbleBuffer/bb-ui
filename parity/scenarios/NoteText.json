@@ -1,0 +1,126 @@
+{
+  "component": "NoteText",
+  "cases": [
+    {
+      "name": "marks",
+      "stage": [
+        400,
+        220
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteText": {
+              "spans": [
+                {
+                  "text": "Plain, "
+                },
+                {
+                  "text": "bold, ",
+                  "bold": true
+                },
+                {
+                  "text": "italic, ",
+                  "italic": true
+                },
+                {
+                  "text": "struck, ",
+                  "strike": true
+                },
+                {
+                  "text": "underlined, ",
+                  "underline": true
+                },
+                {
+                  "text": "and red.",
+                  "color": "red"
+                }
+              ],
+              "onLinkTap": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "links, code and washes",
+      "stage": [
+        400,
+        220
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteText": {
+              "spans": [
+                {
+                  "text": "Plain, "
+                },
+                {
+                  "text": "bold, ",
+                  "bold": true
+                },
+                {
+                  "text": "italic, ",
+                  "italic": true
+                },
+                {
+                  "text": "struck, ",
+                  "strike": true
+                },
+                {
+                  "text": "underlined, ",
+                  "underline": true
+                },
+                {
+                  "text": "code()",
+                  "code": true
+                },
+                {
+                  "text": ", red, ",
+                  "color": "red"
+                },
+                {
+                  "text": "washed",
+                  "color": "blue_background"
+                },
+                {
+                  "text": ", a link",
+                  "url": "https://example.com"
+                },
+                {
+                  "text": " and "
+                },
+                {
+                  "text": "Packing list",
+                  "page": true,
+                  "url": "https://example.com/list",
+                  "icon": "🎒"
+                },
+                {
+                  "text": " on "
+                },
+                {
+                  "text": "Friday 12 June",
+                  "date": true
+                }
+              ],
+              "onLinkTap": true
+            }
+          }
+        }
+      },
+      "open": "the comparison takes a paragraph's own box for each run in it and records the washes behind words, which Flutter paints with the words"
+    }
+  ]
+}

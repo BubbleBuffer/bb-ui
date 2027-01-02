@@ -109,6 +109,21 @@ block, and the status colours are not tones.
   `PanelPlace` in a wider window. It moves when the window is resized and keeps
   what is typed. `askName` asks for a name in one, and completes with it.
 
+## Notes
+
+`package:bb_ui/notes.dart` shows a note to be read. `Note.fromJson` reads the
+note as plain data and leaves out what is wrong in it. `NoteBlocks` draws its
+blocks and `NotePage` the note as a page: a sheet on the desk that fills a
+narrow window.
+
+```dart
+NotePage(Note.fromJson(json), from: const NoteFrom('Acme Notes'))
+```
+
+Links go to `onLinkTap`, or are sent as `OpenLinkIntent`; on a web page they are
+links. Images are read from their address, or from `imageOf`. Toggles start
+closed and check boxes only show.
+
 ## Code
 
 `package:bb_ui/code.dart` colours and shows code. The languages are apart from

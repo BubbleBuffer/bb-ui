@@ -1,0 +1,68 @@
+{
+  "component": "NoteDesk",
+  "cases": [
+    {
+      "name": "narrow",
+      "stage": [
+        420,
+        340
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 360,
+          "height": 320,
+          "child": {
+            "NoteDesk": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "A weekend with two cats."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "open": "the comparison reads the corners a box was built with; at this width the page cuts them away by a media rule"
+    },
+    {
+      "name": "wide",
+      "stage": [
+        1000,
+        300
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 900,
+          "height": 280,
+          "child": {
+            "NoteDesk": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "A weekend with two cats."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "component": "NoteCode",
+  "cases": [
+    {
+      "name": "long line",
+      "stage": [
+        400,
+        180
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteCode": {
+              "blocks": [
+                {
+                  "kind": "code",
+                  "language": "text",
+                  "text": "ferry   08:40   ->  island  09:25   (bring the carriers, both of them, and the small blanket)\n    return  17:10"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

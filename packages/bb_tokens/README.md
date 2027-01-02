@@ -15,6 +15,11 @@ by the type scale: a new kind of text is a new role here, not a size at a call
 site. Hosts supply the font assets;
 the gallery includes a complete font registration example and OFL licences.
 
+`ContentColor` names the nine colours a writer gives to text:
+`context.colors.contentText(color)` is its readable text colour,
+`contentFill` the wash behind words or a block and `contentCallout` that of a
+callout.
+
 ## Where the tokens come from
 
 Every design value comes from `BubbleBuffer/BubbleBufferDesign`: its

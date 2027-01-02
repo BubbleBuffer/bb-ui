@@ -49,19 +49,30 @@ class Page {
       return node;
     }
 
+    // Whether the code asked how large the window is.
+    var windowed = false;
+    final told = onWindowRead;
+    onWindowRead = () {
+      windowed = true;
+      told?.call();
+    };
     final base = pass(const Env(), widths: true);
+    onWindowRead = told;
     for (final MapEntry(key: query, value: env) in _media.entries) {
       merge(base, pass(env), mediaLayer, query);
     }
     // A narrow window may also hold other elements; a script builds those.
-    merge(
-      base,
-      pass(_narrow),
-      mediaLayer,
-      _compact,
-      partial: true,
-      inside: whole,
-    );
+    // Code that never asked would build the same again.
+    if (windowed) {
+      merge(
+        base,
+        pass(_narrow),
+        mediaLayer,
+        _compact,
+        partial: true,
+        inside: whole,
+      );
+    }
     // The window is a tight box: the first box in it fills it, and so do the
     // only children under it, down to the first one that paints.
     for (VNode? box = base; box != null;) {

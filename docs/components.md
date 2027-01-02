@@ -1373,6 +1373,64 @@ Also: WikiColumns, WikiPageList, PageTableBlock
   <img src="../apps/gallery/test/goldens/components/WikiPage/page_light.png" alt="WikiPage, Page">
 </picture>
 
+### NotePage
+
+A shared note as a page: its title, properties and blocks.
+
+Also: NoteDesk, NoteSheet
+
+#### Page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NotePage/page_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NotePage/page_light.png" alt="NotePage, Page">
+</picture>
+
+### NoteBlocks
+
+A note's blocks, drawn to be read from plain data.
+
+Also: NoteText, NoteRow, NoteList, NoteToggle, NoteTocLink, NoteCode, NoteColumns, NoteImage
+
+#### Writing
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoteBlocks/writing_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoteBlocks/writing_light.png" alt="NoteBlocks, Writing">
+</picture>
+
+#### Holding
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoteBlocks/holding_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoteBlocks/holding_light.png" alt="NoteBlocks, Holding">
+</picture>
+
+#### Contents
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoteBlocks/contents_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoteBlocks/contents_light.png" alt="NoteBlocks, Contents">
+</picture>
+
+### NoteTableView
+
+A table sized by what it holds; it scrolls only where it must.
+
+#### Fits
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoteTableView/fits_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoteTableView/fits_light.png" alt="NoteTableView, Fits">
+</picture>
+
+#### Scrolls
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../apps/gallery/test/goldens/components/NoteTableView/scrolls_dark.png">
+  <img src="../apps/gallery/test/goldens/components/NoteTableView/scrolls_light.png" alt="NoteTableView, Scrolls">
+</picture>
+
 ### ProjectCard
 
 What a project is, on a home page. Its name leads to its page.

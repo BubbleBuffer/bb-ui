@@ -21,6 +21,7 @@ import 'imported.dart';
 import 'missing.dart';
 import 'prune.dart';
 import 'packages.dart';
+import 'staging.dart';
 import 'standin.dart';
 
 late final String repo = File.fromUri(Platform.script)
@@ -66,7 +67,7 @@ Future<void> main(List<String> args) async {
   if (parity) {
     // The files Flutter draws with, under the names the pages ask for: a browser
     // tells a font's format by what is in it.
-    for (final MapEntry(:key, :value) in _kitFonts.entries) {
+    for (final MapEntry(:key, :value) in kitFonts.entries) {
       File('$repo/apps/gallery/assets/fonts/$value')
           .copySync('$out/fonts/$key');
     }
@@ -454,12 +455,6 @@ void _copy(Directory from, String to) {
 }
 
 /// The components whose web version is compared with the Flutter one.
-/// The kit's font files by the names the web compiler's faces ask for.
-const _kitFonts = {
-  'atkinson.woff2': 'AtkinsonHyperlegibleNext[wght].ttf',
-  'bricolage.woff2': 'BricolageGrotesque[opsz,wdth,wght].ttf',
-  'fragment-mono.woff2': 'FragmentMono-Regular.ttf',
-};
 const _themes = ['light', 'dark', 'touch', 'pawth', 'pawth-dark'];
 
 Future<bool> _run(List<String> args, {bool stop = true, String? about}) async {
@@ -495,11 +490,11 @@ Future<List<String>> _site(
     for (final MapEntry(key: name, value: page) in pages.entries)
       () async {
         final probe = '$work/probe-$name';
-        final pruned = _stage(probe, page.sources, {
+        final pruned = stage(repo, probe, page.sources, {
           name,
           ..._frames(page.islands),
         });
-        _registry('$probe/app/registry.g.dart', 'registerParts', pruned);
+        writeRegistry('$probe/app/registry.g.dart', 'registerParts', pruned);
         File('$probe/app/probe.dart').writeAsStringSync('''
 import 'dart:io';
 
@@ -534,7 +529,8 @@ ${_ahead(page.islands, out)}
       }(),
   ]);
   pages.removeWhere((name, _) => !needs.containsKey(name));
-  final pruned = _stage(
+  final pruned = stage(
+    repo,
     eph,
     {for (final page in pages.values) ...page.sources},
     {...pages.keys, ..._frames(pages.values.expand((p) => p.islands))},
@@ -575,7 +571,7 @@ ${_ahead(page.islands, out)}
     final place = at == null
         ? ''
         : ", root: '${'../' * (at.split('/').length - 1)}', fonts: 'fonts', at: '$at', about: about";
-    _registry('$eph/app/all_$name.g.dart', 'registerParts', needs[name]!);
+    writeRegistry('$eph/app/all_$name.g.dart', 'registerParts', needs[name]!);
     File('$eph/app/ssr_$name.dart').writeAsStringSync('''
 import 'dart:io';
 
@@ -629,7 +625,8 @@ Future<void> _script(
   final eph = '$work/script-$name';
   // Only what the islands import: what a page is written from would bring its
   // templates' parts along, for names they share with the islands' code.
-  final pruned = _stage(
+  final pruned = stage(
+    repo,
     eph,
     imported({...sources, 'roots_$name.dart': roots.path}, 'roots_$name.dart'),
     {'roots_$name'},
@@ -637,7 +634,7 @@ Future<void> _script(
   // What a later island needs of the cats' package goes with its code.
   final waits = islands.any((i) => i.later);
   bool cats(String package) => waits && package == 'bb_mascots';
-  _registry(
+  writeRegistry(
     '$eph/app/registry.g.dart',
     'registerParts',
     pruned,
@@ -649,7 +646,12 @@ Future<void> _script(
   ]..sort();
   for (final (i, island) in islands.indexed) {
     if (!island.later) continue;
-    _registry('$eph/app/later_parts$i.g.dart', 'registerLater', pruned, cats);
+    writeRegistry(
+      '$eph/app/later_parts$i.g.dart',
+      'registerLater',
+      pruned,
+      cats,
+    );
     File('$eph/app/later$i.dart').writeAsStringSync('''
 import 'package:bb_web_core/core.dart';
 import '${island.file}' as island;
@@ -717,27 +719,6 @@ void _eager(String script) {
   }
 }
 
-/// Copies the sources and what they reach of the kit into [eph], ready to compile.
-Pruned _stage(String eph, Map<String, String> sources, Set<String> roots) {
-  final app = Directory('$eph/src')..createSync(recursive: true);
-  sources.forEach((as, from) {
-    File('${app.path}/$as').parent.createSync(recursive: true);
-    File(from).copySync('${app.path}/$as');
-  });
-
-  final pruned = prune(
-    packages: {...kitPackages(repo), 'app': app.path},
-    roots: {for (final name in roots) 'package:app/$name.dart'},
-    out: eph,
-    standIn: '$repo/packages/bb_web_core/lib',
-  );
-
-  writePackages(eph, repo, [...kit, 'app']);
-  pruned.parts.sort((a, b) => a.type.compareTo(b.type));
-  pruned.scopes.sort((a, b) => a.type.compareTo(b.type));
-  return pruned;
-}
-
 void _list(String out, Pruned pruned) {
   Directory(out).createSync(recursive: true);
   File('$out/pruned.txt').writeAsStringSync(
@@ -748,37 +729,6 @@ void _list(String out, Pruned pruned) {
             if (d.kept) '\n    ${d.names.join(',')} (${d.why})${[for (final m in d.parts)
                 if (m.kept) '\n      .${m.name.split('@').first} (${m.why})'].join()}',
         ].join()}',
-    ].join('\n'),
-  );
-}
-
-void _registry(
-  String path,
-  String function,
-  Pruned pruned, [
-  bool Function(String package)? of,
-]) {
-  final parts = [
-    for (final p in pruned.parts)
-      if (of?.call(p.file.package) ?? true) p,
-  ];
-  final scopes = [
-    for (final s in pruned.scopes)
-      if (of?.call(s.file.package) ?? true) s,
-  ];
-  File(path).writeAsStringSync(
-    [
-      "import 'package:bb_web_core/core.dart';",
-      for (var i = 0; i < parts.length; i++)
-        "import '${parts[i].file.uri}' as p$i;",
-      for (var i = 0; i < scopes.length; i++)
-        "import '${scopes[i].file.uri}' as s$i;",
-      'void $function() {',
-      for (var i = 0; i < parts.length; i++)
-        "  ${parts[i].type.endsWith('Decoration') ? 'decorationPart' : 'part'}(p$i.${parts[i].function});",
-      for (var i = 0; i < scopes.length; i++)
-        "  scope('${scopes[i].type}', s$i.webEncode${scopes[i].type}, s$i.webDecode${scopes[i].type});",
-      '}',
     ].join('\n'),
   );
 }
@@ -794,9 +744,9 @@ Future<void> _page(
   List<String>? shown,
 }) async {
   final eph = '$work/$name';
-  final pruned = _stage(eph, sources, {name});
+  final pruned = stage(repo, eph, sources, {name});
   _list(out, pruned);
-  _registry('$eph/app/registry.g.dart', 'registerParts', pruned);
+  writeRegistry('$eph/app/registry.g.dart', 'registerParts', pruned);
   final options =
       'title: title, script: args.length > 1 ? args[1] : null, whole: true';
   final write = shown == null

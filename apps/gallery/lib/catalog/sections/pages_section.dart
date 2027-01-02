@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:bb_ui/bb_ui.dart';
 import 'package:bb_ui/chat/theme/bb_theme.dart';
+import 'package:bb_ui/notes.dart';
 import 'package:bb_ui/pages.dart';
 import 'package:flutter/widgets.dart';
 
@@ -45,6 +46,160 @@ final _projects = [
     uri: Uri.parse('projects/drawer/'),
   ),
 ];
+
+List<NoteSpan> _words(String text) => [NoteSpan(text)];
+
+NoteBlock _line(
+  String text, {
+  NoteBlockKind kind = NoteBlockKind.paragraph,
+  bool checked = false,
+}) => NoteBlock(kind: kind, spans: _words(text), checked: checked);
+
+final _supplies = NoteTable(
+  head: [_words('What'), _words('Who'), _words('Pieces')],
+  rows: [
+    [_words('Lamp oil'), _words('Sam'), _words('2')],
+    [_words('Matches'), _words('Alex'), _words('10')],
+  ],
+  align: const [NoteAlign.start, NoteAlign.start, NoteAlign.end],
+);
+
+final _evening = NoteTable(
+  head: [
+    for (final name in const [
+      'Evening',
+      'Lamp',
+      'Tea',
+      'Book',
+      'Window',
+      'Blanket',
+      'Music',
+      'Bedtime',
+    ])
+      _words(name),
+  ],
+  rows: [
+    [
+      for (final cell in const [
+        'Monday',
+        'Small one',
+        'Mint',
+        'The long one',
+        'Open a little',
+        'Green',
+        'Rain',
+        'Early',
+      ])
+        _words(cell),
+    ],
+  ],
+);
+
+/// The blocks a person writes with.
+const _writing = [
+  NoteBlock(
+    kind: NoteBlockKind.callout,
+    color: NoteColor(ContentColor.yellow, fill: true),
+    spans: [NoteSpan('Everything for a quiet evening is on this page.')],
+  ),
+  NoteBlock(kind: NoteBlockKind.heading1, spans: [NoteSpan('The lantern')]),
+  NoteBlock(
+    spans: [
+      NoteSpan('It burns '),
+      NoteSpan('all night', bold: true),
+      NoteSpan(', '),
+      NoteSpan('without', italic: true),
+      NoteSpan(' a '),
+      NoteSpan('flicker', strike: true),
+      NoteSpan(' hum. Fill it with '),
+      NoteSpan('one cup', code: true),
+      NoteSpan(' and read the '),
+      NoteSpan('manual', url: 'https://example.com'),
+      NoteSpan('. '),
+      NoteSpan('Keep it dry', color: NoteColor(ContentColor.red, fill: true)),
+      NoteSpan('.'),
+    ],
+  ),
+  NoteBlock(kind: NoteBlockKind.heading2, spans: [NoteSpan('Before dark')]),
+  NoteBlock(kind: NoteBlockKind.bulleted, spans: [NoteSpan('Trim the wick')]),
+  NoteBlock(kind: NoteBlockKind.numbered, spans: [NoteSpan('Fill it')]),
+  NoteBlock(kind: NoteBlockKind.numbered, spans: [NoteSpan('Light it')]),
+  NoteBlock(
+    kind: NoteBlockKind.todo,
+    checked: true,
+    spans: [NoteSpan('Buy matches')],
+  ),
+  NoteBlock(kind: NoteBlockKind.todo, spans: [NoteSpan('Find the blanket')]),
+  NoteBlock(
+    kind: NoteBlockKind.quote,
+    spans: [NoteSpan('A small light is enough for one page.')],
+  ),
+  NoteBlock(kind: NoteBlockKind.divider),
+];
+
+/// The picture's share of the note's width, and the size of the file.
+const _pictureWidth = 60;
+const _manualBytes = 48000;
+
+/// The blocks that hold something.
+final _holding = [
+  NoteBlock(
+    kind: NoteBlockKind.toggle,
+    spans: _words('If the wind is up'),
+    children: [_line('Take the lantern inside.')],
+  ),
+  const NoteBlock(
+    kind: NoteBlockKind.code,
+    language: 'text',
+    text: '18:00  fill\n21:00  light',
+  ),
+  NoteBlock(
+    kind: NoteBlockKind.columns,
+    children: [
+      NoteBlock(
+        kind: NoteBlockKind.column,
+        children: [_line('Tea on the left.')],
+      ),
+      NoteBlock(
+        kind: NoteBlockKind.column,
+        children: [_line('A book on the right.')],
+      ),
+    ],
+  ),
+  NoteBlock(
+    kind: NoteBlockKind.image,
+    url: 'window.png',
+    width: _pictureWidth,
+    spans: _words('The lantern by the window'),
+  ),
+  const NoteBlock(
+    kind: NoteBlockKind.file,
+    url: 'https://example.com/manual.pdf',
+    name: 'Lantern manual.pdf',
+    size: _manualBytes,
+  ),
+  const NoteBlock(
+    kind: NoteBlockKind.bookmark,
+    url: 'https://example.com/lamps',
+    title: 'Lamps for long evenings',
+  ),
+  const NoteBlock(
+    kind: NoteBlockKind.page,
+    url: 'https://example.com/shopping',
+    title: 'Shopping list',
+  ),
+  NoteBlock(kind: NoteBlockKind.database, title: 'Supplies', table: _supplies),
+];
+
+/// On the sheet's colour, which what is set off on a page is set off from.
+Widget _blocks(List<NoteBlock> blocks) => PageTheme(
+  child: Builder(
+    builder: (context) => ColoredBox(
+      color: context.colors.bgPrimary,
+      child: NoteBlocks(blocks, imageOf: (_) => _wide),
+    ),
+  ),
+);
 
 final pagesSection = CatalogSection('pages', 'Pages', [
   CatalogEntry(
@@ -300,6 +455,95 @@ final pagesSection = CatalogSection('pages', 'Pages', [
               ],
             ),
           ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'NotePage',
+    summary: 'A shared note as a page: its title, properties and blocks.',
+    also: const ['NoteDesk', 'NoteSheet'],
+    (context, _) => Examples([
+      Example(
+        'Page',
+        SizedBox(
+          height: Sample.pageFrame,
+          child: BbThemeScope(
+            brightness: context.colors.dark
+                ? Brightness.dark
+                : Brightness.light,
+            child: PageTheme(
+              child: NotePage(
+                Note(
+                  title: 'An evening in',
+                  properties: const [
+                    NoteProperty('When', 'Friday'),
+                    NoteProperty('Who', 'Sam and Alex'),
+                  ],
+                  blocks: _writing,
+                ),
+                from: const NoteFrom(
+                  'Lantern & co',
+                  url: 'https://example.com',
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'NoteBlocks',
+    summary: "A note's blocks, drawn to be read from plain data.",
+    also: const [
+      'NoteText',
+      'NoteRow',
+      'NoteList',
+      'NoteToggle',
+      'NoteTocLink',
+      'NoteCode',
+      'NoteColumns',
+      'NoteImage',
+    ],
+    (context, _) => Examples([
+      Example('Writing', _blocks(_writing)),
+      Example('Holding', _blocks(_holding)),
+      // Without semantics: its navigation landmark beside the unnamed one of
+      // a page above fails Flutter's landmark check.
+      Example(
+        'Contents',
+        ExcludeSemantics(
+          child: _blocks(const [
+            NoteBlock(kind: NoteBlockKind.toc),
+            NoteBlock(
+              kind: NoteBlockKind.heading1,
+              spans: [NoteSpan('The lantern')],
+            ),
+            NoteBlock(
+              kind: NoteBlockKind.heading2,
+              spans: [NoteSpan('Before dark')],
+            ),
+          ]),
+        ),
+      ),
+    ]),
+  ),
+  CatalogEntry(
+    'NoteTableView',
+    summary: 'A table sized by what it holds; it scrolls only where it must.',
+    (context, _) => Examples([
+      Example(
+        'Fits',
+        _blocks([NoteBlock(kind: NoteBlockKind.table, table: _supplies)]),
+      ),
+      Example(
+        'Scrolls',
+        SizedBox(
+          width: Sample.narrowFrame,
+          child: _blocks([
+            NoteBlock(kind: NoteBlockKind.table, table: _evening),
+          ]),
         ),
       ),
     ]),

@@ -1,0 +1,416 @@
+{
+  "component": "NoteTableView",
+  "cases": [
+    {
+      "name": "database",
+      "stage": [
+        500,
+        260
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 440,
+          "child": {
+            "NoteTableView": {
+              "blocks": [
+                {
+                  "kind": "database",
+                  "title": "Costs",
+                  "total": 9,
+                  "head": [
+                    [
+                      {
+                        "text": "What"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Who"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Euro"
+                      }
+                    ]
+                  ],
+                  "align": [
+                    "start",
+                    "start",
+                    "end"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Ferry"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Sam"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "48"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Cabin"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Alex"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "190"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Cat food"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Sam"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "12"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "long and empty",
+      "stage": [
+        420,
+        360
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 360,
+          "child": {
+            "NoteTableView": {
+              "blocks": [
+                {
+                  "kind": "table",
+                  "head": [
+                    [
+                      {
+                        "text": "Item"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Why"
+                      }
+                    ]
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Carrier"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "A long cell that says more than one line of a column can hold, and then a little more."
+                        }
+                      ]
+                    ],
+                    [
+                      [],
+                      [
+                        {
+                          "text": "Seasidecatcarrier"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Blanket"
+                        }
+                      ],
+                      []
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "six that fit",
+      "stage": [
+        780,
+        220
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 720,
+          "child": {
+            "NoteTableView": {
+              "blocks": [
+                {
+                  "kind": "table",
+                  "head": [
+                    [
+                      {
+                        "text": "What"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Who pays"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "When"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Where to book"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Note"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Euro"
+                      }
+                    ]
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Ferry, there and back"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Sam"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "May"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Harbour office"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Two cats travel free"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "48"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "twelve that scroll",
+      "stage": [
+        420,
+        200
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 360,
+          "child": {
+            "NoteTableView": {
+              "blocks": [
+                {
+                  "kind": "table",
+                  "head": [
+                    [
+                      {
+                        "text": "Day"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Morning"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Noon"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Evening"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Night"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Weather"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Food"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Walk"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Ferry"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Who"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Cost"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Notes"
+                      }
+                    ]
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Saturday"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Ferry"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Lunch"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Fish"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Quiet"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Windy"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Soft"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Beach"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Early"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Sam"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "12"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Blanket"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
