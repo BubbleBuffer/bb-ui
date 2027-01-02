@@ -20,6 +20,7 @@ import 'package:bb_ui/layout/fair_column.dart';
 import 'package:bb_ui/layout/width_rows.dart';
 import 'package:bb_ui/notes.dart';
 import 'package:bb_ui/notes/note_page.dart';
+import 'package:bb_ui/notes/note_parts.dart' show NoteMark;
 import 'package:bb_ui/pages/page_data.dart';
 import 'package:bb_ui/pages/page_parts.dart';
 import 'package:bb_ui/pages/page_theme.dart';
@@ -134,7 +135,17 @@ final Map<String, SharedNode> sharedNodes = {
   'NoteColumns': (c, p, host) => _noteBlocks(p),
   'NoteImage': (c, p, host) => _noteBlocks(p),
   'NoteTocLink': (c, p, host) => _noteBlocks(p),
-  'NoteSheet': (c, p, host) => NoteSheet(child: _noteBlocks(p)),
+  'NoteSheet': (c, p, host) => NoteSheet(
+    above: p['above'] == null
+        ? null
+        : Text(
+            p['above'] as String,
+            style: ts(c.type.uiSmall, c.colors.textSecondary),
+          ),
+    child: _noteBlocks(p),
+  ),
+  'NoteMark': (c, p, host) =>
+      NoteMark(p['url'] as String, image: AssetImage(p['url'] as String)),
   'NoteDesk': (c, p, host) => NoteDesk(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

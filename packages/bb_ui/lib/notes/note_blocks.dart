@@ -181,12 +181,8 @@ class _NoteBlocksState extends State<NoteBlocks> {
     for (var i = 0; i < blocks.length;) {
       final kind = blocks[i].kind;
       final before = i > 0 ? blocks[i - 1].kind : null;
-      // What follows columns would read as part of the one above it. A quote's
-      // line ends where its words' line does, so a rule close under it looks
-      // like a part of it.
-      final parted =
-          before == NoteBlockKind.columns ||
-          kind == NoteBlockKind.divider && before == NoteBlockKind.quote;
+      // What follows columns would read as part of the one above it.
+      final parted = before == NoteBlockKind.columns;
       Widget block;
       if (kind
           case NoteBlockKind.bulleted ||
@@ -233,6 +229,7 @@ class _NoteBlocksState extends State<NoteBlocks> {
     NoteBlockKind.database ||
     NoteBlockKind.code ||
     NoteBlockKind.callout ||
+    NoteBlockKind.quote ||
     NoteBlockKind.image ||
     NoteBlockKind.file ||
     NoteBlockKind.bookmark ||
@@ -659,7 +656,12 @@ class _NoteBlocksState extends State<NoteBlocks> {
       block.url,
       Row(
         children: [
-          Icon20(Ico.page, size: IconSize.md, color: colors.iconSecondary),
+          Icon20(
+            Ico.page,
+            size: IconSize.md,
+            color: there ? colors.iconSecondary : colors.textTertiary,
+            mono: !there,
+          ),
           const Gap(Space.xs),
           Flexible(
             child: Text(
@@ -773,8 +775,18 @@ class _NoteBlocksState extends State<NoteBlocks> {
               height: NoteSizes.pageIcon,
               child: Center(
                 child: icon == null
-                    ? Icon20(Ico.page, color: colors.iconSecondary)
-                    : Text(icon, style: emojiStyle(_body)),
+                    ? Icon20(
+                        Ico.page,
+                        color: block.url == null
+                            ? colors.textTertiary
+                            : colors.iconSecondary,
+                        mono: block.url == null,
+                      )
+                    // An emoji has its own colours, which can only be faded.
+                    : Opacity(
+                        opacity: block.url == null ? Alpha.muted : 1,
+                        child: Text(icon, style: emojiStyle(_body)),
+                      ),
               ),
             ),
             const Gap(Space.xs),

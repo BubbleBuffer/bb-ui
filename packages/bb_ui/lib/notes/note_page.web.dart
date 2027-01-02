@@ -8,6 +8,7 @@ import 'note_page.dart';
 Widget webNoteSheet(BuildContext context, NoteSheet sheet) {
   String sides(EdgeInsets e) =>
       '${px(e.top)} ${px(e.right)} ${px(e.bottom)} ${px(e.left)}';
+  final above = sheet.above;
   return Dom(
     css: const {'align-items': 'stretch'},
     children: [
@@ -15,17 +16,38 @@ Widget webNoteSheet(BuildContext context, NoteSheet sheet) {
         // The kit's box paints its shape behind its padded content.
         '@media (max-width:${cssNum(NoteSizes.fills)}px){'
             '[data-note-sheet]{margin-top:0!important}'
+            '[data-note-above]{padding:0 ${px(NoteSizes.narrowSheetPadding.right)} '
+            '0 ${px(NoteSizes.narrowSheetPadding.left)}!important}'
             '[data-note-sheet]>*>[aria-hidden]>*{clip-path:none!important}'
             '[data-note-sheet]>*>:not([aria-hidden])'
             '{padding:${sides(NoteSizes.narrowSheetPadding)}!important}}',
       ]),
+      if (above != null)
+        ColoredBox(
+          color: context.colors.bgTertiary,
+          child: Dom(
+            attrs: const {'data-note-above': ''},
+            css: {
+              'margin': '0 auto',
+              'width': '100%',
+              'max-width': px(NoteSizes.sheet),
+              'box-sizing': 'border-box',
+            },
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.md),
+                child: Align(alignment: Alignment.centerLeft, child: above),
+              ),
+            ],
+          ),
+        ),
       Dom(
         attrs: const {'data-note-sheet': ''},
         css: {
           'align-self': 'center',
           'width': '100%',
           'max-width': px(NoteSizes.sheet),
-          'margin-top': px(Space.xxl),
+          'margin-top': px(above == null ? Space.xxl : 0),
         },
         children: [
           Container(

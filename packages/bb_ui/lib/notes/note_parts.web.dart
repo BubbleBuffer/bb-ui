@@ -167,11 +167,15 @@ Widget webNoteTableView(BuildContext context, NoteTableView view) {
   final columns = table.columns;
   if (columns == 0) return const SizedBox.shrink();
   final line = '${px(Stroke.hair)} solid ${colors.borderSubtle.css}';
-  final (whole, room) = _wholeHeads(
+  final (:whole, :room, :widths) = _measure(
     table,
     ts(context.type.body, colors.textPrimary).fontSize!,
   );
-  final key = '${room.ceil()}';
+  final key = [
+    room.ceil(),
+    for (final width in widths) width.round(),
+  ].join('-');
+  final sized = '[data-note-table="$key"]';
   Widget row(List<NoteCell> cells, int at, {bool head = false}) => Dom(
     tag: 'tr',
     css: {if (head) 'background-color': colors.bgSecondary.css},
@@ -223,9 +227,12 @@ Widget webNoteTableView(BuildContext context, NoteTableView view) {
       PageRules([
         '[data-note-table] *{overflow-wrap:break-word!important}',
         if (whole.isNotEmpty)
-          '@container (min-width:${key}px){'
-              '[data-note-table="$key"] [data-whole] *'
-              '{white-space:pre!important}}',
+          '@container (min-width:${room.ceil()}px){'
+              '$sized [data-whole] *{white-space:pre!important}}',
+        // On the whole sheet the columns are as an app would size them.
+        '@container (min-width:${cssNum(_full + 2 * Stroke.hair)}px){'
+            '${[for (final (i, width) in widths.indexed) '$sized tr>:nth-child(${i + 1}){width:${px(width)};box-sizing:border-box}'].join()}'
+            '$sized tr>*>*{max-width:none!important}}',
       ]),
       Dom(
         css: const {'min-width': 'min-content'},
@@ -235,11 +242,14 @@ Widget webNoteTableView(BuildContext context, NoteTableView view) {
               borderRadius: Radii.uneven(Radii.sm),
               border: Border.all(color: colors.border, width: Stroke.hair),
             ),
-            padding: const EdgeInsets.all(Stroke.hair),
             child: Dom(
               tag: 'table',
               attrs: {'data-note-table': key},
-              css: const {
+              css: {
+                // Cut as the outline is, just inside it.
+                'clip-path': polygon(
+                  cutCorners(Radii.uneven(Radii.sm - Stroke.hair / 2)),
+                ),
                 'display': 'table',
                 'width': '100%',
                 'table-layout': 'auto',
@@ -264,56 +274,108 @@ Widget webNoteTableView(BuildContext context, NoteTableView view) {
   );
 }
 
-/// The columns of [table] whose head fits one line of a column, and the room in
-/// which all of those do, each other column keeping its longest word.
-(Set<int>, double) _wholeHeads(NoteTable table, double size) {
-  const most = NoteSizes.tableColumnMost - 2 * Space.md;
+/// The room a table has on the whole sheet, inside its outline.
+const _full =
+    NoteSizes.sheet -
+    2 * (NoteSizes.sheetSide + Layout.blockPaddingX + Stroke.hair);
+
+/// What nothing on a page measures, judged from the letters of [table]'s cells
+/// at [size]: the columns whose head fits one line of a column, the room in
+/// which all of those do, each other column keeping its longest word, and the
+/// columns' widths on the whole sheet.
+({Set<int> whole, double room, List<double> widths}) _measure(
+  NoteTable table,
+  double size,
+) {
+  const most = NoteSizes.tableColumnMost;
+  final headed = table.head.isNotEmpty;
+  final all = [if (headed) table.head, ...table.rows];
   final whole = <int>{};
+  final words = List.filled(table.columns, 0.0);
+  final rows = [for (final _ in all) List.filled(table.columns, 0.0)];
   var room = 2 * Stroke.hair;
   for (var i = 0; i < table.columns; i++) {
-    String text(List<NoteCell> cells) =>
-        i < cells.length ? cells[i].map((span) => span.text).join() : '';
-    var wide = 0.0;
-    for (final cells in table.rows) {
-      for (final word in text(cells).split(_spaces)) {
-        wide = math.max(wide, _ems(word) * size);
+    // The cell's padding, its line to the left and a pixel of doubt.
+    final around = 2 * Space.md + (i > 0 ? Stroke.hair : 0) + _doubt;
+    for (final (y, cells) in all.indexed) {
+      final cell = i < cells.length ? cells[i] : const <NoteSpan>[];
+      var line = 0.0, word = 0.0;
+      for (final span in cell) {
+        final parts = span.text.split(_spaces);
+        for (final (n, part) in parts.indexed) {
+          if (n > 0) {
+            line += _ems(span, ' ', head: headed && y == 0) * size;
+            word = 0;
+          }
+          final wide = _ems(span, part, head: headed && y == 0) * size;
+          line += wide;
+          word += wide;
+          words[i] = math.max(words[i], word + around);
+        }
       }
+      rows[y][i] = line + around;
     }
-    final head = _ems(text(table.head)) * size;
-    if (head > 0 && head <= most) {
+    words[i] = math.max(words[i], around);
+    var column = words[i];
+    if (headed && table.head.length > i && rows.first[i] <= most) {
       whole.add(i);
-      wide = math.max(wide, head);
+      column = math.max(column, rows.first[i]);
     }
-    room += math.min(wide, most) + 2 * Space.md;
+    room += math.min(column, most);
   }
-  return (whole, room);
+  return (
+    whole: whole,
+    room: room,
+    widths: noteColumnWidths(rows, words, _full, headed: headed),
+  );
 }
 
-final _spaces = RegExp(r'\s+');
-final _narrow = RegExp(r"[ .,:;'!|()\[\]Iijlrtf]");
-final _broad = RegExp('[mwMW@%]');
-final _tall = RegExp('[A-Z0-9]');
+const _doubt = 1.0;
+final _spaces = RegExp(r'\s');
 
-/// How wide [words] are, in ems of the page's font, rather more than less.
-double _ems(String words) {
-  var ems = 0.0;
+/// The widths of the letters from the space to the tilde in the page's font,
+/// in hundredths of an em, two digits each.
+const _advances =
+    '2829306559927316303048612136213965415558615960516260212155635548'
+    '7863616467575569693951635482697159726159566959866258613239345537'
+    '24525748565431565525244926845555575735473354466848454634243456';
+
+/// How wide [words] of [span] are, in ems of the page's font.
+double _ems(NoteSpan span, String words, {required bool head}) {
+  if (span.code) return words.length * .62 * NoteSizes.codeScale;
+  var hundredths = 0.0;
   for (final rune in words.runes) {
-    final letter = String.fromCharCode(rune);
-    ems += rune >= _square
-        ? 1.2
-        : _broad.hasMatch(letter)
-        ? .95
-        : _narrow.hasMatch(letter)
-        ? .36
-        : _tall.hasMatch(letter)
-        ? .7
-        : .59;
+    final at = (rune - _first) * 2;
+    hundredths += rune >= _square
+        ? 120
+        : at >= 0 && at < _advances.length
+        ? int.parse(_advances.substring(at, at + 2))
+        : 58;
   }
-  return ems;
+  return hundredths /
+      100 *
+      (head || span.bold ? _boldly : 1) *
+      (span.date ? NoteSizes.dateScale : 1);
 }
+
+const _first = 0x20;
+
+/// How much wider the page's bold letters are than its plain ones.
+const _boldly = 1.05;
 
 /// From here on, letters are about as wide as high.
 const _square = 0x2e80;
+
+Widget webNoteMark(BuildContext context, NoteMark mark) => Dom(
+  tag: 'img',
+  attrs: {'src': mark.image?.url ?? mark.url, 'alt': ''},
+  css: {
+    'width': px(IconSize.sm.px),
+    'height': px(IconSize.sm.px),
+    'object-fit': 'contain',
+    'flex': 'none',
+  },
+);
 
 Widget webNoteColumns(BuildContext context, NoteColumns view) {
   // Each takes a share of the line while the line holds them all; else its

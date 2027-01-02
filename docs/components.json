@@ -617,7 +617,8 @@
       "summary": "A shared note as a page: its title, properties and blocks.",
       "also": [
         "NoteDesk",
-        "NoteSheet"
+        "NoteSheet",
+        "NoteMark"
       ],
       "examples": [
         "Page"

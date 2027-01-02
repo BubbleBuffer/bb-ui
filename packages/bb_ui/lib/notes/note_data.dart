@@ -50,16 +50,21 @@ class NoteProperty {
 /// show.
 @immutable
 class NoteFrom {
-  const NoteFrom(this.label, {this.url});
+  const NoteFrom(this.label, {this.url, this.icon});
 
-  static NoteFrom? fromJson(Object? json) {
+  /// [icon] is the address of the app's picture, which a request gives with
+  /// the page.
+  static NoteFrom? fromJson(Object? json, {Object? icon}) {
     final map = _map(json);
     final label = _text(map['label']);
-    return label.isEmpty ? null : NoteFrom(label, url: _optional(map['url']));
+    return label.isEmpty
+        ? null
+        : NoteFrom(label, url: _optional(map['url']), icon: _optional(icon));
   }
 
   final String label;
   final String? url;
+  final String? icon;
 }
 
 /// What a [NoteBlock] is. The names are those in JSON; any other is read as

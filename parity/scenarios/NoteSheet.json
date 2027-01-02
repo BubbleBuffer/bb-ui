@@ -61,6 +61,69 @@
           }
         }
       }
+    },
+    {
+      "name": "narrow, under a name",
+      "stage": [
+        420,
+        260
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 360,
+          "child": {
+            "NoteSheet": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "A weekend with two cats."
+                    }
+                  ]
+                }
+              ],
+              "above": "Lantern & co"
+            }
+          }
+        }
+      },
+      "open": "the comparison reads the corners a box was built with; at this width the page cuts them away by a media rule"
+    },
+    {
+      "name": "wide, under a name",
+      "stage": [
+        1000,
+        280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 900,
+          "child": {
+            "NoteSheet": {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "spans": [
+                    {
+                      "text": "A weekend with two cats."
+                    }
+                  ]
+                }
+              ],
+              "above": "Lantern & co"
+            }
+          }
+        }
+      }
     }
   ]
 }
