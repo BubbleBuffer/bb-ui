@@ -16,6 +16,7 @@ import 'package:bb_ui/chat/transcript/messages.dart';
 import 'package:bb_ui/chat_model/items.dart';
 import 'package:bb_ui/dialogs/dialog_stack.dart';
 import 'package:bb_ui/foundation/sliding_mark.dart';
+import 'package:bb_ui/layout/fair_column.dart';
 import 'package:bb_ui/layout/width_rows.dart';
 import 'package:bb_ui/pages/page_data.dart';
 import 'package:bb_ui/pages/page_parts.dart';
@@ -124,6 +125,8 @@ final Map<String, SharedNode> sharedNodes = {
       ),
     },
   ),
+  'Scroll': (c, p, host) =>
+      SingleChildScrollView(primary: false, child: _child(c, p, 'child', host)),
   'TouchArea': (c, p, host) => TouchArea(
     minHeight: _num(p, 'minHeight')!,
     minWidth: _num(p, 'minWidth') ?? 0,
@@ -235,6 +238,15 @@ final Map<String, SharedNode> sharedNodes = {
     foot: host.child(c, p['foot']),
   ),
   'Gap': (c, p, host) => Gap(_num(p, 'extent')!),
+  'FairColumn': (c, p, host) => FairColumn(
+    gap: _num(p, 'gap') ?? Space.sm,
+    least: _num(p, 'least') ?? 0,
+    weights: switch (p['weights']) {
+      null => null,
+      _ => _strings(p, 'weights').map(int.parse).toList(),
+    },
+    children: _children(c, p, host),
+  ),
   'Icon20': (c, p, host) => Icon20(
     _ico(p, 'icon')!,
     size: _enum(IconSize.values, p, 'size', IconSize.lg),

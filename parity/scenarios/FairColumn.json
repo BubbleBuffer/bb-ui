@@ -1,0 +1,33 @@
+{
+  "component": "FairColumn",
+  "cases": [
+    {
+      "name": "room-for-all",
+      "stage": [300, 260],
+      "themes": ["light", "dark"],
+      "child": { "Box": { "width": 200, "height": 200, "child": { "FairColumn": { "gap": 8, "children": [
+        { "Fill": { "height": 30, "child": { "Text": { "text": "One" } } } },
+        { "Fill": { "height": 90, "color": "accent", "child": { "Text": { "text": "Two" } } } }
+      ] } } } }
+    },
+    {
+      "name": "a-small-one-leaves-its-share",
+      "stage": [300, 260],
+      "child": { "Box": { "width": 200, "height": 200, "child": { "FairColumn": { "gap": 8, "children": [
+        { "Fill": { "height": 30, "child": { "Text": { "text": "Small" } } } },
+        { "Scroll": { "child": { "Fill": { "height": 500, "color": "accent", "child": { "Text": { "text": "Large" } } } } } }
+      ] } } } }
+    },
+    {
+      "name": "cards-take-what-the-queue-leaves",
+      "stage": [300, 260],
+      "child": { "Box": { "width": 200, "height": 200, "child": { "FairColumn": { "gap": 0, "weights": ["5", "1"], "children": [
+        { "FairColumn": { "gap": 8, "children": [
+          { "Fill": { "height": 30, "child": { "Text": { "text": "Small" } } } },
+          { "Scroll": { "child": { "Fill": { "height": 500, "color": "accent", "child": { "Text": { "text": "Large" } } } } } }
+        ] } },
+        { "Fill": { "height": 20, "child": { "Text": { "text": "Queued" } } } }
+      ] } } } }
+    }
+  ]
+}

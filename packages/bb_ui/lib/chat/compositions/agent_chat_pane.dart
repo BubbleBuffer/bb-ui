@@ -22,11 +22,12 @@ import 'package:bb_ui/bb_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
+import '../../layout/fair_column.dart';
 import '../../surface/surface_view.dart' show SurfaceIntent;
 import '../chrome/chrome.dart';
 import '../composer/composer.dart';
 import '../shared/format.dart';
-import '../shared/kit_parts.dart' show KitButton;
+import '../shared/kit_parts.dart' show KitButton, cardLeastHeight;
 import '../theme/kit_tokens.dart';
 import '../theme/theme.dart';
 import '../transcript/transcript.dart';
@@ -218,6 +219,9 @@ class PaneComposerSlot {
   /// The pane's own placeholder text.
   final String placeholder;
 }
+
+// The cards' share of the dock's height, to the queue's one.
+const _cardsWeight = 5;
 
 /// A chat: header, transcript and dock, driven by [backend].
 class AgentChatPane extends StatefulWidget {
@@ -1045,46 +1049,35 @@ class _AgentChatPaneState extends State<AgentChatPane> {
     // The cards share what height is left above the composer, each
     // scrolling its own body; the composer keeps its size.
     final cards = <Widget>[
-      for (var i = 0; i < approvals.length; i++) ...[
-        Flexible(
+      for (var i = 0; i < approvals.length; i++)
+        ApprovalBar(
           key: ValueKey('approval-${approvals[i].id}'),
-          child: ApprovalBar(
-            key: ValueKey('approval-${approvals[i].id}'),
-            approval: approvals[i],
-            now: widget.now,
-            composerEmpty: composerEmpty,
-            captureKeys: i == 0,
-            position: i + 1,
-            total: approvals.length,
-            onReview:
-                widget.onReviewApproval == null || approvals[i].diff == null
-                ? null
-                : () => widget.onReviewApproval!(approvals[i]),
-            enabled: _paneActions.decide,
-            allowNote: widget.showApprovalNote,
-            onDecide: (decision) {
-              if (!_paneActions.decide) return;
-              _run(() => backend.decideApproval(id, approvals[i].id, decision));
-            },
-          ),
+          approval: approvals[i],
+          now: widget.now,
+          composerEmpty: composerEmpty,
+          captureKeys: i == 0,
+          position: i + 1,
+          total: approvals.length,
+          onReview: widget.onReviewApproval == null || approvals[i].diff == null
+              ? null
+              : () => widget.onReviewApproval!(approvals[i]),
+          enabled: _paneActions.decide,
+          allowNote: widget.showApprovalNote,
+          onDecide: (decision) {
+            if (!_paneActions.decide) return;
+            _run(() => backend.decideApproval(id, approvals[i].id, decision));
+          },
         ),
-        const Gap(Space.sm),
-      ],
-      if (question != null) ...[
-        Flexible(
+      if (question != null)
+        QuestionPrompt(
           key: ValueKey('question-${question.id}'),
-          child: QuestionPrompt(
-            key: ValueKey('question-${question.id}'),
-            question: question,
-            now: widget.now,
-            composerEmpty: composerEmpty,
-            captureKeys: approvals.isEmpty,
-            onAnswer: (answers) =>
-                _run(() => backend.answerQuestion(id, question.id, answers)),
-          ),
+          question: question,
+          now: widget.now,
+          composerEmpty: composerEmpty,
+          captureKeys: approvals.isEmpty,
+          onAnswer: (answers) =>
+              _run(() => backend.answerQuestion(id, question.id, answers)),
         ),
-        const Gap(Space.sm),
-      ],
     ];
     final extras = <Widget>[
       for (final input in snap.queue) ...[
@@ -1177,24 +1170,36 @@ class _AgentChatPaneState extends State<AgentChatPane> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (cards.isNotEmpty)
+        // The cards are offered five parts of the height to the queue's one,
+        // and each takes what the other leaves.
+        if (cards.isNotEmpty || extras.isNotEmpty)
           Flexible(
-            flex: 5,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: cards,
-            ),
-          ),
-        if (extras.isNotEmpty)
-          Flexible(
-            child: SingleChildScrollView(
-              primary: false,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: extras,
-              ),
+            child: FairColumn(
+              gap: 0,
+              least: 0,
+              weights: [
+                if (cards.isNotEmpty) _cardsWeight,
+                if (extras.isNotEmpty) 1,
+              ],
+              children: [
+                if (cards.isNotEmpty)
+                  FairColumn(
+                    key: const ValueKey('dock-cards'),
+                    gap: Space.sm,
+                    least: cardLeastHeight(context),
+                    children: cards,
+                  ),
+                if (extras.isNotEmpty)
+                  SingleChildScrollView(
+                    key: const ValueKey('dock-extras'),
+                    primary: false,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: extras,
+                    ),
+                  ),
+              ],
             ),
           ),
         ?strip,

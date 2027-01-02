@@ -24,6 +24,8 @@ const _allowlist = {
   'AgentContextPane': 'chat widget shown in the agent gallery app',
   'AgentWorkbench': 'chat widget shown in the agent gallery app',
   'AgentWorkspace': 'chat widget shown in the agent gallery app',
+  'FairColumn': 'layout without a look, behind the cards of AgentChatPane',
+  'FadingScrollView': 'scroll view inside the chat cards, shown with them',
   'AnchoredList': 'list without a look, shown in the agent gallery app',
   'ApprovalBar': 'chat widget shown in the agent gallery app',
   'ApprovalKeyPane': 'chat widget shown in the agent gallery app',

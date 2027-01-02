@@ -26,6 +26,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../chat_model.dart';
+import '../shared/fading_scroll_view.dart';
 import '../shared/kit_parts.dart';
 import '../status/status.dart';
 import '../theme/theme.dart';
@@ -391,7 +392,7 @@ class _QuestionPromptState extends State<QuestionPrompt> {
               // scrolls as one (Skip and Next included), instead of the
               // question shrinking to nothing above them. Its padding then
               // scrolls along, so the field being typed in has the full height.
-              final whole = box.maxHeight < _wholeScroll;
+              final whole = box.maxHeight < cardLeastHeight(context);
               final foot = Padding(padding: _inset, child: _foot(t, many));
               return BarSurface(
                 // The option list reaches 4 px past the text on both sides, as
@@ -410,8 +411,7 @@ class _QuestionPromptState extends State<QuestionPrompt> {
                     // A short pane scrolls the question and its options; Skip
                     // and Answer stay in reach.
                     Flexible(
-                      child: SingleChildScrollView(
-                        primary: false,
+                      child: FadingScrollView(
                         padding: whole
                             ? const EdgeInsets.only(
                                 top: Space.sm,
@@ -429,12 +429,15 @@ class _QuestionPromptState extends State<QuestionPrompt> {
                             ],
                             const Gap(Space.xs),
                             _body(context, t, size, touch),
-                            if (whole) ...[const Gap(Space.md), foot],
+                            // The space above the actions scrolls, so that a
+                            // body with more reaches down to them.
+                            const Gap(Space.md),
+                            if (whole) foot,
                           ],
                         ),
                       ),
                     ),
-                    if (!whole) ...[const Gap(Space.md), foot],
+                    if (!whole) foot,
                   ],
                 ),
               );
@@ -444,9 +447,6 @@ class _QuestionPromptState extends State<QuestionPrompt> {
       ),
     );
   }
-
-  /// Below this height the whole card scrolls, its footer with it.
-  static const _wholeScroll = 280.0;
 
   Widget _head(BbTheme t, bool many) => Row(
     children: [

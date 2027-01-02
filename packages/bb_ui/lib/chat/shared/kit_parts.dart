@@ -342,3 +342,11 @@ class _WaitingLabelState extends State<WaitingLabel> {
     );
   }
 }
+
+const _cardLeast = 160.0;
+
+/// The height a card above the composer needs to keep its buttons in place
+/// below its scrolling body; under it the whole card scrolls. It grows with
+/// the text size.
+double cardLeastHeight(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(_cardLeast);
