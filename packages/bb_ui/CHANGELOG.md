@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.53.0
 
 - `package:bb_ui/notes.dart` shows a note to be read: `Note.fromJson`, `NoteBlocks` and `NotePage`, with web versions of its parts.
 - `AppColors.contentText`, `contentFill` and `contentCallout` give the nine content colours (`ContentColor`), and `NoteSizes` the measures of a note.
