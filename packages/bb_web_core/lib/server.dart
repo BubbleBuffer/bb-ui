@@ -19,6 +19,14 @@ const _fonts = {
   'Fragment Mono': ('fragment-mono.woff2', '400'),
 };
 
+/// Atkinson's own italic, beside its upright file. A page asks for it only
+/// where it has italic words, so it is never fetched ahead.
+const _italic = (
+  'Atkinson Hyperlegible Next',
+  'atkinson-italic.woff2',
+  '200 800',
+);
+
 /// Faces that stand in until the fonts arrive, written after every page's own
 /// `@font-face`s. A program that knows its font files sets them once.
 String fallbackFaces = '';
@@ -357,8 +365,9 @@ void writePage(
 
 /// The HTML document of the page [build] yields.
 ///
-/// [fonts] is the folder of the kit's three font files; [fontFiles] names them
-/// one by one instead: Atkinson, Bricolage, Fragment Mono. [meta], [icon] and
+/// [fonts] is the folder of the kit's font files; [fontFiles] names the three
+/// upright ones one by one instead: Atkinson, Bricolage, Fragment Mono, and
+/// the browser slants italic words itself. [meta], [icon] and
 /// [lang] go into the head. An [icon] or font address that a page may not
 /// point to is left at its default.
 String pageHtml(
@@ -438,6 +447,8 @@ String pageHtml(
     '<style>',
     for (final (family, address, _, weights) in faces)
       '@font-face{font-family:"$family";src:url(${_inCss(address)});font-weight:$weights}',
+    if (fontFiles == null)
+      '@font-face{font-family:"${_italic.$1}";src:url(${_inCss('$folder/${_italic.$2}')});font-weight:${_italic.$3};font-style:italic}',
     if (fallbackFaces.isNotEmpty) fallbackFaces,
     ...reset,
     '@layer r{${_behind(tree)}}',

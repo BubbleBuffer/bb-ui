@@ -182,13 +182,17 @@ Future<void> main(List<String> args) async {
   );
 
   // Before the files are named by their content, while a face names its file plainly.
+  // A site's own fonts may have no italic, and a face whose file is missing
+  // would leave italic words to another family.
+  final noItalic = !File('$out/fonts/atkinson-italic.woff2').existsSync();
+  final italicFace = RegExp(r'@font-face\{[^}]*atkinson-italic[^}]*\}\n?');
   for (final page in Directory(
     out,
   ).listSync(recursive: true).whereType<File>()) {
     if (parity || !page.path.endsWith('.html')) continue;
     final html = page.readAsStringSync();
     final with_ = withStandIns(
-      html,
+      noItalic ? html.replaceFirst(italicFace, '') : html,
       (address) =>
           File('$out/fonts/${address.split('/').last}').readAsBytesSync(),
     );

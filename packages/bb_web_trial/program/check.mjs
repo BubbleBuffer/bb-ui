@@ -45,6 +45,11 @@ for (const [input, first] of [[plain, pages[0]], [request('https://example.org/a
   assert.ok(run(input).stdout.equals(first), 'a second run wrote other bytes');
 }
 
+// The italic face is declared, and left for the browser to ask for.
+const head = pages[0].toString();
+assert.match(head, /@font-face\{font-family:"Atkinson Hyperlegible Next";src:url\(fonts\/atkinson-italic\.woff2\);font-weight:200 800;font-style:italic\}/);
+assert.doesNotMatch(head, /rel="preload"[^>]*atkinson-italic/);
+
 const server = await serve(folder), browser = await chrome();
 try {
   const tab = await browser.page();
@@ -83,6 +88,7 @@ try {
   for (const family of ['Atkinson Hyperlegible Next', 'Bricolage Grotesque', 'Fragment Mono']) {
     assert.deepEqual(await tab.js(`document.fonts.load('16px "${family}"', 'a').then((f) => f.map((f) => f.status))`), ['loaded'], family);
   }
+  assert.deepEqual(await tab.js(`document.fonts.load('italic 16px "Atkinson Hyperlegible Next"', 'a').then((f) => f.map((f) => [f.style, f.status]))`), [['italic', 'loaded']]);
 } finally {
   await browser.close();
   server.close();

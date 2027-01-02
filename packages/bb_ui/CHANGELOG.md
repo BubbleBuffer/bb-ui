@@ -8,6 +8,7 @@
 - `package:bb_ui/pages.dart` adds the pages a site is made of: `ProjectHome`, `ProjectPage`, `PostPage`, `PostsPage`, `WikiPage`, `ProjectCard` and their parts.
 - `PackedColumns` lays out blocks in weighted columns.
 - `AppColors.forPage`, `TypeScale.page` and `PageSizes` give the look and measures of a page people read.
+- Web pages draw italic words with the font's own italic, not a slanted upright one.
 - `TextStyle.withWeight` sets a variable font's weight too; bold in Markdown is now the font's own bold.
 - Ordered Markdown lists end their numbers on one line and are as wide as the widest.
 - Inline code in Markdown that is a link can be pressed; `MarkdownText` takes `textAlign` and `paragraph`, and `MarkdownList` is public.
