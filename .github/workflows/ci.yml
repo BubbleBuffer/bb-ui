@@ -368,6 +368,11 @@ jobs:
           cache: npm
           cache-dependency-path: packages/bb_web/package-lock.json
       - run: packages/bb_web_trial/tool/parity.sh "$RUNNER_TEMP/parity"
+      - name: The note program, compiled and given hostile requests
+        run: |
+          cd packages/bb_web_trial
+          dart run tool/program.dart --entry program/note_page.dart --out "$RUNNER_TEMP/note"
+          node program/check.mjs "$RUNNER_TEMP/note"
       - name: Screens, dialogs and menus driven as a person would
         run: node packages/bb_web_trial/check-screens.mjs "$RUNNER_TEMP/parity/pages"
       - name: Long lists scrolled, jumped in and streamed into

@@ -1,9 +1,10 @@
-/// Writes a page to a file, in the Dart VM.
+/// A page as HTML, or written to a file, in the Dart VM.
 library;
 
 import 'dart:io';
 
 import 'core.dart';
+import 'src/address.dart';
 import 'src/css.dart';
 import 'src/draw_vm.dart';
 import 'src/island_page.dart';
@@ -17,6 +18,81 @@ const _fonts = {
   'Bricolage Grotesque': ('bricolage.woff2', '200 800'),
   'Fragment Mono': ('fragment-mono.woff2', '400'),
 };
+
+/// Faces that stand in until the fonts arrive, written after every page's own
+/// `@font-face`s. A program that knows its font files sets them once.
+String fallbackFaces = '';
+
+/// A `meta` tag of a page's head: a `name` or a `property`, and its content.
+typedef PageMeta = ({String? name, String? property, String content});
+
+/// A picture a link preview shows: its address, and its size in pixels and
+/// what is in it, as far as they are known.
+typedef PreviewImage = ({String url, int? width, int? height, String? alt});
+
+/// The `meta` tags that chat apps and social sites build a link's preview
+/// from, for [pageHtml]'s `meta`. [image], the page's own picture, is shown
+/// large. Without one [icon] is shown small, with its size and type stated, so
+/// that no reader has to guess which it is. Addresses that are not absolute
+/// `http` or `https` ones are left out.
+List<PageMeta> previewTags({
+  required String title,
+  String? description,
+  String? url,
+  String? site,
+  PreviewImage? image,
+  PreviewImage? icon,
+}) {
+  bool absolute(String? a) =>
+      a != null &&
+      allowedAddress(a) &&
+      const {'http', 'https'}.contains(Uri.tryParse(a)?.scheme);
+  final large = absolute(image?.url);
+  final shown = large ? image : (absolute(icon?.url) ? icon : null);
+  PageMeta tag(String property, String content) =>
+      (name: null, property: property, content: content);
+  return [
+    tag('og:type', 'website'),
+    tag('og:title', title),
+    if (description != null && description.isNotEmpty)
+      tag('og:description', description),
+    if (absolute(url)) tag('og:url', url!),
+    if (site != null && site.isNotEmpty) tag('og:site_name', site),
+    if (shown != null) ...[
+      tag('og:image', shown.url),
+      if (shown.width case final width? when width > 0)
+        tag('og:image:width', '$width'),
+      if (shown.height case final height? when height > 0)
+        tag('og:image:height', '$height'),
+      if (!large)
+        if (_imageType(shown.url) case final type?) tag('og:image:type', type),
+      if (shown.alt case final alt? when alt.isNotEmpty)
+        tag('og:image:alt', alt),
+    ],
+    (
+      name: 'twitter:card',
+      property: null,
+      content: large ? 'summary_large_image' : 'summary',
+    ),
+  ];
+}
+
+/// The media type the name of the picture at [address] says it has.
+String? _imageType(String address) =>
+    switch (Uri.parse(address).path.split('.').last.toLowerCase()) {
+      'png' => 'image/png',
+      'jpg' || 'jpeg' => 'image/jpeg',
+      'gif' => 'image/gif',
+      'webp' => 'image/webp',
+      _ => null,
+    };
+
+/// [address] as it may stand in a `url()` of a style element.
+String _inCss(String address) => address.replaceAllMapped(
+  RegExp(r'''[\x00-\x20"'()<>\\]'''),
+  (m) =>
+      '%${m[0]!.codeUnitAt(0).toRadixString(16).padLeft(2, '0').toUpperCase()}',
+);
 
 String _escape(String s) => s
     .replaceAll('&', '&amp;')
@@ -34,7 +110,9 @@ String _words(VNode node) => [
 ].join(' ').trim();
 
 /// Gives every heading without an id one from its words.
-void _nameHeadings(VNode node, Set<String> taken) {
+void _nameHeadings(VNode node, Set<String> taken, [Map<String, int>? numbers]) {
+  // Where the numbers of a name go on, so that many alike take no longer each.
+  numbers ??= {};
   if (RegExp(r'^h[1-6]$').hasMatch(node.tag) && !node.attrs.containsKey('id')) {
     var name = _words(node)
         .toLowerCase()
@@ -42,13 +120,15 @@ void _nameHeadings(VNode node, Set<String> taken) {
         .replaceAll(RegExp(r'^-|-$'), '');
     if (name.isEmpty) name = 'section';
     var id = name;
-    for (var i = 2; !taken.add(id); i++) {
+    var i = numbers[name] ?? 2;
+    for (; !taken.add(id); i++) {
       id = '$name-$i';
     }
+    numbers[name] = i;
     node.attrs['id'] = id;
   }
   for (final child in node.children) {
-    _nameHeadings(child, taken);
+    _nameHeadings(child, taken, numbers);
   }
 }
 
@@ -139,6 +219,7 @@ void _html(
   if (classes.isNotEmpty) out.write(' class="$classes"');
   node.attrs.forEach((k, v) {
     if (!whole && _unread.contains(k)) return;
+    if (addressAttributes.contains(k) && !allowedAddress(v)) return;
     out.write(
       ' $k="${_escape(k == 'href' && v.startsWith('#') ? '$at$v' : v)}"',
     );
@@ -248,6 +329,7 @@ String _behind(VNode tree) {
   return '';
 }
 
+/// The page [build] yields, written to [path]; see [pageHtml].
 void writePage(
   String path,
   Widget Function() build, {
@@ -259,6 +341,54 @@ void writePage(
   String at = '',
   String? about,
 }) {
+  File(path).writeAsStringSync(
+    pageHtml(
+      build,
+      title: title,
+      script: script,
+      whole: whole,
+      root: root,
+      fonts: fonts,
+      at: at,
+      about: about,
+    ),
+  );
+}
+
+/// The HTML document of the page [build] yields.
+///
+/// [fonts] is the folder of the kit's three font files; [fontFiles] names them
+/// one by one instead: Atkinson, Bricolage, Fragment Mono. [meta], [icon] and
+/// [lang] go into the head. An [icon] or font address that a page may not
+/// point to is left at its default.
+String pageHtml(
+  Widget Function() build, {
+  required String title,
+  String? script,
+  bool whole = false,
+  String root = '',
+  String fonts = '../fonts',
+  String at = '',
+  String? about,
+  String lang = 'en',
+  List<PageMeta> meta = const [],
+  String? icon,
+  List<String>? fontFiles,
+}) {
+  assert(fontFiles == null || fontFiles.length == _fonts.length);
+  final folder = allowedAddress(fonts) ? fonts : '../fonts';
+  final faces = [
+    for (final (i, MapEntry(key: family, value: (file, weights)))
+        in _fonts.entries.indexed)
+      (
+        family,
+        fontFiles != null && allowedAddress(fontFiles[i])
+            ? fontFiles[i]
+            : '$folder/$file',
+        file.split('.').last,
+        weights,
+      ),
+  ];
   final written = Page(build, whole: whole);
   final tree = written.frame();
   _nameHeadings(tree, {'main'});
@@ -287,53 +417,54 @@ void writePage(
   bool first(String family) => RegExp(
     '(font-family:|font:[^;"{}]*px )("|\'|&quot;)?${RegExp.escape(family)}',
   ).hasMatch(words);
-  File(path).writeAsStringSync(
-    [
-      '<!DOCTYPE html>',
-      '<html lang="en">',
-      '<head>',
-      '<meta charset="utf-8">',
-      if (root.isNotEmpty) '<base href="$root">',
-      '<meta name="viewport" content="width=device-width,initial-scale=1">',
-      '<meta name="color-scheme" content="light dark">',
-      '<title>${_escape(title)}</title>',
-      if (about != null)
-        '<meta name="description" content="${_escape(about)}">',
-      '<link rel="icon" href="data:,">',
-      // A font the page shows is fetched at once, so that no line moves later.
-      for (final MapEntry(key: family, value: (file, _)) in _fonts.entries)
-        if (first(family))
-          '<link rel="preload" href="$fonts/$file" as="font" type="font/${file.split('.').last}" crossorigin>',
-      '<style>',
-      for (final MapEntry(key: family, value: (file, weights))
-          in _fonts.entries)
-        '@font-face{font-family:"$family";src:url($fonts/$file);font-weight:$weights}',
-      ...reset,
-      '@layer r{${_behind(tree)}}',
-      '</style>',
-      '<style id="bb">',
-      ...sheet.rules,
-      '</style>',
-      if (script != null) ...[
-        '<script>$keptPresses</script>',
-        '<link rel="preload" href="$script" as="script" fetchpriority="low">',
-        '<script>$_afterPicture</script>',
-      ],
-      '</head>',
-      '<body>',
-      if (_has(tree, (n) => n.tag == 'main'))
-        '<a class="skip" href="$at#main">Skip to content</a>',
-      '<div id="app">$body</div>',
-      if (shared.isNotEmpty) shared,
-      // A list that follows its end is at its end before the script is there.
-      if ('$body'.contains(' data-follow'))
-        '<script>for(const l of document.querySelectorAll("[data-follow]")){const end=()=>l.scrollTop=l.scrollHeight;end();'
-            // The fonts can change the rows' heights after this has run.
-            'document.fonts.ready.then(()=>{if(l.scrollHeight-l.scrollTop-l.clientHeight<l.clientHeight/2)end()})}</script>',
-      for (final own in inline) '<script>$own</script>',
-      '</body>',
-      '</html>',
-      '',
-    ].join('\n'),
-  );
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="${_escape(lang)}">',
+    '<head>',
+    '<meta charset="utf-8">',
+    if (root.isNotEmpty) '<base href="$root">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="color-scheme" content="light dark">',
+    '<title>${_escape(title)}</title>',
+    if (about != null) '<meta name="description" content="${_escape(about)}">',
+    for (final (:name, :property, :content) in meta)
+      if (name != null || property != null)
+        '<meta ${name != null ? 'name="${_escape(name)}"' : 'property="${_escape(property!)}"'} content="${_escape(content)}">',
+    '<link rel="icon" href="${icon != null && allowedAddress(icon) ? _escape(icon) : 'data:,'}">',
+    // A font the page shows is fetched at once, so that no line moves later.
+    for (final (family, address, kind, _) in faces)
+      if (first(family))
+        '<link rel="preload" href="${_escape(address)}" as="font" type="font/$kind" crossorigin>',
+    '<style>',
+    for (final (family, address, _, weights) in faces)
+      '@font-face{font-family:"$family";src:url(${_inCss(address)});font-weight:$weights}',
+    if (fallbackFaces.isNotEmpty) fallbackFaces,
+    ...reset,
+    '@layer r{${_behind(tree)}}',
+    '</style>',
+    '<style id="bb">',
+    ...sheet.rules,
+    '</style>',
+    if (script != null) ...[
+      '<script>$keptPresses</script>',
+      '<link rel="preload" href="$script" as="script" fetchpriority="low">',
+      '<script>$_afterPicture</script>',
+    ],
+    '</head>',
+    '<body>',
+    if (_has(tree, (n) => n.tag == 'main'))
+      '<a class="skip" href="$at#main">Skip to content</a>',
+    '<div id="app">$body</div>',
+    if (shared.isNotEmpty) shared,
+    // A list that follows its end is at its end before the script is there.
+    // Asked of the tree: the words of a page may say anything.
+    if (_has(tree, (n) => n.attrs.containsKey('data-follow')))
+      '<script>for(const l of document.querySelectorAll("[data-follow]")){const end=()=>l.scrollTop=l.scrollHeight;end();'
+          // The fonts can change the rows' heights after this has run.
+          'document.fonts.ready.then(()=>{if(l.scrollHeight-l.scrollTop-l.clientHeight<l.clientHeight/2)end()})}</script>',
+    for (final own in inline) '<script>$own</script>',
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n');
 }

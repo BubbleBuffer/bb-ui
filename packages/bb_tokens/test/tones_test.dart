@@ -43,7 +43,7 @@ void main() {
     }
   });
 
-  test('no tone looks like another one or like the plain surface', () {
+  test('no tone or page surface looks like the plain surface', () {
     for (final MapEntry(key: name, value: c) in _themes.entries) {
       final fills = [for (final tone in Tone.values) c.tone(tone).fill];
       for (var i = 0; i < fills.length; i++) {
@@ -58,6 +58,29 @@ void main() {
             apart * 255,
             greaterThan(c.dark ? 11 : 20),
             reason: '$name ${Tone.values[i]} and ${Tone.values[j]}',
+          );
+        }
+      }
+      // What is set off on a page people read, against its sheet.
+      final page = c.forPage();
+      for (final (part, surface, inks) in [
+        ('inline code', page.inlineCodeBg, [page.inlineCodeText]),
+        (
+          'code, a date or a table head',
+          page.bgSecondary,
+          [page.textPrimary, page.textSecondary, page.textTertiary],
+        ),
+      ]) {
+        expect(
+          _contrast(surface, page.bgPrimary),
+          greaterThan(1.08),
+          reason: '$name $part on the sheet',
+        );
+        for (final ink in inks) {
+          expect(
+            _contrast(ink, surface),
+            greaterThanOrEqualTo(4.5),
+            reason: '$name words on $part',
           );
         }
       }

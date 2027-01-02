@@ -1,5 +1,6 @@
 // Analyzes what is written against the stand-in, where `flutter` is the
-// stand-in: the kit's web parts (`*.web.dart`) and the pages of lib/app. The
+// stand-in: the kit's web parts (`*.web.dart`), the pages of lib/app and the
+// programs of program/. The
 // repository's own analysis leaves them out, as the real Flutter cannot
 // resolve them. Fails on an error or a warning.
 import 'dart:io';
@@ -36,6 +37,7 @@ Future<void> main() async {
       copy('$name/lib', name, (path) => path.endsWith('.web.dart'));
     }
     copy('bb_web_trial/lib/app', 'app', (_) => true);
+    copy('bb_web_trial/program', 'app', (_) => true);
     File('${work.path}/app/nodes.dart')
       ..createSync(recursive: true)
       ..writeAsStringSync(File('$repo/parity/nodes.dart').readAsStringSync());

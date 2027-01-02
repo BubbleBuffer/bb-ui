@@ -1,0 +1,46 @@
+{
+  "component": "NoteTocLink",
+  "cases": [
+    {
+      "name": "contents",
+      "stage": [
+        400,
+        300
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteTocLink": {
+              "blocks": [
+                {
+                  "kind": "toc"
+                },
+                {
+                  "kind": "heading1",
+                  "spans": [
+                    {
+                      "text": "Getting there"
+                    }
+                  ]
+                },
+                {
+                  "kind": "heading2",
+                  "spans": [
+                    {
+                      "text": "The ferry"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

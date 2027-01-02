@@ -1,0 +1,111 @@
+{
+  "component": "NoteColumns",
+  "cases": [
+    {
+      "name": "side by side",
+      "stage": [
+        520,
+        200
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 480,
+          "child": {
+            "NoteColumns": {
+              "blocks": [
+                {
+                  "kind": "columns",
+                  "children": [
+                    {
+                      "kind": "column",
+                      "children": [
+                        {
+                          "kind": "paragraph",
+                          "spans": [
+                            {
+                              "text": "Saturday: ferry, cabin, beach."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "column",
+                      "children": [
+                        {
+                          "kind": "paragraph",
+                          "spans": [
+                            {
+                              "text": "Sunday: breakfast and home."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "stacked",
+      "stage": [
+        400,
+        200
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteColumns": {
+              "blocks": [
+                {
+                  "kind": "columns",
+                  "children": [
+                    {
+                      "kind": "column",
+                      "children": [
+                        {
+                          "kind": "paragraph",
+                          "spans": [
+                            {
+                              "text": "Saturday: ferry, cabin, beach."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "column",
+                      "children": [
+                        {
+                          "kind": "paragraph",
+                          "spans": [
+                            {
+                              "text": "Sunday: breakfast and home."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

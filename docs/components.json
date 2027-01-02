@@ -611,6 +611,51 @@
       ]
     },
     {
+      "name": "NotePage",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "A shared note as a page: its title, properties and blocks.",
+      "also": [
+        "NoteDesk",
+        "NoteSheet"
+      ],
+      "examples": [
+        "Page"
+      ]
+    },
+    {
+      "name": "NoteBlocks",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "A note's blocks, drawn to be read from plain data.",
+      "also": [
+        "NoteText",
+        "NoteRow",
+        "NoteList",
+        "NoteToggle",
+        "NoteTocLink",
+        "NoteCode",
+        "NoteColumns",
+        "NoteImage"
+      ],
+      "examples": [
+        "Writing",
+        "Holding",
+        "Contents"
+      ]
+    },
+    {
+      "name": "NoteTableView",
+      "group": "pages",
+      "groupTitle": "Pages",
+      "summary": "A table sized by what it holds; it scrolls only where it must.",
+      "also": [],
+      "examples": [
+        "Fits",
+        "Scrolls"
+      ]
+    },
+    {
       "name": "ProjectCard",
       "group": "pages",
       "groupTitle": "Pages",

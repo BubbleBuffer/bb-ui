@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "note": {
+    "title": "Weekend by the sea",
+    "icon": "🌊",
+    "properties": [
+      {
+        "name": "Status",
+        "value": "Planned"
+      },
+      {
+        "name": "When",
+        "value": "12 to 14 June"
+      },
+      {
+        "name": "Who",
+        "value": "Sam, Alex, Miso and Pepper"
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "callout",
+        "spans": [
+          {
+            "text": "Two nights by the sea with Miso and Pepper. Everything we need is on this page."
+          }
+        ],
+        "icon": "🐈",
+        "color": "yellow_background"
+      },
+      {
+        "kind": "toc"
+      },
+      {
+        "kind": "heading1",
+        "spans": [
+          {
+            "text": "Getting there"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "The ferry leaves at "
+          },
+          {
+            "text": "08:40",
+            "bold": true
+          },
+          {
+            "text": " on "
+          },
+          {
+            "text": "Friday, 12 June",
+            "date": true
+          },
+          {
+            "text": ". "
+          },
+          {
+            "text": "Be early",
+            "italic": true
+          },
+          {
+            "text": ": the cats travel on the "
+          },
+          {
+            "text": "quiet deck",
+            "underline": true
+          },
+          {
+            "text": ", and there are only a few places. "
+          },
+          {
+            "text": "Old timetable: 09:15",
+            "strike": true
+          },
+          {
+            "text": " The booking page is "
+          },
+          {
+            "text": "here",
+            "url": "https://example.com/ferry"
+          },
+          {
+            "text": ", the door code is "
+          },
+          {
+            "text": "4 paws",
+            "code": true
+          },
+          {
+            "text": ", and the list of what to bring is in "
+          },
+          {
+            "text": "Packing list",
+            "page": true,
+            "url": "https://example.com/packing",
+            "icon": "🎒"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "kind": "image",
+        "spans": [
+          {
+            "text": "The harbour, from last year's visit"
+          }
+        ],
+        "url": "coast.png",
+        "width": 80
+      },
+      {
+        "kind": "heading2",
+        "spans": [
+          {
+            "text": "Before we leave"
+          }
+        ]
+      },
+      {
+        "kind": "numbered",
+        "spans": [
+          {
+            "text": "Feed the cats"
+          }
+        ],
+        "start": 1,
+        "children": [
+          {
+            "kind": "numbered",
+            "spans": [
+              {
+                "text": "Miso gets the small bowl"
+              }
+            ],
+            "children": [
+              {
+                "kind": "numbered",
+                "spans": [
+                  {
+                    "text": "Half a scoop"
+                  }
+                ]
+              },
+              {
+                "kind": "numbered",
+                "spans": [
+                  {
+                    "text": "Fresh water"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbered",
+            "spans": [
+              {
+                "text": "Pepper gets the big one"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "numbered",
+        "spans": [
+          {
+            "text": "Pack the carriers"
+          }
+        ]
+      },
+      {
+        "kind": "numbered",
+        "spans": [
+          {
+            "text": "Water the plants"
+          }
+        ]
+      },
+      {
+        "kind": "todo",
+        "spans": [
+          {
+            "text": "Book the cabin"
+          }
+        ],
+        "checked": true
+      },
+      {
+        "kind": "todo",
+        "spans": [
+          {
+            "text": "Charge the camera"
+          }
+        ]
+      },
+      {
+        "kind": "todo",
+        "spans": [
+          {
+            "text": "Ask Robin to collect the post"
+          }
+        ],
+        "color": "blue"
+      },
+      {
+        "kind": "bulleted",
+        "spans": [
+          {
+            "text": "Carriers"
+          }
+        ],
+        "children": [
+          {
+            "kind": "bulleted",
+            "spans": [
+              {
+                "text": "The striped one for Miso"
+              }
+            ],
+            "children": [
+              {
+                "kind": "bulleted",
+                "spans": [
+                  {
+                    "text": "And the blanket that smells of home"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "bulleted",
+        "spans": [
+          {
+            "text": "Treats, the crunchy kind"
+          }
+        ]
+      },
+      {
+        "kind": "bulleted",
+        "spans": [
+          {
+            "text": "A ball of string"
+          }
+        ]
+      },
+      {
+        "kind": "quote",
+        "spans": [
+          {
+            "text": "A cat has absolute emotional honesty: it will tell you the ferry was a mistake, loudly, the whole way."
+          }
+        ]
+      },
+      {
+        "kind": "divider"
+      },
+      {
+        "kind": "heading1",
+        "spans": [
+          {
+            "text": "The cabin"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "Colours for the labels on the boxes:"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "gray",
+            "color": "gray"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "brown",
+            "color": "brown"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "orange",
+            "color": "orange"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "yellow",
+            "color": "yellow"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "green",
+            "color": "green"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "blue",
+            "color": "blue"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "purple",
+            "color": "purple"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "pink",
+            "color": "pink"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "red",
+            "color": "red"
+          },
+          {
+            "text": " "
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "gray",
+            "color": "gray_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "brown",
+            "color": "brown_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "orange",
+            "color": "orange_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "yellow",
+            "color": "yellow_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "green",
+            "color": "green_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "blue",
+            "color": "blue_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "purple",
+            "color": "purple_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "pink",
+            "color": "pink_background"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "red",
+            "color": "red_background"
+          },
+          {
+            "text": " "
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "Green means packed."
+          }
+        ],
+        "color": "green"
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "Anything on a red line still needs buying."
+          }
+        ],
+        "color": "red_background"
+      },
+      {
+        "kind": "callout",
+        "spans": [
+          {
+            "text": "The stove is old. Open the window before lighting it."
+          }
+        ],
+        "icon": "🔥",
+        "color": "red_background"
+      },
+      {
+        "kind": "callout",
+        "spans": [
+          {
+            "text": "The key is under the blue pot by the door."
+          }
+        ]
+      },
+      {
+        "kind": "columns",
+        "children": [
+          {
+            "kind": "column",
+            "children": [
+              {
+                "kind": "heading3",
+                "spans": [
+                  {
+                    "text": "Saturday"
+                  }
+                ]
+              },
+              {
+                "kind": "bulleted",
+                "spans": [
+                  {
+                    "text": "Beach walk, without cats"
+                  }
+                ]
+              },
+              {
+                "kind": "bulleted",
+                "spans": [
+                  {
+                    "text": "Fish from the harbour stall"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "column",
+            "children": [
+              {
+                "kind": "heading3",
+                "spans": [
+                  {
+                    "text": "Sunday"
+                  }
+                ]
+              },
+              {
+                "kind": "bulleted",
+                "spans": [
+                  {
+                    "text": "Slow breakfast"
+                  }
+                ]
+              },
+              {
+                "kind": "bulleted",
+                "spans": [
+                  {
+                    "text": "Ferry home at 17:10"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "toggle",
+        "spans": [
+          {
+            "text": "If it rains"
+          }
+        ],
+        "children": [
+          {
+            "kind": "paragraph",
+            "spans": [
+              {
+                "text": "Build a box fort and let the cats inspect it."
+              }
+            ]
+          },
+          {
+            "kind": "toggle",
+            "spans": [
+              {
+                "text": "Box fort plan"
+              }
+            ],
+            "children": [
+              {
+                "kind": "paragraph",
+                "spans": [
+                  {
+                    "text": "Three boxes, one tunnel, no tape near whiskers."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "toggleheading2",
+        "spans": [
+          {
+            "text": "Notes from last time"
+          }
+        ],
+        "children": [
+          {
+            "kind": "paragraph",
+            "spans": [
+              {
+                "text": "Pepper slept in the sink. Bring a towel."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "toggleheading3",
+        "spans": [
+          {
+            "text": "Phone numbers"
+          }
+        ],
+        "children": [
+          {
+            "kind": "paragraph",
+            "spans": [
+              {
+                "text": "Harbour office: 555 0134."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "heading2",
+        "spans": [
+          {
+            "text": "Costs"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "head": [
+          [
+            {
+              "text": "What"
+            }
+          ],
+          [
+            {
+              "text": "Who pays"
+            }
+          ],
+          [
+            {
+              "text": "When"
+            }
+          ],
+          [
+            {
+              "text": "Where to book"
+            }
+          ],
+          [
+            {
+              "text": "Note"
+            }
+          ],
+          [
+            {
+              "text": "Euro"
+            }
+          ]
+        ],
+        "align": [
+          "start",
+          "start",
+          "start",
+          "start",
+          "start",
+          "end"
+        ],
+        "rows": [
+          [
+            [
+              {
+                "text": "Ferry, there and back"
+              }
+            ],
+            [
+              {
+                "text": "Sam"
+              }
+            ],
+            [
+              {
+                "text": "May"
+              }
+            ],
+            [
+              {
+                "text": "Harbour office"
+              }
+            ],
+            [
+              {
+                "text": "Two cats travel free"
+              }
+            ],
+            [
+              {
+                "text": "48"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "text": "Cabin, two nights"
+              }
+            ],
+            [
+              {
+                "text": "Alex"
+              }
+            ],
+            [
+              {
+                "text": "April"
+              }
+            ],
+            [
+              {
+                "text": "Online",
+                "url": "https://example.com/cabin"
+              }
+            ],
+            [
+              {
+                "text": "Deposit paid"
+              }
+            ],
+            [
+              {
+                "text": "190"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "text": "Cat food"
+              }
+            ],
+            [
+              {
+                "text": "Sam"
+              }
+            ],
+            [
+              {
+                "text": "June"
+              }
+            ],
+            [
+              {
+                "text": "Corner shop"
+              }
+            ],
+            [
+              {
+                "text": "The kind with salmon"
+              }
+            ],
+            [
+              {
+                "text": "12"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "kind": "database",
+        "title": "Packing",
+        "total": 11,
+        "head": [
+          [
+            {
+              "text": "Item"
+            }
+          ],
+          [
+            {
+              "text": "Packed"
+            }
+          ],
+          [
+            {
+              "text": "For"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "text": "Carrier"
+              }
+            ],
+            [
+              {
+                "text": "yes",
+                "color": "green"
+              }
+            ],
+            [
+              {
+                "text": "Miso"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "text": "Carrier"
+              }
+            ],
+            [
+              {
+                "text": "yes",
+                "color": "green"
+              }
+            ],
+            [
+              {
+                "text": "Pepper"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "text": "Litter tray"
+              }
+            ],
+            [
+              {
+                "text": "no",
+                "color": "red"
+              }
+            ],
+            [
+              {
+                "text": "Both"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "kind": "code",
+        "language": "text",
+        "text": "# feeding times\n07:30  breakfast    (half a scoop each)\n18:00  dinner       (a whole scoop, and fresh water in the blue bowl by the stove)"
+      },
+      {
+        "kind": "file",
+        "spans": [
+          {
+            "text": "Ferry tickets"
+          }
+        ],
+        "url": "https://example.com/tickets.pdf",
+        "name": "tickets.pdf",
+        "size": 184320
+      },
+      {
+        "kind": "file",
+        "name": "cabin-map.pdf",
+        "size": 912000
+      },
+      {
+        "kind": "bookmark",
+        "url": "https://www.example.com/island/walks",
+        "title": "Walks on the island"
+      },
+      {
+        "kind": "page",
+        "title": "Packing list",
+        "icon": "🎒",
+        "url": "https://example.com/packing"
+      },
+      {
+        "kind": "page",
+        "title": "Gift ideas for the neighbour"
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "A very long word, to see that nothing runs off the page: "
+          },
+          {
+            "text": "Seasidecatcarrierreservationconfirmationnumberfortheearlyferry",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ]
+  },
+  "page": {
+    "description": "Two nights by the sea with two cats.",
+    "fonts": "fonts",
+    "from": {
+      "label": "Scratch",
+      "url": null
+    },
+    "meta": [
+      {
+        "name": "robots",
+        "content": "noindex"
+      }
+    ]
+  }
+}

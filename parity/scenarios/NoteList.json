@@ -1,0 +1,170 @@
+{
+  "component": "NoteList",
+  "cases": [
+    {
+      "name": "nested",
+      "stage": [
+        400,
+        420
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteList": {
+              "blocks": [
+                {
+                  "kind": "bulleted",
+                  "spans": [
+                    {
+                      "text": "Carriers for both cats"
+                    }
+                  ]
+                },
+                {
+                  "kind": "bulleted",
+                  "spans": [
+                    {
+                      "text": "Treats"
+                    }
+                  ],
+                  "color": "green_background"
+                },
+                {
+                  "kind": "numbered",
+                  "spans": [
+                    {
+                      "text": "Leave early"
+                    }
+                  ],
+                  "start": 3,
+                  "children": [
+                    {
+                      "kind": "numbered",
+                      "spans": [
+                        {
+                          "text": "Feed the cats"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "numbered",
+                      "spans": [
+                        {
+                          "text": "Lock the door"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "numbered",
+                  "spans": [
+                    {
+                      "text": "Arrive before dark"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "check boxes",
+      "stage": [
+        400,
+        120
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "open": "a box that only shows is a read-only check box on the web, which the comparison counts as a button; and the web keeps the check mark at its own size where Flutter's box makes it larger",
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteList": {
+              "blocks": [
+                {
+                  "kind": "todo",
+                  "spans": [
+                    {
+                      "text": "Book the ferry"
+                    }
+                  ],
+                  "checked": true
+                },
+                {
+                  "kind": "todo",
+                  "spans": [
+                    {
+                      "text": "Print the map"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "by depth",
+      "stage": [
+        400,
+        180
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "open": "the browser draws the ring's 1.2 px border 1 px wide where a screen has one pixel for each",
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteList": {
+              "blocks": [
+                {
+                  "kind": "bulleted",
+                  "spans": [
+                    {
+                      "text": "Carriers for both cats"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "kind": "bulleted",
+                      "spans": [
+                        {
+                          "text": "The striped one"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "kind": "bulleted",
+                          "spans": [
+                            {
+                              "text": "And its blanket"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

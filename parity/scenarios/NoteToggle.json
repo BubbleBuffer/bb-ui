@@ -1,0 +1,94 @@
+{
+  "component": "NoteToggle",
+  "cases": [
+    {
+      "name": "opens",
+      "stage": [
+        400,
+        260
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "steps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "key": "Enter"
+        }
+      ],
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteToggle": {
+              "blocks": [
+                {
+                  "kind": "toggle",
+                  "spans": [
+                    {
+                      "text": "If it rains"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "kind": "paragraph",
+                      "spans": [
+                        {
+                          "text": "Stay in and build a box fort."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "heading",
+      "stage": [
+        400,
+        200
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "open": "the browser's summary takes the words of a heading in it as its name, where Flutter has a button and a heading",
+      "child": {
+        "Box": {
+          "width": 340,
+          "child": {
+            "NoteToggle": {
+              "blocks": [
+                {
+                  "kind": "toggleheading2",
+                  "spans": [
+                    {
+                      "text": "Sunday"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "kind": "paragraph",
+                      "spans": [
+                        {
+                          "text": "Slow breakfast, then home."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

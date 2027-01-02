@@ -1189,8 +1189,11 @@ class Semantics extends StatelessWidget {
       'role': ?(named ?? (landmark == null ? as : null)),
       if (radio) 'aria-checked': '$checked',
       // A heading or a region of its own is something a link leads to.
-      if (identifier != null)
-        (heading || container ? 'id' : 'data-id'): identifier!,
+      if (identifier != null) ...{
+        // A heading keeps both: what finds it by name asks for `data-id`.
+        if (heading || container) 'id': identifier!,
+        if (heading || !container) 'data-id': identifier!,
+      },
       'aria-label': ?label,
       // The dialog of a route is named by this.
       if (namesRoute ?? false) 'data-names': '',

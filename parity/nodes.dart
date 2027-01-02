@@ -18,6 +18,8 @@ import 'package:bb_ui/dialogs/dialog_stack.dart';
 import 'package:bb_ui/foundation/sliding_mark.dart';
 import 'package:bb_ui/layout/fair_column.dart';
 import 'package:bb_ui/layout/width_rows.dart';
+import 'package:bb_ui/notes.dart';
+import 'package:bb_ui/notes/note_page.dart';
 import 'package:bb_ui/pages/page_data.dart';
 import 'package:bb_ui/pages/page_parts.dart';
 import 'package:bb_ui/pages/page_theme.dart';
@@ -111,7 +113,39 @@ Widget _chat(
   child: Builder(builder: builder),
 );
 
+/// A note's blocks from the node's `blocks`, their images from the assets.
+Widget _noteBlocks(Json p) =>
+    NoteBlocks(Note.fromJson(p).blocks, imageOf: AssetImage.new);
+
 final Map<String, SharedNode> sharedNodes = {
+  // A note. The parts of its blocks are shown by blocks that make them.
+  'NoteText': (c, p, host) => NoteText(
+    Note.fromJson({
+      'blocks': [p],
+    }).blocks.single.spans,
+    style: ts(c.type.body, c.colors.textPrimary),
+    onLinkTap: _logged<String>(host, p, 'onLinkTap'),
+  ),
+  'NoteList': (c, p, host) => _noteBlocks(p),
+  'NoteRow': (c, p, host) => _noteBlocks(p),
+  'NoteToggle': (c, p, host) => _noteBlocks(p),
+  'NoteCode': (c, p, host) => _noteBlocks(p),
+  'NoteTableView': (c, p, host) => _noteBlocks(p),
+  'NoteColumns': (c, p, host) => _noteBlocks(p),
+  'NoteImage': (c, p, host) => _noteBlocks(p),
+  'NoteTocLink': (c, p, host) => _noteBlocks(p),
+  'NoteSheet': (c, p, host) => NoteSheet(child: _noteBlocks(p)),
+  'NoteDesk': (c, p, host) => NoteDesk(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        NoteSheet(child: _noteBlocks(p)),
+        _words(c, 'Shared from Scratch'),
+      ],
+    ),
+  ),
   // Layout only.
   'Text': (c, p, host) => _words(c, _str(p, 'text')!),
   'Box': (c, p, host) => SizedBox(
