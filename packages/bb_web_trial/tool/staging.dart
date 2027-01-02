@@ -9,6 +9,7 @@ import 'prune.dart';
 /// web compiler's faces ask for.
 const kitFonts = {
   'atkinson.woff2': 'AtkinsonHyperlegibleNext[wght].ttf',
+  'atkinson-italic.woff2': 'AtkinsonHyperlegibleNext-Italic[wght].ttf',
   'bricolage.woff2': 'BricolageGrotesque[opsz,wdth,wght].ttf',
   'fragment-mono.woff2': 'FragmentMono-Regular.ttf',
 };
